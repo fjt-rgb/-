@@ -3,7 +3,7 @@
 <!-- 菜单视图（原 product-shop-list）：一张白卡内搜索、筛选、计数与行列表 -->
 <view wx:elif="{{view === 'menu'}}" class="page">
   <view class="panel">
-    <search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <search-bar variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
     <view class="drops">
       <picker class="drop-wrap" range="{{shopTypeNames}}" value="{{shopTypeIdx}}" bindchange="onShopType">
         <view class="drop"><text class="ellipsis">{{shopTypeNames[shopTypeIdx]}}</text><view class="down"></view></view>
@@ -26,7 +26,7 @@
   <filter-grid wx:if="{{gridMode === 'type'}}" tabs="{{['商品类型']}}" items="{{typeItems}}" value="{{typeValue}}" collapse="{{2}}" bind:change="onTypeGrid" />
   <filter-grid wx:else items="{{catalogItems}}" value="{{catalogId}}" bind:change="onCatalog" />
   <view class="panel">
-    <search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <search-bar variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
     <view class="drops">
       <picker class="drop-wrap" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
         <view class="drop"><text class="ellipsis">{{typeNames[typeIdx]}}</text><view class="down"></view></view>
@@ -65,8 +65,13 @@
 
 <block wx:if="{{allowed}}">
   <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
-  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
-  <empty wx:elif="{{empty}}" text="{{nameLike || catalogId || typeIdx || shopTypeIdx || tagText !== '不限标签' ? '没有符合条件的商品' : '暂无商品'}}" />
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <!-- G8 门店三态：有筛选 → 清除筛选；无数据 → 创建商品（菜单视图无新增入口只写字） -->
+  <block wx:elif="{{empty}}">
+    <empty wx:if="{{nameLike || catalogId || typeIdx || shopTypeIdx || tagText !== '不限标签'}}" text="没有符合条件的商品" action="清除筛选" bind:action="onClear" />
+    <empty wx:elif="{{view === 'all'}}" text="还没有商品" action="创建商品" bind:action="onAdd" />
+    <empty wx:else text="还没有商品" />
+  </block>
   <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
 </block>
 

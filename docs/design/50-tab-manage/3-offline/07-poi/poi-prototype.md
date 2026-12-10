@@ -143,7 +143,7 @@ sources: [miniprogram/subpages/poi/index.js, miniprogram/subpages/poi/index.wxml
 
 ## 六 · 点位表单与地图选点 · `form?kind=poi|pob`
 
-**`nav-header` 青色头（标题「创建点位 / 编辑点位」，带 `title` 参数时用参数）+ `tabs`「点位 / 设置」+ 底部 `bottom-bar`「取消 / 创建」（编辑时「修改」）。**
+**`nav-header` 青色头（标题「创建点位 / 编辑点位」，带 `title` 参数时用参数）+ `tabs`「点位 / 设置」+ 底部 `bottom-bar`「取消 / 保存」（新建与编辑同名）。**
 
 ![fig:ui-poi-05]
 

@@ -3,7 +3,7 @@
 <block wx:else>
   <!-- 原 Filter：搜索 + 排序，下方状态 / 标签两栏 -->
   <view class="panel">
-    <search-bar placeholder="请输入订单号 / 商品名" value="{{nameLike}}" bind:search="onSearch">
+    <search-bar variant="filter" placeholder="请输入订单号 / 商品名" value="{{nameLike}}" bind:search="onSearch">
       <view class="sort" hover-class="hover-op" bindtap="onSort">{{sortAsc ? '最早' : '最新'}}<view class="down"></view></view>
     </search-bar>
     <view class="drops">

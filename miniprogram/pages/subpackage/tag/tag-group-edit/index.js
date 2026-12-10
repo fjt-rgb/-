@@ -1,6 +1,6 @@
 /**
  * 新建 / 编辑标签组（原 tag-group-edit?type=&catalogId=）
- * 重构：原生导航栏、「完成」放底部；全部请求完成后才提示成功，任一失败提示并留页（新建时已建的组转为编辑态）；
+ * 重构：G4 nav-header 青色头 + 门店式分组白卡（原生导航栏改自定义，返回键同样拦截未保存修改）、「完成」放底部；全部请求完成后才提示成功，任一失败提示并留页（新建时已建的组转为编辑态）；
  * 删组先等组内标签全部删完再删组（D14）；有未保存修改时返回前确认「放弃修改？」。
  */
 const tag = require('../../../../services/tag');
@@ -13,7 +13,7 @@ let uid = 0;
 const row = (t = {}) => ({ key: `r${(uid += 1)}`, id: t.id || '', name: t.name || '', focus: false });
 
 Page({
-  data: { type: '', catalogId: '', name: '', rows: [], state: 'ready', saving: false, deleting: false },
+  data: { title: '新建标签组', type: '', catalogId: '', name: '', rows: [], state: 'ready', saving: false, deleting: false },
   async onLoad(q) {
     if (!(await guardAdmin())) return;
     const catalogId = q.catalogId && q.catalogId !== 'undefined' ? q.catalogId : '';
@@ -24,7 +24,7 @@ Page({
   onUnload() { this.guard(false); },
   setTitle() {
     const t = typeName(this.data.type);
-    wx.setNavigationBarTitle({ title: `${this.data.catalogId ? '编辑' : '新建'}${t ? t.replace('标签', '') : ''}标签组` });
+    this.setData({ title: `${this.data.catalogId ? '编辑' : '新建'}${t ? t.replace('标签', '') : ''}标签组` });
   },
   /** 读服务端当前状态作为比对基线 */
   async load() {
@@ -48,6 +48,12 @@ Page({
     this.dirty = dirty;
     if (dirty && wx.enableAlertBeforeUnload) wx.enableAlertBeforeUnload({ message: '放弃修改？' });
     if (!dirty && wx.disableAlertBeforeUnload) wx.disableAlertBeforeUnload();
+  },
+  /** 自定义导航返回键：有未保存修改先确认（系统返回手势仍由 enableAlertBeforeUnload 拦截） */
+  onBack() {
+    const back = () => { if (getCurrentPages().length > 1) wx.navigateBack(); else wx.reLaunch({ url: '/pages/page-tabBar/index' }); };
+    if (!this.dirty) { back(); return; }
+    wx.showModal({ title: '放弃修改？', confirmText: '放弃', cancelText: '取消', success: (r) => { if (r.confirm) { this.guard(false); back(); } } });
   },
   onName(e) { this.setData({ name: e.detail.value }); this.guard(true); },
   onRow(e) { this.setData({ [`rows[${e.currentTarget.dataset.i}].name`]: e.detail.value }); this.guard(true); },

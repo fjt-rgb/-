@@ -73,8 +73,8 @@ sources: [miniprogram/pages/subpackage/transaction/index.wxml, miniprogram/pages
 
 | 区域 | 画的是什么（照源码） | 数据 |
 |---|---|---|
-| **导航栏** | 默认白底黑字「订单列表」 | — |
-| **搜索** | 公共 `search-bar`「请输入订单号 / 商品名」，右侧排序按钮「最新 / 最早 ⌄」 | `nameLike`、`sort=createdTime,desc｜asc` |
+| **导航栏** | 默认白底黑字「订单列表（N）」（N = 接口总数，随筛选刷新；不另设计数行） | `total` |
+| **搜索** | 公共 `search-bar variant="filter"`（老版 Filter：灰底条 + 白色 8rpx 圆角输入框）「请输入订单号 / 商品名」，右侧排序按钮「最新 / 最早 ⌄」 | `nameLike`、`sort=createdTime,desc｜asc` |
 | **两个下拉** | 状态 `picker`（全部类型 · 待支付 · 已取消 · 超时取消 · 已部分支付 · 已支付 · 支付异常）｜「不限标签 ⌄」进公共选标签页 `compon/tag-picker?mode=flat&categoryCode=TRANSACTION_TAG`（标题「选择交易标签」），选后显示「X 等N个标签」 | `status`、`tagCode` 都进请求 |
 | **订单卡片** | 圆形门店头像（固定图）+ 门店名 `shopName` +「订单号：id」，右侧状态名；每个商品一行：商品图（`goodsPic`，无则默认图）+ 商品名，右侧「¥单价」+「x数量」；有标签时显示标签；底行下单时间「YYYY/MM/DD HH:mm」+「共计：¥总价」（两位小数） | `tc/v1/orders?bizCode=701,501&source=204&sellerId=`（`paged-list`） |
 | **底栏** | 无（批量操作已隐藏） | — |

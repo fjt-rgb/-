@@ -32,7 +32,7 @@ Page({
     const typeIdx = Math.max(0, svc.TYPES.findIndex((t) => t.value && t.value === q.type));
     const choose = q.pageType === 'choose';
     this.setData({ typeIdx, choose, radio: q.radio === '1' || q.radio === 'true' });
-    wx.setNavigationBarTitle({ title: choose ? '选择卡券' : (typeIdx ? svc.TYPES[typeIdx].name : '优惠券') });
+    this.setTitle();
     onInit(this, (init = {}) => {
       const checked = {};
       (init.selected || []).forEach((c) => { if (c && c.id) { checked[c.id] = true; this.picked[c.id] = c; } });
@@ -62,7 +62,21 @@ Page({
   onType(e) {
     const typeIdx = Number(e.detail.value);
     this.setData({ typeIdx });
-    if (!this.data.choose) wx.setNavigationBarTitle({ title: typeIdx ? svc.TYPES[typeIdx].name : '优惠券' });
+    this.setTitle();
+    this.reload();
+  },
+  /** 导航标题：管理模式带总数「优惠券（4）」（G2，替代「现有X N」计数行）；选择模式「选择卡券」 */
+  setTitle(total) {
+    const { choose, typeIdx } = this.data;
+    if (choose) { wx.setNavigationBarTitle({ title: '选择卡券' }); return; }
+    const base = typeIdx ? svc.TYPES[typeIdx].name : '优惠券';
+    wx.setNavigationBarTitle({ title: total == null ? base : `${base}（${total}）` });
+  },
+  onListTotal(total) { this.setTitle(total); },
+  onClear() {
+    this.tags = [];
+    this.setData({ name: '', typeIdx: 0, tagText: '不限标签' });
+    this.setTitle();
     this.reload();
   },
   async onTags() {

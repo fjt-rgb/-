@@ -594,8 +594,8 @@
 
 <!-- 5 类型详情 / 添加类型 compon/type-form -->
 <div class="board" data-s="typeform">
-  <div class="screen" data-cap="类型详情（mode=view）|青底白字导航「类型详情」；头部图标 + 名称 +「已启用 / 已停用」，自建且未禁用的类型右侧「···」（ActionSheet 红字「删除」，再确认）；类型 / 规则两个页签，控件按只读样式渲染；底部「取消 / 编辑」，预置类型「编辑」置灰">
-    <div class="phone" data-head="brand" data-fg="white" data-title="类型详情" data-back><div class="body rpage pg-compon-type-form-index"><div class="view">
+  <div class="screen" data-cap="类型详情（mode=view）|自定义导航（品牌色）「类型详情」；头部图标 + 名称 +「已启用 / 已停用」，自建且未禁用的类型右侧「···」（ActionSheet 红字「删除」，再确认）；类型 / 规则两个页签，控件按只读样式渲染；底部「取消 / 编辑」，预置类型「编辑」置灰">
+    <div class="phone" data-nav="custom"><div class="body rpage pg-compon-type-form-index"><div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">类型详情</div></div></div></div><div class="view">
       <div class="head"><img class="logo" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"><div class="flex-1"><div class="h-name ellipsis">社区团购店</div><div class="h-note">已启用</div></div><div class="more">···</div></div>
       <div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">类型</div><div class="tab">规则</div></div></div></div>
       <div class="pane">
@@ -608,8 +608,8 @@
       <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">编辑</div></div></div>
     </div></div></div>
   </div>
-  <div class="screen" data-cap="添加类型（mode=edit）|标题「添加类型」（编辑已有为「编辑类型」）；基本信息：类型名称*（≤6 字）、类型图标*（弹层宫格）、类型分类（picker，缺省「未分类」），设备类型多「巡检模板*」；控件配置：每个控件一张卡（标题输入 + 说明、⊖ 属性、上 / 下移、灰色「设置」）；虚线「新增控件」；底部「取消 / 创建」">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
+  <div class="screen" data-cap="添加类型（mode=edit）|标题「添加类型」（编辑已有为「编辑类型」）；基本信息：类型名称*（≤6 字）、类型图标*（弹层宫格）、类型分类（picker，缺省「未分类」），设备类型多「巡检模板*」；控件配置：每个控件一张卡（标题输入 + 说明、⊖ 属性、上 / 下移、灰色「设置」）；虚线「新增控件」；底部「取消 / 保存」">
+    <div class="phone" data-nav="custom"><div class="body rpage pg-compon-type-form-index"><div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加类型</div></div></div></div><div class="edit">
       <div class="card"><div class="card-title">基本信息</div>
         <div class="frow"><div class="fl">类型名称<span class="req">*</span></div><div class="fi"><span>社区团购店</span></div></div>
         <div class="frow"><div class="fl">类型图标<span class="req">*</span></div><div class="fv"><img class="pick-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"></div><div class="chev"></div></div>
@@ -625,11 +625,11 @@
         <div class="ctl-bottom"><div class="ctl-del"><div class="minus"></div>图片</div><div class="ctl-ops"><div class="arr up"></div><div class="arr down off"></div><div class="set">设置</div></div></div>
       </div>
       <div class="add-ctl" data-go="typeform">新增控件</div>
-      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建</div></div></div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
     </div></div></div>
   </div>
   <div class="screen" data-cap="新增控件 · 控件库弹层|popup「控件库」20 种控件宫格，只开放文本、图片（其余置灰，点了 toast「功能待开放」）；有未命名控件时先 toast「请输入控件标题」，不开弹层">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
+    <div class="phone" data-nav="custom"><div class="body rpage pg-compon-type-form-index"><div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加类型</div></div></div></div><div class="edit">
       <div class="card"><div class="card-title">基本信息</div>
         <div class="frow"><div class="fl">类型名称<span class="req">*</span></div><div class="fi"><span>社区团购店</span></div></div>
         <div class="frow"><div class="fl">类型图标<span class="req">*</span></div><div class="fv"><img class="pick-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"></div><div class="chev"></div></div>
@@ -641,7 +641,7 @@
         <div class="ctl-bottom"><div class="ctl-del"><div class="minus"></div>文本</div><div class="ctl-ops"><div class="arr up off"></div><div class="arr down"></div><div class="set">设置</div></div></div>
       </div>
       <div class="add-ctl">新增控件</div>
-      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建</div></div></div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       <div class="r-popup"><div class="mask"></div><div class="panel in round"><div class="head"><span class="title">控件库</span><div class="x">×</div></div><div wx="scroll-view" class="body"><div class="slot"><div class="lib">
         <div class="lib-cell"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalText$0ce7542a.svg" mode="aspectFit"><div>文本</div></div>
         <div class="lib-cell"><img src="https://fbbc.cdn.bcebos.com/20240614/6ce7f1dc049a4009b3abba38d924a011.png?x-oss-process=image/resize,l_144" mode="aspectFit"><div>图片</div></div>

@@ -19,8 +19,12 @@
 </view>
 <plan-card wx:for="{{list}}" wx:key="id" item="{{item}}" checkable="{{batch}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
 <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
-<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
-<empty wx:elif="{{empty}}" text="暂无计划" />
+<!-- G8 门店三态 -->
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+<block wx:elif="{{empty}}">
+  <empty wx:if="{{nameLike || catalogId || status || typeIdx || tagText !== '不限标签'}}" text="没有符合条件的计划" action="清除筛选" bind:action="onClear" />
+  <empty wx:else text="还没有计划" action="创建计划" bind:action="onAdd" />
+</block>
 <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
 
 <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增计划" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />

@@ -8,7 +8,7 @@ sources: [miniprogram/compon/staff-picker/**, miniprogram/compon/tag-picker/**, 
 ---
 
 > **一分钟读懂**
-> **① 入口** —— 没有菜单入口，全部由业务页 `navigateTo` 打开（分包 `compon`）。全部用系统导航栏：青底白字（选择员工、选择标签、选择类型、类型详情 / 添加类型、所有动态），白底黑字（类型列表管理模式、分类列表）。
+> **① 入口** —— 没有菜单入口，全部由业务页 `navigateTo` 打开（分包 `compon`）。系统导航栏青底白字（选择员工、选择标签、选择类型、所有动态）、白底黑字（类型列表管理模式、分类列表）；类型详情 / 添加类型为自定义导航 `nav-header`（品牌色）。
 > **② 6 页** —— `staff-picker`（`variant=exec｜dispatch`）、`tag-picker`（`mode=tree｜flat`）、`type-list`（`mode=manage｜pick`）、`type-form`（`mode=view｜edit`）、`catalog-list`、`trends-list`。第一至六节照原生实现画。
 > **③ 回传** —— 一律 eventChannel：打开方 `openPage(url, init)` 发 `init`，选择页 `emitBack` 回 `picked`，表单 / 分类页发 `saved`；标签战区层级在页内下钻 + 面包屑。
 > **④ 与原版的差别** —— 原 12 页合并成 6 页，去掉全局变量回传与多层开页，修掉「失败也提示成功」等缺陷，见第八节。第七节两张组件板按设计令牌绘制，对应的原生组件名写在表里。
@@ -26,8 +26,8 @@ sources: [miniprogram/compon/staff-picker/**, miniprogram/compon/tag-picker/**, 
 | `/compon/tag-picker/index?mode=flat` | 同上 | 门店、商品、铺位、上下游、任务、素材等的「标签」字段；`init {selected, searchParams}`，回 `picked({list, kind})` |
 | `/compon/type-list/index?mode=manage&type=` | 白底，标题「{模块名}类型列表」 | 各业务首页 / 列表「类型管理」；`type` 共 16 种模块；`init {extraGroups, basicForm, ruleForm}` |
 | `/compon/type-list/index?mode=pick` | 青底白字，标题 `headTitle` 或「选择类型」 | 各业务「新增 X」先选类型；`init {extraGroups, gotoUrl}` |
-| `/compon/type-form/index?mode=view&id=` | 青底白字「类型详情」 | type-list 点类型；只传 `id`，预置类型经 `init.preset` 给整对象 |
-| `/compon/type-form/index?mode=edit` | 青底白字「添加类型」/「编辑类型」 | type-list「新增类型」、类型详情「编辑」；保存发 `saved` |
+| `/compon/type-form/index?mode=view&id=` | 自定义导航（品牌色）「类型详情」 | type-list 点类型；只传 `id`，预置类型经 `init.preset` 给整对象 |
+| `/compon/type-form/index?mode=edit` | 自定义导航（品牌色）「添加类型」/「编辑类型」 | type-list「新增类型」、类型详情「编辑」；保存发 `saved` |
 | `/compon/catalog-list/index?type=` 分类列表 | 白底，可下拉刷新 | type-list「新增分类」；预置分类经 `init.presets` 传入 |
 | `/compon/trends-list/index?targetType=&id=` 所有动态 | 青底白字，可下拉刷新 | 门店 / 铺位 / 商品 / 上下游 / 任务详情等的「查看全部（动态）」 |
 
@@ -135,7 +135,7 @@ sources: [miniprogram/compon/staff-picker/**, miniprogram/compon/tag-picker/**, 
 | **基本信息**（edit） | 类型名称\*（≤6 字）、类型图标\*（`popup`「类型图标」宫格）、类型分类（`picker`，含「未分类」）；设备类型多「巡检模板\*」（选设备巡检模板列表） | `title` `body.logo` `catalogs` |
 | **控件配置**（edit） | 「控件配置」标题卡 + 每个控件一张卡：标题输入（占位「请输入控件标题」）+ 说明；⊖ 属性名；上 / 下移（到头变灰）；灰色「设置」 | `body.control_list` |
 | **新增控件**（edit） | 虚线按钮，打开 `popup`「控件库」：20 种，只开放文本、图片 | `controls.js` |
-| **编辑底栏** | 取消 / 创建（已有类型为「保存」），提交中转圈 | — |
+| **编辑底栏** | 取消 / 保存（新建与编辑同名），提交中转圈 | — |
 
 {cols: 30% auto}
 
@@ -220,7 +220,7 @@ sources: [miniprogram/compon/staff-picker/**, miniprogram/compon/tag-picker/**, 
 | 原行为 | 重构后行为 |
 |---|---|
 | 12 个页面：staff-select / staff-selectTwo、tag-select / tag-select-list、template-list / select-type-list、template-preview / template-tool 各两套 | 合并成 6 页：staff-picker（`variant=exec｜dispatch`）、tag-picker（`mode=tree｜flat`）、type-list（`mode=manage｜pick`）、type-form（`mode=view｜edit`）、catalog-list、trends-list |
-| 导航栏青底白字、白底黑字、自绘顶栏三种混用；自绘顶栏的「完成」「...」压在胶囊上 | 全部用系统导航栏（管理类型列表、分类列表白底，其余青底白字）；「完成」挪到底栏，「···」挪进详情头部 |
+| 导航栏青底白字、白底黑字、自绘顶栏三种混用；自绘顶栏的「完成」「...」压在胶囊上 | 系统导航栏（管理类型列表、分类列表白底，其余青底白字），类型详情 / 添加类型为自定义导航（品牌色）；「完成」挪到底栏，「···」挪进详情头部 |
 | staff-select 切执行方式直接清空，不提示 | 与原值不同时先提示「切换后将清空已选」 |
 | 派发版门店经 search-city 加全局变量回填 | 门店 picker `/subpages/shop/picker?kind=shop&mode=single`，用 `picked` 回填 |
 | 类型预览删除不确认 | 先确认再删除 |

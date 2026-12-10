@@ -22,12 +22,10 @@
       <view hover-class="hover" bindtap="onGroup">
         <fitem label="商品分组" arrow value="{{form.catalog.name || '默认分组'}}" />
       </view>
-      <fitem label="商品描述" vertical>
-        <view class="ta-box">
-          <textarea class="ta" value="{{form.description}}" placeholder="请填写" placeholder-class="ph" maxlength="500" data-key="description" bindinput="onInput" />
-          <view class="ta-count">{{form.description.length}}/500</view>
-        </view>
-      </fitem>
+      <!-- G15：选填描述同门店简介（无标签大文本框，说明写进占位；上限仍 500） -->
+      <view class="ta-row">
+        <textarea class="ef-ta lg" value="{{form.description}}" placeholder="商品描述：介绍商品的卖点、规格等信息" placeholder-class="ph" maxlength="500" data-key="description" bindinput="onInput" />
+      </view>
     </view>
     <view class="sec">
       <view class="sec-title">商品素材信息</view>

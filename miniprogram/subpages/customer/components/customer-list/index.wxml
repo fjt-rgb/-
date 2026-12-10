@@ -3,15 +3,10 @@
   <filter-grid tabs="{{gridTabs}}" current="{{gridTab}}" items="{{gridTab === 0 ? typeItems : ADD_WAY_GRID}}"
     value="{{gridTab === 0 ? memberType : addWay}}" bind:tab="onGridTab" bind:change="onGrid" />
   <view class="m-card">
-    <!-- 原 taro-base Filter：灰底搜索条 + 排序 -->
-    <view class="m-search">
-      <view class="m-box">
-        <view class="m-ic"></view>
-        <input class="m-input" value="{{nameLike}}" placeholder="请输入名称" placeholder-class="m-ph" confirm-type="search" bindinput="onKwInput" bindconfirm="onKwConfirm" />
-        <view wx:if="{{nameLike}}" class="m-clear" hover-class="op-hover" catchtap="onKwClear">×</view>
-      </view>
+    <!-- G11：search-bar variant=filter（保持灰底白框，同上下游 / 任务），排序图标放插槽 -->
+    <search-bar variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch">
       <image class="m-sort" src="{{ICON.sort}}" hover-class="op-hover" bindtap="onSort" />
-    </view>
+    </search-bar>
     <view class="m-drops">
       <picker class="m-drop-w" range="{{channels}}" range-key="name" value="{{channelIndex}}" bindchange="onChannel">
         <view class="m-drop {{channelIndex ? 'on' : ''}}"><text class="ellipsis">{{channels[channelIndex].name}}</text><view class="down"></view></view>
@@ -22,7 +17,7 @@
       </view>
     </view>
   </view>
-  <view wx:if="{{!loading || list.length}}" class="m-count">共 {{total}} 位客户</view>
+  <!-- G11：总数写进导航标题「客户列表（N）」（onListTotal），不再写卡外「共 N 位客户」 -->
 </view>
 
 <view wx:else class="filter">
@@ -64,8 +59,13 @@
 <block wx:else>
   <customer-card wx:for="{{list}}" wx:key="id" item="{{item}}" me="{{me}}" seller-id="{{sellerId}}" scope="{{scope}}"
     selectable="{{selecting}}" checked="{{!!checkedMap[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
-  <empty wx:if="{{empty}}" text="{{emptyText}}" />
-  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="refresh" />
+  <!-- G8（manage）门店三态：有筛选 → 清除筛选；无数据只写「还没有客户」（客户由企微添加） -->
+  <block wx:if="{{empty && scope === 'manage'}}">
+    <empty wx:if="{{nameLike || tags.length || memberType || addWay !== ''}}" text="没有符合条件的客户" action="清除筛选" bind:action="onClear" />
+    <empty wx:else text="还没有客户" />
+  </block>
+  <empty wx:elif="{{empty}}" text="{{emptyText}}" />
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="{{scope === 'manage' ? '重新加载' : '重试'}}" bind:action="refresh" />
   <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
 </block>
 </view>

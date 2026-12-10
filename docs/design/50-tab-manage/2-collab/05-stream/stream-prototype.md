@@ -10,7 +10,7 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 > **一分钟读懂**
 > **① 入口** —— 管理 Tab「组织和协同 › 上下游」（仅管理员）进中枢 `subpages/stream/index`。
 > **② 主屏** —— 公共 `info-shell`：橙色模块头（标题随分区「上下游 / 商家 / 管理」）+ 头卡 + 底部图片页签三个分区。
-> **③ 关键状态** —— 自定义日期（起止两个日期）、批量操作、解散确认、各页 `empty` 空状态（「暂无上下游 / 暂无商家 / 还没有分组 / 暂无自定义类型」）与加载失败重试。
+> **③ 关键状态** —— 自定义日期（起止两个日期）、批量操作、解散确认、各页 `empty` 空状态（「还没有上下游 / 暂无商家 / 还没有分组 / 暂无自定义类型」）与加载失败重试。
 > **④ 与原版的差别** —— 图照当前原生实现画：写死的「1000 人」、伙伴总数、活跃数显示「—」，表单 / 选择页 / 分组页已合并；原 Taro 版的行为与缺陷逐条列在第五节「重构调整」。
 > **⑤ 现状** —— 高保真原型，照 `miniprogram/subpages/stream` 源码还原，示意数据，不是运行截图。原型文件：`docs/design/_mockups/05-stream/index.html`。结构见 [上下游 架构](stream-architecture.md)。
 
@@ -101,7 +101,7 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 | 数量 | 「现有上下游N个」，N 取接口 `total` | — |
 | 上下游卡 | `stream-card` 大图卡：通栏封面、名称 + 类型徽标、简介（缺省「暂无简介」）、创建人、创建时间、标签；底部「···」与「编辑」 | `metadata.cover‖logo`、`brief`、`metadata.owner`、`tags` |
 | 底栏 | `bottom-bar` tool「新增上下游 / 批量操作」；批量时换成「编辑标签 / 回收 / 取消编辑」，上方「全选 已选择N条数据 取消选择」 | — |
-| 空状态 | 「暂无上下游」；失败「加载失败，请稍后重试」 | — |
+| 空状态 | 无筛选「还没有上下游」+「新增上下游」；有搜索 / 分组 / 类型 / 标签筛选「没有符合条件的上下游」+「清除筛选」；失败「加载失败」+「重新加载」 | — |
 
 {cols: 30% auto}
 
@@ -157,8 +157,8 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 
 | 区域 | 放什么 | 规则 |
 |---|---|---|
-| 头部 | 青色系统导航栏「添加上下游 / 编辑上下游」 | — |
-| 页签 | 公共 `tabs`「基本信息 / 设置」，吸顶 | — |
+| 头部 | 自定义导航 `nav-header`（品牌色）「添加上下游 / 编辑上下游」 | — |
+| 页签 | 公共 `tabs`「基本信息 / 设置」，吸顶在导航下 | — |
 | 基本信息 | 卡片标题「基本信息」；上下游名称*（占位「请填写」）、上游（有 `parentId` 时只读）、所属分组（缺省「未分组」，进分组选择页）、期望参与人数*（数字）、简介*（文本框，占位「请填写上下游简介」）、封面*（`image-upload` 1 张） | — |
 | 设置 | 管理员*（「选择 ›」带已选打开企微选人，每人「×」单个移除，空时「未选择」）；上下游标签（缺省「未设置」）；编辑时多一个红色「解散此上下游」 | — |
 | 底部 | `bottom-bar`「取消 / 保存」 | 保存时按钮 loading |
@@ -180,10 +180,11 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 
 | 页面 | 内容与规则 |
 |---|---|
+| 头部 | 自定义导航 `nav-header`（品牌色），标题按 `kind`「选择分组 / 选择上下游 / 选择商家」 |
 | 选择分组 `kind=streamGroup` | 标题「选择分组」；分组行，当前分组右侧打勾，点行切换勾选；末行「不选择分组」点后立即回传空；没有分组「还没有分组」 |
-| 选择上下游 `kind=stream` | 标题「选择上下游」+ 吸顶搜索栏；`stream-card` 可勾选（封面、名称 + 类型徽标、简介、创建人、时间） |
+| 选择上下游 `kind=stream` | 标题「选择上下游」+ 搜索栏；`stream-card` 可勾选（封面、名称 + 类型徽标、简介、创建人、时间） |
 | 选择商家 `kind=seller` | 标题「选择商家」；只列普通商户（`type=DEFAULT`）；`seller-card` 带昨日新增 / 7日新增 / 现有门店 / 客户总数；已在下游的预先勾选 |
-| 确定 | 底栏「确定（N）」（单选时「确定」）一次回传 `picked{items, added, removed}`；空列表「暂无数据」 |
+| 确定 | 底栏「取消 / 确定（N）」（单选时「取消 / 确定」）一次回传 `picked{items, added, removed}`；空列表「暂无数据」 |
 
 ### 4.5 上下游分组 / 商家分组 · `subpages/stream/group-list/index`
 
@@ -242,7 +243,7 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 
 切换管理员：企微单选 → 写 `metadata.owner`，toast「切换成功」；改阶段 toast「修改成功」；标签走 `compon/tag-picker`（`MERCHANT_TAG`）。支持下拉刷新。
 
-**添加商家** `pos-add?parentId=`：青色系统导航栏「添加商家」；`tabs`「商家 / 设置」；「基本信息」卡：商家名称*、上游（带 `parentId` 时只读）、商家简介*（文本框，占位「请填写商家简介」）、logo*、商家分组（系统选择器，缺省「默认分组」）；设置里管理员（「选择 ›」+ 单个移除）与商家标签（「未设置」）。保存依次 toast：请输入商家名称 / 请输入商家简介 / 请上传logo，并切回「商家」页签；带 `parentId` 时调 `sellerSpace/{parentId}/add/company` 挂到上下游，否则只新建商家；成功 toast「添加成功」，回传 `saved` 后返回。
+**添加商家** `pos-add?parentId=`：自定义导航（品牌色）「添加商家」；`tabs`「商家 / 设置」（吸顶在导航下）；「基本信息」卡：商家名称*、上游（带 `parentId` 时只读）、商家简介*（文本框，占位「请填写商家简介」）、logo*、商家分组（系统选择器，缺省「默认分组」）；设置里管理员（「选择 ›」+ 单个移除）与商家标签（「未设置」）。保存依次 toast：请输入商家名称 / 请输入商家简介 / 请上传logo，并切回「商家」页签；带 `parentId` 时调 `sellerSpace/{parentId}/add/company` 挂到上下游，否则只新建商家；成功 toast「添加成功」，回传 `saved` 后返回。
 
 ## 五 · 重构调整
 
@@ -277,7 +278,7 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 | 「不选择分组」写入 `catalogs:[{id:undefined}]` | 写 `catalogs: []` |
 | 详情二维码把上下游 id 当互联活动 id 生成活动码 | 先隐藏二维码（A18） |
 | 详情加载时额外请求父级、子级、分组，结果不用；无下拉刷新 | 删除多余请求；开下拉刷新，从表单 / 新增商家返回时刷新；加载失败「上下游不存在或已解散」可重试 |
-| 上下游表单与联盟表单两套同构页（`stream-add` / `union-add`），青色自定义头；管理员 + / − 都是重新选 | 合并 `space-form`（`kind=stream｜union`），青色系统导航栏；管理员「选择」带已选、可单个移除 |
+| 上下游表单与联盟表单两套同构页（`stream-add` / `union-add`），青色自定义头；管理员 + / − 都是重新选 | 合并 `space-form`（`kind=stream｜union`），自定义导航（品牌色）；管理员「选择」带已选、可单个移除 |
 | 表单简介文本框没有标题 | 加「简介 *」标题与「基本信息」卡片标题 |
 | 编辑页「解散此上下游」不确认，直接删除 | 与详情相同的「确认解散此上下游？」确认 |
 | 添加 / 编辑上下游成功没有提示；校验时不切到缺项所在 Tab | toast「保存成功」；缺项切到对应 Tab |

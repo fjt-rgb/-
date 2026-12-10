@@ -86,28 +86,31 @@
 </div>
 <!-- 3 新建 / 编辑标签组 pages/subpackage/tag/tag-group-edit/index -->
 <div class="board" data-s="tag-edit">
-  <div class="screen" data-cap="新建标签组|原生白色导航「新建标签组」；「标签组名称」输入框自动聚焦；「标签」卡：红色 ⊖ + 输入行，「⊕ 添加标签」；底部「完成」">
-    <div class="phone" data-title="新建标签组" data-back>
+  <div class="screen" data-cap="新建标签组|自定义导航（品牌色）「新建标签组」（带类型时「新建客户标签组」等）；白卡「基础信息」：标签组名称 * 左标签右输入、自动聚焦；白卡「标签 *」：红色 ⊖ + 输入行，「⊕ 添加标签」；底部「完成」">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-pages-subpackage-tag-tag-group-edit-index">
-        <div class="page"><div class="label">标签组名称</div><div class="card"><div class="input"><span class="ph">输入名称</span></div></div><div class="label">标签</div><div class="card"><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input"><span class="ph">输入标签内容</span></div></div><div class="row add"><div class="plus">+</div><span>添加标签</span></div></div></div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">新建标签组</div></div></div></div>
+        <div class="ef-body"><div class="ef-card"><div class="ef-title">基础信息</div><div class="ef-row"><span class="ef-k">标签组名称<span class="ef-req">*</span></span><div class="input ef-v"><span class="ef-ph">请输入名称</span></div></div></div><div class="ef-card"><div class="ef-title">标签<span class="ef-req">*</span></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input"><span class="ef-ph">输入标签内容</span></div></div><div class="ef-row tag-row add"><div class="plus">+</div><span>添加标签</span></div></div></div>
         <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b ok">完成</div></div></div>
       </div>
       
     </div>
   </div>
-  <div class="screen" data-cap="编辑标签组|带 catalogId 为编辑（导航标题仍为「新建标签组」）：载入组名与组内标签，点 ⊖ 移除行；底部红字「删除标签组」；完成时按差异增删改，部分失败弹「部分标签未保存」">
-    <div class="phone" data-title="新建标签组" data-back>
+  <div class="screen" data-cap="编辑标签组|带 catalogId 为编辑，导航标题「编辑客户标签组」：载入组名与组内标签，点 ⊖ 移除行；白底红字「删除标签组」；返回键拦截未保存修改；完成时按差异增删改，部分失败弹「部分标签未保存」">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-pages-subpackage-tag-tag-group-edit-index">
-        <div class="page"><div class="label">标签组名称</div><div class="card"><div class="input">会员等级</div></div><div class="label">标签</div><div class="card"><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">普通会员</div></div><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">银卡会员</div></div><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">金卡会员</div></div><div class="row add"><div class="plus">+</div><span>添加标签</span></div></div><div class="del">删除标签组</div></div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">编辑客户标签组</div></div></div></div>
+        <div class="ef-body"><div class="ef-card"><div class="ef-title">基础信息</div><div class="ef-row"><span class="ef-k">标签组名称<span class="ef-req">*</span></span><div class="input ef-v">会员等级</div></div></div><div class="ef-card"><div class="ef-title">标签<span class="ef-req">*</span></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">普通会员</div></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">银卡会员</div></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">金卡会员</div></div><div class="ef-row tag-row add"><div class="plus">+</div><span>添加标签</span></div></div><div class="del">删除标签组</div></div>
         <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b ok">完成</div></div></div>
       </div>
       
     </div>
   </div>
   <div class="screen" data-cap="删除确认|showModal「确认要删除该标签组？/ 删除标签组后，会删除组内的全部标签，请谨慎操作」，「确认删除」红字；成功后返回列表并刷新">
-    <div class="phone" data-title="新建标签组" data-back>
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-pages-subpackage-tag-tag-group-edit-index">
-        <div class="page"><div class="label">标签组名称</div><div class="card"><div class="input">会员等级</div></div><div class="label">标签</div><div class="card"><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">普通会员</div></div><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">银卡会员</div></div><div class="row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">金卡会员</div></div><div class="row add"><div class="plus">+</div><span>添加标签</span></div></div><div class="del">删除标签组</div></div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">编辑客户标签组</div></div></div></div>
+        <div class="ef-body"><div class="ef-card"><div class="ef-title">基础信息</div><div class="ef-row"><span class="ef-k">标签组名称<span class="ef-req">*</span></span><div class="input ef-v">会员等级</div></div></div><div class="ef-card"><div class="ef-title">标签<span class="ef-req">*</span></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">普通会员</div></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">银卡会员</div></div><div class="ef-row tag-row"><div class="minus-hit"><div class="minus"><div class="minus-in"></div></div></div><div class="input flex-1 row-input">金卡会员</div></div><div class="ef-row tag-row add"><div class="plus">+</div><span>添加标签</span></div></div><div class="del">删除标签组</div></div>
         <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b ok">完成</div></div></div>
       </div>
       <div class="wx-mask"></div><div class="wx-modal"><div class="t">确认要删除该标签组？</div><div class="c">删除标签组后，会删除组内的全部标签，请谨慎操作</div><div class="b"><span>取消</span><span class="ok" style="color:#ff4d4f">确认删除</span></div></div>
@@ -144,11 +147,11 @@
 </div>
 <!-- 5 配置标签规则 pages/subpackage/tag/tag-rule/index -->
 <div class="board" data-s="tag-rule">
-  <div class="screen" data-cap="配置标签规则|白卡「基础配置」：线索跟进开关（禁用、开启，「默认开启」）；线索类型 * 默认「企微标签」；选择标签 *「请选择」，点进公共标签选择页；底部「取消 / 创建规则」（已有规则时「保存规则」）">
+  <div class="screen" data-cap="配置标签规则|白卡「基础配置」：线索跟进开关（禁用、开启，「默认开启」）；线索类型 * 默认「企微标签」；选择标签 *「请选择」，点进公共标签选择页；底部「取消 / 保存」">
     <div class="phone" data-title="配置标签规则" data-back>
       <div class="body rpage pg-pages-subpackage-tag-tag-rule-index">
         <div class="card"><div class="title">基础配置</div><div class="sw-row"><div class="flex-1"><div>线索跟进</div><div class="note">默认开启</div></div><div wx="switch" class="wx-switch checked disabled" style="--sw:#13c2c2"></div></div><div wx="picker"><div class="r-form-item"><div class="item"><div class="label">线索类型<span class="req">*</span></div><div class="ctrl"><span class="val">企微标签</span><div class="chev"></div></div></div></div></div><div class="r-form-item"><div class="item"><div class="label">选择标签<span class="req">*</span></div><div class="ctrl"><span class="ph">请选择</span><div class="chev"></div></div></div></div></div>
-        <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建规则</div></div></div>
+        <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
       
     </div>
@@ -157,7 +160,7 @@
     <div class="phone" data-title="配置标签规则" data-back>
       <div class="body rpage pg-pages-subpackage-tag-tag-rule-index">
         <div class="card"><div class="title">基础配置</div><div class="sw-row"><div class="flex-1"><div>线索跟进</div><div class="note">默认开启</div></div><div wx="switch" class="wx-switch checked disabled" style="--sw:#13c2c2"></div></div><div wx="picker"><div class="r-form-item"><div class="item"><div class="label">线索类型<span class="req">*</span></div><div class="ctrl"><span class="val">企微标签</span><div class="chev"></div></div></div></div></div><div class="r-form-item"><div class="item"><div class="label">选择标签<span class="req">*</span></div><div class="ctrl"><span class="val">已选择2个标签</span><div class="chev"></div></div></div></div></div>
-        <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建规则</div></div></div>
+        <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
       <div class="wx-mask"></div><div class="wx-picker"><div class="hd"><span class="x">取消</span><span class="ok">确定</span></div><div class="col"><div></div><div></div><div></div><div class="on">企微标签</div><div>团餐</div><div>招商加盟</div></div></div>
     </div>
@@ -166,7 +169,7 @@
     <div class="phone" data-title="配置标签规则" data-back>
       <div class="body rpage pg-pages-subpackage-tag-tag-rule-index">
         <div class="card"><div class="title">基础配置</div><div class="sw-row"><div class="flex-1"><div>线索跟进</div><div class="note">默认开启</div></div><div wx="switch" class="wx-switch checked disabled" style="--sw:#13c2c2"></div></div><div wx="picker"><div class="r-form-item"><div class="item"><div class="label">线索类型<span class="req">*</span></div><div class="ctrl"><span class="val">企微标签</span><div class="chev"></div></div></div></div></div><div class="r-form-item"><div class="item"><div class="label">选择标签<span class="req">*</span></div><div class="ctrl"><span class="ph">请选择</span><div class="chev"></div></div></div></div></div>
-        <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建规则</div></div></div>
+        <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
       <div class="wx-toast">请选择标签</div>
     </div>

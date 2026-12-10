@@ -190,7 +190,15 @@ const GROUP_ICON = `${IMG}/%E5%86%85%E5%AE%B9%E5%88%86%E7%BB%84.png`;
 const CHANNEL_ICON = `${CDN}/common/%E9%A2%91%E9%81%93f.svg`;
 const DEFAULT_AVATAR = `${CDN}/icon/defaultAvatar.svg`;
 
+/** 列表批量态图标底栏（门店同款，bottom-bar variant=tool items）：编辑标签 / 回收 / 取消编辑 */
+const BATCH_TOOL_ITEMS = [
+  { key: 'tags', text: '编辑标签', icon: '/assets/icons/equalizer.svg' },
+  { key: 'recycle', text: '回收', icon: '/assets/icons/trash.svg' },
+  { key: 'cancel', text: '取消编辑', icon: 'https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png' },
+];
+
 module.exports = {
+  BATCH_TOOL_ITEMS,
   SOURCE_TYPES, SPACE_TYPES, ATTACH_TYPES, SYS_TYPE_MAP, ICONS, DEFAULT_LOGO, DEFAULT_COVER, DEFAULT_BANNER, DEFAULT_AVATAR,
   SYSTEM_PDIDS, PRODUCT_PDIDS, VIDEO_PDIDS, INIT_CHANNELS, GROUP_KINDS, GROUP_ICON, CHANNEL_ICON, IMG, CDN,
   routeForContent, formForType, typeCodeOf, typeNameOf, typeFilterParams, extraGroupsOf, safeParse, coverOf,

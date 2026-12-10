@@ -1191,239 +1191,6 @@
   "at": "2026-12-10T10:28:49.833Z"
  },
  {
-  "page": "compon/list/template-list/index",
-  "title": "类型列表（type-list?mode=manage）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "门店首页「门店类型管理」→ 类型列表",
-    "ok": true,
-    "evidence": "compon/type-list/index state=ready；分组 零售[系统](3) / 电商[系统](6) / 自营(1) / 未分类(1)；GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1"
-   },
-   {
-    "name": "门店类型列表：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "门店类型列表：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 81 字"
-   },
-   {
-    "name": "商品首页「商品类型管理」→ 类型列表",
-    "ok": true,
-    "evidence": "compon/type-list/index state=ready；分组 基本商品[系统](3) / 未分类(2)；GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=0 n=0"
-   },
-   {
-    "name": "商品类型列表：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "商品类型列表：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 47 字"
-   },
-   {
-    "name": "计划首页「计划类型管理」→ 类型列表",
-    "ok": true,
-    "evidence": "compon/type-list/index state=ready；分组 招商[系统](1) / 营销[系统](3) / 店务[系统](3) / 培训[系统](2) / OKR[系统](1) / 营销(2) / 未分类(1)；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1"
-   },
-   {
-    "name": "计划类型列表：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "计划类型列表：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 132 字"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-门店.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-商品.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-计划.png"
-  ],
-  "at": "2026-12-10T10:29:16.075Z"
- },
- {
-  "page": "compon/add/template-preview/index",
-  "title": "类型预览（type-form?mode=view）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "预置类型 → 预览页渲染",
-    "ok": true,
-    "evidence": "title=实体店铺 canEdit=false 控件 0"
-   },
-   {
-    "name": "预置类型 canEdit=false",
-    "ok": true,
-    "evidence": "canEdit=false"
-   },
-   {
-    "name": "预置类型预览：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "预置类型预览：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 27 字"
-   },
-   {
-    "name": "预置：规则页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "服务端类型 → 预览页渲染",
-    "ok": true,
-    "evidence": "title=自营门店 canEdit=true 控件 1"
-   },
-   {
-    "name": "服务端类型 canEdit=true",
-    "ok": true,
-    "evidence": "canEdit=true"
-   },
-   {
-    "name": "服务端类型预览：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "服务端类型预览：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 43 字"
-   },
-   {
-    "name": "服务端：规则页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "「···」菜单只含删除（未执行）",
-    "ok": true,
-    "evidence": "[{\"k\":\"sheet\",\"items\":[\"删除\"],\"t\":1796898596218}]"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-预置.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-预置-rule.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-服务端.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-服务端-rule.png"
-  ],
-  "at": "2026-12-10T10:29:40.384Z"
- },
- {
-  "page": "compon/add/template-tool/index",
-  "title": "类型编辑（type-form?mode=edit，只看不存）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "预览「编辑」→ 编辑态",
-    "ok": true,
-    "evidence": "title=自营门店；分类 自营/未分类 idx=0；控件 1"
-   },
-   {
-    "name": "类型编辑：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "类型编辑：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 139 字"
-   },
-   {
-    "name": "图标库弹层",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "新增控件：弹控件库或提示先命名",
-    "ok": true,
-    "evidence": "ctrlPop=true []"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-edit.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-edit-icons.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-edit-ctrls.png"
-  ],
-  "at": "2026-12-10T10:29:59.755Z"
- },
- {
-  "page": "compon/list/catalog-list/index",
-  "title": "分类列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "类型列表「新增分类」→ 分类列表（预置在前只读）",
-    "ok": true,
-    "evidence": "预置 2，自建 1 total=1"
-   },
-   {
-    "name": "分类列表：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "分类列表：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 30 字"
-   },
-   {
-    "name": "下拉刷新 / 触底只读",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/contents/66ab7b77e3442165c8776e8d 200; GET /sc/v1/sellers/{sid}/contents/66ab7b77e3442165c8776e8d 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/catalog-list.png"
-  ],
-  "at": "2026-12-10T10:30:16.236Z"
- },
- {
-  "page": "compon/list/select-type-list/index",
-  "title": "选择类型（type-list?mode=pick）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "选择类型宫格",
-    "ok": true,
-    "evidence": "入口=门店首页 onCreate；零售(3) / 电商(6) / 自营(1) / 未分类(1)"
-   },
-   {
-    "name": "选择类型：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "选择类型：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 93 字"
-   },
-   {
-    "name": "点类型 → 调用方创建页（带 type）或提示未配置路径",
-    "ok": true,
-    "evidence": "subpages/shop/shop-edit/index {\"from\":\"index\",\"type\":\"RESTAURANT\"} []"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-pick.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-pick-next.png"
-  ],
-  "at": "2026-12-10T10:30:50.196Z"
- },
- {
   "page": "main/index/index",
   "title": "启动页（并入壳页 page-tabBar）",
   "level": "V3",
@@ -1839,5 +1606,220 @@
    "/tmp/verify/r1/customer-seg-FACILITATOR.png"
   ],
   "at": "2026-12-10T16:55:08.878Z"
+ },
+ {
+  "page": "compon/list/template-list/index",
+  "title": "类型列表（type-list?mode=manage）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "门店首页「门店类型管理」→ 类型列表",
+    "ok": true,
+    "evidence": "compon/type-list/index state=ready；分组 零售[系统](3) / 电商[系统](6) / 自营(1) / 未分类(1)；GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1"
+   },
+   {
+    "name": "门店类型列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "门店类型列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 81 字"
+   },
+   {
+    "name": "商品首页「商品类型管理」→ 类型列表",
+    "ok": true,
+    "evidence": "compon/type-list/index state=ready；分组 基本商品[系统](3) / 未分类(2)；GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=0 n=0"
+   },
+   {
+    "name": "商品类型列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "商品类型列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字"
+   },
+   {
+    "name": "计划首页「计划类型管理」→ 类型列表",
+    "ok": true,
+    "evidence": "compon/type-list/index state=ready；分组 招商[系统](1) / 营销[系统](3) / 店务[系统](3) / 培训[系统](2) / OKR[系统](1) / 营销(2) / 未分类(1)；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1"
+   },
+   {
+    "name": "计划类型列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "计划类型列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 132 字"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:22:24.665Z"
+ },
+ {
+  "page": "compon/add/template-preview/index",
+  "title": "类型预览（type-form?mode=view）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "预置类型 → 预览页渲染",
+    "ok": true,
+    "evidence": "title=实体店铺 canEdit=false 控件 0"
+   },
+   {
+    "name": "预置类型 canEdit=false",
+    "ok": true,
+    "evidence": "canEdit=false"
+   },
+   {
+    "name": "预置类型预览：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "预置类型预览：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 27 字"
+   },
+   {
+    "name": "预置：规则页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "服务端类型 → 预览页渲染",
+    "ok": true,
+    "evidence": "title=自营门店 canEdit=true 控件 1"
+   },
+   {
+    "name": "服务端类型 canEdit=true",
+    "ok": true,
+    "evidence": "canEdit=true"
+   },
+   {
+    "name": "服务端类型预览：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "服务端类型预览：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 43 字"
+   },
+   {
+    "name": "服务端：规则页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "「···」菜单只含删除（未执行）",
+    "ok": true,
+    "evidence": "[{\"k\":\"sheet\",\"items\":[\"删除\"],\"t\":1796926972922}]"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:22:37.039Z"
+ },
+ {
+  "page": "compon/add/template-tool/index",
+  "title": "类型编辑（type-form?mode=edit，只看不存）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "预览「编辑」→ 编辑态",
+    "ok": true,
+    "evidence": "title=自营门店；分类 自营/未分类 idx=0；控件 1"
+   },
+   {
+    "name": "类型编辑：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "类型编辑：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 139 字"
+   },
+   {
+    "name": "图标库弹层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "新增控件：弹控件库或提示先命名",
+    "ok": true,
+    "evidence": "ctrlPop=true []"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:22:56.472Z"
+ },
+ {
+  "page": "compon/list/catalog-list/index",
+  "title": "分类列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "类型列表「新增分类」→ 分类列表（预置在前只读）",
+    "ok": true,
+    "evidence": "预置 2，自建 1 total=1"
+   },
+   {
+    "name": "分类列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分类列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 30 字"
+   },
+   {
+    "name": "下拉刷新 / 触底只读",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/contents/66ab7b77e3442165c8776e8d 200; GET /sc/v1/sellers/{sid}/contents/66ab7b77e3442165c8776e8d 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:23:13.001Z"
+ },
+ {
+  "page": "compon/list/select-type-list/index",
+  "title": "选择类型（type-list?mode=pick）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "选择类型宫格",
+    "ok": true,
+    "evidence": "入口=门店首页 onCreate；零售(3) / 电商(6) / 自营(1) / 未分类(1)"
+   },
+   {
+    "name": "选择类型：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "选择类型：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 93 字"
+   },
+   {
+    "name": "点类型 → 调用方创建页（带 type）或提示未配置路径",
+    "ok": true,
+    "evidence": "subpages/shop/shop-edit/index {\"from\":\"index\",\"type\":\"RESTAURANT\"} []"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:23:46.482Z"
  }
 ]

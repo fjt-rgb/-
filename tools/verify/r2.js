@@ -80,6 +80,8 @@ sc('customer-list', 'subpages/customer/customer-list/index', '客户列表（管
   await t.act('排序：同项再点切升降', () => t.ccall(L, 'toggleSort', 'createdTime'), { ok: async ({ reqs }) => reqs.some((r) => /createdTime,asc/.test(r.data)) });
   await t.act('搜索姓名', () => t.ccall(L, 'onSearch', { detail: { value: '测' } }), { ok: async ({ reqs }) => reqs.some((r) => /realNameLike/.test(r.data)) });
   await t.ccall(L, 'onSearch', { detail: { value: '' } }); await t.idle();
+  // G8：清除筛选复位全部条件
+  await t.act('清除筛选', () => t.ccall(L, 'onClear'), { ok: async () => { const x = await t.data(L); return !x.nameLike && !x.memberType && x.addWay === '' && !x.tags.length; } });
   await t.bottom();
   await t.act('批量模式全选', async () => { await t.ccall(L, 'onSelectMode'); await t.ccall(L, 'onCheckAll'); }, { ok: async () => (await t.data(L)).checkedCount > 0 });
   t.note('标签下拉 / 批量编辑标签', '批量编辑标签写操作 V5；聊天按钮真机核');
@@ -101,8 +103,9 @@ sc('clientele', 'subpages/customer/clientele/index', '群聊列表', async (t) =
     await t.act('分组宫格筛选', () => t.call('onCatalog', { detail: { item: d.catalogs[0] } }), { ok: async ({ reqs }) => reqs.some((r) => /catalogId/.test(r.data)) });
     await t.call('onCatalog', { detail: { item: null } }); await t.idle();
   }
-  await t.act('搜索', () => t.call('onKwConfirm', { detail: { value: '群' } }), { ok: async ({ reqs }) => reqs.some((r) => /nameLike/.test(r.data)) });
-  await t.call('onKwClear'); await t.idle();
+  // G11：search-bar variant=filter → onSearch；G8：清除筛选
+  await t.act('搜索', () => t.call('onSearch', { detail: { value: '群' } }), { ok: async ({ reqs }) => reqs.some((r) => /nameLike/.test(r.data)) });
+  await t.act('清除筛选', () => t.call('onClear'), { ok: async () => { const x = await t.data(); return !x.nameLike && !x.catalogId; } });
   await t.answerSheet(0);
   await t.act('排序切换升序', () => t.call('onSort'), { ok: async ({ reqs }) => reqs.some((r) => /createdTime,asc/.test(r.data)) });
   await t.bottom();

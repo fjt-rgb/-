@@ -1,4 +1,6 @@
-<tabs items="{{tabs}}" current="{{current}}" sticky bind:change="onTab" />
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back bind:height="onNavH" />
+<tabs items="{{tabs}}" current="{{current}}" sticky top="{{navH}}" bind:change="onTab" />
 <view class="wrap">
   <!-- 基本信息 -->
   <view hidden="{{current !== 0}}">
@@ -73,7 +75,7 @@
 <view class="ph {{form.balance === prepaidId ? 'big' : ''}}"></view>
 <view class="foot">
   <block wx:if="{{form.balance === prepaidId}}">
-    <view hover-class="hover" class="agree" bindtap="toggleAgree"><view class="ck {{agree ? 'on' : ''}}"></view>点击创建即代表阅读同意<text class="t-primary" catchtap="showNotice">《任务发布须知》</text></view>
+    <view hover-class="hover" class="agree" bindtap="toggleAgree"><view class="ck {{agree ? 'on' : ''}}"></view>点击保存即代表阅读同意<text class="t-primary" catchtap="showNotice">《任务发布须知》</text></view>
     <view class="pay">
       <view>预付款 <text class="t-sub bold">¥{{total}}</text></view>
       <view hover-class="hover" class="t-primary" bindtap="toggleDetail">{{detailOpen ? '收起明细' : '展开明细'}}</view>
@@ -85,7 +87,7 @@
       <view class="d-tip">*自报价模式下，会以最大自报价金额来进行预支付结算，任务结束后可进行退款</view>
     </view>
   </block>
-  <view hover-class="hover" class="btn block {{saving ? 'dis' : ''}}" bindtap="onSubmit">{{saving ? '提交中…' : (isEdit ? '保存' : '创建')}}</view>
+  <view hover-class="hover" class="btn block {{saving ? 'dis' : ''}}" bindtap="onSubmit">{{saving ? '提交中…' : '保存'}}</view>
 </view>
 <popup show="{{shareShow}}" title="分享权限" round bind:close="closeShare">
   <view hover-class="hover" wx:for="{{shareOptions}}" wx:key="value" class="opt" data-v="{{item.value}}" bindtap="onShareTmp">

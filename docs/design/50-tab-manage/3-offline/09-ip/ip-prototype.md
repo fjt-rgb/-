@@ -69,7 +69,7 @@ sources: [miniprogram/subpages/ip/index.js, miniprogram/subpages/ip/index.wxml, 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
 | **分组格子** | `filter-grid`：筛选类型「分组」，3 列，超 2 行折叠；点中高亮，再点取消 | `catalogs(type=TABLE)` |
-| **搜索卡** | `search-bar`「请输入名称」+ 排序图标（动作单「按添加时间排序（降序 ↓ / 升序 ↑）」）；筛选行左「现有门店号 N个」，右「不限门店」/ 所选门店名（`shopId` 进入时隐藏） | `keyword`、`sort=createdTime,desc｜asc` |
+| **搜索卡** | `search-bar variant=filter`（灰底条 + 白色输入框，同旧版 Filter）「请输入名称」+ 排序图标（动作单「按添加时间排序（降序 ↓ / 升序 ↑）」）；筛选行左「现有门店号 N个」，右「不限门店」/ 所选门店名（`shopId` 进入时隐藏） | `keyword`、`sort=createdTime,desc｜asc` |
 | **卡片** | 圆形码图；「名称（contact_id）」+「正常 / 关闭」；门店：（无则「未绑定门店」）；客服：（无则「-」）；标签；「code：… 复制」+ 日期 `YYYY/MM/DD`；「...」·「开启 / 关闭加好友」·「编辑」（仅门店号） | `places`，码图取 `preQrCode` |
 | **底栏** | `bottom-bar variant=tool`：⊕ 新增门店号 · 批量操作（仅门店号） | — |
 
@@ -96,9 +96,9 @@ sources: [miniprogram/subpages/ip/index.js, miniprogram/subpages/ip/index.wxml, 
 
 | 状态 | 表现 |
 |---|---|
-| 加载 | 首屏 3 张骨架卡；失败 Empty「加载失败，请稍后重试」+「重新加载」；触底续拉，末尾「没有更多了」 |
+| 加载 | 首屏 3 张骨架卡；失败 Empty「加载失败」+「重新加载」；触底续拉，末尾「没有更多了」 |
 | 渠道码列表（`code=qrCode`） | 标题「渠道码列表」；无分组格子、卡片无「编辑」、无底栏，其余同门店号 |
-| 空 | 有筛选时 Empty「没有符合条件的门店号」+「清除筛选」；无筛选时「暂无门店号」 |
+| 空 | 有筛选时 Empty「没有符合条件的门店号」+「清除筛选」；无筛选时「还没有门店号」+「创建门店号」（渠道码列表为「还没有渠道码」；批量态不带按钮） |
 
 ## 四 · 门店号详情 · `ip-detail?id=&code=`
 

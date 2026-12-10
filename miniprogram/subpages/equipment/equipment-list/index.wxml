@@ -3,7 +3,7 @@
   <filter-grid class="fg" items="{{groupItems}}" value="{{groupId}}" bind:change="onGroup" />
 
   <view class="box">
-    <search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
+    <search-bar variant="filter" placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
     <view class="pickers">
       <picker class="pk" range="{{types}}" range-key="name" value="{{typeIdx}}" bindchange="onType">
         <view class="pk-in"><text class="ellipsis">{{types[typeIdx].name}}</text><view class="down"></view></view>
@@ -44,9 +44,9 @@
     <view wx:if="{{loading && !cards.length}}">
       <view wx:for="{{2}}" wx:key="*this" class="sk"></view>
     </view>
-    <empty wx:elif="{{error && !cards.length}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="reload" />
+    <empty wx:elif="{{error && !cards.length}}" type="error" text="加载失败" action="重新加载" bind:action="reload" />
     <empty wx:elif="{{empty && hasFilter}}" text="没有符合条件的设备" action="清除筛选" bind:action="onClear" />
-    <empty wx:elif="{{empty}}" text="暂无设备" action="新增设备" bind:action="onAdd" />
+    <empty wx:elif="{{empty}}" text="还没有设备" action="创建设备" bind:action="onAdd" />
     <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
     <view wx:elif="{{loading}}" class="load-more">加载中…</view>
   </view>

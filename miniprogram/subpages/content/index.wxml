@@ -1,5 +1,8 @@
-<portal-head nav-title="素材" color="#ff7007" show-info="{{current !== 3}}" title="{{tabs[current].title}}" desc="{{tabs[current].desc}}" icon="{{tabs[current].icon}}"
-  create-text="{{tabs[current].create}}" create-icon="{{tabs[current].selectedImage}}" bind:create="onCreate">
+<!-- 素材首页（G7 对齐门店首页）：info-shell 橙色头卡 + 白卡「创建一个X ›」+ 底部图标 Tab（内容库 / 素材 / 频道 / 管理）；卡片内容不变 -->
+<info-shell title="素材" tabs="{{shellTabs}}" current="{{current}}" hero="{{current !== 3}}"
+  hero-icon="{{tabs[current].icon}}" hero-title="{{tabs[current].title}}" hero-desc="{{tabs[current].desc}}"
+  create-text="{{current !== 3 ? tabs[current].createX : ''}}" create-icon="{{tabs[current].selectedImage}}"
+  bind:tab="onTab" bind:create="onCreate">
 
   <!-- 内容库 -->
   <block wx:if="{{current === 0}}">
@@ -99,6 +102,4 @@
       <view class="chev"></view>
     </view>
   </view>
-</portal-head>
-
-<portal-tabbar items="{{tabs}}" current="{{current}}" bind:change="onTab" />
+</info-shell>

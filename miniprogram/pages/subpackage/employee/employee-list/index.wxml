@@ -1,4 +1,6 @@
-<search-bar placeholder="请输入查询" value="{{nameLike}}" bind:search="onSearch" />
+<!-- 选择员工（G5 对齐门店选择页）：nav-header 青色头；行首勾选；底栏「取消 / 确定（N）」 -->
+<nav-header title="选择员工" theme="brand" back />
+<search-bar variant="filter" placeholder="请输入查询" value="{{nameLike}}" bind:search="onSearch" />
 <block wx:if="{{init.length}}">
   <view class="cat">当前员工</view>
   <view wx:for="{{init}}" wx:key="nickName" class="row" hover-class="hover" data-nick="{{item.nickName}}" bindtap="onToggle">
@@ -20,4 +22,4 @@
 <empty wx:if="{{empty}}" text="{{nameLike ? '没有找到相关员工' : '暂无员工'}}" />
 <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
 <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
-<bottom-bar confirm-text="确定{{checkedCount ? '(' + checkedCount + ')' : ''}}" cancel-text="取消" bind:confirm="onOk" bind:cancel="onCancel" />
+<bottom-bar confirm-text="确定{{checkedCount ? '（' + checkedCount + '）' : ''}}" cancel-text="取消" bind:confirm="onOk" bind:cancel="onCancel" />

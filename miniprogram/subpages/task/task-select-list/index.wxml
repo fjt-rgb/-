@@ -1,4 +1,4 @@
-<!-- 复刻原版：主色自定义头「选择计划 / 选择任务」+ AtSearchBar（未聚焦时「搜索」居中） -->
+<!-- 主色自定义头「选择计划 / 选择任务」+ AtSearchBar（未聚焦时「搜索」居中） -->
 <nav-header theme="brand" back title="选择{{kindName}}" />
 <view class="sb">
   <view class="sb-box">
@@ -8,15 +8,13 @@
     <view wx:if="{{kw}}" class="sb-clear" hover-class="hv-op" bindtap="onClear">×</view>
   </view>
 </view>
+<!-- G5 对齐门店选择页：卡片行首勾选（原行内「加X / 已添加」即点即写），底栏「取消 / 确定（N）」一次回传 -->
 <block wx:for="{{list}}" wx:key="id">
-  <task-card wx:if="{{type === 'TASK'}}" item="{{item}}" mode="brief">
-    <view slot="action" class="act {{selectedMap[item.id] ? 'added' : ''}}" data-i="{{index}}" catchtap="onAct">{{selectedMap[item.id] ? '已添加' : '加任务'}}</view>
-  </task-card>
-  <plan-card wx:else item="{{item}}" mode="brief">
-    <view slot="action" class="act {{selectedMap[item.id] ? 'added' : ''}}" data-i="{{index}}" catchtap="onAct">{{selectedMap[item.id] ? '已添加' : '加计划'}}</view>
-  </plan-card>
+  <task-card wx:if="{{type === 'TASK'}}" item="{{item}}" mode="brief" checkable checked="{{selectedMap[item.id]}}" bind:check="onCheck" />
+  <plan-card wx:else item="{{item}}" mode="brief" checkable checked="{{selectedMap[item.id]}}" bind:check="onCheck" />
 </block>
 <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
 <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
 <empty wx:elif="{{empty}}" />
 <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>
+<bottom-bar cancel-text="取消" confirm-text="确定（{{count}}）" bind:cancel="onCancel" bind:confirm="onOk" />

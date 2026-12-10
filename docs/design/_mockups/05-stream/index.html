@@ -476,7 +476,7 @@
       <div class="wx-modal"><div class="t">确认解散此上下游？</div><div class="c">解散后相应上下游将会永久失效</div><div class="b"><span>取消</span><span class="ok" style="color:#ff3c32">确认解散</span></div></div>
     </div>
   </div>
-  <div class="screen" data-cap="无数据|分组格照常；卡片内「现有上下游0个」，下方公共空状态「暂无上下游」；加载失败时为「加载失败，请稍后重试 · 重新加载」；底栏照常">
+  <div class="screen" data-cap="无数据|分组格照常；卡片内「现有上下游0个」，下方公共空状态「还没有上下游 · 新增上下游」；有搜索 / 分组 / 类型 / 标签筛选时为「没有符合条件的上下游 · 清除筛选」；加载失败为「加载失败 · 重新加载」；底栏照常">
     <div class="phone" data-title="上下游列表" data-back>
       <div class="body rpage pg-subpages-stream-stream-list-index">
         <div class="page">
@@ -486,7 +486,7 @@
             <div class="pickers"><div wx="picker" class="pk"><div class="pk-in"><span class="ellipsis">全部类型</span><div class="down"></div></div></div><div class="pk"><div class="pk-in"><span class="ellipsis">不限标签</span><div class="down"></div></div></div></div>
             <div class="count">现有上下游0个</div>
           </div>
-        </div><div class="list"></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无上下游</div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
+        </div><div class="list"></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">还没有上下游</div><div class="action">新增上下游</div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
     </div>
   </div>
@@ -567,12 +567,12 @@
     </div>
   </div>
 </div>
-<!-- 5 上下游表单 subpages/stream/space-form（原生青色导航「添加上下游 / 编辑上下游」） -->
+<!-- 5 上下游表单 subpages/stream/space-form（nav-header 品牌色「添加上下游 / 编辑上下游」） -->
 <div class="board" data-s="form">
-  <div class="screen" data-cap="添加上下游 · 基本信息|原生青色头「添加上下游」；页签「基本信息 / 设置」（吸顶）；上下游名称*、所属分组（缺省「未分组」，进选择分组页）、期望参与人数*、简介*（文本框）、封面*；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加上下游" data-back>
+  <div class="screen" data-cap="添加上下游 · 基本信息|自定义导航（品牌色）「添加上下游」；页签「基本信息 / 设置」（吸顶在导航下）；上下游名称*、所属分组（缺省「未分组」，进选择分组页）、期望参与人数*、简介*（文本框）、封面*；底部「取消 / 保存」">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-space-form-index">
-        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加上下游</div></div></div></div><div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:calc(var(--status-h) + var(--cnav-h))"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
 <div class="row"><div class="label">上下游名称<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
 <div class="row"><div class="label">所属分组</div><div class="val ph">未分组</div><div class="chev"></div></div>
 <div class="row"><div class="label">期望参与人数<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
@@ -583,9 +583,9 @@
     </div>
   </div>
   <div class="screen" data-cap="添加上下游 · 设置|管理员*：右上「选择」打开企微选人，已选成员成 chips，「×」移除；上下游标签未选时写「未设置」，进公共标签选择页">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加上下游" data-back>
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-space-form-index">
-        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加上下游</div></div></div></div><div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:calc(var(--status-h) + var(--cnav-h))"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
 <div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>林晓</span><span class="x">×</span></div></div></div>
 <div class="row"><div class="label">上下游标签</div><div class="val tags"><span class="ph">未设置</span></div><div class="chev"></div></div>
 </div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
@@ -593,9 +593,9 @@
     </div>
   </div>
   <div class="screen" data-cap="编辑上下游 · 设置|从列表「编辑」或详情「···›编辑」进入，标题「编辑上下游」，回填原值；设置页底部多一个红色「解散此上下游」，先弹「确认解散此上下游？」再删除">
-    <div class="phone" data-head="brand" data-fg="white" data-title="编辑上下游" data-back>
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-space-form-index">
-        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">编辑上下游</div></div></div></div><div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:calc(var(--status-h) + var(--cnav-h))"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
 <div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>林晓</span><span class="x">×</span></div><div class="staff"><span>周敏</span><span class="x">×</span></div></div></div>
 <div class="row"><div class="label">上下游标签</div><div class="val tags"><span class="tag">华东</span><span class="tag">重点加盟</span></div><div class="chev"></div></div>
 <div class="danger">解散此上下游</div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
@@ -603,9 +603,9 @@
     </div>
   </div>
   <div class="screen" data-cap="提交校验|按 名称 → 期望人数（正整数）→ 简介 → 封面 → 管理员 的顺序 toast，并自动切到出错字段所在页签；保存成功 toast「保存成功」，从中枢创建时转到上下游列表，其它来源返回上一页">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加上下游" data-back>
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-space-form-index">
-        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加上下游</div></div></div></div><div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:calc(var(--status-h) + var(--cnav-h))"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
 <div class="row"><div class="label">上下游名称<span class="req">*</span></div><div class="input val">鲜果时光华东加盟</div></div>
 <div class="row"><div class="label">所属分组</div><div class="val">华东区域</div><div class="chev"></div></div>
 <div class="row"><div class="label">期望参与人数<span class="req">*</span></div><div class="input val">20</div></div>
@@ -617,26 +617,26 @@
     </div>
   </div>
 </div>
-<!-- 6 选择页 subpages/stream/picker（kind=streamGroup / stream / seller，原生白色头） -->
+<!-- 6 选择页 subpages/stream/picker（kind=streamGroup / stream / seller，nav-header 品牌色） -->
 <div class="board" data-s="picker">
-  <div class="screen" data-cap="选择分组（picker?kind=streamGroup）|原生白色头「选择分组」；白卡分组行，当前分组右侧打勾，末行灰字「不选择分组」；单选，点行即回传并返回；底栏「确定」；没有分组时显示「还没有分组」">
-    <div class="phone" data-title="选择分组" data-back>
+  <div class="screen" data-cap="选择分组（picker?kind=streamGroup）|自定义导航（品牌色）「选择分组」；白卡分组行，当前分组右侧打勾，末行灰字「不选择分组」；单选，点行即回传并返回；底栏「取消 / 确定」；没有分组时显示「还没有分组」">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-picker-index">
-        <div class="groups"><div class="g-row"><span class="flex-1">华东区域</span><span class="tick">✓</span></div><div class="g-row"><span class="flex-1">华南区域</span></div><div class="g-row"><span class="flex-1">重点客户</span></div><div class="g-row"><span class="flex-1">经销商</span></div><div class="g-row muted">不选择分组</div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">确定</div></div></div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">选择分组</div></div></div></div><div class="groups"><div class="g-row"><span class="flex-1">华东区域</span><span class="tick">✓</span></div><div class="g-row"><span class="flex-1">华南区域</span></div><div class="g-row"><span class="flex-1">重点客户</span></div><div class="g-row"><span class="flex-1">经销商</span></div><div class="g-row muted">不选择分组</div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">确定</div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="选择上下游（picker?kind=stream）|原生白色头「选择上下游」；吸顶搜索栏；上下游卡左侧勾选圈，多选；底栏「确定（N）」一次回传新增 / 移除">
-    <div class="phone" data-title="选择上下游" data-back>
+  <div class="screen" data-cap="选择上下游（picker?kind=stream）|自定义导航（品牌色）「选择上下游」；搜索栏；上下游卡左侧勾选圈，多选；底栏「取消 / 确定（N）」一次回传新增 / 移除">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-picker-index">
-        <div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="list"><div class="r-stream-card"><div class="card"><div class="main"><div class="ck on">✓</div><img class="cover" src="img/cover-1.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div><div class="des ellipsis">华东区域加盟门店的统一管理</div><div class="meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><div class="ck on">✓</div><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div><div class="des ellipsis">产地果园与仓配伙伴</div><div class="meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><div class="ck"></div><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光冷链配送</span><span class="badge">冷链物流</span></div><div class="des ellipsis">城市仓到门店的冷链配送</div><div class="meta"><div class="creator">创建人：<span>陈思远</span></div><span>2026-11-28 09:15</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">确定（2）</div></div></div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">选择上下游</div></div></div></div><div class="r-search-bar"><div class="wrap "><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="list"><div class="r-stream-card"><div class="card"><div class="main"><div class="ck on">✓</div><img class="cover" src="img/cover-1.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div><div class="des ellipsis">华东区域加盟门店的统一管理</div><div class="meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><div class="ck on">✓</div><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div><div class="des ellipsis">产地果园与仓配伙伴</div><div class="meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><div class="ck"></div><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光冷链配送</span><span class="badge">冷链物流</span></div><div class="des ellipsis">城市仓到门店的冷链配送</div><div class="meta"><div class="creator">创建人：<span>陈思远</span></div><span>2026-11-28 09:15</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">确定（2）</div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="选择商家（picker?kind=seller）|标题「选择商家」；商家卡带勾选圈与统计（服务商显示伙伴数 / 客户数）；上下游详情「选择已有商家」进入，已在下游的预先勾上，取消勾选即移除；底栏「确定（N）」">
-    <div class="phone" data-title="选择商家" data-back>
+  <div class="screen" data-cap="选择商家（picker?kind=seller）|标题「选择商家」；商家卡带勾选圈与统计（服务商显示伙伴数 / 客户数）；上下游详情「选择已有商家」进入，已在下游的预先勾上，取消勾选即移除；底栏「取消 / 确定（N）」">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-picker-index">
-        <div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="list"><div class="r-seller-card"><div class="card"><div class="ck on">✓</div><img class="logo" src="img/logo-1.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光南山加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">南山区科技园加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>2</span></div><div class="stat">7日新增：<span>9</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>128</span></div><div class="stat full">添加时间：<span>2026-12-08 14:20:05</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><div class="ck"></div><img class="logo" src="img/logo-2.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光福田加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">福田区会展中心加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>0</span></div><div class="stat">7日新增：<span>5</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>96</span></div><div class="stat full">添加时间：<span>2026-12-02 11:02:40</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><div class="ck"></div><img class="logo" src="img/logo-3.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">果链冷链服务</span><span class="badge fac">服务商</span></div><div class="desc ellipsis">果链冷链服务</div><div class="stats"><div class="stat">伙伴数：<span>4</span></div><div class="stat">客户数：<span>12</span></div><div class="stat full">添加时间：<span>2026-11-26 09:30:12</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">确定（1）</div></div></div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">选择商家</div></div></div></div><div class="r-search-bar"><div class="wrap "><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="list"><div class="r-seller-card"><div class="card"><div class="ck on">✓</div><img class="logo" src="img/logo-1.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光南山加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">南山区科技园加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>2</span></div><div class="stat">7日新增：<span>9</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>128</span></div><div class="stat full">添加时间：<span>2026-12-08 14:20:05</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><div class="ck"></div><img class="logo" src="img/logo-2.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光福田加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">福田区会展中心加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>0</span></div><div class="stat">7日新增：<span>5</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>96</span></div><div class="stat full">添加时间：<span>2026-12-02 11:02:40</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><div class="ck"></div><img class="logo" src="img/logo-3.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">果链冷链服务</span><span class="badge fac">服务商</span></div><div class="desc ellipsis">果链冷链服务</div><div class="stats"><div class="stat">伙伴数：<span>4</span></div><div class="stat">客户数：<span>12</span></div><div class="stat full">添加时间：<span>2026-11-26 09:30:12</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">确定（1）</div></div></div>
       </div>
     </div>
   </div>
@@ -729,10 +729,10 @@
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="添加商家 · 商家（pos-add）|上下游详情「下游管理 +›新增商家」进入；原生青色头「添加商家」；页签「商家 / 设置」；商家名称*、上游（只读）、商家简介*、logo*、商家分组（系统选择器，缺省「默认分组」）；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加商家" data-back>
+  <div class="screen" data-cap="添加商家 · 商家（pos-add）|上下游详情「下游管理 +›新增商家」进入；自定义导航（品牌色）「添加商家」；页签「商家 / 设置」（吸顶在导航下）；商家名称*、上游（只读）、商家简介*、logo*、商家分组（系统选择器，缺省「默认分组」）；底部「取消 / 保存」">
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-pos-add-index">
-        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">商家</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加商家</div></div></div></div><div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:calc(var(--status-h) + var(--cnav-h))"><div class="row"><div class="tab on">商家</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
 <div class="row"><div class="label">商家名称<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
 <div class="row"><div class="label">上游</div><div class="val">鲜果时光华东加盟</div></div>
 <div class="row col"><div class="label">商家简介<span class="req">*</span></div><div class="ta"><span class="ph">请填写商家简介</span></div></div>
@@ -743,9 +743,9 @@
     </div>
   </div>
   <div class="screen" data-cap="添加商家 · 设置 / 提交|管理员（企微选人，非必填）+ 商家标签（未设置）；校验依次 toast「请输入商家名称 / 请输入商家简介 / 请上传logo」并切回「商家」页签；成功 toast「添加成功」后返回">
-    <div class="phone" data-head="brand" data-fg="white" data-title="添加商家" data-back>
+    <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-stream-pos-add-index">
-        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">商家</div><div class="tab on">设置</div></div></div></div><div class="card">
+        <div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">添加商家</div></div></div></div><div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:calc(var(--status-h) + var(--cnav-h))"><div class="row"><div class="tab">商家</div><div class="tab on">设置</div></div></div></div><div class="card">
 <div class="row col"><div class="label-row"><div class="label">管理员</div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><span class="ph">未选择</span></div></div>
 <div class="row"><div class="label">商家标签</div><div class="val tags"><span class="ph">未设置</span></div><div class="chev"></div></div>
 </div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>

@@ -1,38 +1,19 @@
-/* 复刻原 equipment-info：青色头（名称 46rpx 粗、设备码描边按钮）、状态卡右侧绿色「正常」、动态 / 标签 / 巡检统计卡、底部「填写巡检」 */
-page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
-.head { position: relative; height: 244rpx; padding: 24rpx 32rpx; background: #13c2c2; color: #fff; }
-.name { font-size: 46rpx; font-weight: 700; padding-right: 180rpx; }
-.note { display: inline-flex; align-items: center; margin-top: 14rpx; font-size: 26rpx; opacity: .85; }
-.qr { position: absolute; right: 24rpx; top: 24rpx; display: flex; align-items: center; padding: 12rpx; border: 1px solid #fff; border-radius: 6rpx; font-size: 26rpx; font-weight: 700; }
-.qr-ic { width: 30rpx; height: 30rpx; margin-right: 8rpx; }
-.dots { position: absolute; right: 32rpx; top: 110rpx; font-size: 40rpx; font-weight: 700; line-height: 1; letter-spacing: 2rpx; }
-.body { position: relative; z-index: 2; padding: 0 24rpx; margin-top: -48rpx; }
-.status { display: flex; align-items: center; justify-content: space-between; height: 100rpx; padding: 0 24rpx; margin-bottom: 24rpx; background: #fff; border-radius: 12rpx; font-size: 30rpx; color: #333; }
+/* 设备详情（G3 对齐门店详情）：info-shell 头卡 + 全局 .ocard；状态徽标绿「正常」/ 红「异常」、动态、实底青标签、巡检统计 */
 .pn { color: #26bf4c; background: #e9f8ed; padding: 4rpx 12rpx; border-radius: 6rpx; font-weight: bold; }
 .pe { color: #ff3c32; background: #ffeceb; padding: 4rpx 12rpx; border-radius: 6rpx; font-weight: bold; }
 .none { color: #999; }
-.box { margin-bottom: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
-.box-h { display: flex; align-items: center; justify-content: space-between; font-size: 26rpx; color: #333; }
-.box-h.line { padding-bottom: 24rpx; border-bottom: 1rpx solid #f5f6f7; }
-.box-h .m { display: flex; align-items: center; color: #999; }
-.t3 { color: #999; font-weight: 700; }
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin-left: 8rpx; }
-.chev.w { border-color: #fff; }
-.ev { padding-top: 24rpx; }
+.ev { padding-top: 0; }
 .ev-t { font-size: 32rpx; font-weight: bold; color: #26bf4c; }
 .ev-t.bad { color: #ff3c32; }
 .ev-n { display: flex; align-items: center; margin-top: 6rpx; font-size: 24rpx; color: #333; }
 .ev-n text { margin-right: 24rpx; }
-.ev-e { padding: 24rpx 0 0; text-align: center; font-size: 26rpx; color: #999; }
-.ev-e.big { padding: 48rpx 0 24rpx; font-size: 30rpx; }
-.tags { display: flex; flex-wrap: wrap; padding-top: 12rpx; }
+.tag-box { display: flex; flex-wrap: wrap; align-items: center; padding: 0 24rpx 24rpx; }
 .tag { max-width: 180rpx; margin: 12rpx 12rpx 0 0; padding: 2rpx 12rpx; font-size: 22rpx; color: #fff; background: #13c2c2; border-radius: 6rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.no { font-size: 26rpx; color: #999; padding-top: 12rpx; }
-.st { position: relative; display: flex; align-items: center; margin-top: 24rpx; padding-left: 24rpx; font-size: 28rpx; }
+.no { font-size: 26rpx; color: #999; }
+.st { position: relative; display: flex; align-items: center; margin-top: 16rpx; padding-left: 24rpx; font-size: 28rpx; }
 .st::after { content: ""; position: absolute; left: 0; top: 50%; margin-top: -4rpx; width: 8rpx; height: 8rpx; border-radius: 50%; background: #666; }
 .st-n { font-size: 26rpx; color: #999; }
-.foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.06); }
-.btn-go { height: 84rpx; line-height: 84rpx; text-align: center; border-radius: 12rpx; background: #13c2c2; color: #fff; font-size: 30rpx; }
 .mask { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; }
 .sheet { width: 100%; max-height: 80vh; overflow-y: auto; padding: 0 32rpx calc(32rpx + env(safe-area-inset-bottom)); background: #fff; border-radius: 24rpx 24rpx 0 0; }
 .sheet-h { display: flex; align-items: center; justify-content: space-between; height: 100rpx; font-size: 32rpx; font-weight: 600; border-bottom: 1rpx solid #ededed; }
@@ -51,10 +32,16 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .code-note { margin-top: 24rpx; font-size: 26rpx; color: #999; }
 .code-save { margin-top: 48rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 12rpx; background: #13c2c2; color: #fff; font-size: 30rpx; }
 .code-save.dis { opacity: .5; }
-.sk-wrap { padding: 24rpx; }
-.sk { height: 180rpx; margin-bottom: 20rpx; border-radius: 12rpx; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
-.sk.h { height: 240rpx; }
+.sk { border-radius: 8rpx; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
 @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 .flex-1 { flex: 1; min-width: 0; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .hv-op { opacity: .6; }
+
+.pn, .pe { font-size: 26rpx; }
+.ocard-title .chev { margin-left: 8rpx; }
+.st:first-child { margin-top: 0; }
+.ev-e { padding: 12rpx 0; text-align: center; font-size: 26rpx; color: #999; }
+.sk-card { padding: 24rpx; }
+.sk-line { height: 32rpx; margin: 16rpx 0; }
+.sk-line.short { width: 50%; }

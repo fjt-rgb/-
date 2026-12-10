@@ -1,9 +1,8 @@
 {
-  "navigationBarTitleText": "类型",
-  "navigationBarBackgroundColor": "#13c2c2",
-  "navigationBarTextStyle": "white",
+  "navigationStyle": "custom",
   "backgroundColor": "#f5f6f7",
   "usingComponents": {
+    "nav-header": "/components/nav-header/index",
     "tabs": "/components/tabs/index",
     "popup": "/components/popup/index",
     "empty": "/components/empty/index",

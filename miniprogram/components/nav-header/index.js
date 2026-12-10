@@ -8,6 +8,8 @@ Component({
     bg: String,
     color: String,
     back: { type: Boolean, value: false },
+    /** 为 true 时返回键只触发 back 事件，由页面决定是否返回（如有未保存修改先确认） */
+    interceptBack: { type: Boolean, value: false },
   },
   data: { statusH: 20, navH: 44 },
   lifetimes: {
@@ -22,6 +24,7 @@ Component({
   },
   methods: {
     onBack() {
+      if (this.data.interceptBack) { this.triggerEvent('back'); return; }
       if (getCurrentPages().length > 1) wx.navigateBack();
       else wx.reLaunch({ url: '/pages/page-tabBar/index' });
     },

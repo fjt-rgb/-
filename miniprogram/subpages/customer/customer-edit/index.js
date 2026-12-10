@@ -6,7 +6,7 @@
 const cnet = require('../../../services/cnet');
 
 Page({
-  data: { chatName: '', name: '', description: '', chats: [], chatIndex: -1, content: '#用户昵称#，🔥欢迎光临本店🔥', loading: true },
+  data: {navTitle: '设置群发',  chatName: '', name: '', description: '', chats: [], chatIndex: -1, content: '#用户昵称#，🔥欢迎光临本店🔥', loading: true },
   async onLoad() {
     try {
       const res = await cnet.listGroupChats({ pageNum: 1, pageSize: 100, sort: 'createdTime,desc' }, { silent: true });

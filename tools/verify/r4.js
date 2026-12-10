@@ -192,7 +192,7 @@ sc('task-select-list', 'subpages/task/task-select-list/index', '任务 / 计划�
   const tid = await anyTask(t);
   for (const type of ['TASK', 'PLAN']) {
     await t.open('/subpages/task/index/index', { shot: false, label: '起点' });
-    await t.navInit(`/subpages/task/task-select-list/index?type=${type}`, { selected: type === 'TASK' && tid ? [tid] : [] }, ['picked', 'added', 'removed', 'act']);
+    await t.navInit(`/subpages/task/task-select-list/index?type=${type}`, { selected: type === 'TASK' && tid ? [{ id: tid }] : [] }, ['selectChange', 'selectRemove']);
     await t.idle();
     await t.v3(`${type} 选择页`);
     const d = await t.data();
@@ -200,8 +200,18 @@ sc('task-select-list', 'subpages/task/task-select-list/index', '任务 / 计划�
     await t.act('搜索', async () => { await t.call('onInput', { detail: { value: '测' } }); await t.call('onConfirm', { detail: { value: '测' } }); });
     await t.act('清空', () => t.call('onClear'));
     await t.bottom();
+    // G5：行首勾选，「确定」时按差异一次发 selectChange / selectRemove 后返回（不即点即写）
+    const d2 = await t.data();
+    const row = d2.list.find((r) => !d2.selectedMap[r.id]);
+    if (row) {
+      await t.act('勾选一行（不发事件）', () => t.call('onCheck', { detail: { id: row.id } }), { ok: async () => { const x = await t.data(); return !!x.selectedMap[row.id] && x.count === d2.count + 1; } });
+      t.check('勾选时未回传', !Object.keys(await t.takeBack()).length, '');
+      await t.call('onOk'); await sleep(1500);
+      const b = await t.takeBack();
+      t.check('确定一次回传 selectChange', !!(b.selectChange && b.selectChange.item && b.selectChange.item.id === row.id && b.selectChange.list.length === d2.count + 1), JSON.stringify({ keys: Object.keys(b), n: b.selectChange && b.selectChange.list.length }));
+    }
   }
-  t.note('添加 / 移除即时生效', '写操作随调用方 V5');
+  t.note('确定后的写入（关联计划 / 归组）', '写操作随调用方 V5');
   t.level('V4');
 });
 

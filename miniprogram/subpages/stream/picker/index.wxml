@@ -1,3 +1,5 @@
+<!-- 选择分组 / 上下游 / 商家（G5 对齐门店选择页）：nav-header 青色头；卡片行首勾选；底栏「取消 / 确定（N）」一次回传 -->
+<nav-header title="{{title}}" theme="brand" back />
 <block wx:if="{{kind === 'streamGroup'}}">
   <view wx:if="{{groupState === 'loading'}}" class="load-more">加载中…</view>
   <empty wx:elif="{{groupState === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="loadGroups" />
@@ -10,7 +12,7 @@
   </view>
 </block>
 <block wx:else>
-  <search-bar placeholder="请输入名称" sticky bind:search="onSearch" />
+  <search-bar placeholder="请输入名称" bind:search="onSearch" />
   <view class="list">
     <block wx:for="{{list}}" wx:key="id">
       <stream-card wx:if="{{kind === 'stream'}}" item="{{item}}" checkable checked="{{checked[item.id]}}" bind:check="onCheck" />
@@ -22,4 +24,4 @@
   <view wx:elif="{{loading}}" class="load-more">加载中…</view>
   <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
 </block>
-<bottom-bar confirm-text="确定{{mode === 'multi' ? '（' + count + '）' : ''}}" bind:confirm="onConfirm" />
+<bottom-bar cancel-text="取消" confirm-text="确定{{mode === 'multi' ? '（' + count + '）' : ''}}" bind:cancel="onCancel" bind:confirm="onConfirm" />

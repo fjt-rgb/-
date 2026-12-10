@@ -1,20 +1,25 @@
-<view wx:if="{{state === 'loading'}}" class="page">
-  <view class="card"><view class="sk"></view></view>
-  <view class="card"><view class="sk"></view><view class="sk"></view></view>
+<!-- 新建 / 编辑标签组（G4 对齐门店编辑页）：nav-header 青色头；「基础信息」白卡里标签左 · 值右；「标签」白卡逐行 ⊖ + 输入 -->
+<nav-header title="{{title}}" theme="brand" back intercept-back bind:back="onBack" />
+<view wx:if="{{state === 'loading'}}" class="ef-body">
+  <view class="ef-card"><view class="sk"></view></view>
+  <view class="ef-card"><view class="sk"></view><view class="sk"></view></view>
 </view>
 <empty wx:elif="{{state === 'error'}}" type="error" bind:action="load" />
-<view wx:else class="page">
-  <view class="label">标签组名称</view>
-  <view class="card">
-    <input class="input" value="{{name}}" placeholder="输入名称" placeholder-class="ph" maxlength="30" focus="{{!catalogId}}" bindinput="onName" />
-  </view>
-  <view class="label">标签</view>
-  <view class="card">
-    <view wx:for="{{rows}}" wx:key="key" class="row">
-      <view class="minus-hit" hover-class="hover" data-i="{{index}}" bindtap="onDelRow"><view class="minus"><view class="minus-in"></view></view></view>
-      <input class="input flex-1 row-input" value="{{item.name}}" placeholder="输入标签内容" placeholder-class="ph" maxlength="30" focus="{{item.focus}}" data-i="{{index}}" bindinput="onRow" />
+<view wx:else class="ef-body">
+  <view class="ef-card">
+    <view class="ef-title">基础信息</view>
+    <view class="ef-row">
+      <text class="ef-k">标签组名称<text class="ef-req">*</text></text>
+      <input class="ef-v" value="{{name}}" placeholder="请输入名称" placeholder-class="ef-ph" maxlength="30" focus="{{!catalogId}}" bindinput="onName" />
     </view>
-    <view class="row add" hover-class="hover" bindtap="onAddRow">
+  </view>
+  <view class="ef-card">
+    <view class="ef-title">标签<text class="ef-req">*</text></view>
+    <view wx:for="{{rows}}" wx:key="key" class="ef-row tag-row">
+      <view class="minus-hit" hover-class="hover" data-i="{{index}}" bindtap="onDelRow"><view class="minus"><view class="minus-in"></view></view></view>
+      <input class="flex-1 row-input" value="{{item.name}}" placeholder="输入标签内容" placeholder-class="ef-ph" maxlength="30" focus="{{item.focus}}" data-i="{{index}}" bindinput="onRow" />
+    </view>
+    <view class="ef-row tag-row add" hover-class="hover" bindtap="onAddRow">
       <view class="plus">+</view><text>添加标签</text>
     </view>
   </view>

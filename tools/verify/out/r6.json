@@ -56,103 +56,6 @@
   "done": true
  },
  {
-  "page": "transaction-index",
-  "title": "交易",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "pages/subpackage/transaction/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/transaction/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "pages/subpackage/transaction/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/transaction/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 239 字；GET /tc/v1/orders 200 total=326 n=1; GET /tc/v1/orders 200 total=50 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
-   },
-   {
-    "name": "订单总数 / 已支付数有值",
-    "ok": true,
-    "evidence": "总数 326 已支付 50"
-   },
-   {
-    "name": "动态有数据",
-    "ok": true,
-    "evidence": "2 条"
-   },
-   {
-    "name": "日期 / 指标切换",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "订单列表",
-    "ok": true,
-    "evidence": "→ pages/subpackage/transaction/new-list/index? 目标页 902 字"
-   },
-   {
-    "name": "订单标签",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-list/index?type=TRANSACTION_TAG type=TRANSACTION_TAG"
-   },
-   {
-    "name": "查看全部动态",
-    "ok": true,
-    "evidence": "→ compon/trends-list/index?targetType=VINCI_TC_ORDER 目标页 79 字"
-   },
-   {
-    "name": "点动态 → 订单详情",
-    "ok": true,
-    "evidence": "→ pages/subpackage/transaction/transaction-detail/index?id=shop05-mobile-grid-20261 目标页 14 字"
-   },
-   {
-    "name": "切「管理」页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "管理「订单分组管理」提示开发中",
-    "ok": true,
-    "evidence": "UI toast:功能开发中"
-   },
-   {
-    "name": "管理「订单标签管理」",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-list/index?type=TRANSACTION_TAG"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /tc/v1/orders 200 total=326 n=1; GET /tc/v1/orders 200 total=50 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
-   },
-   {
-    "name": "[记] 非管理员无权限态",
-    "ok": true,
-    "evidence": "当前账号为管理员，未核"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/transaction-index-transaction-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/transaction-index-manage.png"
-  ],
-  "at": "2026-12-10T12:48:10.710Z",
-  "keys": [
-   "pages/subpackage/transaction/index"
-  ],
-  "done": true
- },
- {
   "page": "group-coupon",
   "title": "卡券分组",
   "level": "V3",
@@ -625,67 +528,6 @@
   "done": true
  },
  {
-  "page": "product-list-typegrid",
-  "title": "商品列表（旧路由 → 商品类型格视图）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "旧路由重定向到 product-list-new?view=all&grid=type",
-    "ok": true,
-    "evidence": "subpages/product/product-list-new/index {\"view\":\"all\",\"grid\":\"type\"}"
-   },
-   {
-    "name": "类型格视图：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "类型格视图：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "类型格视图：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "类型格视图：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 6152 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/products 200 total=331 n=50"
-   },
-   {
-    "name": "平台店铺三格显示",
-    "ok": true,
-    "evidence": "5 格"
-   },
-   {
-    "name": "点格「充电器」过滤（请求带 type）",
-    "ok": true,
-    "evidence": "GET /sc/v1/products 200 total=1 n=1"
-   },
-   {
-    "name": "再点取消",
-    "ok": true,
-    "evidence": "GET /sc/v1/products 200 total=331 n=50"
-   },
-   {
-    "name": "下拉选同类型 → 格子同步",
-    "ok": true,
-    "evidence": "GET /sc/v1/products 200 total=1 n=1"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-list-typegrid-grid.png"
-  ],
-  "at": "2026-12-10T12:55:18.438Z",
-  "keys": [
-   "subpages/product/product-list/index"
-  ],
-  "done": true
- },
- {
   "page": "product-shop-list",
   "title": "商品列表（菜单视图）",
   "level": "V4",
@@ -773,52 +615,6 @@
   "at": "2026-12-10T12:56:31.243Z",
   "keys": [
    "subpages/product/product-shop-list/index"
-  ],
-  "done": true
- },
- {
-  "page": "product-edit-copy",
-  "title": "复制上架（mode=copy）",
-  "level": "V3",
-  "checks": [
-   {
-    "name": "subpages/product/product-edit-new/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/product/product-edit-new/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "subpages/product/product-edit-new/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/product/product-edit-new/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 127 字；GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/products/69b9101bc3242c0fee0fd674 200"
-   },
-   {
-    "name": "copy 预填有值",
-    "ok": true,
-    "evidence": "类型名「」 图 1/1"
-   },
-   {
-    "name": "[记] 入口不可达，以深链核",
-    "ok": true,
-    "evidence": "复制上架保存 V5"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-edit-copy-product-edit-new-index.png"
-  ],
-  "at": "2026-12-10T12:57:12.856Z",
-  "keys": [
-   "subpages/product/product-edit/index"
   ],
   "done": true
  },
@@ -1825,202 +1621,64 @@
   "done": true
  },
  {
-  "page": "product-edit-new",
-  "title": "商品表单",
+  "page": "transaction-index",
+  "title": "交易",
   "level": "V4",
   "checks": [
    {
-    "name": "subpages/product/product-edit-new/index：无脚本异常",
+    "name": "pages/subpackage/transaction/index：无脚本异常",
     "ok": true,
     "evidence": "none"
    },
    {
-    "name": "subpages/product/product-edit-new/index：接口无 4xx/5xx",
+    "name": "pages/subpackage/transaction/index：接口无 4xx/5xx",
     "ok": true,
-    "evidence": "2 个请求"
+    "evidence": "3 个请求"
    },
    {
-    "name": "subpages/product/product-edit-new/index：打开过程无写请求",
+    "name": "pages/subpackage/transaction/index：打开过程无写请求",
     "ok": true,
     "evidence": "none"
    },
    {
-    "name": "subpages/product/product-edit-new/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "name": "pages/subpackage/transaction/index：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 126 字；GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/products/680ba7422505646c9208adb1 200"
+    "evidence": "文字 239 字；GET /tc/v1/orders 200 total=326 n=1; GET /tc/v1/orders 200 total=50 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
    },
    {
-    "name": "编辑态回显",
+    "name": "订单总数 / 已支付数有值",
     "ok": true,
-    "evidence": "类型名「堂食商品」门店 有 分组「111」图 1/1 价格 15.00 库存  单位 包 标签 2"
+    "evidence": "总数 326 已支付 50"
    },
    {
-    "name": "切「设置」页签",
+    "name": "动态有数据",
+    "ok": true,
+    "evidence": "2 条"
+   },
+   {
+    "name": "日期 / 指标切换",
     "ok": true,
     "evidence": ""
    },
    {
-    "name": "选分组回传 → 回填",
+    "name": "订单列表",
     "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2"
+    "evidence": "→ pages/subpackage/transaction/new-list/index? 目标页 902 字"
    },
    {
-    "name": "「不选择分组」→ 默认分组",
+    "name": "订单标签",
     "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2"
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=TRANSACTION_TAG type=TRANSACTION_TAG"
    },
    {
-    "name": "选标签回传 → 回填",
+    "name": "查看全部动态",
     "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+    "evidence": "→ compon/trends-list/index?targetType=VINCI_TC_ORDER 目标页 79 字"
    },
    {
-    "name": "编辑态门店不可改（点门店无跳转）",
+    "name": "点动态 → 订单详情",
     "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "新建态：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "新建态：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "新建态：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "新建态：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 141 字；GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2"
-   },
-   {
-    "name": "新建态类型名",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "校验：名称",
-    "ok": true,
-    "evidence": "请输入商品名称 · UI toast:请输入商品名称"
-   },
-   {
-    "name": "校验：门店",
-    "ok": true,
-    "evidence": "请选择关联门店 · UI toast:请选择关联门店"
-   },
-   {
-    "name": "校验：图片",
-    "ok": true,
-    "evidence": "请上传商品图片 · UI toast:请上传商品图片"
-   },
-   {
-    "name": "校验：横幅",
-    "ok": true,
-    "evidence": "请上传商品横幅 · UI toast:请上传商品横幅"
-   },
-   {
-    "name": "校验：价格",
-    "ok": true,
-    "evidence": "请输入正确的商品价格 · UI toast:请输入正确的商品价格"
-   },
-   {
-    "name": "校验：库存",
-    "ok": true,
-    "evidence": "请输入正确的商品库存 · UI toast:请输入正确的商品库存"
-   },
-   {
-    "name": "选门店回传 → 回填",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=106 n=20"
-   },
-   {
-    "name": "[记] 新建 / 编辑保存、从首页新建后落到商品列表",
-    "ok": true,
-    "evidence": "V5（待测试环境）"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-edit-new-product-edit-new-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-edit-new-setting.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-edit-new-create.png"
-  ],
-  "at": "2026-12-10T13:17:45.527Z",
-  "keys": [
-   "subpages/product/product-edit-new/index"
-  ],
-  "done": true
- },
- {
-  "page": "product-index",
-  "title": "商品首页",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/product/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/product/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "4 个请求"
-   },
-   {
-    "name": "subpages/product/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/product/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 253 字；GET /sc/v1/products 200 total=331 n=1; GET /sc/v1/sellers/{sid}/products 200 total=320 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
-   },
-   {
-    "name": "商品总数 / 菜单数 / 类型 / 动态有值",
-    "ok": true,
-    "evidence": "商品 331 菜单 320 类型 5 动态 2"
-   },
-   {
-    "name": "类型行「自定义类型」→ 列表带标题与类型预选",
-    "ok": true,
-    "evidence": "→ subpages/product/product-list-new/index?type=6836e6592505647d79ce8d27&name=%E5%85%85%E7%94%B5%E5%99 typeIdx=4 名=充电器"
-   },
-   {
-    "name": "类型「查看全部」→ 商品类型格视图",
-    "ok": true,
-    "evidence": "→ subpages/product/product-list-new/index?view=all&grid=type gridMode=type 格 5"
-   },
-   {
-    "name": "全部商品",
-    "ok": true,
-    "evidence": "→ subpages/product/product-list-new/index?"
-   },
-   {
-    "name": "切「菜单」页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "企业全部菜单 → 菜单视图",
-    "ok": true,
-    "evidence": "→ subpages/product/product-list-new/index?view=menu view=menu"
-   },
-   {
-    "name": "菜单模版提示开发中",
-    "ok": true,
-    "evidence": "UI toast:功能开发中，敬请期待"
-   },
-   {
-    "name": "门店菜单 → 选门店 → 门店商品",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=106 n=20; GET /sc/v1/sellers/{sid}/products 200 total=0 n=0"
+    "evidence": "→ pages/subpackage/transaction/transaction-detail/index?id=shop05-mobile-grid-20261 目标页 14 字"
    },
    {
     "name": "切「管理」页签",
@@ -2028,44 +1686,19 @@
     "evidence": ""
    },
    {
-    "name": "管理：商品类型管理",
+    "name": "管理「订单分组管理」提示开发中",
     "ok": true,
-    "evidence": "→ compon/type-list/index?mode=manage&type=GOODS_TYPE_MANAGE 目标页 47 字"
+    "evidence": "UI toast:功能开发中"
    },
    {
-    "name": "管理：商品分组管理",
+    "name": "管理「订单标签管理」",
     "ok": true,
-    "evidence": "→ pages/subpackage/group/group-list/index?kind=product kind=product"
-   },
-   {
-    "name": "管理：商品标签管理",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-list/index?type=PRODUCT_TAG type=PRODUCT_TAG"
-   },
-   {
-    "name": "切回「商品」页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "创建一个商品 → 选类型",
-    "ok": true,
-    "evidence": "→ compon/type-list/index?mode=pick&type=GOODS_TYPE_MANAGE&headTitle=%E9%80%89%E6%8B%A9%E5%95 mode=pick"
-   },
-   {
-    "name": "查看全部动态",
-    "ok": true,
-    "evidence": "→ compon/trends-list/index?targetType=VINCI_SC_PRODUCT"
-   },
-   {
-    "name": "onShow 刷新计数与动态",
-    "ok": true,
-    "evidence": ""
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=TRANSACTION_TAG"
    },
    {
     "name": "下拉刷新",
     "ok": true,
-    "evidence": "GET /sc/v1/products 200 total=331 n=1; GET /sc/v1/sellers/{sid}/products 200 total=320 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+    "evidence": "GET /tc/v1/orders 200 total=326 n=1; GET /tc/v1/orders 200 total=50 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
    },
    {
     "name": "[记] 非管理员无权限态",
@@ -2074,13 +1707,10 @@
    }
   ],
   "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-index-product-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-index-manage.png"
-  ],
-  "at": "2026-12-10T13:19:12.535Z",
+  "shots": [],
+  "at": "2026-12-10T18:14:03.935Z",
   "keys": [
-   "subpages/product/index"
+   "pages/subpackage/transaction/index"
   ],
   "done": true
  },
@@ -2216,14 +1846,193 @@
    }
   ],
   "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/transaction-new-list-new-list-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/transaction-new-list-empty.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/transaction-new-list-shop.png"
-  ],
-  "at": "2026-12-10T16:48:17.360Z",
+  "shots": [],
+  "at": "2026-12-10T18:15:05.456Z",
   "keys": [
    "pages/subpackage/transaction/new-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "product-index",
+  "title": "商品首页",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/product/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/product/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "subpages/product/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/product/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 257 字；GET /sc/v1/products 200 total=331 n=1; GET /sc/v1/sellers/{sid}/products 200 total=320 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "商品总数 / 菜单数 / 类型 / 动态有值",
+    "ok": true,
+    "evidence": "商品 331 菜单 320 类型 5 动态 2"
+   },
+   {
+    "name": "类型行「自定义类型」→ 列表带标题与类型预选",
+    "ok": true,
+    "evidence": "→ subpages/product/product-list-new/index?type=6836e6592505647d79ce8d27&name=%E5%85%85%E7%94%B5%E5%99 typeIdx=4 名=充电器"
+   },
+   {
+    "name": "类型「查看全部」→ 商品类型格视图",
+    "ok": true,
+    "evidence": "→ subpages/product/product-list-new/index?view=all&grid=type gridMode=type 格 5"
+   },
+   {
+    "name": "全部商品",
+    "ok": true,
+    "evidence": "→ subpages/product/product-list-new/index?"
+   },
+   {
+    "name": "切「菜单」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "企业全部菜单 → 菜单视图",
+    "ok": true,
+    "evidence": "→ subpages/product/product-list-new/index?view=menu view=menu"
+   },
+   {
+    "name": "菜单模版提示开发中",
+    "ok": true,
+    "evidence": "UI toast:功能开发中，敬请期待"
+   },
+   {
+    "name": "门店菜单 → 选门店 → 门店商品",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=106 n=20; GET /sc/v1/sellers/{sid}/products 200 total=0 n=0"
+   },
+   {
+    "name": "切「管理」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "管理：商品类型管理",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=manage&type=GOODS_TYPE_MANAGE 目标页 47 字"
+   },
+   {
+    "name": "管理：商品分组管理",
+    "ok": true,
+    "evidence": "→ pages/subpackage/group/group-list/index?kind=product kind=product"
+   },
+   {
+    "name": "管理：商品标签管理",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=PRODUCT_TAG type=PRODUCT_TAG"
+   },
+   {
+    "name": "切回「商品」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "创建一个商品 → 选类型",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=pick&type=GOODS_TYPE_MANAGE&headTitle=%E9%80%89%E6%8B%A9%E5%95 mode=pick"
+   },
+   {
+    "name": "查看全部动态",
+    "ok": true,
+    "evidence": "→ compon/trends-list/index?targetType=VINCI_SC_PRODUCT"
+   },
+   {
+    "name": "onShow 刷新计数与动态",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/products 200 total=331 n=1; GET /sc/v1/sellers/{sid}/products 200 total=320 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "[记] 非管理员无权限态",
+    "ok": true,
+    "evidence": "当前账号为管理员，未核"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:16:05.153Z",
+  "keys": [
+   "subpages/product/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "product-list-typegrid",
+  "title": "商品列表（旧路由 → 商品类型格视图）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "旧路由重定向到 product-list-new?view=all&grid=type",
+    "ok": true,
+    "evidence": "subpages/product/product-list-new/index {\"view\":\"all\",\"grid\":\"type\"}"
+   },
+   {
+    "name": "类型格视图：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "类型格视图：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "类型格视图：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "类型格视图：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 6152 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/products 200 total=331 n=50"
+   },
+   {
+    "name": "平台店铺三格显示",
+    "ok": true,
+    "evidence": "5 格"
+   },
+   {
+    "name": "点格「充电器」过滤（请求带 type）",
+    "ok": true,
+    "evidence": "GET /sc/v1/products 200 total=1 n=1"
+   },
+   {
+    "name": "再点取消",
+    "ok": true,
+    "evidence": "GET /sc/v1/products 200 total=331 n=50"
+   },
+   {
+    "name": "下拉选同类型 → 格子同步",
+    "ok": true,
+    "evidence": "GET /sc/v1/products 200 total=1 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:17:56.315Z",
+  "keys": [
+   "subpages/product/product-list/index"
   ],
   "done": true
  },
@@ -2339,12 +2148,183 @@
    }
   ],
   "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r6/product-list-new-product-list-new-index.png"
-  ],
-  "at": "2026-12-10T16:49:17.700Z",
+  "shots": [],
+  "at": "2026-12-10T18:18:14.995Z",
   "keys": [
    "subpages/product/product-list-new/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "product-edit-copy",
+  "title": "复制上架（mode=copy）",
+  "level": "V3",
+  "checks": [
+   {
+    "name": "subpages/product/product-edit-new/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/product/product-edit-new/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/product/product-edit-new/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/product/product-edit-new/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 127 字；GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/products/69b9101bc3242c0fee0fd674 200"
+   },
+   {
+    "name": "copy 预填有值",
+    "ok": true,
+    "evidence": "类型名「」 图 1/1"
+   },
+   {
+    "name": "[记] 入口不可达，以深链核",
+    "ok": true,
+    "evidence": "复制上架保存 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:19:16.572Z",
+  "keys": [
+   "subpages/product/product-edit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "product-edit-new",
+  "title": "商品表单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/product/product-edit-new/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/product/product-edit-new/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/product/product-edit-new/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/product/product-edit-new/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 126 字；GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/products/680ba7422505646c9208adb1 200"
+   },
+   {
+    "name": "编辑态回显",
+    "ok": true,
+    "evidence": "类型名「堂食商品」门店 有 分组「111」图 1/1 价格 15.00 库存  单位 包 标签 2"
+   },
+   {
+    "name": "切「设置」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "选分组回传 → 回填",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2"
+   },
+   {
+    "name": "「不选择分组」→ 默认分组",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2"
+   },
+   {
+    "name": "选标签回传 → 回填",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "编辑态门店不可改（点门店无跳转）",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "新建态：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建态：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "新建态：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建态：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 141 字；GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2"
+   },
+   {
+    "name": "新建态类型名",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "校验：名称",
+    "ok": true,
+    "evidence": "请输入商品名称 · UI toast:请输入商品名称"
+   },
+   {
+    "name": "校验：门店",
+    "ok": true,
+    "evidence": "请选择关联门店 · UI toast:请选择关联门店"
+   },
+   {
+    "name": "校验：图片",
+    "ok": true,
+    "evidence": "请上传商品图片 · UI toast:请上传商品图片"
+   },
+   {
+    "name": "校验：横幅",
+    "ok": true,
+    "evidence": "请上传商品横幅 · UI toast:请上传商品横幅"
+   },
+   {
+    "name": "校验：价格",
+    "ok": true,
+    "evidence": "请输入正确的商品价格 · UI toast:请输入正确的商品价格"
+   },
+   {
+    "name": "校验：库存",
+    "ok": true,
+    "evidence": "请输入正确的商品库存 · UI toast:请输入正确的商品库存"
+   },
+   {
+    "name": "选门店回传 → 回填",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=106 n=20"
+   },
+   {
+    "name": "[记] 新建 / 编辑保存、从首页新建后落到商品列表",
+    "ok": true,
+    "evidence": "V5（待测试环境）"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:19:29.063Z",
+  "keys": [
+   "subpages/product/product-edit-new/index"
   ],
   "done": true
  }

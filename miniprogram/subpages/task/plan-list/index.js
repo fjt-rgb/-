@@ -63,6 +63,8 @@ Page({
     this.reload();
   },
   onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  /** G8：清除全部筛选 */
+  onClear() { this.type = ''; this.tags = []; this.setData({ nameLike: '', catalogId: '', status: '', typeIdx: 0, tagText: '不限标签' }); this.reload(); },
   onType(e) { const i = Number(e.detail.value); this.type = this.typeList[i].type; this.setData({ typeIdx: i }); this.reload(); },
   async onTags() {
     const r = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=PLAN_TAG&title=' + encodeURIComponent('选择标签'), { selected: this.tags }).catch(() => null);

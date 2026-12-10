@@ -12,14 +12,13 @@ const TITLES = { streamGroup: '选择分组', stream: '选择上下游', seller:
 
 Page({
   behaviors: [pagedList],
-  data: { kind: 'stream', mode: 'multi', checked: {}, count: 0, groups: [], groupState: 'loading' },
+  data: { title: '选择上下游', kind: 'stream', mode: 'multi', checked: {}, count: 0, groups: [], groupState: 'loading' },
   pageSize: 20,
 
   onLoad(q) {
     const kind = TITLES[q.kind] ? q.kind : 'stream';
     const mode = q.mode === 'single' || kind === 'streamGroup' ? 'single' : 'multi';
-    this.setData({ kind, mode });
-    wx.setNavigationBarTitle({ title: TITLES[kind] });
+    this.setData({ kind, mode, title: TITLES[kind] });
     this.kw = '';
     this.picked = {};
     this.initialIds = [];
@@ -92,6 +91,7 @@ Page({
   onGroupTap(e) { const g = this.data.groups[e.currentTarget.dataset.i]; this.toggle(g.id, g); },
   onNoGroup() { this.setData({ checked: {}, count: 0 }); this.picked = {}; this.onConfirm(); },
 
+  onCancel() { wx.navigateBack(); },
   onConfirm() {
     const ids = Object.keys(this.data.checked);
     const items = ids.map((id) => this.picked[id] || { id });

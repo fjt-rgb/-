@@ -12,6 +12,7 @@ const SCOPE_KEYS = ['staffList', 'execStaffs', 'departments', 'sellerDefinedTagL
 
 Page({
   data: {
+    navTitle: '创建巡检任务',
     // 多行占位（原写 &#10; 在小程序里会原样显示）
     descPh: '任务描述：\n例：拍摄要求:如实拍摄门店物料\n时间:4.25~5.6',
     isEdit: false,
@@ -26,7 +27,7 @@ Page({
     this.task = null;
     this.scope = null;
     this.media = codec.initMedia();
-    wx.setNavigationBarTitle({ title: q.id ? '编辑巡检任务' : '创建巡检任务' });
+    this.setData({ navTitle: q.id ? '编辑巡检任务' : '创建巡检任务' });
     if (q.id) this.load(q.id);
     else this.setData({ 'form.fields': pools.defaults(this.type), fieldsText: pools.defaults(this.type).map((i) => i.title).join('/') });
   },

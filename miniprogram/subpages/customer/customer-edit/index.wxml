@@ -1,10 +1,12 @@
 <!-- 设置群发：群发基础信息 / 欢迎语设置两张白卡（复刻原版：卡内粗体标题、文本框计数、⊕ 新增附件） -->
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back />
 <view class="group">
   <view class="g-title">群发基础信息</view>
   <view class="fi"><view class="fi-l">群发名称<text class="fi-req">*</text></view><view class="fi-c"><input class="ipt" value="{{name}}" placeholder="请填写" placeholder-class="ph" maxlength="50" data-k="name" bindinput="onInput" /></view></view>
+  <!-- G15：选填描述同门店简介（无标签大文本框，说明写进占位；上限仍 200） -->
   <view class="fi fi-v">
-    <view class="fi-l">群发描述</view>
-    <view class="ta-box"><textarea class="ta" value="{{description}}" placeholder="请填写" placeholder-class="ph" maxlength="200" data-k="description" bindinput="onInput" /><text class="cnt">{{description.length}}/200</text></view>
+    <textarea class="ef-ta lg" value="{{description}}" placeholder="群发描述：说明本次群发的目的、对象等" placeholder-class="ph" maxlength="200" data-k="description" bindinput="onInput" />
   </view>
   <picker range="{{chats}}" range-key="name" value="{{chatIndex}}" disabled="{{!chats.length}}" bindchange="onChat">
     <form-item label="群发门店群" required arrow value="{{chatName}}" placeholder="{{loading ? '加载中…' : (chats.length ? '请选择' : '暂无客户群')}}" />

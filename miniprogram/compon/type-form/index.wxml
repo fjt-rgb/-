@@ -1,4 +1,6 @@
 <!-- 类型预览（view）/ 添加·编辑类型（edit） -->
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back />
 <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
 <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
 <empty wx:elif="{{state === 'missing'}}" text="未找到该类型" />
@@ -117,7 +119,7 @@
   </view>
   <view class="add-ctl" hover-class="op-hover" bindtap="onAddCtrl">新增控件</view>
 
-  <bottom-bar cancel-text="取消" confirm-text="{{form.id ? '保存' : '创建'}}" loading="{{saving}}" bind:cancel="onBack" bind:confirm="onSave" />
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onBack" bind:confirm="onSave" />
 
   <popup show="{{iconPop}}" title="类型图标" bind:close="onIconClose">
     <view class="ic-grid">

@@ -1,7 +1,9 @@
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back bind:height="onNavH" />
 <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
 <view wx:elif="{{loading}}" class="load-more">加载中…</view>
 <block wx:else>
-  <tabs wx:if="{{form !== 'product'}}" items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+  <tabs wx:if="{{form !== 'product'}}" items="{{tabs}}" current="{{tab}}" sticky top="{{navH}}" bind:change="onTab" />
 
   <view hidden="{{tab !== 0}}" class="content">
     <view class="card">
@@ -70,7 +72,7 @@
     </view>
   </view>
 
-  <bottom-bar cancel-text="取消" confirm-text="{{id ? '保存' : '创建'}}" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel">
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel">
     <view wx:if="{{form === 'product'}}" class="pv-btn" data-preview="1" bindtap="onSubmit">预览</view>
   </bottom-bar>
   <icon-popup show="{{iconShow}}" title="素材图标" value="{{logo}}" bind:select="onIcon" bind:close="closeIcon" />

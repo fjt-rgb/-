@@ -1,6 +1,7 @@
 /**
  * 设备详情（原 subpages/equipment/equipment-info）：当前状态、最新巡检、标签、巡检项目统计、设备信息浮层、设备码浮层
  * 重构：设备码 scene=id（扫码进入先取 options.id，否则解析 scene，D21）；名称统一读 name；「...」移到头部内容区；
+ * G3：info-shell 头卡（名称 › 打开设备信息、二维码图标打开设备码浮层、··· 管理员删除）+ ocard + bottom-bar「填写巡检」
  * 当前状态取最新一条（sort desc，D22），无记录「暂无巡检」；查不到设备给说明页；设备码扫开不判职位，只隐藏管理操作
  */
 const equip = require('../../../services/equip');
@@ -15,6 +16,7 @@ const { viewDevice, replaceTags, isDeviceTag, TAG_PICKER, statusText, saveImage,
 Page({
   data: {
     state: 'loading', d: null, admin: false, latest: null, stats: [],
+    heroIcon: 'https://feibingassets.cdn.bcebos.com/common/%E8%AE%BE%E5%A4%87%E7%99%BD%E8%89%B222.svg', heroDesc: '',
     deviceTags: [], infoShow: false, codeShow: false, qr: '', qrLoading: false, qy: isQy(), corpid: '',
   },
 
@@ -38,7 +40,8 @@ Page({
       this.raw = data;
       const d = viewDevice(data);
       d.controlRows = (d.controls || []).map((c) => ({ name: c.title || c.name || '', value: c.value || '', image: c.type === 'image' || /^https?:.*\.(png|jpe?g|gif|webp)/i.test(c.value || '') }));
-      this.setData({ d, state: 'ready', deviceTags: (data.tags || []) });
+      const heroDesc = [d.shop.name, d.typeName].filter(Boolean).join(' · ');
+      this.setData({ d, heroDesc, state: 'ready', deviceTags: (data.tags || []) });
       this.loadRecords();
     } catch (e) {
       this.setData({ state: e && (e.statusCode === 404 || e.statusCode === 400) ? 'missing' : 'error', err: '加载失败，请稍后重试' });

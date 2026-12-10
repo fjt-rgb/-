@@ -1,4 +1,8 @@
 {
-  "navigationBarTitleText": "新建标签组",
-  "usingComponents": { "bottom-bar": "/components/bottom-bar/index", "empty": "/components/empty/index" }
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index"
+  }
 }

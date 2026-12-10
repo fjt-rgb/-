@@ -37,6 +37,8 @@ Page({
   onPullDownRefresh() { if (this.data.allowed) this.reload(); else wx.stopPullDownRefresh(); },
   onReachBottom() { if (this.data.allowed) this.loadMore(); },
 
+  /** G9：总数写进导航标题「订单列表（N）」（不加计数行），随筛选刷新 */
+  onListTotal(total) { wx.setNavigationBarTitle({ title: `订单列表（${total}）` }); },
   async fetchPage({ pageNum, pageSize }) {
     const params = { pageNum, pageSize, sort: `createdTime,${this.data.sortAsc ? 'asc' : 'desc'}` };
     const status = svc.STATUS[this.data.statusIdx].value;

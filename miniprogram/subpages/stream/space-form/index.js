@@ -13,11 +13,14 @@ const { openPage } = require('../../../utils/nav');
 
 Page({
   data: {
+    navTitle: '添加上下游', navH: 0,
     kind: 'stream', id: '', type: '', typeName: '', parentId: '', parentName: '', from: '',
     tab: 0, tabs: [], saving: false, state: 'ready', sellerId: '',
     form: { name: '', brief: '', expectNum: '', cover: [], catalog: null, staffs: [], tags: [] },
   },
 
+  /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
+  onNavH(e) { this.setData({ navH: e.detail.height }); },
   async onLoad(q) {
     const kind = q.kind === 'union' ? 'union' : 'stream';
     const typeName = decodeURIComponent(q.typeName || '');
@@ -26,7 +29,7 @@ Page({
       tabs: kind === 'union' ? ['联盟', '设置'] : ['基本信息', '设置'],
       sellerId: await getSellerId(),
     });
-    wx.setNavigationBarTitle({ title: kind === 'union' ? `添加${typeName || '联盟'}` : (q.id ? '编辑上下游' : '添加上下游') });
+    this.setData({ navTitle: kind === 'union' ? `添加${typeName || '联盟'}` : (q.id ? '编辑上下游' : '添加上下游') });
     if (q.parentId) svc.getSpace(q.parentId, { silent: true }).then((r) => this.setData({ parentName: (r.data || {}).name || '' })).catch(() => {});
     if (q.id) this.loadSpace(q.id);
   },

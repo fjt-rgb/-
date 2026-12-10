@@ -1,6 +1,6 @@
 /* subpages/product/product-edit-new/index.wxss → .pg-subpages-product-product-edit-new-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-product-product-edit-new-index.css">，手机 .body 加 class="rpage pg-subpages-product-product-edit-new-index" */
 /* subpages/product/product-edit-new/index */
-@scope (.pg-subpages-product-product-edit-new-index, .pg-subpages-product-product-edit-new-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-shop-list,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+@scope (.pg-subpages-product-product-edit-new-index, .pg-subpages-product-product-edit-new-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-shop-list,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
   .card { margin-top: 10px; background: #fff; border-radius: 4px; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
   .card-head { display: flex; align-items: center; justify-content: space-between; padding: 12px; font-size: 15px; font-weight: 700; color: #333; }
   .more { display: flex; align-items: center; font-size: 13px; font-weight: 400; color: #999; }
@@ -35,8 +35,6 @@
   .lab-dis { color: #c0c7d1; }
   .ipt { width: 100%; text-align: right; font-size: 14px; color: #333; }
   .ph { color: #c0c7d1; }
-  .ta-box { box-sizing: border-box; width: 100%; position: relative; padding: 10px 10px 26px; background: #f7f8fa; border-radius: 4px; }
-  .ta { width: 100%; height: 80px; font-size: 14px; color: #333; }
-  .ta-count { position: absolute; right: 10px; bottom: 7px; font-size: 12px; color: #c0c7d1; }
+  .ta-row { padding: 12px; border-bottom: 0.5px solid #ededed; }
 }
 @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

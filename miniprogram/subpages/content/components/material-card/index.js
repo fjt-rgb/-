@@ -1,12 +1,12 @@
 /**
  * 素材卡（原 source-list getNode / source-select-list / 内容库详情素材卡）
- * 封面兜底、类型角标、标签、描述、创建人（ww-open-data）；footer 显示「... · 预览 · 编辑」
+ * 封面兜底、类型角标、标签、描述、创建人（ww-open-data）；footer 显示「··· · 预览 · 编辑」（门店卡同款灰底钮）
  */
 const { coverOf } = require('../../utils/const');
 const { formatDate } = require('../../../../utils/util');
 
 Component({
-  options: { multipleSlots: true },
+  options: { multipleSlots: true, addGlobalClass: true }, // addGlobalClass：用 app.wxss 的 .ca-* 操作钮
   properties: {
     item: { type: Object, value: null },
     typeName: String,

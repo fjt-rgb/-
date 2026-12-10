@@ -77,7 +77,7 @@ sources: [miniprogram/subpages/equipment/index.js, miniprogram/subpages/equipmen
 | 区域 | 放什么 | 数据 |
 |---|---|---|
 | **分组格子** | `filter-grid`：「筛选类型」+「分组」，3 列设备分组，点选高亮、再点取消 | `catalogs(EQUIPMENT_GROU_MANAGE)` → `catalogId` |
-| **搜索** | `search-bar`「请输入名称」 | `name` |
+| **搜索** | `search-bar variant=filter`（灰底条 + 白色输入框，同旧版 Filter）「请输入名称」 | `name` |
 | **类型 / 标签** | 类型原生 `picker`（全部类型 + 固定 7 类 + 自定义类型）；「不限标签 ▾」进 `tag-picker`（`EQUIPMENT_TAG`），1 个显示名称，多个「xx等N个标签」 | `type`、`tagId / tagIds` |
 | **现有设备N个** | 计数 | `total` |
 | **卡片** | 封面大图（无图用默认 banner）、名称 + 类型角标、时钟 + 创建时间、「管理员：」创建人、标签；右侧「巡检状态」正常 / 异常 + 状态图；底部「...」与「填写巡检」 | `device` 每页 20 条 |
@@ -104,8 +104,8 @@ sources: [miniprogram/subpages/equipment/index.js, miniprogram/subpages/equipmen
 |---|---|
 | 类型 picker | 首项「全部类型」可退回；其后固定 7 类 + 企业自定义类型 |
 | 删除确认 | 「确认删除此设备？」「删除后相应设备码将会永久失效」，按钮 取消 /「确认删除」（`#ff7875`） |
-| 无设备 | Empty「暂无设备」+「新增设备」；有筛选时「没有符合条件的设备」+「清除筛选」 |
-| 加载 / 失败 | 首屏 2 张骨架卡；失败「加载失败，请稍后重试」+「重新加载」 |
+| 无设备 | Empty「还没有设备」+「创建设备」；有筛选时「没有符合条件的设备」+「清除筛选」 |
+| 加载 / 失败 | 首屏 2 张骨架卡；失败「加载失败」+「重新加载」 |
 
 ### 批量操作
 
@@ -122,7 +122,7 @@ sources: [miniprogram/subpages/equipment/index.js, miniprogram/subpages/equipmen
 
 ## 四 · 设备详情 · `equipment-info`
 
-**品牌色 `nav-header`「设备详情」；一屏看状态、最新一条巡检、标签与巡检项异常次数；设备信息与设备码用浮层。**
+**`info-shell theme=brand`（青色自定义头「设备详情」+ 头卡，与门店详情同一套）；白卡 `.ocard` 分区看状态、最新一条巡检、标签与巡检项异常次数；设备信息与设备码用浮层。**
 
 ![fig:ui-equip-04]
 
@@ -130,12 +130,12 @@ sources: [miniprogram/subpages/equipment/index.js, miniprogram/subpages/equipmen
 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
-| **头部** | 设备名、「查看设备信息 ›」、白框「设备码」；管理员另有「···」（在头部内容区） | `GET /cc/v1/devices/{id}` |
-| **当前设备状态** | 正常（绿）/ 异常（红）；无记录也显示「正常」 | 巡检列表（`sort=createdTime,desc`）第一条 |
+| **头卡** | 设备白色图标、设备名 ›（点开设备信息浮层）、「门店 · 类型」；右侧白色二维码图标（点开设备码浮层）；管理员另有「···」 | `GET /cc/v1/devices/{id}` |
+| **当前设备状态** | 白卡标题行，右侧徽标 正常（绿）/ 异常（红）；无记录也显示「正常」 | 巡检列表（`sort=createdTime,desc`）第一条 |
 | **最新动态** | 「巡检·正常 / 异常」、时间、执行人（`creator.name`）；有记录才有「查看全部 ›」；无记录「暂无巡检动态」 | `scannerdevice(deviceId, pageSize=20)` |
-| **设备标签 ›** | 标签；无标签「暂无标签」；箭头与点击仅管理员 | `tags` |
+| **设备标签 ›** | 实底青色标签；无标签「暂无标签」；箭头与点击仅管理员 | `tags` |
 | **巡检项目统计** | 模板里每一项：「近20次出现过 n 次异常」/「近20次未出现异常」；未配置时「未配置巡检项目」 | 近 20 条 `additionalProp1[i].status===false` 计数 |
-| **底部** | 「填写巡检」 | — |
+| **底部** | `bottom-bar` 单按钮「填写巡检」 | — |
 | **设备信息浮层** | 底部浮层，标题为设备名 + ✕；所属门店、巡检模板、责任人（无则「-」）、类型自定义字段（文本 / 图片，图片可预览） | metadata 各 JSON |
 | **设备码浮层** | 全屏：✕；卡片「设备码」+ 设备名 + 小程序码（生成中… / 生成失败）+「扫码设备码·开始巡检」；「保存到相册」 | `xc qr-codes/unlimit`，`scene=<id>`，`page=subpages/equipment/equipment-info/index` |
 
@@ -282,7 +282,7 @@ sources: [miniprogram/subpages/equipment/index.js, miniprogram/subpages/equipmen
 | 巡检备注只存在页面里不提交 | 提交带 `metadata.remark`（D20），记录详情显示备注 |
 | 详情「最新动态」与记录详情的执行人读从未写入的 `metadata.executorId` | 读 `creator.name` |
 | 设备信息浮层标题、设备码卡片、填写巡检顶部都读 `title`，设备只有 `name`，三处空白 | 统一读 `name` |
-| 详情自定义头无标题，右上「...」放在胶囊按钮下面，基本点不到 | `nav-header`「设备详情」；「···」移到头部内容区，仅管理员可见 |
+| 详情自定义头无标题，右上「...」放在胶囊按钮下面，基本点不到 | `info-shell` 头「设备详情」；「···」移到头卡内，仅管理员可见 |
 | 设备信息浮层缺省「未绑定门店」「未绑定巡检模板」 | 缺省统一「-」 |
 | 检查记录只取第一页；无记录整页留白 | 触底分页，取尽显示「没有更多了」；无记录「还没有巡检记录」+「填写巡检」 |
 | 当前状态取未排序列表的第一条；无记录也显示「正常」 | 巡检列表带 `sort=createdTime,desc`（D22）取第一条；无记录仍显示「正常」（同原版） |
@@ -296,7 +296,7 @@ sources: [miniprogram/subpages/equipment/index.js, miniprogram/subpages/equipmen
 | 设备标签入口 `tag-group-list?type=EQUIPMENT_TAG` | 并入标签中心 `tag-list?type=EQUIPMENT_TAG` |
 | 列表类型 Picker 没有「全部类型」，选过退不回去 | 选项首项「全部类型」 |
 | 列表请求失败无处理（loading 不关、页面卡住）；详情查不到设备留白 | 失败显示原因 +「重新加载」；「设备不存在或已被删除」说明页 |
-| 列表从门店进入只按 shopId 过滤，界面无提示 | 标题「<门店>的设备」；无设备时「暂无设备」+「新增设备」（带 shopId） |
+| 列表从门店进入只按 shopId 过滤，界面无提示 | 标题「<门店>的设备」；无设备时「还没有设备」+「创建设备」（带 shopId） |
 | 列表 / 详情删除成功 toast「操作成功」 | toast「删除成功」 |
 | 批量编辑标签：确认后按勾选条数各打开一次标签选择页；每条用所选标签覆盖原标签，每条一个 toast | 只开一次标签选择；追加（C8 口径）；汇总成功 / 失败条数 |
 | 批量回收每条一个 toast | 汇总一条结果，失败项保持勾选 |

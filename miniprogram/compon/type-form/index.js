@@ -15,6 +15,7 @@ const RULE_ICON = 'https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB
 
 Page({
   data: {
+    navTitle: '类型',
     mode: 'view',
     state: 'loading',
     form: {},
@@ -40,7 +41,7 @@ Page({
     this.id = q.id || '';
     this.type = q.type || '';
     this.setData({ mode });
-    wx.setNavigationBarTitle({ title: mode === 'edit' ? (this.id ? '编辑类型' : '添加类型') : '类型详情' });
+    this.setData({ navTitle: mode === 'edit' ? (this.id ? '编辑类型' : '添加类型') : '类型详情' });
     this.init = {};
     let started = false;
     onInit(this, (init = {}) => {

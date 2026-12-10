@@ -92,6 +92,15 @@ Page({
   onCatalog(e) { this.setData({ catalogId: e.detail.value || '' }); this.reload(); },
   onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
   onType(e) { this.setData({ typeIdx: Number(e.detail.value) }); this.reload(); },
+  /** 清除全部筛选（空态「清除筛选」） */
+  onClear() {
+    this.status = '';
+    this.tags = [];
+    this.setData({ nameLike: '', catalogId: '', typeIdx: 0, tagText: '不限标签', statusText: '' });
+    this.reload();
+  },
+  /** G2：总数写进导航标题「活动列表（N）」，替代「现有X N」计数行 */
+  onListTotal(total) { wx.setNavigationBarTitle({ title: `活动列表（${total}）` }); },
   onClearStatus() { this.status = ''; this.setData({ statusText: '' }); this.reload(); },
   async onTags() {
     const r = await openPage(TAG_URL, { selected: this.tags }).catch(() => null);

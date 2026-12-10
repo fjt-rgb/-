@@ -19,7 +19,7 @@ Page({
       exit: 'https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png',
     },
     groupItems: [], groupId: '', types: [{ id: '', name: '全部类型' }], typeIdx: 0, tags: [],
-    sortDir: 'desc', batchMode: false, checked: {}, checkedCount: 0, parentId: '',
+    kw: '', sortDir: 'desc', batchMode: false, checked: {}, checkedCount: 0, parentId: '',
   },
   pageSize: 20,
 
@@ -59,7 +59,9 @@ Page({
     this.setData({ groupId: e.detail.value || '' });
     this.reload();
   },
-  onSearch(e) { this.kw = e.detail.value; this.reload(); },
+  onSearch(e) { this.kw = e.detail.value; this.setData({ kw: this.kw }); this.reload(); },
+  /** G8：清除全部筛选（分组 / 搜索 / 类型 / 标签） */
+  onClear() { this.kw = ''; this.setData({ kw: '', groupId: '', typeIdx: 0, tags: [] }); this.reload(); },
   onSort() {
     wx.showActionSheet({
       itemList: [`按添加时间排序 ${this.data.sortDir === 'desc' ? '↓' : '↑'}`],

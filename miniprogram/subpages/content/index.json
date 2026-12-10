@@ -2,8 +2,7 @@
   "navigationStyle": "custom",
   "backgroundColor": "#eeeeee",
   "usingComponents": {
-    "portal-head": "./components/portal-head/index",
-    "portal-tabbar": "./components/portal-tabbar/index",
+    "info-shell": "/components/info-shell/index",
     "trends-feed": "/components/trends-feed/index",
     "empty": "/components/empty/index"
   }

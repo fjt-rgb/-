@@ -1,9 +1,9 @@
 {
-  "navigationBarTitleText": "内容库列表",
+  "navigationBarTitleText": "内容库",
   "enablePullDownRefresh": true,
   "usingComponents": {
     "catalog-grid": "./components/catalog-grid/index",
-    "batch-bar": "./components/batch-bar/index",
+    "bottom-bar": "/components/bottom-bar/index",
     "search-bar": "/components/search-bar/index",
     "empty": "/components/empty/index"
   }

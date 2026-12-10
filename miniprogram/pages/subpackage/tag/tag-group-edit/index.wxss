@@ -1,18 +1,13 @@
-/* 原 tag-group-edit/index.module.scss（页面灰底 #f5f6f7、白色输入区、红色 ⊖） */
-.page { padding: 0 24rpx 24rpx; }
-.label { padding: 28rpx 8rpx 12rpx; font-size: 26rpx; color: var(--color-text-3); }
-.card { background: #fff; border-radius: 12rpx; overflow: hidden; }
-.input { height: 96rpx; padding: 0 24rpx; font-size: 30rpx; }
-.ph { color: #c0c7d1; }
-.row { display: flex; align-items: center; padding-left: 24rpx; border-bottom: 1rpx solid #f0f0f0; }
+/* G4：分组白卡与行用 app.wxss 的 .ef-*（取自门店 shop-edit）；这里只写标签行的红色 ⊖ / 青色 ⊕ 与删除按钮 */
+.tag-row { padding: 0; }
+.row-input { height: 96rpx; padding-left: 12rpx; font-size: 30rpx; }
 .minus-hit { display: flex; align-items: center; justify-content: center; width: 64rpx; height: 88rpx; margin-left: -12rpx; flex: none; }
 .minus { width: 40rpx; height: 40rpx; border-radius: 50%; background: var(--color-danger); display: flex; align-items: center; justify-content: center; flex: none; }
 .minus-in { width: 20rpx; height: 4rpx; background: #fff; border-radius: 2rpx; }
-.add { height: 96rpx; color: #333; font-size: 30rpx; border-bottom: none; }
+.add { color: #333; font-size: 30rpx; }
 .plus { width: 40rpx; height: 40rpx; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 34rpx; line-height: 1; margin-right: 24rpx; }
 .hover { background: #f7f7f7; }
 .del { margin-top: 48rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 12rpx; background: #fff; color: #ff3c32; font-size: 30rpx; }
 .del-hover { background: #f7f7f7; }
 .del.dis { opacity: .5; }
 .sk { height: 32rpx; margin: 32rpx 24rpx; border-radius: 6rpx; background: #f0f0f0; }
-.row-input { padding-left: 12rpx; }

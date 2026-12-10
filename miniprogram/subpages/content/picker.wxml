@@ -1,17 +1,18 @@
+<!-- 选择素材 / 内容库 / 频道 / 分组（G5 对齐门店选择页）：nav-header 青色头；行首勾选；底栏「取消 / 确定（N）」一次回传 -->
+<nav-header title="{{meta.title}}" theme="brand" back />
 <search-bar wx:if="{{meta.search}}" placeholder="{{meta.search}}" bind:search="onSearch" />
 <view class="list">
   <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onTap">
+    <view class="{{mode === 'multi' ? 'g-check' : 'g-radio'}} {{checked[item.id] ? 'on' : ''}}"></view>
     <image class="cv {{kind === 'group' ? 'sm' : ''}}" src="{{item.cover}}" mode="aspectFill" lazy-load />
     <view class="bd">
       <view class="tt"><text class="tn">{{item.title}}</text><text wx:if="{{item.tag}}" class="tag">{{item.tag}}</text></view>
       <view wx:if="{{item.desc}}" class="ds">{{item.desc}}</view>
     </view>
-    <view wx:if="{{mode === 'multi'}}" class="btn {{checked[item.id] ? 'on' : ''}}">{{checked[item.id] ? '已添加' : meta.add}}</view>
-    <view wx:else class="radio {{checked[item.id] ? 'on' : ''}}"></view>
   </view>
   <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="reload" />
   <empty wx:elif="{{empty}}" />
   <view wx:elif="{{loading}}" class="load-more">加载中…</view>
   <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
 </view>
-<bottom-bar wx:if="{{mode === 'multi'}}" cancel-text="取消" confirm-text="完成（{{count}}）" bind:cancel="onCancel" bind:confirm="finish" />
+<bottom-bar wx:if="{{mode === 'multi'}}" cancel-text="取消" confirm-text="确定（{{count}}）" bind:cancel="onCancel" bind:confirm="onConfirm" />

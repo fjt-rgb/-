@@ -88,3 +88,43 @@ button::after { border: none; }
 /* 整页空态 / 失败态：在剩余区域垂直居中（复刻老版 Empty 居中）；full 用于页面没有头部筛选区时 */
 .empty-center { display: flex; flex-direction: column; justify-content: center; min-height: 72vh; }
 .empty-center.full { min-height: 88vh; }
+
+/* 列表搜索白卡（取自门店 shop-list .shop-box / .filter-row，G1 起素材、内容库共用）：search-bar + 两格下拉 */
+.lf-box { padding: 12rpx; background: #fff; border-radius: 12rpx; }
+.lf-search { border-radius: 8rpx; overflow: hidden; }
+.lf-row { display: flex; align-items: center; }
+.lf-cell { flex: 1; min-width: 0; padding: 24rpx 12rpx; }
+.lf-txt { display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #999; }
+.lf-txt.on { color: var(--color-primary); }
+.lf-down { flex: none; width: 10rpx; height: 10rpx; margin: -6rpx 0 0 14rpx; border-right: 3rpx solid currentColor; border-bottom: 3rpx solid currentColor; transform: rotate(45deg); }
+.lf-sep { width: 1rpx; height: 30rpx; background: #e3e3e3; }
+
+/* 卡片灰底操作钮（取自门店 shop-card .foot / .act）：左「···」右 1–2 个动作 */
+.ca-foot { display: flex; justify-content: flex-end; align-items: center; margin-top: 16rpx; }
+.ca-btn { margin-left: 20rpx; padding: 10rpx 40rpx; border-radius: 8rpx; font-size: 26rpx; color: #333; background: #f2f2f2; }
+.ca-btn.more { margin: 0 auto 0 0; padding: 10rpx 16rpx; font-weight: 500; letter-spacing: 2rpx; }
+.ca-hover { opacity: .7; }
+
+/* 编辑页分组白卡（取自门店 shop-edit .tab-body / .ecard / .row / .k / .v，G4 起卡券、标签组共用）：
+   标签左（220rpx、30rpx，红星在后）· 值右；行间分割线左右缩进；占位 #c0c7d1 */
+.ef-body { padding: 0 24rpx 24rpx; }
+.ef-card { margin-top: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.ef-title { padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.ef-row { display: flex; align-items: center; margin: 0 24rpx; padding: 20rpx 0; min-height: 96rpx; font-size: 28rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.ef-card > .ef-row:last-child { border-bottom: 0; }
+.ef-row.col { flex-direction: column; align-items: stretch; }
+.ef-row.col .ef-k { margin-bottom: 16rpx; }
+.ef-k { width: 220rpx; flex: none; font-size: 30rpx; color: #333; }
+.ef-req { color: #ff3c32; margin-left: 4rpx; }
+.ef-v { flex: 1; min-width: 0; text-align: right; font-size: 28rpx; color: #333; }
+.ef-ph { color: #c0c7d1; }
+.ef-tip { margin: -8rpx 24rpx 0; padding-bottom: 16rpx; font-size: 24rpx; color: #999; }
+.ef-chev { width: 16rpx; height: 16rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); flex: none; margin-left: 12rpx; }
+.ef-ta { width: 100%; height: 200rpx; font-size: 28rpx; line-height: 1.6; }
+/* G15：选填多行文本 = 门店简介样式（无标签、无字数，说明写进占位，高 300rpx） */
+.ef-ta.lg { height: 300rpx; }
+
+/* 选择页行首勾选（取自门店 shop/picker .check / .radio）：多选实心勾圈、单选粗边圆点 */
+.g-check, .g-radio { flex: none; width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #c7c7cc; box-sizing: border-box; }
+.g-check.on { border-color: var(--color-primary); background: var(--color-primary); box-shadow: inset 0 0 0 6rpx #fff; }
+.g-radio.on { border: 10rpx solid var(--color-primary); }

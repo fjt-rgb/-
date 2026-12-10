@@ -83,6 +83,8 @@ Page({
     this.reload();
   },
   onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  /** G8：清除全部筛选 */
+  onClear() { this.type = ''; this.tags = []; this.setData({ nameLike: '', catalogId: '', typeIdx: 0, tagText: '不限标签' }); this.reload(); },
   onType(e) {
     const typeIdx = Number(e.detail.value);
     this.type = this.typeList[typeIdx].type;

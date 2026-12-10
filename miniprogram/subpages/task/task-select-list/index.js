@@ -1,6 +1,7 @@
 /**
  * 选择任务 / 计划（原 src/subpages/task/task-select-list）：type=TASK｜PLAN
- * 打开方 init {selected}；逐条加 / 移除即时经 eventChannel 发 selectChange / selectRemove {list, item}，页面不关闭
+ * 打开方 init {selected}；G5：行首勾选，点「确定」时按差异经 eventChannel 发 selectRemove / selectChange {list, item}
+ * （事件名与载荷不变；list 统一为确定时的最终选择，多条并发写入结果一致），然后返回；「取消」不发事件
  */
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/task');
@@ -11,14 +12,15 @@ const { stripHtml } = require('../../../utils/util');
 
 Page({
   behaviors: [pagedList],
-  data: { type: 'PLAN', kindName: '计划', nameLike: '', kw: '', focus: false, selectedMap: {} },
+  data: { type: 'PLAN', kindName: '计划', nameLike: '', kw: '', focus: false, selectedMap: {}, count: 0 },
   async onLoad(q) {
     const type = q.type === 'TASK' ? 'TASK' : 'PLAN';
     const kindName = type === 'TASK' ? '任务' : '计划';
     this.setData({ type, kindName });
     this.pageSize = 20;
     this.selected = [];
-    onInit(this, (init = {}) => this.setSelected(init.selected || []));
+    this.initial = [];
+    onInit(this, (init = {}) => { this.initial = (init.selected || []).slice(); this.setSelected(this.initial); });
     // 类型名只拉一次
     await svc.customTypes(type === 'TASK' ? 'TASK_TYPE_MANAGE' : 'PLAN_TYPE_MANAGE', { silent: true }).then((r) => types.setCustom(type, r.data)).catch(() => {});
     this.reload();
@@ -29,7 +31,7 @@ Page({
     this.selected = list;
     const selectedMap = {};
     list.forEach((i) => { selectedMap[i.id] = true; });
-    this.setData({ selectedMap });
+    this.setData({ selectedMap, count: list.length });
   },
   async fetchPage({ pageNum, pageSize }) {
     const isTask = this.data.type === 'TASK';
@@ -58,29 +60,31 @@ Page({
     this.reload();
   },
   channel() { return this.getOpenerEventChannel && this.getOpenerEventChannel(); },
-  onAct(e) {
-    const item = this.data.list[e.currentTarget.dataset.i];
-    if (this.data.selectedMap[item.id]) this.onAdded(e); else this.onAdd(e);
+  onCheck(e) {
+    const row = this.data.list.find((r) => r.id === e.detail.id);
+    if (!row) return;
+    const item = row.raw;
+    const on = !this.data.selectedMap[item.id];
+    this.setSelected(on ? this.selected.concat([item]) : this.selected.filter((i) => i.id !== item.id));
   },
-  onAdd(e) {
-    const item = this.data.list[e.currentTarget.dataset.i].raw;
-    const list = this.selected.concat([item]);
-    this.setSelected(list);
-    const ch = this.channel();
-    if (ch && ch.emit) ch.emit('selectChange', { list, item });
-  },
-  onAdded(e) {
-    const item = this.data.list[e.currentTarget.dataset.i].raw;
+  onCancel() { wx.navigateBack(); },
+  /** 确定：已有项被取消勾选时先确认一次，再按差异逐条发事件并返回 */
+  onOk() {
     const k = this.data.kindName;
-    wx.showActionSheet({
-      alertText: `移除后，该${k}将不会展示`,
-      itemList: [`移除${k}`],
-      success: () => {
-        const list = this.selected.filter((i) => i.id !== item.id);
-        this.setSelected(list);
-        const ch = this.channel();
-        if (ch && ch.emit) ch.emit('selectRemove', { list, item });
-      },
-    });
+    const ids = new Set(this.selected.map((i) => i.id));
+    const was = new Set(this.initial.map((i) => i.id));
+    const removed = this.initial.filter((i) => !ids.has(i.id));
+    const added = this.selected.filter((i) => !was.has(i.id));
+    const done = () => {
+      const ch = this.channel();
+      const list = this.selected.slice();
+      if (ch && ch.emit) {
+        removed.forEach((item) => ch.emit('selectRemove', { list, item }));
+        added.forEach((item) => ch.emit('selectChange', { list, item }));
+      }
+      wx.navigateBack();
+    };
+    if (!removed.length) { done(); return; }
+    wx.showModal({ title: `移除 ${removed.length} 个${k}？`, content: `移除后，该${k}将不会展示`, success: (r) => { if (r.confirm) done(); } });
   },
 });

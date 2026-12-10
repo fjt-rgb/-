@@ -16,6 +16,7 @@ const ATT_NAMES = { image: '图片', link: '链接', miniprogram: '小程序' };
 
 Page({
   data: {
+    navTitle: '创建任务',
     id: '', planName: '',
     form: { planName: '', crowdId: '', type: '', date: '', time: '', content: '', attachments: [], repeat: 0, repeatType: 0, repeatValue: '', stopRepeat: 1, stopTimes: '', stopDate: '' },
     crowds: [], crowdIdx: -1, taskTypes: types.TASK_TYPES.map((t) => ({ name: t.name, type: t.type })), typeIdx: -1,
@@ -26,7 +27,7 @@ Page({
     this.planId = q.planId || '';
     const id = q.id || '';
     this.setData({ id, planName: q.planName ? decodeURIComponent(q.planName) : '' });
-    wx.setNavigationBarTitle({ title: id ? '编辑任务' : '创建任务' });
+    this.setData({ navTitle: id ? '编辑任务' : '创建任务' });
     const session = await login().catch(() => ({}));
     const account = session.account || {};
     // 原 getAccountInfo().openId；缺省再取 user.wx.openId

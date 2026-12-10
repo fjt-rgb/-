@@ -58,7 +58,8 @@ Page({
     this.tags = [];
     this.typeList = [{ name: '全部类型', type: '' }].concat(svc.SYS_TYPES.map((t) => ({ name: t.name, type: t.type })));
     this.setData({ view, catalogId: q.catalogId || '', gridMode: q.grid === 'type' && view === 'all' ? 'type' : 'group' });
-    wx.setNavigationBarTitle({ title: q.name && view === 'all' ? decodeURIComponent(q.name) : '商品列表' });
+    this.titleBase = q.name && view === 'all' ? decodeURIComponent(q.name) : '商品列表';
+    wx.setNavigationBarTitle({ title: this.titleBase });
     const pos = await getStaffPosition().catch(() => '');
     if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
     if (view === 'all') await this.loadMeta();
@@ -134,6 +135,15 @@ Page({
 
   /* ---------- 筛选 ---------- */
   /** filter-grid：再点一次取消选中（value 为 ''） */
+  /** G9：总数写进导航标题「商品列表（36）」（不加计数行），随筛选刷新 */
+  onListTotal(total) { wx.setNavigationBarTitle({ title: `${this.titleBase}（${total}）` }); },
+  /** G8：清除全部筛选 */
+  onClear() {
+    this.type = '';
+    this.tags = [];
+    this.setData({ catalogId: '', nameLike: '', typeIdx: 0, typeValue: '', shopTypeIdx: 0, tagText: '不限标签' });
+    this.reload();
+  },
   onCatalog(e) {
     this.setData({ catalogId: e.detail.value || '' });
     this.reload();

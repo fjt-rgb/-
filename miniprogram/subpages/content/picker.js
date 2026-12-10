@@ -3,6 +3,7 @@
  * ?kind=material|space|channel|group &mode=single|multi &catalogType=（group 用）
  * init {selected: [id], items?: [完整对象]} → emit picked {added: [id], removed: [id], items: [已选对象]}
  * 重构：一个页面支撑素材 / 内容库 / 频道 / 分组选择；已选回显；移除已有项二次确认
+ * G5：nav-header 青色头、行首勾选（原行右「加X / 已添加」胶囊）；移除确认挪到「确定」时统一弹一次
  */
 const pagedList = require('../../behaviors/paged-list');
 const svc = require('../../services/content');
@@ -10,10 +11,10 @@ const C = require('./utils/const');
 const { onInit, emitBack } = require('../../utils/nav');
 
 const KINDS = {
-  material: { title: '选择素材', paged: true, search: '请输入素材名称', add: '加素材', rmTitle: '移除内素材', rmText: '移除后，该素材将不会展示' },
-  space: { title: '选择内容库', paged: true, search: '请输入内容库名称', add: '加内容库', rmTitle: '移除内容库', rmText: '移除后，该内容库将不会展示' },
-  channel: { title: '选择频道', paged: false, search: '请输入频道名称', add: '加频道', rmTitle: '移除频道', rmText: '移除后，该频道将不会展示' },
-  group: { title: '选择分组', paged: false, search: '', add: '选择' },
+  material: { title: '选择素材', paged: true, search: '请输入素材名称', noun: '素材', rmText: '移除后，该素材将不会展示' },
+  space: { title: '选择内容库', paged: true, search: '请输入内容库名称', noun: '内容库', rmText: '移除后，该内容库将不会展示' },
+  channel: { title: '选择频道', paged: false, search: '请输入频道名称', noun: '频道', rmText: '移除后，该频道将不会展示' },
+  group: { title: '选择分组', paged: false, search: '' },
 };
 
 Page({
@@ -25,7 +26,6 @@ Page({
     this.catalogType = query.catalogType || 'FILE_GROUP_MANAGE';
     this.initial = [];
     this.pool = {};
-    wx.setNavigationBarTitle({ title: KINDS[kind].title });
     this.setData({ kind, mode: query.mode === 'single' ? 'single' : 'multi', meta: KINDS[kind] });
     onInit(this, (init) => {
       const selected = (init && init.selected) || [];
@@ -80,13 +80,18 @@ Page({
       return;
     }
     const on = !this.data.checked[id];
-    const apply = () => this.setData({ [`checked.${id}`]: on, count: this.data.count + (on ? 1 : -1) });
-    const { meta } = this.data;
-    if (!on && meta.rmTitle && this.initial.includes(id)) {
-      wx.showModal({ title: meta.rmTitle, content: meta.rmText, success: (r) => { if (r.confirm) apply(); } });
+    this.setData({ [`checked.${id}`]: on, count: this.data.count + (on ? 1 : -1) });
+  },
+
+  /** 确定：取消勾选了已有项时统一确认一次「移除 N 个X？」，再一次回传 */
+  onConfirm() {
+    const { checked, meta } = this.data;
+    const removed = this.initial.filter((id) => !checked[id]);
+    if (removed.length && meta.noun) {
+      wx.showModal({ title: `移除 ${removed.length} 个${meta.noun}？`, content: meta.rmText, success: (r) => { if (r.confirm) this.finish(); } });
       return;
     }
-    apply();
+    this.finish();
   },
 
   finish() {

@@ -1,7 +1,9 @@
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back bind:height="onNavH" />
 <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
 <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="onRetry" />
 <block wx:else>
-  <tabs items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+  <tabs items="{{tabs}}" current="{{tab}}" sticky top="{{navH}}" bind:change="onTab" />
   <view wx:if="{{tab === 0}}" class="card">
     <view class="card-title">基本信息</view>
     <view class="row">

@@ -1,3 +1,5 @@
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back />
 <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
 <view wx:elif="{{loading}}" class="load-more">加载中…</view>
 <block wx:else>
@@ -10,5 +12,5 @@
       <view class="row"><view class="lb">设置频道ID</view><input class="ipt" value="{{pdId}}" data-k="pdId" placeholder="请输入频道ID" placeholder-class="ph" bindinput="onInput" /></view>
     </view>
   </view>
-  <bottom-bar cancel-text="取消" confirm-text="{{id ? '保存' : '创建'}}" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel" />
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel" />
 </block>

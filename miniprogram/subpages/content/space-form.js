@@ -13,17 +13,20 @@ const { toast } = require('../../utils/util');
 
 Page({
   data: {
+    navTitle: '创建内容库', navH: 0,
     id: '', loading: true, error: '', submitting: false, tab: 0, tabs: ['内容库', '设置'],
     title: '', description: '', cover: [], logo: C.DEFAULT_LOGO, groupId: '', groupName: '', tags: [],
     employees: [], staffs: [], sellerId: '', iconShow: false,
   },
 
+  /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
+  onNavH(e) { this.setData({ navH: e.detail.height }); },
   async onLoad(query) {
     const id = query.id || '';
     this.typeCode = query.typeId || '';
     this.typeTitle = query.typeTitle ? decodeURIComponent(query.typeTitle) : '';
     this.raw = null;
-    wx.setNavigationBarTitle({ title: id ? '编辑内容库' : '创建内容库' });
+    this.setData({ navTitle: id ? '编辑内容库' : '创建内容库' });
     this.setData({ id, sellerId: await H.sellerId() });
     if (id) this.load(); else this.setData({ loading: false });
   },

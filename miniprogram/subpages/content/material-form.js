@@ -29,6 +29,7 @@ function typeCatalogOf(code) {
 
 Page({
   data: {
+    navTitle: '创建素材', navH: 0,
     form: 'attach', id: '', loading: true, error: '', submitting: false,
     tab: 0, tabs: ['素材', '设置'],
     title: '', description: '', cover: [], logo: '', shopName: '', shopId: '', groupName: '', tags: [],
@@ -36,6 +37,8 @@ Page({
     attachInit: [], blockList: [], iconShow: false,
   },
 
+  /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
+  onNavH(e) { this.setData({ navH: e.detail.height }); },
   async onLoad(query) {
     const form = query.form || 'attach';
     const id = query.id || '';
@@ -46,7 +49,7 @@ Page({
     this.catalogs = [];
     this.group = null;
     this.goods = null;
-    wx.setNavigationBarTitle({ title: id ? '编辑素材' : '创建素材' });
+    this.setData({ navTitle: id ? '编辑素材' : '创建素材' });
     this.setData({ form, id, hideShopGroup: this.typeCode === 'AI_TSC' });
     const sellerId = await H.sellerId();
     this.setData({ special: form === 'attach' && H.MATERIAL_PRODUCT_SELLERS.includes(sellerId) });

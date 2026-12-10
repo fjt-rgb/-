@@ -1,23 +1,32 @@
 <view class="page">
   <catalog-grid items="{{groups}}" value="{{catalogId}}" loading="{{groupsLoading}}" bind:change="onGroup" />
-  <view class="filter">
-    <search-bar placeholder="请输入名称" bind:search="onSearch" />
-    <view class="pickers">
-      <picker class="pk" range="{{typeOptions}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
-        <view class="pv"><text class="ellipsis">{{typeOptions[typeIndex].name}}</text><view class="dn"></view></view>
+  <!-- 门店同款搜索白卡（G1）：搜索 + 类型 / 标签两格；计数改写在导航标题「素材（N）」 -->
+  <view class="lf-box filter">
+    <view class="lf-search"><search-bar variant="filter" placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" /></view>
+    <view class="lf-row">
+      <picker class="lf-cell" range="{{typeOptions}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
+        <view class="lf-txt {{typeIndex ? 'on' : ''}}"><text class="ellipsis">{{typeOptions[typeIndex].name}}</text><view class="lf-down"></view></view>
       </picker>
-      <view class="pk" bindtap="onTags"><view class="pv"><text class="ellipsis">{{tagText}}</text><view class="dn"></view></view></view>
+      <view class="lf-sep"></view>
+      <view class="lf-cell" hover-class="hv-op" bindtap="onTags">
+        <view class="lf-txt {{tags.length ? 'on' : ''}}"><text class="ellipsis">{{tagText}}</text><view class="lf-down"></view></view>
+      </view>
     </view>
-    <view class="total">现有内容素材{{total || 0}}个</view>
   </view>
   <view class="list">
     <material-card wx:for="{{list}}" wx:key="id" item="{{item}}" type-name="{{item._type}}" seller-id="{{sellerId}}" footer
       checkable="{{editing}}" checked="{{checked[item.id]}}"
       bind:open="onOpen" bind:edit="onEdit" bind:more="onMore" bind:check="onCheck" />
   </view>
-  <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="reload" />
-  <empty wx:elif="{{empty}}" />
+  <!-- G8 门店三态 -->
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <block wx:elif="{{empty}}">
+    <empty wx:if="{{keyword || catalogId || typeIndex || tags.length}}" text="没有符合条件的素材" action="清除筛选" bind:action="onClear" />
+    <empty wx:else text="还没有素材" action="创建素材" bind:action="onAdd" />
+  </block>
   <view wx:elif="{{loading}}" class="load-more">加载中…</view>
   <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
 </view>
-<batch-bar editing="{{editing}}" add-text="新增素材" count="{{checkedCount}}" bind:add="onAdd" bind:batch="onBatch" bind:tags="onBatchTags" bind:recycle="onBatchRecycle" bind:cancel="onCancelBatch" />
+<!-- 门店同款图标底栏：⊕ 新增素材 / 批量操作；批量态 编辑标签 / 回收 / 取消编辑 -->
+<bottom-bar wx:if="{{!editing}}" variant="tool" confirm-text="新增素材" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
+<bottom-bar wx:else variant="tool" items="{{batchItems}}" bind:itemtap="onBatchItem" />

@@ -43,7 +43,6 @@ Component({
     BATCH_ICON: 'https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png',
   },
   lifetimes: {
-    detached() { clearTimeout(this.kwTimer); },
     async attached() {
       this.pageSize = 20;
       const q = this.data.query || {};
@@ -117,14 +116,10 @@ Component({
 
     /* ---------- 公共筛选 ---------- */
     onSearch(e) { this.setData({ nameLike: (e.detail.value || '').trim() }); this.refresh(); },
-    /** manage 灰底搜索条：输入防抖 300ms，确认键立即搜 */
-    onKwInput(e) {
-      const kw = e.detail.value || '';
-      clearTimeout(this.kwTimer);
-      this.kwTimer = setTimeout(() => this.onSearch({ detail: { value: kw } }), 300);
-    },
-    onKwConfirm(e) { clearTimeout(this.kwTimer); this.onSearch({ detail: { value: e.detail.value } }); },
-    onKwClear() { clearTimeout(this.kwTimer); this.onSearch({ detail: { value: '' } }); },
+    /** G11：manage 总数写导航标题「客户列表（N）」（paged-list 第 1 页后调用） */
+    onListTotal(total) { if (this.data.scope === 'manage') wx.setNavigationBarTitle({ title: `客户列表（${total}）` }); },
+    /** G8：manage 清除全部筛选 */
+    onClear() { this.setData({ nameLike: '', tags: [], memberType: '', addWay: '', channelIndex: 0 }); this.refresh(); },
     async onTagFilter() {
       const picked = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=CUSTOMER_TAG&title=客户标签',
         { selected: this.data.tags, searchParams: { categoryCode: 'CUSTOMER_TAG' } }).catch(() => null);

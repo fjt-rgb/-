@@ -931,182 +931,6 @@
   "done": true
  },
  {
-  "page": "tag-group-list",
-  "title": "标签管理（带 type 固定类型）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "4 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 55 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "上下游标签：固定类型、组列表按 type=STREAM_TAG 拉取",
-    "ok": true,
-    "evidence": "组 3（ready）"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 39 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=3 n=3"
-   },
-   {
-    "name": "商家标签：固定类型、组列表按 type=MERCHANT_TAG 拉取",
-    "ok": true,
-    "evidence": "组 1（ready）"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "10 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 256 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "客户标签：固定类型、组列表按 type=CUSTOMER_TAG 拉取",
-    "ok": true,
-    "evidence": "组 9（ready）"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "6 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 83 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=5 n=5; GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "客户群标签：固定类型、组列表按 type=GROUPCHAT_TAG 拉取",
-    "ok": true,
-    "evidence": "组 5（ready）"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 63 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=3 n=3"
-   },
-   {
-    "name": "铺位标签：固定类型、组列表按 type=POI_TAG 拉取",
-    "ok": true,
-    "evidence": "组 2（ready）"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "商业体标签：固定类型、组列表按 type=POB_TAG 拉取",
-    "ok": true,
-    "evidence": "组 2（ready）"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-STREAM_TAG.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-MERCHANT_TAG.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-CUSTOMER_TAG.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-GROUPCHAT_TAG.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-POI_TAG.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-POB_TAG.png"
-  ],
-  "at": "2026-12-10T12:10:38.342Z",
-  "keys": [
-   "pages/subpackage/tag/tag-group-list/index"
-  ],
-  "done": true
- },
- {
   "page": "tag-info",
   "title": "标签详情",
   "level": "V4",
@@ -1235,113 +1059,6 @@
   "at": "2026-12-10T12:11:54.552Z",
   "keys": [
    "pages/subpackage/tag/tag-statis/index"
-  ],
-  "done": true
- },
- {
-  "page": "tag-group-edit",
-  "title": "标签组编辑",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "取到客户标签组 id",
-    "ok": true,
-    "evidence": "5 组"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-group-edit/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-group-edit/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-group-edit/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-group-edit/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 24 字；GET /sc/v1/sellers/{sid}/catalogs/65bb99972a6df6399c84125c 200; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1"
-   },
-   {
-    "name": "编辑态回显组名与标签",
-    "ok": true,
-    "evidence": "组名 有，标签 1"
-   },
-   {
-    "name": "增一行",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "删末行",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "校验：组名为空提示",
-    "ok": true,
-    "evidence": "UI toast:请输入标签组名称"
-   },
-   {
-    "name": "校验：已有标签清空提示",
-    "ok": true,
-    "evidence": "UI toast:标签内容不能为空，删除请点左侧按钮"
-   },
-   {
-    "name": "新建态：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "新建态：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "0 个请求"
-   },
-   {
-    "name": "新建态：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "新建态：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 30 字；"
-   },
-   {
-    "name": "新建态一空行",
-    "ok": true,
-    "evidence": "1 行"
-   },
-   {
-    "name": "校验：至少一个标签",
-    "ok": true,
-    "evidence": "UI toast:至少需要一个标签"
-   },
-   {
-    "name": "校验：标签重复",
-    "ok": true,
-    "evidence": "UI toast:标签「a」重复"
-   },
-   {
-    "name": "[记] 新建 / 编辑 / 删除组",
-    "ok": true,
-    "evidence": "V5（待测试环境）"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-edit-tag-group-edit-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-edit-new.png"
-  ],
-  "at": "2026-12-10T12:12:00.732Z",
-  "keys": [
-   "pages/subpackage/tag/tag-group-edit/index"
   ],
   "done": true
  },
@@ -2119,67 +1836,6 @@
   "done": true
  },
  {
-  "page": "tag-rule",
-  "title": "配置标签规则",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "pages/subpackage/tag/tag-rule/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-rule/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-rule/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-rule/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1"
-   },
-   {
-    "name": "规则回显（类型与已选数）",
-    "ok": true,
-    "evidence": "有规则：类型 企微标签，已选 1"
-   },
-   {
-    "name": "切类型清空已选",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "未选标签提交 → 提示（不发请求）",
-    "ok": true,
-    "evidence": "UI toast:请选择标签"
-   },
-   {
-    "name": "选择标签 → tag-picker（按线索类型带参）",
-    "ok": true,
-    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E6%A0&categoryCode=GROUPMEAL_CLUE categoryCode=GROUPMEAL_CLUE"
-   },
-   {
-    "name": "[记] 选标签回传（完成）",
-    "ok": true,
-    "evidence": "tag-picker 回传已在第一轮 V4 核过；保存规则 V5"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-rule-tag-rule-index.png"
-  ],
-  "at": "2026-12-10T13:07:22.722Z",
-  "keys": [
-   "pages/subpackage/tag/tag-rule/index"
-  ],
-  "done": true
- },
- {
   "page": "tag-list",
   "title": "标签列表",
   "level": "V4",
@@ -2472,6 +2128,338 @@
   "at": "2026-12-10T16:53:07.922Z",
   "keys": [
    "pages/subpackage/business-center/shopall-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-group-list",
+  "title": "标签管理（带 type 固定类型）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 55 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "上下游标签：固定类型、组列表按 type=STREAM_TAG 拉取",
+    "ok": true,
+    "evidence": "组 3（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 39 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=3 n=3"
+   },
+   {
+    "name": "商家标签：固定类型、组列表按 type=MERCHANT_TAG 拉取",
+    "ok": true,
+    "evidence": "组 1（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "10 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 256 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "客户标签：固定类型、组列表按 type=CUSTOMER_TAG 拉取",
+    "ok": true,
+    "evidence": "组 9（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 83 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=5 n=5; GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "客户群标签：固定类型、组列表按 type=GROUPCHAT_TAG 拉取",
+    "ok": true,
+    "evidence": "组 5（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 63 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=3 n=3"
+   },
+   {
+    "name": "铺位标签：固定类型、组列表按 type=POI_TAG 拉取",
+    "ok": true,
+    "evidence": "组 2（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "商业体标签：固定类型、组列表按 type=POB_TAG 拉取",
+    "ok": true,
+    "evidence": "组 2（ready）"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:20:38.287Z",
+  "keys": [
+   "pages/subpackage/tag/tag-group-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-group-edit",
+  "title": "标签组编辑",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "取到客户标签组 id",
+    "ok": true,
+    "evidence": "5 组"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 39 字；GET /sc/v1/sellers/{sid}/catalogs/65bb99972a6df6399c84125c 200; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1"
+   },
+   {
+    "name": "编辑态回显组名与标签",
+    "ok": true,
+    "evidence": "组名 有，标签 1"
+   },
+   {
+    "name": "增一行",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "删末行",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "校验：组名为空提示",
+    "ok": true,
+    "evidence": "UI toast:请输入标签组名称"
+   },
+   {
+    "name": "校验：已有标签清空提示",
+    "ok": true,
+    "evidence": "UI toast:标签内容不能为空，删除请点左侧按钮"
+   },
+   {
+    "name": "新建态：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建态：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "新建态：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建态：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 46 字；"
+   },
+   {
+    "name": "新建态一空行",
+    "ok": true,
+    "evidence": "1 行"
+   },
+   {
+    "name": "校验：至少一个标签",
+    "ok": true,
+    "evidence": "UI toast:至少需要一个标签"
+   },
+   {
+    "name": "校验：标签重复",
+    "ok": true,
+    "evidence": "UI toast:标签「a」重复"
+   },
+   {
+    "name": "[记] 新建 / 编辑 / 删除组",
+    "ok": true,
+    "evidence": "V5（待测试环境）"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:21:32.118Z",
+  "keys": [
+   "pages/subpackage/tag/tag-group-edit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-rule",
+  "title": "配置标签规则",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1"
+   },
+   {
+    "name": "规则回显（类型与已选数）",
+    "ok": true,
+    "evidence": "有规则：类型 企微标签，已选 1"
+   },
+   {
+    "name": "切类型清空已选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "未选标签提交 → 提示（不发请求）",
+    "ok": true,
+    "evidence": "UI toast:请选择标签"
+   },
+   {
+    "name": "选择标签 → tag-picker（按线索类型带参）",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E6%A0&categoryCode=GROUPMEAL_CLUE categoryCode=GROUPMEAL_CLUE"
+   },
+   {
+    "name": "[记] 选标签回传（完成）",
+    "ok": true,
+    "evidence": "tag-picker 回传已在第一轮 V4 核过；保存规则 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T18:21:58.793Z",
+  "keys": [
+   "pages/subpackage/tag/tag-rule/index"
   ],
   "done": true
  }

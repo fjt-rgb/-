@@ -16,6 +16,7 @@ const PREPAID = C.SETTLEMENTS[0].id;
 
 Page({
   data: {
+    navTitle: '创建任务', navH: 0,
     // 多行占位（原写 &#10; 在小程序里会原样显示）
     descPh: '商家名称:xxx商家\n时间:4.25~5.6\n拍摄要求:真人出镜+口播，视频30S以上。\n发布要求:三个月内不允许删除作品',
     current: 0,
@@ -48,6 +49,8 @@ Page({
     saving: false,
   },
 
+  /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
+  onNavH(e) { this.setData({ navH: e.detail.height }); },
   onLoad(q) {
     this.type = q.type ? decodeURIComponent(q.type) : '';
     this.from = q.from || '';
@@ -62,7 +65,7 @@ Page({
   applyType(type) {
     const name = types.taskTypeName(type) || '任务';
     this.setData({ typeName: name, isLive: type === 'TASK_TYPE_DY_DIRECT_SEEDING', hasShop: pools.hasShopAddress(type) });
-    wx.setNavigationBarTitle({ title: `${this.data.isEdit || this.task ? '编辑' : '创建'}${name}` });
+    this.setData({ navTitle: `${this.data.isEdit || this.task ? '编辑' : '创建'}${name}` });
   },
 
   async load(id) {

@@ -222,6 +222,9 @@ async function couponList(t, label) {
   await t.act('类型筛选回全部', () => t.call('onType', t.ev({}, { value: 0 })));
   await t.nav('标签筛选进标签选择页', () => t.call('onTags'), /tag-picker/);
   await t.bottom();
+  // G2：空态「清除筛选」复位全部筛选
+  await t.call('onType', t.ev({}, { value: 1 })); await t.idle();
+  await t.act('清除筛选', () => t.call('onClear'), { ok: async () => { const x = await t.data(); return x.typeIdx === 0 && !x.name && x.tagText === '不限标签'; } });
   return d;
 }
 S.push({ id: 'coupons-list', keys: ['pages/subpackage/coupons/coupons-list/index'], title: '卡券列表（随优惠券列表）', async fn(t) {
@@ -307,6 +310,8 @@ S.push({ id: 'activitys-list-two', keys: ['subpages/activitys/activitys-list-two
   t.check('批量态全选', b.batch && b.checkedCount === b.list.length, `${b.checkedCount}/${b.list.length}`);
   await t.act('批量编辑标签确认框按取消（不写）', () => t.call('onBatchTags'), { ok: async ({ ui, reqs }) => ui.some((u) => u.k === 'modal') && !reqs.some((r) => r.blocked) });
   await t.call('onCancelBatch');
+  await t.call('onType', t.ev({}, { value: 1 })); await t.idle();
+  await t.act('清除筛选（G2 空态动作）', () => t.call('onClear'), { ok: async () => { const x = await t.data(); return x.typeIdx === 0 && !x.nameLike && !x.catalogId && !x.statusText; } });
   const sid = await shopId(t);
   await t.open(`/subpages/activitys/activitys-list-two/index?shopId=${sid}`, { label: '带 shopId', allowEmpty: true });
   t.check('带 shopId 只看本店', (t.lastReqs || []).some((r) => r.url.includes(`shopId=${sid}`) || String(r.data).includes(sid)), '');
@@ -445,8 +450,10 @@ S.push({ id: 'picker-space', keys: ['subpages/content/content-select-listnrk/ind
   const d = await t.data();
   t.check('预选回显', d.count === sel.length && sel.every((id) => d.checked[id]), `count=${d.count}`);
   if (sel[0]) {
-    await t.act('取消已有 → 确认框（按取消）', () => t.call('onTap', t.ev({ id: sel[0] })), { ok: async ({ ui }) => ui.some((u) => u.k === 'modal' && /移除内容库/.test(u.title)) });
-    t.check('取消确认后仍勾选', (await t.data()).checked[sel[0]], '');
+    // G5：取消勾选即时生效；移除确认挪到「确定」时统一弹一次（按取消 → 留在选择页、不回传）
+    await t.act('取消勾选已有（不弹框）', () => t.call('onTap', t.ev({ id: sel[0] })), { ok: async ({ ui }) => !ui.some((u) => u.k === 'modal') && !(await t.data()).checked[sel[0]] });
+    await t.act('确定 → 移除确认框（按取消）', () => t.call('onConfirm'), { ok: async ({ ui }) => ui.some((u) => u.k === 'modal' && /移除 1 个内容库/.test(u.title)) });
+    t.check('取消确认后不回传、留在选择页', !Object.keys(await t.takeBack()).length && /content\/picker/.test((await t.cur()).path), '');
   }
   t.note('V5', '完成后分组内容库变化');
   t.level('V4');
@@ -675,7 +682,11 @@ S.push({ id: 'picker-channel', keys: ['subpages/channel/channelgrouping-select-l
   const d = await t.data();
   t.check('列表与预选', d.list.length > 0 && d.count === sel.length, `${d.list.length} 个`);
   await t.act('搜索频道名', () => t.call('onSearch', t.ev({}, { value: chs[0] ? String(chs[0].name).slice(0, 2) : 'a' })), { ok: async ({ reqs }) => reqs.some((r) => /nameLike/.test(`${r.url}${r.data}`)) });
-  if (sel[0]) await t.act('取消已有 → 确认框（取消）', () => t.call('onTap', t.ev({ id: sel[0] })), { ok: async ({ ui }) => ui.some((u) => u.k === 'modal') });
+  if (sel[0]) {
+    // G5：取消勾选不弹框，「确定」时统一确认
+    await t.call('onTap', t.ev({ id: sel[0] }));
+    await t.act('确定 → 移除确认框（取消）', () => t.call('onConfirm'), { ok: async ({ ui }) => ui.some((u) => u.k === 'modal' && /移除 1 个频道/.test(u.title)) });
+  }
   t.level('V4');
 } });
 
@@ -743,7 +754,8 @@ S.push({ id: 'material-list', keys: ['subpages/source/source-list/index'], title
   await t.call('onBatch');
   if (d.list[0]) await t.call('onCheck', t.ev({}, { item: d.list[0] }));
   t.check('批量态勾选', (await t.data()).checkedCount === (d.list[0] ? 1 : 0), '');
-  await t.act('批量回收确认框（取消）', () => t.call('onBatchRecycle'), { ok: async ({ ui, reqs }) => ui.some((u) => u.k === 'modal') && !reqs.some((r) => r.blocked) });
+  // G1：批量态图标底栏 items → onBatchItem 分发
+  await t.act('批量回收确认框（取消）', () => t.call('onBatchItem', t.ev({}, { key: 'recycle' })), { ok: async ({ ui, reqs }) => ui.some((u) => u.k === 'modal') && !reqs.some((r) => r.blocked) });
   await t.call('onCancelBatch');
   const sid = await shopId(t);
   await t.open(`/subpages/content/material-list?shopId=${sid}`, { label: '门店入口', allowEmpty: true });
@@ -877,7 +889,10 @@ S.push({ id: 'picker-material', keys: ['subpages/source/source-select-list/index
   await t.bottom();
   const d2 = await t.data();
   const pre = Object.keys(d2.checked).find((k) => d2.checked[k]);
-  if (pre) await t.act('取消已有确认（取消）', () => t.call('onTap', t.ev({ id: pre })), { ok: async ({ ui }) => ui.some((u) => u.k === 'modal') });
+  if (pre) {
+    await t.call('onTap', t.ev({ id: pre }));
+    await t.act('确定 → 移除确认（取消）', () => t.call('onConfirm'), { ok: async ({ ui }) => ui.some((u) => u.k === 'modal' && /移除 \d+ 个素材/.test(u.title)) });
+  }
   await back(t);
   t.note('V5', '完成后内容库素材数变化');
   t.level('V4');

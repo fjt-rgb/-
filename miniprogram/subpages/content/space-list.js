@@ -15,17 +15,20 @@ Page({
   data: {
     groups: [], groupsLoading: true, catalogId: '',
     keyword: '', typeOptions: [{ name: '全部类型', id: '' }], typeIndex: 0, tags: [], tagText: '不限标签',
-    editing: false, checked: {}, checkedCount: 0, banner: C.DEFAULT_BANNER,
+    editing: false, checked: {}, checkedCount: 0, batchItems: C.BATCH_TOOL_ITEMS, banner: C.DEFAULT_BANNER,
   },
 
   async onLoad(query) {
     this.query = query || {};
-    if (query.title) wx.setNavigationBarTitle({ title: decodeURIComponent(query.title) });
+    this.titleBase = query.title ? decodeURIComponent(query.title) : '内容库';
+    if (query.title) wx.setNavigationBarTitle({ title: this.titleBase });
     this.loadGroups();
     await this.loadTypes();
     this.reload();
   },
   onPullDownRefresh() { this.reload(); },
+  /** G1：总数写进导航标题「内容库（12）」（替代卡内计数行），刷新 / 筛选后随第 1 页更新 */
+  onListTotal(total) { wx.setNavigationBarTitle({ title: `${this.titleBase}（${total}）` }); },
   onReachBottom() { this.loadMore(); },
 
   async loadGroups() {
@@ -61,6 +64,8 @@ Page({
 
   onGroup(e) { this.setData({ catalogId: e.detail.value }); this.reload(); },
   onSearch(e) { this.setData({ keyword: e.detail.value }); this.reload(); },
+  /** G8：清除全部筛选 */
+  onClear() { this.setData({ keyword: '', catalogId: '', typeIndex: 0, tags: [], tagText: '不限标签' }); this.reload(); },
   onType(e) { this.setData({ typeIndex: Number(e.detail.value) }); this.reload(); },
   async onTags() {
     const tags = await H.pickTags('CONTENT_TAG', this.data.tags, '选择内容库标签');
@@ -102,6 +107,10 @@ Page({
   /* —— 批量 —— */
   onBatch() { this.setData({ editing: true, checked: {}, checkedCount: 0 }); },
   onCancelBatch() { this.setData({ editing: false, checked: {}, checkedCount: 0 }); },
+  onBatchItem(e) {
+    const fn = { tags: 'onBatchTags', recycle: 'onBatchRecycle', cancel: 'onCancelBatch' }[e.detail.key];
+    if (fn) this[fn]();
+  },
   toggle(id) {
     const on = !this.data.checked[id];
     this.setData({ [`checked.${id}`]: on, checkedCount: this.data.checkedCount + (on ? 1 : -1) });

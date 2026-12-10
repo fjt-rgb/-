@@ -9,11 +9,11 @@ const { getStaffInfo } = require('../../utils/seller');
 const { toast } = require('../../utils/util');
 
 Page({
-  data: { id: '', loading: false, error: '', submitting: false, name: '', description: '', cover: [], pdId: '' },
+  data: {navTitle: '创建频道',  id: '', loading: false, error: '', submitting: false, name: '', description: '', cover: [], pdId: '' },
 
   onLoad(query) {
     const id = query.id || '';
-    wx.setNavigationBarTitle({ title: id ? '编辑频道' : '创建频道' });
+    this.setData({ navTitle: id ? '编辑频道' : '创建频道' });
     this.setData({ id });
     if (id) this.load();
   },

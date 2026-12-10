@@ -1,3 +1,5 @@
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back />
 <view class="wrap">
   <view wx:if="{{loading}}" class="load-more">加载中…</view>
   <card title="基本信息">
@@ -37,4 +39,4 @@
     </picker>
   </card>
 </view>
-<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="{{isEdit ? '保存' : '创建'}}" loading="{{saving}}" bind:confirm="onSubmit" />
+<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="保存" loading="{{saving}}" bind:confirm="onSubmit" />

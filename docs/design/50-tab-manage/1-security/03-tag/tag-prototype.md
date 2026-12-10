@@ -83,12 +83,12 @@ sources: [miniprogram/pages/subpackage/tag/index.wxml, miniprogram/pages/subpack
 
 | 项 | 说明 |
 |---|---|
-| 头 | 原生导航栏，标题「新建{类型}标签组 / 编辑{类型}标签组」（如「编辑客户标签组」） |
+| 头 | 自定义导航 `nav-header`（品牌色），标题「新建{类型}标签组 / 编辑{类型}标签组」（如「编辑客户标签组」）；返回键拦截未保存修改，弹「放弃修改？」 |
 | 参数 | `type`；`catalogId` 有值（且不是字符串 `"undefined"`）为编辑，进页拉组与组内标签，加载为骨架、失败可重试 |
-| 标签组名称 | 灰色小标题 + 白色输入框（placeholder「输入名称」，新建时自动聚焦，最多 30 字） |
-| 标签 | 每行左侧红色 ⊖ + 输入框（placeholder「输入标签内容」，最多 30 字）；点 ⊖ 只删表单行 |
+| 基础信息 | 白卡（门店编辑页式 `.ef-card`）：「标签组名称 *」左标签、右输入（placeholder「请输入名称」，新建时自动聚焦，最多 30 字） |
+| 标签 * | 白卡，卡头「标签 *」；每行左侧红色 ⊖ + 输入框（placeholder「输入标签内容」，最多 30 字）；点 ⊖ 只删表单行 |
 | 添加标签 | ⊕「添加标签」追加空行并聚焦 |
-| 删除标签组 | 仅编辑态，红字整宽按钮 |
+| 删除标签组 | 仅编辑态，白底红字整宽按钮 |
 | 底部 | `bottom-bar`「完成」，提交中 loading |
 
 {cols: 34% auto}
@@ -131,7 +131,7 @@ sources: [miniprogram/pages/subpackage/tag/index.wxml, miniprogram/pages/subpack
 | 线索跟进 | 原生 `switch`，禁用、开启，旁注「默认开启」 |
 | 线索类型 * | 原生 `picker`：企微标签 / 团餐 / 招商加盟，默认企微标签；切换后清空已选标签 |
 | 选择标签 * | `form-item`「已选择N个标签」或「请选择」→ 公共选择页 `compon/tag-picker/index?mode=flat`（团餐 / 招商加盟带 `categoryCode`），`eventChannel` 传已选与 `searchParams` 并回传 |
-| 底部 | `bottom-bar`：「取消」（返回）+「创建规则」，已有规则时「保存规则」 |
+| 底部 | `bottom-bar`：「取消」（返回）+「保存」 |
 | 提交 | 未选标签 toast「请选择标签」；成功 toast「保存成功」后返回；失败由请求层提示原因并留页 |
 | 加载 | 进页取已有规则（`contents?type=CONTENTS_TYPE_TAG_RULE` 第一条），取到前骨架，失败可重试 |
 
@@ -157,7 +157,7 @@ sources: [miniprogram/pages/subpackage/tag/index.wxml, miniprogram/pages/subpack
 | 列表里无法删除单个标签 | 标签行左滑删除，确认后 toast「已删除」 |
 | 「查看更多」条件 `total > 100` 永不成立 | 用 `getAll` 全量拉取，去掉该入口 |
 | 门店标签点击走常量 `shop-tag-info`（实际未使用，仍进 `tag-info`） | 标签中心所有类型统一进 `tag-info` |
-| 标签组编辑页自定义头，「完成」与胶囊重叠；左滑删除行（AtSwipeAction） | 原生导航栏，「完成」放底部 `bottom-bar`；只用 ⊖ 删行 |
+| 标签组编辑页自定义头，「完成」与胶囊重叠；左滑删除行（AtSwipeAction） | 自定义导航（品牌色）+ 门店式分组白卡，「完成」放底部 `bottom-bar`；只用 ⊖ 删行 |
 | 标签组提交：子请求未 await 即 toast「成功」，失败无提示；删组不等标签删完 | 全部完成后 toast「保存成功」；任一失败弹「部分标签未保存」并留页；删组先等组内标签全部删除（D14） |
 | 无重名、空行校验 | 校验重复标签名与清空的已有标签 |
 | 有未保存修改时直接返回 | 确认「放弃修改？」 |

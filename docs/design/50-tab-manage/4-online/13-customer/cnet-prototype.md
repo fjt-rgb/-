@@ -82,7 +82,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 
 ## 四 · 客户列表 · `subpages/customer/customer-list/index`
 
-**系统导航「客户列表」，下拉刷新；页面只是壳，内容是 `customer-list` 组件（`scope=manage`）：筛选宫格卡 + 搜索卡 + 客户卡片 + 底部「批量操作」。**
+**系统导航「客户列表（N）」（第 1 页回来后写入总数），下拉刷新；页面只是壳，内容是 `customer-list` 组件（`scope=manage`）：筛选宫格卡 + 搜索卡 + 客户卡片 + 底部「批量操作」。**
 
 ![fig:ui-cnet-03]
 
@@ -91,8 +91,8 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 区域 | 放什么 | 数据 |
 |---|---|---|
 | **筛选宫格** | `filter-grid` 页签 客户类型 / 添加渠道；客户类型 = 内容类型 + 3 个内置（团餐客户、加盟商客户、星图达人）；添加渠道 12 项；再点取消 | 类型写 `memberType`，渠道写 `addWay` |
-| **搜索卡** | 灰底搜索「请输入名称」（输入防抖 300ms）+ 排序（按添加人 / 添加时间 / 姓名，同项再点切升降）；下拉「全部渠道」（13 项）｜「不限标签」 | `realNameLike`、`sort`、`addWay`、`tagIds` |
-| **计数** | 「共 N 位客户」 | `total` |
+| **搜索卡** | `search-bar variant=filter`（灰底条、白色 8rpx 圆角框）「请输入名称」（输入防抖 300ms），排序图标（40rpx）放在其插槽里（按添加人 / 添加时间 / 姓名，同项再点切升降）；下拉「全部渠道」（13 项）｜「不限标签」 | `realNameLike`、`sort`、`addWay`、`tagIds` |
+| **计数** | 写进导航标题「客户列表（N）」，卡外不再有「共 N 位客户」行 | `total` |
 | **卡片** | `customer-card`：姓名 + @微信 / @企业名；右侧「由我添加」或「员工 添加」；标签；灰底「所在群列表：」「添加渠道：」；日期；「聊天」「跟进计划」 | `members?status=ON`，20 条一页；非管理员只看自己添加的 |
 | **底栏** | `bottom-bar`「批量操作」；进入后卡片左侧勾选，上方「全选 已选择 N 条数据 取消选择」，底栏「编辑标签 / 取消编辑」 | — |
 
@@ -104,7 +104,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 聊天 | 微信客户（`type=1`）提示「无法与外部联系人聊天」；缺企微标识「缺少客户企微标识，无法聊天」；否则打开会话 |
 | 跟进计划 | `customer-followup?type=1` |
 | 点卡片 | 客户画像 `user-detail?id=&externalUserId=&unionId=&userId=` |
-| 空 / 失败 | 「暂无客户」/ 搜索时「没有找到「x」相关的客户」；失败「加载失败 · 重试」 |
+| 空 / 失败 | 有筛选（搜索 / 标签 / 类型 / 渠道）时「没有符合条件的客户」+「清除筛选」；无客户「还没有客户」（客户由企微添加，无操作）；失败「加载失败」+「重新加载」 |
 
 ## 五 · 群聊列表与选择客户群 · `subpages/customer/clientele/index`
 
@@ -117,7 +117,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 区域 | 放什么 | 数据 |
 |---|---|---|
 | **分组宫格** | `filter-grid` 页签只有「群分组」；全部分组 +「未分组」；带 `actorId` 时隐藏 | `catalogs?type=GROUP_CHAT`，只取一次 |
-| **搜索卡** | 灰底搜索「请输入名称」+ 排序（按创建时间排序 ↑↓）；「现有群聊N个」，pick 时右侧「已选 n」 | `nameLike`、`catalogId`、`actorId`、`shopId` |
+| **搜索卡** | `search-bar variant=filter`（灰底条、白色圆角框）「请输入名称」，排序图标放插槽（按创建时间排序 ↑↓）；「现有群聊N个」，pick 时右侧「已选 n」 | `nameLike`、`catalogId`、`actorId`、`shopId` |
 | **群卡片** | `group-card`：群名（人数）；灰底群公告（无则「暂无群公告」）、「关联门店：」；群主、建群时间；列表模式右下「关联门店」（带 `actorId` 时隐藏）；pick 模式右上勾选图标 | `sc/v2 activities?type=GROUP_CHAT` |
 | **pick 底栏** | 取消 / 确认(n)；`single` 时单选 | — |
 
@@ -128,7 +128,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 点群（列表模式） | 客户群详情 |
 | 关联门店 | 「更改关联门店提示 / 确定要更改关联门店吗?」→ 统一选择页 `subpages/shop/picker?kind=shop&mode=single` → 门店 `wxGroupChats` 追加本群 →「操作成功」；未选「请选择需要添加的门店」 |
 | 确认（pick） | 一次回传 `picked{list}`；预选里被取消的逐个回传 `removed{item}` |
-| 空 | 「暂无客户群」/ 搜索时「没有找到相关客户群」；失败可重试 |
+| 空 | 有筛选（搜索 / 分组）时「没有符合条件的客户群」+「清除筛选」；无群「还没有客户群」（由企微建群，无创建入口）；失败「加载失败」+「重新加载」 |
 
 ## 六 · 客户群详情 · `subpages/customer/groupchat-detail/index?id=`
 
@@ -182,7 +182,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 项 | 说明 |
 |---|---|
 | 群发列表 | 系统导航「客户群群发」；白卡内灰底搜索 + 排序（创建时间）；行：名称、「创建人：」、日期，无箭头（`choose=true` 时有箭头并回传所选）；底部「新增群发」；空「还没有群发」 |
-| 设置群发 | 青色系统导航「设置群发」；群发基础信息：群发名称*、群发描述（0/200）、群发门店群*（客户群 Picker，最多 100 个，空时「暂无客户群」）；欢迎语设置：欢迎语内容*（默认「#用户昵称#，🔥欢迎光临本店🔥」）、⊕「新增欢迎语附件」；底部「发布」 |
+| 设置群发 | 自定义导航（品牌色，`nav-header theme=brand`）「设置群发」；群发基础信息：群发名称*、群发描述（无标签大文本框 `.ef-ta.lg`，占位「群发描述：说明本次群发的目的、对象等」，上限 200，无计数）、群发门店群*（客户群 Picker，最多 100 个，空时「暂无客户群」）；欢迎语设置：欢迎语内容*（默认「#用户昵称#，🔥欢迎光临本店🔥」）、⊕「新增欢迎语附件」；底部「发布」 |
 | 校验 | 按表单顺序：「请输入群发名称」→「请选择转发门店群」→「请输入欢迎语内容」 |
 | 发布 / 新增附件 | 均提示「功能开发中」（A13） |
 
@@ -208,7 +208,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 页面 | 说明 |
 |---|---|
 | 门店群配置 `groupchat/groupchat-list?id=&name=` | 导航标题「团队内部群」；灰条「门店群配置」、「门店裂变群链接」Picker（选后即写门店）、灰条「门店关联社群」、群行（点进群详情）或「还没有关联社群」；底部「返回 / 关联社群」→ `clientele?mode=pick` → 写门店；无门店 id 时经 eventChannel 回传不写接口 |
-| 企业员工列表 `employee/employee-list?type=&searchValue=` | 系统导航「企业员工列表」；搜索「请输入查询」（有 `searchValue` 即预填）；「当前员工」（调用方传入，默认勾选）；「企业组织架构」，`checked` 时全选开关；勾选 + 姓名 + 职位；底部「取消 / 确定(n)」；radio 不是 1 人「请勾选一条数据哦」，checked 无人「请勾选员工」 |
+| 企业员工列表 `employee/employee-list?type=&searchValue=` | 自定义导航（品牌色）「选择员工」；灰底搜索条「请输入查询」（`search-bar variant=filter`，有 `searchValue` 即预填）；「当前员工」（调用方传入，默认勾选）；「企业组织架构」，`checked` 时全选开关；勾选 + 姓名 + 职位；底部「取消 / 确定（n）」；radio 不是 1 人「请勾选一条数据哦」，checked 无人「请勾选员工」 |
 | 好友上限 `customer-limit` | 系统导航「好友上限员工」；「上限好友」说明 + 员工（头像、姓名）与「关联门店：」；空「暂无达到好友上限的员工」 |
 
 ## 十一 · 重构调整
@@ -226,7 +226,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 枢纽向客户列表发 `defaultCatalog`，对方未监听；类型管理用 `setBackInfo` 内存全局对象传参 | 只用 query `memberType`；类型管理经 eventChannel 传内置类型 |
 | 客户列表「客户分组」页签其实是添加渠道；选客户类型时同时把类型 id 写进 `addWay` | 页签改名「添加渠道」；类型写 `memberType`，渠道写 `addWay` |
 | 无 `type` 参数时客户类型只有 3 个内置 | 始终加载内容类型 + 内置 |
-| 卡片「管理员：」显示客户本人名字 | 去掉该行（添加人已在右上）；新增「共 N 位客户」计数 |
+| 卡片「管理员：」显示客户本人名字 | 去掉该行（添加人已在右上）；总数写进导航标题「客户列表（N）」 |
 | 「跟进计划」带 `type=0` | 改传 `type=1` |
 | 批量编辑标签对每个选中客户各开一次标签页 | 只开一次，结果追加到全部选中客户（C8），汇总失败条数 |
 | 客户列表未开下拉刷新 | 开启；搜索防抖 300ms |
@@ -238,7 +238,7 @@ sources: [miniprogram/subpages/customer/index/index.js, miniprogram/subpages/cus
 | 列表 / 详情走 `sc/v2 activities`，分组与选择页走 `mc/v1 activities` | 读取统一 `sc/v2`；分组写入（`setGroupCatalog`）仍走 `mc/v1`，待 D6 确认 |
 | 分组页标题配置为「任务分组」；文案「请选择需要添加的任务」「移除任务」；有群时「移除任务」反而置灰；一级无分组时空白；分组弹窗为 AtModal | 标题「客户群分组」；文案改「客户群」；有群时可用、无群时提示；一级空状态 + 添加分组；弹窗改可输入的 `wx.showModal` |
 | 分组添加客户群：选择页逐个回传，只能加不能减 | 预勾组内已有群，一次回传；取消勾选即移回默认分组 |
-| 群发卡片有箭头但无详情；没有空状态；设置群发配置标题「创建商品」、自绘青色头；群发门店群为空选择器；发布与附件按钮无反应；校验顺序先门店群后名称 | 去箭头、加空状态；系统导航「设置群发」（青色）；门店群改客户群 Picker；发布与附件提示「功能开发中」（A13）；按表单顺序校验并补欢迎语内容校验 |
+| 群发卡片有箭头但无详情；没有空状态；设置群发配置标题「创建商品」、自绘青色头；群发门店群为空选择器；发布与附件按钮无反应；校验顺序先门店群后名称 | 去箭头、加空状态；自定义导航（品牌色）「设置群发」；门店群改客户群 Picker；发布与附件提示「功能开发中」（A13）；按表单顺序校验并补欢迎语内容校验 |
 | 门店群配置导航标题「团队内部群」；无门店 id 时关联社群 loading 不关 | 标题仍为「团队内部群」；无门店 id 时经 eventChannel 回传并关 loading |
 | 员工列表 `searchValue` 需配 `search=true` 才生效 | 有 `searchValue` 即预填搜索；确定按钮显示已选人数 |
 

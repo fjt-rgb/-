@@ -1,7 +1,8 @@
 {
-  "navigationBarTitleText": "选择",
+  "navigationStyle": "custom",
   "enablePullDownRefresh": true,
   "usingComponents": {
+    "nav-header": "/components/nav-header/index",
     "search-bar": "/components/search-bar/index",
     "empty": "/components/empty/index",
     "bottom-bar": "/components/bottom-bar/index",

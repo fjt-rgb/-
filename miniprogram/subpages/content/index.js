@@ -12,11 +12,11 @@ const CDN = C.CDN;
 const IMG = C.IMG;
 const TABS = [
   { title: '内容库', image: `${CDN}/common/%E5%86%85%E5%AE%B9%E5%BA%93.svg`, selectedImage: `${CDN}/common/%E5%86%85%E5%AE%B9%E5%BA%93act.svg`,
-    icon: `${CDN}/common/%E5%86%85%E5%AE%B9%E5%BA%93m.svg`, desc: '通过内容库把内容素材更好的组织起来。', create: '创建一个内容库' },
+    icon: `${CDN}/common/%E5%86%85%E5%AE%B9%E5%BA%93m.svg`, desc: '通过内容库把内容素材更好的组织起来。', createX: '内容库' },
   { title: '素材', image: `${CDN}/common/%E7%B4%A0%E6%9D%9011.svg`, selectedImage: `${CDN}/common/%E7%B4%A0%E6%9D%90111act.svg`,
-    icon: `${CDN}/common/%E7%B4%A0%E6%9D%9011m.svg`, desc: '一站式创建和管理不同类型的内容素材。', create: '创建一个素材' },
+    icon: `${CDN}/common/%E7%B4%A0%E6%9D%9011m.svg`, desc: '一站式创建和管理不同类型的内容素材。', createX: '素材' },
   { title: '频道', image: `${CDN}/common/%E9%A2%91%E9%81%9312.svg`, selectedImage: `${CDN}/common/%E9%A2%91%E9%81%93%201act.svg`,
-    icon: `${CDN}/common/%E9%A2%91%E9%81%93%20m.svg`, desc: '通过频道作为内容的输出窗口', create: '创建一个频道' },
+    icon: `${CDN}/common/%E9%A2%91%E9%81%93%20m.svg`, desc: '通过频道作为内容的输出窗口', createX: '频道' },
   { title: '管理', image: 'https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png', selectedImage: 'https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png' },
 ];
 
@@ -38,6 +38,8 @@ const DEFAULT_TYPE_LOGO = 'https://dldir1.qq.com/foxmail/icon/oa/10040_100000005
 Page({
   data: {
     tabs: TABS, current: 0, menu: MENU,
+    // G7：info-shell 底部图标 Tab 形状 {title, icon, selectedIcon}
+    shellTabs: TABS.map((t) => ({ title: t.title, icon: t.image, selectedIcon: t.selectedImage })),
     spaceTotal: '—', materialTotal: '—', channelTotal: '—',
     spaceTypes: [], spaceTypesLoading: true, spaceFold: true,
     materialGroups: C.SOURCE_TYPES.map((g) => ({ type: g.type, short: g.name.slice(0, 2), children: g.children })),

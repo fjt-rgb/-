@@ -64,15 +64,8 @@ Page({
   /** filter-grid change {value, item}；再点取消 */
   onCatalog(e) { const it = e.detail.item; this.setData({ catalogId: it ? String(it.value) : '' }); this.reload(); },
   onSearch(e) { this.setData({ nameLike: (e.detail.value || '').trim() }); this.reload(); },
-  /** 灰底搜索条：输入防抖 300ms，确认键立即搜 */
-  onKwInput(e) {
-    const kw = e.detail.value || '';
-    clearTimeout(this.kwTimer);
-    this.kwTimer = setTimeout(() => this.onSearch({ detail: { value: kw } }), 300);
-  },
-  onKwConfirm(e) { clearTimeout(this.kwTimer); this.onSearch({ detail: { value: e.detail.value } }); },
-  onKwClear() { clearTimeout(this.kwTimer); this.onSearch({ detail: { value: '' } }); },
-  onUnload() { clearTimeout(this.kwTimer); },
+  /** G8：清除筛选（分组 / 搜索；actorId 入口的固定条件不动） */
+  onClear() { this.setData({ nameLike: '', catalogId: '' }); this.reload(); },
   onSort() {
     const d = this.data.sortDir;
     wx.showActionSheet({ itemList: [`按创建时间排序 ${d === 'asc' ? '↑' : '↓'}`], success: () => { this.setData({ sortDir: d === 'desc' ? 'asc' : 'desc' }); this.reload(); } });

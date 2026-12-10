@@ -15,11 +15,14 @@ const { login } = require('../../../utils/login');
 
 Page({
   data: {
+    navTitle: '创建计划', navH: 0,
     current: 0, tabs: ['计划', '设置'], isEdit: false, typeFixed: false,
     form: { name: '', icon: C.DEFAULT_PLAN_ICON, description: '', cover: [], type: '', startDate: '', startTime: '', endDate: '', endTime: '', tags: [] },
     planTypes: [], typeIdx: -1, catalogs: [{ id: 'default', name: '默认分组' }], catalogIdx: 0,
     staffCount: 0, tagsText: '', icons: ICONS, iconShow: false, saving: false,
   },
+  /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
+  onNavH(e) { this.setData({ navH: e.detail.height }); },
   onLoad(q) {
     this.q = q;
     this.staff = [];
@@ -75,7 +78,7 @@ Page({
       catalogIdx: Math.max(0, this.data.catalogs.findIndex((c) => c.id === this.catalogId)),
       typeIdx: this.data.planTypes.findIndex((x) => x.type === p.type),
     });
-    wx.setNavigationBarTitle({ title: '编辑计划' });
+    this.setData({ navTitle: '编辑计划' });
     this.countStaff();
   },
   onTab(e) { this.setData({ current: e.detail.index }); },

@@ -14,5 +14,5 @@
     </picker>
     <form-item label="选择标签" required arrow value="{{tagList.length ? '已选择' + tagList.length + '个标签' : ''}}" placeholder="请选择" bind:tap="onPickTags" />
   </view>
-  <bottom-bar cancel-text="取消" confirm-text="{{ruleId ? '保存规则' : '创建规则'}}" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
 </block>

@@ -2,7 +2,7 @@
 <block wx:else>
   <!-- 原 couponList：搜索 + 类型 / 标签两栏 -->
   <view class="panel">
-    <search-bar placeholder="请输入卡券名称" value="{{name}}" bind:search="onSearch" />
+    <search-bar variant="filter" placeholder="请输入卡券名称" value="{{name}}" bind:search="onSearch" />
     <view class="drops">
       <picker class="drop-wrap" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
         <view class="drop"><text class="ellipsis">{{typeIdx ? typeNames[typeIdx] : '卡券类型'}}</text><view class="down"></view></view>
@@ -12,9 +12,15 @@
   </view>
   <coupon-card wx:for="{{list}}" wx:key="id" item="{{item}}" selectable="{{choose}}" brief="{{choose}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
   <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
-  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
-  <empty wx:elif="{{empty}}" text="{{name || typeIdx || tagText !== '不限标签' ? '没有符合条件的优惠券' : '暂无优惠券'}}" />
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <!-- 三种空态同门店：有筛选 → 清除筛选；无数据 → 创建（选择模式不给写入口） -->
+  <block wx:elif="{{empty}}">
+    <empty wx:if="{{name || typeIdx || tagText !== '不限标签'}}" text="没有符合条件的优惠券" action="清除筛选" bind:action="onClear" />
+    <empty wx:elif="{{choose}}" text="暂无优惠券" />
+    <empty wx:else text="还没有优惠券" action="创建优惠券" bind:action="onAdd" />
+  </block>
   <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
   <bottom-bar wx:if="{{choose}}" confirm-text="确定{{checkedCount ? '(' + checkedCount + ')' : ''}}" bind:confirm="onConfirm" />
-  <bottom-bar wx:else confirm-text="新建优惠券" bind:confirm="onAdd" />
+  <!-- 同门店列表页脚：⊕ 新增优惠券 -->
+  <bottom-bar wx:else variant="tool" confirm-text="新增优惠券" bind:confirm="onAdd" />
 </block>

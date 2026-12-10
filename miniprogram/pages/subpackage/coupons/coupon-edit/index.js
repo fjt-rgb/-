@@ -3,6 +3,7 @@
  * ?id=（修改：仅可改发放总量）&shopId=（门店固定，隐藏可用门店）
  * 重构：门槛与使用规则两组单选各自处理；多档（主档 + 附加档 ≤ 5）串行提交并汇总成败，成功的档移出表单便于重试失败档；
  *       修改回填保留两位小数；适用业务读所选门店的点餐 / 外卖配置（原读本地缓存）；门店经 eventChannel 回填；
+ *       G4：nav-header 青色头 + 门店式分组白卡，可用门店行只显示「已选 N 家」，增删在门店选择页里完成；
  *       金额存分；折扣 0–100；maxReduceFee 改存分（D2）；getLimit=1、dailyLimit=-1 固定
  */
 const svc = require('../../../../services/coupon');
@@ -36,7 +37,6 @@ Page({
     this.q = q;
     this.k = 1;
     const isEdit = !!q.id;
-    wx.setNavigationBarTitle({ title: isEdit ? '修改优惠券' : '新建优惠券' });
     this.setData({ isEdit, fixedShop: !!q.shopId });
     const pos = await getStaffPosition().catch(() => '');
     if (!['ADMIN', 'AREA_MANAGER'].includes(pos)) { this.setData({ allowed: false }); return; }
@@ -115,7 +115,6 @@ Page({
     const details = await Promise.all(list.slice(0, 20).map((s) => svc.getShop(s.id, { silent: true }).then((r) => r.data).catch(() => null)));
     this.applyBusiness(details.filter(Boolean));
   },
-  onShopDel(e) { const s = this.data.shops.slice(); s.splice(e.currentTarget.dataset.i, 1); this.setData({ shops: s }); },
 
   validate() {
     const { f, tiers, shops } = this.data;

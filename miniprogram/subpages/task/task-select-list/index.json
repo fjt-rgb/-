@@ -2,5 +2,5 @@
   "navigationBarTitleText": "选择计划",
   "navigationStyle": "custom",
   "enablePullDownRefresh": true,
-  "usingComponents": { "nav-header": "/components/nav-header/index", "empty": "/components/empty/index", "task-card": "../components/task-card/index", "plan-card": "../components/plan-card/index" }
+  "usingComponents": { "nav-header": "/components/nav-header/index", "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index", "task-card": "../components/task-card/index", "plan-card": "../components/plan-card/index" }
 }

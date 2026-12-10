@@ -14,6 +14,7 @@ const SCOPE_KEYS = ['staffList', 'execStaffs', 'departments', 'sellerDefinedTagL
 
 Page({
   data: {
+    navTitle: '创建任务',
     // 多行占位（原写 &#10; 在小程序里会原样显示）
     descPh: '商家名称:企业名称(南坪万达店)\n时间:4.25~5.6\n拍摄要求:真人出镜+口播，视频30S以上。\n发布要求:三个月内不允许删除作品',
     isEdit: false,
@@ -69,7 +70,7 @@ Page({
       showContent: types.CONTENT_TYPES.includes(type),
       moments: type === 'TASK_TYPE_WX_MOMENTS',
     });
-    wx.setNavigationBarTitle({ title: isEdit ? '编辑任务' : `创建${name}任务` });
+    this.setData({ navTitle: isEdit ? '编辑任务' : `创建${name}任务` });
   },
 
   /** 分组、优先级 / 风险级（C6：取自定义分级，无数据回退固定三档）、自定义类型 */

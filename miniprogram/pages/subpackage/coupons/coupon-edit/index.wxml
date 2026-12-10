@@ -1,98 +1,116 @@
+<!-- 新建 / 修改优惠券（G4 对齐门店编辑页）：nav-header 青色头；分组白卡「标签左 · 值右」，红星在标签后；单选在行右侧 -->
+<nav-header title="{{isEdit ? '修改优惠券' : '新建优惠券'}}" theme="brand" back />
 <empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
 <view wx:elif="{{state === 'loading'}}" class="load-more">加载中…</view>
 <empty wx:elif="{{state === 'missing'}}" text="卡券不存在或已被删除" />
 <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
-<block wx:else>
-  <view class="lb">基础信息{{isEdit ? '(仅可以修改发放总量哦)' : ''}}</view>
-  <view class="fi"><input class="ipt" value="{{f.name}}" placeholder="请输入优惠券名称" disabled="{{isEdit}}" data-key="name" bindinput="onInput" /><text wx:if="{{!isEdit}}" class="must">必填</text></view>
-  <view class="lb">优惠券描述</view>
-  <view class="fi"><textarea class="ta" value="{{f.description}}" placeholder="优惠券描述" maxlength="-1" data-key="description" bindinput="onInput" /></view>
-
-  <view class="lb">优惠券类型<text class="explain"> 用0-100表示折扣百分比，30表示打3折</text></view>
-  <view class="fi">
-    <radio-group class="rg" data-key="type" bindchange="onRadio">
-      <label class="rd"><radio value="CASH" checked="{{f.type === 'CASH'}}" disabled="{{isEdit}}" color="#13c2c2" />现金券</label>
-      <label class="rd"><radio value="DISCOUNT" checked="{{f.type === 'DISCOUNT'}}" disabled="{{isEdit}}" color="#13c2c2" />折扣券</label>
-    </radio-group>
-  </view>
-
-  <view class="lb">使用门槛</view>
-  <view class="fi col">
-    <radio-group class="rg" data-key="threshold" bindchange="onRadio">
-      <label class="rd"><radio value="FULL" checked="{{f.threshold === 'FULL'}}" disabled="{{isEdit}}" color="#13c2c2" />满额可用</label>
-      <label class="rd"><radio value="NONE" checked="{{f.threshold === 'NONE'}}" disabled="{{isEdit}}" color="#13c2c2" />无门槛</label>
-    </radio-group>
-    <view wx:for="{{tiers}}" wx:key="k" class="tier">
-      <block wx:if="{{f.threshold === 'FULL'}}">
-        <text class="tt">满</text>
-        <input class="t-ipt" type="digit" value="{{item.least}}" placeholder="满减金额" disabled="{{isEdit}}" data-i="{{index}}" data-k="least" bindinput="onTier" />
-      </block>
-      <text class="tt">{{f.type === 'CASH' ? '优惠' : '优惠至'}}</text>
-      <input class="t-ipt" type="digit" value="{{item.value}}" placeholder="{{f.type === 'CASH' ? '优惠金额' : '优惠力度'}}" disabled="{{isEdit}}" data-i="{{index}}" data-k="value" bindinput="onTier" />
-      <text class="tt">{{f.type === 'CASH' ? '元' : '%'}}</text>
-      <text wx:if="{{!isEdit && index === 0}}" class="t-op add" hover-class="hover-op" bindtap="onTierAdd">+</text>
-      <text wx:elif="{{!isEdit}}" class="t-op del" hover-class="hover-op" data-i="{{index}}" bindtap="onTierDel">✕</text>
+<view wx:else class="ef-body">
+  <view class="ef-card">
+    <view class="ef-title">基础信息<text wx:if="{{isEdit}}" class="note">（仅可以修改发放总量哦）</text></view>
+    <view class="ef-row">
+      <text class="ef-k">优惠券名称<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <input class="ef-v" value="{{f.name}}" placeholder="请输入优惠券名称" placeholder-class="ef-ph" disabled="{{isEdit}}" data-key="name" bindinput="onInput" />
+    </view>
+    <view class="ef-row">
+      <textarea class="ef-ta" value="{{f.description}}" placeholder="优惠券描述" placeholder-class="ef-ph" maxlength="-1" data-key="description" bindinput="onInput" />
     </view>
   </view>
 
-  <block wx:if="{{f.type === 'DISCOUNT'}}">
-    <view class="lb">最高优惠金额（元）</view>
-    <view class="fi"><input class="ipt" type="digit" value="{{f.maxReduceFee}}" placeholder="请输入最高优惠金额" disabled="{{isEdit}}" data-key="maxReduceFee" bindinput="onInput" /><text wx:if="{{!isEdit}}" class="must">必填</text></view>
-  </block>
-
-  <view class="lb">库存量/每张</view>
-  <view class="fi"><input class="ipt" type="number" value="{{f.quantity}}" placeholder="请输入优惠券数量" data-key="quantity" bindinput="onInput" /><text class="must">必填</text></view>
-
-  <view class="lb">有效期类型</view>
-  <view class="fi">
-    <radio-group class="rg" data-key="expireType" bindchange="onRadio">
-      <label class="rd"><radio value="FIX_TIME_RANGE" checked="{{f.expireType === 'FIX_TIME_RANGE'}}" disabled="{{isEdit}}" color="#13c2c2" />固定时间范围</label>
-      <label class="rd"><radio value="FIX_DAYS" checked="{{f.expireType === 'FIX_DAYS'}}" disabled="{{isEdit}}" color="#13c2c2" />指定天数</label>
-    </radio-group>
+  <view class="ef-card">
+    <view class="ef-title">优惠规则</view>
+    <view class="ef-row">
+      <text class="ef-k">优惠券类型<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <radio-group class="rg" data-key="type" bindchange="onRadio">
+        <label class="rd"><radio value="CASH" checked="{{f.type === 'CASH'}}" disabled="{{isEdit}}" color="#13c2c2" />现金券</label>
+        <label class="rd"><radio value="DISCOUNT" checked="{{f.type === 'DISCOUNT'}}" disabled="{{isEdit}}" color="#13c2c2" />折扣券</label>
+      </radio-group>
+    </view>
+    <view wx:if="{{f.type === 'DISCOUNT'}}" class="ef-tip">用0-100表示折扣百分比，30表示打3折</view>
+    <view class="ef-row">
+      <text class="ef-k">使用门槛<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <radio-group class="rg" data-key="threshold" bindchange="onRadio">
+        <label class="rd"><radio value="FULL" checked="{{f.threshold === 'FULL'}}" disabled="{{isEdit}}" color="#13c2c2" />满额可用</label>
+        <label class="rd"><radio value="NONE" checked="{{f.threshold === 'NONE'}}" disabled="{{isEdit}}" color="#13c2c2" />无门槛</label>
+      </radio-group>
+    </view>
+    <view class="ef-row tiers">
+      <view wx:for="{{tiers}}" wx:key="k" class="tier">
+        <block wx:if="{{f.threshold === 'FULL'}}">
+          <text class="tt">满</text>
+          <input class="t-ipt" type="digit" value="{{item.least}}" placeholder="满减金额" placeholder-class="ef-ph" disabled="{{isEdit}}" data-i="{{index}}" data-k="least" bindinput="onTier" />
+        </block>
+        <text class="tt">{{f.type === 'CASH' ? '优惠' : '优惠至'}}</text>
+        <input class="t-ipt" type="digit" value="{{item.value}}" placeholder="{{f.type === 'CASH' ? '优惠金额' : '优惠力度'}}" placeholder-class="ef-ph" disabled="{{isEdit}}" data-i="{{index}}" data-k="value" bindinput="onTier" />
+        <text class="tt">{{f.type === 'CASH' ? '元' : '%'}}</text>
+        <text wx:if="{{!isEdit && index === 0}}" class="t-op add" hover-class="hover-op" bindtap="onTierAdd">+</text>
+        <text wx:elif="{{!isEdit}}" class="t-op del" hover-class="hover-op" data-i="{{index}}" bindtap="onTierDel">✕</text>
+      </view>
+    </view>
+    <view wx:if="{{f.type === 'DISCOUNT'}}" class="ef-row">
+      <text class="ef-k">最高优惠(元)<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <input class="ef-v" type="digit" value="{{f.maxReduceFee}}" placeholder="请输入最高优惠金额" placeholder-class="ef-ph" disabled="{{isEdit}}" data-key="maxReduceFee" bindinput="onInput" />
+    </view>
+    <view class="ef-row">
+      <text class="ef-k">库存量/每张<text class="ef-req">*</text></text>
+      <input class="ef-v" type="number" value="{{f.quantity}}" placeholder="请输入优惠券数量" placeholder-class="ef-ph" data-key="quantity" bindinput="onInput" />
+    </view>
   </view>
-  <block wx:if="{{f.expireType === 'FIX_TIME_RANGE'}}">
-    <view class="lb">有效时间</view>
-    <view class="fi">
-      <picker class="flex-1" mode="date" start="{{minDate}}" value="{{f.startTime}}" disabled="{{isEdit}}" data-key="startTime" bindchange="onDate">
-        <view class="date {{f.startTime ? '' : 'ph-t'}}">{{f.startTime || '选择有效开始时间'}}</view>
-      </picker>
-      <text class="tt">-</text>
-      <picker class="flex-1" mode="date" start="{{f.startTime || minDate}}" value="{{f.endTime}}" disabled="{{isEdit}}" data-key="endTime" bindchange="onDate">
-        <view class="date {{f.endTime ? '' : 'ph-t'}}">{{f.endTime || '选择有效结束时间'}}</view>
-      </picker>
-    </view>
-  </block>
-  <block wx:else>
-    <view class="lb">领取后N天生效</view>
-    <view class="fi"><input class="ipt" type="number" value="{{f.fixedBeginTerm}}" placeholder="输入天数" disabled="{{isEdit}}" data-key="fixedBeginTerm" bindinput="onInput" /></view>
-    <view class="lb">有效天数</view>
-    <view class="fi"><input class="ipt" type="number" value="{{f.fixedTerm}}" placeholder="输入有效天数" disabled="{{isEdit}}" data-key="fixedTerm" bindinput="onInput" /><text wx:if="{{!isEdit}}" class="must">必填</text></view>
-  </block>
 
-  <block wx:if="{{!fixedShop}}">
-    <view class="lb">使用条件</view>
-    <view class="fi" hover-class="{{isEdit ? '' : 'hover'}}" bindtap="{{isEdit ? '' : 'onShops'}}"><text class="flex-1">可用门店</text><text class="t-sel">选择门店</text><view wx:if="{{!isEdit}}" class="chev"></view></view>
-    <view wx:for="{{shops}}" wx:key="id" class="shop">
-      <text class="flex-1 ellipsis">{{item.name}}{{item.branchName ? '(' + item.branchName + ')' : ''}}</text>
-      <text wx:if="{{!isEdit}}" class="t-op del" hover-class="hover-op" data-i="{{index}}" bindtap="onShopDel">✕</text>
+  <view class="ef-card">
+    <view class="ef-title">有效期</view>
+    <view class="ef-row">
+      <text class="ef-k">有效期类型<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <radio-group class="rg" data-key="expireType" bindchange="onRadio">
+        <label class="rd"><radio value="FIX_TIME_RANGE" checked="{{f.expireType === 'FIX_TIME_RANGE'}}" disabled="{{isEdit}}" color="#13c2c2" />固定时间范围</label>
+        <label class="rd"><radio value="FIX_DAYS" checked="{{f.expireType === 'FIX_DAYS'}}" disabled="{{isEdit}}" color="#13c2c2" />指定天数</label>
+      </radio-group>
     </view>
-  </block>
+    <view wx:if="{{f.expireType === 'FIX_TIME_RANGE'}}" class="ef-row">
+      <text class="ef-k">有效时间<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <view class="ef-v dates">
+        <picker mode="date" start="{{minDate}}" value="{{f.startTime}}" disabled="{{isEdit}}" data-key="startTime" bindchange="onDate">
+          <text class="{{f.startTime ? '' : 'ef-ph'}}">{{f.startTime || '开始日期'}}</text>
+        </picker>
+        <text class="to">至</text>
+        <picker mode="date" start="{{f.startTime || minDate}}" value="{{f.endTime}}" disabled="{{isEdit}}" data-key="endTime" bindchange="onDate">
+          <text class="{{f.endTime ? '' : 'ef-ph'}}">{{f.endTime || '结束日期'}}</text>
+        </picker>
+      </view>
+      <view wx:if="{{!isEdit}}" class="ef-chev"></view>
+    </view>
+    <block wx:else>
+      <view class="ef-row">
+        <text class="ef-k">领取后N天生效</text>
+        <input class="ef-v" type="number" value="{{f.fixedBeginTerm}}" placeholder="输入天数" placeholder-class="ef-ph" disabled="{{isEdit}}" data-key="fixedBeginTerm" bindinput="onInput" />
+      </view>
+      <view class="ef-row">
+        <text class="ef-k">有效天数<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+        <input class="ef-v" type="number" value="{{f.fixedTerm}}" placeholder="输入有效天数" placeholder-class="ef-ph" disabled="{{isEdit}}" data-key="fixedTerm" bindinput="onInput" />
+      </view>
+    </block>
+  </view>
 
-  <block wx:if="{{business.length}}">
-    <view class="lb">适用业务</view>
-    <view class="fi">
+  <view class="ef-card">
+    <view class="ef-title">使用条件</view>
+    <!-- 门店进统一选择页（已选门店在选择页里增删），行内显示「已选 N 家」 -->
+    <view wx:if="{{!fixedShop}}" class="ef-row" hover-class="{{isEdit ? '' : 'hv'}}" bindtap="{{isEdit ? '' : 'onShops'}}">
+      <text class="ef-k">可用门店<text wx:if="{{!isEdit}}" class="ef-req">*</text></text>
+      <text class="ef-v {{shops.length ? '' : 'ef-ph'}}">{{shops.length ? '已选 ' + shops.length + ' 家' : '请选择'}}</text>
+      <view wx:if="{{!isEdit}}" class="ef-chev"></view>
+    </view>
+    <view wx:if="{{business.length}}" class="ef-row">
+      <text class="ef-k">适用业务</text>
       <checkbox-group class="rg" bindchange="onBusiness">
         <label wx:for="{{business}}" wx:key="value" class="rd"><checkbox value="{{item.value}}" checked="{{item.checked}}" disabled="{{isEdit}}" color="#13c2c2" />{{item.name}}</label>
       </checkbox-group>
     </view>
-  </block>
-
-  <view class="lb">使用规则</view>
-  <view class="fi">
-    <radio-group class="rg" data-key="useRule" bindchange="onRadio">
-      <label class="rd"><radio value="NONE" checked="{{f.useRule === 'NONE'}}" disabled="{{isEdit}}" color="#13c2c2" />不与其他优惠同享</label>
-      <label class="rd"><radio value="SHARE" checked="{{f.useRule === 'SHARE'}}" disabled="{{isEdit}}" color="#13c2c2" />可其他优惠同享</label>
-    </radio-group>
+    <view class="ef-row">
+      <text class="ef-k">使用规则</text>
+      <radio-group class="rg col" data-key="useRule" bindchange="onRadio">
+        <label class="rd"><radio value="NONE" checked="{{f.useRule === 'NONE'}}" disabled="{{isEdit}}" color="#13c2c2" />不与其他优惠同享</label>
+        <label class="rd"><radio value="SHARE" checked="{{f.useRule === 'SHARE'}}" disabled="{{isEdit}}" color="#13c2c2" />可其他优惠同享</label>
+      </radio-group>
+    </view>
   </view>
   <bottom-bar cancel-text="取消" confirm-text="{{isEdit ? '保存' : '发布'}}" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
-</block>
+</view>

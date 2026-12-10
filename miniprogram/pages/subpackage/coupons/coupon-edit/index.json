@@ -1,4 +1,8 @@
 {
-  "navigationBarTitleText": "新建优惠券",
-  "usingComponents": { "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index" }
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index"
+  }
 }

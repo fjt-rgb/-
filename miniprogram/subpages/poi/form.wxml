@@ -89,5 +89,5 @@
     </view>
   </view>
 
-  <bottom-bar cancel-text="取消" confirm-text="{{id ? '修改' : '创建'}}" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
 </view>

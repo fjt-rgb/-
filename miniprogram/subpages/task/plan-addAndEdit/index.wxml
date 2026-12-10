@@ -1,4 +1,6 @@
-<tabs items="{{tabs}}" current="{{current}}" sticky bind:change="onTab" />
+<!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
+<nav-header title="{{navTitle}}" theme="brand" back bind:height="onNavH" />
+<tabs items="{{tabs}}" current="{{current}}" sticky top="{{navH}}" bind:change="onTab" />
 <view class="wrap">
   <view hidden="{{current !== 0}}">
     <card title="基本信息">
@@ -27,7 +29,7 @@
     <card><form-item label="计划标签" value="{{tagsText}}" placeholder="未设置" arrow bind:tap="onTags" /></card>
   </view>
 </view>
-<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="{{isEdit ? '保存' : '创建'}}" loading="{{saving}}" bind:confirm="onSubmit" />
+<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="保存" loading="{{saving}}" bind:confirm="onSubmit" />
 <popup show="{{iconShow}}" title="模板图标" round bind:close="closeIcons">
   <view class="icons">
     <view hover-class="hover" wx:for="{{icons}}" wx:key="url" class="ic {{form.icon === item.url ? 'on' : ''}}" data-url="{{item.url}}" bindtap="onIcon"><image src="{{item.url}}" mode="aspectFit" lazy-load /></view>

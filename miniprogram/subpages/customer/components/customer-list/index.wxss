@@ -35,14 +35,8 @@
 .m-page { padding: 24rpx 24rpx 0; }
 .m-card { background: #fff; border-radius: 12rpx; padding: 12rpx; }
 /* 原 taro-base Filter：#f6f6f6 底 100rpx，白色输入框 68rpx 圆角 8rpx，右侧排序图标 */
-.m-search { display: flex; align-items: center; height: 100rpx; padding: 0 24rpx; box-sizing: border-box; background: #f6f6f6; }
-.m-box { flex: 1; display: flex; align-items: center; height: 68rpx; padding: 0 24rpx; background: #fff; border-radius: 8rpx; }
-.m-ic { width: 22rpx; height: 22rpx; border: 3rpx solid #9b9b9b; border-radius: 50%; position: relative; flex: none; }
-.m-ic::after { content: ''; position: absolute; width: 3rpx; height: 10rpx; background: #9b9b9b; right: -5rpx; bottom: -8rpx; transform: rotate(-45deg); }
-.m-input { flex: 1; height: 68rpx; padding: 0 24rpx; font-size: 26rpx; color: #333; }
-.m-ph { color: #c0c7d1; }
-.m-clear { width: 36rpx; height: 36rpx; line-height: 34rpx; text-align: center; border-radius: 50%; background: #ccc; color: #fff; font-size: 28rpx; flex: none; }
-.m-sort { width: 40rpx; height: 40rpx; margin-left: 24rpx; padding: 24rpx 0 24rpx 8rpx; flex: none; }
+/* 排序图标在 search-bar 插槽里（原 padding 把 40rpx 高挤成 0，看不见） */
+.m-sort { width: 40rpx; height: 40rpx; margin-left: 24rpx; flex: none; }
 /* 渠道 / 标签下拉：两等分，中间短分割线 */
 .m-drops { display: flex; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid rgba(0,0,0,.07); }
 .m-drop-w { flex: 1; min-width: 0; }
@@ -51,7 +45,6 @@
 .m-drop.on { color: #13c2c2; }
 .m-drop.on .down { border-color: #13c2c2; }
 .m-split { width: 1rpx; height: 28rpx; background: #e3e3e3; flex: none; }
-.m-count { padding: 24rpx 0 0; font-size: 24rpx; color: #999; }
 .m-list { padding: 0 24rpx; }
 .m-list .sk { margin-top: 24rpx; border-radius: 12rpx; border-bottom: none; }
 /* 多选提示条：固定在页脚之上 */

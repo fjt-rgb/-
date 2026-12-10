@@ -1,51 +1,55 @@
-<nav-header title="设备详情" theme="brand" back />
-<view wx:if="{{state === 'loading'}}" class="sk-wrap"><view class="sk h"></view><view class="sk"></view><view class="sk"></view></view>
-<empty wx:elif="{{state === 'missing'}}" text="设备不存在或已被删除" />
-<empty wx:elif="{{state === 'error'}}" type="error" text="{{err}}" action="重新加载" bind:action="load" />
-<block wx:else>
-  <view class="head">
-    <view class="name ellipsis">{{d.name}}</view>
-    <view class="note" hover-class="hv-op" bindtap="onInfo">查看设备信息<view class="chev w"></view></view>
-    <view class="qr" hover-class="hv-op" bindtap="onCode"><image class="qr-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png" />设备码</view>
-    <view wx:if="{{admin}}" class="dots" hover-class="hv-op" bindtap="onMore">···</view>
-  </view>
-  <view class="body">
-    <view class="status">
-      <text>当前设备状态</text>
-      <!-- 原版无巡检记录时默认「正常」 -->
-      <text class="{{latest && latest.bad ? 'pe' : 'pn'}}">{{latest ? latest.text : '正常'}}</text>
-    </view>
-
-    <view class="box">
-      <view class="box-h line"><text>最新动态</text><view wx:if="{{latest}}" class="m" hover-class="hv-op" bindtap="onRecords">查看全部<view class="chev"></view></view></view>
-      <view wx:if="{{latest}}" class="ev" hover-class="hv-op" bindtap="onLatest">
-        <view class="ev-t {{latest.bad ? 'bad' : ''}}">巡检·{{latest.text}}</view>
-        <view class="ev-n"><text>{{latest.time}}</text>
-          <ww-open-data wx:if="{{qy && latest.who}}" type="userName" openid="{{latest.who}}" corpid="{{corpid}}" />
-          <text wx:else>{{latest.who}}</text>
-        </view>
+<!-- 设备详情（G3 对齐门店详情）：info-shell 青色头卡（图标、名称 › 设备信息、门店 · 类型、白色二维码 = 设备码、···）+ ocard + bottom-bar -->
+<info-shell theme="brand" title="设备详情" hero hero-icon="{{heroIcon}}" hero-title="{{d ? d.name : '设备详情'}}" hero-desc="{{heroDesc}}"
+  hero-arrow="{{state === 'ready'}}" qr-custom="{{state === 'ready'}}" more="{{admin && state === 'ready'}}"
+  bind:herotap="onInfo" bind:qrtap="onCode" bind:more="onMore">
+  <view wx:if="{{state === 'loading'}}" class="ocard sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view>
+  <empty wx:elif="{{state === 'missing'}}" text="设备不存在或已被删除" />
+  <empty wx:elif="{{state === 'error'}}" type="error" text="{{err}}" action="重新加载" bind:action="load" />
+  <block wx:else>
+    <view class="ocard">
+      <view class="ocard-title">
+        <text>当前设备状态</text>
+        <!-- 原版无巡检记录时默认「正常」 -->
+        <text class="{{latest && latest.bad ? 'pe' : 'pn'}}">{{latest ? latest.text : '正常'}}</text>
       </view>
-      <view wx:else class="ev-e big">暂无巡检动态</view>
     </view>
 
-    <view class="box">
-      <view class="box-h" hover-class="{{admin ? 'hv-op' : 'none'}}" bindtap="onTags"><text class="t3">设备标签</text><view wx:if="{{admin}}" class="chev"></view></view>
-      <view class="tags">
+    <view class="ocard">
+      <view class="ocard-title"><text>最新动态</text><view wx:if="{{latest}}" class="extra" hover-class="hv-op" bindtap="onRecords">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body">
+        <view wx:if="{{latest}}" class="ev" hover-class="hv-op" bindtap="onLatest">
+          <view class="ev-t {{latest.bad ? 'bad' : ''}}">巡检·{{latest.text}}</view>
+          <view class="ev-n"><text>{{latest.time}}</text>
+            <ww-open-data wx:if="{{qy && latest.who}}" type="userName" openid="{{latest.who}}" corpid="{{corpid}}" />
+            <text wx:else>{{latest.who}}</text>
+          </view>
+        </view>
+        <view wx:else class="ev-e">暂无巡检动态</view>
+      </view>
+    </view>
+
+    <view class="ocard" hover-class="{{admin ? 'hv' : 'none'}}" bindtap="onTags">
+      <view class="ocard-title"><text>设备标签</text><view wx:if="{{admin}}" class="extra"><view class="chev"></view></view></view>
+      <view class="tag-box">
         <text wx:for="{{deviceTags}}" wx:key="id" class="tag">{{item.name}}</text>
         <text wx:if="{{!deviceTags.length}}" class="no">暂无标签</text>
       </view>
     </view>
 
-    <view class="box">
-      <view class="box-h"><text>巡检项目统计</text></view>
-      <view wx:for="{{stats}}" wx:key="name" class="st">
-        <text class="flex-1">{{item.name}}</text>
-        <text class="st-n">{{item.n ? '近20次出现过 ' + item.n + ' 次异常' : '近20次未出现异常'}}</text>
+    <view class="ocard">
+      <view class="ocard-title"><text>巡检项目统计</text></view>
+      <view class="ocard-body">
+        <view wx:for="{{stats}}" wx:key="name" class="st">
+          <text class="flex-1">{{item.name}}</text>
+          <text class="st-n">{{item.n ? '近20次出现过 ' + item.n + ' 次异常' : '近20次未出现异常'}}</text>
+        </view>
+        <view wx:if="{{!stats.length}}" class="ev-e">未配置巡检项目</view>
       </view>
-      <view wx:if="{{!stats.length}}" class="ev-e">未配置巡检项目</view>
     </view>
-  </view>
-  <view class="foot"><view class="btn-go" hover-class="hv-op" bindtap="onInspect">填写巡检</view></view>
+  </block>
+</info-shell>
+<block wx:if="{{state === 'ready'}}">
+  <bottom-bar confirm-text="填写巡检" bind:confirm="onInspect" />
 
   <!-- 设备信息浮层 -->
   <view wx:if="{{infoShow}}" class="mask" bindtap="onInfoClose" catchtouchmove="noop">

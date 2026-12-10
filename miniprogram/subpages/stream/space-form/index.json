@@ -1,8 +1,7 @@
 {
-  "navigationBarTitleText": "添加上下游",
-  "navigationBarBackgroundColor": "#13c2c2",
-  "navigationBarTextStyle": "white",
+  "navigationStyle": "custom",
   "usingComponents": {
+    "nav-header": "/components/nav-header/index",
     "tabs": "/components/tabs/index",
     "image-upload": "/components/image-upload/index",
     "bottom-bar": "/components/bottom-bar/index",

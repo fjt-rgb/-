@@ -19,9 +19,10 @@
     <text class="time">{{time}}</text>
   </view>
   <slot></slot>
-  <view wx:if="{{footer && !checkable}}" class="footer">
-    <view class="more" catchtap="onMore">···</view>
-    <view class="btn" catchtap="onPreview">预览</view>
-    <view wx:if="{{editable}}" class="btn" catchtap="onEdit">编辑</view>
+  <!-- 门店卡同款灰底操作钮（G1，app.wxss .ca-*） -->
+  <view wx:if="{{footer && !checkable}}" class="ca-foot">
+    <view class="ca-btn more" hover-class="ca-hover" hover-stop-propagation catchtap="onMore">···</view>
+    <view class="ca-btn" hover-class="ca-hover" hover-stop-propagation catchtap="onPreview">预览</view>
+    <view wx:if="{{editable}}" class="ca-btn" hover-class="ca-hover" hover-stop-propagation catchtap="onEdit">编辑</view>
   </view>
 </view>

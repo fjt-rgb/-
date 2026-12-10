@@ -2,6 +2,7 @@
  * 分页列表行为：页面 / 组件混入后实现 fetchPage({pageNum, pageSize}) → {data, total}
  * data: list loading finished empty error
  * 方法：reload() loadMore()
+ * 可选钩子：onListTotal(total) —— 第 1 页加载成功后调用（如把总数写进导航标题「素材（12）」）
  */
 const { PAGE_SIZE } = require('../config/index');
 
@@ -37,6 +38,7 @@ module.exports = Behavior({
         if (reset) patch.list = rows;
         else rows.forEach((r, i) => { patch[`list[${base + i}]`] = r; });
         this.setData(patch);
+        if (reset && typeof this.onListTotal === 'function') this.onListTotal(total);
       } catch (e) {
         this.setData({ loading: false, error: '加载失败，请稍后重试' });
       } finally {

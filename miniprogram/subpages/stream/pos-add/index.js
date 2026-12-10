@@ -13,10 +13,13 @@ const TAG_CODE = 'MERCHANT_TAG';
 
 Page({
   data: {
+    navTitle: '添加商家', navH: 0,
     parentId: '', parentName: '', tab: 0, tabs: ['商家', '设置'], saving: false, sellerId: '',
     groups: [{ id: 'default', name: '默认分组' }], groupIdx: 0,
     form: { name: '', description: '', logo: [], staffs: [], tags: [] },
   },
+  /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
+  onNavH(e) { this.setData({ navH: e.detail.height }); },
   async onLoad(q) {
     this.setData({ parentId: q.parentId || '', sellerId: await getSellerId() });
     if (q.parentId) svc.getSpace(q.parentId, { silent: true }).then((r) => this.setData({ parentName: (r.data || {}).name || '' })).catch(() => {});
