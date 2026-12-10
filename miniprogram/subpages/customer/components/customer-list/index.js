@@ -109,7 +109,8 @@ Component({
     async loadTypes() {
       try {
         const res = await cnet.listCustomerTypes();
-        const types = (res.data || []).filter((c) => c && c.name).map((c) => ({ label: c.name, value: c.id }));
+        // 客户类型是 contents，名称字段为 title（原 typeList 取 item.title）
+        const types = (res.data || []).filter((c) => c && (c.title || c.name)).map((c) => ({ label: c.title || c.name, value: c.id }));
         this.setData({ typeItems: types.concat(BUILTIN_TYPES) });
       } catch (e) { /* 保留内置 */ }
     },

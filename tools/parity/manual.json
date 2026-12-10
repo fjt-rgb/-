@@ -19,6 +19,10 @@
     "status": "已对齐",
     "note": "V2 静态。类型 图片/链接/小程序 ✓；封面上传（单张，可预览/删除）✓；校验：图片要封面；链接要链接/标题/摘要/有效期；小程序要标题/appId/路径/封面 ✓（另加有效期>0）；默认 linkExpire=15、noticeType=0（发送欢迎语开）✓；回显 linkTrackConfig/miniprogram/imageUrl ✓；回传 addItem 结构同老版 ✓。已修：任务 action-edit 以 'saved' 监听而本页 emit 'addItem'，附件回传丢失 → subpages/task/action-edit/index.js:78 改监听 addItem。门店号欢迎语附件新版改为组件内编辑（ip welcome-form），不经本页"
   },
+  "pages/subpackage/groupchat/groupchat-detail/index": {
+    "status": "已对齐",
+    "note": "V2 静态。群画像（taro-base groupchat/groupchat-detail）并入 subpages/customer/groupchat-detail：GET SC2:/activities/{}（fixSellerId 跨企业）✓；全部成员 / 今日入群 / 今日退群，按 actors.metadata.joinTime/exitTime 算当天（本轮补，放在成员弹层信息头）✓；群标签 tags[].tagName，无则「未设置标签」（本轮补）✓；成员列表 @企业微信 / @微信 / 流失 / 入退群时间 ✓；@微信 成员 GET SC:/members?externalUserId= → 客户画像，查不到提示（老版跳未注册路由 /pages/subpackage/customer/user-detail，老版缺陷）✓；跨企业只读不跳 ✓。「群主」角标靠 masterId，老调用方都不传（只在注释里有）→ 不做；TagSelector 弹层的 setGroupTags 是空函数（死代码）。老调用方门店号详情 ip-detail、门店信息 shop-info 归各自节点轮次改路由；旧路由过渡 redirect 未注册（新版内部无调用方）。运行核：真实群 id 打开 → 「查看全部群成员」弹层的三项统计和群标签有值；点 @微信 成员进画像 / 未建档提示；带 fixSellerId 时无「…」、成员不可点"
+  },
   "pages/subpackage/success/index": {
     "status": "已对齐",
     "note": "V2 静态。type=pay：支付完成 + 返回商城 / 查看订单 ✓（老版 switchTab 到非 Tab 页无效 → redirectTo）。缺失跳转 product-list 与「返回主页/继续添加/管理商品」属 type=product/connect/peoplePackage 分支，全仓无调用方（老版死代码）→ 不做。唯一调用方 market-pay 属 A1"
@@ -83,6 +87,78 @@
     "status": "已对齐",
     "note": "V2 静态。staff-picker?variant=dispatch（原 staff-select-list）：门店单选（原 search-city）✓、是否企业内派发 ✓、门店大小/价格方式/价格（APPLICATION）✓、人员配置同 exec ✓；校验：请选择门店 / 请选择是否企业内派发 / 请选择门店大小 / 请选择价格方式 / 请输入有效价格（保留两位）/ DISTRIBUTE 时人数为 0 提示「员工查询失败请重新尝试」✓；老版 Picker 回显绑错 priority（老版缺陷）→ 绑 task_mode/pricingType。新版暂无调用方：老调用方 task-sdAddAndEdit 归任务节点轮次"
   },
+  "subpages/customer/seller-detail/index": {
+    "status": "缺口",
+    "note": "V2 静态。仅 ADMIN 可见（老版 switchTab 到非 Tab 页失败、停在空页 → 新版显示无权限态）✓。商家页签：客户数 / 门店数 / 员工数 ✓；门店总数 / 本月新增 / 活跃门店数（PUBLISHED）✓；折线 vinci_seller_shop_count_stat，新增门店 / 门店总数 ✓（老版固定 dateType:7、区间不参与请求 → 区间参与请求）；私域数据、商家动态老版本就为空，显示空态。数据页签 data-corp（原 TabCorpStatis）✓。头卡标题 / 描述 / 行业 ✓；商户码：老版指向 task-detail（老版缺陷）→ 指向本页，因此缺失跳转 task-detail 有意为之；下拉刷新 ✓；分享为新增。设置页签（qyVersion，即 PUT SC:/metadata/qyVersion）有意不做(A21)。扫描缺失但属死代码、有意不做的：GET sc/v1:/sellers（status=ON 计数没用到）、GET SC:/tags GROUP_TAG（gridStatis 没渲染）、vinci_shop_rpt_fb_customer_stat（shopEvent/shopData 没渲染）、shop-list_1 里的 GET CC:/device 设备列表与 GET SC:/contents EQUIPMENT_TEMPLATE_TYPE（拷贝来的代码，没渲染）、GET BC:/tags/{}（只在独立页下钻时用）；firstIndex/secondIndex/thirdIndex 入参无调用方。缺口（转第 3 轮门店）：老版「门店」页签是该商户的门店列表（ShopRanking=shop-list_1，shop.getList sellerId=id）：城市/战区/自定义宫格下钻、名称搜索、门店类型、门店标签筛选（tag-select-list SHOP_TAG，就是缺失跳转那条）、「现有门店N家」、门店卡（地址/城市架构/管理架构/门店管理员/创建时间），点卡 → shop-detail?fixSellerId=。新版这里放的是 shop-board（数据排行看板，和数据页签的门店子页重复）。要补需把 subpages/shop/shop-list 抽成可嵌入的只读组件（分包页面不能跨包嵌入），涉及门店模块，随第 3 轮做。运行核：非管理员进入显示无权限；三格计数有值；切换区间 / 指标后折线变化；数据页签各子页可用；商户码生成；下拉刷新"
+  },
+  "subpages/customer/user-detail/index": {
+    "status": "已对齐",
+    "note": "V2 静态。老版 src 页 index.tsx 是 0 字节空文件（老版缺陷，进入即空白）；扫描按 taro-base 旧画像统计，新版合并画像承接。旧画像独有的行为轨迹 / 扫码记录 / 成交信息 / 填表记录 → 画像「客户动态」入口 → record-list?kind=track/scan/order/form（C9）✓；参与活动 / 拥有卡券 / 跟进记录 → 画像卡片 + record-list ✓；footer-tools / manage-list → 设置页签 + service-chat ✓。缺失 GET SC:/tags：旧画像改标签走 SCRM /customer/c/edit_tag + tags?ids 回显，合并画像统一用新画像的 member.put（重构调整，见客户 Tab 原型第九节），不做。taro-base 旧画像客户码指向未注册路由（老版缺陷）→ 统一客户码。运行核：带 eid 与 uid&quick=true 两种入参进入（老调用方：投诉单、日历人群）；客户动态四类记录可打开"
+  },
+  "subpages/customer/user-detail-new/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 subpages/customer/user-detail。入参 id / uid / eid / side / quick / userId，以及客户码 scene ✓；side：当前是群则 redirect 群详情，否则按 externalUserId 查客户（C10）✓；查无客户显示空态 + 返回。头部：头像、名称（备注）› 客户信息、加入时间、客户码（qr-codes/unlimit，scene=id；就是扫描里那条 ≈ 接口）、转发、保存到相册 ✓；「···」删除需二次确认，删除后 emit saved 并返回 ✓。所属客服 + 切换客服浮层（无客服时提示「无相关绑定客服人员」）✓。客户全部客服数 → follower-list ✓；「最近30天活跃」老版显示的是客服数（B1）→ 跟进客服 N 人；30 天订单金额按客户过滤（D6）。客户标签：只能改自己的（「非好友不可编辑」）→ tag-picker CUSTOMER_TAG，保留等级标签和非 CUSTOMER_TAG 标签后 member.put（老版把 realName 写成 murphy，老版缺陷）✓。群聊前 3 + 查看全部 → clientele?actorId ✓。活动前 3 + 查看全部 → record-list?kind=activity ✓。卡券前 3 ✓；查看全部：老版进企业卡券管理（native couponList 不读 thirdUnionId，老版缺陷）→ 改为 record-list?kind=coupon（本轮补）。跟进记录前 3 + 「+」（type=0）+ 查看全部 ✓。设置页签：跟进计划（老版传 type=0 是缺陷 → type=1）、跟进记录、客户信息、前往聊天、服务群聊 ✓。服务群聊：要求是好友；已有群则打开，群不存在（-100）询问移除绑定；没有群询问创建 → 浮层（群名 / 预设模板 / 自定义客服至少 2 人）→ 回写 serviceChatId ✓。本轮补：quick 时进页即弹建群浮层（群名「客户回访@企业」、选第 2 个模板，只开浮层不写数据），同老版。不做：GET SC:/me/orders（OrderMeService 只定义了个人分支，从未调用）；/customer/c/info、/customer_stage/c/list 及改阶段、get_group_chat_list（只用于已注释的 UI 和头像兜底）。下拉刷新 ✓；老版 onShow 重拉 → 新版 onLoad + 下拉刷新 + 跟进页 saved 后刷新。运行核：分别用 id / eid / uid / scene 进入；切换客服后标签随之变化；改自己的标签后回显；查看全部卡券显示本客户卡券；quick=true 自动弹出建群浮层；客户码生成；真机核 side 与 openEnterpriseChat"
+  },
+  "subpages/customer/user-detail-activity-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 record-list?kind=activity：GET SC:/participants append=ACTIVITY thirdUnionIds ✓，活动图、名称、时间 ✓。老版一次取 999 条，onShow 与下拉重拉 → 20 条一页、下拉 / 触底，新增空态「暂未参与活动」。本轮补：兼容老入参 thirdUnionId（record-list/index.js:34）。运行核：有活动的客户列表有值，翻页正常，空态正常"
+  },
+  "subpages/customer/user-detail-event-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 record-list?kind=follow：POST SC:/fb/data /customer/event/c/listV2 eventType=CUSTOM_EVENT unionId+externalUserId ✓，说明文字 + 图片（可预览）✓。老版把创建时间标成「跟进完成日期」（老版缺陷）→ 显示计划跟进日期 / 跟进日期。老版取 500 条 → 20 条一页、下拉 / 触底、空态。运行核：有跟进的客户时间线有值，图片可预览，翻页正常"
+  },
+  "subpages/customer/customer-field/index": {
+    "status": "已对齐",
+    "note": "V2 静态。fb/data：/customer/c/info、/customer/field/c/get_temp_config、/customer/field/c/getInfo ✓；展示：头像 / 名称 / 性别 / 来源 / 渠道（无则「暂无渠道」）✓ + 自定义字段（无值「未填写」）✓；点字段 → 同页编辑，标题「编辑 X」✓；保存 /customer/field/c/add_or_update fields=[{id?,name,value}] 后回到展示并重拉 ✓；键盘完成键直接保存（老版 onConfirm，本轮补）✓；取消 ✓；下拉刷新、错误态 ✓。来源老版显示 addWay 原值 → 新版映射为中文。运行核：带 unionId/externalUserId 从画像进入，字段有值；编辑保存回显（写操作 V5）"
+  },
+  "subpages/customer/customer-followup/index": {
+    "status": "已对齐",
+    "note": "V2 静态。type=0 添加跟进记录 / type=1 添加跟进计划（标题 + 文案）✓；内容 ≤1000 ✓、日期 ✓、附件图片上传（新版最多 9 张）✓；校验「内容不能为空 / 日期不能为空」✓，无客户标识不提交（本轮补提示）；POST fb/data /customer/event/c/addEvent，userId=当前员工 openId、eventType=CUSTOM_EVENT、content{value{date,explain,imgList}, type ADD_FOLLOW|ADD_PLAN, typeName} ✓；成功后 emit saved 并返回 ✓。新增：记录默认今天、不能晚于今天；计划不能早于今天。运行核：画像「写跟进 / 跟进计划」两种 type 进入；校验提示；上传图片预览删除；提交（写操作 V5）"
+  },
+  "subpages/customer/follower-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。fb/data /customer/c/get_follower_list ✓；跟进客服头像 / 名称（无名称用 ww-open-data）✓、已加好友 / 已流失 ✓、添加渠道（中文）✓、添加时间 ✓、已开启 / 未开启会话存档 ✓；空态 ✓；新增错误态与下拉刷新。老版只在有 unionId 时请求 → 新版 unionId 或 externalUserId 有一个就请求。运行核：从画像「跟进团队」进入，列表有值；无数据空态"
+  },
+  "subpages/customer/groupchat-detail/index": {
+    "status": "已对齐",
+    "note": "V2 静态。底部 Tab 客户群 / 设置 ✓；头卡群名 + 客户群码（qrcode=subpages/customer/groupchat-detail/index?id=）✓；成员头像前 8 + 「查看全部群成员 / 查看全部客户群成员 N人」→ 成员弹层（原 customer-base 页）✓；群公告 / 「暂无群公告」✓；最新动态 footprints LOG targetType=task_v2 + 「查看全部」→ compon/trends-list ✓；「…」→「关联门店」→ 门店单选（预选当前门店）→ PUT SC:/shops/{} 往 wxGroupChats 里追加本群（新版去重）后重拉 ✓；下拉刷新、加载 / 错误 / 不存在态 ✓。缺失接口 GET/PUT MC:/activities/{} 与跳转 compon/tag/tag-select-list：读取 D6 统一走 sc/v2；PUT 和选标签只出现在 onClickShopTag，它对应的「客户群标签」卡 JSX 已注释（老版死代码）→ 不做。onClickAddStaff 无入口（死代码）。运行核：两个 Tab 切换；动态列表与查看全部；关联门店只读走到门店选择页（写操作 V5）；小程序码生成"
+  },
+  "subpages/customer/inspection-template-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET MC:/tasks type=GROUP sellerId 分页(10) ✓；nameLike 搜索、按创建时间排序（升降）✓；行：名称 / 创建人 ww-open-data / 日期 ✓；choose=true 点行 emit chooseOver{row} 后返回，否则行不可点（老版点击已注释）✓；「新增群发」→ customer-edit（choose 时隐藏）✓；onShow 刷新、下拉、空 / 错态 ✓。老版缺陷：触底总是重拉第 1 页 → 真分页；服务层 listGroupTasks 吞掉 silent 选项，失败时双重提示（本轮修）。运行核：列表与搜索排序；触底分页；新增群发跳转"
+  },
+  "subpages/customer/customer-edit/index": {
+    "status": "已对齐",
+    "note": "V2 静态。设置群发：群发名称*、群发描述、群发门店群*（GET SC2:/activities GROUP_CHAT 100 条单选）、欢迎语内容*（默认「#用户昵称#，🔥欢迎光临本店🔥」）、欢迎语附件 ✓；校验 请输入群发名称 / 请选择转发门店群 / 请输入欢迎语内容（新增）✓。老版 onSubmit 拼完参数从不提交，附件弹层 itemVisible 不渲染（老版死代码）→ 发布与附件提示「功能开发中」(A13)。运行核：门店群选择器有数据；三条校验提示；发布提示开发中"
+  },
+  "subpages/customer/customer-base/index": {
+    "status": "已对齐",
+    "note": "V2 静态。群人数列表并入 groupchat-detail 成员弹层：GET SC2:/activities/{} 同一次请求 ✓；全部成员头像 + 名称 ✓（弹层另含群画像字段）。老调用方只有 groupchat-detail 的「查看全部」两处 ✓。运行核：成员多于 8 人的群，弹层列全、可滚动"
+  },
+  "subpages/customer/customer-limit/index": {
+    "status": "已对齐",
+    "note": "V2 静态。POST SC:/rpt_employee_customer_limit_stat/statistics ✓；「上限好友」说明 ✓；员工 ww-open-data 名称 + 默认头像 + 「关联门店：」✓；空 / 错态、下拉刷新（新增）✓。导航标题老版「好友上限列表」→ 新版「好友上限员工」。入口：门店号首页「查看上限」(subpages/ip onCheckLimit) ✓。运行核：有数据企业员工名渲染；空态"
+  },
+  "subpages/customer/index": {
+    "status": "已对齐",
+    "note": "V2 静态。扫描缺失的 value/category/LOG/GROUP_CHAT/CUSTOMET_TYPE_PATTERN/OtherTypeList statistics 是假阳性：沙箱把页面里其它字符串字面量代入了 getStatistics 的 type。老版实际只调 common_seller_stat、vinci_rpt_custome_login_stat、vinci_seller_group_data_stat，新版三者都调（newOnly 里那两条就是）。POST SC:/fb/data（/crowd/c/list 动态人群）老版取回后没渲染，是死代码，不做；common_seller_stat 的客户折线（echartStatist）同样没渲染，不做。缺失跳转 secondMenu：只在操作项有 children 时走，老版所有操作项都没有 children，是死代码，不做。客户页签：企业全部客户数 + 今日新增 → customer-list ✓；客户数据 10 格（今日新增（飞冰）恒「—」，B1）✓；客户类型前 5 + 查看全部 + 空态 ✓，点类型 → customer-list?memberType=（老版是 ?type= + eventChannel BaseData）。已修：类型名原来取 c.name，contents 的名称字段是 title，类型名会显示为空，改为 title（index/index.js:99）。客户基础·客户标签 → tag-list CUSTOMER_TAG ✓；最新动态 sellerMember + 查看全部 → trends-list ✓。客户群页签：总数 / 本月新增（GET SC2:/activities GROUP_CHAT，本月按 createdTimeGte 过滤）✓；共有群客户、活跃客户群数（老版写死 26）为 B1「—」；折线 近7天/近30天/自定义（至少 1 天）× 6 指标，vinci_seller_group_data_stat dateType=10 ✓；常用工具三项 ✓；最新动态：老版两页都显示客户动态（老版缺陷），新版群页取 selllerGroupChat。管理页签五项 ✓，客户类型管理经 eventChannel 预置「通用」三类 ✓。onShow 刷新 ✓，下拉刷新为新增。运行核：三页签切换；各统计格有值（非 undefined）；客户类型名称非空；点类型后 customer-list 按类型过滤；自定义区间少于 1 天提示；切换折线指标；动态点进画像 / 群详情；管理五项跳转可达"
+  },
+  "subpages/customer/customer-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。页壳 + components/customer-list scope=manage：GET SC:/members status=ON 分页(20) ✓；筛选类型宫格「客户类型」（GET SC:/contents CUSTOMET_TYPE_PATTERN + 三个内置类型）/「添加渠道」✓，query memberType 预选（老参数名 type，新调用方 customer/index 传 memberType）✓；shopId → shopIds（门店详情入口）✓；realNameLike 搜索、排序 按添加人 / 添加时间 / 姓名 ✓；渠道下拉 ✓；标签筛选 tag-picker CUSTOMER_TAG → tagIds ✓；非 ADMIN 只看 staffWxUserid=本人 ✓；卡片：@微信 / @企业、由我添加 / 某某添加、标签、所在群列表、添加渠道、日期 ✓；「聊天」（微信客户提示无法聊天）✓、「跟进计划」→ customer-followup ✓、点卡 → 客户画像 ✓；「批量操作」→ 多选 →「编辑标签」（确认 → 选标签 → PUT SC:/members/{}）/「取消编辑」✓；下拉 / 触底 / 空 / 错态 ✓。老版缺陷：选客户类型时 memberType 也被当作 addWay 传 → 只传 memberType；批量改标签覆盖 → C8 追加；「跟进计划」传 type=0 → 传 1；卡片「管理员：」打印的是客户本人姓名 → 不显示。运行核：宫格类型 / 渠道筛选；渠道与标签下拉；排序升降；带 shopId 打开（老 shop-grid-detail 传 ?id= 而非 shopId，门店轮次核）；批量编辑标签走到选标签页（写操作 V5）；聊天按钮（真机核）"
+  },
+  "subpages/customer/clientele/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET SC2:/activities type=GROUP_CHAT 分页(20)、actorId（客户画像「全部群聊」）✓；shopId 过滤（老版支持，新版漏读，本轮补）✓；群分组宫格 GET SC:/catalogs + 「未分组」(default)，带 actorId 时隐藏 ✓；nameLike 搜索、按创建时间排序 ✓；「现有群聊 N 个」✓；卡片：群名（人数）/ 群公告 / 关联门店 / 群主 / 时间 ✓ → 群详情 ✓；「关联门店」（actorId 时隐藏）确认 → 门店单选（本轮补：预选当前门店，空选提示「请选择需要添加的门店」）→ PUT SC:/shops/{} 追加 ✓；下拉刷新 / 触底 / 空 / 错态 ✓。缺失接口 PUT SC2:/activities/{} 与跳转 compon/tag/tag-select-list：分别来自 editTags（Table 没传 config，批量入口不可见）和已注释的标签筛选（老版死代码）→ 不做。select=true 勾选模式全仓无调用方 → 由 mode=pick 承接。老版每次 onShow 重拉 → 新版只在 onLoad / 下拉时拉。运行核：分组宫格筛选；搜索 / 排序；actorId 进入时无宫格、无关联门店；触底分页"
+  },
+  "subpages/customer/clientele-group-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。一级：GET SC:/catalogs type=GROUP_CHAT ✓、行 → 二级 ✓、「添加分组」弹输入（空名提示）→ POST ✓、onShow 刷新 ✓；二级（?id=&name=）：标题为分组名 ✓；关联客户群 GET SC2:/activities catalogId=（老 mc/v1，D6）分页 ✓ → 群详情 ✓；「添加客户群」→ clientele?mode=pick，组内群预勾（本轮补，同老版「已添加」）；新勾选的 PUT MC:/activities/{} catalogs=[本组]，取消勾选的移出到默认分组（本轮补，同老版 handleRemove）✓；「更多管理」：编辑当前分组（GET+PUT catalog）/ 移除客户群（无群时提示，多选 → 默认分组）/ 删除该分组（确认 → DELETE → 返回）✓；下拉刷新 / 触底 / 空 / 错态 ✓。select=true 选分组模式（finishDefinedSelectList）无调用方（老版死代码）→ 不做。老版 level≠1 新建子分组时访问 params.metadata 会报错（入口在一级，不可达）。运行核：一级列表与新建分组；二级列表；添加 / 取消勾选回传后入组 / 出组（写操作 V5）；更多管理三项"
+  },
+  "subpages/customer/clientele-select-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 clientele?mode=pick：GET 客户群列表（老 mc/v1 → D6 统一 sc/v2）、nameLike ✓、shopId 过滤（本轮补）✓；init{selectedIds, single} 预勾 ✓，single 同时认 query single=true/1（门店群设置传 1，本轮补）✓。老版每点一次「加客户群」立刻回传、「已添加」→ ActionSheet「移除客户群」逐条回传 handleRemove → 新版勾选 / 取消后「确认」一次回传 picked{list}，取消勾选的另发 removed（架构定案）。调用方：门店群设置 shop-group-setup（单选，带 shopId）、客户群分组「添加客户群」（按差集入组 / 出组，见该页）✓。运行核：从门店群设置进入（单选 + 门店过滤）；从分组二级进入（组内群预勾）；确认回传"
+  },
   "subpages/activitys/template-group-list/index": {
     "newRoute": "pages/subpackage/group/group-list/index",
     "note": "映射：商品架构「通用分组页」kind=activity"
@@ -90,6 +166,58 @@
   "subpages/product/template-group-list-product/index": {
     "newRoute": "pages/subpackage/group/group-list/index",
     "note": "映射：商品架构「通用分组页」kind=product"
+  },
+  "subpages/connect/connect-edit/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET SC:/shops（pageSize 999）→ 关联门店 ✓；GET SC:/catalogs type=CONTENT → 伙伴学堂目录 ✓；type=CONNECT_SPACE + 「未分类」→ 所属分类多选弹层（新建默认选未分类，编辑按 catalogs 回显）✓；编辑态读 GET SC2:/activities/{id}，回显名称/门店/学堂/封面/伙伴角色/客户角色/图文 ✓。角色编辑弹层：标签删除、新增输入保存/回车 ✓；新增空名、重复名提示，逗号转全角（老版会拆串）。图文 media-editor：文字/大图/小图/视频/位置，同老版 hide=['ADD_FANS'] ✓。校验 名称不能为空/请上传封面/请编辑伙伴角色/请编辑客户角色 ✓。保存：type=CONNECT_SPACE，metadata.guideCatalogId/marketShopId/partnerRole/customerRole，media=INTRODUCTION + COVER，新建 POST、编辑 PUT ✓。init=true（首页首次进入）不显示「取消」，保存后补写 initApp ✓。老版 switchTab 到非 Tab 页会失败 → 新版 navigateBack（失败退回壳）。老版保存时丢掉其它 layout 的 media、只存小图第一张 → 新版保留其它 media、小图逗号拼接；老版 DETAIL 内容编辑时不回显 → 合入介绍一起编辑。标题「新建/编辑互联活动」（C12）。忽略 ?type=（老版也被覆盖为 CONNECT_SPACE）。保存防重复，加载失败可重试。运行核：编辑回显各字段；门店/学堂 picker 有数据；分类弹层；角色增删；校验提示；首页引导以 init=true 进入时无取消；（V5）新建/编辑保存"
+  },
+  "subpages/connect/connect-detail/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET MC:/activities/{id} ✓；scene → GET BC:/configs/{scene} 解析 id/role/sid/uid，失败「二维码已失效」✓；身份：发起方 sellerId=本企业 → owner；否则 GET sellers/{活动企业}/partners（activityId，pageSize 999）找本企业：agreed 且角色在 partnerRole/customerRole → partner/customer，否则 intender；stage 为 joined/applying/nojoin（reject 视为 nojoin）✓。菜单按身份：基本信息 + 邀请二维码 全员；招商计划、数据雷达、申请管理、活动设置 仅 owner；伙伴管理、客户管理 owner/partner；报备列表 owner/partner 且 id=CONNECTID；伙伴学堂/互联商城 owner/partner 且配置了 guideCatalogId/marketShopId ✓（C12 改名）。状态 picker 仅 owner，选项排除当前状态，PUT SC:/my-activities/{id} 带原对象 ✓。邀请二维码：选角色 → POST XC:/miniapps/{APPID}/qr-codes/unlimit，query 带 id/role/sid/uid 后预览，失败提示「图片加载失败」✓。扫描的 ≈ 差异只是 appId 写成字面量，与老版 data.thirdAppId 相同。活动设置：编辑 → connect-edit；删除 DELETE MC:/activities/by/{id}，确认后返回 ✓。申请加入（intender + nojoin）：角色（码带角色时预填并隐藏选择）/联系人/手机号 1 开头 11 位，校验文案同老版 ✓；POST sellers/{活动企业}/partners，带 inviterSellerId/inviterUserid=sid/uid，metadata.state=apply ✓，提交后变「申请中」✓；底部按钮 申请加入/申请中/已加入，仅非 owner 显示 ✓。PLAN_CASE（无 id 或 id=PLAN_CASE）演示：只有基本信息 + 邀请二维码，点了提示「合作计划案例不允许操作」✓；表单禁用，不带联系人与电话（老版写死的飞冰电话不再照搬）。onShow 重拉（从编辑/招商计划返回）✓、下拉刷新 ✓；非企微提示后回壳（老版跳商城，属 A1）。新增：活动不存在/错误空态、身份提示「我是：角色」或「X 邀请你加入」（GET SC:/sellers/{sid}）、申请管理待审核数角标、删除确认写明后果、申请防重复提交。老版注释掉的入口（投放渠道/客户线索/客户发展计划/业绩/权限管理）不做。运行核：发起方/伙伴/客户/意向方四种身份的菜单显隐；扫小程序码（scene）进入；状态 picker 选项；邀请码预览（真机）；PLAN_CASE；从编辑页返回后刷新；（V5）改状态/删除/申请加入"
+  },
+  "subpages/connect/connect-introduce/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET MC:/activities/{id} ✓；封面、活动名、创建时间 ✓；图文按 DETAIL‖INTRODUCTION 渲染（文字/大图/小图宫格/视频/位置）✓；发起企业头像 GET SC:/sellers/{sellerId}（老版 getSellerInfo 取值写错恒为空）。老版每次 onShow 重拉 → onLoad + 下拉刷新（内容静态）；新增「暂无介绍」、错误态可重试。标题「基本信息」（C12）。老调用方 product-info、stream-detail 归各自轮次。运行核：图文各类型渲染（尤其小图多张、位置）、头像有值、PLAN_CASE 不可进"
+  },
+  "subpages/connect/connect-data-radar/index": {
+    "status": "已对齐",
+    "note": "V2 静态。老版只渲染 taro-base ConnectStatis，组件内无任何接口，指标与折线全是写死的 0（B1）。新版照原结构：页签 总览/合作统计/伙伴画像/客户画像 ✓；总览：昨日数据宫格（日/周/月环比）+ 对比数据选项 ✓；合作统计：伙伴/客户/门店/好友子页签 + 近 7 天/近 30 天 ✓；画像两页签「开发中~」✓。数字显示「—」，图表位显示「暂无数据」，不造假（B1，与首页 / 数据 Tab 第一轮处理一致）；原「新增桌台数」重复，已去重。入口：详情「数据雷达」仅发起方可见。运行核：页签/子页签/范围切换不报错；无 undefined"
+  },
+  "subpages/connect/connect-partners-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 member-list?kind=partner（标题「伙伴管理」）：同客户管理，partnerRoles=活动 partnerRole ✓；行：标题=简介‖企业名，副文=企业名 + 角色标签（老版两页标题/副文互换，照搬）✓；点行 → seller-detail?id=&hide=true ✓。缺失 POST SC:/partners/{}/metadata 同为未调用的 changeStageFn（死代码）→ 不做；Filter import 但未渲染 → 不做。新增空态「暂无伙伴」、错误态可重试。运行核：发起方与伙伴身份分别进入；hide=true 时 seller-detail 隐藏对应区块；触底、下拉、空态"
+  },
+  "subpages/connect/connect-partners-school/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET CC:/contents（catalogId=guideCatalogId、type=SHOUTING、status=PUBLISHED）分页 10 ✓；搜索 titleLike（占位「请输入名称」）✓；排序 按添加时间/按权重（默认 order,desc，同项再点切升降）✓；行：预览图 + 标题 → /pages/guide/index?id=（原 pages/index/guide）✓；触底加载 ✓。新增下拉刷新、空/错态。标题「伙伴学堂」（C12）。入口：活动详情（owner/partner 且有 guideCatalogId）与首页参与活动卡。运行核：搜索、排序切换、触底分页、进内容详情有标题与富文本"
+  },
+  "subpages/connect/connect-customer-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 member-list?kind=customer（标题「客户管理」）：GET SC:/partners（activityId、state=agreed、partnerRoles=活动 customerRole）分页 20 ✓；非发起方加 inviterSellerId=本企业，只看本企业邀请的 ✓；行：标题=企业名，副文=简介‖企业名 + 角色标签 ✓；点行 → 客户详情 seller-detail?id= ✓；下拉刷新/触底 ✓。缺失接口 POST SC:/partners/{}/metadata 来自老版 changeStageFn，onClick 已注释、全页无调用（死代码）→ 不做。老版 Filter 已注释，不做。新增空态「暂无客户」、错误态可重试。入口参数由 customerRoles 改为 roles（URL 编码）。运行核：发起方 / 伙伴分别进入时数量差异（inviterSellerId 过滤）；角色标签有值；点行进 seller-detail；触底、下拉、空态"
+  },
+  "subpages/connect/connect-apply-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET SC:/partners（activityId + state=apply）分页 20 ✓、下拉刷新/触底 ✓；每条：申请角色 metadata.role、申请企业 logo/名称/简介、联系人 ✓，有邀请方时显示邀请方企业 + 邀请人 nickName（缺省「未知」）✓；同意/拒绝 POST SC:/partners/{id}/metadata key=state value=agreed|reject ✓、成功提示「操作成功」✓。老版处理后整表重拉，新版就地移除并减计数；拒绝新增二次确认；联系电话不明文展示，改「拨打电话」；防重复点（busy）；空态「暂无申请」、错误态可重试。入口：详情页「申请管理」仅发起方可见（详情另显示待审核数）。运行核：发起方进入有待审列表、字段有值；触底翻页；下拉刷新；空态；（V5）同意/拒绝写回后详情身份变化"
+  },
+  "subpages/connect/connect-market/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET SC:/products-platform（type=VIRTUAL_PRODUCT、status=ON、sort=order,desc、pageSize 500、shopId、sellerId）✓；按商品第一个分类分组：左侧分类、右侧商品（图/名/简介）✓；点商品 navigateToMiniProgram 打开微信小店首页 ✓。缺失跳转 product/product-detail：老版 ProductList 里的 navigateTo 已注释，实际同样跳微信小店（扫描假阳性）→ 不做。老版右侧面板按 index+1 取，左右错位 → 同一索引；无分类的商品归「未分类」；价格位老版写死「暂不出售」→ 改「去小店查看」；老版 onShow 重拉 → onLoad + 下拉。标题「互联商城」（C12）。空态/错误态可重试。运行核：配置了 marketShopId 的活动进入后分组切换正确；点商品跳小店（真机核）"
+  },
+  "subpages/connect/connect-report-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET CC:/contents（targetId=CONNECTID、type=SUBSIDY_REPORT、sort=modifiedTime,desc）分页 20 ✓；非 owner 加 sellerId=本企业 ✓；行：报备企业名、报备状态（缺省 apply）、更新时间、申请企业 ✓；点行 → report-edit?id=&role= ✓；「新增报备」→ report-edit ✓；onShow / 下拉重拉、触底 ✓。老版首页入口不带 role，发起方会被当伙伴只看自己的 → 新版缺省时按活动归属判定；完成态统一「报备成功」（老版列表写「报备完成」，与编辑页不一致）；状态着色；空态「暂无报备」；新增报备也带 role。运行核：发起方看全部、伙伴只看本企业；从首页「活跃补贴报备」（无 role）进入时判定正确；从编辑返回后刷新；触底"
+  },
+  "subpages/connect/connect-report-edit/index": {
+    "status": "已对齐",
+    "note": "V2 静态。查看：GET CC:/contents/{id}，回显报备企业/申请企业/body 服务码/状态/驳回原因，步骤 提交→受理→结果（done=成功，fail=错误）✓。新建：本企业≠CORPID 时 GET /sc/v3/partners（activityId=CONNECTID、state=agreed、append=ACTIVITY、partnerSellerId）取申请企业；=CORPID 时取企业信息 ✓。选报备企业弹层：GET SC:/partners（CONNECTID、agreed、ACTIVITY，非 CORPID 加 inviterSellerId）分页 20 + sellerNameLike 搜索 + 滚动加载；首行「本企业」；只有 reportStatus=none 可选，其余置灰并显示状态 ✓；已有报备不可改企业（提示「不可修改报备企业」）✓。6 格服务码只收字母数字并转大写 ✓，不足 6 位「报备」禁用 ✓。提交：type=SUBSIDY_REPORT、bodyFormat TEXT、target VINCI_SC_ACTIVITY/CONNECTID、metadata applySeller/reportSeller/status=apply；新建 POST SC:/contents，修改 PUT ✓；再写 POST sellers/{CORPID}/partners/{partnerId}/metadata reportStatus=apply ✓，提示 提交成功/修改成功 ✓。发起方：current=1「开始受理」→ CC contents metadata status=processing + 伙伴 reportStatus ✓；current=2 结果 picker 报备成功/报备驳回，驳回必须填原因（≤600 字），PUT CC:/contents description ✓；结果后显示驳回原因 ✓。重构：多步写入改为顺序执行，失败停在断点可「点此重试」（老版并行，失败也提示成功）；老版选「成功」也 PUT 页面表单 → 只在驳回时写 description；「修改信息」老版任何状态都可点（受理中/已成功也能改回 apply，老版缺陷）→ 只在 apply/fail 时显示；新建默认带出本企业（未报备时）；服务码校验 /^[0-9A-Z]{6}$/；读接口静默，失败走错误态。运行核：伙伴新建（选企业弹层：搜索、翻页、置灰项不可选）；查看已有报备的步骤与驳回原因；发起方受理/结果按钮按步骤显示；CORPID 企业与普通企业两种申请方；（V5）提交、修改、受理、驳回，以及伙伴 reportStatus 是否同步"
+  },
+  "subpages/connect/connect-investment/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET MC:/activities/{id} 读 metadata.planV（JSON 数组）✓；顶部「年度计划」数 / 「已完成」（isSwitch=true）数 ✓；列表点项 → connect-plan?id=&code= ✓；底部「制定计划」→ connect-plan?id= ✓；onShow 与下拉重拉 ✓。老版触底会重复整页请求（无分页意义）→ 去掉；新增「已完成」角标、空态「暂无招商计划」、错误态可重试。运行核：计数正确；从 connect-plan 返回后刷新；planV 为空或非法 JSON 时显示空态"
+  },
+  "subpages/connect/connect-plan/index": {
+    "status": "已对齐",
+    "note": "V2 静态。三步（年度/季度/月度），步骤条可点切换 ✓；字段 计划名称、年度新增门店数/重点城市、第一季度…、本月… ✓；「下一步/提交」✓；状态开关 已完成/未完成（isSwitch）✓；编辑（?code=）按 code 回显 + 「删除」✓；保存/删除写 POST MC:/activities/{id}/metadata key=planV（整串 JSON），新建用临时 code ✓。重构：提交前先取最新 planV 再按 code 合并（老版用页面打开时的旧值会覆盖）；去掉固定 2 秒等待；老版校验只覆盖部分字段且 quarterCity/monthStore 重复检查 → 七项逐项提示并跳到所在步，门店数须为整数；删除加确认；老版编辑态直接停在月度步 → 从年度步开始；提示「保存成功」（老版写「创建成功」）。运行核：新建走完三步后投资列表 +1；编辑回显；步骤切换保留输入；校验跳步；（V5）保存/删除"
   },
   "subpages/content/content-select-listsc/index": {
     "newRoute": "subpages/content/picker",

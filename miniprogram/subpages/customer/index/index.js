@@ -96,7 +96,7 @@ Page({
         typesState: 'ready',
         types: (res.data || []).map((c) => {
           const body = cnet.parse(c.body, {}) || {};
-          return { id: c.id, name: c.name, logo: body.logo || TYPE_ICON };
+          return { id: c.id, name: c.title || c.name, logo: body.logo || TYPE_ICON };
         }),
       });
     } catch (e) { this.setData({ typesState: 'error' }); }

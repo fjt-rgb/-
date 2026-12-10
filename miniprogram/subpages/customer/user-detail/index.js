@@ -113,6 +113,12 @@ Page({
     this.loadGroups(m);
     this.loadActs(unionId);
     this.loadEvents();
+    // quick（如投诉单「快速回访」）：原版进页即弹建群浮层（群名「客户回访@企业」、第 2 个模板），只打开浮层不写数据
+    if (this.data.quick && !this.quickOpened) {
+      this.quickOpened = true;
+      const sc = this.selectComponent('#serviceChat');
+      if (sc) sc.openCreate();
+    }
   },
   /** 跟进客服；选中客服：自己在其中 → 自己，否则主跟进人 */
   async loadFollowers(m, f) {
@@ -265,7 +271,8 @@ Page({
   onAllGroups() { go(`/subpages/customer/clientele/index?actorId=${this.actorId}`); },
   onGroup(e) { go(`/subpages/customer/groupchat-detail/index?id=${e.currentTarget.dataset.id}`); },
   onAllActs() { go(`/subpages/customer/record-list/index?kind=activity&${this.q2()}`); },
-  onAllCoupons() { go(`/pages/subpackage/coupons/coupon-list/index?thirdUnionId=${this.unionId}`); },
+  /** 原版进企业卡券管理列表（不按客户过滤，老版缺陷）→ 本客户卡券列表 */
+  onAllCoupons() { go(`/subpages/customer/record-list/index?kind=coupon&${this.q2()}`); },
   onAllEvents() { go(`/subpages/customer/record-list/index?kind=follow&${this.q2()}`); },
   onRecord(e) { go(`/subpages/customer/record-list/index?kind=${e.currentTarget.dataset.kind}&${this.q2()}&buyerId=${(this.member.user && this.member.user.id) || ''}`); },
   onMore() {

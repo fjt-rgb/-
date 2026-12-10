@@ -99,8 +99,11 @@ Page({
     this.setData({ state: this.data.groups.length ? 'ready' : 'loading' });
     try {
       const params = { ...this.searchParams };
-      // 原页面把 categoryCode 改名 type 查询（缺陷）；这里按 categoryCode 传
-      if (this.data.categoryCode) params.categoryCode = this.data.categoryCode;
+      // 业务标签类型（CUSTOMER_TAG / SHOP_TAG …）接口按 type 过滤；传 categoryCode 恒返回 0 条
+      // （V3 实测 2026-12-10），同原页面改名 type。树形模式的 SELLER_DEFINED / GROUP_TAG 才是 categoryCode
+      const code = this.data.categoryCode || params.categoryCode;
+      delete params.categoryCode;
+      if (code) params.type = code;
       const third = params.source === 'third';
       const res = await svc.allTags(params);
       const groups = [];

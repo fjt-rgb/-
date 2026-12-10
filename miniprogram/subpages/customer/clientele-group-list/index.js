@@ -58,18 +58,27 @@ Page({
   /* ---------- 二级 ---------- */
   fetchPage({ pageNum, pageSize }) { return cnet.listGroupChats({ pageNum, pageSize, catalogId: this.data.catalog.id }, { silent: true }); },
   onOpen(e) { go(`/subpages/customer/groupchat-detail/index?id=${e.detail.item.id}`); },
+  /** 原 clientele-select-list：组内已有群预勾「已添加」，取消勾选 = 移出本组（原 handleRemove），新勾选 = 入组 */
   async onAddChats() {
-    const res = await openPage('/subpages/customer/clientele/index?mode=pick', { selectedIds: [] }).catch(() => null);
-    const list = (res && res.list) || [];
-    if (!list.length) { wx.showToast({ title: '请选择需要添加的客户群', icon: 'none' }); return; }
-    await this.moveChats(list, { id: this.data.catalog.id, name: this.data.catalog.name });
+    const inGroup = this.data.list.map((g) => g.id);
+    const res = await openPage('/subpages/customer/clientele/index?mode=pick', { selectedIds: inGroup }).catch(() => null);
+    if (!res) return;
+    const list = res.list || [];
+    const pickedIds = list.map((g) => g.id);
+    const add = list.filter((g) => !inGroup.includes(g.id));
+    const remove = this.data.list.filter((g) => !pickedIds.includes(g.id));
+    if (!add.length && !remove.length) { wx.showToast({ title: '请选择需要添加的客户群', icon: 'none' }); return; }
+    await this.moveChats(add, { id: this.data.catalog.id, name: this.data.catalog.name }, remove);
   },
-  async moveChats(list, catalog) {
+  async moveChats(list, catalog, removeList = []) {
     this.setData({ busy: true });
     wx.showLoading({ title: '保存中', mask: true });
     let fail = 0;
     for (const chat of list) {
       try { await cnet.setGroupCatalog(chat, catalog); } catch (e) { fail += 1; }
+    }
+    for (const chat of removeList) {
+      try { await cnet.setGroupCatalog(chat, null); } catch (e) { fail += 1; }
     }
     wx.hideLoading();
     this.setData({ busy: false });

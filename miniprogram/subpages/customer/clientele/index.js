@@ -23,7 +23,9 @@ Page({
     const pick = q.mode === 'pick';
     this.preset = [];
     this.picked = {};
-    this.setData({ pick, single: q.single === 'true', actorId: q.actorId || '', catalogId: q.catalogId || '' });
+    // shopId：只看该门店的群（原 clientele / clientele-select-list 均支持，门店群设置编辑态传入）
+    this.shopId = q.shopId && q.shopId !== 'undefined' ? q.shopId : '';
+    this.setData({ pick, single: q.single === 'true' || q.single === '1', actorId: q.actorId || '', catalogId: q.catalogId || '' });
     wx.setNavigationBarTitle({ title: pick ? '选择客户群' : '群聊列表' });
     if (pick) {
       onInit(this, (init = {}) => {
@@ -53,6 +55,7 @@ Page({
     if (d.nameLike) p.nameLike = d.nameLike;
     if (d.catalogId) p.catalogId = d.catalogId;
     if (d.actorId) p.actorId = d.actorId;
+    if (this.shopId) p.shopId = this.shopId;
     return cnet.listGroupChats(p, { silent: true }).then((res) => {
       (res.data || []).forEach((g) => { this.picked[g.id] = g; });
       return res;
@@ -81,10 +84,10 @@ Page({
     const chat = e.detail.item;
     const { confirm } = await wx.showModal({ title: '更改关联门店提示', content: '确定要更改关联门店吗?' });
     if (!confirm) return;
-    const res = await openPage('/subpages/shop/picker?kind=shop&mode=single', { selected: [] }).catch(() => null);
+    const res = await openPage('/subpages/shop/picker?kind=shop&mode=single', { selected: (chat.shops || []).filter(Boolean) }).catch(() => null);
     const list = Array.isArray(res) ? res : ((res && (res.items || res.list || res.added)) || []);
     const shop0 = list[0];
-    if (!shop0) return;
+    if (!shop0) { wx.showToast({ title: '请选择需要添加的门店', icon: 'none' }); return; }
     wx.showLoading({ title: '保存中', mask: true });
     try {
       const shop = (await cnet.getShop(shop0.id)).data || shop0;

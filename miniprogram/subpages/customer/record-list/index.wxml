@@ -46,6 +46,13 @@
   </view>
 </view>
 
+<!-- 卡券 -->
+<view wx:elif="{{kind === 'coupon'}}">
+  <view wx:for="{{list}}" wx:key="id" class="box row">
+    <view class="flex-1 min0"><view class="ellipsis r-nm">{{item.name}}</view><view class="r-sub">创建时间：{{item.time}}　{{item.valid ? '有效期内' : '已过期'}}</view></view>
+  </view>
+</view>
+
 <!-- 活动 -->
 <view wx:else>
   <view wx:for="{{list}}" wx:key="id" class="box row">

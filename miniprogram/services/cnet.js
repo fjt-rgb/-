@@ -48,7 +48,7 @@ module.exports = {
   listJoinWays: () => configs.getAll({ type: 'GROUP_CHAT_JOIN_WAY' }),
 
   /* 群发（mc/v1 tasks type=GROUP） */
-  listGroupTasks: (params) => tasks.getList({ type: 'GROUP', ...params }),
+  listGroupTasks: (params, opt) => tasks.getList({ type: 'GROUP', ...params }, opt),
 
   /* 客户群模板 */
   listTemplates: (params) => configs.getList({ type: 'GROUP_CHAT_TEMPLATE', ...params }),

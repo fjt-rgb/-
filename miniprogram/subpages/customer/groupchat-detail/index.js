@@ -51,9 +51,15 @@ Page({
           lost: !!m.exitTime, join: m.joinTime ? formatDate(Number(m.joinTime), 'YYYY-MM-DD HH:mm') : '—', exit: m.exitTime ? formatDate(Number(m.exitTime), 'YYYY-MM-DD HH:mm') : '',
         };
       });
+      // 原群画像（taro-base groupchat/groupchat-detail）：今日入群 / 今日退群、群标签（tags[].tagName）
+      const today = new Date().toDateString();
+      const isToday = (t) => !!t && new Date(Number(t)).toDateString() === today;
       this.setData({
         state: 'ready', chat: g, members,
         head: {
+          todayIn: actors.filter((a) => isToday(a.metadata && a.metadata.joinTime)).length,
+          todayOut: actors.filter((a) => isToday(a.metadata && a.metadata.exitTime)).length,
+          tags: (g.tags || []).map((t) => t && (t.tagName || t.name)).filter(Boolean).join('、'),
           name: g.name || '未命名群聊',
           num: g.realNum != null ? g.realNum : actors.length,
           time: formatDate(g.startTime || g.createdTime, 'YYYY-MM-DD HH:mm') || '—',

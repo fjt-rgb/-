@@ -20,7 +20,7 @@
 <block wx:else>
   <view class="group">
     <view class="g-title">{{editing.name}}</view>
-    <view class="edit"><input class="ipt" value="{{value}}" placeholder="请输入{{editing.name}}" maxlength="100" focus bindinput="onInput" /></view>
+    <view class="edit"><input class="ipt" value="{{value}}" placeholder="请输入{{editing.name}}" maxlength="100" focus confirm-type="done" bindinput="onInput" bindconfirm="onSave" /></view>
   </view>
   <bottom-bar confirm-text="保存" cancel-text="取消" loading="{{saving}}" bind:confirm="onSave" bind:cancel="onCancel" />
 </block>

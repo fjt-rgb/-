@@ -52,6 +52,8 @@
   <view class="pop-info">
     <view>群主：<ww-open-data wx:if="{{head.owner}}" type="userName" openid="{{head.owner}}" corpid="{{sellerId}}" /><text wx:else>—</text></view>
     <view>建群时间：{{head.time}}</view>
+    <view>全部成员 {{head.num}} · 今日入群 {{head.todayIn}} · 今日退群 {{head.todayOut}}</view>
+    <view>群标签：{{head.tags || '未设置标签'}}</view>
   </view>
   <view wx:for="{{members}}" wx:key="id" class="mem" hover-class="{{item.type === '2' && !readonly ? 'hover' : 'none'}}" data-i="{{index}}" bindtap="onMember">
     <image class="mem-av" src="{{avatar}}" mode="aspectFill" />

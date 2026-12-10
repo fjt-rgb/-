@@ -23,6 +23,8 @@ Page({
   async onSave() {
     if (this.data.saving) return;
     const { type, date, imgs } = this.data;
+    // 原版无客户标识时不提交
+    if (!this.q.unionId && !this.q.externalUserId) { wx.showToast({ title: '缺少客户信息', icon: 'none' }); return; }
     const explain = (this.data.explain || '').trim();
     if (!explain) { wx.showToast({ title: '内容不能为空', icon: 'none' }); return; }
     if (!date) { wx.showToast({ title: '日期不能为空', icon: 'none' }); return; }

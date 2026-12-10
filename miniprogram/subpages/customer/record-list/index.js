@@ -1,6 +1,6 @@
 /**
  * 客户记录列表（合并 user-detail-event-list、user-detail-activity-list 与旧画像四类记录浮层，C9）
- * kind：follow 跟进记录 · track 行为轨迹 · scan 扫码记录 · form 填表记录 · order 成交信息 · activity 参与活动
+ * kind：follow 跟进记录 · track 行为轨迹 · scan 扫码记录 · form 填表记录 · order 成交信息 · activity 参与活动 · coupon 客户卡券
  * 20 条一页；跟进记录显示真实跟进日期；统一空状态
  */
 const pagedList = require('../../../behaviors/paged-list');
@@ -8,9 +8,9 @@ const svc = require('../../../services/customer');
 const { getSellerId } = require('../../../utils/seller');
 const { formatDate } = require('../../../utils/util');
 
-const TITLES = { follow: '跟进记录', track: '行为轨迹', scan: '扫码记录', form: '填表记录', order: '成交信息', activity: '活动列表' };
+const TITLES = { follow: '跟进记录', track: '行为轨迹', scan: '扫码记录', form: '填表记录', order: '成交信息', activity: '活动列表', coupon: '卡券列表' };
 const fmt = (v) => formatDate(v, 'YYYY-MM-DD HH:mm') || '—';
-const EMPTY = { follow: '暂无跟进记录', track: '暂无行为轨迹', scan: '暂无扫码记录', form: '暂无填表记录', order: '暂无成交信息', activity: '暂未参与活动' };
+const EMPTY = { follow: '暂无跟进记录', track: '暂无行为轨迹', scan: '暂无扫码记录', form: '暂无填表记录', order: '暂无成交信息', activity: '暂未参与活动', coupon: '暂无卡券' };
 const pickList = (d) => (d && (d.list || d.records)) || (Array.isArray(d) ? d : []);
 
 function eventRow(ev) {
@@ -30,7 +30,8 @@ Page({
   async onLoad(q) {
     this.pageSize = 20;
     const kind = TITLES[q.kind] ? q.kind : 'follow';
-    this.q = { unionId: q.unionId || '', externalUserId: q.externalUserId || '' };
+    // 原 user-detail-activity-list 入参为 thirdUnionId，兼容
+    this.q = { unionId: q.unionId || q.thirdUnionId || '', externalUserId: q.externalUserId || '' };
     this.buyerId = q.buyerId || '';
     wx.setNavigationBarTitle({ title: TITLES[kind] });
     this.setData({ kind, emptyText: EMPTY[kind], sellerId: await getSellerId().catch(() => '') });
@@ -46,6 +47,17 @@ Page({
       if (!q.unionId) return { data: [], total: 0 };
       const res = await svc.listParticipants(q.unionId, pageNum, pageSize, { silent: true });
       return { total: res.total, data: (res.data || []).map((p) => ({ id: p.id, img: (p.activity && p.activity.media && p.activity.media[0] && p.activity.media[0].url) || '', name: (p.activity && p.activity.name) || '未命名活动', time: fmt(p.createdTime) })) };
+    }
+    if (kind === 'coupon') {
+      // 原「查看全部卡券」进企业卡券管理列表、不按客户过滤（老版缺陷）→ 本客户卡券
+      if (!q.unionId) return { data: [], total: 0 };
+      const res = await svc.listCoupons(q.unionId, pageNum, pageSize, { silent: true });
+      const now = Date.now();
+      return { total: res.total, data: (res.data || []).map((x) => {
+        const mold = x.mold || {};
+        const end = x.endTime || mold.endTime;
+        return { id: x.id, name: mold.name || x.name || '-', time: fmt(x.createdTime), valid: !end || end > now };
+      }) };
     }
     if (kind === 'order') {
       if (!this.buyerId) return { data: [], total: 0 };
