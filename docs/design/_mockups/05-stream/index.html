@@ -1,925 +1,785 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>上下游 · 高保真原型（照源码还原当前界面）</title>
+<title>上下游 · 高保真原型</title>
 <link rel="stylesheet" href="../_kit/mp.css">
+<link rel="stylesheet" href="../_kit/real.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-stream-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-stream-detail-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-space-form-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-picker-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-group-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-stream-seller-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-stream-seller-detail-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-pos-add-index.css">
 <style>
-/* ===== 通用：照 taro-ui / taro-base 组件还原 ===== */
-.phone{background:#f5f6f7}
-.head-orange{background:#ff7007;color:#fff}
-.head-orange .capsule,.head-brand .capsule{background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
-.head-orange .capsule i{background:rgba(255,255,255,.35)}
-.arr{width:8px;height:8px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);flex:none;margin:0 4px 0 6px;display:inline-block}
-.dn{width:7px;height:7px;border-right:1.5px solid #999;border-bottom:1.5px solid #999;transform:rotate(45deg);flex:none;margin:-4px 0 0 6px;display:inline-block}
-/* taro-ui AtTabs */
-.atabs{display:flex;background:#fff}
-.atabs>span{flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333;position:relative}
-.atabs>span.on{color:#13c2c2;font-weight:800}
-.atabs>span.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
-/* taro-ui AtActionSheet */
-.ash{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:10px 10px 0 0;overflow:hidden}
-.ash>.at{padding:14px 20px;text-align:center;font-size:13px;color:#999;border-bottom:.5px solid #eee}
-.ash>span{display:flex;align-items:center;justify-content:center;gap:4px;height:50px;font-size:16px;color:#333;border-bottom:.5px solid #eee}
-.ash>span.red{color:red}
-.ash>span.g{color:#999}
-.ash>span.s{font-size:14px}
-.ash>span.cc{border-top:6px solid #f7f7f7;border-bottom:none;height:58px;padding-bottom:8px}
-/* taro-ui AtFloatLayout */
-.fl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6}
-/* taro-ui AtTag */
-.atag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;background:#f7f7f7;color:#333;border:1px solid #f7f7f7;white-space:nowrap}
-.atag.on{background:#fff;color:#13c2c2;border-color:#13c2c2}
-/* taro-base Empty */
-.tempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:150px 0 0;font-size:12px;color:#747474}
-.tempty i.pic{display:block;width:112px;height:84px;border-radius:8px;background:linear-gradient(180deg,#eef3f5,#f9fbfc);border:1px dashed #cfdbe0}
-.tempty.lo{padding:40px 0}
-/* 微信 showModal / showToast */
-.modal .mb a.c0{color:#000}
-.modal .mb a.dg{color:#ff7875}
-.toast.ok{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px;padding:18px}
-.toast.ok:before{content:"✓";font-size:30px;line-height:1}
-/* taro-base Filter */
-.flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
-.flt .sr{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px;gap:12px}
-.flt .sr:before{content:"";width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
-.flt .fi{margin-left:12px;width:16px;height:14px;border-top:2px solid #b4b4b4;border-bottom:2px solid #b4b4b4;position:relative}
-.flt .fi:after{content:"";position:absolute;left:3px;right:3px;top:4px;height:2px;background:#b4b4b4}
-/* 页面自定义的底部按钮组（components/BottomBtnGroup） */
-.bbg{flex:none;background:#fff;padding:14px 5px 30px;box-shadow:0 -1px 10px rgba(0,0,0,.1);display:flex;position:relative;z-index:2}
-.bbg .l{flex:1}
-.bbg .r{flex:1;display:flex}
-.bbg a{min-width:100px;margin-right:9px;border-radius:6px;padding:9px 10px;text-align:center;font-size:15px;font-weight:700}
-.bbg a.c{background:#fafafa;color:#4ed1d1}
-.bbg a.s{background:#4ed1d1;color:#fff}
-
-/* ===== taro-base InfoPage（自定义头 + 信息头 + 底部 AtTabBar） ===== */
-.mdots{position:absolute;right:16px;top:58px;color:#fff;font-size:27px;font-weight:700;letter-spacing:1px;line-height:1;z-index:1}
-.ih{display:flex;align-items:center;padding:20px 25px 42px;color:#fff;background:#ff7007}
-.ih.t{background:#13c2c2}
-.ih .ic{width:30px;height:30px;border-radius:4px;display:grid;place-items:center;flex:none}
-.ih .ic svg{width:30px;height:30px}
-.ih .in{margin-left:12px;flex:1;min-width:0}
-.ih .nm{font-size:15px;font-weight:700}
-.ih .ex{font-size:12px;line-height:1.4}
-.ih .qr{width:22px;height:22px;flex:none}
-.ih .qr svg{width:22px;height:22px}
-.ctn{padding:0 12px 12px;margin-top:-25px;position:relative}
-.mf{padding:14px;display:flex;align-items:center;background:#fff;border-radius:4px}
-.mf .fi{width:21px;height:21px;margin-right:6px;color:#ff7007;display:grid;place-items:center}
-.mf .fi svg{width:21px;height:21px}
-.mf b{font-size:15px;flex:1}
-.itb{height:81px;flex:none;background:#fff;display:flex;padding-top:6px;border-top:.5px solid #e5e5e5;position:relative;z-index:2}
-.itb>a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
-.itb>a svg{width:24px;height:24px;color:#bbb}
-.itb>a.on{color:#6190e8}
-.itb>a.on svg{color:#ff7007}
-.itb.t>a.on svg{color:#13c2c2}
-/* 卡片（cardItem） */
-.ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 1px 1px #ededed}
-.ct{display:flex;align-items:center;justify-content:space-between;padding:12px;font-weight:700}
-.ct>.r{font-size:13px;color:#999;font-weight:400;display:flex;align-items:center}
-.ct .plus{font-size:22px;color:#333;font-weight:300;line-height:1}
-.cs{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
-.cs .n{display:flex;align-items:baseline;font-size:27px;font-weight:700}
-.cs .n small{font-size:12px;font-weight:400;margin-left:6px}
-.cs .s{margin-top:3px;font-size:12px;display:flex;align-items:baseline}
-.cs .s b{font-weight:400;margin:0 2px}
-.cs2{display:flex}.cs2 .cs{flex:1}
-/* 上下游类型 */
-.tyl{padding-bottom:12px}
-.tabl{margin:0 12px 15px;display:flex;background:#efefef;padding:3px;border-radius:6px}
-.tabl>span{flex:1;text-align:center;font-size:13px;height:30px;line-height:30px;border-radius:4px;color:#000;background:#eeeff1}
-.tabl>span.on{background:#fff;font-weight:600}
-.ti{display:flex;align-items:center;padding:12px;border-bottom:.5px solid #f2f2f2}
-.ti:last-child{border-bottom:0}
-.ti .tic{width:18px;height:18px;margin-right:12px;color:#13c2c2;display:grid;place-items:center;flex:none}
-.ti .tic svg{width:18px;height:18px}
-.ti .tx{flex:1;margin-right:12px}
-.look{display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;padding:8px 0 0}
-/* 数据卡 */
-.cc{padding:12px}
-.sl3{background:#f7f7f7;padding:12px 0;margin-bottom:12px;text-align:center;border-radius:4px;display:flex}
-.sl3>div{flex:1;border-right:.5px solid #e0e0e0}
-.sl3>div:last-child{border-right:0}
-.sl3 b{display:block;font-size:16px;color:#333;font-weight:500}
-.sl3 span{font-size:14px;color:#999}
-.eo{display:flex;align-items:center}
-.eo .k{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
-.eo .tg{display:flex;gap:6px;padding:8px 0}
-.chart{height:150px;margin-top:4px}
-.chart svg{width:100%;height:100%}
-/* 工具格 */
-.ol{display:flex;flex-wrap:wrap;border-top:.5px solid #f2f2f2;position:relative}
-.ol:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:.5px;background:#f2f2f2}
-.ol>span{display:flex;align-items:center;width:50%;padding:15px 12px;border-bottom:.5px solid #f2f2f2}
-.ol>span svg{width:15px;height:15px;margin:0 12px 0 6px;color:#13c2c2}
-/* taro-base Trends */
-.tr{padding:12px;background:#fff;border-radius:0 0 4px 4px}
-.tr .y{font-size:16px}
-.tr .m{color:#13c2c2;padding:12px 0}
-.tr .d{display:flex;margin-bottom:12px}
-.tr .tt{width:15%;padding-top:12px}
-.tr .tt b{display:block;font-size:20px;font-weight:400}
-.tr .tt span{font-size:12px}
-.tr .il{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
-.tr .ii{padding:12px 0;border-bottom:.5px solid #e3e3e3}
-.tr .ii:last-child{border-bottom:0}
-.tr .t1{font-size:14px;color:#999;display:flex;align-items:center;gap:4px}
-.tr .t1:before{content:"✓";width:14px;height:14px;border-radius:50%;background:#52c41a;color:#fff;font-size:9px;display:grid;place-items:center;flex:none}
-.tr .t2{font-size:16px;font-weight:700;display:flex;gap:8px}
-/* 管理列表 */
-.mgl{padding:12px 12px 20px}
-.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
-.mi .ic{width:18px;height:18px;margin:3px 12px 0 0;color:#13c2c2;flex:none}
-.mi .ic svg{width:18px;height:18px}
-.mi .tx{flex:1;margin-right:12px}
-.mi .tx b{font-size:15px;font-weight:400;display:block}
-.mi .tx small{display:block;font-size:12px;color:#999;margin-top:3px}
-.mi .rv{color:#999;font-size:12px;display:flex;align-items:center;margin-top:3px;white-space:nowrap}
-.mi .arr{margin-top:8px}
-.mi .tg2{display:flex;gap:4px;color:#999;font-size:12px;max-width:140px;overflow:hidden;white-space:nowrap;margin-top:3px}
-/* 人员块（staffList） */
-.staffs{flex:1;display:flex;flex-wrap:wrap;margin:0 -2%;width:104%}
-.staff{width:16%;margin:0 2%;text-align:center}
-.staff .av{width:100%;padding-top:100%;border-radius:6px;background:#f1f1f1;position:relative}
-.staff .av:after{content:"";position:absolute;left:28%;top:22%;width:44%;height:44%;border-radius:50%;background:#d0d0d0}
-.staff>span{display:block;font-size:13px;color:#999;margin:2px 0 12px}
-.addst{width:16%;margin:0 2% 12px;padding-top:16%;height:0;border-radius:6px;border:1px dashed #666;position:relative}
-.addst span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#666;font-size:26px;line-height:1;font-weight:300}
-.stc{padding-top:12px;border-top:.5px solid #f5f6f7;display:flex;align-items:center;justify-content:space-between}
-.stc>span:first-child{flex:1;font-size:15px}
-.stc>span:last-child{font-size:13px;color:#999;display:flex;align-items:center}
-.mic{padding:12px;margin-top:10px;border-radius:6px;background:#fff}
-/* 下游 / 标签 */
-.tgl{display:flex;flex-wrap:wrap;padding:0 12px;margin-bottom:12px}
-.tgl>span{font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
-.tgl>em{font-style:normal;font-size:13px;color:#999}
-.ev{padding:12px;border-top:.5px solid #f5f6f7}
-.en{display:flex;align-items:center;margin-top:3px;margin-bottom:10px}
-.en .lg{width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,#ffe7d4,#ffc79a);flex:none}
-.en .lg.b{background:linear-gradient(135deg,#dcecfd,#a9cdf6)}.en .lg.g{background:linear-gradient(135deg,#d7f2e4,#9fdcbc)}
-.en .tx{margin-left:12px}
-.en .tx b{display:block;font-size:14.5px;font-weight:400;color:#333}
-.en .tx small{font-size:12px;color:#999}
-.ev .emp{padding:12px;text-align:center;color:#999}
-.ev .all{color:#999;text-align:center;font-size:14px;padding-top:9px;border-top:.5px solid #f0f0f0;display:flex;align-items:center;justify-content:center}
-.wbtn{margin:12px 12px 0;height:46px;border-radius:5px;background:#fa5151;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center}
-/* 抽屉 */
-.drw{position:absolute;inset:44px 0 0 0;background:#fff;z-index:6;display:flex;flex-direction:column}
-.drw .hb{padding:14px 16px;font-size:16px;font-weight:700;border-bottom:.5px solid #eee}
-.drw .it{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:.5px solid #f3f3f3}
-.drw .it .av{width:36px;height:36px;border-radius:6px;background:#f1f1f1;flex:none}
-.drw .it small{display:block;font-size:10px;color:#999}
-.drw .cl{margin-top:auto;padding:12px 0 42px;text-align:center;color:#fff;background:#13c2c2;font-size:14px}
-
-/* ===== 上下游列表（stream-list） ===== */
-.ac{background:#fff;margin:12px 12px 0;padding:6px 12px;border-radius:6px}
-.grid3{display:flex;flex-wrap:wrap}
-.grid3>span{width:33.333%;height:55px;display:flex;align-items:center;justify-content:center;color:#13c2c2;border-right:1px solid #d6e4ef;border-bottom:1px solid #d6e4ef}
-.grid3>span.on{background:#13c2c2;color:#fff}
-.cct{background:#fff;border-radius:6px;padding:6px;margin:12px 12px 0}
-.cct .flt{margin:0 -6px}
-.pks{position:relative;display:flex;padding:12px 0;border-bottom:.5px solid #e3e3e3}
-.pks:after{content:"";position:absolute;width:1px;height:30%;background:#e3e3e3;top:35%;left:50%}
-.pks>span{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#999}
-.hc{padding:12px 12px 0;font-size:17px}
-.tbl{margin:12px 12px 0}
-.tn{display:flex;align-items:center;margin-bottom:12px}
-.tn .ck{width:22px;height:20px;border-radius:50%;background:#fff;margin-right:12px;flex:none;box-shadow:inset 0 0 0 1px #ccc}
-.tn .ck.on{background:#13c2c2;box-shadow:none;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
-.tc{flex:1;background:#fff;border-radius:6px;padding:12px 12px 0;overflow:hidden}
-.tc .img{height:125px;background:linear-gradient(135deg,#cfeff0,#e9f6ff 60%,#fdf2e4)}
-.tc .img.o{background:linear-gradient(135deg,#ffe7d4,#fff3e6 60%,#e9f6ff)}
-.tc .ttl{font-size:14px;font-weight:600;margin-top:10px;display:flex;align-items:center}
-.stb{padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;margin-left:6px;white-space:nowrap}
-.tc .des{font-size:11px;color:#999;margin-top:10px}
-.tc .box{display:flex;justify-content:space-between;margin-top:10px}
-.tc .tgs{display:flex;flex-wrap:wrap;margin-top:10px}
-.tc .tgs>span{font-size:11px;margin:0 6px 6px 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
-.tc .ftr{display:flex;align-items:center;margin:4px 0 12px}
-.tc .ftr .dd{width:25px;height:25px;border-radius:4px;background:#f2f2f2;text-align:center;line-height:17px;font-size:13.5px;font-weight:500}
-.tc .ftr .ed{margin-left:auto;background:#f2f2f2;padding:5px 17px;border-radius:4px;font-size:13.5px}
-.tft{flex:none;background:#fff;position:relative;z-index:2;box-shadow:0 -1px 2px rgba(0,0,0,.06)}
-.tft .chk{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999}
-.tft .chk b{color:#000;padding:0 6px;font-weight:400}
-.tft .chk em{font-style:normal;color:#13c2c2}
-.tft .bar{display:flex;height:72px;padding-top:8px}
-.tft .bar>a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#333}
-.tft .bar>a svg{width:22px;height:22px;color:#999}
-
-/* ===== 表单（stream-add / pos-add） ===== */
-.ua-title{padding:12px;background:#fff;font-weight:700;margin:12px 12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
-.ua-card{margin:0 12px;padding:0 12px;background:#fff;font-size:14px}
-.ua-in{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0}
-.ua-in .t{width:30%;margin-right:12px;display:flex}
-.ua-in .t em{color:red;font-style:normal}
-.ua-in .v{flex:1;text-align:right;color:#333}
-.ua-in .ph{flex:1;text-align:right;color:#808080}
-.ua-in .sv{flex:1;text-align:right;color:#999}
-.ua-ta{height:185px;padding:12px 0;color:#ccc;border-bottom:.5px solid #f0f0f0}
-.ua-ta.f{color:#333;line-height:1.6}
-.ua-up{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:.5px solid #f0f0f0}
-.ua-up .t{display:flex}.ua-up .t em{color:red;font-style:normal}
-.ua-up .box{width:64px;height:64px;background:#f7f7f7;display:grid;place-items:center;color:#999;font-size:26px;font-weight:300;position:relative}
-.ua-up .box.img{background:linear-gradient(135deg,#cfeff0,#9edfe0)}
-.ua-up .box.img.o{background:linear-gradient(135deg,#ffe0c2,#ffb57a)}
-.ua-up .box.img:after{content:"×";position:absolute;right:4px;top:4px;width:15px;height:15px;border-radius:50%;background:#66666660;color:#fff;font-size:11px;line-height:15px;text-align:center}
-.mg{padding:12px;margin:12px 12px 0;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
-.mg .ic{width:18px;height:18px;margin:3px 12px 0 0;color:#13c2c2;flex:none}
-.mg .ic svg{width:18px;height:18px}
-.mg .tx{flex:1;margin-right:12px}
-.mg .tx b{font-size:15px;font-weight:400;display:block}
-.mg .tx small{font-size:12px;color:#999;display:block;margin-top:3px}
-.mg .tx .tl{display:flex;flex-wrap:wrap}
-.mg .tx .tl>span{font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
-.mg .arr{margin-top:8px}
-
-/* ===== 选择页 / 分组 ===== */
-.gsl{padding:20px 0 30px}
-.gi{padding:20px;margin:0 12px 12px;display:flex;align-items:center;background:#fff;border-radius:5px}
-.gi .im{width:20px;height:20px;margin-right:15px;color:#13c2c2}
-.gi .im svg{width:20px;height:20px}
-.gi b{flex:1;font-size:14px;color:#333}
-.gi .ok{width:20px;height:20px;border-radius:50%;background:#13c2c2;color:#fff;font-size:12px;display:grid;place-items:center;font-weight:900}
-.asb{background:#f0f0f0;padding:6px 8px}
-.asb>span{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;background:#fff;border-radius:15px;color:#ccc;font-size:14px}
-.asb>span:before{content:"";width:11px;height:11px;border:1.5px solid #bbb;border-radius:50%}
-.li2{background:#fff;border-radius:6px;padding:12px 8px;margin:6px}
-.li2 .tp{display:flex;padding-bottom:5px}
-.li2 .lf{width:90px;height:70px;border-radius:6px;margin-right:12px;flex:none;background:linear-gradient(135deg,#cfeff0,#e9f6ff 60%,#fdf2e4)}
-.li2 .lf.o{background:linear-gradient(135deg,#ffe7d4,#fff3e6)}
-.li2 .lf.lg{background:linear-gradient(135deg,#d7f2e4,#9fdcbc)}
-.li2 .lf.lb{background:linear-gradient(135deg,#dcecfd,#a9cdf6)}
-.li2 .rt{flex:1;min-width:0}
-.li2 .it{font-weight:700;font-size:16px;display:flex;align-items:center}
-.li2 .it>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:5px}
-.li2 .nt{color:#999;font-size:12px;margin-top:7px}
-.li2 .g4{display:flex;flex-wrap:wrap;row-gap:8px}
-.li2 .g4>span{width:50%;font-size:12px}
-.li2 .bt{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#999}
-.li2 .bt .b1{width:60px;padding:5px 0;text-align:center;background:#ededed;color:#212121;border-radius:4px;font-weight:700}
-.li2 .bt .b2{width:60px;padding:5px 0;text-align:center;color:#aba9a9;border-radius:4px;font-weight:700}
-.dh{padding:6px 30px;font-size:14px;color:#999}
-.tgi{padding:12px;border-radius:6px;background:#fff;display:flex;align-items:center;margin:0 12px 12px}
-.tgi .im{width:18px;height:18px;color:#13c2c2}
-.tgi .im svg{width:18px;height:18px}
-.tgi b{font-size:15px;font-weight:400;margin-left:12px;flex:1;color:#333}
-.bb1{flex:none;display:flex;background:#fff;position:relative;z-index:2}
-.bb1>span{flex:1;padding:18px 0 42px;text-align:center;color:#13c2c2;font-weight:700}
-.amd{position:absolute;left:40px;right:40px;top:38%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
-.amd .mc{padding:20px}
-.amd .mt{text-align:center;font-size:15px;font-weight:700}
-.amd .ip{margin-top:25px;background:#f5f6f7;padding:7px 6px;font-size:15px;border-radius:4px;color:#333}
-.amd .ft{display:flex;border-top:.5px solid #e5e5e5}
-.amd .ft>span{flex:1;text-align:center;height:44px;line-height:44px;font-size:14px;color:#333}
-.amd .ft>span+span{border-left:.5px solid #e5e5e5;color:#13c2c2}
-
-/* ===== 商家列表（stream-seller-list） ===== */
-.sli{background:#fff;border-radius:6px;padding:12px 12px 0;margin-bottom:12px}
-.sli .si{display:flex;padding-bottom:12px}
-.sli .av{width:50px;height:50px;border-radius:4px;margin-right:12px;flex:none;background:linear-gradient(135deg,#d7f2e4,#9fdcbc)}
-.sli .av.b{background:linear-gradient(135deg,#dcecfd,#a9cdf6)}.sli .av.o{background:linear-gradient(135deg,#ffe7d4,#ffc79a)}
-.sli .inf{flex:1;min-width:0}
-.sli .nm{font-size:15px;color:#333;display:flex;align-items:center;gap:6px}
-.sli .nm .ctag{font-size:10px;color:#fff;background:#13c2c2;border-radius:10px;padding:0 8px;height:18px;line-height:18px}
-.sli .nm .ctag.f{background:#eda150}
-.sli .nt{color:#999;font-size:14px}
-.sli .rw{display:flex;flex-wrap:wrap}
-.sli .rw>span{width:50%;display:flex}
-.sli .rw>span.w{width:100%}
-.sli .rw b{color:#333;font-weight:400}
-
-/* ===== 商家详情（stream-seller-detail） ===== */
-.cst{display:flex;align-items:center;padding:12px}
-.cst .cb{background:#13c2c2;font-size:12px;color:#fff;padding:2px 10px;border-radius:6px;margin-left:auto}
-.cst .gv{margin-left:auto;color:#999}
-.stg{display:flex;padding:0 12px 12px;gap:12px}
-.stg>i{flex:1;height:8px;background:#ebebeb;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,0 100%,6px 50%)}
-.stg>i:first-child{clip-path:polygon(0 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,0 100%)}
-.stg>i.on{background:#13c2c2}
-.nod{font-size:13px;color:#999;padding:12px}
-.ctl{display:flex;align-items:baseline;padding:0 12px;white-space:nowrap;overflow:hidden}
-.ctl>span{font-size:13px;margin-right:18px;padding:7px 0}
-.ctl>span.on{font-weight:700;border-bottom:2px solid #13c2c2}
-.ift{font-weight:700;padding:12px}
-.ifl{display:flex;align-items:center;padding:0 12px 12px}
-.ifl>span:first-child{color:#999;width:100px;flex:none}
-
-/* ===== 中枢：自定义日期（AtCalendar） ===== */
-.ccal{position:absolute;right:0;top:0;color:#13c2c2;font-size:15px;padding:12px;z-index:1}
-.cal{padding:12px 14px 30px}
-.cal .mon{display:flex;align-items:center;justify-content:center;gap:40px;font-size:16px;padding:6px 0 10px}
-.cal .mon i{width:8px;height:8px;border-top:1.5px solid #999;border-left:1.5px solid #999;transform:rotate(-45deg)}
-.cal .mon i.n{transform:rotate(135deg)}
-.cal .w{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:#999;padding:6px 0}
-.cal .d{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px;row-gap:6px}
-.cal .d span{height:34px;display:grid;place-items:center}
-.cal .d span.in{background:#e7f9f9;color:#13c2c2}
-.cal .d span.ed{background:#13c2c2;color:#fff;border-radius:50%}
-.cal .d span.mu{color:#ccc}
+/* 高保真：照抄 miniprogram/subpages/stream/** 的 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md */
+/* 系统弹层（wx.showModal / showActionSheet / showToast / picker），在 .phone 里、.body 之外；与真组件层无关 */
+.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
+.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
+.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
+.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
+.wx-modal .t+.c{padding-top:12px}
+.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
+.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b .ok{color:#576b95}
+.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
+.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-as .i:first-child{border-top:0}
+.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
+.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
+.wx-toast.ic{width:136px;padding:22px 8px 16px}
+.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
+.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
+.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
+.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
+.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
+.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
+.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
+.wx-picker .col div.on{opacity:1}
+.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
+/* 套件缺口绕行：组件传给嵌套组件 <slot> 的内容（seller-chart → popup 的 .range / .foot），gen-real 只按页面样式算，这里照 seller-chart/index.wxss 换算补上 */
+.fx-sc .range{display:flex;align-items:center;justify-content:center;padding:20px 12px}
+.fx-sc .d{padding:8px 16px;border:.5px solid var(--color-border);border-radius:4px;font-size:14px}
+.fx-sc .sep{margin:0 10px;color:var(--color-text-3)}
+.fx-sc .foot{padding:10px 12px}
+.fx-sc .ok{height:42px;line-height:42px;text-align:center;border-radius:var(--radius);background:var(--color-primary);color:#fff}
 </style></head>
 <body>
 <div id="stage">
-
-<!-- 1 上下游中枢（subpages/stream/index）：上下游 / 商家 / 管理 三个底部分区 -->
+<!-- 1 上下游首页 subpages/stream/index（info-shell 橙色模块首页头，三页签） -->
 <div class="board" data-s="hub">
-  <div class="screen" data-cap="上下游分区（长屏）|InfoPage 橙色自定义头，只有返回、没有标题；信息头写「品牌商业关系组成的下上游，比如加盟商，供应链。」；两张卡片标题都是「上下游类型」；「共有合作伙伴1000人」是写死的；底部分区选中字色是 taro-ui 默认的 #6190E8">
-    <div class="phone long" data-head="orange" data-title="" data-back>
-      <div class="body">
-        <div class="ih"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">上下游</div><div class="ex">品牌商业关系组成的下上游，比如加盟商，供应链。</div></div></div>
-        <div class="ctn">
-          <div class="mf"><span class="fi"><i data-i="stream"></i></span><b>创建一个上下游</b></div>
-          <div class="ci"><div class="ct"><span>企业全部上下游</span><span class="r"><span class="arr"></span></span></div>
-            <div class="cs"><div class="n"><span>6</span><small>个</small></div><div class="s"><span>共有合作伙伴</span><b>1000</b><span>人</span></div></div></div>
-          <div class="ci"><div class="ct"><span>上下游类型</span></div>
-            <div class="tyl"><div class="tabl"><span class="on">零售网络</span><span>供应网络</span></div>
-              <div class="ti"><span class="tic"><i data-i="shop"></i></span><span class="tx">加盟上下游</span><span class="arr"></span></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>上下游类型</span></div>
-            <div class="tyl">
-              <div class="ti"><span class="tic"><i data-i="tag"></i></span><span class="tx">区域代理</span><span class="arr"></span></div>
-              <div class="ti"><span class="tic"><i data-i="tag"></i></span><span class="tx">原料直供</span><span class="arr"></span></div>
-              <div class="look"><span>查看全部</span><span class="arr"></span></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>上下游数据</span></div>
-            <div class="cc">
-              <div class="sl3"><div><b>6</b><span>伙伴总数</span></div><div><b>2</b><span>本月新增</span></div><div><b>0</b><span>活跃伙伴数</span></div></div>
-              <div class="eo"><span class="k">日期范围</span><div class="tg"><span class="atag on">近7天</span><span class="atag">近30天</span><span class="atag">自定义</span></div></div>
-              <div class="eo"><span class="k">选择指标</span><div class="tg"><span class="atag on">新增商家</span><span class="atag">商家总数</span></div></div>
-              <div class="chart" data-line="0,1,0,2,1,0,1" data-x="12.03,12.04,12.05,12.06,12.07,12.08,12.09" data-c="1"></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>上下游工具</span></div>
-            <div class="ol"><span><i data-i="layers"></i><span>上下游类型</span></span><span><i data-i="group"></i><span>上下游分组</span></span><span><i data-i="tag"></i><span>上下游标签</span></span></div></div>
-          <div class="ci"><div class="ct"><span>最新动态</span><span class="r"><span>查看全部</span><span class="arr"></span></span></div>
-            <div class="tr"><div class="y">2026年</div><div class="m">12月</div>
-              <div class="d"><div class="tt"><b>9</b><span>今天</span></div><div class="il">
-                <div class="ii"><div class="t1"><span>华东加盟网络</span></div><div class="t2"><span>林晓</span><span>华东加盟网络</span></div></div>
-                <div class="ii"><div class="t1"><span>未查询到相关信息</span></div><div class="t2"><span>陈静</span><span>西南原料直供</span></div></div>
-              </div></div>
-            </div></div>
-        </div>
-      </div>
-      <div class="itb"><a class="on"><i data-i="stream"></i><span>上下游</span></a><a><i data-i="shop"></i><span>商家</span></a><a><i data-i="set"></i><span>管理</span></a></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="商家分区|信息头名称「商家」、说明与上下游分区相同；没有「创建一个商家」；「共有成员1000人」写死；商家工具只有「共享内容频道」（进团队邀请成员页）">
-    <div class="phone" data-head="orange" data-title="" data-back>
-      <div class="body">
-        <div class="ih"><span class="ic"><i data-i="shop"></i></span><div class="in"><div class="nm">商家</div><div class="ex">品牌商业关系组成的下上游，比如加盟商，供应链。</div></div></div>
-        <div class="ctn">
-          <div class="ci" style="margin-top:0"><div class="ct"><span>企业全部商家</span><span class="r"><span class="arr"></span></span></div>
-            <div class="cs"><div class="n"><span>18</span><small>个</small></div><div class="s"><span>共有成员</span><b>1000</b><span>人</span></div></div></div>
-          <div class="ci"><div class="ct"><span>商家数据</span></div>
-            <div class="cc">
-              <div class="sl3"><div><b>18</b><span>商家总数</span></div><div><b>3</b><span>本月新增</span></div><div><b>0</b><span>活跃商家数</span></div></div>
-              <div class="eo"><span class="k">日期范围</span><div class="tg"><span class="atag on">近7天</span><span class="atag">近30天</span><span class="atag">自定义</span></div></div>
-              <div class="eo"><span class="k">选择指标</span><div class="tg"><span class="atag on">新增商家</span><span class="atag">商家总数</span></div></div>
-              <div class="chart" data-line="1,0,0,1,0,1,0" data-x="12.03,12.04,12.05,12.06,12.07,12.08,12.09" data-c="1"></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>商家工具</span></div>
-            <div class="ol"><span><i data-i="tag"></i><span>共享内容频道</span></span></div></div>
-        </div>
-      </div>
-      <div class="itb"><a><i data-i="stream"></i><span>上下游</span></a><a class="on"><i data-i="shop"></i><span>商家</span></a><a><i data-i="set"></i><span>管理</span></a></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="管理分区|没有信息头，只有橙色头；六行：上下游类型 / 分组 / 标签管理、商家类型 / 分组 / 标签管理，每行一句说明（原文照录）">
-    <div class="phone" data-head="orange" data-title="" data-back>
-      <div class="body">
-        <div class="mgl">
-          <div class="mi"><span class="ic"><i data-i="layers"></i></span><div class="tx"><b>上下游类型管理</b><small>通过定义不同上下游的类型，我们可以根据使用场景使用对应类型的上下游</small></div><span class="arr"></span></div>
-          <div class="mi"><span class="ic"><i data-i="group"></i></span><div class="tx"><b>上下游分组管理</b><small>通过定义不同的场景分组，我们可以结合上下游的场景对上下游进行分组管理</small></div><span class="arr"></span></div>
-          <div class="mi"><span class="ic"><i data-i="tag"></i></span><div class="tx"><b>上下游标签管理</b><small>通过定义上下游标签，我们可以更细分的管理上下游。</small></div><span class="arr"></span></div>
-          <div class="mi"><span class="ic"><i data-i="layers"></i></span><div class="tx"><b>商家类型管理</b><small>通过定义不同商家的类型，我们可以根据使用场景使用对应类型的商家。</small></div><span class="arr"></span></div>
-          <div class="mi"><span class="ic"><i data-i="group"></i></span><div class="tx"><b>商家分组管理</b><small>通过定义不同的场景分组，我们可以结合商家的场景对商家进行分组管理。</small></div><span class="arr"></span></div>
-          <div class="mi"><span class="ic"><i data-i="tag"></i></span><div class="tx"><b>商家标签管理</b><small>通过定义商家标签，我们可以更加细分的管理商家。</small></div><span class="arr"></span></div>
-        </div>
-      </div>
-      <div class="itb"><a><i data-i="stream"></i><span>上下游</span></a><a><i data-i="shop"></i><span>商家</span></a><a class="on"><i data-i="set"></i><span>管理</span></a></div>
-    </div>
-  </div>
-</div>
-
-<!-- 2 中枢状态 -->
-<div class="board" data-s="hub-states">
-  <div class="screen" data-cap="自定义日期|点「自定义」弹出 AtFloatLayout：右上角「确定」+ 多选日历（最晚到今天）；没有标题，也没有失败或加载提示">
-    <div class="phone" data-head="orange" data-title="" data-back>
-      <div class="body">
-        <div class="ih"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">上下游</div><div class="ex">品牌商业关系组成的下上游，比如加盟商，供应链。</div></div></div>
-        <div class="ctn"><div class="mf"><span class="fi"><i data-i="stream"></i></span><b>创建一个上下游</b></div></div>
-        <div class="mask"></div>
-        <div class="fl">
-          <span class="ccal">确定</span>
-          <div class="cal">
-            <div class="mon"><i></i><span>2026年12月</span><i class="n"></i></div>
-            <div class="w"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
-            <div class="d">
-              <span class="mu">29</span><span class="mu">30</span><span class="ed">1</span><span class="in">2</span><span class="in">3</span><span class="in">4</span><span class="in">5</span>
-              <span class="in">6</span><span class="ed">7</span><span>8</span><span>9</span><span class="mu">10</span><span class="mu">11</span><span class="mu">12</span>
-              <span class="mu">13</span><span class="mu">14</span><span class="mu">15</span><span class="mu">16</span><span class="mu">17</span><span class="mu">18</span><span class="mu">19</span>
-              <span class="mu">20</span><span class="mu">21</span><span class="mu">22</span><span class="mu">23</span><span class="mu">24</span><span class="mu">25</span><span class="mu">26</span>
-              <span class="mu">27</span><span class="mu">28</span><span class="mu">29</span><span class="mu">30</span><span class="mu">31</span><span class="mu">1</span><span class="mu">2</span>
+  <div class="screen" data-cap="上下游分区（长屏）|info-shell 橙色头「上下游」+ 头卡「品牌商业关系组成的上下游，比如加盟商，供应链。」+「创建一个上下游」（先选类型再进表单）；企业全部上下游（总数排除联盟，伙伴人数接口未定显示「—」）；上下游类型：零售网络 / 供应网络分段 + 内置类型；第二张「上下游类型」列自定义类型（最多 5 行 +「查看全部」）；上下游数据（伙伴总数 / 活跃伙伴数「—」）+ 日期范围 / 选择指标 + 折线；上下游工具三项；最新动态">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div>
+          <div class="shell has-tabs">
+            <div class="hero sub">
+              <img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill">
+              <div class="hero-info"><div class="hero-title ellipsis">上下游</div><div class="hero-desc ellipsis-2">品牌商业关系组成的上下游，比如加盟商，供应链。</div></div>
+            </div>
+            <div class="container">
+              <div class="create" data-go="form"><img class="create-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg"><span class="create-text ellipsis">创建一个上下游</span><div class="chev"></div></div>
+              <div class="slot">
+                <div class="ocard" data-go="list">
+                  <div class="ocard-title">企业全部上下游<div class="chev"></div></div>
+                  <div class="count">
+                    <div class="statis-lg-num">8<span class="statis-lg-unit">个</span></div>
+                    <div class="count-sub">共有合作伙伴<span class="count-sub-num">—</span>人</div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="seg"><div class="seg-it on">零售网络</div><div class="seg-it">供应网络</div></div>
+                  <div class="type-row"><img class="type-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BC%81%E5%BE%AE.svg" mode="aspectFit"><span class="type-name ellipsis">加盟上下游</span><div class="chev"></div></div>
+                  <div class="pad"></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000001_in.svg" mode="aspectFit"><span class="type-name ellipsis">区域代理</span><div class="chev"></div></div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000003_in.svg" mode="aspectFit"><span class="type-name ellipsis">冷链物流</span><div class="chev"></div></div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000004_in.svg" mode="aspectFit"><span class="type-name ellipsis">果园直供</span><div class="chev"></div></div>
+                  <div class="look" data-go="list">查看全部<div class="chev chev-p"></div></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游数据</div>
+                  <div class="ocard-body">
+                    <div class="statis">
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">伙伴总数</div></div>
+                      <div class="statis-item"><div class="statis-num">2</div><div class="statis-name">本月新增</div></div>
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">活跃伙伴数</div></div>
+                    </div>
+                    <div class="r-seller-chart">
+                      <div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+                      <div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+                      <div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游工具</div>
+                  <div class="ops">
+                    <div class="op"><img class="op-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%8C%83%E5%9B%B4%E8%A7%84%E5%88%99.png" mode="aspectFit"><span>上下游类型</span></div>
+                    <div class="op" data-go="group"><img class="op-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%88%86%E7%BB%84.png" mode="aspectFit"><span>上下游分组</span></div>
+                    <div class="op"><img class="op-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit"><span>上下游标签</span></div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">最新动态<div class="extra">查看全部<div class="chev"></div></div></div>
+                  <div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div>
+                    <div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items">
+                      <div class="it" data-go="detail"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光华东加盟</span></div><div class="op"><span>林晓</span><span class="act">创建了上下游</span></div><div class="tm">10:32</div></div><div class="chev"></div></div>
+                    </div></div>
+                    <div class="day"><div class="dt"><div class="dn">05</div><div class="dw">周六</div></div><div class="items">
+                      <div class="it" data-go="detail"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光产地直供</span></div><div class="op"><span>周敏</span><span class="act">更新了上下游</span></div><div class="tm">16:08</div></div><div class="chev"></div></div>
+                    </div></div>
+                  </div></div></div></div></div>
+                </div>
+              </div>
             </div>
           </div>
+          <div class="tabbar">
+            <div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div>
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>商家</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="选定区间后|第三个标签换成所选区间「12.01 ~ 12.07」，折线按天重画；商家分区的同一控件拼接时用「-」，上下游详情里两端直接连写、没有分隔">
-    <div class="phone" data-head="orange" data-title="" data-back>
-      <div class="body">
-        <div class="ih"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">上下游</div><div class="ex">品牌商业关系组成的下上游，比如加盟商，供应链。</div></div></div>
-        <div class="ctn">
-          <div class="mf"><span class="fi"><i data-i="stream"></i></span><b>创建一个上下游</b></div>
-          <div class="ci"><div class="ct"><span>上下游数据</span></div>
-            <div class="cc">
-              <div class="sl3"><div><b>6</b><span>伙伴总数</span></div><div><b>2</b><span>本月新增</span></div><div><b>0</b><span>活跃伙伴数</span></div></div>
-              <div class="eo"><span class="k">日期范围</span><div class="tg"><span class="atag">近7天</span><span class="atag">近30天</span><span class="atag on">12.01 ~ 12.07</span></div></div>
-              <div class="eo"><span class="k">选择指标</span><div class="tg"><span class="atag">新增商家</span><span class="atag on">商家总数</span></div></div>
-              <div class="chart" data-line="4,4,5,5,5,6,6" data-x="12.01,12.02,12.03,12.04,12.05,12.06,12.07" data-c="1"></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>上下游工具</span></div>
-            <div class="ol"><span><i data-i="layers"></i><span>上下游类型</span></span><span><i data-i="group"></i><span>上下游分组</span></span><span><i data-i="tag"></i><span>上下游标签</span></span></div></div>
+  <div class="screen" data-cap="商家分区|头卡换成「商家 · 挂在上下游里的合作商家，统一查看经营数据与标签」，没有「创建一个」；企业全部商家（成员人数「—」）；商家数据（活跃商家数「—」）+ 同一套日期 / 指标折线；商家工具只有「共享内容频道」（接口待定，点后提示）；最新动态取商家动态">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商家</span></div></div>
+          <div class="shell has-tabs">
+            <div class="hero sub">
+              <img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E7%99%BD%E8%89%B2.svg" mode="aspectFill">
+              <div class="hero-info"><div class="hero-title ellipsis">商家</div><div class="hero-desc ellipsis-2">挂在上下游里的合作商家，统一查看经营数据与标签</div></div>
+            </div>
+            <div class="container">
+              <div class="slot">
+                <div class="ocard" data-go="seller">
+                  <div class="ocard-title">企业全部商家<div class="chev"></div></div>
+                  <div class="count">
+                    <div class="statis-lg-num">26<span class="statis-lg-unit">个</span></div>
+                    <div class="count-sub">共有成员<span class="count-sub-num">—</span>人</div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">商家数据</div>
+                  <div class="ocard-body">
+                    <div class="statis">
+                      <div class="statis-item"><div class="statis-num">26</div><div class="statis-name">商家总数</div></div>
+                      <div class="statis-item"><div class="statis-num">2</div><div class="statis-name">本月新增</div></div>
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">活跃商家数</div></div>
+                    </div>
+                    <div class="r-seller-chart">
+                      <div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+                      <div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+                      <div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">商家工具</div>
+                  <div class="ops">
+                    <div class="op"><img class="op-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit"><span>共享内容频道</span></div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">最新动态<div class="extra">查看全部<div class="chev"></div></div></div>
+                  <div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div>
+                    <div class="day"><div class="dt"><div class="dn">08</div><div class="dw">昨天</div></div><div class="items">
+                      <div class="it" data-go="seller-detail"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光南山加盟店</span></div><div class="op"><span>林晓</span><span class="act">添加了商家</span></div><div class="tm">14:20</div></div><div class="chev"></div></div>
+                    </div></div>
+                  </div></div></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div>
+            <div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>商家</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div>
+          </div>
         </div>
       </div>
-      <div class="itb"><a class="on"><i data-i="stream"></i><span>上下游</span></a><a><i data-i="shop"></i><span>商家</span></a><a><i data-i="set"></i><span>管理</span></a></div>
     </div>
   </div>
-  <div class="screen" data-cap="新企业 · 无数据|总数 0 个；内置类型照常显示；自定义类型卡显示公共空状态「暂无数据」；没有动态时「最新动态」卡下方留白，无提示">
-    <div class="phone" data-head="orange" data-title="" data-back>
-      <div class="body">
-        <div class="ih"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">上下游</div><div class="ex">品牌商业关系组成的下上游，比如加盟商，供应链。</div></div></div>
-        <div class="ctn">
-          <div class="mf"><span class="fi"><i data-i="stream"></i></span><b>创建一个上下游</b></div>
-          <div class="ci"><div class="ct"><span>企业全部上下游</span><span class="r"><span class="arr"></span></span></div>
-            <div class="cs"><div class="n"><span>0</span><small>个</small></div><div class="s"><span>共有合作伙伴</span><b>1000</b><span>人</span></div></div></div>
-          <div class="ci"><div class="ct"><span>上下游类型</span></div>
-            <div class="tyl"><div class="tabl"><span>零售网络</span><span class="on">供应网络</span></div>
-              <div class="ti"><span class="tic"><i data-i="trade"></i></span><span class="tx">供应上下游</span><span class="arr"></span></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>上下游类型</span></div>
-            <div class="tyl"><div class="tempty lo"><i class="pic"></i><span>暂无数据</span></div></div></div>
+  <div class="screen" data-cap="管理分区|无头卡（info-shell 平铺区）；六行白卡：上下游类型 / 分组 / 标签管理、商家类型 / 分组 / 标签管理，每行图标 + 名称 + 一句说明 + 箭头">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">管理</span></div></div>
+          <div class="shell has-tabs">
+            <div class="plain">
+              <div class="slot">
+                <div class="manage">
+                  <div class="m-item"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="m-main"><div class="m-name">上下游类型管理</div><div class="m-desc">通过定义不同上下游的类型，我们可以根据使用场景使用对应类型的上下游</div></div><div class="chev"></div></div>
+                  <div class="m-item" data-go="group"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%88%86%E7%BB%84.png" mode="aspectFit"><div class="m-main"><div class="m-name">上下游分组管理</div><div class="m-desc">通过定义不同的场景分组，我们可以结合上下游的场景对上下游进行分组管理</div></div><div class="chev"></div></div>
+                  <div class="m-item"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit"><div class="m-main"><div class="m-name">上下游标签管理</div><div class="m-desc">通过定义上下游标签，我们可以更细分的管理上下游。</div></div><div class="chev"></div></div>
+                  <div class="m-item"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="m-main"><div class="m-name">商家类型管理</div><div class="m-desc">通过定义不同商家的类型，我们可以根据使用场景使用对应类型的商家。</div></div><div class="chev"></div></div>
+                  <div class="m-item" data-go="group"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><div class="m-main"><div class="m-name">商家分组管理</div><div class="m-desc">通过定义不同的场景分组，我们可以结合商家的场景对商家进行分组管理。</div></div><div class="chev"></div></div>
+                  <div class="m-item"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png" mode="aspectFit"><div class="m-main"><div class="m-name">商家标签管理</div><div class="m-desc">通过定义商家标签，我们可以更加细分的管理商家。</div></div><div class="chev"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div>
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>商家</span></div>
+            <div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png" mode="aspectFit"><span>管理</span></div>
+          </div>
         </div>
       </div>
-      <div class="itb"><a class="on"><i data-i="stream"></i><span>上下游</span></a><a><i data-i="shop"></i><span>商家</span></a><a><i data-i="set"></i><span>管理</span></a></div>
     </div>
   </div>
 </div>
-
-<!-- 3 上下游列表（stream-list） -->
+<!-- 2 上下游首页 · 关键状态 -->
+<div class="board" data-s="hub-states">
+  <div class="screen" data-cap="自定义日期|点「自定义」从底部弹出公共 popup「自定义日期」：开始 / 结束两个日期选择（最晚到今天）+ 底部通栏「确定」；未选全 toast「请选择时间范围」，开始晚于结束 toast「开始日期不能晚于结束日期」">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="margin-top:-560px;height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div>
+          <div class="shell has-tabs">
+            <div class="hero sub">
+              <img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill">
+              <div class="hero-info"><div class="hero-title ellipsis">上下游</div><div class="hero-desc ellipsis-2">品牌商业关系组成的上下游，比如加盟商，供应链。</div></div>
+            </div>
+            <div class="container">
+              <div class="create"><img class="create-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg"><span class="create-text ellipsis">创建一个上下游</span><div class="chev"></div></div>
+              <div class="slot">
+                <div class="ocard">
+                  <div class="ocard-title">企业全部上下游<div class="chev"></div></div>
+                  <div class="count">
+                    <div class="statis-lg-num">8<span class="statis-lg-unit">个</span></div>
+                    <div class="count-sub">共有合作伙伴<span class="count-sub-num">—</span>人</div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="seg"><div class="seg-it on">零售网络</div><div class="seg-it">供应网络</div></div>
+                  <div class="type-row"><img class="type-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BC%81%E5%BE%AE.svg" mode="aspectFit"><span class="type-name ellipsis">加盟上下游</span><div class="chev"></div></div>
+                  <div class="pad"></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000001_in.svg" mode="aspectFit"><span class="type-name ellipsis">区域代理</span><div class="chev"></div></div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000003_in.svg" mode="aspectFit"><span class="type-name ellipsis">冷链物流</span><div class="chev"></div></div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000004_in.svg" mode="aspectFit"><span class="type-name ellipsis">果园直供</span><div class="chev"></div></div>
+                  <div class="look">查看全部<div class="chev chev-p"></div></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游数据</div>
+                  <div class="ocard-body">
+                    <div class="statis">
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">伙伴总数</div></div>
+                      <div class="statis-item"><div class="statis-num">2</div><div class="statis-name">本月新增</div></div>
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">活跃伙伴数</div></div>
+                    </div>
+                    <div class="r-seller-chart">
+                      <div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+                      <div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+                      <div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div>
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>商家</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div>
+          </div>
+        </div>
+        <div class="r-seller-chart fx-sc"><div class="r-popup">
+          <div class="mask"></div>
+          <div class="panel in round">
+            <div class="head"><span class="title">自定义日期</span><div class="x">×</div></div>
+            <div wx="scroll-view" class="body"><div class="slot"><div class="range"><div wx="picker"><div class="d">2026-12-01</div></div><span class="sep">~</span><div wx="picker"><div class="d">2026-12-07</div></div></div></div></div>
+            <div class="slot"><div class="foot safe-bottom"><div class="ok">确定</div></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选定区间后|第三个标签换成所选区间「12.01 ~ 12.07」，折线按所选日期逐天重画；上下游、商家分区和上下游详情共用同一个图表组件，写法一致">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="margin-top:-560px;height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div>
+          <div class="shell has-tabs">
+            <div class="hero sub">
+              <img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill">
+              <div class="hero-info"><div class="hero-title ellipsis">上下游</div><div class="hero-desc ellipsis-2">品牌商业关系组成的上下游，比如加盟商，供应链。</div></div>
+            </div>
+            <div class="container">
+              <div class="create"><img class="create-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg"><span class="create-text ellipsis">创建一个上下游</span><div class="chev"></div></div>
+              <div class="slot">
+                <div class="ocard">
+                  <div class="ocard-title">企业全部上下游<div class="chev"></div></div>
+                  <div class="count">
+                    <div class="statis-lg-num">8<span class="statis-lg-unit">个</span></div>
+                    <div class="count-sub">共有合作伙伴<span class="count-sub-num">—</span>人</div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="seg"><div class="seg-it on">零售网络</div><div class="seg-it">供应网络</div></div>
+                  <div class="type-row"><img class="type-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BC%81%E5%BE%AE.svg" mode="aspectFit"><span class="type-name ellipsis">加盟上下游</span><div class="chev"></div></div>
+                  <div class="pad"></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000001_in.svg" mode="aspectFit"><span class="type-name ellipsis">区域代理</span><div class="chev"></div></div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000003_in.svg" mode="aspectFit"><span class="type-name ellipsis">冷链物流</span><div class="chev"></div></div>
+                  <div class="type-row"><img class="type-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000004_in.svg" mode="aspectFit"><span class="type-name ellipsis">果园直供</span><div class="chev"></div></div>
+                  <div class="look">查看全部<div class="chev chev-p"></div></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游数据</div>
+                  <div class="ocard-body">
+                    <div class="statis">
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">伙伴总数</div></div>
+                      <div class="statis-item"><div class="statis-num">2</div><div class="statis-name">本月新增</div></div>
+                      <div class="statis-item"><div class="statis-num">—</div><div class="statis-name">活跃伙伴数</div></div>
+                    </div>
+                    <div class="r-seller-chart">
+                      <div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag">近7天</div><div class="tag">近30天</div><div class="tag on">12.01 ~ 12.07</div></div></div></div>
+                      <div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+                      <div class="r-line-chart" data-height="400" data-x="12-01,12-02,12-03,12-04,12-05,12-06,12-07" data-series='[{"name":"新增商家","color":0,"data":[1,0,0,1,0,2,0]}]'></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div>
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>商家</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="新企业 · 无数据|总数 0 个；内置类型照常显示；自定义类型卡显示公共空状态「暂无自定义类型」；类型加载失败时换成「加载失败，请稍后重试 · 重新加载」">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div>
+          <div class="shell has-tabs">
+            <div class="hero sub">
+              <img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill">
+              <div class="hero-info"><div class="hero-title ellipsis">上下游</div><div class="hero-desc ellipsis-2">品牌商业关系组成的上下游，比如加盟商，供应链。</div></div>
+            </div>
+            <div class="container">
+              <div class="create"><img class="create-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg"><span class="create-text ellipsis">创建一个上下游</span><div class="chev"></div></div>
+              <div class="slot">
+                <div class="ocard">
+                  <div class="ocard-title">企业全部上下游<div class="chev"></div></div>
+                  <div class="count">
+                    <div class="statis-lg-num">0<span class="statis-lg-unit">个</span></div>
+                    <div class="count-sub">共有合作伙伴<span class="count-sub-num">—</span>人</div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="seg"><div class="seg-it on">零售网络</div><div class="seg-it">供应网络</div></div>
+                  <div class="type-row"><img class="type-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BC%81%E5%BE%AE.svg" mode="aspectFit"><span class="type-name ellipsis">加盟上下游</span><div class="chev"></div></div>
+                  <div class="pad"></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">上下游类型</div>
+                  <div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无自定义类型</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div>
+            <div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E5%95%86%E5%AE%B6%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>商家</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 3 上下游列表 subpages/stream/stream-list（原生导航「上下游列表」；从类型行进入时标题换成类型名） -->
 <div class="board" data-s="list">
-  <div class="screen" data-cap="上下游列表|白色系统头；顶部「筛选类型：分组」+ 三列分组格（单选，再点取消）；搜索 + 排序、「全部类型 / 不限标签」两个下拉；「现有上下游N个」N 是已加载条数；卡片底部「…」和「编辑」；底部 AtTabBar「新增上下游 / 批量操作」">
-    <div class="phone" data-head="white" data-title="上下游列表" data-back>
-      <div class="body">
-        <div class="ac">
-          <div class="eo"><span class="k">筛选类型</span><div class="tg"><span class="atag on">分组</span></div></div>
-          <div class="grid3"><span class="on">华东区域</span><span>华南区域</span><span>西南区域</span></div>
-        </div>
-        <div class="cct">
-          <div class="flt"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div>
-          <div class="pks"><span><span>全部类型</span><span class="dn"></span></span><span><span>不限标签</span><span class="dn"></span></span></div>
-          <div class="hc">现有上下游2个</div>
-        </div>
-        <div class="tbl">
-          <div class="tn"><div class="tc"><div class="img"></div>
-            <div class="ttl"><span>华东加盟网络</span><span class="stb">加盟上下游</span></div>
-            <div class="des"><div>覆盖江浙沪 42 家加盟门店的区域网络</div><div class="box"><span>创建人：林晓</span><span>2026-11-18 10:24</span></div></div>
-            <div class="tgs"><span>重点区域</span><span>2026 签约</span></div>
-            <div class="ftr"><span class="dd">...</span><span class="ed">编辑</span></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增上下游</span></a><a><i data-i="layers"></i><span>批量操作</span></a></div></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="批量操作|卡片左侧出现勾选圈；勾选后底栏上方出现「全选 已选择N条数据 取消选择」；底栏换成「编辑标签 / 回收 / 取消编辑」，逐条串行请求">
-    <div class="phone" data-head="white" data-title="上下游列表" data-back>
-      <div class="body">
-        <div class="cct" style="margin-top:12px">
-          <div class="hc" style="padding-top:6px">现有上下游2个</div>
-        </div>
-        <div class="tbl">
-          <div class="tn"><span class="ck on">✓</span><div class="tc"><div class="img"></div>
-            <div class="ttl"><span>华东加盟网络</span><span class="stb">加盟上下游</span></div>
-            <div class="des"><div>覆盖江浙沪 42 家加盟门店的区域网络</div><div class="box"><span>创建人：林晓</span><span>2026-11-18 10:24</span></div></div>
-            <div class="tgs"><span>重点区域</span></div>
-            <div class="ftr"><span class="dd">...</span><span class="ed">编辑</span></div>
-          </div></div>
-          <div class="tn"><span class="ck"></span><div class="tc"><div class="img o"></div>
-            <div class="ttl"><span>华东鲜果直供</span><span class="stb">供应上下游</span></div>
-            <div class="des"><div>暂无简介</div><div class="box"><span>创建人：陈静</span><span>2026-11-02 16:40</span></div></div>
-            <div class="ftr"><span class="dd">...</span><span class="ed">编辑</span></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="tft"><div class="chk"><em>全选</em>　已选择<b>1</b>条数据 <em style="margin-left:12px">取消选择</em></div>
-        <div class="bar"><a><i data-i="filter"></i><span>编辑标签</span></a><a><i data-i="more"></i><span>回收</span></a><a><i data-i="layers"></i><span>取消编辑</span></a></div></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="卡片「…」|AtActionSheet 只有一项红色「删除」">
-    <div class="phone" data-head="white" data-title="上下游列表" data-back>
-      <div class="body">
-        <div class="ac">
-          <div class="eo"><span class="k">筛选类型</span><div class="tg"><span class="atag on">分组</span></div></div>
-          <div class="grid3"><span class="on">华东区域</span><span>华南区域</span><span>西南区域</span></div>
-        </div>
-        <div class="cct"><div class="flt"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div><div class="hc">现有上下游2个</div></div>
-        <div class="mask"></div>
-        <div class="ash"><span class="red">删除</span><span class="cc">取消</span></div>
+  <div class="screen" data-cap="上下游列表|原生白色头「上下游列表」；顶部 filter-grid「筛选类型 · 分组」三列分组格（单选，再点取消，超过 3 行可展开）；灰底搜索 + 排序图标、「全部类型 / 不限标签」两个筛选；「现有上下游N个」N 取接口总数；大图卡底部「···」和「编辑」；底栏「新增上下游 / 批量操作」">
+    <div class="phone" data-title="上下游列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-list-index">
+        <div class="page">
+          <div class="r-filter-grid"><div class="card"><div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">分组</div></div></div></div></div><div class="row"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华东区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华南区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">重点客户</div></div></div></div><div class="row last"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">经销商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">供应商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">合作伙伴</div></div></div></div></div></div>
+          <div class="head-card">
+            <div class="search"><div class="r-search-bar"><div class="wrap filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div>
+            <div class="pickers"><div wx="picker" class="pk"><div class="pk-in"><span class="ellipsis">全部类型</span><div class="down"></div></div></div><div class="pk"><div class="pk-in"><span class="ellipsis">不限标签</span><div class="down"></div></div></div></div>
+            <div class="count">现有上下游8个</div>
+          </div>
+        </div><div class="list"><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><img class="lg-cover" src="img/cover-1.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div>
+            <div class="lg-des ellipsis">华东区域加盟门店的统一管理</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div>
+            <div class="foot"><div class="more">···</div><div class="edit">编辑</div></div>
+          </div></div><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><img class="lg-cover" src="img/cover-2.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div>
+            <div class="lg-des ellipsis">产地果园与仓配伙伴</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div>
+            <div class="tags"><span class="tag ellipsis">果园</span></div><div class="foot"><div class="more">···</div><div class="edit">编辑</div></div>
+          </div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="解散确认|showModal「确认解散此上下游？」「解散后相应上下游将会永久失效」，确认键红色「确认解散」；确定后 toast「操作成功」并重拉列表">
-    <div class="phone" data-head="white" data-title="上下游列表" data-back>
-      <div class="body">
-        <div class="ac">
-          <div class="eo"><span class="k">筛选类型</span><div class="tg"><span class="atag on">分组</span></div></div>
-          <div class="grid3"><span class="on">华东区域</span><span>华南区域</span><span>西南区域</span></div>
-        </div>
-        <div class="cct"><div class="flt"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div><div class="hc">现有上下游2个</div></div>
-        <div class="mask"></div>
-        <div class="modal"><div class="mt">确认解散此上下游？</div><div class="mc">解散后相应上下游将会永久失效</div><div class="mb"><a class="c0">取消</a><a class="dg">确认解散</a></div></div>
+  <div class="screen" data-cap="批量操作|卡片封面左上出现勾选圈，「···/编辑」收起；列表上方「全选 已选择N条数据 取消选择」；底栏换成「编辑标签 / 回收 / 取消编辑」，批量请求并发执行，汇总「操作成功」或「成功N条，失败M条」">
+    <div class="phone" data-title="上下游列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-list-index">
+        <div class="page">
+          <div class="r-filter-grid"><div class="card"><div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">分组</div></div></div></div></div><div class="row"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华东区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华南区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">重点客户</div></div></div></div><div class="row last"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">经销商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">供应商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">合作伙伴</div></div></div></div></div></div>
+          <div class="head-card">
+            <div class="search"><div class="r-search-bar"><div class="wrap filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div>
+            <div class="pickers"><div wx="picker" class="pk"><div class="pk-in"><span class="ellipsis">全部类型</span><div class="down"></div></div></div><div class="pk"><div class="pk-in"><span class="ellipsis">不限标签</span><div class="down"></div></div></div></div>
+            <div class="count">现有上下游8个</div>
+          </div>
+        </div><div class="batch-head"><div class="b-link">全选</div><span>已选择1条数据</span><div class="b-link">取消选择</div></div><div class="list"><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><div class="ck lg-ck on">✓</div><img class="lg-cover" src="img/cover-1.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div>
+            <div class="lg-des ellipsis">华东区域加盟门店的统一管理</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div>
+            
+          </div></div><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><div class="ck lg-ck"></div><img class="lg-cover" src="img/cover-2.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div>
+            <div class="lg-des ellipsis">产地果园与仓配伙伴</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div>
+            <div class="tags"><span class="tag ellipsis">果园</span></div>
+          </div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><span>编辑标签</span></div><div class="t"><img class="t-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E5%88%A0%E9%99%A4.svg" mode="aspectFit"><span>回收</span></div><div class="slot"><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>取消编辑</span></div></div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="无数据|卡片内「现有上下游0个」+ 公共空状态「暂无数据」；底栏照常">
-    <div class="phone" data-head="white" data-title="上下游列表" data-back>
-      <div class="body">
-        <div class="ac">
-          <div class="eo"><span class="k">筛选类型</span><div class="tg"><span class="atag on">分组</span></div></div>
-          <div class="grid3"><span>华东区域</span><span>华南区域</span><span class="on">西南区域</span></div>
-        </div>
-        <div class="cct">
-          <div class="flt"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div>
-          <div class="pks"><span><span>全部类型</span><span class="dn"></span></span><span><span>不限标签</span><span class="dn"></span></span></div>
-          <div class="hc">现有上下游0个</div>
-          <div class="tempty" style="padding:90px 0 110px"><i class="pic"></i><span>暂无数据</span></div>
-        </div>
+  <div class="screen" data-cap="卡片「···」|系统操作菜单只有一项红色「删除」，选后走解散确认">
+    <div class="phone" data-title="上下游列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-list-index">
+        <div class="page">
+          <div class="r-filter-grid"><div class="card"><div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">分组</div></div></div></div></div><div class="row"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华东区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华南区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">重点客户</div></div></div></div><div class="row last"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">经销商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">供应商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">合作伙伴</div></div></div></div></div></div>
+          <div class="head-card">
+            <div class="search"><div class="r-search-bar"><div class="wrap filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div>
+            <div class="pickers"><div wx="picker" class="pk"><div class="pk-in"><span class="ellipsis">全部类型</span><div class="down"></div></div></div><div class="pk"><div class="pk-in"><span class="ellipsis">不限标签</span><div class="down"></div></div></div></div>
+            <div class="count">现有上下游8个</div>
+          </div>
+        </div><div class="list"><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><img class="lg-cover" src="img/cover-1.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div>
+            <div class="lg-des ellipsis">华东区域加盟门店的统一管理</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div>
+            <div class="foot"><div class="more">···</div><div class="edit">编辑</div></div>
+          </div></div><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><img class="lg-cover" src="img/cover-2.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div>
+            <div class="lg-des ellipsis">产地果园与仓配伙伴</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div>
+            <div class="tags"><span class="tag ellipsis">果园</span></div><div class="foot"><div class="more">···</div><div class="edit">编辑</div></div>
+          </div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
-      <div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增上下游</span></a><a><i data-i="layers"></i><span>批量操作</span></a></div></div>
+      <div class="wx-mask"></div>
+      <div class="wx-as"><span class="i" style="color:#ff3c32">删除</span><span class="i cancel">取消</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="解散确认|系统确认框「确认解散此上下游？」「解散后相应上下游将会永久失效」，确认键红色「确认解散」；确定后 toast「操作成功」并重拉列表">
+    <div class="phone" data-title="上下游列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-list-index">
+        <div class="page">
+          <div class="r-filter-grid"><div class="card"><div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">分组</div></div></div></div></div><div class="row"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华东区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华南区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">重点客户</div></div></div></div><div class="row last"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">经销商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">供应商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">合作伙伴</div></div></div></div></div></div>
+          <div class="head-card">
+            <div class="search"><div class="r-search-bar"><div class="wrap filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div>
+            <div class="pickers"><div wx="picker" class="pk"><div class="pk-in"><span class="ellipsis">全部类型</span><div class="down"></div></div></div><div class="pk"><div class="pk-in"><span class="ellipsis">不限标签</span><div class="down"></div></div></div></div>
+            <div class="count">现有上下游8个</div>
+          </div>
+        </div><div class="list"><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><img class="lg-cover" src="img/cover-1.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div>
+            <div class="lg-des ellipsis">华东区域加盟门店的统一管理</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div>
+            <div class="foot"><div class="more">···</div><div class="edit">编辑</div></div>
+          </div></div><div class="r-stream-card"><div class="card large">
+            <div class="lg-wrap"><img class="lg-cover" src="img/cover-2.svg" mode="aspectFill"></div>
+            <div class="title lg-title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div>
+            <div class="lg-des ellipsis">产地果园与仓配伙伴</div>
+            <div class="meta lg-meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div>
+            <div class="tags"><span class="tag ellipsis">果园</span></div><div class="foot"><div class="more">···</div><div class="edit">编辑</div></div>
+          </div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
+      </div>
+      <div class="wx-mask"></div>
+      <div class="wx-modal"><div class="t">确认解散此上下游？</div><div class="c">解散后相应上下游将会永久失效</div><div class="b"><span>取消</span><span style="color:#ff3c32">确认解散</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="无数据|分组格照常；卡片内「现有上下游0个」，下方公共空状态「暂无上下游」；加载失败时为「加载失败，请稍后重试 · 重新加载」；底栏照常">
+    <div class="phone" data-title="上下游列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-list-index">
+        <div class="page">
+          <div class="r-filter-grid"><div class="card"><div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">分组</div></div></div></div></div><div class="row"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华东区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">华南区域</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">重点客户</div></div></div></div><div class="row last"><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">经销商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">供应商</div></div></div><div class="cell" style="flex: 0 0 33.3333%"><div class="txt"><div class="label two">合作伙伴</div></div></div></div></div></div>
+          <div class="head-card">
+            <div class="search"><div class="r-search-bar"><div class="wrap filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div>
+            <div class="pickers"><div wx="picker" class="pk"><div class="pk-in"><span class="ellipsis">全部类型</span><div class="down"></div></div></div><div class="pk"><div class="pk-in"><span class="ellipsis">不限标签</span><div class="down"></div></div></div></div>
+            <div class="count">现有上下游0个</div>
+          </div>
+        </div><div class="list"></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无上下游</div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
+      </div>
     </div>
   </div>
 </div>
-
-<!-- 4 上下游详情（stream-detail） -->
+<!-- 4 上下游详情 subpages/stream/stream-detail（自定义导航，info-shell 青色详情头，底部 上下游 / 设置） -->
 <div class="board" data-s="detail">
-  <div class="screen" data-cap="上下游分区（长屏）|青色自定义头，右上「…」落在胶囊按钮下面；信息头是名称 + 简介 + 二维码；企业数 / 员工数、上下游数据、标签、管理人员、下游管理（创建时间取的是当前时间）、最新动态">
-    <div class="phone long" data-head="brand" data-title="" data-back>
-      <span class="mdots">...</span>
-      <div class="body">
-        <div class="ih t"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">华东加盟网络</div><div class="ex">覆盖江浙沪 42 家加盟门店的区域网络</div></div><span class="qr"><i data-i="qr"></i></span></div>
-        <div class="ctn">
-          <div class="ci"><div class="ct"><span>上下游企业数</span></div>
-            <div class="cs2"><div class="cs"><div class="n"><span>3</span></div><div class="s"><span>企业数</span></div></div><div class="cs"><div class="n"><span>12</span></div><div class="s"><span>员工数</span></div></div></div></div>
-          <div class="ci"><div class="ct"><span>上下游数据</span></div>
-            <div class="cc">
-              <div class="eo"><span class="k">日期范围</span><div class="tg"><span class="atag on">近7天</span><span class="atag">近30天</span><span class="atag">自定义</span></div></div>
-              <div class="eo"><span class="k">选择指标</span><div class="tg"><span class="atag on">新增商家</span><span class="atag">商家总数</span></div></div>
-              <div class="chart" data-line="0,1,0,0,1,0,1" data-x="12.03,12.04,12.05,12.06,12.07,12.08,12.09" data-c="1"></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>上下游标签</span><span class="r"><span class="arr"></span></span></div>
-            <div class="tgl"><span>重点区域</span><span>2026 签约</span></div></div>
-          <div class="mic">
-            <div class="staffs"><div class="staff"><div class="av"></div><span>林晓</span></div><div class="staff"><div class="av"></div><span>陈静</span></div></div>
-            <div class="stc"><span>查看全部管理人员</span><span><span>2人</span><span class="arr"></span></span></div>
-          </div>
-          <div class="ci"><div class="ct"><span>下游管理</span><span class="plus">+</span></div>
-            <div class="ev">
-              <div class="en"><span class="lg"></span><div class="tx"><b>果然鲜（杭州）</b><small>创建时间：2026-12-09 10:30</small></div></div>
-              <div class="en"><span class="lg b"></span><div class="tx"><b>鲜果时光·苏州园区店</b><small>创建时间：2026-12-09 10:30</small></div></div>
-              <div class="en"><span class="lg g"></span><div class="tx"><b>晨光鲜果铺</b><small>创建时间：2026-12-09 10:30</small></div></div>
-            </div></div>
-          <div class="ci"><div class="ct"><span>最新动态</span><span class="r"><span>查看全部</span><span class="arr"></span></span></div>
-            <div class="tr"><div class="y">2026年</div><div class="m">12月</div>
-              <div class="d"><div class="tt"><b>8</b><span>周二</span></div><div class="il">
-                <div class="ii"><div class="t1"><span>华东加盟网络</span></div><div class="t2"><span>林晓</span><span>华东加盟网络</span></div></div>
-              </div></div>
-            </div></div>
-        </div>
-      </div>
-      <div class="itb t"><a class="on"><i data-i="stream"></i><span>上下游</span></a><a><i data-i="set"></i><span>设置</span></a></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="设置分区|没有信息头；管理人员块带「+」「−」与「查看全部管理人员」；上下游分组（右侧当前分组名）、上下游标签；底部红色「解散此上下游」">
-    <div class="phone" data-head="brand" data-title="" data-back>
-      <div class="body">
-        <div class="mgl">
-          <div class="mi" style="display:block">
-            <div class="staffs"><div class="staff"><div class="av"></div><span>林晓</span></div><div class="staff"><div class="av"></div><span>陈静</span></div><div class="addst"><span>+</span></div><div class="addst"><span>−</span></div></div>
-            <div class="stc"><span>查看全部管理人员</span><span><span>2人</span><span class="arr"></span></span></div>
-          </div>
-          <div class="mi"><span class="ic"><i data-i="group"></i></span><div class="tx"><b>上下游分组</b><small>设置上下游分组更好细分管理</small></div><span class="rv"><span>华东区域</span><span class="arr" style="margin-top:0"></span></span></div>
-          <div class="mi"><span class="ic"><i data-i="tag"></i></span><div class="tx"><b>上下游标签</b><small>设置上下游标签更好细分管理</small></div><span class="tg2"><span>重点区域</span><span>2026 签约</span></span><span class="arr"></span></div>
-        </div>
-        <div class="wbtn" style="margin-top:0">解散此上下游</div>
-      </div>
-      <div class="itb t"><a><i data-i="stream"></i><span>上下游</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="右上「…」|操作菜单「编辑 / 删除（红）」；删除走与列表相同的「确认解散此上下游？」确认">
-    <div class="phone" data-head="brand" data-title="" data-back>
-      <span class="mdots">...</span>
-      <div class="body">
-        <div class="ih t"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">华东加盟网络</div><div class="ex">覆盖江浙沪 42 家加盟门店的区域网络</div></div><span class="qr"><i data-i="qr"></i></span></div>
-        <div class="mask"></div>
-        <div class="ash"><span>编辑</span><span class="red">删除</span><span class="cc">取消</span></div>
+  <div class="screen" data-cap="上下游分区（长屏）|info-shell 青色头「上下游」，头卡为上下游图标 + 名称 + 简介 + 右侧「···」（二维码已隐藏）；上下游企业数（企业数 / 员工数）、上下游数据（新增商家 / 商家总数折线）、上下游标签、管理人员（头像最多 8 个 +「查看全部管理人员」）、下游管理（前 3 家，加入时间，超过 3 家出「查看更多商家」）、最新动态">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div><div class="shell has-tabs"><div class="hero brand"><img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光华东加盟</div><div class="hero-desc ellipsis-2">华东区域加盟门店的统一管理</div></div><div class="hero-more">···</div></div><div class="container"><div class="slot"><div class="ocard first"><div class="ocard-title">上下游企业数</div><div class="statis-lg"><div class="statis-lg-item"><div class="statis-lg-num">4</div><div class="statis-lg-name">企业数</div></div><div class="statis-lg-item"><div class="statis-lg-num">36</div><div class="statis-lg-name">员工数</div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游数据</div><div class="ocard-body"><div class="r-seller-chart">
+<div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+<div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+<div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游标签<div class="chev"></div></div><div class="tags"><span class="tag ellipsis">华东</span><span class="tag ellipsis">重点加盟</span></div></div>
+<div class="ocard"><div class="ocard-title">管理人员</div><div class="ocard-body"><div class="avatars"><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>林晓</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>周敏</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>陈思远</span></div></div></div><div class="row-link"><span class="flex-1">查看全部管理人员</span><span class="t-3">3人</span><div class="chev"></div></div></div></div>
+<div class="ocard"><div class="ocard-title">下游管理<div class="plus">+</div></div><div class="actor"><img class="a-logo" src="img/logo-1.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光南山加盟店</div><div class="a-time">加入时间：2026-12-08</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-2.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光福田加盟店</div><div class="a-time">加入时间：2026-12-02</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-3.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光宝安加盟店</div><div class="a-time">加入时间：2026-11-26</div></div><div class="chev"></div></div><div class="more-link">查看更多商家<div class="chev"></div></div></div>
+<div class="ocard"><div class="ocard-title">最新动态<div class="extra">查看全部<div class="chev"></div></div></div><div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div><div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items"><div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光华东加盟</span></div><div class="op"><span>林晓</span><span class="act">更新了上下游</span></div><div class="tm">10:32</div></div><div class="chev"></div></div></div></div></div></div></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>设置</span></div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="下游管理「+」|操作菜单「新增商户 / 选择已有商户」；新增进 pos-add（头部「添加商家」），选择进「选择商户」页">
-    <div class="phone" data-head="brand" data-title="" data-back>
-      <span class="mdots">...</span>
-      <div class="body">
-        <div class="ih t"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">华东加盟网络</div><div class="ex">覆盖江浙沪 42 家加盟门店的区域网络</div></div><span class="qr"><i data-i="qr"></i></span></div>
-        <div class="ctn"><div class="ci"><div class="ct"><span>下游管理</span><span class="plus">+</span></div><div class="ev"><div class="emp">暂无商户</div></div></div></div>
-        <div class="mask"></div>
-        <div class="ash"><span>新增商户</span><span>选择已有商户</span><span class="cc">取消</span></div>
+  <div class="screen" data-cap="设置分区|无头卡，右上「···」在平铺区；管理人员 chips（「+」企微选人，「×」移除需确认，至少保留一位）；上下游分组（右侧当前分组名，进选择分组页）、上下游标签；底部红色「解散此上下游」（走解散确认）">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">设置</span></div></div><div class="shell has-tabs"><div class="plain"><div class="plain-more">···</div><div class="slot"><div class="pane"><div class="ocard"><div class="ocard-title">管理人员<div class="plus">+</div></div><div class="chips"><div class="chip"><span>林晓</span><span class="x">×</span></div><div class="chip"><span>周敏</span><span class="x">×</span></div><div class="chip"><span>陈思远</span><span class="x">×</span></div></div></div>
+<div class="ocard"><div class="set-row"><span class="flex-1">上下游分组</span><span class="t-3">华东区域</span><div class="chev"></div></div><div class="set-row"><span class="flex-1">上下游标签</span><span class="t-3 ellipsis val">华东、重点加盟</span><div class="chev"></div></div></div>
+<div class="danger">解散此上下游</div></div></div></div></div><div class="tabbar"><div class="tab"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E6%9C%AA%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div><div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png" mode="aspectFit"><span>设置</span></div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="全部管理人员|点「查看全部管理人员」从右侧滑出全宽抽屉：头像、姓名、所属企业；底部通栏「关闭」">
-    <div class="phone" data-head="brand" data-title="" data-back>
-      <span class="mdots">...</span>
-      <div class="body">
-        <div class="ih t"><span class="ic"><i data-i="stream"></i></span><div class="in"><div class="nm">华东加盟网络</div></div></div>
+  <div class="screen" data-cap="右上「···」|系统操作菜单「编辑 / 删除」；编辑进「编辑上下游」，删除走「确认解散此上下游？」确认，成功 toast「操作成功」后返回">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div><div class="shell has-tabs"><div class="hero brand"><img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光华东加盟</div><div class="hero-desc ellipsis-2">华东区域加盟门店的统一管理</div></div><div class="hero-more">···</div></div><div class="container"><div class="slot"><div class="ocard first"><div class="ocard-title">上下游企业数</div><div class="statis-lg"><div class="statis-lg-item"><div class="statis-lg-num">4</div><div class="statis-lg-name">企业数</div></div><div class="statis-lg-item"><div class="statis-lg-num">36</div><div class="statis-lg-name">员工数</div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游数据</div><div class="ocard-body"><div class="r-seller-chart">
+<div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+<div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+<div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游标签<div class="chev"></div></div><div class="tags"><span class="tag ellipsis">华东</span><span class="tag ellipsis">重点加盟</span></div></div>
+<div class="ocard"><div class="ocard-title">管理人员</div><div class="ocard-body"><div class="avatars"><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>林晓</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>周敏</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>陈思远</span></div></div></div><div class="row-link"><span class="flex-1">查看全部管理人员</span><span class="t-3">3人</span><div class="chev"></div></div></div></div>
+<div class="ocard"><div class="ocard-title">下游管理<div class="plus">+</div></div><div class="actor"><img class="a-logo" src="img/logo-1.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光南山加盟店</div><div class="a-time">加入时间：2026-12-08</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-2.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光福田加盟店</div><div class="a-time">加入时间：2026-12-02</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-3.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光宝安加盟店</div><div class="a-time">加入时间：2026-11-26</div></div><div class="chev"></div></div><div class="more-link">查看更多商家<div class="chev"></div></div></div>
+<div class="ocard"><div class="ocard-title">最新动态<div class="extra">查看全部<div class="chev"></div></div></div><div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div><div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items"><div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光华东加盟</span></div><div class="op"><span>林晓</span><span class="act">更新了上下游</span></div><div class="tm">10:32</div></div><div class="chev"></div></div></div></div></div></div></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>设置</span></div></div></div>
       </div>
-      <div class="drw">
-        <div class="hb">全部管理人员</div>
-        <div class="it"><span class="av"></span><div><div>林晓</div><small>鲜果时光</small></div></div>
-        <div class="it"><span class="av"></span><div><div>陈静</div><small>鲜果时光</small></div></div>
-        <div class="cl">关闭</div>
+      <div class="wx-mask"></div>
+      <div class="wx-as"><span class="i">编辑</span><span class="i">删除</span><span class="i cancel">取消</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="下游管理「+」|系统操作菜单「新增商家 / 选择已有商家」；新增进「添加商家」（pos-add），选择进「选择商家」多选页，回来后与原下游合并一次写回">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="margin-top:-560px;height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div><div class="shell has-tabs"><div class="hero brand"><img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光华东加盟</div><div class="hero-desc ellipsis-2">华东区域加盟门店的统一管理</div></div><div class="hero-more">···</div></div><div class="container"><div class="slot"><div class="ocard first"><div class="ocard-title">上下游企业数</div><div class="statis-lg"><div class="statis-lg-item"><div class="statis-lg-num">4</div><div class="statis-lg-name">企业数</div></div><div class="statis-lg-item"><div class="statis-lg-num">36</div><div class="statis-lg-name">员工数</div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游数据</div><div class="ocard-body"><div class="r-seller-chart">
+<div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+<div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+<div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游标签<div class="chev"></div></div><div class="tags"><span class="tag ellipsis">华东</span><span class="tag ellipsis">重点加盟</span></div></div>
+<div class="ocard"><div class="ocard-title">管理人员</div><div class="ocard-body"><div class="avatars"><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>林晓</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>周敏</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>陈思远</span></div></div></div><div class="row-link"><span class="flex-1">查看全部管理人员</span><span class="t-3">3人</span><div class="chev"></div></div></div></div>
+<div class="ocard"><div class="ocard-title">下游管理<div class="plus">+</div></div><div class="actor"><img class="a-logo" src="img/logo-1.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光南山加盟店</div><div class="a-time">加入时间：2026-12-08</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-2.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光福田加盟店</div><div class="a-time">加入时间：2026-12-02</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-3.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光宝安加盟店</div><div class="a-time">加入时间：2026-11-26</div></div><div class="chev"></div></div><div class="more-link">查看更多商家<div class="chev"></div></div></div>
+<div class="ocard"><div class="ocard-title">最新动态<div class="extra">查看全部<div class="chev"></div></div></div><div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div><div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items"><div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光华东加盟</span></div><div class="op"><span>林晓</span><span class="act">更新了上下游</span></div><div class="tm">10:32</div></div><div class="chev"></div></div></div></div></div></div></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>设置</span></div></div></div>
+      </div>
+      <div class="wx-mask"></div>
+      <div class="wx-as"><span class="i">新增商家</span><span class="i">选择已有商家</span><span class="i cancel">取消</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="全部管理人员|点「查看全部管理人员」在卡片内就地展开全员名单（箭头朝上），再点收起；不再用右侧抽屉">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="margin-top:-330px;height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">上下游</span></div></div><div class="shell has-tabs"><div class="hero brand"><img class="hero-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光华东加盟</div><div class="hero-desc ellipsis-2">华东区域加盟门店的统一管理</div></div><div class="hero-more">···</div></div><div class="container"><div class="slot"><div class="ocard first"><div class="ocard-title">上下游企业数</div><div class="statis-lg"><div class="statis-lg-item"><div class="statis-lg-num">4</div><div class="statis-lg-name">企业数</div></div><div class="statis-lg-item"><div class="statis-lg-num">36</div><div class="statis-lg-name">员工数</div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游数据</div><div class="ocard-body"><div class="r-seller-chart">
+<div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div><div class="tag">自定义</div></div></div></div>
+<div class="r-chart-options"><div class="opts"><div class="name">选择指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增商家</div><div class="tag">商家总数</div></div></div></div>
+<div class="r-line-chart" data-height="400" data-x="12-03,12-04,12-05,12-06,12-07,12-08,12-09" data-series='[{"name":"新增商家","color":0,"data":[0,1,0,2,0,0,1]}]'></div></div></div></div>
+<div class="ocard"><div class="ocard-title">上下游标签<div class="chev"></div></div><div class="tags"><span class="tag ellipsis">华东</span><span class="tag ellipsis">重点加盟</span></div></div>
+<div class="ocard"><div class="ocard-title">管理人员</div><div class="ocard-body"><div class="avatars"><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>林晓</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>周敏</span></div></div><div class="av"><img class="av-img" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="av-name ellipsis"><span>陈思远</span></div></div></div><div class="row-link"><span class="flex-1">查看全部管理人员</span><span class="t-3">3人</span><div class="chev up"></div></div><div class="all-members"><div class="m-row"><span>林晓</span></div><div class="m-row"><span>周敏</span></div><div class="m-row"><span>陈思远</span></div></div></div></div>
+<div class="ocard"><div class="ocard-title">下游管理<div class="plus">+</div></div><div class="actor"><img class="a-logo" src="img/logo-1.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光南山加盟店</div><div class="a-time">加入时间：2026-12-08</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-2.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光福田加盟店</div><div class="a-time">加入时间：2026-12-02</div></div><div class="chev"></div></div><div class="actor"><img class="a-logo" src="img/logo-3.svg" mode="aspectFill"><div class="flex-1"><div class="a-name ellipsis">鲜果时光宝安加盟店</div><div class="a-time">加入时间：2026-11-26</div></div><div class="chev"></div></div><div class="more-link">查看更多商家<div class="chev"></div></div></div>
+<div class="ocard"><div class="ocard-title">最新动态<div class="extra">查看全部<div class="chev"></div></div></div><div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div><div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items"><div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光华东加盟</span></div><div class="op"><span>林晓</span><span class="act">更新了上下游</span></div><div class="tm">10:32</div></div><div class="chev"></div></div></div></div></div></div></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on"><img class="tab-icon" src="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg" mode="aspectFit"><span>上下游</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>设置</span></div></div></div>
       </div>
     </div>
   </div>
 </div>
-
-<!-- 5 添加 / 编辑上下游（stream-add） -->
+<!-- 5 上下游表单 subpages/stream/space-form（原生青色导航「添加上下游 / 编辑上下游」） -->
 <div class="board" data-s="form">
-  <div class="screen" data-cap="添加上下游 · 基本信息|青色自定义头「添加上下游」；AtTabs「基本信息 / 设置」；上下游名称*、所属分组（缺省「未分组」，进分组列表页）、期望参与人数*、简介文本框（无标题）、封面*；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-title="添加上下游" data-back>
-      <div class="body">
-        <div class="atabs"><span class="on"><span>基本信息</span></span><span>设置</span></div>
-        <div class="ua-title">基本信息</div>
-        <div class="ua-card">
-          <div class="ua-in"><span class="t"><span>上下游名称</span><em>*</em></span><span class="v">华东加盟网络</span></div>
-          <div class="ua-in"><span class="t"><span>所属分组</span></span><span class="sv">华东区域</span><span class="arr"></span></div>
-          <div class="ua-in"><span class="t"><span>期望参与人数</span><em>*</em></span><span class="v">50</span></div>
-          <div class="ua-ta f">覆盖江浙沪 42 家加盟门店的区域网络</div>
-          <div class="ua-up"><span class="t"><span>封面</span><em>*</em></span><div class="box img"></div></div>
-        </div>
+  <div class="screen" data-cap="添加上下游 · 基本信息|原生青色头「添加上下游」；页签「基本信息 / 设置」（吸顶）；上下游名称*、所属分组（缺省「未分组」，进选择分组页）、期望参与人数*、简介*（文本框）、封面*；底部「取消 / 保存」">
+    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加上下游" data-back>
+      <div class="body rpage pg-subpages-stream-space-form-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
+<div class="row"><div class="label">上下游名称<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
+<div class="row"><div class="label">所属分组</div><div class="val ph">未分组</div><div class="chev"></div></div>
+<div class="row"><div class="label">期望参与人数<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
+<div class="row col"><div class="label">简介<span class="req">*</span></div><div class="ta"><span class="ph">请填写上下游简介</span></div></div>
+<div class="row col"><div class="label">封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell add"><span class="plus">+</span></div></div></div></div>
+</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
-      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
     </div>
   </div>
-  <div class="screen" data-cap="添加上下游 · 设置|管理员块没有标题，「+」「−」都重新打开企微选人；上下游标签未选时写「未设置」">
-    <div class="phone" data-head="brand" data-title="添加上下游" data-back>
-      <div class="body">
-        <div class="atabs"><span>基本信息</span><span class="on"><span>设置</span></span></div>
-        <div class="mg"><div class="staffs"><div class="staff"><div class="av"></div><span>林晓</span></div><div class="addst"><span>+</span></div><div class="addst"><span>−</span></div></div></div>
-        <div class="mg"><span class="ic"><i data-i="users"></i></span><div class="tx"><b>上下游标签</b><small>未设置</small></div><span class="arr"></span></div>
+  <div class="screen" data-cap="添加上下游 · 设置|管理员*：右上「选择」打开企微选人，已选成员成 chips，「×」移除；上下游标签未选时写「未设置」，进公共标签选择页">
+    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加上下游" data-back>
+      <div class="body rpage pg-subpages-stream-space-form-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
+<div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>林晓</span><span class="x">×</span></div></div></div>
+<div class="row"><div class="label">上下游标签</div><div class="val tags"><span class="ph">未设置</span></div><div class="chev"></div></div>
+</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
-      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
     </div>
   </div>
-  <div class="screen" data-cap="编辑上下游 · 设置|从列表「编辑」或详情「…›编辑」进入，标题「编辑上下游」；设置页多一个红色「解散此上下游」，点下去不确认，直接删除并 toast「删除成功」">
-    <div class="phone" data-head="brand" data-title="编辑上下游" data-back>
-      <div class="body">
-        <div class="atabs"><span>基本信息</span><span class="on"><span>设置</span></span></div>
-        <div class="mg"><div class="staffs"><div class="staff"><div class="av"></div><span>林晓</span></div><div class="staff"><div class="av"></div><span>陈静</span></div><div class="addst"><span>+</span></div><div class="addst"><span>−</span></div></div></div>
-        <div class="mg"><span class="ic"><i data-i="users"></i></span><div class="tx"><b>上下游标签</b><div class="tl"><span>重点区域</span><span>2026 签约</span></div></div><span class="arr"></span></div>
-        <div class="wbtn">解散此上下游</div>
+  <div class="screen" data-cap="编辑上下游 · 设置|从列表「编辑」或详情「···›编辑」进入，标题「编辑上下游」，回填原值；设置页底部多一个红色「解散此上下游」，先弹「确认解散此上下游？」再删除">
+    <div class="phone" data-head="brand" data-capsule="dark" data-title="编辑上下游" data-back>
+      <div class="body rpage pg-subpages-stream-space-form-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
+<div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>林晓</span><span class="x">×</span></div><div class="staff"><span>周敏</span><span class="x">×</span></div></div></div>
+<div class="row"><div class="label">上下游标签</div><div class="val tags"><span class="tag">华东</span><span class="tag">重点加盟</span></div><div class="chev"></div></div>
+<div class="danger">解散此上下游</div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
-      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
     </div>
   </div>
-  <div class="screen" data-cap="提交校验|按名称 → 期望人数 → 简介 → 封面 → 管理员的顺序 toast，不切换 Tab；成功无提示，从中枢创建时跳上下游列表，其它来源直接返回">
-    <div class="phone" data-head="brand" data-title="添加上下游" data-back>
-      <div class="body">
-        <div class="atabs"><span class="on"><span>基本信息</span></span><span>设置</span></div>
-        <div class="ua-title">基本信息</div>
-        <div class="ua-card">
-          <div class="ua-in"><span class="t"><span>上下游名称</span><em>*</em></span><span class="ph">请填写</span></div>
-          <div class="ua-in"><span class="t"><span>所属分组</span></span><span class="sv">未分组</span><span class="arr"></span></div>
-          <div class="ua-in"><span class="t"><span>期望参与人数</span><em>*</em></span><span class="ph">请填写</span></div>
-          <div class="ua-ta">请填写上下游简介</div>
-          <div class="ua-up"><span class="t"><span>封面</span><em>*</em></span><div class="box">+</div></div>
-        </div>
-        <div class="toast">请输入上下游名称</div>
+  <div class="screen" data-cap="提交校验|按 名称 → 期望人数（正整数）→ 简介 → 封面 → 管理员 的顺序 toast，并自动切到出错字段所在页签；保存成功 toast「保存成功」，从中枢创建时转到上下游列表，其它来源返回上一页">
+    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加上下游" data-back>
+      <div class="body rpage pg-subpages-stream-space-form-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
+<div class="row"><div class="label">上下游名称<span class="req">*</span></div><div class="input val">鲜果时光华东加盟</div></div>
+<div class="row"><div class="label">所属分组</div><div class="val">华东区域</div><div class="chev"></div></div>
+<div class="row"><div class="label">期望参与人数<span class="req">*</span></div><div class="input val">20</div></div>
+<div class="row col"><div class="label">简介<span class="req">*</span></div><div class="ta">华东区域加盟门店的统一管理</div></div>
+<div class="row col"><div class="label">封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="img/cover-1.svg" mode="aspectFill"><div class="del">×</div></div></div></div></div>
+</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
-      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
+      <div class="wx-toast">请输入正确的期望人数</div>
     </div>
   </div>
 </div>
-
-<!-- 6 选择页：分组列表 / 选择上下游 / 选择商户 -->
+<!-- 6 选择页 subpages/stream/picker（kind=streamGroup / stream / seller，原生白色头） -->
 <div class="board" data-s="picker">
-  <div class="screen" data-cap="分组列表（group-select-list）|白色系统头「分组列表」；当前分组右侧打勾，最后一行「不选择分组」；点行即回传并返回；没有分组时只有「暂无数据」">
-    <div class="phone" data-head="white" data-title="分组列表" data-back>
-      <div class="body">
-        <div class="gsl">
-          <div class="gi"><span class="im"><i data-i="layers"></i></span><b>华东区域</b><span class="ok">✓</span></div>
-          <div class="gi"><span class="im"><i data-i="layers"></i></span><b>华南区域</b></div>
-          <div class="gi"><span class="im"><i data-i="layers"></i></span><b>西南区域</b></div>
-          <div class="gi"><b>不选择分组</b></div>
-        </div>
+  <div class="screen" data-cap="选择分组（picker?kind=streamGroup）|原生白色头「选择分组」；白卡分组行，当前分组右侧打勾，末行灰字「不选择分组」；单选，点行即回传并返回；底栏「确定」；没有分组时显示「还没有分组」">
+    <div class="phone" data-title="选择分组" data-back>
+      <div class="body rpage pg-subpages-stream-picker-index">
+        <div class="groups"><div class="g-row"><span class="flex-1">华东区域</span><span class="tick">✓</span></div><div class="g-row"><span class="flex-1">华南区域</span></div><div class="g-row"><span class="flex-1">重点客户</span></div><div class="g-row"><span class="flex-1">经销商</span></div><div class="g-row muted">不选择分组</div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">确定</div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="选择上下游（template-select-list?type=STREAM）|青色自定义头「选择上下游」+ 搜索栏；卡片右下「加上下游 / 已添加」，点「加」立刻回传、不返回；类型徽标多数显示「未知类型」">
-    <div class="phone" data-head="brand" data-title="选择上下游" data-back>
-      <div class="body">
-        <div class="asb"><span>搜索</span></div>
-        <div class="li2"><div class="tp"><span class="lf"></span><div class="rt"><div class="it"><span>华东加盟网络</span><span class="stb">加盟上下游</span></div><div class="nt">简介：覆盖江浙沪 42 家加盟门店的区域网络</div></div></div>
-          <div class="bt"><span>创建人：林晓</span><span>2026-11-18 10:24:05</span><span class="b2">已添加</span></div></div>
-        <div class="li2"><div class="tp"><span class="lf o"></span><div class="rt"><div class="it"><span>西南原料直供</span><span class="stb">未知类型</span></div><div class="nt">简介：暂无简介</div></div></div>
-          <div class="bt"><span>创建人：陈静</span><span>2026-11-02 16:40:12</span><span class="b1">加上下游</span></div></div>
+  <div class="screen" data-cap="选择上下游（picker?kind=stream）|原生白色头「选择上下游」；吸顶搜索栏；上下游卡左侧勾选圈，多选；底栏「确定（N）」一次回传新增 / 移除">
+    <div class="phone" data-title="选择上下游" data-back>
+      <div class="body rpage pg-subpages-stream-picker-index">
+        <div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="list"><div class="r-stream-card"><div class="card"><div class="main"><div class="ck on">✓</div><img class="cover" src="img/cover-1.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div><div class="des ellipsis">华东区域加盟门店的统一管理</div><div class="meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><div class="ck on">✓</div><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div><div class="des ellipsis">产地果园与仓配伙伴</div><div class="meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><div class="ck"></div><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光冷链配送</span><span class="badge">冷链物流</span></div><div class="des ellipsis">城市仓到门店的冷链配送</div><div class="meta"><div class="creator">创建人：<span>陈思远</span></div><span>2026-11-28 09:15</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">确定（2）</div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="选择商户（type=SELLER）|标题「选择商户」；商家卡带四项统计，按钮「加商家 / 已添加」；点「已添加」弹出「移除后，该商户将不会展示 · 移除商户」。上下游详情只接了移除回传，「加商家」不写库">
-    <div class="phone" data-head="brand" data-title="选择商户" data-back>
-      <div class="body">
-        <div class="asb"><span>搜索</span></div>
-        <div class="li2"><div class="tp"><span class="lf lg"></span><div class="rt"><div class="it"><span>果然鲜（杭州）</span><span class="stb">生鲜零售</span></div>
-          <div class="nt g4"><span>昨日新增：2</span><span>7日新增：9</span><span>现有门店：6</span><span>客户总数：1204</span></div></div></div>
-          <div class="bt"><span>2026-10-12 09:20:31</span><span class="b2">已添加</span></div></div>
-        <div class="li2"><div class="tp"><span class="lf lb"></span><div class="rt"><div class="it"><span>晨光鲜果铺</span><span class="stb">生鲜零售</span></div>
-          <div class="nt g4"><span>昨日新增：0</span><span>7日新增：3</span><span>现有门店：2</span><span>客户总数：386</span></div></div></div>
-          <div class="bt"><span>2026-09-28 14:05:10</span><span class="b1">加商家</span></div></div>
-        <div class="mask"></div>
-        <div class="ash"><div class="at">移除后，该商户将不会展示</div><span class="g">移除商户</span><span class="cc">取消</span></div>
+  <div class="screen" data-cap="选择商家（picker?kind=seller）|标题「选择商家」；商家卡带勾选圈与统计（服务商显示伙伴数 / 客户数）；上下游详情「选择已有商家」进入，已在下游的预先勾上，取消勾选即移除；底栏「确定（N）」">
+    <div class="phone" data-title="选择商家" data-back>
+      <div class="body rpage pg-subpages-stream-picker-index">
+        <div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="list"><div class="r-seller-card"><div class="card"><div class="ck on">✓</div><img class="logo" src="img/logo-1.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光南山加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">南山区科技园加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>2</span></div><div class="stat">7日新增：<span>9</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>128</span></div><div class="stat full">添加时间：<span>2026-12-08 14:20:05</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><div class="ck"></div><img class="logo" src="img/logo-2.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光福田加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">福田区会展中心加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>0</span></div><div class="stat">7日新增：<span>5</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>96</span></div><div class="stat full">添加时间：<span>2026-12-02 11:02:40</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><div class="ck"></div><img class="logo" src="img/logo-3.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">果链冷链服务</span><span class="badge fac">服务商</span></div><div class="desc ellipsis">果链冷链服务</div><div class="stats"><div class="stat">伙伴数：<span>4</span></div><div class="stat">客户数：<span>12</span></div><div class="stat full">添加时间：<span>2026-11-26 09:30:12</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">确定（1）</div></div></div>
       </div>
     </div>
   </div>
 </div>
-
-<!-- 7 上下游分组 / 商家分组（stream-group-list、template-group-list-merchant） -->
+<!-- 7 分组 subpages/stream/group-list（kind=stream / merchant，level 1 / 2） -->
 <div class="board" data-s="group">
-  <div class="screen" data-cap="上下游分组 · 一级|白色系统头「上下游分组」；每行图标 + 分组名 + 箭头，不显示数量；底部只有「添加分组」；一个分组都没有时页面留白">
-    <div class="phone" data-head="white" data-title="上下游分组" data-back>
-      <div class="body" style="padding-top:12px">
-        <div class="tgi"><span class="im"><i data-i="layers"></i></span><b>华东区域</b><span class="arr"></span></div>
-        <div class="tgi"><span class="im"><i data-i="layers"></i></span><b>华南区域</b><span class="arr"></span></div>
-        <div class="tgi"><span class="im"><i data-i="layers"></i></span><b>西南区域</b><span class="arr"></span></div>
-      </div>
-      <div class="bb1"><span>添加分组</span></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="添加分组|AtModal：「添加分组」+ 输入框（占位「请输入分组名称」）+「取消 / 确定」；空名 toast「请输入分组名称」，成功 toast「创建成功」">
-    <div class="phone" data-head="white" data-title="上下游分组" data-back>
-      <div class="body" style="padding-top:12px">
-        <div class="tgi"><span class="im"><i data-i="layers"></i></span><b>华东区域</b><span class="arr"></span></div>
-        <div class="mask"></div>
-        <div class="amd"><div class="mc"><div class="mt">添加分组</div><div class="ip">华北区域</div></div><div class="ft"><span>取消</span><span>确定</span></div></div>
-      </div>
-      <div class="bb1"><span>添加分组</span></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="上下游分组 · 二级|标题换成分组名；说明行「关联上下游」；卡片：封面、名称 + 类型徽标、简介、创建人、时间；底部「添加上下游 / 更多管理」；组内为空时显示「暂无数据」">
-    <div class="phone" data-head="white" data-title="华东区域" data-back>
-      <div class="body">
-        <div class="dh">关联上下游</div>
-        <div class="li2"><div class="tp"><span class="lf"></span><div class="rt"><div class="it"><span>华东加盟网络</span><span class="stb">加盟上下游</span></div><div class="nt">简介：覆盖江浙沪 42 家加盟门店的区域网络</div></div></div>
-          <div class="bt"><span>创建人：林晓</span><span>2026-11-18 10:24:05</span></div></div>
-        <div class="li2"><div class="tp"><span class="lf o"></span><div class="rt"><div class="it"><span>华东鲜果直供</span><span class="stb">供应上下游</span></div><div class="nt">简介：暂无简介</div></div></div>
-          <div class="bt"><span>创建人：陈静</span><span>2026-11-02 16:40:12</span></div></div>
-      </div>
-      <div class="bb1"><span>添加上下游</span><span>更多管理</span></div>
-    </div>
-  </div>
-  <div class="screen" data-cap="更多管理|「编辑当前分组 / 移除上下游 / 删除该分组」；组内有数据时「移除上下游」反而是灰字，点后进入勾选移除；删除分组确认「请确认是否要删除该分组」，组内上下游去向不处理">
-    <div class="phone" data-head="white" data-title="华东区域" data-back>
-      <div class="body">
-        <div class="dh">关联上下游</div>
-        <div class="li2"><div class="tp"><span class="lf"></span><div class="rt"><div class="it"><span>华东加盟网络</span><span class="stb">加盟上下游</span></div><div class="nt">简介：覆盖江浙沪 42 家加盟门店的区域网络</div></div></div>
-          <div class="bt"><span>创建人：林晓</span><span>2026-11-18 10:24:05</span></div></div>
-        <div class="mask"></div>
-        <div class="ash"><span>编辑当前分组</span><span class="g">移除上下游</span><span>删除该分组</span><span class="cc">取消</span></div>
+  <div class="screen" data-cap="上下游分组 · 一级|原生白色头「上下游分组」；每个分组一张白卡：图标 + 分组名 + 数量 + 箭头；底部灰底文字按钮「添加分组」；没有分组时空状态「还没有分组 · 添加分组」">
+    <div class="phone" data-title="上下游分组" data-back>
+      <div class="body rpage pg-subpages-stream-group-list-index">
+        <div class="groups"><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">华东区域</span><span class="cnt">3</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">华南区域</span><span class="cnt">2</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">重点客户</span><span class="cnt">4</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">经销商</span><span class="cnt">1</span><div class="chev"></div></div></div><div class="ph"></div><div class="foot"><div class="fb">添加分组</div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="商家分组 · 二级|管理分区「商家分组管理」进入，一级标题「商家分组」；二级说明行「关联商家」，商家卡显示四项统计、没有创建人；底部「添加商家 / 更多管理」">
-    <div class="phone" data-head="white" data-title="重点客户" data-back>
-      <div class="body">
-        <div class="dh">关联商家</div>
-        <div class="li2"><div class="tp"><span class="lf lg"></span><div class="rt"><div class="it"><span>果然鲜（杭州）</span><span class="stb">生鲜零售</span></div>
-          <div class="nt g4"><span>昨日新增：2</span><span>7日新增：9</span><span>现有门店：6</span><span>客户总数：1204</span></div></div></div>
-          <div class="bt"><span></span><span>2026-10-12 09:20:31</span></div></div>
-        <div class="li2"><div class="tp"><span class="lf lb"></span><div class="rt"><div class="it"><span>晨光鲜果铺</span><span class="stb">生鲜零售</span></div>
-          <div class="nt g4"><span>昨日新增：0</span><span>7日新增：3</span><span>现有门店：2</span><span>客户总数：386</span></div></div></div>
-          <div class="bt"><span></span><span>2026-09-28 14:05:10</span></div></div>
+  <div class="screen" data-cap="添加分组|系统输入框「添加分组」，占位「请输入分组名称」+「取消 / 确定」；空名 toast「请输入分组名称」，成功 toast「创建成功」并刷新">
+    <div class="phone" data-title="上下游分组" data-back>
+      <div class="body rpage pg-subpages-stream-group-list-index">
+        <div class="groups"><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">华东区域</span><span class="cnt">3</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">华南区域</span><span class="cnt">2</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">重点客户</span><span class="cnt">4</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">经销商</span><span class="cnt">1</span><div class="chev"></div></div></div><div class="ph"></div><div class="foot"><div class="fb">添加分组</div></div>
       </div>
-      <div class="bb1"><span>添加商家</span><span>更多管理</span></div>
+      <div class="wx-mask"></div>
+      <div class="wx-modal"><div class="t">添加分组</div><div class="c" style="padding:16px 24px 28px"><div style="text-align:left;background:#f7f7f7;border-radius:4px;padding:10px 12px;font-size:17px;color:rgba(0,0,0,.3)">请输入分组名称</div></div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="上下游分组 · 二级|标题换成分组名；说明行「关联上下游（N）」+ 右侧「更多管理」；上下游卡：封面、名称 + 类型徽标、简介、创建人、时间；底栏「添加上下游」（多选页回传）；组内为空「暂无数据」">
+    <div class="phone" data-title="华东区域" data-back>
+      <div class="body rpage pg-subpages-stream-group-list-index">
+        <div class="sub-head"><span>关联上下游<span class="t-3">（3）</span></span><span class="t-primary link">更多管理</span></div><div class="list"><div class="r-stream-card"><div class="card"><div class="main"><img class="cover" src="img/cover-1.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div><div class="des ellipsis">华东区域加盟门店的统一管理</div><div class="meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div><div class="des ellipsis">产地果园与仓配伙伴</div><div class="meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光冷链配送</span><span class="badge">冷链物流</span></div><div class="des ellipsis">城市仓到门店的冷链配送</div><div class="meta"><div class="creator">创建人：<span>陈思远</span></div><span>2026-11-28 09:15</span></div></div></div></div></div></div><div class="load-more">没有更多了</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">添加上下游</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="更多管理|系统操作菜单「编辑当前分组 / 移除上下游 / 删除该分组」，组内为空时第二项写「移除上下游（暂无）」；移除进入勾选态，底栏「取消 / 移除（N）」；删除分组确认「组内N个上下游将移到默认分组，确认删除该分组？」">
+    <div class="phone" data-title="华东区域" data-back>
+      <div class="body rpage pg-subpages-stream-group-list-index">
+        <div class="sub-head"><span>关联上下游<span class="t-3">（3）</span></span><span class="t-primary link">更多管理</span></div><div class="list"><div class="r-stream-card"><div class="card"><div class="main"><img class="cover" src="img/cover-1.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光华东加盟</span><span class="badge">加盟上下游</span></div><div class="des ellipsis">华东区域加盟门店的统一管理</div><div class="meta"><div class="creator">创建人：<span>林晓</span></div><span>2026-12-09 10:32</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光产地直供</span><span class="badge">供应上下游</span></div><div class="des ellipsis">产地果园与仓配伙伴</div><div class="meta"><div class="creator">创建人：<span>周敏</span></div><span>2026-12-05 16:08</span></div></div></div></div></div><div class="r-stream-card"><div class="card"><div class="main"><img class="cover" src="img/cover-2.svg" mode="aspectFill"><div class="info"><div class="title"><span class="ellipsis name">鲜果时光冷链配送</span><span class="badge">冷链物流</span></div><div class="des ellipsis">城市仓到门店的冷链配送</div><div class="meta"><div class="creator">创建人：<span>陈思远</span></div><span>2026-11-28 09:15</span></div></div></div></div></div></div><div class="load-more">没有更多了</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">添加上下游</div></div></div>
+      </div>
+      <div class="wx-mask"></div>
+      <div class="wx-as"><span class="i">编辑当前分组</span><span class="i">移除上下游</span><span class="i">删除该分组</span><span class="i cancel">取消</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="商家分组 · 二级|管理分区「商家分组管理」进入（一级标题「商家分组」）；二级说明行「关联商家（N）」，商家卡显示统计与添加时间；底栏「添加商家」">
+    <div class="phone" data-title="重点客户" data-back>
+      <div class="body rpage pg-subpages-stream-group-list-index">
+        <div class="sub-head"><span>关联商家<span class="t-3">（2）</span></span><span class="t-primary link">更多管理</span></div><div class="list"><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-1.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光南山加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">南山区科技园加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>2</span></div><div class="stat">7日新增：<span>9</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>128</span></div><div class="stat full">添加时间：<span>2026-12-08 14:20:05</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-2.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光福田加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">福田区会展中心加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>0</span></div><div class="stat">7日新增：<span>5</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>96</span></div><div class="stat full">添加时间：<span>2026-12-02 11:02:40</span></div></div></div></div></div></div><div class="load-more">没有更多了</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">添加商家</div></div></div>
+      </div>
     </div>
   </div>
 </div>
-
-<!-- 8 商家列表（stream-seller-list） -->
+<!-- 8 商家列表 subpages/stream/stream-seller-list（原生白色头「商家列表」；从上下游详情进入为「下游商家」） -->
 <div class="board" data-s="seller">
-  <div class="screen" data-cap="商家列表|白色系统头「商家列表」；公共搜索栏 + 排序；卡片：logo、名称 + 行业圆角标签（服务商为橙色）、简介、昨日新增 / 7日新增 / 现有门店 / 客户总数、添加时间；没有底栏，批量编辑标签进不去">
-    <div class="phone" data-head="white" data-title="商家列表" data-back>
-      <div class="body">
-        <div class="flt"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div>
-        <div class="tbl">
-          <div class="sli"><div class="si"><span class="av"></span><div class="inf"><div class="nm"><span>果然鲜（杭州）</span><span class="ctag">生鲜零售</span></div>
-            <div class="nt"><div>杭州 6 家社区生鲜店</div><div class="rw"><span>昨日新增：<b>2</b></span><span>7日新增：<b>9</b></span><span>现有门店：<b>6</b></span><span>客户总数：<b>1204</b></span><span class="w">添加时间：<b>2026-10-12 09:20:31</b></span></div></div></div></div></div>
-          <div class="sli"><div class="si"><span class="av b"></span><div class="inf"><div class="nm"><span>晨光鲜果铺</span><span class="ctag">生鲜零售</span></div>
-            <div class="nt"><div>晨光鲜果铺</div><div class="rw"><span>昨日新增：<b>0</b></span><span>7日新增：<b>3</b></span><span>现有门店：<b>2</b></span><span>客户总数：<b>386</b></span><span class="w">添加时间：<b>2026-09-28 14:05:10</b></span></div></div></div></div></div>
-          <div class="sli"><div class="si"><span class="av o"></span><div class="inf"><div class="nm"><span>示意供应链服务</span><span class="ctag f">供应链</span></div>
-            <div class="nt"><div>示意供应链服务</div><div class="rw"><span>伙伴数：<b>4</b></span><span>客户数：<b>11</b></span><span class="w">添加时间：<b>2026-08-03 11:16:48</b></span></div></div></div></div></div>
-        </div>
+  <div class="screen" data-cap="商家列表|原生白色头「商家列表」；灰底搜索栏 + 排序图标；下方小字「按添加时间排序 ↓ · 共N家」；商家卡：logo、名称 + 行业标签（服务商为橙色，显示伙伴数 / 客户数）、简介、昨日新增 / 7日新增 / 现有门店 / 客户总数、添加时间；底栏「批量操作」进入勾选态（编辑标签 / 取消编辑）">
+    <div class="phone" data-title="商家列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-seller-list-index">
+        <div class="search"><div class="r-search-bar"><div class="wrap sticky filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div><div class="bar"><span>按添加时间排序 ↓</span><span class="total">共26家</span></div><div class="list"><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-1.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光南山加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">南山区科技园加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>2</span></div><div class="stat">7日新增：<span>9</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>128</span></div><div class="stat full">添加时间：<span>2026-12-08 14:20:05</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-2.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光福田加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">福田区会展中心加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>0</span></div><div class="stat">7日新增：<span>5</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>96</span></div><div class="stat full">添加时间：<span>2026-12-02 11:02:40</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-3.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">果链冷链服务</span><span class="badge fac">服务商</span></div><div class="desc ellipsis">果链冷链服务</div><div class="stats"><div class="stat">伙伴数：<span>4</span></div><div class="stat">客户数：<span>12</span></div><div class="stat full">添加时间：<span>2026-11-26 09:30:12</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
     </div>
   </div>
-  <div class="screen" data-cap="排序|点排序图标弹出 7 项排序（添加时间 / 客户数 / 伙伴数 / 门店数 / 客户总数 / 昨日新增 / 7日新增），当前项带箭头；从详情「查看更多商户」进来也是这张全企业列表">
-    <div class="phone" data-head="white" data-title="商家列表" data-back>
-      <div class="body">
-        <div class="flt"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div>
-        <div class="mask"></div>
-        <div class="ash" style="border-radius:4px 4px 0 0"><span class="s">按添加时间排序 ↓</span><span class="s">按客户数排序</span><span class="s">按伙伴数排序</span><span class="s">按门店数排序</span><span class="s">按客户总数排序</span><span class="s">按昨日新增排序</span><span class="s">按7日新增排序</span><span class="cc s">取消</span></div>
+  <div class="screen" data-cap="排序|点排序图标弹出系统菜单 7 项（添加时间 / 客户数 / 伙伴数 / 门店数 / 客户总数 / 昨日新增 / 7日新增），当前项带方向箭头，再点同一项切换升降序；从上下游详情「查看更多商家」进来时标题「下游商家」、只列该上下游的商家、不显示排序">
+    <div class="phone" data-title="商家列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-seller-list-index">
+        <div class="search"><div class="r-search-bar"><div class="wrap sticky filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div><div class="bar"><span>按添加时间排序 ↓</span><span class="total">共26家</span></div><div class="list"><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-1.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光南山加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">南山区科技园加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>2</span></div><div class="stat">7日新增：<span>9</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>128</span></div><div class="stat full">添加时间：<span>2026-12-08 14:20:05</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-2.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">鲜果时光福田加盟店</span><span class="badge">零售</span></div><div class="desc ellipsis">福田区会展中心加盟门店</div><div class="stats"><div class="stat">昨日新增：<span>0</span></div><div class="stat">7日新增：<span>5</span></div><div class="stat">现有门店：<span>1</span></div><div class="stat">客户总数：<span>96</span></div><div class="stat full">添加时间：<span>2026-12-02 11:02:40</span></div></div></div></div></div><div class="r-seller-card"><div class="card"><img class="logo" src="img/logo-3.svg" mode="aspectFill"><div class="info"><div class="name-row"><span class="name ellipsis">果链冷链服务</span><span class="badge fac">服务商</span></div><div class="desc ellipsis">果链冷链服务</div><div class="stats"><div class="stat">伙伴数：<span>4</span></div><div class="stat">客户数：<span>12</span></div><div class="stat full">添加时间：<span>2026-11-26 09:30:12</span></div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
+      <div class="wx-mask"></div>
+      <div class="wx-as"><span class="i">按添加时间排序 ↓</span><span class="i">按客户数排序</span><span class="i">按伙伴数排序</span><span class="i">按门店数排序</span><span class="i">按客户总数排序</span><span class="i">按昨日新增排序</span><span class="i">按7日新增排序</span><span class="i cancel">取消</span></div>
     </div>
   </div>
-  <div class="screen" data-cap="无数据|只剩搜索栏，下方空白，没有空状态">
-    <div class="phone" data-head="white" data-title="商家列表" data-back>
-      <div class="body">
-        <div class="flt"><div class="sr"><span>果然</span></div><span class="fi"></span></div>
+  <div class="screen" data-cap="无数据|搜索栏与「共0家」照常，下方公共空状态「暂无商家」；加载失败为「加载失败，请稍后重试 · 重新加载」">
+    <div class="phone" data-title="商家列表" data-back>
+      <div class="body rpage pg-subpages-stream-stream-seller-list-index">
+        <div class="search"><div class="r-search-bar"><div class="wrap sticky filter"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div></div></div></div></div><div class="bar"><span>按添加时间排序 ↓</span><span class="total">共0家</span></div><div class="list"></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无商家</div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
     </div>
   </div>
 </div>
-
-<!-- 9 商家详情（stream-seller-detail）· 添加商家（pos-add） -->
+<!-- 9 商家详情 subpages/stream/stream-seller-detail（自定义导航，info-shell 青色详情头，底部 商家 / 设置）+ 添加商家 pos-add -->
 <div class="board" data-s="seller-detail">
-  <div class="screen" data-cap="商家详情 · 商家分区（长屏）|青色自定义头无「…」；信息头为名称 + 添加日期 + 二维码；商家管理员 +「切换管理员」、商机阶段（意向商户 → 正式签约 → 已开店）、商家标签、商家门店（暂无门店信息）、商户动态 6 个子 Tab，基础信息里手机号固定「-」">
-    <div class="phone long" data-head="brand" data-title="" data-back>
-      <div class="body">
-        <div class="ih t"><span class="ic"><i data-i="users"></i></span><div class="in"><div class="nm">果然鲜（杭州）</div><div class="ex">2026-10-12</div></div><span class="qr"><i data-i="qr"></i></span></div>
-        <div class="ctn">
-          <div class="ci"><div class="cst"><span>商家管理员：</span><span>林晓</span><span class="cb">切换管理员</span></div></div>
-          <div class="ci"><div class="ct"><span>商机阶段</span></div>
-            <div class="cst" style="padding-top:0"><span>当前阶段：正式签约</span><span class="arr"></span><span class="gv">2/3</span></div>
-            <div class="stg"><i class="on"></i><i class="on"></i><i></i></div></div>
-          <div class="ci"><div class="ct"><span>商家标签</span><span class="r"><span class="arr"></span></span></div><div class="tgl"><span>重点客户</span></div></div>
-          <div class="ci"><div class="ct"><span>商家门店</span><span class="r"><span class="arr"></span></span></div><div class="nod">暂无门店信息</div></div>
-          <div class="ci"><div class="ct"><span>商户动态</span></div>
-            <div class="ev" style="padding:0">
-              <div class="ctl"><span class="on">基础信息</span><span>跟进记录</span><span>关联商机</span><span>关联客户</span><span>关联线索</span><span>关联上下游</span></div>
-              <div class="ift">商户信息</div>
-              <div class="ifl"><span>商户名称</span><span>周敏</span></div>
-              <div class="ifl"><span>手机号</span><span>-</span></div>
-              <div class="ifl"><span>邮箱</span><span>-</span></div>
-              <div class="ifl"><span>性别</span><span>女</span></div>
-              <div class="ifl"><span>生日</span><span>-</span></div>
-              <div class="ifl"><span>年龄</span><span>-</span></div>
-              <div class="ifl"><span>微博</span><span>-</span></div>
-              <div class="ifl"><span>抖音昵称</span><span>-</span></div>
-              <div class="ifl"><span>头条昵称</span><span>-</span></div>
-              <div class="ifl"><span>所在城市</span><span>杭州</span></div>
-              <div class="ifl"><span>详细地址</span><span>-</span></div>
-            </div></div>
-        </div>
+  <div class="screen" data-cap="商家详情 · 商家分区（长屏）|info-shell 青色头「商家」，头卡为 logo + 名称 + 添加日期 + 二维码（点开商家码）；商家管理员 +「切换管理员」；商机阶段（点行弹选择器：意向商户 → 正式签约 → 已开店，下方三段进度）；商家标签；商家门店（暂无门店信息）；商户动态 5 个子页签（基础信息 / 关联商机 / 关联客户 / 关联线索 / 关联上下游），基础信息里手机号固定「-」">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-seller-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商家</span></div></div><div class="shell has-tabs"><div class="hero brand"><img class="hero-icon" src="img/logo-1.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光南山加盟店</div><div class="hero-desc ellipsis-2">2026-12-08</div></div><img class="hero-qr" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"></div><div class="container"><div class="slot"><div class="ocard first"><div class="line"><span class="lbl">商家管理员：</span><div class="flex-1 ellipsis"><span>林晓</span></div><div class="pill">切换管理员</div></div></div>
+<div class="ocard"><div class="ocard-title">商机阶段</div><div wx="picker"><div class="line pad"><span class="lbl">当前阶段：</span><span class="flex-1">正式签约</span><span class="t-3">2/3</span><div class="chev"></div></div></div><div class="progress"><div class="seg on"><div class="seg-bar"></div><span>意向商户</span></div><div class="seg on"><div class="seg-bar"></div><span>正式签约</span></div><div class="seg"><div class="seg-bar"></div><span>已开店</span></div></div></div>
+<div class="ocard"><div class="ocard-title">商家标签<div class="chev"></div></div><div class="tags"><span class="tag ellipsis">重点加盟</span><span class="tag ellipsis">华东</span></div></div>
+<div class="ocard"><div class="ocard-title">商家门店</div><div class="tags"><span class="t-3">暂无门店信息<span class="note">（非该企业成员无法查看门店详情）</span></span></div></div>
+<div class="ocard"><div class="ocard-title">商户动态</div><div wx="scroll-view" class="subtabs"><div class="st on">基础信息</div><div class="st">关联商机</div><div class="st">关联客户</div><div class="st">关联线索</div><div class="st">关联上下游</div></div><div class="ocard-body"><div class="info-title">商户信息</div><div class="kv"><span class="kv-k">商户名称</span><span class="kv-v">林晓</span></div><div class="kv"><span class="kv-k">手机号</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">邮箱</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">性别</span><span class="kv-v">女</span></div><div class="kv"><span class="kv-k">生日</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">年龄</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">微博</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">抖音昵称</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">头条昵称</span><span class="kv-v">-</span></div><div class="kv"><span class="kv-k">所在城市</span><span class="kv-v">深圳</span></div><div class="kv"><span class="kv-k">详细地址</span><span class="kv-v">南山区科技园科苑路 8 号</span></div></div></div></div></div></div><div class="tabbar"><div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png" mode="aspectFit"><span>商家</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>设置</span></div></div></div>
       </div>
-      <div class="itb t"><a class="on"><i data-i="shop"></i><span>商家</span></a><a><i data-i="set"></i><span>设置</span></a></div>
     </div>
   </div>
-  <div class="screen" data-cap="商家详情 · 设置分区|只有一行「商家标签 · 设置商家标签更好细分管理」，右侧列出已选标签">
-    <div class="phone" data-head="brand" data-title="" data-back>
-      <div class="body">
-        <div class="mgl">
-          <div class="mi"><span class="ic"><i data-i="tag"></i></span><div class="tx"><b>商家标签</b><small>设置商家标签更好细分管理</small></div><span class="tg2"><span>重点客户</span></span><span class="arr"></span></div>
-        </div>
+  <div class="screen" data-cap="商家详情 · 设置分区|无头卡；只有一张白卡「商家标签 · 设置商家标签更好细分管理」，进公共标签选择页">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-stream-stream-seller-detail-index">
+        <div class="r-info-shell"><div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">设置</span></div></div><div class="shell has-tabs"><div class="plain"><div class="slot"><div class="pane"><div class="m-item"><img class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit"><div class="m-main"><div class="m-name">商家标签</div><div class="m-desc">设置商家标签更好细分管理</div></div><div class="chev"></div></div></div></div></div></div><div class="tabbar"><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png" mode="aspectFit"><span>商家</span></div><div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png" mode="aspectFit"><span>设置</span></div></div></div>
       </div>
-      <div class="itb t"><a><i data-i="shop"></i><span>商家</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div>
     </div>
   </div>
-  <div class="screen" data-cap="添加商家 · 商家（pos-add）|详情「新增商户」进入；青色自定义头「添加商家」；AtTabs「商家 / 设置」；商家名称、简介文本框、logo、分组（系统选择器）都没有星号，但名称 / 简介 / logo 必填">
-    <div class="phone" data-head="brand" data-title="添加商家" data-back>
-      <div class="body">
-        <div class="atabs"><span class="on"><span>商家</span></span><span>设置</span></div>
-        <div class="ua-title">基本信息</div>
-        <div class="ua-card">
-          <div class="ua-in"><span class="t"><span>商家名称</span></span><span class="v">晨光鲜果铺</span></div>
-          <div class="ua-ta f">社区鲜果零售，两家门店</div>
-          <div class="ua-up"><span class="t"><span>logo</span></span><div class="box img o"></div></div>
-          <div class="ua-in"><span class="t"><span>分组</span></span><span class="sv">重点客户</span><span class="arr"></span></div>
-        </div>
+  <div class="screen" data-cap="添加商家 · 商家（pos-add）|上下游详情「下游管理 +›新增商家」进入；原生青色头「添加商家」；页签「商家 / 设置」；商家名称*、上游（只读）、商家简介*、logo*、商家分组（系统选择器，缺省「默认分组」）；底部「取消 / 保存」">
+    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加商家" data-back>
+      <div class="body rpage pg-subpages-stream-pos-add-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">商家</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
+<div class="row"><div class="label">商家名称<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
+<div class="row"><div class="label">上游</div><div class="val">鲜果时光华东加盟</div></div>
+<div class="row col"><div class="label">商家简介<span class="req">*</span></div><div class="ta"><span class="ph">请填写商家简介</span></div></div>
+<div class="row col"><div class="label">logo<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell add"><span class="plus">+</span></div></div></div></div>
+<div wx="picker"><div class="row"><div class="label">商家分组</div><div class="val">默认分组</div><div class="chev"></div></div></div>
+</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
-      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
     </div>
   </div>
-  <div class="screen" data-cap="添加商家 · 设置 / 提交|管理员块 + 商家标签（未设置）；校验 toast 为请输入商家名称 / 请输入商家简介 / 请上传logo；从上下游详情添加成功时 toast「修改成功」">
-    <div class="phone" data-head="brand" data-title="添加商家" data-back>
-      <div class="body">
-        <div class="atabs"><span>商家</span><span class="on"><span>设置</span></span></div>
-        <div class="mg"><div class="staffs"><div class="staff"><div class="av"></div><span>林晓</span></div><div class="addst"><span>+</span></div><div class="addst"><span>−</span></div></div></div>
-        <div class="mg"><span class="ic"><i data-i="tag"></i></span><div class="tx"><b>商家标签</b><small>未设置</small></div><span class="arr"></span></div>
-        <div class="toast ok">修改成功</div>
+  <div class="screen" data-cap="添加商家 · 设置 / 提交|管理员（企微选人，非必填）+ 商家标签（未设置）；校验依次 toast「请输入商家名称 / 请输入商家简介 / 请上传logo」并切回「商家」页签；成功 toast「添加成功」后返回">
+    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加商家" data-back>
+      <div class="body rpage pg-subpages-stream-pos-add-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">商家</div><div class="tab on">设置</div></div></div></div><div class="card">
+<div class="row col"><div class="label-row"><div class="label">管理员</div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><span class="ph">未选择</span></div></div>
+<div class="row"><div class="label">商家标签</div><div class="val tags"><span class="ph">未设置</span></div><div class="chev"></div></div>
+</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
       </div>
-      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
+      <div class="wx-toast">请输入商家名称</div>
     </div>
   </div>
 </div>
-
 </div>
 <script src="../_kit/mp.js"></script>
 </body></html>

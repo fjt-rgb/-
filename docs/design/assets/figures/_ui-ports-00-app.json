@@ -1,26 +1,82 @@
 [
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-01","hash":"#s=launch","selector":".board:not([hidden])","width":1440,
-  "title":"启动 · 闪屏、Tab 壳首帧与底栏出现","sub":"pages[0] 是闪屏 main/index；Tab 壳在分包；底栏等职位返回才出现",
-  "caption":"左：闪屏，白底默认导航「飞冰互联」+ 居中品牌图；中：redirectTo Tab 壳后的首帧，底栏为空、首页「加载中」；右：职位返回后底栏按职位出现。新版本就绪时静默重启，无提示。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-02","hash":"#s=auth","selector":".board:not([hidden])","width":1440,
-  "title":"请求失败时用户看到什么","sub":"统一弹窗「提示 / 知道了」；登录或取职位失败没有错误界面",
-  "caption":"左：接口业务错误，showModal 标题「提示」、正文为接口 message、单按钮「知道了」；中：登录或取职位失败，底栏不出现、首页停在「加载中」；右：hideModal 的请求出错时 toast 带英文引号的 message。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-03","hash":"#s=tabs","selector":".board:not([hidden])","width":1440,
-  "title":"Tab 壳 · 按职位的自定义底栏","sub":"管理员五项；其他职位无「互联」；切 Tab 即卸载重挂",
-  "caption":"左：管理员，首页 · 互联 · 客户 · 数据 · 管理；中：区域经理 / 店长 / 店员四项；右：切到「管理」，白底自绘顶栏，底栏选中项变青色。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-04","hash":"#s=version","selector":".board:not([hidden])","width":1440,
-  "title":"版本切换流程","sub":"白名单企业管理员；确认 →「切换中...」2 秒 → reLaunch 回到首页 Tab",
-  "caption":"左：管理 Tab 原生确认框「确定要进行版本切换吗?」；中：showLoading「切换中...」固定 2 秒；右：reLaunch 不带 key 回到首页 Tab，之后才写 manager-version。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-05","hash":"#s=attach","selector":".board:not([hidden])","width":1440,
-  "title":"添加附件 · 图片 / 链接 / 小程序","sub":"附件类型三个小按钮切字段组；确认后 eventChannel 回传 addItem",
-  "caption":"左：图片附件（默认），封面上传位 + 发送欢迎语开关；中：链接附件，链接 / 标题 / 摘要 / 有效期(分) 必填，有效期默认 15；右：小程序附件，按顺序校验并 toast「小程序标题不能为空」。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-06","hash":"#s=template","selector":".board:not([hidden])","width":1440,
-  "title":"模板 · 选择与管理（两页）","sub":"template-list 自绘青色顶栏 + 平台模板宫格；template-manage-list 原生青色导航 + 分组列表",
-  "caption":"左：模板选择「创建团队」，平台模板分组三列宫格（「管理团队」组重复）；中：模板管理，「添加模板」卡 + 按分类分组的模板行；右：平台模板为空时 Empty「暂无数据」。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-07","hash":"#s=misc","selector":".board:not([hidden])","width":1440,
-  "title":"成功页与二级菜单","sub":"成功页 type=pay；二级菜单由调用方经 eventChannel 下发",
-  "caption":"左：支付完成，返回商城 / 查看订单两个主色按钮；中：二级菜单「团队类型管理」，每行标题 +「描述：…」；右：「计划分组管理」，叶子项没有 url，点击无反应。示意数据，不是运行截图。"},
- {"src":"docs/design/_mockups/00-app/index.html","slug":"ui-app-08","hash":"#s=desk","selector":".board:not([hidden])","width":1440,
-  "title":"批量下载桌台码与选择海报模版（A17 待定）","sub":"唯一入口在铺位列表 / 铺位编辑",
-  "caption":"左：批量下载桌台码，不等接口直接提示已发送；中：选择海报模版，预览 + 底部「选择样式」横滑 + 通栏「保存」；右：自定义背景后的编辑态与「请输入名称」弹窗。示意数据，不是运行截图。"}
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-01",
+  "hash": "#s=launch",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "启动 · 正在进入、Tab 壳首帧与非企业微信",
+  "sub": "pages[0] 就是 Tab 壳（自定义导航）；登录后按职位出底栏",
+  "caption": "从左到右：登录与取职位期间居中转圈「正在进入…」；完成后按职位出底栏、首页 Tab 先显示骨架；数据到达后的首页；普通微信打开时空态「请在企业微信中打开飞冰互联」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-02",
+  "hash": "#s=auth",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "请求失败时用户看到什么",
+  "sub": "长消息 showModal「提示 / 知道了」，短消息 toast；登录失败有错误空态与重试",
+  "caption": "左：接口错误文案超过 14 字（或 1023 企业未安装）弹 showModal，标题「提示」、单按钮「知道了」；中：登录或取职位失败，Tab 壳显示「登录失败，请检查网络后重试」+「重新加载」；右：短文案改为无图标 toast。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-03",
+  "hash": "#s=tabs",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "Tab 壳 · 按职位的底栏",
+  "sub": "管理员五项；其他职位无「互联」；切 Tab 即卸载重挂",
+  "caption": "左：管理员，首页 · 互联 · 客户 · 数据 · 管理；中：区域经理 / 店长 / 店员四项；右：切到「管理」，白底自绘顶栏，底栏选中项变青色。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-04",
+  "hash": "#s=version",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "旧版，不实现 · 版本切换流程",
+  "sub": "原白名单企业管理员的新旧切换；重构只保留新版管理宫格（A19）",
+  "caption": "左：管理 Tab 原生确认框「确定要进行版本切换吗?」；中：showLoading「切换中...」固定 2 秒；右：reLaunch 回到首页 Tab。业主已定不做版本切换，本组仅作需求存档。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-05",
+  "hash": "#s=attach",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "添加附件 · 图片 / 链接 / 小程序",
+  "sub": "附件类型三个小按钮切字段组；确认后经 eventChannel 回传",
+  "caption": "左：图片附件（默认），整宽封面上传框 + 发送欢迎语开关；中：链接附件，链接 / 标题 / 摘要 / 有效期(分) 必填，有效期默认 15；右：小程序附件校验，缺项就地标红写原因，并 toast 第一条「小程序标题不能为空」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-06",
+  "hash": "#s=template",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "模板 · 选择与管理（合并为一页）",
+  "sub": "template?mode=pick 平台模板宫格；mode=manage 企业模板分组列表；原生青色导航",
+  "caption": "左：模板选择「创建团队」，平台模板分组三列宫格（已去掉原重复分组）；中：模板管理，「添加模板」卡 + 按分类分组的模板行；右：没有平台模板的类型显示空态「暂无可用模板」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-07",
+  "hash": "#s=misc",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "成功页与二级菜单",
+  "sub": "成功页「支付结果」；二级菜单由打开方经 init 事件下发",
+  "caption": "左：支付完成，返回商城 / 查看订单；中：二级菜单有数据时，每行标题 +「描述：…」，可点的行才有箭头；右：直接打开没有数据时空态「暂无菜单」（当前源码没有页面打开二级菜单）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/00-app/index.html",
+  "slug": "ui-app-08",
+  "hash": "#s=desk",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "旧版，不实现 · 批量下载桌台码与选择海报模版（A17）",
+  "sub": "A17 已定不做，由门店号节点的列表承接",
+  "caption": "左：批量下载桌台码，不等接口直接提示已发送；中：选择海报模版，预览 + 底部「选择样式」横滑 + 通栏「保存」；右：自定义背景后的编辑态与「请输入名称」弹窗。本组仅作需求存档。示意数据，不是运行截图。"
+ }
 ]

@@ -1,10 +1,82 @@
 [
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-01", "hash": "#s=staff", "selector": ".board:not([hidden])", "width": 1440, "title": "选择员工 · 人员执行与门店执行", "sub": "compon/staff-select；青底白字导航；底部取消 / 保存", "caption": "左：人员执行方式，四个口径行显示「共 N 人」或灰色「请选择」，最终执行人员最多 5 人加「查看更多」；中：点任务执行方式弹 ActionSheet，切换直接清空已选，不提示；右：门店执行方式，未选门店时最终执行门店为空状态「暂无数据」。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-02", "hash": "#s=staff2", "selector": ".board:not([hidden])", "width": 1440, "title": "选择员工 · 查看更多、删除确认与门店派发版", "sub": "AtDrawer 整屏抽屉；showModal 删除确认；compon/staff-select-list", "caption": "左：「查看更多」打开整屏抽屉，逐行红色减号，底部「关闭」；中：点头像弹无标题确认「确定要删除员工周宁吗？」；右：门店派发版，是否企业内派发选「否」时出现报名配置（门店大小、价格方式、价格）。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-03", "hash": "#s=tag", "selector": ".board:not([hidden])", "width": 1440, "title": "选择标签 · 树形逐层开页与平铺", "sub": "taro-base tag-select；compon/tag/tag-select-list", "caption": "左：tag-select 第一层，灰底搜索框和筛选图标，行有勾选圈与箭头，底部灰条显示已选和「确定 · N」；中：点行再开一层同页，标题换成上级名称；右：tag-select-list 自绘浅灰顶栏，「完成」按钮压在胶囊上，已选区加按分类分组的标签块。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-04", "hash": "#s=type", "selector": ".board:not([hidden])", "width": 1440, "title": "类型列表 · 管理与选择类型", "sub": "compon/list/template-list；taro-base select-type-list", "caption": "左：template-list 白底导航「门店类型列表」，有「新增分类」卡、分组行列表，底部「取消 / 新增类型」；中：select-type-list 青底导航「选择类型」，三列宫格，系统分组的格子右上角标「系统」；右：点未开放类型 toast「该类型待开放」。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-05", "hash": "#s=typeform", "selector": ".board:not([hidden])", "width": 1440, "title": "类型预览与添加类型", "sub": "compon/add/template-preview；compon/add/template-tool；控件库只开放文本与图片", "caption": "左：template-preview 自绘青色顶栏，没有标题，右上「...」可删除；类型 / 规则两个页签，底部「取消 / 编辑」；中：template-tool「添加类型」，有基本信息卡、逐个控件卡和虚线「新增控件」；右：控件库底部弹层，共 19 格。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-06", "hash": "#s=catalog", "selector": ".board:not([hidden])", "width": 1440, "title": "分类列表与所有动态", "sub": "compon/list/catalog-list；taro-base Trends", "caption": "左：分类列表白底导航，说明「左滑回收」，左滑露出红色「回收」；中：AtModal「添加分类」带输入框，接口失败也会 toast 成功；右：所有动态按年、月、日分组，日期列显示「今天」或周几，任何条目点开都进计划详情。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-07", "hash": "#s=kit1", "selector": ".board:not([hidden])", "width": 1440, "title": "重构后 · 组件板 · 列表、卡片、按钮与状态", "sub": "list-item · list · kv · check-list · fb-card · tag · button · bottom-btn-group · search-filter · empty · paged-list", "caption": "重构后的目标样式，不是现状：按设计令牌绘制的基础组件，主色 #13c2c2，底部按钮栏 #4ed1d1，列表行高 50，卡片圆角 12。示意数据，不是运行截图。"},
- {"src": "docs/design/_mockups/60-common/index.html", "slug": "ui-comp-08", "hash": "#s=kit2", "selector": ".board:not([hidden])", "width": 1440, "title": "重构后 · 组件板 · 弹层、上传、选择与图表", "sub": "action-sheet · modal · toast · bottom-popup · image-upload · grid-checked · stage · chart-options · ec-chart · rank · info-page", "caption": "重构后的目标样式，不是现状：弹层统一用 mask 加底部弹层，上传的三种形态共用一个组件，图表五色取自原 lineStyle。示意数据，不是运行截图。"}
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-01",
+  "hash": "#s=staff",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择员工 · 人员执行与门店执行",
+  "sub": "compon/staff-picker?variant=exec；青底白字导航；底部取消 / 保存",
+  "caption": "左：人员执行方式，按调用方 range 显示通讯录、战区标签、分组标签、全部人员四行，有值显示「共 N 人 / 共 N 个标签」，最终执行人员标题右侧「预计 N 人」，最多 5 人加「查看更多」；中：点任务执行方式弹 ActionSheet，已有选择时切换先确认「切换后将清空已选」；右：门店执行方式，未选门店时最终执行门店为空状态「暂未选择执行门店」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-02",
+  "hash": "#s=staff2",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择员工 · 查看更多、删除确认与门店派发版",
+  "sub": "整屏抽屉；showModal 删除确认；compon/staff-picker?variant=dispatch",
+  "caption": "左：「查看更多」打开盖住整页的抽屉，逐行红色减号，底部通栏「关闭」；中：点头像弹无标题确认「确定要删除员工周宁吗？」；右：门店派发版，是否企业内派发选「否」时出现报名配置（门店大小、价格方式、价格），选「是」改为人员执行配置。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-03",
+  "hash": "#s=tag",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择标签 · 树形页内下钻与平铺",
+  "sub": "compon/tag-picker?mode=tree / mode=flat",
+  "caption": "左：树形第一层，灰底搜索框和排序按钮，行有勾选圈、浅青标签图标与箭头，底部灰条显示已选和「确定 · N」；中：点战区行在同一页下钻，出现面包屑「全部 › 华东战区」，已选跨层保留；右：平铺模式，「已选」卡加按分类分组的标签块，底部「完成 · N」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-04",
+  "hash": "#s=type",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "类型列表 · 管理与选择类型",
+  "sub": "compon/type-list?mode=manage / mode=pick",
+  "caption": "左：管理模式白底导航「门店类型列表」，有「新增分类」卡、预置分组在前的行列表，底部「取消 / 新增类型」；中：选择模式青底导航（标题取调用方 headTitle），三列宫格，系统分组的格子右上角标「系统」；右：点置灰的类型 toast「该类型待开放」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-05",
+  "hash": "#s=typeform",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "类型详情与添加类型",
+  "sub": "compon/type-form?mode=view / mode=edit；控件库只开放文本与图片",
+  "caption": "左：类型详情青底导航，头部图标、名称、「已启用」，自建类型右侧「···」可删除（先确认）；类型 / 规则两个页签，底部「取消 / 编辑」；中：「添加类型」，有基本信息卡、逐个控件卡和虚线「新增控件」，底部「取消 / 创建」；右：控件库弹层，共 20 格，只有文本、图片可用。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-06",
+  "hash": "#s=catalog",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "分类列表与所有动态",
+  "sub": "compon/catalog-list；compon/trends-list",
+  "caption": "左：分类列表白底导航，说明「左滑回收」，预置分类标「预置」只读，自建分类左滑露出红色「回收」；中：系统输入弹窗「添加分类」，接口成功才提示「新增成功」；右：所有动态按年、月、日分组，日期列显示「今天」或周几，只有计划 / 任务条目带箭头可点。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-07",
+  "hash": "#s=kit1",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "重构后 · 组件板 · 列表、卡片、按钮与状态",
+  "sub": "list-item · list · kv · check-list · fb-card · tag · button · bottom-btn-group · search-filter · empty · paged-list",
+  "caption": "重构后的目标样式，不是现状：按设计令牌绘制的基础组件，主色 #13c2c2，底部按钮栏 #4ed1d1，列表行高 50，卡片圆角 12。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/60-common/index.html",
+  "slug": "ui-comp-08",
+  "hash": "#s=kit2",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "重构后 · 组件板 · 弹层、上传、选择与图表",
+  "sub": "action-sheet · modal · toast · bottom-popup · image-upload · grid-checked · stage · chart-options · ec-chart · rank · info-page",
+  "caption": "重构后的目标样式，不是现状：弹层统一用 mask 加底部弹层，上传的三种形态共用一个组件，图表五色取自原 lineStyle。示意数据，不是运行截图。"
+ }
 ]

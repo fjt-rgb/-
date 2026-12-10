@@ -2,996 +2,521 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>互联 Tab · 高保真原型（照源码还原当前界面）</title>
 <link rel="stylesheet" href="../_kit/mp.css">
+<link rel="stylesheet" href="../_kit/real.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-plan-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-investment-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-report-edit-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-report-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-market-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-partners-school-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-apply-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-data-radar-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-member-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-introduce-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-edit-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-detail-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-space-form-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-page-tabBar-index.css">
 <style>
 /* ===== 通用：照 taro-ui / taro-base 组件还原 ===== */
-.tabbar a.on{color:#13c2c2}
-.head-none{background:#fff;color:#fff}           /* 互联 Tab：自定义头，状态栏前景被设成白色 */
-.head-gray{background:#f7f7f7;color:#000}
-.phone{background:#f5f6f7}
-.ph-gray999 .body{background:#999}
+.tabbar a.on:where(:not(.rpage *)){color:#13c2c2}
+.head-none:where(:not(.rpage *)){background:#fff;color:#fff}           /* 互联 Tab：自定义头，状态栏前景被设成白色 */
+.head-gray:where(:not(.rpage *)){background:#f7f7f7;color:#000}
+.phone:where(:not(.rpage *)){background:#f5f6f7}
+.ph-gray999 .body:where(:not(.rpage *)){background:#999}
 /* taro-ui AtTabs（默认样式） */
-.atabs{display:flex;background:#fff}
-.atabs>span{flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333;position:relative}
-.atabs>span.on{color:#13c2c2;font-weight:700}
-.atabs>span.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
+.atabs:where(:not(.rpage *)){display:flex;background:#fff}
+.atabs>span:where(:not(.rpage *)){flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333;position:relative}
+.atabs>span.on:where(:not(.rpage *)){color:#13c2c2;font-weight:700}
+.atabs>span.on:where(:not(.rpage *)):after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
 /* 页面自定义的左对齐粗体 Tab（互联 Tab 头、类型 Tab） */
-.ptabs{display:flex;background:#fff}
-.ptabs>span{flex:none;padding:16px 7.5px;font-size:13px;line-height:13px;font-weight:700;color:#747474;position:relative}
-.ptabs>span:first-child{padding-left:0}
-.ptabs>span.on{color:#333}
-.ptabs>span.on:after{content:"";position:absolute;bottom:8px;left:calc(50% - 12.5px);width:25px;height:3px;border-radius:2px;background:#13c2c2}
-.ptabs>span:first-child.on:after{left:calc(50% - 16px)}
-.ptabs.eq>span{flex:1;text-align:center;padding:16px 7.5px}
-.ptabs.eq>span:first-child.on:after{left:calc(50% - 12.5px)}
+.ptabs:where(:not(.rpage *)){display:flex;background:#fff}
+.ptabs>span:where(:not(.rpage *)){flex:none;padding:16px 7.5px;font-size:13px;line-height:13px;font-weight:700;color:#747474;position:relative}
+.ptabs>span:first-child:where(:not(.rpage *)){padding-left:0}
+.ptabs>span.on:where(:not(.rpage *)){color:#333}
+.ptabs>span.on:where(:not(.rpage *)):after{content:"";position:absolute;bottom:8px;left:calc(50% - 12.5px);width:25px;height:3px;border-radius:2px;background:#13c2c2}
+.ptabs>span:first-child.on:where(:not(.rpage *)):after{left:calc(50% - 16px)}
+.ptabs.eq>span:where(:not(.rpage *)){flex:1;text-align:center;padding:16px 7.5px}
+.ptabs.eq>span:first-child.on:where(:not(.rpage *)):after{left:calc(50% - 12.5px)}
 /* taro-ui AtList */
-.al{display:flex;align-items:center;background:#fff;padding:12px 16px;font-size:16px;color:#333;position:relative;line-height:1.5}
-.al+.al:before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
-.al .th{width:24px;height:24px;margin-right:14px;color:#888;display:grid;place-items:center;flex:none}
-.al .th svg{width:22px;height:22px}
-.al .tt{flex:1;min-width:0}
-.al .ex{margin-left:auto;color:#999;font-size:14px;white-space:nowrap}
-.al .ar{width:8px;height:8px;border-top:1.5px solid #c7c7cc;border-right:1.5px solid #c7c7cc;transform:rotate(45deg);margin-left:10px;flex:none}
-.al .note{font-size:14px;color:#999;margin-top:2px;display:flex;align-items:center;gap:6px}
+.al:where(:not(.rpage *)){display:flex;align-items:center;background:#fff;padding:12px 16px;font-size:16px;color:#333;position:relative;line-height:1.5}
+.al+.al:where(:not(.rpage *)):before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
+.al .th:where(:not(.rpage *)){width:24px;height:24px;margin-right:14px;color:#888;display:grid;place-items:center;flex:none}
+.al .th svg:where(:not(.rpage *)){width:22px;height:22px}
+.al .tt:where(:not(.rpage *)){flex:1;min-width:0}
+.al .ex:where(:not(.rpage *)){margin-left:auto;color:#999;font-size:14px;white-space:nowrap}
+.al .ar:where(:not(.rpage *)){width:8px;height:8px;border-top:1.5px solid #c7c7cc;border-right:1.5px solid #c7c7cc;transform:rotate(45deg);margin-left:10px;flex:none}
+.al .note:where(:not(.rpage *)){font-size:14px;color:#999;margin-top:2px;display:flex;align-items:center;gap:6px}
 /* taro-base Card */
-.tcard{margin-top:10px;padding:0 12px;background:#fff;border-radius:4px;box-shadow:0 0 1px 1px #ededed}
-.tcard .al{padding:16px 0;background:#fff}
+.tcard:where(:not(.rpage *)){margin-top:10px;padding:0 12px;background:#fff;border-radius:4px;box-shadow:0 0 1px 1px #ededed}
+.tcard .al:where(:not(.rpage *)){padding:16px 0;background:#fff}
 /* taro-ui AtInput */
-.ain{display:flex;align-items:center;background:#fff;padding:12px 0;font-size:14px;color:#333;border-bottom:.5px solid #e5e5e5}
-.ain .ti{width:86px;flex:none}
-.ain .ti.rq:before{content:"*";color:#ff4949;margin-right:3px}
-.ain .v{flex:1;color:#333}
-.ain .ph{flex:1;color:#ccc}
+.ain:where(:not(.rpage *)){display:flex;align-items:center;background:#fff;padding:12px 0;font-size:14px;color:#333;border-bottom:.5px solid #e5e5e5}
+.ain .ti:where(:not(.rpage *)){width:86px;flex:none}
+.ain .ti.rq:where(:not(.rpage *)):before{content:"*";color:#ff4949;margin-right:3px}
+.ain .v:where(:not(.rpage *)){flex:1;color:#333}
+.ain .ph:where(:not(.rpage *)){flex:1;color:#ccc}
 /* taro-ui AtButton */
-.abtn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:4px;background:#13c2c2;color:#fff;font-size:16px;flex:none}
-.abtn.dis{opacity:.3}
-.abtn.fix{border-radius:4px;margin:0}
+.abtn:where(:not(.rpage *)){display:flex;align-items:center;justify-content:center;height:46px;border-radius:4px;background:#13c2c2;color:#fff;font-size:16px;flex:none}
+.abtn.dis:where(:not(.rpage *)){opacity:.3}
+.abtn.fix:where(:not(.rpage *)){border-radius:4px;margin:0}
 /* taro-base SubmitButton / 页面 bottomButton：底部通栏平按钮 */
-.subbar{display:flex;flex:none}
-.phone>.subbar>span{padding-bottom:30px}
-.botbtn .abtn{height:66px;padding-bottom:20px;border-radius:4px 4px 0 0}
-.subbar>span{flex:1;padding:12px 0;text-align:center;color:#fff;background:#13c2c2;font-size:14px}
-.subbar>span.c{background:#343545}
+.subbar:where(:not(.rpage *)){display:flex;flex:none}
+.phone>.subbar>span:where(:not(.rpage *)){padding-bottom:30px}
+.botbtn .abtn:where(:not(.rpage *)){height:66px;padding-bottom:20px;border-radius:4px 4px 0 0}
+.subbar>span:where(:not(.rpage *)){flex:1;padding:12px 0;text-align:center;color:#fff;background:#13c2c2;font-size:14px}
+.subbar>span.c:where(:not(.rpage *)){background:#343545}
 /* taro-ui AtFloatLayout */
-.fl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;min-height:200px}
-.fl .fh{display:flex;align-items:center;justify-content:space-between;background:#f7f7f7;padding:12px 16px;font-size:16px;color:#333}
-.fl .fh .x{color:#999;font-size:18px}
+.fl:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;min-height:200px}
+.fl .fh:where(:not(.rpage *)){display:flex;align-items:center;justify-content:space-between;background:#f7f7f7;padding:12px 16px;font-size:16px;color:#333}
+.fl .fh .x:where(:not(.rpage *)){color:#999;font-size:18px}
 /* taro-ui AtActionSheet */
-.ash{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:4px 4px 0 0}
-.ash>span{display:flex;align-items:center;justify-content:center;gap:4px;height:50px;font-size:14px;color:#333;border-bottom:.5px solid #eee}
-.ash>span.cc{border-top:6px solid #f7f7f7;border-bottom:none;height:56px}
+.ash:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:4px 4px 0 0}
+.ash>span:where(:not(.rpage *)){display:flex;align-items:center;justify-content:center;gap:4px;height:50px;font-size:14px;color:#333;border-bottom:.5px solid #eee}
+.ash>span.cc:where(:not(.rpage *)){border-top:6px solid #f7f7f7;border-bottom:none;height:56px}
 /* taro-ui AtTag */
-.atag{display:inline-flex;align-items:center;height:30px;padding:0 20px;border-radius:4px;font-size:14px;background:#f7f7f7;color:#333;border:1px solid #f7f7f7}
-.atag.on{background:#fff;color:#13c2c2;border-color:#13c2c2}
-.atag.s{height:20px;padding:0 8px;font-size:10px}
-.atag.ci{border-radius:15px}
+.atag:where(:not(.rpage *)){display:inline-flex;align-items:center;height:30px;padding:0 20px;border-radius:4px;font-size:14px;background:#f7f7f7;color:#333;border:1px solid #f7f7f7}
+.atag.on:where(:not(.rpage *)){background:#fff;color:#13c2c2;border-color:#13c2c2}
+.atag.s:where(:not(.rpage *)){height:20px;padding:0 8px;font-size:10px}
+.atag.ci:where(:not(.rpage *)){border-radius:15px}
 /* taro-ui AtSteps */
-.asteps{display:flex;padding:14px 0}
-.asteps .s{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:14px;color:#333}
-.asteps .s:before{content:"";position:absolute;top:14px;left:0;right:50%;height:1px;background:#e5e5e5;margin-right:20px}
-.asteps .s:after{content:"";position:absolute;top:14px;left:50%;right:0;height:1px;background:#e5e5e5;margin-left:20px}
-.asteps .s:first-child:before,.asteps .s:last-child:after{display:none}
-.asteps .c{width:28px;height:28px;border-radius:50%;background:#e5e5e5;color:#fff;display:grid;place-items:center;font-size:14px;z-index:1}
-.asteps .s.cur .c{background:#13c2c2}
-.asteps .s.ok .c{background:#fff;color:#13c2c2;box-shadow:inset 0 0 0 1.5px #13c2c2;font-size:15px}
-.asteps .s.err .c{background:#fff;color:#ff4949;box-shadow:inset 0 0 0 1.5px #ff4949;font-size:15px}
+.asteps:where(:not(.rpage *)){display:flex;padding:14px 0}
+.asteps .s:where(:not(.rpage *)){flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:14px;color:#333}
+.asteps .s:where(:not(.rpage *)):before{content:"";position:absolute;top:14px;left:0;right:50%;height:1px;background:#e5e5e5;margin-right:20px}
+.asteps .s:where(:not(.rpage *)):after{content:"";position:absolute;top:14px;left:50%;right:0;height:1px;background:#e5e5e5;margin-left:20px}
+.asteps .s:first-child:where(:not(.rpage *)):before,.asteps .s:last-child:where(:not(.rpage *)):after{display:none}
+.asteps .c:where(:not(.rpage *)){width:28px;height:28px;border-radius:50%;background:#e5e5e5;color:#fff;display:grid;place-items:center;font-size:14px;z-index:1}
+.asteps .s.cur .c:where(:not(.rpage *)){background:#13c2c2}
+.asteps .s.ok .c:where(:not(.rpage *)){background:#fff;color:#13c2c2;box-shadow:inset 0 0 0 1.5px #13c2c2;font-size:15px}
+.asteps .s.err .c:where(:not(.rpage *)){background:#fff;color:#ff4949;box-shadow:inset 0 0 0 1.5px #ff4949;font-size:15px}
 /* taro-base Empty */
-.tempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:150px 0 0;font-size:12px;color:#747474}
-.tempty i.pic{display:block;width:112px;height:84px;border-radius:8px;background:linear-gradient(180deg,#eef3f5,#f9fbfc);border:1px dashed #cfdbe0}
-.tempty.lo{padding-top:60px}
+.tempty:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;gap:6px;padding:150px 0 0;font-size:12px;color:#747474}
+.tempty i.pic:where(:not(.rpage *)){display:block;width:112px;height:84px;border-radius:8px;background:linear-gradient(180deg,#eef3f5,#f9fbfc);border:1px dashed #cfdbe0}
+.tempty.lo:where(:not(.rpage *)){padding-top:60px}
 /* 微信 showModal / showToast */
-.modal .mb a+a.wx{color:#576b95}
-.toast.ok{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px;padding:18px}
-.toast.ok:before{content:"✓";font-size:30px;line-height:1}
+.modal .mb a+a.wx:where(:not(.rpage *)){color:#576b95}
+.toast.ok:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px;padding:18px}
+.toast.ok:where(:not(.rpage *)):before{content:"✓";font-size:30px;line-height:1}
 
 /* ===== 互联 Tab ===== */
-.sp-head{background:#fff;padding:0 20px;box-shadow:0 1px 6px rgba(0,0,0,.1);position:relative;z-index:2}
-.sp-head .capsule{top:6px;color:#000}
-.sp-top{padding:10px 12px 8px}
-.start{height:300px;padding:12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.start-t{height:65%;display:flex;justify-content:space-between}
-.start-l{width:49%;background:#f1f1f1;display:flex;align-items:center;justify-content:center}
-.start-l .cm{height:60%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.start-r{width:49%;display:flex;flex-direction:column;justify-content:space-between}
-.tp{background:#f1f1f1;padding:12px;display:flex;align-items:center;justify-content:space-between}
-.start-r .tp{height:49%}
-.start-b{height:32%;display:flex;justify-content:space-between}
-.start-b .tp{width:49%}
-.tp .tl{height:35px;display:flex;flex-direction:column;justify-content:space-between}
-.s-t{font-size:14px;font-weight:600;color:#333}
-.s-d{font-size:11px;color:#999}
-.ill{width:35px;height:35px;border-radius:8px;flex:none}
-.ill.big{width:50px;height:50px;border-radius:12px}
-.ill.a{background:linear-gradient(135deg,#ffd27a,#ff9f43)}.ill.b{background:linear-gradient(135deg,#9fd3ff,#4a90e2)}.ill.c{background:linear-gradient(135deg,#a7ead8,#2fb59a)}
-.ill.d{background:linear-gradient(135deg,#3a3a3a,#111)}.ill.e{background:linear-gradient(135deg,#ffb3b3,#ff5f6d)}
-.main-tab{margin-top:10px}
-.main-tab .ptabs{padding:0 6px}
+.sp-head:where(:not(.rpage *)){background:#fff;padding:0 20px;box-shadow:0 1px 6px rgba(0,0,0,.1);position:relative;z-index:2}
+.sp-head .capsule:where(:not(.rpage *)){top:6px;color:#000}
+.sp-top:where(:not(.rpage *)){padding:10px 12px 8px}
+.start:where(:not(.rpage *)){height:300px;padding:12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.start-t:where(:not(.rpage *)){height:65%;display:flex;justify-content:space-between}
+.start-l:where(:not(.rpage *)){width:49%;background:#f1f1f1;display:flex;align-items:center;justify-content:center}
+.start-l .cm:where(:not(.rpage *)){height:60%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.start-r:where(:not(.rpage *)){width:49%;display:flex;flex-direction:column;justify-content:space-between}
+.tp:where(:not(.rpage *)){background:#f1f1f1;padding:12px;display:flex;align-items:center;justify-content:space-between}
+.start-r .tp:where(:not(.rpage *)){height:49%}
+.start-b:where(:not(.rpage *)){height:32%;display:flex;justify-content:space-between}
+.start-b .tp:where(:not(.rpage *)){width:49%}
+.tp .tl:where(:not(.rpage *)){height:35px;display:flex;flex-direction:column;justify-content:space-between}
+.s-t:where(:not(.rpage *)){font-size:14px;font-weight:600;color:#333}
+.s-d:where(:not(.rpage *)){font-size:11px;color:#999}
+.ill:where(:not(.rpage *)){width:35px;height:35px;border-radius:8px;flex:none}
+.ill.big:where(:not(.rpage *)){width:50px;height:50px;border-radius:12px}
+.ill.a:where(:not(.rpage *)){background:linear-gradient(135deg,#ffd27a,#ff9f43)}.ill.b:where(:not(.rpage *)){background:linear-gradient(135deg,#9fd3ff,#4a90e2)}.ill.c:where(:not(.rpage *)){background:linear-gradient(135deg,#a7ead8,#2fb59a)}
+.ill.d:where(:not(.rpage *)){background:linear-gradient(135deg,#3a3a3a,#111)}.ill.e:where(:not(.rpage *)){background:linear-gradient(135deg,#ffb3b3,#ff5f6d)}
+.main-tab:where(:not(.rpage *)){margin-top:10px}
+.main-tab .ptabs:where(:not(.rpage *)){padding:0 6px}
 /* 联盟卡（Alliance） */
-.alli{background:#fff;padding:12px;margin-top:10px}
-.alli .ban{height:125px;background:linear-gradient(135deg,#cfeff0,#e9f6ff 60%,#fdf2e4);display:grid;place-items:center;color:#7aa9ad;font-size:12px}
-.alli .nm{font-size:14px;font-weight:600;margin-top:10px;color:#333}
-.alli .rq{font-size:11px;color:#999;margin-top:10px}
-.alli .bt{margin-top:10px;height:50px;display:flex}
-.alli .lf{width:70%;padding-right:12px;border-right:1px solid #4ed1d1;display:flex;flex-direction:column;justify-content:space-between}
-.alli .tm{font-size:11px;color:#999;display:flex;align-items:center;gap:3px;white-space:nowrap}
-.alli .tm .clk{width:13px;height:13px;border:1.3px solid #999;border-radius:50%;flex:none}
-.alli .tgs{display:flex;gap:6px}
-.alli .tgs>span{font-size:11px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
-.alli .rt{width:30%;padding:0 10px;display:flex;align-items:center;justify-content:space-between}
-.alli .rt .n{height:35px;display:flex;flex-direction:column;justify-content:space-between}
-.alli .rt .n span{font-size:11px;color:#999}
-.alli .rt .n b{font-size:14px;color:red}
-.alli .ring{width:35px;height:35px;border-radius:50%;border:4px solid #e7f9f9;border-top-color:#13c2c2;border-right-color:#13c2c2;flex:none}
+.alli:where(:not(.rpage *)){background:#fff;padding:12px;margin-top:10px}
+.alli .ban:where(:not(.rpage *)){height:125px;background:linear-gradient(135deg,#cfeff0,#e9f6ff 60%,#fdf2e4);display:grid;place-items:center;color:#7aa9ad;font-size:12px}
+.alli .nm:where(:not(.rpage *)){font-size:14px;font-weight:600;margin-top:10px;color:#333}
+.alli .rq:where(:not(.rpage *)){font-size:11px;color:#999;margin-top:10px}
+.alli .bt:where(:not(.rpage *)){margin-top:10px;height:50px;display:flex}
+.alli .lf:where(:not(.rpage *)){width:70%;padding-right:12px;border-right:1px solid #4ed1d1;display:flex;flex-direction:column;justify-content:space-between}
+.alli .tm:where(:not(.rpage *)){font-size:11px;color:#999;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.alli .tm .clk:where(:not(.rpage *)){width:13px;height:13px;border:1.3px solid #999;border-radius:50%;flex:none}
+.alli .tgs:where(:not(.rpage *)){display:flex;gap:6px}
+.alli .tgs>span:where(:not(.rpage *)){font-size:11px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.alli .rt:where(:not(.rpage *)){width:30%;padding:0 10px;display:flex;align-items:center;justify-content:space-between}
+.alli .rt .n:where(:not(.rpage *)){height:35px;display:flex;flex-direction:column;justify-content:space-between}
+.alli .rt .n span:where(:not(.rpage *)){font-size:11px;color:#999}
+.alli .rt .n b:where(:not(.rpage *)){font-size:14px;color:red}
+.alli .ring:where(:not(.rpage *)){width:35px;height:35px;border-radius:50%;border:4px solid #e7f9f9;border-top-color:#13c2c2;border-right-color:#13c2c2;flex:none}
 /* 联盟子页 AtTab（taro-base） */
-.cardItem{background:#fff;height:60px;display:flex;align-items:center;border-radius:4px;box-shadow:0 0 1px 1px #ededed;padding:0 12px}
-.segtab{flex:1;display:flex;background:#efefef;padding:3px;border-radius:6px}
-.segtab>span{flex:1;height:30px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#000;background:#eeeff1;border-radius:4px}
-.segtab>span.on{background:#fff;font-weight:600}
+.cardItem:where(:not(.rpage *)){background:#fff;height:60px;display:flex;align-items:center;border-radius:4px;box-shadow:0 0 1px 1px #ededed;padding:0 12px}
+.segtab:where(:not(.rpage *)){flex:1;display:flex;background:#efefef;padding:3px;border-radius:6px}
+.segtab>span:where(:not(.rpage *)){flex:1;height:30px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#000;background:#eeeff1;border-radius:4px}
+.segtab>span.on:where(:not(.rpage *)){background:#fff;font-weight:600}
 /* 企业主页 */
-.corp-tab{margin:13px 0}
-.co-card{background:#fff;border-radius:4px;box-shadow:0 0 1px 1px #ededed;padding:15px;font-size:14px}
-.co-card .h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
-.co-card .h b{font-size:17px;display:flex;align-items:center}
-.co-card .h b:before{content:"";width:3px;height:14px;background:#000;margin-right:8px;border-radius:1px}
-.co-card .h span{color:#666;display:flex;align-items:center;gap:2px}
-.co-row{display:flex;margin:10px 0;color:#333}
-.co-row .l{width:60px;color:#999;margin-right:15px;flex:none}
-.co-row .v{flex:1;display:flex;align-items:center;flex-wrap:wrap}
-.co-row .cp{display:flex;align-items:center}
-.co-row .cp:before{content:"|";margin:0 9px;color:#999}
-.co-list{flex:1;display:flex;flex-direction:column}
-.co-list div{background:#f7f7f7;border-radius:5px;margin-bottom:5px;padding:10px;line-height:1.6}
-.co-list .em{display:flex;align-items:center}
+.corp-tab:where(:not(.rpage *)){margin:13px 0}
+.co-card:where(:not(.rpage *)){background:#fff;border-radius:4px;box-shadow:0 0 1px 1px #ededed;padding:15px;font-size:14px}
+.co-card .h:where(:not(.rpage *)){display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.co-card .h b:where(:not(.rpage *)){font-size:17px;display:flex;align-items:center}
+.co-card .h b:where(:not(.rpage *)):before{content:"";width:3px;height:14px;background:#000;margin-right:8px;border-radius:1px}
+.co-card .h span:where(:not(.rpage *)){color:#666;display:flex;align-items:center;gap:2px}
+.co-row:where(:not(.rpage *)){display:flex;margin:10px 0;color:#333}
+.co-row .l:where(:not(.rpage *)){width:60px;color:#999;margin-right:15px;flex:none}
+.co-row .v:where(:not(.rpage *)){flex:1;display:flex;align-items:center;flex-wrap:wrap}
+.co-row .cp:where(:not(.rpage *)){display:flex;align-items:center}
+.co-row .cp:where(:not(.rpage *)):before{content:"|";margin:0 9px;color:#999}
+.co-list:where(:not(.rpage *)){flex:1;display:flex;flex-direction:column}
+.co-list div:where(:not(.rpage *)){background:#f7f7f7;border-radius:5px;margin-bottom:5px;padding:10px;line-height:1.6}
+.co-list .em:where(:not(.rpage *)){display:flex;align-items:center}
 
 /* ===== 添加联盟（union-add，自定义头） ===== */
-.ua-title{padding:12px;background:#fff;font-weight:700;margin:12px 12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
-.ua-card{margin:0 12px;padding:0 12px;background:#fff;font-size:14px}
-.ua-in{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0}
-.ua-in .t{width:30%;margin-right:12px}
-.ua-in .t em,.rqs{color:red;font-style:normal}
-.ua-in .v{flex:1;text-align:right;color:#333}
-.ua-in .ph{flex:1;text-align:right;color:#808080}
-.ua-ta{height:185px;padding:12px 0;color:#ccc;border-bottom:.5px solid #f0f0f0}
-.ua-ta.f{color:#333;line-height:1.6}
-.ua-up{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
-.ua-up .box{width:64px;height:64px;background:#f7f7f7;display:grid;place-items:center;color:#999;font-size:26px;font-weight:300;position:relative}
-.ua-up .box.img{background:linear-gradient(135deg,#cfeff0,#9edfe0)}
-.ua-up .box.img:after{content:"×";position:absolute;right:4px;top:4px;width:15px;height:15px;border-radius:50%;background:#66666660;color:#fff;font-size:11px;line-height:15px;text-align:center}
-.mg{padding:12px;margin:12px 12px 0;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
-.staffs{flex:1;display:flex;flex-wrap:wrap;margin:0 -2%;width:104%}
-.staff{width:16%;margin:0 2%;text-align:center}
-.staff .av{width:100%;padding-top:100%;border-radius:6px;background:#f1f1f1;position:relative}
-.staff .av:after{content:"";position:absolute;left:28%;top:22%;width:44%;height:44%;border-radius:50%;background:#d0d0d0}
-.staff>span{display:block;font-size:13px;color:#999;margin:2px 0 12px}
-.addst{width:16%;margin:0 2%;padding-top:16%;height:0;border-radius:6px;border:1px dashed #666;position:relative}
-.addst span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#666;font-size:26px;line-height:1;font-weight:300}
-.mg .ic{width:18px;height:18px;margin:3px 12px 0 0;border-radius:4px;background:#13c2c2;flex:none}
-.mg .tx{flex:1;margin-right:12px}
-.mg .tx b{font-size:15px;font-weight:400;display:block}
-.mg .tx small{font-size:12px;color:#999;display:block;margin-top:3px}
-.mg .tl{display:flex;flex-wrap:wrap;padding:0 12px}
-.mg .tl>span{font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
-.mg .go{width:8px;height:8px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin-top:8px}
+.ua-title:where(:not(.rpage *)){padding:12px;background:#fff;font-weight:700;margin:12px 12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.ua-card:where(:not(.rpage *)){margin:0 12px;padding:0 12px;background:#fff;font-size:14px}
+.ua-in:where(:not(.rpage *)){display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0}
+.ua-in .t:where(:not(.rpage *)){width:30%;margin-right:12px}
+.ua-in .t em:where(:not(.rpage *)),.rqs:where(:not(.rpage *)){color:red;font-style:normal}
+.ua-in .v:where(:not(.rpage *)){flex:1;text-align:right;color:#333}
+.ua-in .ph:where(:not(.rpage *)){flex:1;text-align:right;color:#808080}
+.ua-ta:where(:not(.rpage *)){height:185px;padding:12px 0;color:#ccc;border-bottom:.5px solid #f0f0f0}
+.ua-ta.f:where(:not(.rpage *)){color:#333;line-height:1.6}
+.ua-up:where(:not(.rpage *)){display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.ua-up .box:where(:not(.rpage *)){width:64px;height:64px;background:#f7f7f7;display:grid;place-items:center;color:#999;font-size:26px;font-weight:300;position:relative}
+.ua-up .box.img:where(:not(.rpage *)){background:linear-gradient(135deg,#cfeff0,#9edfe0)}
+.ua-up .box.img:where(:not(.rpage *)):after{content:"×";position:absolute;right:4px;top:4px;width:15px;height:15px;border-radius:50%;background:#66666660;color:#fff;font-size:11px;line-height:15px;text-align:center}
+.mg:where(:not(.rpage *)){padding:12px;margin:12px 12px 0;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.staffs:where(:not(.rpage *)){flex:1;display:flex;flex-wrap:wrap;margin:0 -2%;width:104%}
+.staff:where(:not(.rpage *)){width:16%;margin:0 2%;text-align:center}
+.staff .av:where(:not(.rpage *)){width:100%;padding-top:100%;border-radius:6px;background:#f1f1f1;position:relative}
+.staff .av:where(:not(.rpage *)):after{content:"";position:absolute;left:28%;top:22%;width:44%;height:44%;border-radius:50%;background:#d0d0d0}
+.staff>span:where(:not(.rpage *)){display:block;font-size:13px;color:#999;margin:2px 0 12px}
+.addst:where(:not(.rpage *)){width:16%;margin:0 2%;padding-top:16%;height:0;border-radius:6px;border:1px dashed #666;position:relative}
+.addst span:where(:not(.rpage *)){position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#666;font-size:26px;line-height:1;font-weight:300}
+.mg .ic:where(:not(.rpage *)){width:18px;height:18px;margin:3px 12px 0 0;border-radius:4px;background:#13c2c2;flex:none}
+.mg .tx:where(:not(.rpage *)){flex:1;margin-right:12px}
+.mg .tx b:where(:not(.rpage *)){font-size:15px;font-weight:400;display:block}
+.mg .tx small:where(:not(.rpage *)){font-size:12px;color:#999;display:block;margin-top:3px}
+.mg .tl:where(:not(.rpage *)){display:flex;flex-wrap:wrap;padding:0 12px}
+.mg .tl>span:where(:not(.rpage *)){font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.mg .go:where(:not(.rpage *)){width:8px;height:8px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin-top:8px}
 
 /* ===== 合作计划详情 ===== */
-.pv{background:#fff;padding-bottom:4px;margin-bottom:25px}
-.pv .cv{height:160px;background:linear-gradient(135deg,#13c2c2,#6ab8f0);display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:12px}
-.pv .hc{display:flex;margin-top:6px;padding:0 16px;position:relative}
-.pv .hc .ti{font-size:18px;line-height:22px;font-weight:700;margin-bottom:6px}
-.pv .hc .dt{display:flex;align-items:center;gap:8px;font-size:14px;color:#747474}
-.clk16{width:16px;height:16px;border:1.5px solid #747474;border-radius:50%;flex:none;position:relative}
-.clk16:after{content:"";position:absolute;left:6px;top:2px;width:4px;height:5px;border-left:1.5px solid #747474;border-bottom:1.5px solid #747474}
-.pv .st{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:75px;border:1px solid #13c2c2;border-radius:15px;padding:3px 0;text-align:center;color:#13c2c2;font-size:14px}
-.join{margin-top:16px;background:#fff}
-.join .ain{padding:12px;margin:0}
-.botbtn{flex:none;padding:0}
-.botbtn .abtn{border-radius:4px}
+.pv:where(:not(.rpage *)){background:#fff;padding-bottom:4px;margin-bottom:25px}
+.pv .cv:where(:not(.rpage *)){height:160px;background:linear-gradient(135deg,#13c2c2,#6ab8f0);display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:12px}
+.pv .hc:where(:not(.rpage *)){display:flex;margin-top:6px;padding:0 16px;position:relative}
+.pv .hc .ti:where(:not(.rpage *)){font-size:18px;line-height:22px;font-weight:700;margin-bottom:6px}
+.pv .hc .dt:where(:not(.rpage *)){display:flex;align-items:center;gap:8px;font-size:14px;color:#747474}
+.clk16:where(:not(.rpage *)){width:16px;height:16px;border:1.5px solid #747474;border-radius:50%;flex:none;position:relative}
+.clk16:where(:not(.rpage *)):after{content:"";position:absolute;left:6px;top:2px;width:4px;height:5px;border-left:1.5px solid #747474;border-bottom:1.5px solid #747474}
+.pv .st:where(:not(.rpage *)){position:absolute;right:15px;top:50%;transform:translateY(-50%);width:75px;border:1px solid #13c2c2;border-radius:15px;padding:3px 0;text-align:center;color:#13c2c2;font-size:14px}
+.join:where(:not(.rpage *)){margin-top:16px;background:#fff}
+.join .ain:where(:not(.rpage *)){padding:12px;margin:0}
+.botbtn:where(:not(.rpage *)){flex:none;padding:0}
+.botbtn .abtn:where(:not(.rpage *)){border-radius:4px}
 
 /* ===== 新建合作计划 ===== */
-.ed{padding:10px 10px 0}
-.ed .tcard .ain{padding:16px 0}
-.ed .tcard .al{font-size:14px}
-.ed .tcard .al .tt{font-size:16px}
-.ed-list{display:flex;justify-content:space-between;padding:12px 0;border-bottom:.5px solid #ededed;font-size:16px;align-items:center}
-.ed-list .tg{display:flex;gap:5px}
-.upl .rq{padding-top:12px;font-size:14px;color:#333}
-.upl .rq:before{content:"*";color:#ff4949;margin-right:4px}
-.upl .pk{margin:8px 0 12px;width:100%;aspect-ratio:1/1;max-height:200px;border-radius:2px}
-.upl .pk.img{background:linear-gradient(135deg,#bfeeee,#86d6e6 55%,#f6d7b0)}
-.upl .pk.add{border:1px dashed #ccc;display:grid;place-items:center;color:#ccc;font-size:40px;font-weight:200;background:#fff}
-.role{display:flex;align-items:center;padding:16px 0;font-size:14px;color:#333;border-bottom:.5px solid #ededed}
-.role .rt{width:33.3%}
-.role .rt:before{content:"*";color:#ff4949;margin-right:4px}
-.role .rl{width:50%;overflow:hidden;white-space:nowrap}
-.role .ad{width:16.6%;background:#13c2c2;color:#fff;border-radius:4px;text-align:center;font-size:13px;padding:1px 0}
-.desc{padding:16px 0}
-.mi{border:.5px solid #eee;border-radius:6px;padding:8px}
-.mi .mh{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#333}
-.mi .ops{display:flex;gap:10px}
-.mi .ops i{width:16px;height:16px;border-radius:3px;background:#e6e6e6;display:block}
-.mi .ta{margin-top:8px;min-height:70px;background:#f7f7f7;border-radius:4px;padding:8px;font-size:13px;color:#999}
-.mi .ta.f{color:#333;line-height:1.6}
-.mtypes{display:flex;justify-content:space-around;margin-top:14px}
-.mtypes div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#666}
-.mtypes i{width:26px;height:26px;border-radius:6px;background:#e7f9f9;display:block}
-.tag-ops{padding:12px;display:flex;flex-wrap:wrap;gap:12px}
-.role-tags{padding:6px;display:flex;flex-wrap:wrap}
-.role-tags .atag{margin:6px}
-.role-tags .atag .x{margin-left:6px}
+.ed:where(:not(.rpage *)){padding:10px 10px 0}
+.ed .tcard .ain:where(:not(.rpage *)){padding:16px 0}
+.ed .tcard .al:where(:not(.rpage *)){font-size:14px}
+.ed .tcard .al .tt:where(:not(.rpage *)){font-size:16px}
+.ed-list:where(:not(.rpage *)){display:flex;justify-content:space-between;padding:12px 0;border-bottom:.5px solid #ededed;font-size:16px;align-items:center}
+.ed-list .tg:where(:not(.rpage *)){display:flex;gap:5px}
+.upl .rq:where(:not(.rpage *)){padding-top:12px;font-size:14px;color:#333}
+.upl .rq:where(:not(.rpage *)):before{content:"*";color:#ff4949;margin-right:4px}
+.upl .pk:where(:not(.rpage *)){margin:8px 0 12px;width:100%;aspect-ratio:1/1;max-height:200px;border-radius:2px}
+.upl .pk.img:where(:not(.rpage *)){background:linear-gradient(135deg,#bfeeee,#86d6e6 55%,#f6d7b0)}
+.upl .pk.add:where(:not(.rpage *)){border:1px dashed #ccc;display:grid;place-items:center;color:#ccc;font-size:40px;font-weight:200;background:#fff}
+.role:where(:not(.rpage *)){display:flex;align-items:center;padding:16px 0;font-size:14px;color:#333;border-bottom:.5px solid #ededed}
+.role .rt:where(:not(.rpage *)){width:33.3%}
+.role .rt:where(:not(.rpage *)):before{content:"*";color:#ff4949;margin-right:4px}
+.role .rl:where(:not(.rpage *)){width:50%;overflow:hidden;white-space:nowrap}
+.role .ad:where(:not(.rpage *)){width:16.6%;background:#13c2c2;color:#fff;border-radius:4px;text-align:center;font-size:13px;padding:1px 0}
+.desc:where(:not(.rpage *)){padding:16px 0}
+.mi:where(:not(.rpage *)){border:.5px solid #eee;border-radius:6px;padding:8px}
+.mi .mh:where(:not(.rpage *)){display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#333}
+.mi .ops:where(:not(.rpage *)){display:flex;gap:10px}
+.mi .ops i:where(:not(.rpage *)){width:16px;height:16px;border-radius:3px;background:#e6e6e6;display:block}
+.mi .ta:where(:not(.rpage *)){margin-top:8px;min-height:70px;background:#f7f7f7;border-radius:4px;padding:8px;font-size:13px;color:#999}
+.mi .ta.f:where(:not(.rpage *)){color:#333;line-height:1.6}
+.mtypes:where(:not(.rpage *)){display:flex;justify-content:space-around;margin-top:14px}
+.mtypes div:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#666}
+.mtypes i:where(:not(.rpage *)){width:26px;height:26px;border-radius:6px;background:#e7f9f9;display:block}
+.tag-ops:where(:not(.rpage *)){padding:12px;display:flex;flex-wrap:wrap;gap:12px}
+.role-tags:where(:not(.rpage *)){padding:6px;display:flex;flex-wrap:wrap}
+.role-tags .atag:where(:not(.rpage *)){margin:6px}
+.role-tags .atag .x:where(:not(.rpage *)){margin-left:6px}
 
 /* ===== 合作计划（基本信息） ===== */
-.intro{position:relative;padding:15px;min-height:100%}
-.intro .cvr{position:absolute;left:0;right:0;top:0;height:210px;background:linear-gradient(135deg,#13c2c2,#6ab8f0);z-index:0}
-.intro .in{position:relative;margin-top:35px;z-index:1}
-.intro .own{display:flex;margin-bottom:20px}
-.intro .own .av{width:60px;height:60px;border-radius:50%;background:#e5e5e5;flex:none}
-.intro .own span{color:#fff;font-size:17.5px;margin-left:8px;line-height:30px}
-.intro .ml{padding:10px 0}
-.intro .dt{display:flex;align-items:center;gap:8px;font-size:14px;color:#747474}
-.intro .ex{margin-top:10px;font-size:14px;line-height:1.7;color:#333}
-.intro .ex .img{height:120px;border-radius:4px;background:linear-gradient(135deg,#d6f3f3,#f1fbfb);margin:8px 0}
+.intro:where(:not(.rpage *)){position:relative;padding:15px;min-height:100%}
+.intro .cvr:where(:not(.rpage *)){position:absolute;left:0;right:0;top:0;height:210px;background:linear-gradient(135deg,#13c2c2,#6ab8f0);z-index:0}
+.intro .in:where(:not(.rpage *)){position:relative;margin-top:35px;z-index:1}
+.intro .own:where(:not(.rpage *)){display:flex;margin-bottom:20px}
+.intro .own .av:where(:not(.rpage *)){width:60px;height:60px;border-radius:50%;background:#e5e5e5;flex:none}
+.intro .own span:where(:not(.rpage *)){color:#fff;font-size:17.5px;margin-left:8px;line-height:30px}
+.intro .ml:where(:not(.rpage *)){padding:10px 0}
+.intro .dt:where(:not(.rpage *)){display:flex;align-items:center;gap:8px;font-size:14px;color:#747474}
+.intro .ex:where(:not(.rpage *)){margin-top:10px;font-size:14px;line-height:1.7;color:#333}
+.intro .ex .img:where(:not(.rpage *)){height:120px;border-radius:4px;background:linear-gradient(135deg,#d6f3f3,#f1fbfb);margin:8px 0}
 /* 伙伴 / 客户列表 */
-.pl{padding:10px 10px 10px}
-.pl .tcard:first-child{margin-top:-2px}
-.mlogo{width:28px;height:28px;border-radius:4px;flex:none;margin-right:14px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
-.ml1{background:#79b090}.ml2{background:#4a90e2}.ml3{background:#ff7007}.ml4{background:#8286e9}.ml5{background:#13c2c2}
-.rtag{display:inline-flex;align-items:center;height:20px;padding:0 6px;background:#13c2c2;color:#fff;font-size:12px;border-radius:10px}
+.pl:where(:not(.rpage *)){padding:10px 10px 10px}
+.pl .tcard:first-child:where(:not(.rpage *)){margin-top:-2px}
+.mlogo:where(:not(.rpage *)){width:28px;height:28px;border-radius:4px;flex:none;margin-right:14px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.ml1:where(:not(.rpage *)){background:#79b090}.ml2:where(:not(.rpage *)){background:#4a90e2}.ml3:where(:not(.rpage *)){background:#ff7007}.ml4:where(:not(.rpage *)){background:#8286e9}.ml5:where(:not(.rpage *)){background:#13c2c2}
+.rtag:where(:not(.rpage *)){display:inline-flex;align-items:center;height:20px;padding:0 6px;background:#13c2c2;color:#fff;font-size:12px;border-radius:10px}
 /* 数据雷达 */
-.dr{padding:0 12px}
-.dr .atabs{background:transparent}
-.dr .atabs>span{padding:6px 0}
-.dr .cn{font-weight:700;margin:12px 0;font-size:14px}
-.dr .grid6{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:20px;row-gap:14px}
-.dr .grid6 .nm{font-size:12px;color:#999;margin-bottom:6px}
-.dr .grid6 b{font-size:19px}
-.dr .grid6 .rg{display:flex;justify-content:space-between;padding:1px 10px;font-size:12px;color:#999}
-.dr .grid6 .rg span+span{color:#c5deba}
-.dr .op{display:flex;font-size:12px;margin-top:6px}
-.dr .op .l{width:25%;color:#999}
-.dr .op .r{color:#666}
-.flat{height:150px;position:relative;margin:8px 0 6px;border-left:.5px solid #ddd;border-bottom:.5px solid #ddd}
-.flat:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(130,134,233)}
-.lg{display:flex;justify-content:center;gap:14px;font-size:11px;color:#666;padding:6px 0 12px}
-.lg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.dr:where(:not(.rpage *)){padding:0 12px}
+.dr .atabs:where(:not(.rpage *)){background:transparent}
+.dr .atabs>span:where(:not(.rpage *)){padding:6px 0}
+.dr .cn:where(:not(.rpage *)){font-weight:700;margin:12px 0;font-size:14px}
+.dr .grid6:where(:not(.rpage *)){display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:20px;row-gap:14px}
+.dr .grid6 .nm:where(:not(.rpage *)){font-size:12px;color:#999;margin-bottom:6px}
+.dr .grid6 b:where(:not(.rpage *)){font-size:19px}
+.dr .grid6 .rg:where(:not(.rpage *)){display:flex;justify-content:space-between;padding:1px 10px;font-size:12px;color:#999}
+.dr .grid6 .rg span+span:where(:not(.rpage *)){color:#c5deba}
+.dr .op:where(:not(.rpage *)){display:flex;font-size:12px;margin-top:6px}
+.dr .op .l:where(:not(.rpage *)){width:25%;color:#999}
+.dr .op .r:where(:not(.rpage *)){color:#666}
+.flat:where(:not(.rpage *)){height:150px;position:relative;margin:8px 0 6px;border-left:.5px solid #ddd;border-bottom:.5px solid #ddd}
+.flat:where(:not(.rpage *)):after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(130,134,233)}
+.lg:where(:not(.rpage *)){display:flex;justify-content:center;gap:14px;font-size:11px;color:#666;padding:6px 0 12px}
+.lg i:where(:not(.rpage *)){display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
 
 /* ===== 申请列表 ===== */
-.ap-wrap{padding:10px}
-.apl{padding:12px;margin-bottom:12px;background:#fff;font-size:14px}
-.apl .top{display:flex;justify-content:space-between;align-items:center}
-.apl .top .k{display:flex}
-.apl .ops{display:flex;gap:6px}
-.sbtn{height:23px;padding:0 10px;border-radius:4px;font-size:12px;display:flex;align-items:center;background:#13c2c2;color:#fff}
-.sbtn.sec{background:#fff;color:#13c2c2;box-shadow:inset 0 0 0 1px #13c2c2}
-.apl .sl{display:flex;align-items:center;margin-top:6px}
-.apl .sl.bb{border-bottom:.5px solid #ededed;padding-bottom:6px;margin-bottom:6px}
-.apl .sl .av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
-.apl .si{margin-left:6px;flex:1;min-width:0}
-.apl .si .s2{font-size:12px;color:#666}
-.apl .si .r2{display:flex;font-size:12px;color:#666}
-.apl .si .r2 span{width:50%}
+.ap-wrap:where(:not(.rpage *)){padding:10px}
+.apl:where(:not(.rpage *)){padding:12px;margin-bottom:12px;background:#fff;font-size:14px}
+.apl .top:where(:not(.rpage *)){display:flex;justify-content:space-between;align-items:center}
+.apl .top .k:where(:not(.rpage *)){display:flex}
+.apl .ops:where(:not(.rpage *)){display:flex;gap:6px}
+.sbtn:where(:not(.rpage *)){height:23px;padding:0 10px;border-radius:4px;font-size:12px;display:flex;align-items:center;background:#13c2c2;color:#fff}
+.sbtn.sec:where(:not(.rpage *)){background:#fff;color:#13c2c2;box-shadow:inset 0 0 0 1px #13c2c2}
+.apl .sl:where(:not(.rpage *)){display:flex;align-items:center;margin-top:6px}
+.apl .sl.bb:where(:not(.rpage *)){border-bottom:.5px solid #ededed;padding-bottom:6px;margin-bottom:6px}
+.apl .sl .av:where(:not(.rpage *)){width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.apl .si:where(:not(.rpage *)){margin-left:6px;flex:1;min-width:0}
+.apl .si .s2:where(:not(.rpage *)){font-size:12px;color:#666}
+.apl .si .r2:where(:not(.rpage *)){display:flex;font-size:12px;color:#666}
+.apl .si .r2 span:where(:not(.rpage *)){width:50%}
 
 /* ===== 伙伴学院 / 商品采购 ===== */
-.flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
-.flt .sr{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px;gap:12px}
-.flt .sr:before{content:"";width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
-.flt .sr .v{color:#333}
-.flt .fi{margin-left:12px;width:16px;height:14px;border-top:2px solid #b4b4b4;border-bottom:2px solid #b4b4b4;position:relative}
-.flt .fi:after{content:"";position:absolute;left:3px;right:3px;top:4px;height:2px;background:#b4b4b4}
-.sch{padding:0 10px}
-.thumb28{width:28px;height:28px;border-radius:3px;margin-right:14px;flex:none}
-.tb1{background:linear-gradient(135deg,#d6f3f3,#9edfe0)}.tb2{background:linear-gradient(135deg,#ffe7d4,#ffc08a)}.tb3{background:linear-gradient(135deg,#dcecfd,#9cc7f5)}
-.mk{display:flex;height:100%}
-.mk .vt{width:100px;flex:none;background:#fff;border-right:.5px solid #eee}
-.mk .vt>span{display:block;padding:12px 10px;font-size:14px;color:#333;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
-.mk .vt>span.on{color:#13c2c2}
-.mk .vt>span.on:after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:#13c2c2}
-.mk .pl2{flex:1;padding:12px;background:#f5f6f7}
-.pd{display:flex;background:#fff;padding:12px 16px;position:relative}
-.pd+.pd:before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
-.pd .pi{width:70px;height:70px;border-radius:4px;flex:none;margin-right:12px}
-.pd .m{flex:1;min-width:0}
-.pd .n{font-size:16px;color:#333}
-.pd .d{font-size:14px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pd .pr{font-size:16px;line-height:30px;color:#13c2c2;font-weight:700}
+.flt:where(:not(.rpage *)){height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.flt .sr:where(:not(.rpage *)){flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px;gap:12px}
+.flt .sr:where(:not(.rpage *)):before{content:"";width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
+.flt .sr .v:where(:not(.rpage *)){color:#333}
+.flt .fi:where(:not(.rpage *)){margin-left:12px;width:16px;height:14px;border-top:2px solid #b4b4b4;border-bottom:2px solid #b4b4b4;position:relative}
+.flt .fi:where(:not(.rpage *)):after{content:"";position:absolute;left:3px;right:3px;top:4px;height:2px;background:#b4b4b4}
+.sch:where(:not(.rpage *)){padding:0 10px}
+.thumb28:where(:not(.rpage *)){width:28px;height:28px;border-radius:3px;margin-right:14px;flex:none}
+.tb1:where(:not(.rpage *)){background:linear-gradient(135deg,#d6f3f3,#9edfe0)}.tb2:where(:not(.rpage *)){background:linear-gradient(135deg,#ffe7d4,#ffc08a)}.tb3:where(:not(.rpage *)){background:linear-gradient(135deg,#dcecfd,#9cc7f5)}
+.mk:where(:not(.rpage *)){display:flex;height:100%}
+.mk .vt:where(:not(.rpage *)){width:100px;flex:none;background:#fff;border-right:.5px solid #eee}
+.mk .vt>span:where(:not(.rpage *)){display:block;padding:12px 10px;font-size:14px;color:#333;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.mk .vt>span.on:where(:not(.rpage *)){color:#13c2c2}
+.mk .vt>span.on:where(:not(.rpage *)):after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:#13c2c2}
+.mk .pl2:where(:not(.rpage *)){flex:1;padding:12px;background:#f5f6f7}
+.pd:where(:not(.rpage *)){display:flex;background:#fff;padding:12px 16px;position:relative}
+.pd+.pd:where(:not(.rpage *)):before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
+.pd .pi:where(:not(.rpage *)){width:70px;height:70px;border-radius:4px;flex:none;margin-right:12px}
+.pd .m:where(:not(.rpage *)){flex:1;min-width:0}
+.pd .n:where(:not(.rpage *)){font-size:16px;color:#333}
+.pd .d:where(:not(.rpage *)){font-size:14px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd .pr:where(:not(.rpage *)){font-size:16px;line-height:30px;color:#13c2c2;font-weight:700}
 
 /* ===== 报备 ===== */
-.rpl{padding:12px;margin-bottom:12px;background:#fff;font-size:14px}
-.rpl .nm{font-size:15px;color:#333}
-.rpl .nt{display:flex;color:#999;margin-top:4px}
-.rpc{margin:12px;padding:24px;background:#fff;border-radius:8px;text-align:center}
-.rpc .h1{font-size:16px}
-.rpc .h2{font-size:13px;margin-top:12px;color:#999}
-.rpc .sel{margin-top:24px;font-size:14px;display:flex;justify-content:center;align-items:center;gap:4px}
-.rpc .sel .lg20{width:20px;height:20px;border-radius:3px;background:#ffc08a}
-.rpc .sel .dn{width:0;height:0;border:4px solid transparent;border-top-color:#666;margin-top:4px}
-.codes{display:flex;margin-top:12px}
-.codes>span{flex:1;margin:0 4px;height:60px;line-height:60px;font-size:32px;background:#f0f0f0;border-radius:8px}
-.rpc .abtn{width:60%;height:36px;margin:50px auto 0;font-size:16px}
-.rpc .edit{margin-top:8px;color:#13c2c2;font-size:14px}
-.ra{padding:30px 36px}
-.ra .abtn{width:60%;height:36px;margin:12px auto 0}
-.rres{padding:0 24px 12px;border-radius:8px;background:#fff;font-size:14px}
-.rres .rs{display:flex;justify-content:space-between;border-bottom:.5px solid #f0f0f0;padding:12px 0}
-.rres .ta{margin-top:12px;min-height:80px;color:#333;line-height:1.6;text-align:left}
-.fail{padding:24px 40px;font-size:14px;color:#333}
-.sfl{border-radius:8px 8px 0 0;overflow:hidden;min-height:520px;background:#f0f0f0}
-.sfl .fh{background:#fff;font-weight:700}
-.sfl .flt{background:#f6f6f6}
-.sfl .lst{padding:12px}
-.sfi{display:flex;align-items:center;background:#fff;border-radius:8px;padding:12px;margin-bottom:12px;font-size:14px}
-.sfi.dis{background:#f7f7f7}
-.sfi .lg40{width:40px;height:40px;border-radius:50%;margin-right:12px;flex:none}
-.sfi .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sfi .st{color:#666;font-size:13px}
+.rpl:where(:not(.rpage *)){padding:12px;margin-bottom:12px;background:#fff;font-size:14px}
+.rpl .nm:where(:not(.rpage *)){font-size:15px;color:#333}
+.rpl .nt:where(:not(.rpage *)){display:flex;color:#999;margin-top:4px}
+.rpc:where(:not(.rpage *)){margin:12px;padding:24px;background:#fff;border-radius:8px;text-align:center}
+.rpc .h1:where(:not(.rpage *)){font-size:16px}
+.rpc .h2:where(:not(.rpage *)){font-size:13px;margin-top:12px;color:#999}
+.rpc .sel:where(:not(.rpage *)){margin-top:24px;font-size:14px;display:flex;justify-content:center;align-items:center;gap:4px}
+.rpc .sel .lg20:where(:not(.rpage *)){width:20px;height:20px;border-radius:3px;background:#ffc08a}
+.rpc .sel .dn:where(:not(.rpage *)){width:0;height:0;border:4px solid transparent;border-top-color:#666;margin-top:4px}
+.codes:where(:not(.rpage *)){display:flex;margin-top:12px}
+.codes>span:where(:not(.rpage *)){flex:1;margin:0 4px;height:60px;line-height:60px;font-size:32px;background:#f0f0f0;border-radius:8px}
+.rpc .abtn:where(:not(.rpage *)){width:60%;height:36px;margin:50px auto 0;font-size:16px}
+.rpc .edit:where(:not(.rpage *)){margin-top:8px;color:#13c2c2;font-size:14px}
+.ra:where(:not(.rpage *)){padding:30px 36px}
+.ra .abtn:where(:not(.rpage *)){width:60%;height:36px;margin:12px auto 0}
+.rres:where(:not(.rpage *)){padding:0 24px 12px;border-radius:8px;background:#fff;font-size:14px}
+.rres .rs:where(:not(.rpage *)){display:flex;justify-content:space-between;border-bottom:.5px solid #f0f0f0;padding:12px 0}
+.rres .ta:where(:not(.rpage *)){margin-top:12px;min-height:80px;color:#333;line-height:1.6;text-align:left}
+.fail:where(:not(.rpage *)){padding:24px 40px;font-size:14px;color:#333}
+.sfl:where(:not(.rpage *)){border-radius:8px 8px 0 0;overflow:hidden;min-height:520px;background:#f0f0f0}
+.sfl .fh:where(:not(.rpage *)){background:#fff;font-weight:700}
+.sfl .flt:where(:not(.rpage *)){background:#f6f6f6}
+.sfl .lst:where(:not(.rpage *)){padding:12px}
+.sfi:where(:not(.rpage *)){display:flex;align-items:center;background:#fff;border-radius:8px;padding:12px;margin-bottom:12px;font-size:14px}
+.sfi.dis:where(:not(.rpage *)){background:#f7f7f7}
+.sfi .lg40:where(:not(.rpage *)){width:40px;height:40px;border-radius:50%;margin-right:12px;flex:none}
+.sfi .nm:where(:not(.rpage *)){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfi .st:where(:not(.rpage *)){color:#666;font-size:13px}
 
 /* ===== 招商计划 ===== */
-.ivt{display:flex;background:#fff;margin:10px 0}
-.ivt div{width:50%;height:100px;padding:17px 0 0 40px}
-.ivt span{font-size:14px}
-.ivt b{display:block;font-size:35px;font-weight:400;margin-top:5px}
-.ivi{display:flex;align-items:center;height:54px;background:#fff;margin-bottom:10px;font-size:14px;color:#333;padding:0 15.6px}
-.ivi .bar{width:3px;height:20px;margin-right:10px;background:#13c2c2}
-.ivi .ar{width:8px;height:8px;border-top:1.5px solid #333;border-right:1.5px solid #333;transform:rotate(45deg);margin-left:auto}
-.plc{margin:12px 0;padding:24px;background:#fff;border-radius:8px}
-.plc .q{font-size:16px}
-.plc .hd{margin-top:10px;font-size:12px}
-.plc .tt{padding-top:12px;font-size:16px}
-.plc .line{height:44px;border-bottom:.5px solid #e5e5e5;display:flex;align-items:center;font-size:13px;color:#999}
-.plc .line.v{color:#333;font-size:16px}
-.plc .line.first{margin-top:12px;font-size:13px}
-.del{background:red;padding:12px 0;text-align:center;color:#fff;margin-top:12px;border-radius:4px;font-size:14px}
-.swi{display:flex;align-items:center;background:#fff;padding:12px 16px;font-size:16px}
-.swi .switch{margin-left:auto}
-</style></head>
+.ivt:where(:not(.rpage *)){display:flex;background:#fff;margin:10px 0}
+.ivt div:where(:not(.rpage *)){width:50%;height:100px;padding:17px 0 0 40px}
+.ivt span:where(:not(.rpage *)){font-size:14px}
+.ivt b:where(:not(.rpage *)){display:block;font-size:35px;font-weight:400;margin-top:5px}
+.ivi:where(:not(.rpage *)){display:flex;align-items:center;height:54px;background:#fff;margin-bottom:10px;font-size:14px;color:#333;padding:0 15.6px}
+.ivi .bar:where(:not(.rpage *)){width:3px;height:20px;margin-right:10px;background:#13c2c2}
+.ivi .ar:where(:not(.rpage *)){width:8px;height:8px;border-top:1.5px solid #333;border-right:1.5px solid #333;transform:rotate(45deg);margin-left:auto}
+.plc:where(:not(.rpage *)){margin:12px 0;padding:24px;background:#fff;border-radius:8px}
+.plc .q:where(:not(.rpage *)){font-size:16px}
+.plc .hd:where(:not(.rpage *)){margin-top:10px;font-size:12px}
+.plc .tt:where(:not(.rpage *)){padding-top:12px;font-size:16px}
+.plc .line:where(:not(.rpage *)){height:44px;border-bottom:.5px solid #e5e5e5;display:flex;align-items:center;font-size:13px;color:#999}
+.plc .line.v:where(:not(.rpage *)){color:#333;font-size:16px}
+.plc .line.first:where(:not(.rpage *)){margin-top:12px;font-size:13px}
+.del:where(:not(.rpage *)){background:red;padding:12px 0;text-align:center;color:#fff;margin-top:12px;border-radius:4px;font-size:14px}
+.swi:where(:not(.rpage *)){display:flex;align-items:center;background:#fff;padding:12px 16px;font-size:16px}
+.swi .switch:where(:not(.rpage *)){margin-left:auto}
+</style><style>.phone>.mask:where(:not(.rpage *)){z-index:60} .phone>.modal:where(:not(.rpage *)),.phone>.sheet:where(:not(.rpage *)),.phone>.toast:where(:not(.rpage *)){z-index:61}/*rpage-switch*/.wx-switch:not(:where(:not(.rpage *))){display:inline-block;position:relative;width:52px;height:32px;border-radius:16px;background:#fff;border:1px solid #dfdfdf;flex:none;box-sizing:border-box}.wx-switch:not(:where(:not(.rpage *))):after{content:"";position:absolute;top:1px;left:1px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}.wx-switch.checked:not(:where(:not(.rpage *))){background:var(--sw,#04be02);border-color:var(--sw,#04be02)}.wx-switch.checked:not(:where(:not(.rpage *))):after{left:21px}</style>
+</head>
 <body>
 <div id="stage">
 
 <!-- 1 互联 Tab（新版 manager-version=newVersion）：合作广场 / 联盟 / 企业主页 -->
 <div class="board" data-s="space">
-  <div class="screen" data-cap="互联 · 合作广场|自定义白色头（无标题）+ 三个子页；上半五个入口块（换量 / 城市块嵌在星图块里），下半按类型 Tab 列联盟卡">
-    <div class="phone" data-head="none" data-tab="connect">
-      <div class="body">
-        <div class="sp-head"><span class="capsule"><i></i><u></u></span><div class="ptabs"><span class="on"><span>合作广场</span></span><span>联盟</span><span>企业主页</span></div></div>
-        <div class="sp-top">
-          <div class="start">
-            <div class="start-t">
-              <div class="start-l" data-go="union-form"><div class="cm"><div class="ill big a"></div><span class="s-t">星图联盟</span><span class="s-d">达人探店机构合作</span></div></div>
-              <div class="start-r">
-                <div class="tp" data-go="union-form"><div class="tl"><span class="s-t">换量联盟</span><span class="s-d">私域流量换量合作</span></div><div class="ill b"></div></div>
-                <div class="tp" data-go="union-form"><div class="tl"><span class="s-t">城市联盟</span><span class="s-d">城市业务拓展合作</span></div><div class="ill c"></div></div>
-              </div>
-            </div>
-            <div class="start-b">
-              <div class="tp"><div class="tl"><span class="s-t">抖音联盟</span><span class="s-d">抖音推广合作联盟</span></div><div class="ill d"></div></div>
-              <div class="tp"><div class="tl"><span class="s-t">采购联盟</span><span class="s-d">集采合作联盟</span></div><div class="ill e"></div></div>
-            </div>
-          </div>
-          <div class="main-tab"><div class="ptabs"><span class="on"><span>星图联盟</span></span><span>换量联盟</span><span>城市联盟</span><span>抖音联盟</span><span>采购联盟</span></div></div>
-          <div class="alli">
-            <div class="ban"><span>联盟封面</span></div>
-            <div class="nm">华东探店达人联盟</div>
-            <div class="rq">招募要求：粉丝 1 万以上的本地生活达人，月均探店 4 次</div>
-            <div class="bt">
-              <div class="lf">
-                <div class="tm"><span class="clk"></span><span>2026-12-02 10:30</span><span style="margin-left:22px">创建人：</span><span>林晓</span></div>
-                <div class="tgs"><span>探店</span><span>美食</span></div>
-              </div>
-              <div class="rt"><div class="n"><span>企业数</span><b>0</b></div><div class="ring"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="互联 · 合作广场|自定义白头左对齐三个子页（右侧胶囊）；五个入口块（星图大块 + 换量 / 城市，下排抖音 / 采购）各自进「添加X联盟」；类型横滑 Tab 下列该类型联盟卡">
+    <div class="phone" data-nav="custom" data-sb="dark"><div class="body rpage pg-pages-page-tabBar-index"><div class="r-tab-connect"><div class="head-ph" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="head" style="padding-top:var(--status-h)"><div class="subs" style="height:var(--cnav-h)"><div class="sub on">合作广场</div><div class="sub">联盟</div><div class="sub">企业主页</div></div></div><div class="body"><div class="start"><div class="start-top"><div class="big"><img class="big-img" src="https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png"><div class="t">星图联盟</div><div class="d">达人探店机构合作</div></div><div class="right-col"><div class="block"><div><div class="t">换量联盟</div><div class="d">私域流量换量合作</div></div><img class="block-img" src="https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png"></div><div class="block"><div><div class="t">城市联盟</div><div class="d">城市业务拓展合作</div></div><img class="block-img" src="https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"></div></div></div><div class="start-bottom"><div class="block half"><div><div class="t">抖音联盟</div><div class="d">抖音推广合作联盟</div></div><img class="block-img" src="https://fbbc.cdn.bcebos.com/20240513/8102cfa792054aea9c839806731dccd2.png"></div><div class="block half"><div><div class="t">采购联盟</div><div class="d">集采合作联盟</div></div><img class="block-img" src="https://feibingassets.cdn.bcebos.com/common/%E8%BE%BE%E4%BA%BA%E6%A6%9C.png"></div></div></div><div wx="scroll-view" class="type-tabs"><div class="type-row"><div class="type-tab on">星图联盟</div><div class="type-tab">换量联盟</div><div class="type-tab">城市联盟</div><div class="type-tab">抖音联盟</div><div class="type-tab">采购联盟</div></div></div><div class="r-alliance-card"><div class="card"><div class="cover"><div class="ph"><img class="ph-logo" src="https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png" mode="aspectFit"></div></div><div class="title ellipsis-2"><span class="badge">星图联盟</span>鲜果时光探店达人招募计划</div><div class="des ellipsis">招募要求：粉丝 1 万以上的本地生活达人，可到店拍摄</div><div class="bottom"><div class="left"><div class="time"><div class="clock"></div><span>2026-12-06 10:20</span><span class="creator-label">创建人：</span><span>周宁</span></div><div class="tags"><div class="tag ellipsis">探店</div><div class="tag ellipsis">深圳</div></div></div><div class="right"><div class="num-box"><div class="num-title">企业数</div><div class="num">6</div></div><img class="ring" src="https://feibingassets.cdn.bcebos.com/common/%E8%BF%9B%E5%BA%A6%E5%9C%88.svg"></div></div></div></div><div class="r-alliance-card"><div class="card"><div class="cover"><div class="ph"><img class="ph-logo" src="https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png" mode="aspectFit"></div></div><div class="title ellipsis-2"><span class="badge">星图联盟</span>草莓季联名推广</div><div class="des ellipsis">招募要求：有到店核销能力的餐饮门店</div><div class="bottom"><div class="left"><div class="time"><div class="clock"></div><span>2026-11-28 16:42</span><span class="creator-label">创建人：</span><span>陈晨</span></div><div class="tags"><div class="tag ellipsis">联名</div></div></div><div class="right"><div class="num-box"><div class="num-title">企业数</div><div class="num">3</div></div><img class="ring" src="https://feibingassets.cdn.bcebos.com/common/%E8%BF%9B%E5%BA%A6%E5%9C%88.svg"></div></div></div></div><div class="r-alliance-card"><div class="card"><div class="cover"><div class="ph"><img class="ph-logo" src="https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png" mode="aspectFit"></div></div><div class="title ellipsis-2"><span class="badge">星图联盟</span>华南区达人共创营</div><div class="des ellipsis">招募要求：擅长短视频种草的美食达人</div><div class="bottom"><div class="left"><div class="time"><div class="clock"></div><span>2026-11-12 09:05</span><span class="creator-label">创建人：</span><span>周宁</span></div><div class="tags"></div></div><div class="right"><div class="num-box"><div class="num-title">企业数</div><div class="num">0</div></div><img class="ring" src="https://feibingassets.cdn.bcebos.com/common/%E8%BF%9B%E5%BA%A6%E5%9C%88.svg"></div></div></div></div><div class="load-more">没有更多了</div></div></div><div class="r-tab-bar"><div class="placeholder"></div><div class="bar"><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="heightFix"><div class="text">首页</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png" mode="heightFix"><div class="text on">互联</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png" mode="heightFix"><div class="text">客户</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png" mode="heightFix"><div class="text">数据</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="heightFix"><div class="text">管理</div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="互联 · 联盟|灰底分段「我发起的 / 我参与的」，下面是同样的联盟卡；企业数取 actors 数，新建联盟通常为 0">
-    <div class="phone" data-head="none" data-tab="connect">
-      <div class="body">
-        <div class="sp-head"><span class="capsule"><i></i><u></u></span><div class="ptabs"><span>合作广场</span><span class="on"><span>联盟</span></span><span>企业主页</span></div></div>
-        <div class="sp-top">
-          <div class="cardItem"><div class="segtab"><span class="on"><span>我发起的</span></span><span>我参与的</span></div></div>
-          <div class="alli">
-            <div class="ban"><span>联盟封面</span></div>
-            <div class="nm">春季新品抖音推广</div>
-            <div class="rq">招募要求：有抖音团购资质的门店优先</div>
-            <div class="bt">
-              <div class="lf">
-                <div class="tm"><span class="clk"></span><span>2026-11-28 16:05</span><span style="margin-left:22px">创建人：</span><span>林晓</span></div>
-                <div class="tgs"><span>团购</span></div>
-              </div>
-              <div class="rt"><div class="n"><span>企业数</span><b>0</b></div><div class="ring"></div></div>
-            </div>
-          </div>
-          <div class="alli">
-            <div class="ban"><span>联盟封面</span></div>
-            <div class="nm">社区团购流量互换</div>
-            <div class="rq">招募要求：暂无招募要求</div>
-            <div class="bt">
-              <div class="lf">
-                <div class="tm"><span class="clk"></span><span>2026-11-20 09:12</span><span style="margin-left:22px">创建人：</span><span>林晓</span></div>
-                <div class="tgs"><span>社群</span><span>私域</span></div>
-              </div>
-              <div class="rt"><div class="n"><span>企业数</span><b>0</b></div><div class="ring"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="互联 · 联盟|灰底分段「我发起的 / 我参与的」，下面是同样的联盟卡（无封面时显示类型图标；企业数取参与企业数）">
+    <div class="phone" data-nav="custom" data-sb="dark"><div class="body rpage pg-pages-page-tabBar-index"><div class="r-tab-connect"><div class="head-ph" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="head" style="padding-top:var(--status-h)"><div class="subs" style="height:var(--cnav-h)"><div class="sub">合作广场</div><div class="sub on">联盟</div><div class="sub">企业主页</div></div></div><div class="body"><div class="seg-card"><div class="seg"><div class="seg-item on">我发起的</div><div class="seg-item">我参与的</div></div></div><div class="r-alliance-card"><div class="card"><div class="cover"><div class="ph"><img class="ph-logo" src="https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png" mode="aspectFit"></div></div><div class="title ellipsis-2"><span class="badge">星图联盟</span>鲜果时光探店达人招募计划</div><div class="des ellipsis">招募要求：粉丝 1 万以上的本地生活达人，可到店拍摄</div><div class="bottom"><div class="left"><div class="time"><div class="clock"></div><span>2026-12-06 10:20</span><span class="creator-label">创建人：</span><span>周宁</span></div><div class="tags"><div class="tag ellipsis">探店</div><div class="tag ellipsis">深圳</div></div></div><div class="right"><div class="num-box"><div class="num-title">企业数</div><div class="num">6</div></div><img class="ring" src="https://feibingassets.cdn.bcebos.com/common/%E8%BF%9B%E5%BA%A6%E5%9C%88.svg"></div></div></div></div><div class="r-alliance-card"><div class="card"><div class="cover"><div class="ph"><img class="ph-logo" src="https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png" mode="aspectFit"></div></div><div class="title ellipsis-2"><span class="badge">星图联盟</span>草莓季联名推广</div><div class="des ellipsis">招募要求：有到店核销能力的餐饮门店</div><div class="bottom"><div class="left"><div class="time"><div class="clock"></div><span>2026-11-28 16:42</span><span class="creator-label">创建人：</span><span>陈晨</span></div><div class="tags"><div class="tag ellipsis">联名</div></div></div><div class="right"><div class="num-box"><div class="num-title">企业数</div><div class="num">3</div></div><img class="ring" src="https://feibingassets.cdn.bcebos.com/common/%E8%BF%9B%E5%BA%A6%E5%9C%88.svg"></div></div></div></div><div class="load-more">没有更多了</div></div></div><div class="r-tab-bar"><div class="placeholder"></div><div class="bar"><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="heightFix"><div class="text">首页</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png" mode="heightFix"><div class="text on">互联</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png" mode="heightFix"><div class="text">客户</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png" mode="heightFix"><div class="text">数据</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="heightFix"><div class="text">管理</div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="互联 · 企业主页 · 企业介绍|三个等分子页；「企业概况」五行是代码里写死的另一家企业资料（图中换成示意值），「查看详情」打开写死企业">
-    <div class="phone" data-head="none" data-tab="connect">
-      <div class="body">
-        <div class="sp-head"><span class="capsule"><i></i><u></u></span><div class="ptabs"><span>合作广场</span><span>联盟</span><span class="on"><span>企业主页</span></span></div></div>
-        <div class="sp-top">
-          <div class="corp-tab"><div class="ptabs eq"><span class="on"><span>企业介绍</span></span><span>合作品牌</span><span>联系方式</span></div></div>
-          <div class="co-card">
-            <div class="h"><b>企业概况</b><span><span>查看详情</span><span>›</span></span></div>
-            <div class="co-row"><span class="l">公司名称</span><span class="v"><span>（写死）示意科技有限公司</span></span></div>
-            <div class="co-row"><span class="l">法人代表</span><span class="v"><span>张某</span></span></div>
-            <div class="co-row"><span class="l">注册资金</span><span class="v"><span>100</span></span></div>
-            <div class="co-row"><span class="l">成立时间</span><span class="v"><span>2020-01-01</span></span></div>
-            <div class="co-row"><span class="l">公司地址</span><span class="v"><span>某市某区某路 100 号 7 楼</span></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="互联 · 企业主页 · 企业介绍|三个等分子页；企业概况取当前企业（C1），无数据源的项显示「—」；「查看详情」进企业信息">
+    <div class="phone" data-nav="custom" data-sb="dark"><div class="body rpage pg-pages-page-tabBar-index"><div class="r-tab-connect"><div class="head-ph" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="head" style="padding-top:var(--status-h)"><div class="subs" style="height:var(--cnav-h)"><div class="sub">合作广场</div><div class="sub">联盟</div><div class="sub on">企业主页</div></div></div><div class="body"><div class="corp-tabs"><div class="corp-tab on">企业介绍</div><div class="corp-tab">合作品牌</div><div class="corp-tab">联系方式</div></div><div class="corp"><div class="corp-title"><div class="corp-t">企业概况</div><div class="corp-more">查看详情<div class="chev"></div></div></div><div class="corp-item"><div class="corp-label">公司名称</div><div class="corp-value">鲜果时光（深圳）科技有限公司</div></div><div class="corp-item"><div class="corp-label">法人代表</div><div class="corp-value none">—</div></div><div class="corp-item"><div class="corp-label">注册资金</div><div class="corp-value none">—</div></div><div class="corp-item"><div class="corp-label">成立时间</div><div class="corp-value none">—</div></div><div class="corp-item"><div class="corp-label">公司地址</div><div class="corp-value none">—</div></div><div class="corp-item"><div class="corp-label">行业类型</div><div class="corp-value">新零售 · 生鲜</div></div><div class="corp-item"><div class="corp-label">员工规模</div><div class="corp-value">100-499 人</div></div><div class="corp-item"><div class="corp-label">企业介绍</div><div class="corp-value">专注社区鲜果零售与会员运营的连锁品牌</div></div></div></div></div><div class="r-tab-bar"><div class="placeholder"></div><div class="bar"><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="heightFix"><div class="text">首页</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png" mode="heightFix"><div class="text on">互联</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png" mode="heightFix"><div class="text">客户</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png" mode="heightFix"><div class="text">数据</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="heightFix"><div class="text">管理</div></div></div></div></div></div>
   </div>
 </div>
 
 <!-- 2 互联 Tab：企业主页另两个子页与空状态 -->
 <div class="board" data-s="space-states">
-  <div class="screen" data-cap="联盟 · 我参与的为空|列表为空时显示公共空状态「暂无数据」；请求中是微信「加载中」浮层">
-    <div class="phone" data-head="none" data-tab="connect">
-      <div class="body">
-        <div class="sp-head"><span class="capsule"><i></i><u></u></span><div class="ptabs"><span>合作广场</span><span class="on"><span>联盟</span></span><span>企业主页</span></div></div>
-        <div class="sp-top">
-          <div class="cardItem"><div class="segtab"><span>我发起的</span><span class="on"><span>我参与的</span></span></div></div>
-          <div class="tempty lo"><i class="pic"></i><span>暂无数据</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="联盟 · 我参与的为空|空态「暂无联盟」+「去合作广场」；首屏为两张骨架卡">
+    <div class="phone" data-nav="custom" data-sb="dark"><div class="body rpage pg-pages-page-tabBar-index"><div class="r-tab-connect"><div class="head-ph" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="head" style="padding-top:var(--status-h)"><div class="subs" style="height:var(--cnav-h)"><div class="sub">合作广场</div><div class="sub on">联盟</div><div class="sub">企业主页</div></div></div><div class="body"><div class="seg-card"><div class="seg"><div class="seg-item">我发起的</div><div class="seg-item on">我参与的</div></div></div><div class="empty-box"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无联盟</div><div class="action">去合作广场</div></div></div></div></div></div><div class="r-tab-bar"><div class="placeholder"></div><div class="bar"><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="heightFix"><div class="text">首页</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png" mode="heightFix"><div class="text on">互联</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png" mode="heightFix"><div class="text">客户</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png" mode="heightFix"><div class="text">数据</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="heightFix"><div class="text">管理</div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="企业主页 · 合作品牌|写死的两行品牌（图中换成示意名称），点行 toast「暂未开发」">
-    <div class="phone" data-head="none" data-tab="connect">
-      <div class="body">
-        <div class="sp-head"><span class="capsule"><i></i><u></u></span><div class="ptabs"><span>合作广场</span><span>联盟</span><span class="on"><span>企业主页</span></span></div></div>
-        <div class="sp-top">
-          <div class="corp-tab"><div class="ptabs eq"><span>企业介绍</span><span class="on"><span>合作品牌</span></span><span>联系方式</span></div></div>
-          <div class="al"><span class="th"></span><div class="tt"><div>示意品牌甲</div><div class="note"><span>6906家门店</span></div></div><span class="ar"></span></div>
-          <div class="al"><span class="th"></span><div class="tt"><div>示意品牌乙</div><div class="note"><span>6382家门店</span></div></div><span class="ar"></span></div>
-        </div>
-        <div class="toast">暂未开发</div>
-      </div>
-    </div>
+  <div class="screen" data-cap="企业主页 · 合作品牌|原为代码常量、暂无数据源（C1）：空态「暂无合作品牌」">
+    <div class="phone" data-nav="custom" data-sb="dark"><div class="body rpage pg-pages-page-tabBar-index"><div class="r-tab-connect"><div class="head-ph" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="head" style="padding-top:var(--status-h)"><div class="subs" style="height:var(--cnav-h)"><div class="sub">合作广场</div><div class="sub">联盟</div><div class="sub on">企业主页</div></div></div><div class="body"><div class="corp-tabs"><div class="corp-tab">企业介绍</div><div class="corp-tab on">合作品牌</div><div class="corp-tab">联系方式</div></div><div class="empty-box"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无合作品牌</div></div></div></div></div></div><div class="r-tab-bar"><div class="placeholder"></div><div class="bar"><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="heightFix"><div class="text">首页</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png" mode="heightFix"><div class="text on">互联</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png" mode="heightFix"><div class="text">客户</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png" mode="heightFix"><div class="text">数据</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="heightFix"><div class="text">管理</div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="企业主页 · 联系方式|写死的公司网址（可复制）、公众号、地址与三位联系人卡片（邮箱可复制）；图中换成示意值">
-    <div class="phone" data-head="none" data-tab="connect">
-      <div class="body">
-        <div class="sp-head"><span class="capsule"><i></i><u></u></span><div class="ptabs"><span>合作广场</span><span>联盟</span><span class="on"><span>企业主页</span></span></div></div>
-        <div class="sp-top">
-          <div class="corp-tab"><div class="ptabs eq"><span>企业介绍</span><span>合作品牌</span><span class="on"><span>联系方式</span></span></div></div>
-          <div class="co-card">
-            <div class="h"><b>联系方式</b></div>
-            <div class="co-row"><span class="l">公司网址</span><span class="v"><span>https://example.com</span><span class="cp">复制</span></span></div>
-            <div class="co-row"><span class="l">公众号</span><span class="v"><span>示意商服</span></span></div>
-            <div class="co-row"><span class="l">公司地址</span><span class="v"><span>某市某区某大道 1 号某中心 17 层</span></span></div>
-            <div class="co-row"><span class="l">联系人</span>
-              <div class="co-list">
-                <div><span>张三</span><br><span>1600000000</span><span class="em"><span>zhangsan@example.com</span><span class="cp" style="display:flex;align-items:center"><span style="margin:0 9px;color:#999">|</span><span>复制</span></span></span></div>
-                <div><span>李四</span><br><span>1600000000</span><span class="em"><span>lisi@example.com</span><span style="margin:0 9px;color:#999">|</span><span>复制</span></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="企业主页 · 联系方式|公司网址（可复制）、公众号、公司地址、联系人；无数据源时显示「—」，不出「复制」">
+    <div class="phone" data-nav="custom" data-sb="dark"><div class="body rpage pg-pages-page-tabBar-index"><div class="r-tab-connect"><div class="head-ph" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="head" style="padding-top:var(--status-h)"><div class="subs" style="height:var(--cnav-h)"><div class="sub">合作广场</div><div class="sub">联盟</div><div class="sub on">企业主页</div></div></div><div class="body"><div class="corp-tabs"><div class="corp-tab">企业介绍</div><div class="corp-tab">合作品牌</div><div class="corp-tab on">联系方式</div></div><div class="corp"><div class="corp-title"><div class="corp-t">联系方式</div></div><div class="corp-item"><div class="corp-label">公司网址</div><div class="corp-value none"><span>—</span></div></div><div class="corp-item"><div class="corp-label">公众号</div><div class="corp-value none"><span>—</span></div></div><div class="corp-item"><div class="corp-label">公司地址</div><div class="corp-value none"><span>—</span></div></div><div class="corp-item"><div class="corp-label">联系人</div><div class="corp-value none"><span>—</span></div></div></div></div></div><div class="r-tab-bar"><div class="placeholder"></div><div class="bar"><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="heightFix"><div class="text">首页</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png" mode="heightFix"><div class="text on">互联</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png" mode="heightFix"><div class="text">客户</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png" mode="heightFix"><div class="text">数据</div></div><div class="item"><img class="icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="heightFix"><div class="text">管理</div></div></div></div></div></div>
   </div>
 </div>
 
 <!-- 3 添加联盟（subpages/union/union-add，自定义青色头） -->
 <div class="board" data-s="union-form">
-  <div class="screen" data-cap="添加星图联盟 · 联盟|青色自定义头「添加{类型}」；Tab 联盟 / 设置；联盟名称、招募要求文本框（无标题）、封面；底部通栏「取消 / 创建」">
-    <div class="phone" data-head="brand" data-title="添加星图联盟" data-back>
-      <div class="body">
-        <div class="atabs"><span class="on"><span>联盟</span></span><span>设置</span></div>
-        <div class="ua-title">基本信息</div>
-        <div class="ua-card">
-          <div class="ua-in"><span class="t"><span>联盟名称</span><em>*</em></span><span class="v"><span>华东探店达人联盟</span></span></div>
-          <div class="ua-ta f">粉丝 1 万以上的本地生活达人，月均探店 4 次；合作期内优先参与新品首发。</div>
-          <div class="ua-up"><span class="t"><span>封面</span><em class="rqs">*</em></span><div class="box img"></div></div>
-        </div>
-      </div>
-      <div class="subbar"><span class="c"><span>取消</span></span><span>创建</span></div>
-    </div>
+  <div class="screen" data-cap="添加星图联盟 · 联盟|复用上下游表单 space-form?kind=union：原生青底导航「添加{类型}」；页签 联盟 / 设置；联盟名称、招募要求、封面（均必填）；底部取消 / 保存">
+    <div class="phone" data-head="brand" data-title="添加星图联盟" data-back><div class="body rpage pg-subpages-stream-space-form-index"><div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">联盟</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div><div class="row"><div class="label">联盟名称<span class="req">*</span></div><input class="val" value="鲜果时光探店达人招募计划"></div><div class="row col"><div class="label">招募要求<span class="req">*</span></div><div class="ta"><span class="ph">请填写招募要求</span></div></div><div class="row col"><div class="label">封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell add"><span class="plus">+</span></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="添加星图联盟 · 设置|管理员块没有标题：已选人头像 + 名字，后面「+」「−」两个虚线块都是重新打开企微选人；联盟标签走公共标签页">
-    <div class="phone" data-head="brand" data-title="添加星图联盟" data-back>
-      <div class="body">
-        <div class="atabs"><span>联盟</span><span class="on"><span>设置</span></span></div>
-        <div class="mg">
-          <div class="staffs">
-            <div class="staff"><div class="av"></div><span>林晓</span></div>
-            <div class="staff"><div class="av"></div><span>陈静</span></div>
-            <div class="addst"><span>+</span></div>
-            <div class="addst"><span>−</span></div>
-          </div>
-        </div>
-        <div class="mg"><span class="ic"></span><div class="tx"><b>联盟标签</b><div class="tl"><span>探店</span><span>美食</span></div></div><span class="go"></span></div>
-      </div>
-      <div class="subbar"><span class="c"><span>取消</span></span><span>创建</span></div>
-    </div>
+  <div class="screen" data-cap="添加星图联盟 · 设置|管理员（必填，「选择」调企微选人，可 × 移除）+ 联盟标签（走公共标签页）">
+    <div class="phone" data-head="brand" data-title="添加星图联盟" data-back><div class="body rpage pg-subpages-stream-space-form-index"><div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab">联盟</div><div class="tab on">设置</div></div></div></div><div class="card"><div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>周宁</span><span class="x">×</span></div><div class="staff"><span>陈晨</span><span class="x">×</span></div></div></div><div class="row"><div class="label">联盟标签</div><div class="val tags"><span class="tag">探店</span><span class="tag">深圳</span></div><div class="chev"></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="提交校验|按名称 → 招募要求 → 封面 → 管理员顺序 toast，不切子页；按钮无 loading，成功 toast「创建联盟成功」1 秒后返回">
-    <div class="phone" data-head="brand" data-title="添加星图联盟" data-back>
-      <div class="body">
-        <div class="atabs"><span>联盟</span><span class="on"><span>设置</span></span></div>
-        <div class="mg"><div class="staffs"><div class="addst"><span>+</span></div></div></div>
-        <div class="mg"><span class="ic"></span><div class="tx"><b>联盟标签</b><small>未设置</small></div><span class="go"></span></div>
-        <div class="toast">请选择管理员</div>
-      </div>
-      <div class="subbar"><span class="c"><span>取消</span></span><span>创建</span></div>
-    </div>
+  <div class="screen" data-cap="提交校验|按名称 → 招募要求 → 封面 → 管理员顺序 toast 并切到对应页签；成功 toast「创建联盟成功」后返回，互联 Tab 切到该类型并刷新">
+    <div class="phone" data-head="brand" data-title="添加星图联盟" data-back><div class="body rpage pg-subpages-stream-space-form-index"><div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">联盟</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div><div class="row"><div class="label">联盟名称<span class="req">*</span></div><input class="val" value="鲜果时光探店达人招募计划"></div><div class="row col"><div class="label">招募要求<span class="req">*</span></div><div class="ta"><span class="ph">请填写招募要求</span></div></div><div class="row col"><div class="label">封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell add"><span class="plus">+</span></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div></div><div class="toast">请上传封面</div></div>
   </div>
 </div>
 
 <!-- 4 合作计划详情：三种身份 -->
 <div class="board" data-s="detail">
-  <div class="screen" data-cap="合作计划详情 · 发起方（owner）|状态胶囊可点选；功能列表全显示（报备列表仅白名单活动，伙伴学院 / 采购商城按配置）；无底部按钮">
-    <div class="phone long" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv">
-          <div class="cv"><span>计划封面</span></div>
-          <div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div>
-        </div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="al" data-go="invest"><span class="th"><i data-i="chart"></i></span><span class="tt">招商计划</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="qr"></i></span><span class="tt">邀请二维码</span><span class="ar"></span></div>
-        <div class="al" data-go="members"><span class="th"><i data-i="scan"></i></span><span class="tt">数据雷达</span><span class="ar"></span></div>
-        <div class="al" data-go="members"><span class="th"><i data-i="users"></i></span><span class="tt">伙伴管理</span><span class="ar"></span></div>
-        <div class="al" data-go="members"><span class="th"><i data-i="customer"></i></span><span class="tt">客户管理</span><span class="ar"></span></div>
-        <div class="al" data-go="report"><span class="th"><i data-i="task"></i></span><span class="tt">报备列表</span><span class="ar"></span></div>
-        <div class="al" data-go="school"><span class="th"><i data-i="layers"></i></span><span class="tt">伙伴学院</span><span class="ar"></span></div>
-        <div class="al" data-go="school"><span class="th"><i data-i="shop"></i></span><span class="tt">采购商城</span><span class="ar"></span></div>
-        <div class="al" data-go="apply"><span class="th"><i data-i="task"></i></span><span class="tt">申请管理</span><span class="ar"></span></div>
-        <div class="al" data-go="detail-pop"><span class="th"><i data-i="set"></i></span><span class="tt">计划设置</span><span class="ar"></span></div>
-        <div style="height:24px"></div>
-      </div>
-    </div>
+  <div class="screen" data-cap="互联活动详情 · 发起方（owner）|状态胶囊可点（原生选择：不公开 / 公开 / 结束）；功能列表按身份显隐：基本信息、招商计划、邀请二维码、数据雷达、伙伴 / 客户管理、报备列表（白名单）、伙伴学堂 / 互联商城（按配置）、申请管理（待审数角标）、活动设置">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div wx="picker"><div class="status">进行中<div class="down"></div></div></div></div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%95%B0%E6%8D%AE.svg" mode="aspectFit"><div class="flex-1">招商计划</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E9%9B%B7%E8%BE%BE.svg" mode="aspectFit"><div class="flex-1">数据雷达</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8B%BC%E5%9B%A2%281%29.svg" mode="aspectFit"><div class="flex-1">伙伴管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%AE%A2%E6%88%B72.svg" mode="aspectFit"><div class="flex-1">客户管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">报备列表</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%A5%BC%E6%88%BF.svg" mode="aspectFit"><div class="flex-1">伙伴学堂</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%BA%97%E9%93%BA2.svg" mode="aspectFit"><div class="flex-1">互联商城</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">申请管理</div><span class="badge">2</span><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E8%AE%BE%E7%BD%AE.svg" mode="aspectFit"><div class="flex-1">活动设置</div><div class="chev"></div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="合作计划详情 · 伙伴（partner）|状态胶囊只读；看伙伴 / 客户 / 报备 / 学院 / 商城；底部通栏「已加入」禁用（客户身份只有基本信息与邀请二维码）">
-    <div class="phone" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv">
-          <div class="cv"><span>计划封面</span></div>
-          <div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div>
-        </div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="qr"></i></span><span class="tt">邀请二维码</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="users"></i></span><span class="tt">伙伴管理</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="customer"></i></span><span class="tt">客户管理</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="task"></i></span><span class="tt">报备列表</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="layers"></i></span><span class="tt">伙伴学院</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="shop"></i></span><span class="tt">采购商城</span><span class="ar"></span></div>
-      </div>
-      <div class="botbtn"><span class="abtn dis"><span>已加入</span></span></div>
-    </div>
+  <div class="screen" data-cap="互联活动详情 · 伙伴（partner）|状态只读，「我是：角色」；看基本信息、邀请二维码、伙伴 / 客户管理与学堂 / 商城；底部通栏「已加入」禁用">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div class="status">进行中</div></div><div class="identity">我是：城市合伙人</div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8B%BC%E5%9B%A2%281%29.svg" mode="aspectFit"><div class="flex-1">伙伴管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%AE%A2%E6%88%B72.svg" mode="aspectFit"><div class="flex-1">客户管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%A5%BC%E6%88%BF.svg" mode="aspectFit"><div class="flex-1">伙伴学堂</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%BA%97%E9%93%BA2.svg" mode="aspectFit"><div class="flex-1">互联商城</div><div class="chev"></div></div></div><div class="bottom safe-bottom"><button class="btn block" disabled>已加入</button></div></div></div></div>
   </div>
-  <div class="screen" data-cap="合作计划详情 · 意向方（扫邀请码）|只有基本信息、邀请二维码；下方申请表单：加入角色（码里带角色时不显示）、联系人、联系电话；底部「申请加入」">
-    <div class="phone" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv">
-          <div class="cv"><span>计划封面</span></div>
-          <div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div>
-        </div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="qr"></i></span><span class="tt">邀请二维码</span><span class="ar"></span></div>
-        <div class="join">
-          <div class="ain"><span class="ti rq">加入角色</span><span class="v"><span>加盟商</span></span></div>
-          <div class="ain"><span class="ti rq">联系人</span><span class="v"><span>王磊</span></span></div>
-          <div class="ain"><span class="ti rq">联系电话</span><span class="ph"><span>请填写联系电话</span></span></div>
-        </div>
-      </div>
-      <div class="botbtn"><span class="abtn"><span>申请加入</span></span></div>
-    </div>
+  <div class="screen" data-cap="互联活动详情 · 意向方（扫邀请码）|「某某 邀请你加入」；只有基本信息、邀请二维码；申请表单：加入角色（码里带角色时不显示）、联系人、联系电话；底部「申请加入」">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div class="status">进行中</div></div><div class="identity">鲜果时光华南运营中心 邀请你加入</div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div></div><div class="join-form"><div wx="picker"><div class="row"><div class="label">加入角色<span class="req">*</span></div><div class="val ph">请选择角色</div><div class="chev"></div></div></div><div class="row"><div class="label">联系人<span class="req">*</span></div><div class="val input"><span class="ph">请填写联系人昵称</span></div></div><div class="row"><div class="label">联系电话<span class="req">*</span></div><div class="val input"><span class="ph">请填写联系电话</span></div></div></div><div class="bottom safe-bottom"><button class="btn block">申请加入</button></div></div></div></div>
   </div>
 </div>
 
 <!-- 5 合作计划详情：浮层与状态 -->
 <div class="board" data-s="detail-pop">
-  <div class="screen" data-cap="邀请二维码|无标题浮层列出伙伴角色 + 客户角色；点一个角色生成小程序码，用图片预览打开（可长按保存）">
-    <div class="phone" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv"><div class="cv"><span>计划封面</span></div><div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div></div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="mask"></div>
-        <div class="fl" style="padding:6px 0 24px">
-          <div class="al"><span class="tt">加盟商</span></div>
-          <div class="al"><span class="tt">代理商</span></div>
-          <div class="al"><span class="tt">门店</span></div>
-          <div class="al"><span class="tt">商户</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="邀请二维码|浮层「选择加入角色」列出伙伴 + 客户角色；点一个角色生成小程序码，用图片预览打开（可长按保存）；未配置角色时「未配置角色」">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div wx="picker"><div class="status">进行中<div class="down"></div></div></div></div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%95%B0%E6%8D%AE.svg" mode="aspectFit"><div class="flex-1">招商计划</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E9%9B%B7%E8%BE%BE.svg" mode="aspectFit"><div class="flex-1">数据雷达</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8B%BC%E5%9B%A2%281%29.svg" mode="aspectFit"><div class="flex-1">伙伴管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%AE%A2%E6%88%B72.svg" mode="aspectFit"><div class="flex-1">客户管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">报备列表</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%A5%BC%E6%88%BF.svg" mode="aspectFit"><div class="flex-1">伙伴学堂</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%BA%97%E9%93%BA2.svg" mode="aspectFit"><div class="flex-1">互联商城</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">申请管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E8%AE%BE%E7%BD%AE.svg" mode="aspectFit"><div class="flex-1">活动设置</div><div class="chev"></div></div></div></div><div class="r-popup"><div class="mask"></div><div class="panel in round"><div class="head"><span class="title">选择加入角色</span><div class="x">×</div></div><div wx="scroll-view" class="body"><div class="slot"><div style="display:contents"><div class="menu"><div class="flex-1">城市合伙人</div><div class="chev"></div></div><div class="menu"><div class="flex-1">区域代理</div><div class="chev"></div></div><div class="menu"><div class="flex-1">门店加盟商</div><div class="chev"></div></div><div class="menu"><div class="flex-1">会员客户</div><div class="chev"></div></div></div></div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="计划设置|无标题浮层两行：删除计划（先删后编辑的顺序）、编辑计划 → 新建合作计划页（编辑态）">
-    <div class="phone" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv"><div class="cv"><span>计划封面</span></div><div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div></div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="mask"></div>
-        <div class="fl" style="padding:6px 0 24px">
-          <div class="al"><span class="tt">删除计划</span></div>
-          <div class="al" data-go="edit"><span class="tt">编辑计划</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="活动设置|原生操作菜单：编辑（进新建互联活动页编辑态）/ 删除">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div wx="picker"><div class="status">进行中<div class="down"></div></div></div></div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%95%B0%E6%8D%AE.svg" mode="aspectFit"><div class="flex-1">招商计划</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E9%9B%B7%E8%BE%BE.svg" mode="aspectFit"><div class="flex-1">数据雷达</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8B%BC%E5%9B%A2%281%29.svg" mode="aspectFit"><div class="flex-1">伙伴管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%AE%A2%E6%88%B72.svg" mode="aspectFit"><div class="flex-1">客户管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">报备列表</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%A5%BC%E6%88%BF.svg" mode="aspectFit"><div class="flex-1">伙伴学堂</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%BA%97%E9%93%BA2.svg" mode="aspectFit"><div class="flex-1">互联商城</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">申请管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E8%AE%BE%E7%BD%AE.svg" mode="aspectFit"><div class="flex-1">活动设置</div><div class="chev"></div></div></div></div></div><div class="mask"></div><div class="sheet"><div class="as"><a>编辑</a><a>删除</a><a class="cancel">取消</a></div></div></div>
   </div>
-  <div class="screen" data-cap="删除计划 · 确认|微信 showModal 只有正文「确认要删除该计划?」；确定后 toast 接口返回的 message 并返回">
-    <div class="phone" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv"><div class="cv"><span>计划封面</span></div><div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div></div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="mask"></div>
-        <div class="modal"><div class="mt" style="font-weight:400;font-size:16px;padding:30px 20px 26px">确认要删除该计划?</div><div class="mb"><a>取消</a><a class="wx">确定</a></div></div>
-      </div>
-    </div>
+  <div class="screen" data-cap="删除互联活动 · 确认|showModal 标题「删除互联活动」、说明后果，红色「删除」；确定后 toast 接口 message 并返回">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div wx="picker"><div class="status">进行中<div class="down"></div></div></div></div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%95%B0%E6%8D%AE.svg" mode="aspectFit"><div class="flex-1">招商计划</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E9%9B%B7%E8%BE%BE.svg" mode="aspectFit"><div class="flex-1">数据雷达</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8B%BC%E5%9B%A2%281%29.svg" mode="aspectFit"><div class="flex-1">伙伴管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%AE%A2%E6%88%B72.svg" mode="aspectFit"><div class="flex-1">客户管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">报备列表</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%A5%BC%E6%88%BF.svg" mode="aspectFit"><div class="flex-1">伙伴学堂</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%BA%97%E9%93%BA2.svg" mode="aspectFit"><div class="flex-1">互联商城</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%88%97%E8%A1%A8.svg" mode="aspectFit"><div class="flex-1">申请管理</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E8%AE%BE%E7%BD%AE.svg" mode="aspectFit"><div class="flex-1">活动设置</div><div class="chev"></div></div></div></div></div><div class="mask"></div><div class="modal"><div class="mt">删除互联活动</div><div class="mc">删除后伙伴与客户将无法再进入该活动，已有的加入记录与报备不再展示，且不可恢复。</div><div class="mb"><a>取消</a><a style="color:#576b95"><span style="color:#ff4d4f">删除</span></a></div></div></div>
   </div>
-  <div class="screen" data-cap="申请后 · 申请中|提交成功 toast「申请加入成功，请等待审核」，表单收起，按钮变「申请中」并禁用">
-    <div class="phone" data-head="white" data-title="合作计划详情" data-back>
-      <div class="body">
-        <div class="pv"><div class="cv"><span>计划封面</span></div><div class="hc"><div class="flex1"><div class="ti">2026 春季伙伴招募</div><div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div></div><span class="st">进行中</span></div></div>
-        <div class="al"><span class="th"><i data-i="bell"></i></span><span class="tt">基本信息</span><span class="ar"></span></div>
-        <div class="al"><span class="th"><i data-i="qr"></i></span><span class="tt">邀请二维码</span><span class="ar"></span></div>
-        <div class="toast">申请加入成功，请等待审核</div>
-      </div>
-      <div class="botbtn"><span class="abtn dis"><span>申请中</span></span></div>
-    </div>
+  <div class="screen" data-cap="申请后 · 申请中|提交成功后表单收起，提示「已提交申请，等待发起方审核」，底部按钮变「申请中」并禁用">
+    <div class="phone" data-title="互联活动" data-back><div class="body rpage pg-subpages-connect-connect-detail-index"><div class="page"><div class="preview"><div class="head-center"><img class="cover" mode="aspectFit" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png"><div class="flex-1"><div class="title ellipsis-2">鲜果时光城市合伙人计划</div><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div></div><div class="status">进行中</div></div><div class="identity">鲜果时光华南运营中心 邀请你加入</div></div><div class="menus"><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%85%AC%E5%91%8A.svg" mode="aspectFit"><div class="flex-1">基本信息</div><div class="chev"></div></div><div class="menu"><img class="menu-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="flex-1">邀请二维码</div><div class="chev"></div></div></div><div class="tip">已提交申请，等待发起方审核</div><div class="bottom safe-bottom"><button class="btn block" disabled>申请中</button></div></div></div></div>
   </div>
 </div>
 
 <!-- 6 新建 / 编辑合作计划 -->
 <div class="board" data-s="edit">
-  <div class="screen" data-cap="新建合作计划|三张卡：计划名称、关联门店、所属分类（标签）、伙伴学院、计划封面（整宽方图）；伙伴 / 客户角色（「编辑」按钮）；图文介绍组件；底部通栏「取消 / 保存合作计划」">
-    <div class="phone long" data-head="white" data-title="新建合作计划" data-back>
-      <div class="body">
-        <div class="ed">
-          <div class="tcard">
-            <div class="ain"><span class="ti rq">计划名称</span><span class="v"><span>2026 春季伙伴招募</span></span></div>
-            <div class="al"><span class="tt">关联门店</span><span class="ex">鲜果时光旗舰店</span><span class="ar"></span></div>
-            <div class="ed-list"><span>所属分类</span><span class="tg"><span class="atag s on"><span>招商</span></span><span class="atag s on"><span>加盟</span></span></span></div>
-            <div class="al"><span class="tt">伙伴学院</span><span class="ex">伙伴服务指引</span><span class="ar"></span></div>
-            <div class="upl"><div class="rq">计划封面</div><div class="pk img"></div></div>
-          </div>
-          <div class="tcard">
-            <div class="role"><span class="rt">伙伴角色</span><span class="rl">加盟商,代理商</span><span class="ad">✎编辑</span></div>
-            <div class="role" style="border-bottom:none"><span class="rt">客户角色</span><span class="rl">门店,商户</span><span class="ad">✎编辑</span></div>
-          </div>
-          <div class="tcard">
-            <div class="desc">
-              <div class="mi"><div class="mh"><span>文字</span><span class="ops"><i></i><i></i><i></i></span></div><div class="ta f">春季伙伴招募面向华东区域的加盟商与代理商，签约即享首批进货补贴…</div></div>
-              <div class="mtypes"><div><i></i><span>大图</span></div><div><i></i><span>快捷加粉</span></div><div><i></i><span>文字</span></div><div><i></i><span>视频</span></div><div><i></i><span>更多</span></div></div>
-            </div>
-          </div>
-          <div style="height:16px"></div>
-        </div>
-      </div>
-      <div class="subbar"><span class="c"><span>取消</span></span><span>保存合作计划</span></div>
-    </div>
+  <div class="screen" data-cap="新建互联活动|三张卡：计划名称、关联门店、所属分类（标签）、伙伴学堂、计划封面；伙伴 / 客户角色（「编辑」）；图文介绍编辑器（大图 / 文字 / 视频 / 更多）；底部取消 /「保存互联活动」">
+    <div class="phone" data-title="新建互联活动" data-back><div class="body rpage pg-subpages-connect-connect-edit-index"><div class="page"><div class="card"><div class="row"><div class="label">计划名称<span class="req">*</span></div><input class="val" value="鲜果时光城市合伙人计划"></div><div wx="picker"><div class="row"><div class="label">关联门店</div><div class="val">鲜果时光·南山科技园店</div><div class="chev"></div></div></div><div class="row"><div class="label">所属分类</div><div class="val tags-inline"><span class="mini-tag">城市合伙人</span></div><div class="chev"></div></div><div wx="picker"><div class="row"><div class="label">伙伴学堂</div><div class="val">新伙伴入驻</div><div class="chev"></div></div></div><div class="row col"><div class="label">计划封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="del">×</div></div></div></div></div></div><div class="card"><div class="role-row"><div class="role-title">伙伴角色<span class="req">*</span></div><div class="role-list ellipsis">城市合伙人,区域代理,门店加盟商</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div><div class="role-row"><div class="role-title">客户角色<span class="req">*</span></div><div class="role-list ellipsis">会员客户</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div></div><div class="card"><div class="r-media-editor"><div class="list"><div class="item"><div class="item-head"><div class="item-type">文字</div><div class="ops"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/2280fcd34b4b4cab91f5f3dd1cfdbc26.png"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/aa9104a8c83644dca658a64cd7fb3556.png"><img class="op" src="https://fbbc.cdn.bcebos.com/20240910/e2a8e3324d5041569560eb49bd31cc76.png"></div></div><div class="ta">招募城市合伙人，共享鲜果时光品牌与供应链，首年免加盟费。</div></div></div><div class="types"><div class="type"><div class="type-ic">图</div><div>大图</div></div><div class="type"><div class="type-ic">文</div><div>文字</div></div><div class="type"><div class="type-ic">▶</div><div>视频</div></div><div class="type"><div class="type-ic">···</div><div>更多</div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存互联活动</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="所属分类浮层|列出 CONNECT_SPACE 分类 + 「未分类」（新建默认选中），点标签切换选中；底部「确定」只关闭浮层">
-    <div class="phone" data-head="white" data-title="新建合作计划" data-back>
-      <div class="body">
-        <div class="ed"><div class="tcard"><div class="ain"><span class="ti rq">计划名称</span><span class="v"><span>2026 春季伙伴招募</span></span></div></div></div>
-        <div class="mask"></div>
-        <div class="fl" style="min-height:260px;display:flex;flex-direction:column">
-          <div class="tag-ops"><span class="atag on"><span>招商</span></span><span class="atag on"><span>加盟</span></span><span class="atag"><span>区域合作</span></span><span class="atag"><span>未分类</span></span></div>
-          <div style="flex:1"></div>
-          <div class="subbar"><span>确定</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="所属分类浮层|列出互联活动分类 +「未分类」（新建默认选中），点标签切换选中；底部「确定」只关闭浮层">
+    <div class="phone" data-title="新建互联活动" data-back><div class="body rpage pg-subpages-connect-connect-edit-index"><div class="page"><div class="card"><div class="row"><div class="label">计划名称<span class="req">*</span></div><input class="val" value="鲜果时光城市合伙人计划"></div><div wx="picker"><div class="row"><div class="label">关联门店</div><div class="val">鲜果时光·南山科技园店</div><div class="chev"></div></div></div><div class="row"><div class="label">所属分类</div><div class="val tags-inline"><span class="mini-tag">城市合伙人</span></div><div class="chev"></div></div><div wx="picker"><div class="row"><div class="label">伙伴学堂</div><div class="val">新伙伴入驻</div><div class="chev"></div></div></div><div class="row col"><div class="label">计划封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="del">×</div></div></div></div></div></div><div class="card"><div class="role-row"><div class="role-title">伙伴角色<span class="req">*</span></div><div class="role-list ellipsis">城市合伙人,区域代理,门店加盟商</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div><div class="role-row"><div class="role-title">客户角色<span class="req">*</span></div><div class="role-list ellipsis">会员客户</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div></div><div class="card"><div class="r-media-editor"><div class="list"><div class="item"><div class="item-head"><div class="item-type">文字</div><div class="ops"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/2280fcd34b4b4cab91f5f3dd1cfdbc26.png"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/aa9104a8c83644dca658a64cd7fb3556.png"><img class="op" src="https://fbbc.cdn.bcebos.com/20240910/e2a8e3324d5041569560eb49bd31cc76.png"></div></div><div class="ta">招募城市合伙人，共享鲜果时光品牌与供应链，首年免加盟费。</div></div></div><div class="types"><div class="type"><div class="type-ic">图</div><div>大图</div></div><div class="type"><div class="type-ic">文</div><div>文字</div></div><div class="type"><div class="type-ic">▶</div><div>视频</div></div><div class="type"><div class="type-ic">···</div><div>更多</div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存互联活动</div></div></div><div class="r-popup"><div class="mask"></div><div class="panel in round"><div class="head"><span class="title">所属分类</span><div class="x">×</div></div><div wx="scroll-view" class="body"><div class="slot"><div style="display:contents"><div class="tag-wrap"><div class="opt-tag">未分类</div><div class="opt-tag on">城市合伙人</div><div class="opt-tag">达人探店</div><div class="opt-tag">联名推广</div><div class="opt-tag">集采</div></div></div></div></div><div class="slot"><div style="display:contents"><div class="pop-foot safe-bottom"><div class="b ok full">确定</div></div></div></div></div></div></div></div>
   </div>
   <div class="screen" data-cap="编辑角色浮层|标题「编辑角色」；已有角色为圆角标签，点 × 删除；「+新增」出输入框，回车或「保存」加入；底部「关闭」">
-    <div class="phone" data-head="white" data-title="新建合作计划" data-back>
-      <div class="body">
-        <div class="ed"><div class="tcard"><div class="ain"><span class="ti rq">计划名称</span><span class="v"><span>2026 春季伙伴招募</span></span></div></div></div>
-        <div class="mask"></div>
-        <div class="fl" style="min-height:280px;display:flex;flex-direction:column">
-          <div class="fh"><span>编辑角色</span><span class="x">×</span></div>
-          <div class="role-tags"><span class="atag on ci"><span>加盟商</span><span class="x">×</span></span><span class="atag on ci"><span>代理商</span><span class="x">×</span></span><span class="atag ci"><span>+新增</span></span></div>
-          <div style="flex:1"></div>
-          <div class="subbar"><span>关闭</span></div>
-        </div>
-      </div>
-    </div>
+    <div class="phone" data-title="新建互联活动" data-back><div class="body rpage pg-subpages-connect-connect-edit-index"><div class="page"><div class="card"><div class="row"><div class="label">计划名称<span class="req">*</span></div><input class="val" value="鲜果时光城市合伙人计划"></div><div wx="picker"><div class="row"><div class="label">关联门店</div><div class="val">鲜果时光·南山科技园店</div><div class="chev"></div></div></div><div class="row"><div class="label">所属分类</div><div class="val tags-inline"><span class="mini-tag">城市合伙人</span></div><div class="chev"></div></div><div wx="picker"><div class="row"><div class="label">伙伴学堂</div><div class="val">新伙伴入驻</div><div class="chev"></div></div></div><div class="row col"><div class="label">计划封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="del">×</div></div></div></div></div></div><div class="card"><div class="role-row"><div class="role-title">伙伴角色<span class="req">*</span></div><div class="role-list ellipsis">城市合伙人,区域代理,门店加盟商</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div><div class="role-row"><div class="role-title">客户角色<span class="req">*</span></div><div class="role-list ellipsis">会员客户</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div></div><div class="card"><div class="r-media-editor"><div class="list"><div class="item"><div class="item-head"><div class="item-type">文字</div><div class="ops"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/2280fcd34b4b4cab91f5f3dd1cfdbc26.png"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/aa9104a8c83644dca658a64cd7fb3556.png"><img class="op" src="https://fbbc.cdn.bcebos.com/20240910/e2a8e3324d5041569560eb49bd31cc76.png"></div></div><div class="ta">招募城市合伙人，共享鲜果时光品牌与供应链，首年免加盟费。</div></div></div><div class="types"><div class="type"><div class="type-ic">图</div><div>大图</div></div><div class="type"><div class="type-ic">文</div><div>文字</div></div><div class="type"><div class="type-ic">▶</div><div>视频</div></div><div class="type"><div class="type-ic">···</div><div>更多</div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存互联活动</div></div></div><div class="r-popup"><div class="mask"></div><div class="panel in round"><div class="head"><span class="title">编辑角色</span><div class="x">×</div></div><div wx="scroll-view" class="body"><div class="slot"><div style="display:contents"><div class="tag-wrap"><div class="opt-tag on round">城市合伙人<span class="x">×</span></div><div class="opt-tag on round">区域代理<span class="x">×</span></div><div class="opt-tag on round">门店加盟商<span class="x">×</span></div></div><div class="role-input"><input class="role-ipt" value="社区团长"><div class="b ok small">保存</div></div></div></div></div><div class="slot"><div style="display:contents"><div class="pop-foot safe-bottom"><div class="b ok full">关闭</div></div></div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="首次进入（init=true）|同一页、标题仍是「新建合作计划」，底部只有「保存合作计划」；校验 toast 依次为名称 / 封面 / 伙伴角色 / 客户角色">
-    <div class="phone" data-head="white" data-title="新建合作计划" data-back>
-      <div class="body">
-        <div class="ed">
-          <div class="tcard">
-            <div class="ain"><span class="ti rq">计划名称</span><span class="ph"></span></div>
-            <div class="al"><span class="tt">关联门店</span><span class="ar"></span></div>
-            <div class="ed-list"><span>所属分类</span><span class="tg"><span class="atag s on"><span>未分类</span></span></span></div>
-            <div class="al"><span class="tt">伙伴学院</span><span class="ar"></span></div>
-            <div class="upl"><div class="rq">计划封面</div><div class="pk add"><span>+</span></div></div>
-          </div>
-        </div>
-        <div class="toast">名称不能为空</div>
-      </div>
-      <div class="subbar"><span>保存合作计划</span></div>
-    </div>
+  <div class="screen" data-cap="首次进入（init=true）|同一页，底部只有「保存互联活动」；校验 toast 依次为名称 / 封面 / 伙伴角色 / 客户角色">
+    <div class="phone" data-title="新建互联活动" data-back><div class="body rpage pg-subpages-connect-connect-edit-index"><div class="page"><div class="card"><div class="row"><div class="label">计划名称<span class="req">*</span></div><div class="val input"><span class="ph">请输入名称</span></div></div><div wx="picker"><div class="row"><div class="label">关联门店</div><div class="val ph">请选择</div><div class="chev"></div></div></div><div class="row"><div class="label">所属分类</div><div class="val tags-inline"><span class="mini-tag">未分类</span></div><div class="chev"></div></div><div wx="picker"><div class="row"><div class="label">伙伴学堂</div><div class="val ph">请选择</div><div class="chev"></div></div></div><div class="row col"><div class="label">计划封面<span class="req">*</span></div><div class="r-image-upload"><div class="grid"><div class="cell add"><span class="plus">+</span></div></div></div></div></div><div class="card"><div class="role-row"><div class="role-title">伙伴角色<span class="req">*</span></div><div class="role-list ellipsis ph">未设置</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div><div class="role-row"><div class="role-title">客户角色<span class="req">*</span></div><div class="role-list ellipsis ph">未设置</div><div class="role-edit"><img class="role-ic" src="../../../../miniprogram/subpages/connect/assets/edit.svg">编辑</div></div></div><div class="card"><div class="r-media-editor"><div class="list"><div class="item"><div class="item-head"><div class="item-type">文字</div><div class="ops"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/2280fcd34b4b4cab91f5f3dd1cfdbc26.png"><img class="op dis" src="https://fbbc.cdn.bcebos.com/20240910/aa9104a8c83644dca658a64cd7fb3556.png"><img class="op" src="https://fbbc.cdn.bcebos.com/20240910/e2a8e3324d5041569560eb49bd31cc76.png"></div></div><div class="ta"><span class="ph">请输入内容</span></div></div></div><div class="types"><div class="type"><div class="type-ic">图</div><div>大图</div></div><div class="type"><div class="type-ic">文</div><div>文字</div></div><div class="type"><div class="type-ic">▶</div><div>视频</div></div><div class="type"><div class="type-ic">···</div><div>更多</div></div></div></div></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">保存互联活动</div></div></div></div><div class="toast">请输入计划名称</div></div>
   </div>
 </div>
 
 <!-- 7 合作计划（基本信息）· 伙伴 / 客户管理 · 数据雷达 -->
 <div class="board" data-s="members">
-  <div class="screen" data-cap="合作计划（基本信息）|灰底，封面铺顶；圆形头像（取值写错，恒为空）+ 白字计划名；下方卡片：创建时间 + 图文介绍">
-    <div class="phone ph-gray999" data-head="white" data-title="合作计划" data-back>
-      <div class="body">
-        <div class="intro">
-          <div class="cvr"></div>
-          <div class="in">
-            <div class="own"><div class="av"></div><span>2026 春季伙伴招募</span></div>
-            <div class="tcard"><div class="ml">
-              <div class="dt"><span class="clk16"></span><span>2026-11-18 10:20:35</span></div>
-              <div class="ex"><div>春季伙伴招募面向华东区域的加盟商与代理商，签约即享首批进货补贴与门店物料支持。</div><div class="img"></div><div>伙伴可在「伙伴学院」查看入驻须知，在「采购商城」采购商品。</div></div>
-            </div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="基本信息（connect-introduce）|封面铺顶，活动 logo + 名称压在封面下沿；白卡：创建时间 + 图文介绍（无介绍「暂无介绍」）">
+    <div class="phone" data-title="基本信息" data-back><div class="body rpage pg-subpages-connect-connect-introduce-index"><div class="page"><img class="cover" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/champion.png" mode="aspectFill"><div class="intro"><div class="owner"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><span class="name ellipsis-2">鲜果时光城市合伙人计划</span></div><div class="card"><div class="date"><img class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg">2026-11-20 10:30:00</div><div class="r-media-view"><div class="list"><div class="item"><span class="text">招募城市合伙人，共享鲜果时光品牌与供应链，首年免加盟费。
+合伙人可获得区域门店分润与会员运营支持。</span></div></div></div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="伙伴管理|每个伙伴一张卡：主标题取企业简介（无则企业名），副标题为企业名 + 角色胶囊；伙伴视角只看自己邀请的；可下拉、触底">
-    <div class="phone" data-head="white" data-title="伙伴管理" data-back>
-      <div class="body">
-        <div class="pl">
-          <div class="tcard"><div class="al"><span class="mlogo ml1"><span>茶</span></span><div class="tt"><div>茶语轩餐饮连锁</div><div class="note"><span>茶语轩</span><span class="rtag">加盟商</span></div></div><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="mlogo ml2"><span>麦</span></span><div class="tt"><div>麦香坊</div><div class="note"><span>麦香坊</span><span class="rtag">代理商</span></div></div><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="mlogo ml4"><span>禾</span></span><div class="tt"><div>禾田连锁超市</div><div class="note"><span>禾田超市</span><span class="rtag">加盟商</span></div></div><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="mlogo ml5"><span>晨</span></span><div class="tt"><div>晨光便利</div><div class="note"><span>晨光便利</span><span class="rtag">加盟商</span></div></div><span class="ar"></span></div></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="伙伴管理|每个伙伴一行：logo、企业简介（无则企业名）、企业名 + 角色标签、箭头；伙伴视角只看自己邀请的；下拉刷新、触底分页">
+    <div class="phone" data-title="伙伴管理" data-back><div class="body rpage pg-subpages-connect-member-list-index"><div class="list"><div class="item"><img class="logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="main"><div class="title ellipsis">鲜果时光华南运营中心</div><div class="note"><span class="ellipsis">鲜果时光（深圳）科技有限公司</span><span class="role">城市合伙人</span></div></div><div class="chev"></div></div><div class="item"><img class="logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="main"><div class="title ellipsis">果然鲜供应链</div><div class="note"><span class="ellipsis">果然鲜（广州）供应链有限公司</span><span class="role">区域代理</span></div></div><div class="chev"></div></div><div class="item"><img class="logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="main"><div class="title ellipsis">青禾到家</div><div class="note"><span class="ellipsis">青禾到家（杭州）网络科技有限公司</span><span class="role">门店加盟商</span></div></div><div class="chev"></div></div></div><div class="load-more">没有更多了</div></div></div>
   </div>
-  <div class="screen" data-cap="客户管理 · 空|没有客户时显示公共空状态「暂无数据」；本页未开下拉刷新">
-    <div class="phone" data-head="white" data-title="客户管理" data-back>
-      <div class="body"><div class="tempty" style="padding-top:240px"><i class="pic"></i><span>暂无数据</span></div></div>
-    </div>
+  <div class="screen" data-cap="客户管理 · 空|同一页 kind=customer：没有客户时空态「暂无客户」">
+    <div class="phone" data-title="客户管理" data-back><div class="body rpage pg-subpages-connect-member-list-index"><div class="list"></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无客户</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="数据雷达 · 总览|灰色导航栏；四个 Tab（伙伴画像 / 客户画像为「开发中~」）；昨日数据六格恒为 0、环比恒「-」，「新增桌台数」出现两次；对比图写死全 0">
-    <div class="phone" data-head="gray" data-title="数据雷达" data-back>
-      <div class="body" style="background:#f7f7f7">
-        <div class="dr">
-          <div class="atabs"><span class="on"><span>总览</span></span><span>合作统计</span><span>伙伴画像</span><span>客户画像</span></div>
-          <div class="tcard">
-            <div class="cn">昨日数据</div>
-            <div class="grid6">
-              <div><div class="nm">新增伙伴数</div><b>0</b><div class="rg"><span>日</span><span>-</span></div><div class="rg"><span>周</span><span>-</span></div><div class="rg"><span>月</span><span>-</span></div></div>
-              <div><div class="nm">新增客户数</div><b>0</b><div class="rg"><span>日</span><span>-</span></div><div class="rg"><span>周</span><span>-</span></div><div class="rg"><span>月</span><span>-</span></div></div>
-              <div><div class="nm">新增用户数</div><b>0</b><div class="rg"><span>日</span><span>-</span></div><div class="rg"><span>周</span><span>-</span></div><div class="rg"><span>月</span><span>-</span></div></div>
-              <div><div class="nm">新增门店数</div><b>0</b><div class="rg"><span>日</span><span>-</span></div><div class="rg"><span>周</span><span>-</span></div><div class="rg"><span>月</span><span>-</span></div></div>
-              <div><div class="nm">新增桌台数</div><b>0</b><div class="rg"><span>日</span><span>-</span></div><div class="rg"><span>周</span><span>-</span></div><div class="rg"><span>月</span><span>-</span></div></div>
-              <div><div class="nm">新增桌台数</div><b>0</b><div class="rg"><span>日</span><span>-</span></div><div class="rg"><span>周</span><span>-</span></div><div class="rg"><span>月</span><span>-</span></div></div>
-            </div>
-          </div>
-          <div class="tcard">
-            <div class="cn">对比数据</div>
-            <div class="op"><span class="l">对比指标</span><span class="r">新增伙伴数/新增客户数 ⌄</span></div>
-            <div class="flat"></div>
-            <div class="lg"><span><i style="background:rgb(130,134,233)"></i>当前</span><span><i style="background:rgb(106,188,246)"></i>1天前</span><span><i style="background:rgb(243,158,77)"></i>7天前</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="数据雷达 · 总览|页签 总览 / 合作统计 / 伙伴画像 / 客户画像（后两项「开发中~」）；统计接口未定（B1），昨日数据五格与环比显示「—」，对比数据「暂无数据」">
+    <div class="phone" data-title="数据雷达" data-back><div class="body rpage pg-subpages-connect-connect-data-radar-index"><div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">总览</div><div class="tab">合作统计</div><div class="tab">伙伴画像</div><div class="tab">客户画像</div></div></div></div><div class="page"><div class="ocard"><div class="ocard-title">昨日数据</div><div class="grid"><div class="cell"><div class="name">新增伙伴数</div><div class="num">—</div><div class="ring"><span>日</span><span class="ring-v">—</span></div><div class="ring"><span>周</span><span class="ring-v">—</span></div><div class="ring"><span>月</span><span class="ring-v">—</span></div></div><div class="cell"><div class="name">新增客户数</div><div class="num">—</div><div class="ring"><span>日</span><span class="ring-v">—</span></div><div class="ring"><span>周</span><span class="ring-v">—</span></div><div class="ring"><span>月</span><span class="ring-v">—</span></div></div><div class="cell"><div class="name">新增用户数</div><div class="num">—</div><div class="ring"><span>日</span><span class="ring-v">—</span></div><div class="ring"><span>周</span><span class="ring-v">—</span></div><div class="ring"><span>月</span><span class="ring-v">—</span></div></div><div class="cell"><div class="name">新增门店数</div><div class="num">—</div><div class="ring"><span>日</span><span class="ring-v">—</span></div><div class="ring"><span>周</span><span class="ring-v">—</span></div><div class="ring"><span>月</span><span class="ring-v">—</span></div></div><div class="cell"><div class="name">新增桌台数</div><div class="num">—</div><div class="ring"><span>日</span><span class="ring-v">—</span></div><div class="ring"><span>周</span><span class="ring-v">—</span></div><div class="ring"><span>月</span><span class="ring-v">—</span></div></div></div></div><div class="ocard"><div class="ocard-title">对比数据</div><div class="ocard-body"><div class="r-chart-options"><div class="opts"><div class="name">对比指标</div><div wx="picker"><div class="sel">新增伙伴数/新增客户数<div class="down"></div></div></div></div></div><div class="chart-ph">暂无数据</div></div></div></div></div></div>
   </div>
 </div>
 
 <!-- 8 申请列表 -->
 <div class="board" data-s="apply">
-  <div class="screen" data-cap="申请列表|卡片：「申请成为：角色」+ 同意 / 拒绝小按钮；申请企业头像、名称、简介、联系人与联系电话（明文）；有邀请方时再列「邀请方：」企业与邀请人">
-    <div class="phone" data-head="white" data-title="申请列表" data-back>
-      <div class="body">
-        <div class="ap-wrap">
-          <div class="apl">
-            <div class="top"><span class="k"><span>申请成为：</span><span style="color:#13c2c2">加盟商</span></span><span class="ops"><span class="sbtn"><span>同意</span></span><span class="sbtn sec"><span>拒绝</span></span></span></div>
-            <div class="sl bb"><span class="av ml1"><span>茶</span></span><div class="si"><div>茶语轩</div><div class="s2">茶语轩餐饮连锁</div><div class="r2"><span>联系人：王磊</span><span>联系电话：13800138000</span></div></div></div>
-            <div>邀请方：</div>
-            <div class="sl"><span class="av ml3"><span>鲜</span></span><div class="si"><div>鲜果时光</div><div class="s2">邀请人：林晓</div></div></div>
-          </div>
-          <div class="apl">
-            <div class="top"><span class="k"><span>申请成为：</span><span style="color:#13c2c2">门店</span></span><span class="ops"><span class="sbtn"><span>同意</span></span><span class="sbtn sec"><span>拒绝</span></span></span></div>
-            <div class="sl"><span class="av ml4"><span>禾</span></span><div class="si"><div>禾田超市</div><div class="r2"><span>联系人：赵敏</span><span>联系电话：13900139000</span></div></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="申请管理|标题「申请管理」；卡片：「申请成为：角色」+ 同意 / 拒绝；申请企业 logo、名称、简介、联系人 +「拨打电话」（不再明文显示号码）；有邀请方时再列「邀请方：」企业与邀请人">
+    <div class="phone" data-title="申请管理" data-back><div class="body rpage pg-subpages-connect-connect-apply-list-index"><div class="list"><div class="item"><div class="top"><div class="role-line ellipsis">申请成为：<span class="t-primary">城市合伙人</span></div><div class="ops"><div class="mini ok">同意</div><div class="mini plain">拒绝</div></div></div><div class="seller bb"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="s-name ellipsis">果然鲜供应链</div><div class="second ellipsis-2">华南生鲜供应链服务商，覆盖 120 家社区门店</div><div class="contact second"><span class="flex-1 ellipsis">联系人：王思远</span><span class="call">拨打电话</span></div></div></div><div class="inv-label">邀请方：</div><div class="seller"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="s-name ellipsis">鲜果时光华南运营中心</div><div class="second">邀请人：周宁</div></div></div></div><div class="item"><div class="top"><div class="role-line ellipsis">申请成为：<span class="t-primary">门店加盟商</span></div><div class="ops"><div class="mini ok">同意</div><div class="mini plain">拒绝</div></div></div><div class="seller"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="s-name ellipsis">一颗莓甜品</div><div class="second ellipsis-2">深圳宝安甜品连锁，3 家门店</div><div class="contact second"><span class="flex-1 ellipsis">联系人：赵一鸣</span><span class="call">拨打电话</span></div></div></div></div></div><div class="load-more">没有更多了</div></div></div>
   </div>
-  <div class="screen" data-cap="同意 / 拒绝之后|两个按钮都直接生效（无确认），toast「操作成功」后整表下拉重拉">
-    <div class="phone" data-head="white" data-title="申请列表" data-back>
-      <div class="body">
-        <div class="ap-wrap">
-          <div class="apl">
-            <div class="top"><span class="k"><span>申请成为：</span><span style="color:#13c2c2">门店</span></span><span class="ops"><span class="sbtn"><span>同意</span></span><span class="sbtn sec"><span>拒绝</span></span></span></div>
-            <div class="sl"><span class="av ml4"><span>禾</span></span><div class="si"><div>禾田超市</div><div class="r2"><span>联系人：赵敏</span><span>联系电话：13900139000</span></div></div></div>
-          </div>
-        </div>
-        <div class="toast">操作成功</div>
-      </div>
-    </div>
+  <div class="screen" data-cap="同意 / 拒绝之后|操作中该卡按钮置灰防重复，成功 toast「操作成功」后重拉列表">
+    <div class="phone" data-title="申请管理" data-back><div class="body rpage pg-subpages-connect-connect-apply-list-index"><div class="list"><div class="item"><div class="top"><div class="role-line ellipsis">申请成为：<span class="t-primary">门店加盟商</span></div><div class="ops"><div class="mini ok">同意</div><div class="mini plain">拒绝</div></div></div><div class="seller"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="s-name ellipsis">一颗莓甜品</div><div class="second ellipsis-2">深圳宝安甜品连锁，3 家门店</div><div class="contact second"><span class="flex-1 ellipsis">联系人：赵一鸣</span><span class="call">拨打电话</span></div></div></div></div></div><div class="load-more">没有更多了</div></div><div class="toast">操作成功</div></div>
   </div>
-  <div class="screen" data-cap="申请列表 · 空|没有待审核申请时显示「暂无数据」">
-    <div class="phone" data-head="white" data-title="申请列表" data-back>
-      <div class="body"><div class="tempty" style="padding-top:240px"><i class="pic"></i><span>暂无数据</span></div></div>
-    </div>
+  <div class="screen" data-cap="申请管理 · 空|没有待审核申请：空态「暂无申请」">
+    <div class="phone" data-title="申请管理" data-back><div class="body rpage pg-subpages-connect-connect-apply-list-index"><div class="list"></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无申请</div></div></div></div></div>
   </div>
 </div>
 
 <!-- 9 伙伴学院 · 商品采购 -->
 <div class="board" data-s="school">
-  <div class="screen" data-cap="伙伴学院|顶部公共搜索栏（占位「请输入名称」）+ 排序图标；每条内容一张卡：缩略图 + 标题 + 箭头，点进服务指引详情；触底分页">
-    <div class="phone" data-head="white" data-title="伙伴学院" data-back>
-      <div class="body">
-        <div class="sch">
-          <div class="flt" style="margin:0 -10px"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div>
-          <div class="tcard"><div class="al"><span class="thumb28 tb1"></span><span class="tt">新伙伴入驻须知</span><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="thumb28 tb2"></span><span class="tt">如何提交活跃补贴报备</span><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="thumb28 tb3"></span><span class="tt">商品采购与结算说明</span><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="thumb28 tb1"></span><span class="tt">门店物料申领</span><span class="ar"></span></div></div>
-          <div class="tcard"><div class="al"><span class="thumb28 tb2"></span><span class="tt">春季新品培训</span><span class="ar"></span></div></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="伙伴学堂|吸顶搜索栏（占位「请输入名称」）+ 排序图标；每条内容一行：缩略图 + 标题 + 箭头，点进服务指引详情；触底分页">
+    <div class="phone" data-title="伙伴学堂" data-back><div class="body rpage pg-subpages-connect-connect-partners-school-index"><div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div style="display:contents"><div class="sort"><img class="sort-ic" src="../../../../miniprogram/subpages/connect/assets/filter.svg" mode="aspectFit"></div></div></div></div></div><div class="list"><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">新伙伴入驻须知</div><div class="chev"></div></div><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">门店开业筹备清单</div><div class="chev"></div></div><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">物料申领流程</div><div class="chev"></div></div><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">活跃补贴报备说明</div><div class="chev"></div></div></div><div class="load-more">没有更多了</div></div></div>
   </div>
-  <div class="screen" data-cap="排序|点排序图标弹 taro-ui 操作菜单：按添加时间排序 / 按权重排序（当前项带升降箭头）/ 取消">
-    <div class="phone" data-head="white" data-title="伙伴学院" data-back>
-      <div class="body">
-        <div class="sch">
-          <div class="flt" style="margin:0 -10px"><div class="sr"><span>请输入名称</span></div><span class="fi"></span></div>
-          <div class="tcard"><div class="al"><span class="thumb28 tb1"></span><span class="tt">新伙伴入驻须知</span><span class="ar"></span></div></div>
-        </div>
-        <div class="mask"></div>
-        <div class="ash"><span>按添加时间排序</span><span><span>按权重排序</span><span>↓</span></span><span class="cc">取消</span></div>
-      </div>
-    </div>
+  <div class="screen" data-cap="排序|原生操作菜单：按添加时间排序 / 按权重排序，当前项带升降箭头">
+    <div class="phone" data-title="伙伴学堂" data-back><div class="body rpage pg-subpages-connect-connect-partners-school-index"><div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div style="display:contents"><div class="sort"><img class="sort-ic" src="../../../../miniprogram/subpages/connect/assets/filter.svg" mode="aspectFit"></div></div></div></div></div><div class="list"><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">新伙伴入驻须知</div><div class="chev"></div></div><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">门店开业筹备清单</div><div class="chev"></div></div><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">物料申领流程</div><div class="chev"></div></div><div class="item"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="title flex-1 ellipsis-2">活跃补贴报备说明</div><div class="chev"></div></div></div><div class="load-more">没有更多了</div></div><div class="mask"></div><div class="sheet"><div class="as"><a>按添加时间排序 ↓</a><a>按权重排序</a><a class="cancel">取消</a></div></div></div>
   </div>
-  <div class="screen" data-cap="商品采购|左侧竖排 Tab 为商品第一个分类；右侧商品行：图、名称、简介、价格位固定「暂不出售」；点商品打开微信小店首页">
-    <div class="phone" data-head="white" data-title="商品采购" data-back>
-      <div class="body">
-        <div class="mk">
-          <div class="vt"><span class="on"><span>鲜果礼盒</span></span><span>果切</span><span>饮品原料</span><span>门店物料</span></div>
-          <div class="pl2">
-            <div class="pd"><div class="pi tb2"></div><div class="m"><div class="n">春季鲜果礼盒 A 款</div><div class="d">当季水果 6 种组合装</div><div class="pr">暂不出售</div></div></div>
-            <div class="pd"><div class="pi tb1"></div><div class="m"><div class="n">时令水果拼盘礼盒</div><div class="d">门店现切，冷链配送</div><div class="pr">暂不出售</div></div></div>
-            <div class="pd"><div class="pi tb3"></div><div class="m"><div class="n">进口车厘子礼盒 2kg</div><div class="d">JJ 级，整箱发货</div><div class="pr">暂不出售</div></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="互联商城|左侧纵向分类 Tab；右侧商品行：图、名称、简介、「去小店查看」；点商品打开微信小店">
+    <div class="phone" data-title="互联商城" data-back><div class="body rpage pg-subpages-connect-connect-market-index"><div class="wrap"><div wx="scroll-view" class="left"><div class="tab ellipsis on">当季鲜果</div><div class="tab ellipsis">礼盒</div><div class="tab ellipsis">果切</div></div><div wx="scroll-view" class="right"><div class="prod"><img class="img" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="name ellipsis-2">丹东草莓 · 礼盒装 2 斤</div><div class="desc ellipsis">当季现摘，冷链直达</div><div class="price">去小店查看</div></div></div><div class="prod"><img class="img" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="name ellipsis-2">阳光玫瑰青提 1.5 斤</div><div class="desc ellipsis">无籽脆甜</div><div class="price">去小店查看</div></div></div><div class="prod"><img class="img" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="info"><div class="name ellipsis-2">海南金煌芒 5 斤</div><div class="price">去小店查看</div></div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="伙伴学院 · 无结果|搜索无结果或分类下无内容：「暂无数据」；本页未开下拉刷新">
-    <div class="phone" data-head="white" data-title="伙伴学院" data-back>
-      <div class="body">
-        <div class="sch"><div class="flt" style="margin:0 -10px"><div class="sr"><span class="v"><span>结算</span></span></div><span class="fi"></span></div></div>
-        <div class="tempty" style="padding-top:200px"><i class="pic"></i><span>暂无数据</span></div>
-      </div>
-    </div>
+  <div class="screen" data-cap="伙伴学堂 · 无结果|搜索无结果或分类下无内容：「暂无数据」">
+    <div class="phone" data-title="伙伴学堂" data-back><div class="body rpage pg-subpages-connect-connect-partners-school-index"><div class="r-search-bar"><div class="wrap sticky"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div><div class="slot"><div style="display:contents"><div class="sort"><img class="sort-ic" src="../../../../miniprogram/subpages/connect/assets/filter.svg" mode="aspectFit"></div></div></div></div></div><div class="list"></div><div class="empty-center"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无数据</div></div></div></div></div></div>
   </div>
 </div>
 
 <!-- 10 活跃补贴报备 -->
 <div class="board" data-s="report">
-  <div class="screen" data-cap="报备列表|白卡：报备企业名；报备状态（提交申请 / 受理中 / 报备完成 / 报备驳回）、更新时间、申请企业；底部通栏「新增报备」">
-    <div class="phone" data-head="white" data-title="报备列表" data-back>
-      <div class="body">
-        <div class="rpl"><div class="nm">茶语轩</div><div class="nt"><span>报备状态：</span><span>受理中</span></div><div class="nt"><span>更新时间：</span><span>2026-12-08 14:20:11</span></div><div class="nt"><span>申请企业：</span><span>鲜果时光</span></div></div>
-        <div class="rpl"><div class="nm">麦香坊</div><div class="nt"><span>报备状态：</span><span>提交申请</span></div><div class="nt"><span>更新时间：</span><span>2026-12-07 09:45:02</span></div><div class="nt"><span>申请企业：</span><span>鲜果时光</span></div></div>
-        <div class="rpl"><div class="nm">禾田超市</div><div class="nt"><span>报备状态：</span><span>报备完成</span></div><div class="nt"><span>更新时间：</span><span>2026-12-03 17:02:40</span></div><div class="nt"><span>申请企业：</span><span>茶语轩</span></div></div>
-      </div>
-      <div class="botbtn"><span class="abtn"><span>新增报备</span></span></div>
-    </div>
+  <div class="screen" data-cap="报备列表|白卡：报备企业名；报备状态（提交申请 / 受理中 / 报备成功 / 报备驳回，分色）、更新时间、申请企业；底部「新增报备」">
+    <div class="phone" data-title="报备列表" data-back><div class="body rpage pg-subpages-connect-connect-report-list-index"><div class="list"><div class="item"><div class="name ellipsis">果然鲜供应链</div><div class="note"><span class="k">报备状态：</span><span class="st apply">提交申请</span></div><div class="note"><span class="k">更新时间：</span>2026-12-08 15:20</div><div class="note"><span class="k">申请企业：</span><span class="ellipsis">鲜果时光华南运营中心</span></div></div><div class="item"><div class="name ellipsis">一颗莓甜品</div><div class="note"><span class="k">报备状态：</span><span class="st processing">受理中</span></div><div class="note"><span class="k">更新时间：</span>2026-12-05 10:02</div><div class="note"><span class="k">申请企业：</span><span class="ellipsis">青禾到家</span></div></div><div class="item"><div class="name ellipsis">橙心果铺</div><div class="note"><span class="k">报备状态：</span><span class="st done">报备成功</span></div><div class="note"><span class="k">更新时间：</span>2026-11-30 18:45</div><div class="note"><span class="k">申请企业：</span><span class="ellipsis">鲜果时光华南运营中心</span></div></div><div class="item"><div class="name ellipsis">青禾到家</div><div class="note"><span class="k">报备状态：</span><span class="st fail">报备驳回</span></div><div class="note"><span class="k">更新时间：</span>2026-11-21 09:13</div><div class="note"><span class="k">申请企业：</span><span class="ellipsis">青禾到家</span></div></div></div><div class="load-more">没有更多了</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">新增报备</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="新增报备|白卡居中：说明两行、「报备企业：请选择 ▾」、6 格服务码（字母自动大写）、「报备」按钮不满 6 位禁用；卡下步骤条 提交 / 受理 / 结果">
-    <div class="phone" data-head="white" data-title="活跃补贴报备" data-back>
-      <div class="body">
-        <div class="rpc">
-          <div class="h1">通过企业服务码报备</div>
-          <div class="h2">可在客户的企业微信上门服务模块中查看企业服务码</div>
-          <div class="sel"><span>报备企业：</span><span class="lg20"></span><span>麦香坊</span><span class="dn"></span></div>
-          <div class="codes"><span>A</span><span>7</span><span>K</span><span>2</span><span></span><span></span></div>
-          <div class="abtn dis"><span>报备</span></div>
-        </div>
-        <div class="asteps"><div class="s cur"><span class="c"><span>1</span></span><span>提交</span></div><div class="s"><span class="c"><span>2</span></span><span>受理</span></div><div class="s"><span class="c"><span>3</span></span><span>结果</span></div></div>
-      </div>
-    </div>
+  <div class="screen" data-cap="新增报备|白卡：说明两行、「报备企业：请选择」、6 格服务码、「报备」（不满 6 位禁用）；卡下步骤条 提交 / 受理 / 结果">
+    <div class="phone" data-title="活跃补贴报备" data-back><div class="body rpage pg-subpages-connect-connect-report-edit-index"><div class="page"><div class="card"><div class="h1">通过企业服务码报备</div><div class="h2">可在客户的企业微信上门服务模块中查看企业服务码</div><div class="seller"><span>报备企业：</span><span class="ph">请选择</span><div class="down"></div></div><div class="r-code-input"><div class="wrap"><div class="cells"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="input"></div></div></div><button class="btn submit" disabled>报备</button></div><div class="r-steps"><div class="steps"><div class="step cur"><div class="line hide"></div><div class="dot"><span>1</span></div><div class="line r"></div><div class="title">提交</div></div><div class="step"><div class="line"></div><div class="dot"><span>2</span></div><div class="line r"></div><div class="title">受理</div></div><div class="step"><div class="line"></div><div class="dot"><span>3</span></div><div class="line r hide"></div><div class="title">结果</div></div></div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="发起方 · 受理中|已提交的报备只读，可点「修改信息」；步骤条到「结果」；发起方选报备结果，驳回时填原因，「提交结果」">
-    <div class="phone" data-head="white" data-title="活跃补贴报备" data-back>
-      <div class="body">
-        <div class="rpc">
-          <div class="h1">通过企业服务码报备</div>
-          <div class="h2">可在客户的企业微信上门服务模块中查看企业服务码</div>
-          <div class="sel"><span>报备企业：</span><span class="lg20"></span><span>茶语轩</span><span class="dn"></span></div>
-          <div class="codes"><span>A</span><span>7</span><span>K</span><span>2</span><span>Q</span><span>9</span></div>
-          <div class="abtn dis"><span>报备</span></div>
-          <div class="edit">修改信息</div>
-        </div>
-        <div class="asteps"><div class="s ok"><span class="c"><span>✓</span></span><span>提交</span></div><div class="s ok"><span class="c"><span>✓</span></span><span>受理</span></div><div class="s cur"><span class="c"><span>3</span></span><span>结果</span></div></div>
-        <div class="ra" style="padding-top:12px">
-          <div class="rres"><div class="rs"><span>报备结果：</span><span>报备驳回</span></div><div class="ta">服务码与报备企业不匹配</div></div>
-          <div class="abtn"><span>提交结果</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="发起方 · 选择结果|已提交的报备只读；受理后步骤到「结果」，发起方选报备结果，驳回时填原因，「提交结果」">
+    <div class="phone" data-title="活跃补贴报备" data-back><div class="body rpage pg-subpages-connect-connect-report-edit-index"><div class="page"><div class="card"><div class="h1">通过企业服务码报备</div><div class="h2">可在客户的企业微信上门服务模块中查看企业服务码</div><div class="seller"><span>报备企业：</span><img class="logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><span>一颗莓甜品</span><div class="down"></div></div><div class="r-code-input"><div class="wrap"><div class="cells"><div class="cell">K</div><div class="cell">7</div><div class="cell">Q</div><div class="cell">2</div><div class="cell">M</div><div class="cell">X</div></div><div class="input"></div></div></div><button class="btn submit" disabled>报备</button></div><div class="r-steps"><div class="steps"><div class="step success"><div class="line hide"></div><div class="dot"><span>✓</span></div><div class="line r"></div><div class="title">提交</div></div><div class="step success"><div class="line"></div><div class="dot"><span>✓</span></div><div class="line r"></div><div class="title">受理</div></div><div class="step cur"><div class="line"></div><div class="dot"><span>3</span></div><div class="line r hide"></div><div class="title">结果</div></div></div></div><div class="card result"><div wx="picker"><div class="row"><span>报备结果：</span><span>报备驳回</span><div class="chev"></div></div></div><div class="ta">服务码与企业不匹配，请核对后重新提交</div><button class="btn block">提交结果</button></div></div></div></div>
   </div>
-  <div class="screen" data-cap="请选择报备企业|圆角浮层：搜索栏 + 灰底列表；第一行是本企业（名称后加「(本企业)」），其余为本企业邀请的伙伴；每行右侧状态，已报备的灰底不可选">
-    <div class="phone" data-head="white" data-title="活跃补贴报备" data-back>
-      <div class="body">
-        <div class="rpc"><div class="h1">通过企业服务码报备</div></div>
-        <div class="mask"></div>
-        <div class="fl sfl">
-          <div class="fh"><span>请选择报备企业</span><span class="x">×</span></div>
-          <div class="flt"><div class="sr"><span>请输入名称</span></div></div>
-          <div class="lst">
-            <div class="sfi"><span class="lg40 tb2"></span><span class="nm">麦香坊(本企业)</span><span class="st">未报备</span></div>
-            <div class="sfi"><span class="lg40 tb1"></span><span class="nm">晨光便利</span><span class="st">未报备</span></div>
-            <div class="sfi dis"><span class="lg40 tb3"></span><span class="nm">禾田超市</span><span class="st">报备成功</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="screen" data-cap="请选择报备企业|圆角浮层：搜索栏 + 列表；第一行本企业（名称后加「(本企业)」），其余为本企业邀请的伙伴；右侧报备状态，已报备的置灰不可选">
+    <div class="phone" data-title="活跃补贴报备" data-back><div class="body rpage pg-subpages-connect-connect-report-edit-index"><div class="page"><div class="card"><div class="h1">通过企业服务码报备</div><div class="h2">可在客户的企业微信上门服务模块中查看企业服务码</div><div class="seller"><span>报备企业：</span><span class="ph">请选择</span><div class="down"></div></div><div class="r-code-input"><div class="wrap"><div class="cells"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="input"></div></div></div><button class="btn submit" disabled>报备</button></div><div class="r-steps"><div class="steps"><div class="step cur"><div class="line hide"></div><div class="dot"><span>1</span></div><div class="line r"></div><div class="title">提交</div></div><div class="step"><div class="line"></div><div class="dot"><span>2</span></div><div class="line r"></div><div class="title">受理</div></div><div class="step"><div class="line"></div><div class="dot"><span>3</span></div><div class="line r hide"></div><div class="title">结果</div></div></div></div></div><div class="r-popup"><div class="mask"></div><div class="panel in round"><div class="head"><span class="title">请选择报备企业</span><div class="x">×</div></div><div wx="scroll-view" class="body"><div class="slot"><div style="display:contents"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">搜索企业名称</span></div></div></div></div><div wx="scroll-view" class="sellers"><div class="s-item"><img class="s-logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="flex-1 ellipsis">鲜果时光华南运营中心(本企业)</div><div class="s-status">未报备</div></div><div class="s-item off"><img class="s-logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="flex-1 ellipsis">果然鲜供应链</div><div class="s-status">提交申请</div></div><div class="s-item off"><img class="s-logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="flex-1 ellipsis">一颗莓甜品</div><div class="s-status">受理中</div></div><div class="s-item"><img class="s-logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="flex-1 ellipsis">橙心果铺</div><div class="s-status">未报备</div></div><div class="s-item off"><img class="s-logo" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"><div class="flex-1 ellipsis">青禾到家</div><div class="s-status">报备驳回</div></div></div></div></div></div></div></div></div></div>
   </div>
 </div>
 
 <!-- 11 招商计划 -->
 <div class="board" data-s="invest">
-  <div class="screen" data-cap="招商计划|顶部白条「年度计划 N / 已完成 M」；每条计划一行（青色竖条 + 计划名 + 箭头），点行编辑；底部通栏「制定计划」">
-    <div class="phone" data-head="white" data-title="招商计划" data-back>
-      <div class="body">
-        <div class="ivt"><div><span>年度计划</span><b>4</b></div><div><span>已完成</span><b>1</b></div></div>
-        <div class="ivi"><span class="bar"></span><span>华东区 2026 拓店计划</span><span class="ar"></span></div>
-        <div class="ivi"><span class="bar"></span><span>苏南加盟招募</span><span class="ar"></span></div>
-        <div class="ivi"><span class="bar"></span><span>浙北代理商发展</span><span class="ar"></span></div>
-        <div class="ivi"><span class="bar"></span><span>社区店试点</span><span class="ar"></span></div>
-      </div>
-      <div class="botbtn"><span class="abtn"><span>制定计划</span></span></div>
-    </div>
+  <div class="screen" data-cap="招商计划|白底两栏「年度计划 / 已完成」大数字；每条计划一行（青色竖条 + 计划名 +「已完成」+ 箭头），点行编辑；无计划「暂无招商计划」；底部「制定计划」">
+    <div class="phone" data-title="招商计划" data-back><div class="body rpage pg-subpages-connect-connect-investment-index"><div class="stat"><div class="stat-item"><div class="stat-t">年度计划</div><div class="stat-n">2</div></div><div class="stat-item"><div class="stat-t">已完成</div><div class="stat-n">1</div></div></div><div class="item"><div class="bar"></div><div class="flex-1 ellipsis">2027 年度华南拓店计划</div><div class="chev"></div></div><div class="item"><div class="bar"></div><div class="flex-1 ellipsis">2026 年度深圳加密计划</div><span class="done">已完成</span><div class="chev"></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">制定计划</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="制定计划 · 年度|白卡：计划名称输入、「请输入你的年度计划」、年度新增门店数、年度重点城市；卡下步骤条 年度 / 季度 / 月度；状态开关；底部「下一步」">
-    <div class="phone" data-head="white" data-title="招商计划" data-back>
-      <div class="body">
-        <div class="plc">
-          <div class="q">请输入你的计划名称</div>
-          <div class="line v first">苏南加盟招募</div>
-          <div class="hd">请输入你的年度计划</div>
-          <div class="tt">年度新增门店数</div>
-          <div class="line v">60</div>
-          <div class="tt">年度重点城市</div>
-          <div class="line v">苏州、无锡、常州</div>
-        </div>
-        <div class="asteps"><div class="s cur"><span class="c"><span>1</span></span><span>年度计划</span></div><div class="s"><span class="c"><span>2</span></span><span>季度计划</span></div><div class="s"><span class="c"><span>3</span></span><span>月度计划</span></div></div>
-        <div class="swi"><span>状态: 未完成</span><span class="switch"></span></div>
-      </div>
-      <div class="botbtn"><span class="abtn"><span>下一步</span></span></div>
-    </div>
+  <div class="screen" data-cap="制定计划 · 年度|白卡：计划名称、「请输入你的年度计划」两问；卡下步骤条 年度 / 季度 / 月度（可点切换）；状态开关；底部「下一步」">
+    <div class="phone" data-title="招商计划" data-back><div class="body rpage pg-subpages-connect-connect-plan-index"><div class="card"><div class="q-main">请输入你的计划名称</div><div class="ipt input"><span class="ph">计划名称</span></div><div class="head">请输入你的年度计划</div><div class="q">年度新增门店数</div><div class="ipt input"><span class="ph">请填写</span></div><div class="q">年度重点城市</div><div class="ipt input"><span class="ph">请填写</span></div></div><div class="r-steps"><div class="steps"><div class="step cur"><div class="line hide"></div><div class="dot"><span>1</span></div><div class="line r"></div><div class="title">年度计划</div></div><div class="step"><div class="line"></div><div class="dot"><span>2</span></div><div class="line r"></div><div class="title">季度计划</div></div><div class="step"><div class="line"></div><div class="dot"><span>3</span></div><div class="line r hide"></div><div class="title">月度计划</div></div></div></div><div class="switch-row"><span>状态: 未完成</span><div wx="switch" class="wx-switch" style="--sw:#13c2c2"></div></div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">下一步</div></div></div></div></div>
   </div>
-  <div class="screen" data-cap="编辑计划 · 月度|从列表进入直接停在月度、三步都打勾；多出红色「删除」（无确认）；提交前固定等 2 秒，缺项只提示「存在空值」">
-    <div class="phone" data-head="white" data-title="招商计划" data-back>
-      <div class="body">
-        <div class="plc">
-          <div class="q">请输入你的计划名称</div>
-          <div class="line v first">苏南加盟招募</div>
-          <div class="hd">请输入你的月度计划</div>
-          <div class="tt">本月新增门店数</div>
-          <div class="line v">5</div>
-          <div class="tt">本月重点城市</div>
-          <div class="line"></div>
-        </div>
-        <div class="asteps"><div class="s ok"><span class="c"><span>✓</span></span><span>年度计划</span></div><div class="s ok"><span class="c"><span>✓</span></span><span>季度计划</span></div><div class="s ok"><span class="c"><span>✓</span></span><span>月度计划</span></div></div>
-        <div class="swi"><span>状态: 已完成</span><span class="switch on"></span></div>
-        <div class="del">删除</div>
-        <div class="toast">存在空值</div>
-      </div>
-      <div class="botbtn"><span class="abtn"><span>提交</span></span></div>
-    </div>
+  <div class="screen" data-cap="编辑计划 · 月度|从列表进入，三步可直接切换；多出红色「删除」（再确认）；最后一步按钮为「提交」">
+    <div class="phone" data-title="招商计划" data-back><div class="body rpage pg-subpages-connect-connect-plan-index"><div class="card"><div class="q-main">请输入你的计划名称</div><input class="ipt" value="2027 年度华南拓店计划"><div class="head">请输入你的月度计划</div><div class="q">本月新增门店数</div><input class="ipt" value="3"><div class="q">本月重点城市</div><input class="ipt" value="深圳南山"></div><div class="r-steps"><div class="steps"><div class="step success"><div class="line hide"></div><div class="dot"><span>✓</span></div><div class="line r"></div><div class="title">年度计划</div></div><div class="step success"><div class="line"></div><div class="dot"><span>✓</span></div><div class="line r"></div><div class="title">季度计划</div></div><div class="step cur"><div class="line"></div><div class="dot"><span>3</span></div><div class="line r hide"></div><div class="title">月度计划</div></div></div></div><div class="switch-row"><span>状态: 未完成</span><div wx="switch" class="wx-switch" style="--sw:#13c2c2"></div></div><div class="del">删除</div><div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b ok">提交</div></div></div></div></div>
   </div>
 </div>
 

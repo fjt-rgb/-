@@ -2,479 +2,187 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>商务中心 · 高保真原型</title>
 <link rel="stylesheet" href="../_kit/mp.css">
+<link rel="stylesheet" href="../_kit/real.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-seat-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-seller-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-refund-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-shopall-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-shop-seatlist-index.css">
 <style>
-/* taro-base InfoPage：navigationStyle custom；头 10vh，backColor 未传 → #ff7007；底部 AtTabBar 10vh */
-.head-none{background:#ff7007;color:#fff}
-.ip-hd{height:37px;flex:none;background:#ff7007;position:relative;color:#fff}
-.ip-hd .bk{position:absolute;left:10px;bottom:9px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
-.ip-hd .capsule{top:4px;background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
-.ip-hd .capsule i{background:rgba(255,255,255,.35)}
-.ip-head{background:#ff7007;color:#fff;display:flex;align-items:center;padding:20px 25px 42px}
-.ip-head .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
-.ip-head .ic svg{width:20px;height:20px}
-.ip-head .inf{margin-left:12px;flex:1}
-.ip-head .nm{font-size:15px;font-weight:bold}
-.ip-head .ex{font-size:12px;line-height:1.4}
-.ip-ct{padding:0 12px 12px;margin-top:-25px;position:relative}
-.ip-foot{height:81px;flex:none;background:#fff;border-top:.5px solid #e5e5e5;display:flex;align-items:flex-start;padding:6px 0 3px}
-.ip-foot a{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;color:#333;font-size:14px;text-decoration:none}
-.ip-foot a svg{width:25px;height:25px;color:#999}
-.ip-foot a span{padding:3px 0;line-height:1.4}
-.ip-foot a.on{color:#13c2c2}
-.ip-foot a.on svg{color:#13c2c2}
-.chev{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin:0 4px 0 4px;flex:none;display:inline-block}
-/* business-center/index.module.scss */
-.bc-card{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
-.bc-card .ct{display:flex;align-items:center;justify-content:space-between;padding:12px;font-weight:bold;font-size:14px}
-.st4{display:flex}
-.st4 .s{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
-.st4 .s b{font-size:27px;font-weight:bold}
-.st4 .s span{margin-top:3px;font-size:12px;display:flex;align-items:center;white-space:nowrap}
-.st4 .s span .chev{width:5px;height:5px;margin-left:3px}
-.vip{margin-top:12px;padding:7.5px;background:linear-gradient(to bottom right,#fcebae,#ffeca9,#fdebb2,#faebba,#f9e7a9);border-radius:9px;box-shadow:0 0 1px 1px #ededed}
-.vip .tb{display:flex}
-.vip .tb .im{width:37.5px;height:37.5px;margin:0 5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#e0a530);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:bold;flex:none}
-.vip .tb .t2{flex:1;margin:9px 0;font-size:16px;color:#2c2e18;font-weight:bold}
-.vip .tb .dt{margin:13px 16px 0 0;font-size:12px;color:#705c27;white-space:nowrap}
-.vip .bb{display:flex;position:relative;margin-top:5px;padding:5px;background:#fff;border-radius:7px;box-shadow:0 0 1px 1px #ededed;font-size:14px}
-.vip .bb .cn{margin:5px;flex:1}
-.vip .bb .cn>div{padding:2.5px}
-.vip .bb .sn{margin-top:2.5px;color:#292929;font-weight:bold}
-.vip .bb .oi{color:#949494}
-.vip .bb .btn{width:75px;height:30px;position:absolute;right:17.5px;top:20px;text-align:center;background:linear-gradient(to bottom right,#f7d480,#f8d381,#f8d480);border-radius:7px;box-shadow:0 0 1px 1px #ededed}
-.vip .bb .btn span{line-height:30px;font-size:14px;color:#896125}
-.cc{padding:12px}
-.st-list{background:#f7f7f7;padding:12px 0;margin-bottom:12px;text-align:center;border-radius:4px;display:flex;align-items:center}
-.st-list .it{flex:1;padding:0 12px;border-right:.5px solid #e0e0e0}
-.st-list .it:last-child{border-right:none}
-.st-list .d{font-size:16px;color:#333;font-weight:500;min-height:22px}
-.st-list .n{font-size:14px;color:#999}
-.eo{display:flex;align-items:center}
-.eo .on2{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
-.eo .tl2{flex:1;display:flex;white-space:nowrap;overflow:hidden}
-.at-tag{display:inline-flex;align-items:center;font-size:12px;height:24px;padding:0 12px;margin:8px 6px 8px 0;border-radius:12px;background:#f7f7f7;border:.5px solid #f7f7f7;color:#666;white-space:nowrap}
-.at-tag.on{background:#fff;border-color:#4ed1d1;color:#4ed1d1}
-.zc svg{display:block}
-/* taro-base AtCardX，customerStyleCardX={{margin:0,paddingTop:'40rpx'}} */
-.cardx{background:#fff;box-shadow:0 0 .5px .5px #ededed;border-radius:6px;padding:20px 12px 12px;position:relative}
-.cardx .tt{position:relative;font-size:12px}
-.cardx .tt .nt{position:absolute;right:12px;top:-4px;color:#cc4a49}
-.cardx .tt .chev{position:absolute;right:0;top:50%;margin:-4px 0 0}
-/* 管理页签 managerList */
-.ml{padding:12px 12px 77px}
-.ml .lb{margin-bottom:12px;font-size:14px}
-.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
-.mi .ii{width:17.5px;height:17.5px;margin-right:12px;margin-top:3px;color:#13c2c2;flex:none;display:grid;place-items:center}
-.mi .ii svg{width:17.5px;height:17.5px}
-.mi .it{flex:1;margin-right:12px}
-.mi .it .n{font-size:15px}
-.mi .it .d{font-size:12px;color:#999;margin-top:3px}
-.mi .n1{margin-top:-2.5px;margin-right:15px;font-size:12px;color:#cc4a49;white-space:nowrap}
-.mi>.chev{align-self:center}
-/* 列表页：childPage / pageHead(AtTabs) / areaCard / shopCard / Table */
-.cp{padding:12px}
-.ph{background:#fff;padding:0 20px;box-shadow:0 1px 6px 0 rgba(0,0,0,.1);position:absolute;left:0;right:0;top:0;z-index:3;display:flex}
-.ph span{padding:16px 7.5px;font-size:13px;line-height:13px;font-weight:bold;color:#747474;position:relative;white-space:nowrap}
-.ph span:first-child{padding-left:0}
-.ph span.on{color:#333}
-.ph span.on:after{content:"";position:absolute;bottom:8px;left:calc(50% - 12.5px);width:25px;height:3px;border-radius:1.5px;background:#13c2c2}
-.ph span:first-child.on:after{left:calc(50% - 16px)}
-.ac{background:#fff;border-radius:6px;margin-bottom:12px}
-.ac .af{padding:0 12px}
-.grid{display:flex;flex-wrap:wrap}
-.grid>div{flex:0 0 33.333%;height:55px;display:flex;align-items:center;justify-content:center;color:#13c2c2;border-right:.5px solid #d6e4ef;border-bottom:.5px solid #d6e4ef;box-sizing:border-box;text-align:center;font-size:14px}
-.grid>div:nth-child(3n){border-right:none}
-.grid>div i{display:block;font-style:normal;font-size:12px;color:#999}
-.sc2{background:#fff;border-radius:6px;padding:6px}
-.flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
-.flt .sr{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px;gap:12px}
-.flt .sr .mg{width:11px;height:11px;border:1.6px solid #9b9b9b;border-radius:50%;position:relative;flex:none}.flt .sr .mg:after{content:"";position:absolute;width:5px;height:1.6px;background:#9b9b9b;right:-5px;bottom:-2px;transform:rotate(45deg)}
-.flt .fo{margin-left:12px;color:#b4b4b4;display:grid;place-items:center}.flt .fo svg{width:18px;height:18px}
-.pk{position:relative;display:flex;padding:12px 0;border-bottom:.5px solid #e3e3e3}
-.pk:after{content:"";position:absolute;width:.5px;height:30%;background:#e3e3e3;top:35%;left:50%}
-.pk>div{flex:1;display:flex;align-items:center;justify-content:center;padding:0 6px;font-size:13px;color:#999}
-.pk>div span{margin-right:6px;white-space:nowrap}
-.dn{width:6px;height:6px;border-right:1.5px solid #999;border-bottom:1.5px solid #999;transform:rotate(45deg);margin-top:-3px;flex:none}
-.sch{padding:12px 12px 0;font-size:17px}
-.tbl{margin-top:12px;margin-bottom:12px}
-.nav2{margin-bottom:12px;display:flex;align-items:center}
-.nav2 .ck{margin-right:12px;width:22.5px;height:20px;border-radius:50%;background:#fff;flex:none;position:relative}
-.nav2 .ck.on{background:#13c2c2}
-.nav2 .ck.on:after{content:"";position:absolute;left:8px;top:4px;width:5px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
-.card3{flex:1;min-width:0;background:#fff;border-radius:6px;padding:12px 12px 35px;border-top:.5px solid #f1f1f1;box-shadow:0 0 .5px .5px #ededed}
-.sl{padding:0 8px;background:#fff;position:relative}
-.sl .tl{display:flex;align-items:center;justify-content:space-between}
-.sl .nm{font-size:16px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sl .ts{color:#eda150;min-width:20%;text-align:right;font-size:12px;margin-left:6px;white-space:nowrap}
-.sl .nt{min-height:25px;margin-top:2px;color:#333;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
-.sl .tm{font-size:12px;color:#999;position:absolute;right:0;top:77.5px}
-.sl .sb{display:inline-block;height:16px;line-height:16px;padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;margin-left:6px;vertical-align:middle;font-weight:normal}
-.sl .tg{font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
-.sl .bd{background:#f6f6f6;padding:6px 0;border-radius:4px;margin:6px 0;font-size:12px;color:#999}
-.sl .bd div{padding:0 6px;line-height:1.7}
-.tbf{flex:none;background:#fff;border-top:.5px solid #e5e5e5;padding:6px 0 30px}
-.tbf .cd{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999;margin-top:-6px;margin-bottom:6px}
-.tbf .cd b{color:#000;padding:0 6px;font-weight:normal}
-.tbf .cd .a{color:#13c2c2;margin-right:12px}.tbf .cd .c{color:#13c2c2;margin-left:12px}
-.tbf .row{display:flex}
-.tbf .row a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#999;text-decoration:none;white-space:nowrap}
-.tbf .row a svg{width:22px;height:22px}
-.tbf .row a .x{width:22px;height:22px;display:grid;place-items:center;font-size:15px;color:#666}
-/* seller-list（taro-base/pages/customer/shopAll） */
-.pb{padding-top:63px;background:#f7f7f7;min-height:100%}
-.sll{margin-top:-12px}
-.sli{display:flex;margin:12px 0;padding:12px;background:#fff}
-.sli .av{width:50px;height:50px;border-radius:4px;margin-right:12px;flex:none;display:grid;place-items:center;font-size:18px;color:#fff;font-weight:bold}
-.sli .if{flex:1;min-width:0}
-.sli .sn{font-size:15px;color:#333;display:flex;align-items:center;overflow:hidden}
-.sli .sn>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sli .sn .t{padding:0 6px;color:#fff;font-size:12px;margin-left:6px;height:20px;line-height:20px;border-radius:10px;white-space:nowrap;flex:none}
-.sli .nt{color:#999;font-size:14px;line-height:1.5}
-.sli .nt .g{display:flex;flex-wrap:wrap}
-.sli .nt .g>div{flex:0 0 50%;display:flex}
-.sli .nt .g>div.w{flex-basis:100%}
-.sli .nt b{color:#333;font-weight:normal}
-.sheet.as a{font-size:14px;height:50px;line-height:50px;display:flex;align-items:center;justify-content:center;gap:4px}
-.sheet.as a .up{width:6px;height:6px;border-right:1.5px solid #333;border-bottom:1.5px solid #333;transform:rotate(45deg);margin-top:-3px}
-.emp{display:flex;flex-direction:column;align-items:center;gap:6px;color:#999;font-size:12px}
-.emp .ei{width:112px;height:84px;border-radius:8px;background:linear-gradient(180deg,#eef3f6,#fff);border:1px dashed #d0dbe3}
+/* 高保真：照抄 miniprogram 源码 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md */
+/* 系统弹层（wx.showModal / showActionSheet / showToast / picker / 原生导航色），在 .phone 里、.body 之外；与真组件层无关 */
+.head-teal{background:#13c2c2;color:#000}
+/* 系统弹层（wx.showModal / showActionSheet / showToast / picker / 原生导航色），在 .phone 里、.body 之外；与真组件层无关 */
+.head-teal{background:#13c2c2;color:#000}
+.head-orange{background:#ff7007;color:#fff}
+.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
+.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
+.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
+.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
+.wx-modal .t+.c{padding-top:12px}
+.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
+.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b .ok{color:#576b95}
+.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
+.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-as .i:first-child{border-top:0}
+.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
+.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
+.wx-toast.ic{width:136px;padding:22px 8px 16px}
+.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
+.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
+.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
+.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
+.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
+.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
+.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
+.wx-picker .col div.on{opacity:1}
+.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
+
+
+/* app.wxss 的标签选择器（view, text, image… box-sizing）在真机里也作用到自定义组件内部；kit 只给 addGlobalClass 组件加了，这里补上 */
+.rpage div, .rpage span, .rpage img, .rpage input {box-sizing:border-box}
 </style></head>
 <body>
 <div id="stage">
-
-<!-- 1 商务中心首页（InfoPage 两个 children 都渲染） -->
+<!-- 1 商务中心 pages/subpackage/business-center/index（info-shell） -->
 <div class="board" data-s="biz">
-  <div class="screen" data-cap="商务中心 · 服务商视图|initApp 解析出的企业 type=FACILITATOR：橙色自定义头只有返回箭头；「商务中心 · 管理人员权限和数据范围」；商务统计数据四格（服务商 / 商家 / 门店 / 席位）可点；VIP服务商金卡，到期时间取的是 modifiedTime；商务数据统计（账户余额写死「-」）+ 数据指标 + 紫色折线">
-    <div class="phone long" data-head="none">
-      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
-      <div class="body">
-        <div class="ip-head"><span class="ic"><i data-i="brief"></i></span><div class="inf"><div class="nm">商务中心</div><div class="ex">管理人员权限和数据范围</div></div></div>
-        <div class="ip-ct">
-          <div class="bc-card">
-            <div class="ct"><span>商务统计数据</span><span class="chev"></span></div>
-            <div class="st4">
-              <div class="s" data-go="biz-seller"><b>8</b><span>服务商 <i class="chev"></i></span></div>
-              <div class="s" data-go="biz-seller"><b>64</b><span>商家<i class="chev"></i></span></div>
-              <div class="s"><b>312</b><span>门店<i class="chev"></i></span></div>
-              <div class="s" data-go="biz-seat"><b>420</b><span>席位<i class="chev"></i></span></div>
-            </div>
-          </div>
-          <div class="vip">
-            <div class="tb"><span class="im">VIP</span><span class="t2">VIP服务商</span><span class="dt">2026-11-20 14:32 到期</span></div>
-            <div class="bb"><div class="cn"><div class="sn">鲜果时光（华东）</div><div class="oi">授权区域：上海市</div></div><div class="btn"><span>续费</span></div></div>
-          </div>
-          <div class="bc-card">
-            <div class="ct"><span>商务数据统计</span></div>
-            <div class="cc">
-              <div class="st-list"><div class="it"><div class="d">-</div><div class="n">账户余额</div></div><div class="it"><div class="d">420</div><div class="n">授权席位</div></div><div class="it"><div class="d">36</div><div class="n">空闲席位</div></div></div>
-              <div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="at-tag on">新增门店</span><span class="at-tag">门店总数</span></div></div>
-              <div class="zc"><svg viewBox="0 0 303 150" width="100%" height="150"><line x1="26" x2="299" y1="6.0" y2="6.0" stroke="#eee"/><text x="21" y="9.5" font-size="9" fill="#999" text-anchor="end">8</text><line x1="26" x2="299" y1="37.5" y2="37.5" stroke="#eee"/><text x="21" y="41.0" font-size="9" fill="#999" text-anchor="end">6</text><line x1="26" x2="299" y1="69.0" y2="69.0" stroke="#eee"/><text x="21" y="72.5" font-size="9" fill="#999" text-anchor="end">4</text><line x1="26" x2="299" y1="100.5" y2="100.5" stroke="#eee"/><text x="21" y="104.0" font-size="9" fill="#999" text-anchor="end">2</text><line x1="26" x2="299" y1="132.0" y2="132.0" stroke="#eee"/><text x="21" y="135.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="26.0" y="146" font-size="9" fill="#999" text-anchor="start">2026-07</text><text x="135.2" y="146" font-size="9" fill="#999" text-anchor="middle">2026-09</text><text x="244.4" y="146" font-size="9" fill="#999" text-anchor="middle">2026-11</text><text x="299.0" y="146" font-size="9" fill="#999" text-anchor="end">2026-12</text><path d="M26.0 84.8 C32.6 81.0 67.5 51.4 80.6 53.2 C93.7 55.1 122.1 102.4 135.2 100.5 C148.3 98.6 176.7 41.3 189.8 37.5 C202.9 33.7 231.3 70.9 244.4 69.0 C257.5 67.1 292.4 27.4 299.0 21.8 L299.0 132 L26.0 132 Z" fill="rgba(130,134,233,0.12)"/><path d="M26.0 84.8 C32.6 81.0 67.5 51.4 80.6 53.2 C93.7 55.1 122.1 102.4 135.2 100.5 C148.3 98.6 176.7 41.3 189.8 37.5 C202.9 33.7 231.3 70.9 244.4 69.0 C257.5 67.1 292.4 27.4 299.0 21.8" fill="none" stroke="rgb(130,134,233)" stroke-width="1"/></svg></div>
-            </div>
-          </div>
-        </div>
+  <div class="screen" data-cap="商务中心 · 服务商视图|企业 type=FACILITATOR：橙色头「商务中心」+ 头卡；商务统计数据四格（服务商 / 商家 / 门店 / 席位）各自可点，平台企业的标题带箭头进企业列表；VIP服务商金卡（到期日取 verified_end_time、授权区域）；商务数据统计：账户余额「—」、授权 / 空闲席位 + 数据指标 + 折线">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-pages-subpackage-business-center-index">
+        <div class="r-info-shell"><div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商务中心</span></div></div><div class="shell has-tabs"><div class="hero sub"><img class="hero-icon" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%AE%A1%E7%90%86%E8%82%A1%E4%B8%9C.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">商务中心</div><div class="hero-desc ellipsis-2">管理人员权限和数据范围</div></div></div><div class="container"><div class="slot"><div><div class="card"><div class="card-title" data-go="biz-platform">商务统计数据<div class="chev"></div></div><div class="grid4"><div class="g" data-go="biz-seller"><div class="g-n">18</div><div class="g-l">服务商<div class="chev s"></div></div></div><div class="g" data-go="biz-seller"><div class="g-n">326</div><div class="g-l">商家<div class="chev s"></div></div></div><div class="g"><div class="g-n">152</div><div class="g-l">门店<div class="chev s"></div></div></div><div class="g" data-go="biz-seat"><div class="g-n">480</div><div class="g-l">席位<div class="chev s"></div></div></div></div></div><div class="gold"><div class="g-top"><img class="badge" src="https://fbbc.cdn.bcebos.com/20241113/2a6485ef98754af894cdfbd4fe734f40.png" mode="aspectFit"><div class="g-title">VIP服务商</div><div class="g-date">2027-03-31 到期</div></div><div class="g-bottom"><div class="g-note"><div class="g-name ellipsis">鲜果时光</div><div class="g-id ellipsis">授权区域：上海市</div></div><div class="renew">续费</div></div></div><div class="card"><div class="card-title">商务数据统计</div><div class="pad"><div class="statis"><div class="s-item"><div class="s-n">—</div><div class="s-l">账户余额</div></div><div class="s-item"><div class="s-n">480</div><div class="s-l">授权席位</div></div><div class="s-item"><div class="s-n">36</div><div class="s-l">空闲席位</div></div></div><div class="r-chart-options"><div class="opts"><div class="name">数据指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增门店</div><div class="tag">门店总数</div></div></div></div><div class="r-line-chart" data-height="400" data-x="2026-07,2026-08,2026-09,2026-10,2026-11,2026-12" data-series='[{"name": "新增门店", "color": 3, "data": [3, 8, 5, 12, 9, 6]}]'></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png" mode="aspectFit"><span>商务中心</span></div><div class="tab" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div></div></div>
       </div>
-      <div class="ip-foot"><a class="on"><i data-i="brief"></i><span>商务中心</span></a><a data-go="biz"><i data-i="manage"></i><span>管理</span></a></div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="商务中心 · 企业版视图|type 不是 FACILITATOR（含 initApp 取不到）：AtCardX「企业互通账号7天过期数：N」+ 红字「查看详情」+ 箭头，整卡无点击；企业版金卡显示 verified_end_time 与组织ID；下面同一张商务数据统计">
-    <div class="phone long" data-head="none">
-      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
-      <div class="body">
-        <div class="ip-head"><span class="ic"><i data-i="brief"></i></span><div class="inf"><div class="nm">商务中心</div><div class="ex">管理人员权限和数据范围</div></div></div>
-        <div class="ip-ct">
-          <div class="cardx"><div class="tt"><span>企业互通账号7天过期数：0</span><span class="nt">查看详情</span><span class="chev"></span></div></div>
-          <div class="vip">
-            <div class="tb"><span class="im">VIP</span><span class="t2">企业版</span><span class="dt">2027-03-31到期</span></div>
-            <div class="bb"><div class="cn"><div class="sn">鲜果时光</div><div class="oi">组织ID：wwdemo0001</div></div><div class="btn"><span>续费</span></div></div>
-          </div>
-          <div class="bc-card">
-            <div class="ct"><span>商务数据统计</span></div>
-            <div class="cc">
-              <div class="st-list"><div class="it"><div class="d">-</div><div class="n">账户余额</div></div><div class="it"><div class="d">60</div><div class="n">授权席位</div></div><div class="it"><div class="d">7</div><div class="n">空闲席位</div></div></div>
-              <div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="at-tag on">新增门店</span><span class="at-tag">门店总数</span></div></div>
-              <div class="zc"><svg viewBox="0 0 303 150" width="100%" height="150"><line x1="26" x2="299" y1="6.0" y2="6.0" stroke="#eee"/><text x="21" y="9.5" font-size="9" fill="#999" text-anchor="end">8</text><line x1="26" x2="299" y1="37.5" y2="37.5" stroke="#eee"/><text x="21" y="41.0" font-size="9" fill="#999" text-anchor="end">6</text><line x1="26" x2="299" y1="69.0" y2="69.0" stroke="#eee"/><text x="21" y="72.5" font-size="9" fill="#999" text-anchor="end">4</text><line x1="26" x2="299" y1="100.5" y2="100.5" stroke="#eee"/><text x="21" y="104.0" font-size="9" fill="#999" text-anchor="end">2</text><line x1="26" x2="299" y1="132.0" y2="132.0" stroke="#eee"/><text x="21" y="135.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="26.0" y="146" font-size="9" fill="#999" text-anchor="start">2026-07</text><text x="135.2" y="146" font-size="9" fill="#999" text-anchor="middle">2026-09</text><text x="244.4" y="146" font-size="9" fill="#999" text-anchor="middle">2026-11</text><text x="299.0" y="146" font-size="9" fill="#999" text-anchor="end">2026-12</text><path d="M26.0 84.8 C32.6 81.0 67.5 51.4 80.6 53.2 C93.7 55.1 122.1 102.4 135.2 100.5 C148.3 98.6 176.7 41.3 189.8 37.5 C202.9 33.7 231.3 70.9 244.4 69.0 C257.5 67.1 292.4 27.4 299.0 21.8 L299.0 132 L26.0 132 Z" fill="rgba(130,134,233,0.12)"/><path d="M26.0 84.8 C32.6 81.0 67.5 51.4 80.6 53.2 C93.7 55.1 122.1 102.4 135.2 100.5 C148.3 98.6 176.7 41.3 189.8 37.5 C202.9 33.7 231.3 70.9 244.4 69.0 C257.5 67.1 292.4 27.4 299.0 21.8" fill="none" stroke="rgb(130,134,233)" stroke-width="1"/></svg></div>
-            </div>
-          </div>
-        </div>
+  <div class="screen" data-cap="商务中心 · 企业版视图|type 不是 FACILITATOR：「企业互通账号7天过期数：N」+ 红字「查看详情」；企业版金卡显示到期日与组织ID；续费、金卡、查看详情点按弹「开发中」；下面同一张商务数据统计">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-pages-subpackage-business-center-index">
+        <div class="r-info-shell"><div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商务中心</span></div></div><div class="shell has-tabs"><div class="hero sub"><img class="hero-icon" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%AE%A1%E7%90%86%E8%82%A1%E4%B8%9C.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">商务中心</div><div class="hero-desc ellipsis-2">管理人员权限和数据范围</div></div></div><div class="container"><div class="slot"><div><div class="card due"><span class="flex-1">企业互通账号7天过期数：2</span><span class="due-link">查看详情</span><div class="chev red"></div></div><div class="gold"><div class="g-top"><img class="badge" src="https://fbbc.cdn.bcebos.com/20241113/2a6485ef98754af894cdfbd4fe734f40.png" mode="aspectFit"><div class="g-title">企业版</div><div class="g-date">2027-03-31 到期</div></div><div class="g-bottom"><div class="g-note"><div class="g-name ellipsis">鲜果时光</div><div class="g-id ellipsis">组织ID：wwa1b2c3d4e5f60718</div></div><div class="renew">续费</div></div></div><div class="card"><div class="card-title">商务数据统计</div><div class="pad"><div class="statis"><div class="s-item"><div class="s-n">—</div><div class="s-l">账户余额</div></div><div class="s-item"><div class="s-n">20</div><div class="s-l">授权席位</div></div><div class="s-item"><div class="s-n">3</div><div class="s-l">空闲席位</div></div></div><div class="r-chart-options"><div class="opts"><div class="name">数据指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增门店</div><div class="tag">门店总数</div></div></div></div><div class="r-line-chart" data-height="400" data-x="2026-07,2026-08,2026-09,2026-10,2026-11,2026-12" data-series='[{"name": "新增门店", "color": 3, "data": [3, 8, 5, 12, 9, 6]}]'></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png" mode="aspectFit"><span>商务中心</span></div><div class="tab" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div></div></div>
       </div>
-      <div class="ip-foot"><a class="on"><i data-i="brief"></i><span>商务中心</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="商务中心 · 管理页签|无头部；四组：商户管理（账户管理、席位管理 + 红字「已购席位 N 个」）· 订单管理（订单管理、发票管理）· 结算管理（退款管理、提现管理）· 企业互通账号（互通账号管理）。账户 / 发票 / 提现 / 互通账号 url 为空，点击无反应">
-    <div class="phone long" data-head="none">
-      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
-      <div class="body">
-        <div class="ml">
-          <div class="lb">商户管理</div>
-          <div class="mi"><span class="ii"><i data-i="qr"></i></span><div class="it"><div class="n">账户管理</div><div class="d">飞冰企业账户和支付管理</div></div><span class="chev"></span></div>
-          <div class="mi" data-go="biz-seat"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">席位管理</div><div class="d">采购和分配软件授权席位</div></div><span class="n1">已购席位 420 个</span><span class="chev"></span></div>
-          <div class="lb">订单管理</div>
-          <div class="mi"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">订单管理</div><div class="d">采购产品和席位订单管理</div></div><span class="chev"></span></div>
-          <div class="mi"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">发票管理</div><div class="d">发票申请和管理</div></div><span class="chev"></span></div>
-          <div class="lb">结算管理</div>
-          <div class="mi" data-go="biz-refund"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">退款管理</div><div class="d">处理退款申请和操作</div></div><span class="chev"></span></div>
-          <div class="mi"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">提现管理</div><div class="d">处理提现申请和操作</div></div><span class="chev"></span></div>
-          <div class="lb">企业互通账号</div>
-          <div class="mi"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">互通账号管理</div><div class="d">企业微信互通账号采购和激活</div></div><span class="chev"></span></div>
-        </div>
+  <div class="screen" data-cap="商务中心 · 管理页签|无头卡；四组卡片菜单：商户管理（账户管理、席位管理 +「已购席位 N 个」）· 订单管理（订单管理、发票管理）· 结算管理（退款管理、提现管理）· 企业互通账号（互通账号管理）；账户 / 发票 / 提现 / 互通账号点按弹「开发中」">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-pages-subpackage-business-center-index">
+        <div class="r-info-shell"><div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商务中心</span></div></div><div class="shell has-tabs"><div class="plain"><div class="slot"><div class="manage"><div class="r-menu-group"><div class="label">商户管理</div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="c-main"><div class="c-name">账户管理</div><div class="c-desc">飞冰企业账户和支付管理</div></div><div class="chev"></div></div><div class="card-row" data-go="biz-seat"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit"><div class="c-main"><div class="c-name">席位管理</div><div class="c-desc">采购和分配软件授权席位</div></div><span class="extra">已购席位 480 个</span><div class="chev"></div></div></div><div class="r-menu-group"><div class="label">订单管理</div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit"><div class="c-main"><div class="c-name">订单管理</div><div class="c-desc">采购产品和席位订单管理</div></div><div class="chev"></div></div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit"><div class="c-main"><div class="c-name">发票管理</div><div class="c-desc">发票申请和管理</div></div><div class="chev"></div></div></div><div class="r-menu-group"><div class="label">结算管理</div><div class="card-row" data-go="biz-refund"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit"><div class="c-main"><div class="c-name">退款管理</div><div class="c-desc">处理退款申请和操作</div></div><div class="chev"></div></div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit"><div class="c-main"><div class="c-name">提现管理</div><div class="c-desc">处理提现申请和操作</div></div><div class="chev"></div></div></div><div class="r-menu-group"><div class="label">企业互通账号</div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit"><div class="c-main"><div class="c-name">互通账号管理</div><div class="c-desc">企业微信互通账号采购和激活</div></div><div class="chev"></div></div></div></div></div></div></div><div class="tabbar"><div class="tab" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png" mode="aspectFit"><span>商务中心</span></div><div class="tab on" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png" mode="aspectFit"><span>管理</span></div></div></div>
       </div>
-      <div class="ip-foot"><a data-go="biz"><i data-i="brief"></i><span>商务中心</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+      
     </div>
   </div>
 </div>
-
-<!-- 2 首屏瞬间 · 切换数据指标 -->
+<!-- 2 商务中心 · 状态 -->
 <div class="board" data-s="biz-state">
-  <div class="screen" data-cap="首屏瞬间|请求未返回时 sellerInfo 为空对象，先按企业版分支渲染：「企业互通账号7天过期数：undefined」、金卡只有「到期」和「组织ID：」、授权 / 空闲席位为空；折线是默认的近 7 天全 0。没有加载提示">
-    <div class="phone long" data-head="none">
-      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
-      <div class="body">
-        <div class="ip-head"><span class="ic"><i data-i="brief"></i></span><div class="inf"><div class="nm">商务中心</div><div class="ex">管理人员权限和数据范围</div></div></div>
-        <div class="ip-ct">
-          <div class="cardx"><div class="tt"><span>企业互通账号7天过期数：undefined</span><span class="nt">查看详情</span><span class="chev"></span></div></div>
-          <div class="vip">
-            <div class="tb"><span class="im">VIP</span><span class="t2">企业版</span><span class="dt">到期</span></div>
-            <div class="bb"><div class="cn"><div class="sn">&nbsp;</div><div class="oi">组织ID：</div></div><div class="btn"><span>续费</span></div></div>
-          </div>
-          <div class="bc-card">
-            <div class="ct"><span>商务数据统计</span></div>
-            <div class="cc">
-              <div class="st-list"><div class="it"><div class="d">-</div><div class="n">账户余额</div></div><div class="it"><div class="d"></div><div class="n">授权席位</div></div><div class="it"><div class="d"></div><div class="n">空闲席位</div></div></div>
-              <div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="at-tag on">新增门店</span><span class="at-tag">门店总数</span></div></div>
-              <div class="zc"><svg viewBox="0 0 303 150" width="100%" height="150"><line x1="26" x2="299" y1="6.0" y2="6.0" stroke="#eee"/><text x="21" y="9.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="26" x2="299" y1="31.2" y2="31.2" stroke="#eee"/><text x="21" y="34.7" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="26" x2="299" y1="56.4" y2="56.4" stroke="#eee"/><text x="21" y="59.9" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="26" x2="299" y1="81.6" y2="81.6" stroke="#eee"/><text x="21" y="85.1" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="26" x2="299" y1="106.8" y2="106.8" stroke="#eee"/><text x="21" y="110.3" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="26" x2="299" y1="132.0" y2="132.0" stroke="#eee"/><text x="21" y="135.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="26.0" y="146" font-size="9" fill="#999" text-anchor="start">2026-12-02</text><text x="117.0" y="146" font-size="9" fill="#999" text-anchor="middle">2026-12-04</text><text x="208.0" y="146" font-size="9" fill="#999" text-anchor="middle">2026-12-06</text><text x="299.0" y="146" font-size="9" fill="#999" text-anchor="end">2026-12-08</text><path d="M26.0 132.0 C33.6 132.0 56.3 132.0 71.5 132.0 C86.7 132.0 101.8 132.0 117.0 132.0 C132.2 132.0 147.3 132.0 162.5 132.0 C177.7 132.0 192.8 132.0 208.0 132.0 C223.2 132.0 238.3 132.0 253.5 132.0 C268.7 132.0 291.4 132.0 299.0 132.0 L299.0 132 L26.0 132 Z" fill="rgba(130,134,233,0.12)"/><path d="M26.0 132.0 C33.6 132.0 56.3 132.0 71.5 132.0 C86.7 132.0 101.8 132.0 117.0 132.0 C132.2 132.0 147.3 132.0 162.5 132.0 C177.7 132.0 192.8 132.0 208.0 132.0 C223.2 132.0 238.3 132.0 253.5 132.0 C268.7 132.0 291.4 132.0 299.0 132.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1"/></svg></div>
-            </div>
-          </div>
-        </div>
+  <div class="screen" data-cap="加载中|企业信息到达前显示骨架卡（统计卡 + 金卡），不再先按企业版渲染出「undefined」；加载失败显示「企业信息加载失败」+ 重新加载">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-pages-subpackage-business-center-index">
+        <div class="r-info-shell"><div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商务中心</span></div></div><div class="shell has-tabs"><div class="hero sub"><img class="hero-icon" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%AE%A1%E7%90%86%E8%82%A1%E4%B8%9C.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">商务中心</div><div class="hero-desc ellipsis-2">管理人员权限和数据范围</div></div></div><div class="container"><div class="slot"><div><div class="card sk-card"><div class="sk w40"></div><div class="sk"></div><div class="sk w60"></div></div><div class="gold sk-card"><div class="sk w40"></div><div class="sk"></div></div></div></div></div></div><div class="tabbar"><div class="tab on" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png" mode="aspectFit"><span>商务中心</span></div><div class="tab" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div></div></div>
       </div>
-      <div class="ip-foot"><a class="on"><i data-i="brief"></i><span>商务中心</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="数据指标 · 门店总数|只换 y 字段（shopcount → totalshopcount），不重新请求；标签写「门店」，序列名却是「新增席位 / 席位总数」。点续费、金卡、「查看详情」都没有反应">
-    <div class="phone long" data-head="none">
-      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
-      <div class="body">
-        <div class="ip-head"><span class="ic"><i data-i="brief"></i></span><div class="inf"><div class="nm">商务中心</div><div class="ex">管理人员权限和数据范围</div></div></div>
-        <div class="ip-ct">
-          <div class="bc-card">
-            <div class="ct"><span>商务统计数据</span><span class="chev"></span></div>
-            <div class="st4">
-              <div class="s"><b>8</b><span>服务商 <i class="chev"></i></span></div>
-              <div class="s"><b>64</b><span>商家<i class="chev"></i></span></div>
-              <div class="s"><b>312</b><span>门店<i class="chev"></i></span></div>
-              <div class="s"><b>420</b><span>席位<i class="chev"></i></span></div>
-            </div>
-          </div>
-          <div class="vip">
-            <div class="tb"><span class="im">VIP</span><span class="t2">VIP服务商</span><span class="dt">2026-11-20 14:32 到期</span></div>
-            <div class="bb"><div class="cn"><div class="sn">鲜果时光（华东）</div><div class="oi">授权区域：上海市</div></div><div class="btn"><span>续费</span></div></div>
-          </div>
-          <div class="bc-card">
-            <div class="ct"><span>商务数据统计</span></div>
-            <div class="cc">
-              <div class="st-list"><div class="it"><div class="d">-</div><div class="n">账户余额</div></div><div class="it"><div class="d">420</div><div class="n">授权席位</div></div><div class="it"><div class="d">36</div><div class="n">空闲席位</div></div></div>
-              <div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="at-tag">新增门店</span><span class="at-tag on">门店总数</span></div></div>
-              <div class="zc"><svg viewBox="0 0 303 150" width="100%" height="150"><line x1="26" x2="299" y1="6.0" y2="6.0" stroke="#eee"/><text x="21" y="9.5" font-size="9" fill="#999" text-anchor="end">50</text><line x1="26" x2="299" y1="31.2" y2="31.2" stroke="#eee"/><text x="21" y="34.7" font-size="9" fill="#999" text-anchor="end">40</text><line x1="26" x2="299" y1="56.4" y2="56.4" stroke="#eee"/><text x="21" y="59.9" font-size="9" fill="#999" text-anchor="end">30</text><line x1="26" x2="299" y1="81.6" y2="81.6" stroke="#eee"/><text x="21" y="85.1" font-size="9" fill="#999" text-anchor="end">20</text><line x1="26" x2="299" y1="106.8" y2="106.8" stroke="#eee"/><text x="21" y="110.3" font-size="9" fill="#999" text-anchor="end">10</text><line x1="26" x2="299" y1="132.0" y2="132.0" stroke="#eee"/><text x="21" y="135.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="26.0" y="146" font-size="9" fill="#999" text-anchor="start">2026-07</text><text x="135.2" y="146" font-size="9" fill="#999" text-anchor="middle">2026-09</text><text x="244.4" y="146" font-size="9" fill="#999" text-anchor="middle">2026-11</text><text x="299.0" y="146" font-size="9" fill="#999" text-anchor="end">2026-12</text><path d="M26.0 86.6 C32.6 85.1 67.5 76.2 80.6 74.0 C93.7 71.9 122.1 71.4 135.2 69.0 C148.3 66.6 176.7 56.9 189.8 53.9 C202.9 50.9 231.3 47.1 244.4 43.8 C257.5 40.5 292.4 28.3 299.0 26.2 L299.0 132 L26.0 132 Z" fill="rgba(130,134,233,0.12)"/><path d="M26.0 86.6 C32.6 85.1 67.5 76.2 80.6 74.0 C93.7 71.9 122.1 71.4 135.2 69.0 C148.3 66.6 176.7 56.9 189.8 53.9 C202.9 50.9 231.3 47.1 244.4 43.8 C257.5 40.5 292.4 28.3 299.0 26.2" fill="none" stroke="rgb(130,134,233)" stroke-width="1"/></svg></div>
-            </div>
-          </div>
-        </div>
+  <div class="screen" data-cap="数据指标 · 门店总数|切换指标只换序列，序列名与标签一致（新增门店 / 门店总数）；无数据时显示「暂无门店数据」；点续费弹「此功能正在开发中，敬请期待」">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-pages-subpackage-business-center-index">
+        <div class="r-info-shell"><div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title">商务中心</span></div></div><div class="shell has-tabs"><div class="hero sub"><img class="hero-icon" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%AE%A1%E7%90%86%E8%82%A1%E4%B8%9C.svg" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">商务中心</div><div class="hero-desc ellipsis-2">管理人员权限和数据范围</div></div></div><div class="container"><div class="slot"><div><div class="card"><div class="card-title" data-go="biz-platform">商务统计数据<div class="chev"></div></div><div class="grid4"><div class="g" data-go="biz-seller"><div class="g-n">18</div><div class="g-l">服务商<div class="chev s"></div></div></div><div class="g" data-go="biz-seller"><div class="g-n">326</div><div class="g-l">商家<div class="chev s"></div></div></div><div class="g"><div class="g-n">152</div><div class="g-l">门店<div class="chev s"></div></div></div><div class="g" data-go="biz-seat"><div class="g-n">480</div><div class="g-l">席位<div class="chev s"></div></div></div></div></div><div class="gold"><div class="g-top"><img class="badge" src="https://fbbc.cdn.bcebos.com/20241113/2a6485ef98754af894cdfbd4fe734f40.png" mode="aspectFit"><div class="g-title">VIP服务商</div><div class="g-date">2027-03-31 到期</div></div><div class="g-bottom"><div class="g-note"><div class="g-name ellipsis">鲜果时光</div><div class="g-id ellipsis">授权区域：上海市</div></div><div class="renew">续费</div></div></div><div class="card"><div class="card-title">商务数据统计</div><div class="pad"><div class="statis"><div class="s-item"><div class="s-n">—</div><div class="s-l">账户余额</div></div><div class="s-item"><div class="s-n">480</div><div class="s-l">授权席位</div></div><div class="s-item"><div class="s-n">36</div><div class="s-l">空闲席位</div></div></div><div class="r-chart-options"><div class="opts"><div class="name">数据指标</div><div wx="scroll-view" class="tags"><div class="tag">新增门店</div><div class="tag on">门店总数</div></div></div></div><div class="r-line-chart" data-height="400" data-x="2026-07,2026-08,2026-09,2026-10,2026-11,2026-12" data-series='[{"name": "门店总数", "color": 3, "data": [112, 120, 125, 137, 146, 152]}]'></div></div></div></div></div></div></div><div class="tabbar"><div class="tab on" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png" mode="aspectFit"><span>商务中心</span></div><div class="tab" data-go="biz"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div></div></div>
       </div>
-      <div class="ip-foot"><a class="on"><i data-i="brief"></i><span>商务中心</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+      
     </div>
   </div>
 </div>
-
-<!-- 3 席位管理 seat -->
+<!-- 3 席位管理 pages/subpackage/business-center/seat/index -->
 <div class="board" data-s="biz-seat">
-  <div class="screen" data-cap="席位管理 · 服务商管理员|顶部固定页签：席位 / 服务商 / 普通商户；筛选卡「筛选类型」五个标签，格子是写死的「正常 / 未使用」；搜索框 + 「全部类型 / 不限标签」两个门店下拉；「现有席位N个」；席位卡：门店名（无则「未使用」）、code、门店、来源、激活与到期时间，右侧状态为空；底栏「新增门店 / 批量操作」">
-    <div class="phone long" data-head="white" data-title="席位管理" data-back>
-      <div class="body">
-        <div class="ph"><span class="on">席位</span><span>服务商</span><span>普通商户</span></div>
-        <div class="cp">
-          <div class="ac" style="margin-top:32px">
-            <div class="af"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="at-tag on">阶段</span><span class="at-tag">来源</span><span class="at-tag">状态</span><span class="at-tag">我的</span><span class="at-tag">级</span></div></div></div>
-            <div class="grid"><div>正常</div><div>未使用</div></div>
-          </div>
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有席位420个</div>
-          </div>
-          <div class="tbl">
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 徐汇店</span><span class="ts"></span></div><div class="nt">code：FBX7K2Q9</div><div class="nt">门店：鲜果时光 · 徐汇店</div><div class="nt">来源：鲜果时光（华东）</div><div class="nt">激活时间：2026-03-02 10:15</div><div class="nt">到期时间：2027-03-02 10:15</div><span class="tm">2026-03-02 10:15</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">未使用</span><span class="ts"></span></div><div class="nt">code：FBM3P8D1</div><div class="nt">门店：未使用</div><div class="nt">来源：鲜果时光（华东）</div><div class="nt">激活时间：2026-03-02 10:15</div><div class="nt">到期时间：2027-03-02 10:15</div><span class="tm">2026-03-02 10:15</span></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="席位管理 · 服务商|服务商企业显示页签 席位 / 服务商 / 普通商户（吸顶）；席位页签：搜索「请输入名称」+ 席位状态 全部 / 已使用 / 空闲 +「现有席位N个」；席位卡：门店名（无则「未使用」）+ 右侧状态「已使用 / 空闲」、code、门店、来源、激活与到期时间；触底分页，无底栏">
+    <div class="phone" data-title="席位管理" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-seat-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">席位</div><div class="tab">服务商</div><div class="tab">普通商户</div></div></div></div><div><div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="pad"><div class="r-chart-options"><div class="opts"><div class="name">席位状态</div><div wx="scroll-view" class="tags"><div class="tag on">全部</div><div class="tag">已使用</div><div class="tag">空闲</div></div></div></div></div><div class="count">现有席位480个</div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">鲜果时光·静安店</span><span class="st used">已使用</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：sLx7Qe2WmZ8nR4kT9yP1aD3fG5hJ6uV0</div><div class="c-note">门店：鲜果时光·静安店</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">鲜果时光·徐汇店</span><span class="st used">已使用</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：Ye1tVf9btQyyIJTj2609151340aBcDeF</div><div class="c-note">门店：鲜果时光·徐汇店</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">未使用</span><span class="st idle">空闲</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：MTuSZswIXD651pQS2609152211xYzWq</div><div class="c-note">门店：未使用</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">鲜果时光·浦东店</span><span class="st used">已使用</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：Ka2pLm8NqR5sT3uV2609160918bNmQwE</div><div class="c-note">门店：鲜果时光·浦东店</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div></div>
       </div>
-      <div class="tbf"><div class="row"><a><i data-i="plus"></i><span>新增门店</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="批量操作|点「批量操作」：卡片左侧出现圆形勾选；选中后底栏上方「全选 已选择 N 条数据 取消选择」；底栏换成编辑标签 / 批量编辑门店号 / 批量设置欢迎语 / 更多 / 取消编辑，都是门店的批量动作（拷贝遗留）">
-    <div class="phone" data-head="white" data-title="席位管理" data-back>
-      <div class="body">
-        <div class="ph"><span class="on">席位</span><span>服务商</span><span>普通商户</span></div>
-        <div class="cp" style="padding-top:56px">
-          <div class="tbl" style="margin-top:0">
-            <div class="nav2"><span class="ck on"></span><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 徐汇店</span><span class="ts"></span></div><div class="nt">code：FBX7K2Q9</div><div class="nt">门店：鲜果时光 · 徐汇店</div><div class="nt">来源：鲜果时光（华东）</div><div class="nt">激活时间：2026-03-02 10:15</div><div class="nt">到期时间：2027-03-02 10:15</div><span class="tm">2026-03-02 10:15</span></div></div></div>
-            <div class="nav2"><span class="ck on"></span><div class="card3"><div class="sl"><div class="tl"><span class="nm">未使用</span><span class="ts"></span></div><div class="nt">code：FBM3P8D1</div><div class="nt">门店：未使用</div><div class="nt">来源：鲜果时光（华东）</div><div class="nt">激活时间：2026-03-02 10:15</div><div class="nt">到期时间：2027-03-02 10:15</div><span class="tm">2026-03-02 10:15</span></div></div></div>
-            <div class="nav2"><span class="ck"></span><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 静安店</span><span class="ts"></span></div><div class="nt">code：FBQ5T6W2</div><div class="nt">门店：鲜果时光 · 静安店</div><div class="nt">来源：鲜果时光（华东）</div><div class="nt">激活时间：2026-04-11 09:40</div><div class="nt">到期时间：2027-04-11 09:40</div><span class="tm">2026-04-11 09:40</span></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="服务商页签|同页切到「服务商」：企业卡片列表（与服务商页同一组件 seller-list-view），首次切到才加载；卡片不跳转">
+    <div class="phone" data-title="席位管理" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-seat-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">席位</div><div class="tab on">服务商</div><div class="tab">普通商户</div></div></div></div><div class="r-seller-list-view"><div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="count">现有服务商18家</div></div><div class="card"><div class="c-name ellipsis">青柠鲜饮</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAAyIuUcOSe_4kQ8mZ2rT</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-06-18 13:10</div></div><div class="c-time">2026-06-17 22:10</div></div></div><div class="card"><div class="c-name ellipsis">果多多供应链</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAALSJmkx_G7hN1pW5</div><div class="c-note">签约商户：—</div><div class="c-note">签约时间：2026-05-19 19:38</div></div><div class="c-time">2026-05-19 04:38</div></div></div><div class="card"><div class="c-name ellipsis">橙心果业</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAAAv8G0x53LpQ9eR</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-03-30 21:01</div></div><div class="c-time">2026-03-30 06:00</div></div></div><div class="card"><div class="c-name ellipsis">莓好时光</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAAa5pLikCal4Rt7Yu</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-02-20 14:02</div></div><div class="c-time">2026-02-19 22:02</div></div></div></div>
       </div>
-      <div class="tbf"><div class="cd"><span class="a">全选</span>已选择<b>2</b>条数据<span class="c">取消选择</span></div><div class="row"><a><i data-i="filter"></i><span>编辑标签</span></a><a><i data-i="layers"></i><span>批量编辑门店号</span></a><a><i data-i="chat"></i><span>批量设置欢迎语</span></a><a><i data-i="tag"></i><span>更多</span></a><a><span class="x">✕</span><span>取消编辑</span></a></div></div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="普通商户或非管理员|页签裁掉前两个后只剩「普通商户」，但按下标 0 渲染的仍是席位列表；筛选卡只在统计接口有数据时出现，没有时第一张卡顶在固定页签下">
-    <div class="phone" data-head="white" data-title="席位管理" data-back>
-      <div class="body">
-        <div class="ph"><span class="on">普通商户</span></div>
-        <div class="cp">
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有席位60个</div>
-          </div>
-          <div class="tbl">
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 徐汇店</span><span class="ts"></span></div><div class="nt">code：FBX7K2Q9</div><div class="nt">门店：鲜果时光 · 徐汇店</div><div class="nt">来源：鲜果时光</div><div class="nt">激活时间：2026-03-02 10:15</div><div class="nt">到期时间：2027-03-02 10:15</div><span class="tm">2026-03-02 10:15</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">未使用</span><span class="ts"></span></div><div class="nt">code：FBM3P8D1</div><div class="nt">门店：未使用</div><div class="nt">来源：鲜果时光</div><div class="nt">激活时间：2026-03-02 10:15</div><div class="nt">到期时间：2027-03-02 10:15</div><span class="tm">2026-03-02 10:15</span></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="非服务商企业 · 筛选空闲|只有一个页签时不显示页签栏；席位状态选「空闲」只列未绑定门店的席位">
+    <div class="phone" data-title="席位管理" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-seat-index">
+        <div><div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="pad"><div class="r-chart-options"><div class="opts"><div class="name">席位状态</div><div wx="scroll-view" class="tags"><div class="tag">全部</div><div class="tag">已使用</div><div class="tag on">空闲</div></div></div></div></div><div class="count">现有席位3个</div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">未使用</span><span class="st idle">空闲</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：MTuSZswIXD651pQS2609152211xYzWq</div><div class="c-note">门店：未使用</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">未使用</span><span class="st idle">空闲</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：Pq8rSt2UvWx4Yz6A2609170830cDeFgH</div><div class="c-note">门店：未使用</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">未使用</span><span class="st idle">空闲</span></div><div class="c-body"><div class="c-notes"><div class="c-note">code：Lm3nOp5QrSt7Uv9W2609181145iJkLmN</div><div class="c-note">门店：未使用</div><div class="c-note">来源：鲜果时光</div><div class="c-note">激活时间：2026-09-14 22:43</div><div class="c-note">到期时间：2027-09-14 22:43</div></div><div class="c-time">2026-09-14 22:43</div></div></div></div>
       </div>
-      <div class="tbf"><div class="row"><a><i data-i="plus"></i><span>新增门店</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+      
     </div>
   </div>
 </div>
-
-<!-- 4 服务商 serviceshop / 商户 shoplist -->
+<!-- 4 服务商 / 商户 pages/subpackage/business-center/seller-list/index（原 serviceshop + shoplist 合并） -->
 <div class="board" data-s="biz-seller">
-  <div class="screen" data-cap="服务商 · serviceshop|白色导航栏「服务商」；筛选卡：城市 / 战区 / 自定义 + 三列格子（名称 + 门店数），点格子进门店列表；搜索 + 门店类型 / 标签下拉；「现有服务商N家」；卡片：名称、服务商id、签约商户、签约时间、创建时间；无底栏，点卡片无反应">
-    <div class="phone long" data-head="white" data-title="服务商" data-back>
-      <div class="body">
-        <div class="cp">
-          <div class="ac">
-            <div class="af"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="at-tag on">城市</span><span class="at-tag">战区</span><span class="at-tag">自定义</span></div></div></div>
-            <div class="grid"><div><span>上海市<i>126</i></span></div><div><span>杭州市<i>58</i></span></div><div><span>苏州市<i>31</i></span></div></div>
-          </div>
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有服务商8家</div>
-          </div>
-          <div class="tbl">
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光（华东）</span><span class="ts"></span></div><div class="nt">服务商id：wwdemo0001</div><div class="nt">签约商户：-</div><div class="nt">签约时间：2025-08-16 09:20</div><span class="tm">2025-08-16 09:20</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">青柠渠道服务</span><span class="ts"></span></div><div class="nt">服务商id：wwdemo0007</div><div class="nt">签约商户：鲜果时光（华东）</div><div class="nt">签约时间：2026-01-05 15:02</div><span class="tm">2026-01-05 15:02</span></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="服务商（type=FACILITATOR）|白色导航栏「服务商」；搜索 +「现有服务商N家」；卡片：名称、服务商id、签约商户、签约时间、右下创建时间；无底栏，点卡片不跳转">
+    <div class="phone" data-title="服务商" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-seller-list-index">
+        <div class="r-seller-list-view"><div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="count">现有服务商18家</div></div><div class="card"><div class="c-name ellipsis">青柠鲜饮</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAAyIuUcOSe_4kQ8mZ2rT</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-06-18 13:10</div></div><div class="c-time">2026-06-17 22:10</div></div></div><div class="card"><div class="c-name ellipsis">果多多供应链</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAALSJmkx_G7hN1pW5</div><div class="c-note">签约商户：—</div><div class="c-note">签约时间：2026-05-19 19:38</div></div><div class="c-time">2026-05-19 04:38</div></div></div><div class="card"><div class="c-name ellipsis">橙心果业</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAAAv8G0x53LpQ9eR</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-03-30 21:01</div></div><div class="c-time">2026-03-30 06:00</div></div></div><div class="card"><div class="c-name ellipsis">莓好时光</div><div class="c-body"><div class="c-notes"><div class="c-note">服务商id：wpV3cNDAAAa5pLikCal4Rt7Yu</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-02-20 14:02</div></div><div class="c-time">2026-02-19 22:02</div></div></div></div>
       </div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="商户 · shoplist|与服务商页同一份代码，导航栏「商户」、「现有商户N家」、「商家id」；签约商户显示其服务商；统计接口无数据时不显示筛选卡">
-    <div class="phone" data-head="white" data-title="商户" data-back>
-      <div class="body">
-        <div class="cp">
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有商户64家</div>
-          </div>
-          <div class="tbl">
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 徐汇</span><span class="ts"></span></div><div class="nt">商家id：wwdemo0102</div><div class="nt">签约商户：鲜果时光（华东）</div><div class="nt">签约时间：2026-02-18 11:30</div><span class="tm">2026-02-18 11:30</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">小周果铺</span><span class="ts"></span></div><div class="nt">商家id：wwdemo0115</div><div class="nt">签约商户：青柠渠道服务</div><div class="nt">签约时间：2026-05-09 16:48</div><span class="tm">2026-05-09 16:48</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">李记水果</span><span class="ts"></span></div><div class="nt">商家id：wwdemo0121</div><div class="nt">签约商户：-</div><div class="nt">签约时间：2026-06-21 10:05</div><span class="tm">2026-06-21 10:05</span></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="商户（type=DEFAULT）|同一页面：导航栏「商户」、「现有商户N家」、「商家id」；签约商户显示其服务商">
+    <div class="phone" data-title="商户" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-seller-list-index">
+        <div class="r-seller-list-view"><div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="count">现有商户326家</div></div><div class="card"><div class="c-name ellipsis">鲜果时光·静安店</div><div class="c-body"><div class="c-notes"><div class="c-note">商家id：wpV3cNDAAAs1Tq9Lm2Xc</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-08-02 10:16</div></div><div class="c-time">2026-08-01 18:20</div></div></div><div class="card"><div class="c-name ellipsis">橙意水果</div><div class="c-body"><div class="c-notes"><div class="c-note">商家id：wpV3cNDAAAk7Rf3Hn8Pw</div><div class="c-note">签约商户：青柠鲜饮</div><div class="c-note">签约时间：2026-07-11 09:30</div></div><div class="c-time">2026-07-10 21:05</div></div></div><div class="card"><div class="c-name ellipsis">莓果工坊</div><div class="c-body"><div class="c-notes"><div class="c-note">商家id：wpV3cNDAAAp2Zb6Vd4Qe</div><div class="c-note">签约商户：鲜果时光</div><div class="c-note">签约时间：2026-06-23 15:42</div></div><div class="c-time">2026-06-22 11:37</div></div></div><div class="card"><div class="c-name ellipsis">果园直送</div><div class="c-body"><div class="c-notes"><div class="c-note">商家id：wpV3cNDAAAg9Mk1Jt5Ry</div><div class="c-note">签约商户：—</div><div class="c-note">签约时间：2026-05-08 08:55</div></div><div class="c-time">2026-05-07 20:13</div></div></div></div>
       </div>
+      
     </div>
   </div>
 </div>
-
-<!-- 5 退款管理 refund-list -->
+<!-- 5 退款管理 pages/subpackage/business-center/refund-list/index -->
 <div class="board" data-s="biz-refund">
-  <div class="screen" data-cap="退款管理|白色导航栏；无筛选卡；搜索 + 门店类型 / 标签下拉；「现有退款N个」；卡片：标题 + 状态（审核中 / 同意退款 / 拒绝退款）、退款申请、买家名称、申请时间；没有金额。点卡片跳 refund-detail，该页未注册，没有反应">
-    <div class="phone" data-head="white" data-title="退款管理" data-back>
-      <div class="body">
-        <div class="cp">
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有退款3个</div>
-          </div>
-          <div class="tbl">
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">席位续费退款</span><span class="ts">审核中</span></div><div class="nt">退款申请：席位续费退款</div><div class="nt">买家名称：王晓</div><div class="nt">申请时间：2026-12-06 18:20</div><span class="tm">2026-12-06 18:20</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">重复购买席位</span><span class="ts">同意退款</span></div><div class="nt">退款申请：重复购买席位</div><div class="nt">买家名称：陈立</div><div class="nt">申请时间：2026-11-28 09:12</div><span class="tm">2026-11-28 09:12</span></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">门店关闭申请退款</span><span class="ts">拒绝退款</span></div><div class="nt">退款申请：门店关闭申请退款</div><div class="nt">买家名称：-</div><div class="nt">申请时间：2026-11-15 14:37</div><span class="tm">2026-11-15 14:37</span></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="退款管理|白色导航栏；搜索 + 退款状态 全部 / 审核中 / 同意退款 / 拒绝退款 +「现有退款N个」；卡片：标题 + 状态色字、退款申请、买家名称、申请时间；点卡片弹「开发中」（退款详情页未上线）">
+    <div class="phone" data-title="退款管理" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-refund-list-index">
+        <div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="pad"><div class="r-chart-options"><div class="opts"><div class="name">退款状态</div><div wx="scroll-view" class="tags"><div class="tag on">全部</div><div class="tag">审核中</div><div class="tag">同意退款</div><div class="tag">拒绝退款</div></div></div></div></div><div class="count">现有退款72个</div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">鲜果礼盒退款申请</span><span class="st ok">同意退款</span></div><div class="c-body"><div class="c-notes"><div class="c-note">退款申请：鲜果礼盒退款申请</div><div class="c-note">买家名称：林晓</div><div class="c-note">申请时间：2026-11-20 10:30</div></div><div class="c-time">2026-11-20 10:30</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">果切拼盘退款申请</span><span class="st wait">审核中</span></div><div class="c-body"><div class="c-notes"><div class="c-note">退款申请：果切拼盘退款申请</div><div class="c-note">买家名称：周明</div><div class="c-note">申请时间：2026-11-21 10:31</div></div><div class="c-time">2026-11-21 10:31</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">鲜榨果汁退款申请</span><span class="st no">拒绝退款</span></div><div class="c-body"><div class="c-notes"><div class="c-note">退款申请：鲜榨果汁退款申请</div><div class="c-note">买家名称：陈静</div><div class="c-note">申请时间：2026-11-22 10:32</div></div><div class="c-time">2026-11-22 10:32</div></div></div><div class="card"><div class="c-head"><span class="c-name ellipsis">进口车厘子退款申请</span><span class="st ok">同意退款</span></div><div class="c-body"><div class="c-notes"><div class="c-note">退款申请：进口车厘子退款申请</div><div class="c-note">买家名称：王磊</div><div class="c-note">申请时间：2026-11-23 10:33</div></div><div class="c-time">2026-11-23 10:33</div></div></div>
       </div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="空状态|没有退款申请：卡内「现有退款0个」下方 40vh 区域放公共 Empty（插图 +「暂无数据」）；进页 showLoading「加载中」">
-    <div class="phone" data-head="white" data-title="退款管理" data-back>
-      <div class="body">
-        <div class="cp">
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有退款0个</div>
-            <div style="height:290px;display:flex;align-items:center;justify-content:center"><div class="emp"><span class="ei"></span><span>暂无数据</span></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="空状态|没有退款申请：公共 empty「暂无退款申请」；搜索无结果为「没有匹配的退款申请」">
+    <div class="phone" data-title="退款管理" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-refund-list-index">
+        <div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div><div class="pad"><div class="r-chart-options"><div class="opts"><div class="name">退款状态</div><div wx="scroll-view" class="tags"><div class="tag on">全部</div><div class="tag">审核中</div><div class="tag">同意退款</div><div class="tag">拒绝退款</div></div></div></div></div><div class="count">现有退款0个</div></div><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无退款申请</div></div></div>
       </div>
+      
     </div>
   </div>
 </div>
-
-<!-- 6 企业列表 shopall-list · 店铺列表 shop-seatlist -->
+<!-- 6 企业列表 · 店铺列表（平台企业） -->
 <div class="board" data-s="biz-platform">
-  <div class="screen" data-cap="企业列表 · 服务商|只有写死的平台企业点「商务统计数据」标题能进；固定页签 服务商 / 普通商户 / 全部门店；搜索 + 排序图标；行：方形头像、名称 + 行业标签（服务商橙色）、伙伴数、客户数、添加时间；点行进店铺列表">
-    <div class="phone" data-head="white" data-title="企业列表" data-back>
-      <div class="body">
-        <div class="ph"><span class="on">服务商</span><span>普通商户</span><span>全部门店</span></div>
-        <div class="pb">
-          <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div><span class="fo"><i data-i="filter"></i></span></div>
-          <div class="sll">
-            <div class="sli" data-go="biz-platform"><span class="av" style="background:#f39e4d">鲜</span><div class="if"><div class="sn"><span>鲜果时光（华东）</span><span class="t" style="background:#eda150">零售</span></div><div class="nt"><div>鲜果时光（华东）</div><div class="g"><div>伙伴数：<b>3</b></div><div>客户数：<b>41</b></div><div class="w">添加时间：<b>2025-08-16 09:20:11</b></div></div></div></div></div>
-            <div class="sli"><span class="av" style="background:#79b090">青</span><div class="if"><div class="sn"><span>青柠渠道服务</span></div><div class="nt"><div>青柠渠道服务</div><div class="g"><div>伙伴数：<b>0</b></div><div>客户数：<b>12</b></div><div class="w">添加时间：<b>2026-01-05 15:02:47</b></div></div></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="企业列表 · 服务商|仅平台企业从「商务统计数据 ›」进入：吸顶页签 服务商 / 普通商户 / 全部门店；搜索 + 排序图标；行：方形头像、名称 + 行业标签（服务商橙色）、伙伴数、客户数、添加时间；点行进店铺列表">
+    <div class="phone" data-title="企业列表" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-shopall-list-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">服务商</div><div class="tab">普通商户</div><div class="tab">全部门店</div></div></div></div><div><div class="r-seller-list-view"><div class="search-row"><div class="flex-1"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div></div><div class="funnel"><div class="f-top"></div><div class="f-stem"></div></div></div><div class="rows"><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">青柠鲜饮</span><span class="ind fac">餐饮</span></div><div class="note ellipsis">青柠鲜饮</div><div class="grid"><div class="half">伙伴数：<span>3</span></div><div class="half">客户数：<span>225</span></div><div class="full">添加时间：<span>2026-06-17 22:10:32</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">果多多供应链</span><span class="ind fac">计算机软件/硬件/信息服务</span></div><div class="note ellipsis">果多多供应链</div><div class="grid"><div class="half">伙伴数：<span>0</span></div><div class="half">客户数：<span>0</span></div><div class="full">添加时间：<span>2026-05-19 04:38:12</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">橙心果业</span><span class="ind fac">零售</span></div><div class="note ellipsis">橙心果业</div><div class="grid"><div class="half">伙伴数：<span>0</span></div><div class="half">客户数：<span>1</span></div><div class="full">添加时间：<span>2026-03-30 06:00:12</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">莓好时光</span><span class="ind fac">零售</span></div><div class="note ellipsis">莓好时光</div><div class="grid"><div class="half">伙伴数：<span>0</span></div><div class="half">客户数：<span>0</span></div><div class="full">添加时间：<span>2026-02-19 22:02:19</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">鲜果时光</span><span class="ind fac">互联网和相关服务</span></div><div class="note ellipsis">鲜果时光</div><div class="grid"><div class="half">伙伴数：<span>4</span></div><div class="half">客户数：<span>39</span></div><div class="full">添加时间：<span>2026-01-09 04:20:39</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">柚见果园</span><span class="ind fac">餐饮</span></div><div class="note ellipsis">柚见果园</div><div class="grid"><div class="half">伙伴数：<span>1</span></div><div class="half">客户数：<span>72</span></div><div class="full">添加时间：<span>2025-12-19 19:09:00</span></div></div></div></div></div></div></div>
       </div>
+      
     </div>
   </div>
-  <div class="screen" data-cap="企业列表 · 普通商户 + 排序|行显示昨日新增、7日新增、现有门店、客户总数、添加时间（行业标签青色）；排序图标弹 ActionSheet：按添加时间 / 门店数 / 客户总数 / 昨日新增 / 7日新增排序，当前项带箭头">
-    <div class="phone" data-head="white" data-title="企业列表" data-back>
-      <div class="body">
-        <div class="ph"><span>服务商</span><span class="on">普通商户</span><span>全部门店</span></div>
-        <div class="pb">
-          <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div><span class="fo"><i data-i="filter"></i></span></div>
-          <div class="sll">
-            <div class="sli"><span class="av" style="background:#6abcf6">鲜</span><div class="if"><div class="sn"><span>鲜果时光 · 徐汇</span><span class="t" style="background:#13c2c2">零售</span></div><div class="nt"><div>徐汇区社区水果店</div><div class="g"><div>昨日新增：<b>4</b></div><div>7日新增：<b>27</b></div><div>现有门店：<b>3</b></div><div>客户总数：<b>860</b></div><div class="w">添加时间：<b>2026-02-18 11:30:05</b></div></div></div></div></div>
-            <div class="sli"><span class="av" style="background:#8286e9">小</span><div class="if"><div class="sn"><span>小周果铺</span></div><div class="nt"><div>小周果铺</div><div class="g"><div>昨日新增：<b>0</b></div><div>7日新增：<b>6</b></div><div>现有门店：<b>1</b></div><div>客户总数：<b>132</b></div><div class="w">添加时间：<b>2026-05-09 16:48:31</b></div></div></div></div></div>
-          </div>
-        </div>
-        <div class="mask"></div>
-        <div class="sheet as"><a>按添加时间排序<i class="up"></i></a><a>按门店数排序</a><a>按客户总数排序</a><a>按昨日新增排序</a><a>按7日新增排序</a><a class="cancel">取消</a></div>
+  <div class="screen" data-cap="企业列表 · 普通商户 + 排序|行显示昨日新增、7日新增、现有门店、客户总数、添加时间（行业标签青色）；排序图标弹 ActionSheet：按添加时间 / 门店数 / 客户总数 / 昨日新增 / 7日新增排序，当前项带「↓」">
+    <div class="phone" data-title="企业列表" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-shopall-list-index">
+        <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">服务商</div><div class="tab on">普通商户</div><div class="tab">全部门店</div></div></div></div><div><div class="r-seller-list-view"><div class="search-row"><div class="flex-1"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div></div><div class="funnel"><div class="f-top"></div><div class="f-stem"></div></div></div><div class="rows"><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">橙意水果</span><span class="ind">零售</span></div><div class="note ellipsis">橙意水果</div><div class="grid"><div class="half">昨日新增：<span>2</span></div><div class="half">7日新增：<span>11</span></div><div class="half">现有门店：<span>3</span></div><div class="half">客户总数：<span>128</span></div><div class="full">添加时间：<span>2026-07-10 21:05:13</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">莓果工坊</span><span class="ind">餐饮</span></div><div class="note ellipsis">莓果工坊</div><div class="grid"><div class="half">昨日新增：<span>0</span></div><div class="half">7日新增：<span>4</span></div><div class="half">现有门店：<span>1</span></div><div class="half">客户总数：<span>57</span></div><div class="full">添加时间：<span>2026-06-22 11:37:40</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">果园直送</span></div><div class="note ellipsis">果园直送</div><div class="grid"><div class="half">昨日新增：<span>1</span></div><div class="half">7日新增：<span>6</span></div><div class="half">现有门店：<span>2</span></div><div class="half">客户总数：<span>93</span></div><div class="full">添加时间：<span>2026-05-07 20:13:05</span></div></div></div></div><div class="row" data-go="biz-platform"><img class="logo" src="https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png" mode="aspectFill"><div class="info"><div class="nm"><span class="ellipsis">鲜果时光·静安店</span><span class="ind">零售</span></div><div class="note ellipsis">鲜果时光·静安店</div><div class="grid"><div class="half">昨日新增：<span>0</span></div><div class="half">7日新增：<span>0</span></div><div class="half">现有门店：<span>1</span></div><div class="half">客户总数：<span>12</span></div><div class="full">添加时间：<span>2026-04-15 09:12:44</span></div></div></div></div></div></div></div>
       </div>
+      <div class="wx-mask"></div><div class="wx-as"><span class="i">按添加时间排序 ↓</span><span class="i">按门店数排序</span><span class="i">按客户总数排序</span><span class="i">按昨日新增排序</span><span class="i">按7日新增排序</span><span class="i cancel">取消</span></div>
     </div>
   </div>
-  <div class="screen" data-cap="店铺列表 · shop-seatlist|导航栏固定「店铺列表」；筛选卡 城市 / 战区 / 自定义；「现有门店N家」；卡片：店名 + 橙色门店类型角标、右侧有效期（正常 / 已到期，按格式化字符串比较）、标签、灰底激活 / 到期 / 所属企业；底栏「新增门店 / 批量操作」">
-    <div class="phone long" data-head="white" data-title="店铺列表" data-back>
-      <div class="body">
-        <div class="cp">
-          <div class="ac">
-            <div class="af"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="at-tag on">城市</span><span class="at-tag">战区</span><span class="at-tag">自定义</span></div></div></div>
-            <div class="grid"><div><span>上海市<i>2</i></span></div><div><span>杭州市<i>1</i></span></div></div>
-          </div>
-          <div class="sc2">
-            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入名称</span></div></div>
-            <div class="pk"><div><span>全部类型</span><i class="dn"></i></div><div><span>不限标签</span><i class="dn"></i></div></div>
-            <div class="sch">现有门店3家</div>
-          </div>
-          <div class="tbl">
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 徐汇店<span class="sb">餐饮店铺</span></span><span class="ts">正常</span></div><div class="nt"><span class="tg">社区店</span><span class="tg">华东</span></div><div class="bd"><div>激活时间：2026-03-02 10:15</div><div>到期时间：2027-03-02 10:15</div><div>所属企业：鲜果时光 · 徐汇</div></div></div></div></div>
-            <div class="nav2"><div class="card3"><div class="sl"><div class="tl"><span class="nm">鲜果时光 · 漕河泾店<span class="sb">外卖店铺</span></span><span class="ts">已到期</span></div><div class="bd"><div>激活时间：2025-10-08 09:00</div><div>到期时间：2026-10-08 09:00</div><div>所属企业：鲜果时光 · 徐汇</div></div></div></div></div>
-          </div>
-        </div>
+  <div class="screen" data-cap="店铺列表 · shop-seatlist|导航栏「店铺列表」；区域卡：筛选类型 城市 / 战区 / 自定义 + 三列格（名称 + 门店数），点格即筛选、再点取消；搜索 + 门店类型选择 +「现有门店N家」；卡片：店名 + 门店类型角标、右侧有效期（正常 / 已到期，按时间戳判定）、标签、灰底激活 / 到期 / 所属企业；无底栏">
+    <div class="phone long" data-title="店铺列表" data-back>
+      <div class="body rpage pg-pages-subpackage-business-center-shop-seatlist-index">
+        <div class="area-card"><div class="area-head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">城市</div><div class="tag">战区</div><div class="tag">自定义</div></div></div></div></div><div class="grid"><div class="cell"><div class="cell-in"><div class="cell-n ellipsis">上海市</div><div class="cell-c">62</div></div></div><div class="cell"><div class="cell-in"><div class="cell-n ellipsis">浙江省</div><div class="cell-c">18</div></div></div><div class="cell r"><div class="cell-in"><div class="cell-n ellipsis">江苏省</div><div class="cell-c">14</div></div></div><div class="cell"><div class="cell-in"><div class="cell-n ellipsis">广东省</div><div class="cell-c">9</div></div></div><div class="cell"><div class="cell-in"><div class="cell-n ellipsis">北京市</div><div class="cell-c">6</div></div></div><div class="cell r"><div class="cell-in"><div class="cell-n ellipsis">四川省</div><div class="cell-c">5</div></div></div><div class="cell b"><div class="cell-in"><div class="cell-n ellipsis">湖北省</div><div class="cell-c">3</div></div></div><div class="cell b"><div class="cell-in"><div class="cell-n ellipsis">福建省</div><div class="cell-c">2</div></div></div></div></div><div class="search-card"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入门店名称</span></div></div></div></div><div class="filter-row"><div wx="picker"><div class="picker">全部类型<div class="down"></div></div></div></div><div class="count">现有门店106家</div></div><div class="card"><div class="c-head"><div class="c-name ellipsis">鲜果时光·静安店<span class="type">餐饮店铺</span></div><span class="st ok">正常</span></div><div class="tags"><span class="tag">会员店</span><span class="tag">24小时</span></div><div class="block"><div>激活时间：2026-09-14 22:43</div><div>到期时间：2027-09-14 22:43</div><div>所属企业：鲜果时光</div></div></div><div class="card"><div class="c-head"><div class="c-name ellipsis">鲜果时光·徐汇店<span class="type">餐饮店铺</span></div><span class="st ok">正常</span></div><div class="tags"><span class="tag">会员店</span></div><div class="block"><div>激活时间：2026-09-14 22:43</div><div>到期时间：2027-09-14 22:43</div><div>所属企业：鲜果时光</div></div></div><div class="card"><div class="c-head"><div class="c-name ellipsis">鲜果时光·浦东店<span class="type">外卖店铺</span></div><span class="st no">已到期</span></div><div class="block"><div>激活时间：2026-03-14 22:43</div><div>到期时间：2026-11-30 22:43</div><div>所属企业：鲜果时光</div></div></div><div class="card"><div class="c-head"><div class="c-name ellipsis">鲜果时光·闵行店<span class="type">餐饮店铺</span></div><span class="st ok">正常</span></div><div class="tags"><span class="tag">旗舰店</span></div><div class="block"><div>激活时间：2026-09-14 22:43</div><div>到期时间：2027-09-14 22:43</div><div>所属企业：鲜果时光</div></div></div>
       </div>
-      <div class="tbf"><div class="row"><a><i data-i="plus"></i><span>新增门店</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+      
     </div>
   </div>
 </div>

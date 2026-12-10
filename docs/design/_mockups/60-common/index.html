@@ -2,575 +2,751 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公共选择页与组件 · 高保真原型</title>
 <link rel="stylesheet" href="../_kit/mp.css">
+<link rel="stylesheet" href="../_kit/real.css">
+<link rel="stylesheet" href="../_kit/real-pages/compon-staff-picker-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/compon-tag-picker-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/compon-type-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/compon-type-form-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/compon-catalog-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/compon-trends-list-index.css">
 <style>
+/* 高保真：第 1–6 组照抄 miniprogram/compon/** 的 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md；第 7–8 组为重构后组件板（旧套件） */
+/* 系统弹层（wx.showModal / showActionSheet / showToast），在 .phone 里、.body 之外 */
+.wx-mask:where(:not(.rpage *)){position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
+.wx-modal:where(:not(.rpage *)){position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
+.wx-modal .t:where(:not(.rpage *)){font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
+.wx-modal .c:where(:not(.rpage *)){font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
+.wx-modal .t+.c:where(:not(.rpage *)){padding-top:12px}
+.wx-modal .c:first-child:where(:not(.rpage *)){color:#000;padding-top:40px;padding-bottom:36px}
+.wx-modal .ipt:where(:not(.rpage *)){margin:16px 24px 28px;height:44px;line-height:44px;padding:0 12px;border-radius:6px;background:#f7f7f7;text-align:left;font-size:17px;color:rgba(0,0,0,.3)}
+.wx-modal .b:where(:not(.rpage *)){display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b span:where(:not(.rpage *)){flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.wx-modal .b span+span:where(:not(.rpage *)){border-left:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b .ok:where(:not(.rpage *)){color:#576b95}
+.wx-as:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
+.wx-as .i:where(:not(.rpage *)){display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-as .i:first-child:where(:not(.rpage *)){border-top:0}
+.wx-as .i.cancel:where(:not(.rpage *)){margin-top:8px;border-top:0;height:90px}
+.wx-toast:where(:not(.rpage *)){position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
 /* 底部按钮栏 bottom-btn-group */
-.footer-bar.bbg{justify-content:flex-end;align-items:center}
-.footer-bar.bbg .btn{flex:none;width:100px;height:38px;font-size:14.5px}
-.btn.lite{background:#fafafa;color:var(--c-primary-l)}
-.btn.pl{background:var(--c-primary-l)}
-.bbg .pv{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--t2);margin-right:auto;gap:2px}
-.bbg .pv svg{width:20px;height:20px}
+.footer-bar.bbg:where(:not(.rpage *)){justify-content:flex-end;align-items:center}
+.footer-bar.bbg .btn:where(:not(.rpage *)){flex:none;width:100px;height:38px;font-size:14.5px}
+.btn.lite:where(:not(.rpage *)){background:#fafafa;color:var(--c-primary-l)}
+.btn.pl:where(:not(.rpage *)){background:var(--c-primary-l)}
+.bbg .pv:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--t2);margin-right:auto;gap:2px}
+.bbg .pv svg:where(:not(.rpage *)){width:20px;height:20px}
 /* 卡片标题 */
-.ct{font-size:14.5px;font-weight:600;padding:14px 14px 4px;display:flex;align-items:center}
-.ct span{flex:1}
-.ct small{font-size:12px;color:var(--t3);font-weight:400}
-.cells .cell .lb{flex:1}
-.cells .cell .lb i{font-style:normal;color:var(--c-danger);margin-left:2px}
-.cell.dis{color:var(--t4)}
-.cell.dis .v{color:var(--t4)}
-.cnt{font-size:12.5px;color:var(--t2);padding:0 16px 10px}
-.cnt b{color:var(--c-primary)}
+.ct:where(:not(.rpage *)){font-size:14.5px;font-weight:600;padding:14px 14px 4px;display:flex;align-items:center}
+.ct span:where(:not(.rpage *)){flex:1}
+.ct small:where(:not(.rpage *)){font-size:12px;color:var(--t3);font-weight:400}
+.cells .cell .lb:where(:not(.rpage *)){flex:1}
+.cells .cell .lb i:where(:not(.rpage *)){font-style:normal;color:var(--c-danger);margin-left:2px}
+.cell.dis:where(:not(.rpage *)){color:var(--t4)}
+.cell.dis .v:where(:not(.rpage *)){color:var(--t4)}
+.cnt:where(:not(.rpage *)){font-size:12.5px;color:var(--t2);padding:0 16px 10px}
+.cnt b:where(:not(.rpage *)){color:var(--c-primary)}
 /* 最终执行人员 */
-.avs{display:flex;gap:10px;padding:10px 14px 16px;align-items:flex-start}
-.av{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--t2);width:44px}
-.more-av{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--t3);width:44px}
-.more-av .c{width:44px;height:44px;border-radius:50%;background:var(--c-page);display:grid;place-items:center;color:var(--t3)}
-.more-av .c svg{width:18px;height:18px}
-.shopi{display:flex;gap:10px;align-items:center;padding:10px 14px}
-.shopi .pic{width:44px;height:44px;border-radius:8px;flex:none;background:linear-gradient(135deg,#ffe2c9,#ffb27a)}
-.shopi .m{flex:1;font-size:14.5px}
-.shopi .m small{display:block;font-size:12px;color:var(--t3)}
-.minus{width:20px;height:20px;border-radius:50%;background:var(--c-danger);position:relative;flex:none}
-.minus:after{content:"";position:absolute;left:5px;right:5px;top:9.25px;height:1.5px;background:#fff}
+.avs:where(:not(.rpage *)){display:flex;gap:10px;padding:10px 14px 16px;align-items:flex-start}
+.av:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--t2);width:44px}
+.more-av:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--t3);width:44px}
+.more-av .c:where(:not(.rpage *)){width:44px;height:44px;border-radius:50%;background:var(--c-page);display:grid;place-items:center;color:var(--t3)}
+.more-av .c svg:where(:not(.rpage *)){width:18px;height:18px}
+.shopi:where(:not(.rpage *)){display:flex;gap:10px;align-items:center;padding:10px 14px}
+.shopi .pic:where(:not(.rpage *)){width:44px;height:44px;border-radius:8px;flex:none;background:linear-gradient(135deg,#ffe2c9,#ffb27a)}
+.shopi .m:where(:not(.rpage *)){flex:1;font-size:14.5px}
+.shopi .m small:where(:not(.rpage *)){display:block;font-size:12px;color:var(--t3)}
+.minus:where(:not(.rpage *)){width:20px;height:20px;border-radius:50%;background:var(--c-danger);position:relative;flex:none}
+.minus:where(:not(.rpage *)):after{content:"";position:absolute;left:5px;right:5px;top:9.25px;height:1.5px;background:#fff}
 /* 抽屉 */
-.drawer{position:absolute;inset:0;background:#fff;z-index:6;display:flex;flex-direction:column}
-.drawer .dh{height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;border-bottom:.5px solid var(--c-line2)}
-.drawer .li .t{font-size:15px}
+.drawer:where(:not(.rpage *)){position:absolute;inset:0;background:#fff;z-index:6;display:flex;flex-direction:column}
+.drawer .dh:where(:not(.rpage *)){height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;border-bottom:.5px solid var(--c-line2)}
+.drawer .li .t:where(:not(.rpage *)){font-size:15px}
 /* 勾选列表 + 已选栏 */
-.ck{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:54px;background:#fff;position:relative}
-.ck+.ck:before{content:"";position:absolute;left:44px;right:0;top:0;height:.5px;background:var(--c-line2)}
-.ck .ti{width:30px;height:30px;border-radius:8px;background:var(--c-primary-bg);color:var(--c-primary);display:grid;place-items:center;flex:none}
-.ck .ti svg{width:16px;height:16px}
-.ck .n{flex:1;font-size:15px}
-.ck .n small{font-size:12px;color:var(--t3);margin-left:6px}
-.ck .go{width:7px;height:7px;border-top:1.5px solid var(--t4);border-right:1.5px solid var(--t4);transform:rotate(45deg);flex:none;margin-right:4px}
-.picked{flex:none;background:#fff;box-shadow:0 -1px 10px rgba(0,0,0,.06);padding:10px 14px 30px;display:flex;align-items:center;gap:10px}
-.picked .chs{flex:1;display:flex;gap:6px;overflow:hidden}
-.picked .chs span{height:28px;padding:0 10px;border-radius:14px;background:var(--c-primary-bg);color:var(--c-primary-d);font-size:12.5px;display:flex;align-items:center;white-space:nowrap}
-.picked .chs span:after{content:"×";margin-left:5px;color:var(--c-primary)}
-.picked .btn{height:38px;font-size:14.5px;border-radius:19px;flex:none}
-.sbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff}
-.sbar .search{margin:0;flex:1;background:var(--c-page)}
-.sbar .srt{width:34px;height:34px;border-radius:17px;background:var(--c-page);display:grid;place-items:center;color:var(--t2);flex:none}
-.sbar .srt svg{width:17px;height:17px}
-.bc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);padding:10px 14px;background:#fff;border-top:.5px solid var(--c-line2)}
-.bc b{color:var(--t1);font-weight:500}
-.bc .pri{color:var(--c-primary)}
+.ck:where(:not(.rpage *)){display:flex;align-items:center;gap:12px;padding:0 14px;min-height:54px;background:#fff;position:relative}
+.ck+.ck:where(:not(.rpage *)):before{content:"";position:absolute;left:44px;right:0;top:0;height:.5px;background:var(--c-line2)}
+.ck .ti:where(:not(.rpage *)){width:30px;height:30px;border-radius:8px;background:var(--c-primary-bg);color:var(--c-primary);display:grid;place-items:center;flex:none}
+.ck .ti svg:where(:not(.rpage *)){width:16px;height:16px}
+.ck .n:where(:not(.rpage *)){flex:1;font-size:15px}
+.ck .n small:where(:not(.rpage *)){font-size:12px;color:var(--t3);margin-left:6px}
+.ck .go:where(:not(.rpage *)){width:7px;height:7px;border-top:1.5px solid var(--t4);border-right:1.5px solid var(--t4);transform:rotate(45deg);flex:none;margin-right:4px}
+.picked:where(:not(.rpage *)){flex:none;background:#fff;box-shadow:0 -1px 10px rgba(0,0,0,.06);padding:10px 14px 30px;display:flex;align-items:center;gap:10px}
+.picked .chs:where(:not(.rpage *)){flex:1;display:flex;gap:6px;overflow:hidden}
+.picked .chs span:where(:not(.rpage *)){height:28px;padding:0 10px;border-radius:14px;background:var(--c-primary-bg);color:var(--c-primary-d);font-size:12.5px;display:flex;align-items:center;white-space:nowrap}
+.picked .chs span:where(:not(.rpage *)):after{content:"×";margin-left:5px;color:var(--c-primary)}
+.picked .btn:where(:not(.rpage *)){height:38px;font-size:14.5px;border-radius:19px;flex:none}
+.sbar:where(:not(.rpage *)){display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff}
+.sbar .search:where(:not(.rpage *)){margin:0;flex:1;background:var(--c-page)}
+.sbar .srt:where(:not(.rpage *)){width:34px;height:34px;border-radius:17px;background:var(--c-page);display:grid;place-items:center;color:var(--t2);flex:none}
+.sbar .srt svg:where(:not(.rpage *)){width:17px;height:17px}
+.bc:where(:not(.rpage *)){display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);padding:10px 14px;background:#fff;border-top:.5px solid var(--c-line2)}
+.bc b:where(:not(.rpage *)){color:var(--t1);font-weight:500}
+.bc .pri:where(:not(.rpage *)){color:var(--c-primary)}
 /* 平铺标签 */
-.tsel{background:#fff;margin:12px;border-radius:12px;padding:12px 14px}
-.tsel .h{font-size:13px;color:var(--t3);margin-bottom:8px}
-.tgrp{background:#fff;padding:4px 14px 14px}
-.tgrp .h{font-size:14px;font-weight:600;padding:12px 0 10px}
-.tchip{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:15px;background:var(--c-page);color:var(--t2);font-size:13px;margin:0 8px 8px 0}
-.tchip.on{background:var(--c-primary);color:#fff}
+.tsel:where(:not(.rpage *)){background:#fff;margin:12px;border-radius:12px;padding:12px 14px}
+.tsel .h:where(:not(.rpage *)){font-size:13px;color:var(--t3);margin-bottom:8px}
+.tgrp:where(:not(.rpage *)){background:#fff;padding:4px 14px 14px}
+.tgrp .h:where(:not(.rpage *)){font-size:14px;font-weight:600;padding:12px 0 10px}
+.tchip:where(:not(.rpage *)){display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:15px;background:var(--c-page);color:var(--t2);font-size:13px;margin:0 8px 8px 0}
+.tchip.on:where(:not(.rpage *)){background:var(--c-primary);color:#fff}
 /* 类型 */
-.ty{background:#fff;border-radius:12px;margin:0 12px 12px;padding-bottom:6px}
-.ty-h{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);padding:14px 14px 2px}
-.ty-h span{flex:1}
-.lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;background:var(--c-primary)}
-.lg svg{width:18px;height:18px}
-.grid a.off{color:var(--t4)}
-.grid a.off .gi{background:var(--c-block);color:var(--t4)}
-.add-card{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;margin:12px;padding:0 14px;height:50px;color:var(--c-primary);font-size:15px;font-weight:500}
-.add-card svg{width:20px;height:20px}
+.ty:where(:not(.rpage *)){background:#fff;border-radius:12px;margin:0 12px 12px;padding-bottom:6px}
+.ty-h:where(:not(.rpage *)){display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);padding:14px 14px 2px}
+.ty-h span:where(:not(.rpage *)){flex:1}
+.lg:where(:not(.rpage *)){width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;background:var(--c-primary)}
+.lg svg:where(:not(.rpage *)){width:18px;height:18px}
+.grid a.off:where(:not(.rpage *)){color:var(--t4)}
+.grid a.off .gi:where(:not(.rpage *)){background:var(--c-block);color:var(--t4)}
+.add-card:where(:not(.rpage *)){display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;margin:12px;padding:0 14px;height:50px;color:var(--c-primary);font-size:15px;font-weight:500}
+.add-card svg:where(:not(.rpage *)){width:20px;height:20px}
 /* 类型表单 */
-.th-card{display:flex;align-items:center;gap:12px;background:#fff;padding:16px}
-.th-card .lg{width:48px;height:48px;border-radius:12px}
-.th-card .lg svg{width:24px;height:24px}
-.th-card .m{flex:1}
-.th-card .m b{font-size:17px;display:block}
-.ctl{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:.5px solid var(--c-line2);font-size:14.5px}
-.ctl .nm{flex:1}
-.ctl .nm small{display:block;font-size:12px;color:var(--t3)}
-.ctl .op{display:flex;gap:12px;color:var(--t3);font-size:13px}
-.ro{display:flex;align-items:center;padding:0 14px;min-height:50px;border-top:.5px solid var(--c-line2);font-size:14.5px}
-.ro .lb{flex:1}
-.ro .lb i{font-style:normal;color:var(--c-danger);margin-left:2px}
-.ro .ph{color:var(--t4)}
-.ro .upload{width:44px;height:44px;font-size:20px}
-.libg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 16px 8px}
-.libg span{height:58px;border-radius:10px;background:var(--c-page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--t1)}
-.libg span.off{color:var(--t4)}
-.libg span em{font-style:normal;font-size:10px;color:var(--t4)}
+.th-card:where(:not(.rpage *)){display:flex;align-items:center;gap:12px;background:#fff;padding:16px}
+.th-card .lg:where(:not(.rpage *)){width:48px;height:48px;border-radius:12px}
+.th-card .lg svg:where(:not(.rpage *)){width:24px;height:24px}
+.th-card .m:where(:not(.rpage *)){flex:1}
+.th-card .m b:where(:not(.rpage *)){font-size:17px;display:block}
+.ctl:where(:not(.rpage *)){display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:.5px solid var(--c-line2);font-size:14.5px}
+.ctl .nm:where(:not(.rpage *)){flex:1}
+.ctl .nm small:where(:not(.rpage *)){display:block;font-size:12px;color:var(--t3)}
+.ctl .op:where(:not(.rpage *)){display:flex;gap:12px;color:var(--t3);font-size:13px}
+.ro:where(:not(.rpage *)){display:flex;align-items:center;padding:0 14px;min-height:50px;border-top:.5px solid var(--c-line2);font-size:14.5px}
+.ro .lb:where(:not(.rpage *)){flex:1}
+.ro .lb i:where(:not(.rpage *)){font-style:normal;color:var(--c-danger);margin-left:2px}
+.ro .ph:where(:not(.rpage *)){color:var(--t4)}
+.ro .upload:where(:not(.rpage *)){width:44px;height:44px;font-size:20px}
+.libg:where(:not(.rpage *)){display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 16px 8px}
+.libg span:where(:not(.rpage *)){height:58px;border-radius:10px;background:var(--c-page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--t1)}
+.libg span.off:where(:not(.rpage *)){color:var(--t4)}
+.libg span em:where(:not(.rpage *)){font-style:normal;font-size:10px;color:var(--t4)}
 /* 分类 */
-.doc{padding:12px 16px 6px;font-size:12.5px;color:var(--t3)}
-.sw{display:flex;background:#fff;position:relative;overflow:hidden}
-.sw .in{display:flex;align-items:center;gap:12px;padding:0 14px;height:56px;flex:none;width:100%;font-size:15px}
-.sw.open .in{margin-left:-80px}
-.sw .del{width:80px;flex:none;background:var(--c-danger);color:#fff;display:grid;place-items:center;font-size:14px}
-.sw+.sw{border-top:.5px solid var(--c-line2)}
-.modal .inp{margin:0 20px 20px;height:40px;border-radius:8px;background:var(--c-page);display:flex;align-items:center;padding:0 12px;color:var(--t1);font-size:14px;text-align:left}
+.doc:where(:not(.rpage *)){padding:12px 16px 6px;font-size:12.5px;color:var(--t3)}
+.sw:where(:not(.rpage *)){display:flex;background:#fff;position:relative;overflow:hidden}
+.sw .in:where(:not(.rpage *)){display:flex;align-items:center;gap:12px;padding:0 14px;height:56px;flex:none;width:100%;font-size:15px}
+.sw.open .in:where(:not(.rpage *)){margin-left:-80px}
+.sw .del:where(:not(.rpage *)){width:80px;flex:none;background:var(--c-danger);color:#fff;display:grid;place-items:center;font-size:14px}
+.sw+.sw:where(:not(.rpage *)){border-top:.5px solid var(--c-line2)}
+.modal .inp:where(:not(.rpage *)){margin:0 20px 20px;height:40px;border-radius:8px;background:var(--c-page);display:flex;align-items:center;padding:0 12px;color:var(--t1);font-size:14px;text-align:left}
 /* 动态 */
-.yr{font-size:20px;font-weight:700;padding:16px 16px 0}
-.mo{font-size:14px;color:var(--t2);padding:4px 16px 8px}
-.day{display:flex;gap:12px;padding:0 16px 6px}
-.day .dt{width:44px;flex:none;text-align:center}
-.day .dt b{display:block;font-size:20px;line-height:1.2}
-.day .dt span{font-size:11.5px;color:var(--t3)}
-.day .ev{flex:1;border-left:1.5px solid var(--c-line2);padding-left:14px;padding-bottom:10px}
-.evi{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;position:relative}
-.evi:before{content:"";position:absolute;left:-20.5px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--c-primary);box-shadow:0 0 0 3px #fff}
-.evi .t{font-size:14.5px;display:flex;align-items:center;gap:6px}
-.evi .t span{flex:1}
-.evi .t.lk:after{content:"";width:6px;height:6px;border-top:1.5px solid var(--t4);border-right:1.5px solid var(--t4);transform:rotate(45deg)}
-.evi .d{font-size:12px;color:var(--t3);margin-top:4px;display:flex;gap:8px}
-.evi .d span:last-child{margin-left:auto}
+.yr:where(:not(.rpage *)){font-size:20px;font-weight:700;padding:16px 16px 0}
+.mo:where(:not(.rpage *)){font-size:14px;color:var(--t2);padding:4px 16px 8px}
+.day:where(:not(.rpage *)){display:flex;gap:12px;padding:0 16px 6px}
+.day .dt:where(:not(.rpage *)){width:44px;flex:none;text-align:center}
+.day .dt b:where(:not(.rpage *)){display:block;font-size:20px;line-height:1.2}
+.day .dt span:where(:not(.rpage *)){font-size:11.5px;color:var(--t3)}
+.day .ev:where(:not(.rpage *)){flex:1;border-left:1.5px solid var(--c-line2);padding-left:14px;padding-bottom:10px}
+.evi:where(:not(.rpage *)){background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;position:relative}
+.evi:where(:not(.rpage *)):before{content:"";position:absolute;left:-20.5px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--c-primary);box-shadow:0 0 0 3px #fff}
+.evi .t:where(:not(.rpage *)){font-size:14.5px;display:flex;align-items:center;gap:6px}
+.evi .t span:where(:not(.rpage *)){flex:1}
+.evi .t.lk:where(:not(.rpage *)):after{content:"";width:6px;height:6px;border-top:1.5px solid var(--t4);border-right:1.5px solid var(--t4);transform:rotate(45deg)}
+.evi .d:where(:not(.rpage *)){font-size:12px;color:var(--t3);margin-top:4px;display:flex;gap:8px}
+.evi .d span:last-child:where(:not(.rpage *)){margin-left:auto}
 /* 组件板 */
-.kit{width:400px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,30,25,.10);padding-bottom:16px;overflow:hidden}
-.kit-h{font-size:17px;font-weight:700;padding:18px 18px 4px}
-.kit-s{font-size:12px;color:var(--t3);padding:14px 18px 8px;display:flex;align-items:center;gap:8px}
-.kit-s code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--c-page);color:var(--c-primary-d);padding:1px 6px;border-radius:4px}
-.kit .well{background:var(--c-page);margin:0 14px;border-radius:12px;padding:10px 0;overflow:hidden}
-.kit .well .cells,.kit .well .card{margin:0 10px}
-.kit .row.btns{flex-wrap:wrap;padding:0 18px;gap:10px}
-.kit .demo{position:relative;height:280px;background:var(--c-page);margin:0 14px;border-radius:12px;overflow:hidden}
-.kit .demo .mask{border-radius:12px}
-.kit .demo.sm{height:210px}
-.kit .bar-demo{background:#fff;border-radius:12px;margin:0 14px;box-shadow:0 -1px 10px rgba(0,0,0,.06)}
-.kit .bar-demo .footer-bar{padding:10px 14px;box-shadow:none;border-radius:12px}
-.as a.on{color:var(--c-primary);font-weight:500}
-.as a.on:after{content:" ✓"}
-.as .tl{height:44px;line-height:44px;text-align:center;font-size:13px;color:var(--t3)}
-.loading{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--t3);padding:12px 0}
-.spin{width:14px;height:14px;border:2px solid #d6f3f3;border-top-color:var(--c-primary);border-radius:50%;flex:none}
-.nomore{text-align:center;font-size:12px;color:var(--t4);padding:4px 0 8px}
-.failed{text-align:center;font-size:12.5px;color:var(--t3);padding:6px 0}
-.failed span{color:var(--c-primary)}
-.ups{display:flex;gap:10px;padding:0 18px;flex-wrap:wrap}
-.up-img{width:76px;height:76px;border-radius:8px;position:relative;flex:none}
-.up-img .x{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;display:grid;place-items:center}
-.cover{margin:0 18px;height:120px;border-radius:10px;background:linear-gradient(135deg,#bfeaea,#13c2c2);color:#fff;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px 10px;font-size:12px}
-.chk-row{display:flex;gap:18px;padding:0 18px;align-items:center;font-size:14px}
-.chk-row label{display:flex;align-items:center;gap:6px}
-.gck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px}
-.gck span{height:34px;border-radius:8px;background:var(--c-page);display:grid;place-items:center;font-size:13px;color:var(--t2)}
-.gck span.on{background:var(--c-primary-bg);color:var(--c-primary-d);box-shadow:inset 0 0 0 1px var(--c-primary)}
-.stage{display:flex;gap:4px;padding:0 18px}
-.stage span{flex:1;height:26px;border-radius:4px;background:var(--c-block);font-size:11.5px;color:var(--t3);display:grid;place-items:center}
-.stage span.on{background:var(--c-primary);color:#fff}
-.copt{display:flex;align-items:center;gap:8px;padding:0 18px;font-size:13px;color:var(--t2)}
-.copt .chip{background:var(--c-page);height:26px;font-size:12px}
-.copt .chip.on{background:var(--c-primary-bg)}
-.copt .sel{margin-left:auto;font-size:12.5px}
-.copt .sel:after{content:"";display:inline-block;border:4px solid transparent;border-top-color:var(--t3);margin-left:4px;vertical-align:-1px}
-.ring{display:flex;align-items:center;gap:18px;padding:4px 18px}
-.ring .r{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--chart1) 0 42%,var(--chart2) 0 70%,var(--chart3) 0 88%,var(--chart4) 0 100%);position:relative;flex:none}
-.ring .r:after{content:"";position:absolute;inset:22px;border-radius:50%;background:#fff}
-.ring .lgd{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t2)}
-.ring .lgd span{display:flex;align-items:center;gap:6px}
-.ring .lgd i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.ib{display:flex;align-items:center;gap:12px;padding:16px;background:var(--c-sub);color:#fff}
-.ib .ico{background:rgba(255,255,255,.22)}
-.ib .m{flex:1}
-.ib .m b{display:block;font-size:17px}
-.ib .m span{font-size:12px;opacity:.85}
-.ib .qr{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.22);display:grid;place-items:center}
-.ib .qr svg{width:18px;height:18px}
-.ib-add{display:flex;align-items:center;gap:8px;margin:-10px 12px 0;background:#fff;border-radius:12px;padding:12px 14px;position:relative;font-size:14.5px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.ib-add .ico{width:26px;height:26px;border-radius:7px}
-.ib-add .ico svg{width:15px;height:15px}
-.ib-add .tx{flex:1}
-.kit .chart{padding-right:22px}
-.kit .chart svg{overflow:visible}
-.ib-tabs{display:flex;border-top:.5px solid var(--c-line2);background:#fff;margin-top:12px}
-.ib-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10.5px;color:var(--t4)}
-.ib-tabs a.on{color:var(--c-sub)}
-.ib-tabs a svg{width:22px;height:22px}
+.kit:where(:not(.rpage *)){width:400px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,30,25,.10);padding-bottom:16px;overflow:hidden}
+.kit-h:where(:not(.rpage *)){font-size:17px;font-weight:700;padding:18px 18px 4px}
+.kit-s:where(:not(.rpage *)){font-size:12px;color:var(--t3);padding:14px 18px 8px;display:flex;align-items:center;gap:8px}
+.kit-s code:where(:not(.rpage *)){font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--c-page);color:var(--c-primary-d);padding:1px 6px;border-radius:4px}
+.kit .well:where(:not(.rpage *)){background:var(--c-page);margin:0 14px;border-radius:12px;padding:10px 0;overflow:hidden}
+.kit .well .cells:where(:not(.rpage *)),.kit .well .card:where(:not(.rpage *)){margin:0 10px}
+.kit .row.btns:where(:not(.rpage *)){flex-wrap:wrap;padding:0 18px;gap:10px}
+.kit .demo:where(:not(.rpage *)){position:relative;height:280px;background:var(--c-page);margin:0 14px;border-radius:12px;overflow:hidden}
+.kit .demo .mask:where(:not(.rpage *)){border-radius:12px}
+.kit .demo.sm:where(:not(.rpage *)){height:210px}
+.kit .bar-demo:where(:not(.rpage *)){background:#fff;border-radius:12px;margin:0 14px;box-shadow:0 -1px 10px rgba(0,0,0,.06)}
+.kit .bar-demo .footer-bar:where(:not(.rpage *)){padding:10px 14px;box-shadow:none;border-radius:12px}
+.as a.on:where(:not(.rpage *)){color:var(--c-primary);font-weight:500}
+.as a.on:where(:not(.rpage *)):after{content:" ✓"}
+.as .tl:where(:not(.rpage *)){height:44px;line-height:44px;text-align:center;font-size:13px;color:var(--t3)}
+.loading:where(:not(.rpage *)){display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--t3);padding:12px 0}
+.spin:where(:not(.rpage *)){width:14px;height:14px;border:2px solid #d6f3f3;border-top-color:var(--c-primary);border-radius:50%;flex:none}
+.nomore:where(:not(.rpage *)){text-align:center;font-size:12px;color:var(--t4);padding:4px 0 8px}
+.failed:where(:not(.rpage *)){text-align:center;font-size:12.5px;color:var(--t3);padding:6px 0}
+.failed span:where(:not(.rpage *)){color:var(--c-primary)}
+.ups:where(:not(.rpage *)){display:flex;gap:10px;padding:0 18px;flex-wrap:wrap}
+.up-img:where(:not(.rpage *)){width:76px;height:76px;border-radius:8px;position:relative;flex:none}
+.up-img .x:where(:not(.rpage *)){position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;display:grid;place-items:center}
+.cover:where(:not(.rpage *)){margin:0 18px;height:120px;border-radius:10px;background:linear-gradient(135deg,#bfeaea,#13c2c2);color:#fff;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px 10px;font-size:12px}
+.chk-row:where(:not(.rpage *)){display:flex;gap:18px;padding:0 18px;align-items:center;font-size:14px}
+.chk-row label:where(:not(.rpage *)){display:flex;align-items:center;gap:6px}
+.gck:where(:not(.rpage *)){display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px}
+.gck span:where(:not(.rpage *)){height:34px;border-radius:8px;background:var(--c-page);display:grid;place-items:center;font-size:13px;color:var(--t2)}
+.gck span.on:where(:not(.rpage *)){background:var(--c-primary-bg);color:var(--c-primary-d);box-shadow:inset 0 0 0 1px var(--c-primary)}
+.stage:where(:not(.rpage *)){display:flex;gap:4px;padding:0 18px}
+.stage span:where(:not(.rpage *)){flex:1;height:26px;border-radius:4px;background:var(--c-block);font-size:11.5px;color:var(--t3);display:grid;place-items:center}
+.stage span.on:where(:not(.rpage *)){background:var(--c-primary);color:#fff}
+.copt:where(:not(.rpage *)){display:flex;align-items:center;gap:8px;padding:0 18px;font-size:13px;color:var(--t2)}
+.copt .chip:where(:not(.rpage *)){background:var(--c-page);height:26px;font-size:12px}
+.copt .chip.on:where(:not(.rpage *)){background:var(--c-primary-bg)}
+.copt .sel:where(:not(.rpage *)){margin-left:auto;font-size:12.5px}
+.copt .sel:where(:not(.rpage *)):after{content:"";display:inline-block;border:4px solid transparent;border-top-color:var(--t3);margin-left:4px;vertical-align:-1px}
+.ring:where(:not(.rpage *)){display:flex;align-items:center;gap:18px;padding:4px 18px}
+.ring .r:where(:not(.rpage *)){width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--chart1) 0 42%,var(--chart2) 0 70%,var(--chart3) 0 88%,var(--chart4) 0 100%);position:relative;flex:none}
+.ring .r:where(:not(.rpage *)):after{content:"";position:absolute;inset:22px;border-radius:50%;background:#fff}
+.ring .lgd:where(:not(.rpage *)){display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t2)}
+.ring .lgd span:where(:not(.rpage *)){display:flex;align-items:center;gap:6px}
+.ring .lgd i:where(:not(.rpage *)){width:8px;height:8px;border-radius:2px;display:inline-block}
+.ib:where(:not(.rpage *)){display:flex;align-items:center;gap:12px;padding:16px;background:var(--c-sub);color:#fff}
+.ib .ico:where(:not(.rpage *)){background:rgba(255,255,255,.22)}
+.ib .m:where(:not(.rpage *)){flex:1}
+.ib .m b:where(:not(.rpage *)){display:block;font-size:17px}
+.ib .m span:where(:not(.rpage *)){font-size:12px;opacity:.85}
+.ib .qr:where(:not(.rpage *)){width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.ib .qr svg:where(:not(.rpage *)){width:18px;height:18px}
+.ib-add:where(:not(.rpage *)){display:flex;align-items:center;gap:8px;margin:-10px 12px 0;background:#fff;border-radius:12px;padding:12px 14px;position:relative;font-size:14.5px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.ib-add .ico:where(:not(.rpage *)){width:26px;height:26px;border-radius:7px}
+.ib-add .ico svg:where(:not(.rpage *)){width:15px;height:15px}
+.ib-add .tx:where(:not(.rpage *)){flex:1}
+.kit .chart:where(:not(.rpage *)){padding-right:22px}
+.kit .chart svg:where(:not(.rpage *)){overflow:visible}
+.ib-tabs:where(:not(.rpage *)){display:flex;border-top:.5px solid var(--c-line2);background:#fff;margin-top:12px}
+.ib-tabs a:where(:not(.rpage *)){flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10.5px;color:var(--t4)}
+.ib-tabs a.on:where(:not(.rpage *)){color:var(--c-sub)}
+.ib-tabs a svg:where(:not(.rpage *)){width:22px;height:22px}
 /* ===== 照源码还原的六组（staff-select / tag-select / template-list / select-type-list / template-preview / template-tool / catalog-list / Trends） ===== */
-.rb .ss{padding-bottom:90px}
-.rb .sc{margin:12px 12px 0;border-radius:6px;background:#fff;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
-.rb .sct{padding:12px;font-size:14px;font-weight:bold;border-bottom:1px solid #f0f0f0}
-.rb .si{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #f0f0f0;font-size:14px}
-.rb .si .t em,.rb .pir .t em,.rb .pup .t em{color:red;font-style:normal}
-.rb .si .n{display:flex;align-items:center;gap:4px;color:#333;max-width:65%;justify-content:flex-end}
-.rb .si .n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rb .ph{color:#999}
-.rb .ar{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);flex:none;margin:0 3px 0 2px;display:inline-block}
-.rb .sl{padding:0 0 50px 12px;position:relative}
-.rb .sv{display:flex;align-items:center;border-bottom:1px solid #e3e3e3;padding:6px 0;font-size:14px;color:#999}
-.rb .sav{width:35px;height:35px;border-radius:12px;margin-right:12px;flex:none;background:linear-gradient(135deg,#9ee3e3,#13c2c2);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
-.rb .sav.b{background:linear-gradient(135deg,#a9d3fb,#4a90e2)}.rb .sav.o{background:linear-gradient(135deg,#ffc69a,#ff7007)}.rb .sav.p{background:linear-gradient(135deg,#c9c9f6,#8286e9)}.rb .sav.g{background:linear-gradient(135deg,#bfe3cd,#79b090)}
-.rb .lk{position:absolute;left:30%;right:30%;bottom:9px;display:flex;align-items:center;justify-content:center;gap:2px;color:#13c2c2;border:1px solid #13c2c2;border-radius:25px;padding:5px 0;font-size:12px}
-.rb .lk .ar{border-color:#13c2c2}
-.rb .fbg{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 5px 30px;box-shadow:0 -1px 10px rgba(0,0,0,.1);display:flex;justify-content:flex-end;gap:9px;z-index:4}
-.rb .fbg span{width:100px;height:42px;border-radius:6px;display:grid;place-items:center;font-size:16px;font-weight:bold}
-.rb .fbg .cl{background:#fafafa;color:#4ed1d1}
-.rb .fbg .sb2{background:#4ed1d1;color:#fff;margin-right:9px}
-.rb .tb-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
-.rb .tb-empty .il{width:112px;height:86px;margin:0 auto 6px;border-radius:10px;background:linear-gradient(180deg,#eef3f6,#fff);border:1px solid #e3e8ec;position:relative}
-.rb .tb-empty .il:after{content:"";position:absolute;left:30px;right:30px;top:26px;height:30px;border-radius:6px;background:#dfe6eb}
-.rb .tb-empty span{font-size:12px;color:#747474}
-.rb .ats{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:4px 4px 0 0;padding-bottom:30px}
-.rb .ats .it{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:14px;border-bottom:.5px solid #e5e5e5}
-.rb .ats .ckm{width:10px;height:5px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(-45deg) translateY(-2px)}
-.rb .ats .ft{height:50px;display:grid;place-items:center;font-size:14px;border-top:6px solid #f7f7f7}
-.rb .wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
-.rb .wx-modal .c{font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
-.rb .wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.rb .wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.rb .wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
-.rb .wx-toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:rgba(17,17,17,.7);color:#fff;border-radius:8px;padding:12px 18px;font-size:15px;z-index:7;max-width:240px;text-align:center}
-.rb .dl .dr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e3e3;padding:6px 12px}
-.rb .dl .l{display:flex;align-items:center;font-size:14px}
-.rb .dl .sav{margin-right:12px}
-.rb .mi{width:19px;height:19px;border-radius:50%;border:1.5px solid red;position:relative;margin-right:12px;flex:none;display:inline-block}
-.rb .mi:after{content:"";position:absolute;left:3px;right:3px;top:7px;height:1.5px;background:red}
+.rb .ss:where(:not(.rpage *)){padding-bottom:90px}
+.rb .sc:where(:not(.rpage *)){margin:12px 12px 0;border-radius:6px;background:#fff;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.rb .sct:where(:not(.rpage *)){padding:12px;font-size:14px;font-weight:bold;border-bottom:1px solid #f0f0f0}
+.rb .si:where(:not(.rpage *)){display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rb .si .t em:where(:not(.rpage *)),.rb .pir .t em:where(:not(.rpage *)),.rb .pup .t em:where(:not(.rpage *)){color:red;font-style:normal}
+.rb .si .n:where(:not(.rpage *)){display:flex;align-items:center;gap:4px;color:#333;max-width:65%;justify-content:flex-end}
+.rb .si .n span:where(:not(.rpage *)){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb .ph:where(:not(.rpage *)){color:#999}
+.rb .ar:where(:not(.rpage *)){width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);flex:none;margin:0 3px 0 2px;display:inline-block}
+.rb .sl:where(:not(.rpage *)){padding:0 0 50px 12px;position:relative}
+.rb .sv:where(:not(.rpage *)){display:flex;align-items:center;border-bottom:1px solid #e3e3e3;padding:6px 0;font-size:14px;color:#999}
+.rb .sav:where(:not(.rpage *)){width:35px;height:35px;border-radius:12px;margin-right:12px;flex:none;background:linear-gradient(135deg,#9ee3e3,#13c2c2);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.rb .sav.b:where(:not(.rpage *)){background:linear-gradient(135deg,#a9d3fb,#4a90e2)}.rb .sav.o:where(:not(.rpage *)){background:linear-gradient(135deg,#ffc69a,#ff7007)}.rb .sav.p:where(:not(.rpage *)){background:linear-gradient(135deg,#c9c9f6,#8286e9)}.rb .sav.g:where(:not(.rpage *)){background:linear-gradient(135deg,#bfe3cd,#79b090)}
+.rb .lk:where(:not(.rpage *)){position:absolute;left:30%;right:30%;bottom:9px;display:flex;align-items:center;justify-content:center;gap:2px;color:#13c2c2;border:1px solid #13c2c2;border-radius:25px;padding:5px 0;font-size:12px}
+.rb .lk .ar:where(:not(.rpage *)){border-color:#13c2c2}
+.rb .fbg:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 5px 30px;box-shadow:0 -1px 10px rgba(0,0,0,.1);display:flex;justify-content:flex-end;gap:9px;z-index:4}
+.rb .fbg span:where(:not(.rpage *)){width:100px;height:42px;border-radius:6px;display:grid;place-items:center;font-size:16px;font-weight:bold}
+.rb .fbg .cl:where(:not(.rpage *)){background:#fafafa;color:#4ed1d1}
+.rb .fbg .sb2:where(:not(.rpage *)){background:#4ed1d1;color:#fff;margin-right:9px}
+.rb .tb-empty:where(:not(.rpage *)){position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.rb .tb-empty .il:where(:not(.rpage *)){width:112px;height:86px;margin:0 auto 6px;border-radius:10px;background:linear-gradient(180deg,#eef3f6,#fff);border:1px solid #e3e8ec;position:relative}
+.rb .tb-empty .il:where(:not(.rpage *)):after{content:"";position:absolute;left:30px;right:30px;top:26px;height:30px;border-radius:6px;background:#dfe6eb}
+.rb .tb-empty span:where(:not(.rpage *)){font-size:12px;color:#747474}
+.rb .ats:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:4px 4px 0 0;padding-bottom:30px}
+.rb .ats .it:where(:not(.rpage *)){display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:14px;border-bottom:.5px solid #e5e5e5}
+.rb .ats .ckm:where(:not(.rpage *)){width:10px;height:5px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(-45deg) translateY(-2px)}
+.rb .ats .ft:where(:not(.rpage *)){height:50px;display:grid;place-items:center;font-size:14px;border-top:6px solid #f7f7f7}
+.rb .wx-modal:where(:not(.rpage *)){position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.rb .wx-modal .c:where(:not(.rpage *)){font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
+.rb .wx-modal .b:where(:not(.rpage *)){display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.rb .wx-modal .b span:where(:not(.rpage *)){flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.rb .wx-modal .b span+span:where(:not(.rpage *)){border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
+.rb .wx-toast:where(:not(.rpage *)){position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:rgba(17,17,17,.7);color:#fff;border-radius:8px;padding:12px 18px;font-size:15px;z-index:7;max-width:240px;text-align:center}
+.rb .dl .dr:where(:not(.rpage *)){display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e3e3;padding:6px 12px}
+.rb .dl .l:where(:not(.rpage *)){display:flex;align-items:center;font-size:14px}
+.rb .dl .sav:where(:not(.rpage *)){margin-right:12px}
+.rb .mi:where(:not(.rpage *)){width:19px;height:19px;border-radius:50%;border:1.5px solid red;position:relative;margin-right:12px;flex:none;display:inline-block}
+.rb .mi:where(:not(.rpage *)):after{content:"";position:absolute;left:3px;right:3px;top:7px;height:1.5px;background:red}
 /* tag-select */
-.rb .flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
-.rb .flt .fs{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px}
-.rb .sr{width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
-.rb .fi{width:16px;height:14px;margin-left:12px;border-top:1.5px solid #b4b4b4;border-bottom:1.5px solid #b4b4b4;position:relative}
-.rb .fi:after{content:"";position:absolute;left:3px;right:3px;top:5px;height:1.5px;background:#b4b4b4}
-.rb .tr{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e3e3;font-size:14px}
-.rb .tr .l{display:flex;align-items:center}
-.rb .cko{width:19px;height:19px;border-radius:50%;border:1px solid #999;margin-right:12px;flex:none;position:relative}
-.rb .cko.on{background:#13c2c2;border-color:#13c2c2}
-.rb .cko.on:after{content:"";position:absolute;left:5px;top:5px;width:7px;height:3.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg)}
-.rb .tr .ti{width:35px;height:35px;border-radius:6px;background:rgba(19,194,194,.2);display:grid;place-items:center;margin-right:12px;color:#13c2c2}
-.rb .tr .ti svg{width:17px;height:17px}
-.rb .tft{position:absolute;left:0;right:0;bottom:0;height:81px;background:#f1f1f1;padding:12px 12px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
-.rb .tft .sc2{display:flex;gap:12px;overflow:hidden;width:calc(100% - 120px)}
-.rb .chp{background:#bdbdbd;border-radius:6px;color:#fff;height:25px;padding:0 6px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px}
-.rb .chp i{font-style:normal;font-size:12px}
-.rb .tft .ok{background:#13c2c2;height:30px;padding:0 12px;color:#fff;border-radius:6px;white-space:nowrap;display:grid;place-items:center;font-size:14px}
-.rb .phone .head-none{background:#f5f6f7}.rb .phone.tealtop .head-none{background:#13c2c2;color:#fff}
-.rb .body.col{display:flex;flex-direction:column}
-.rb .scroll{flex:1;overflow:hidden;position:relative}
-.rb .tsh{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#000;background:#f5f6f7;position:relative}
-.rb .tsh .bk{position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
-.rb .tsh .capsule{top:6px}
-.rb .tsh .done{position:absolute;right:12px;bottom:-1px;background:#13c2c2;color:#fff;font-size:14px;font-weight:400;padding:6px 12px;border-radius:6px;z-index:2}
-.rb .tcn{background:#f5f6f7;color:#999;padding:12px;font-size:13px}
-.rb .tcl{padding:0 12px 12px;background:#fff;display:flex;flex-wrap:wrap}
-.rb .tg{padding:2px 12px;background:#f5f6f7;color:#999;border-radius:4px;margin:12px 12px 0 0;font-size:14px}
-.rb .tg.on{background:#13c2c2;color:#fff}
+.rb .flt:where(:not(.rpage *)){height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.rb .flt .fs:where(:not(.rpage *)){flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px}
+.rb .sr:where(:not(.rpage *)){width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
+.rb .fi:where(:not(.rpage *)){width:16px;height:14px;margin-left:12px;border-top:1.5px solid #b4b4b4;border-bottom:1.5px solid #b4b4b4;position:relative}
+.rb .fi:where(:not(.rpage *)):after{content:"";position:absolute;left:3px;right:3px;top:5px;height:1.5px;background:#b4b4b4}
+.rb .tr:where(:not(.rpage *)){display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e3e3;font-size:14px}
+.rb .tr .l:where(:not(.rpage *)){display:flex;align-items:center}
+.rb .cko:where(:not(.rpage *)){width:19px;height:19px;border-radius:50%;border:1px solid #999;margin-right:12px;flex:none;position:relative}
+.rb .cko.on:where(:not(.rpage *)){background:#13c2c2;border-color:#13c2c2}
+.rb .cko.on:where(:not(.rpage *)):after{content:"";position:absolute;left:5px;top:5px;width:7px;height:3.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg)}
+.rb .tr .ti:where(:not(.rpage *)){width:35px;height:35px;border-radius:6px;background:rgba(19,194,194,.2);display:grid;place-items:center;margin-right:12px;color:#13c2c2}
+.rb .tr .ti svg:where(:not(.rpage *)){width:17px;height:17px}
+.rb .tft:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;height:81px;background:#f1f1f1;padding:12px 12px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.rb .tft .sc2:where(:not(.rpage *)){display:flex;gap:12px;overflow:hidden;width:calc(100% - 120px)}
+.rb .chp:where(:not(.rpage *)){background:#bdbdbd;border-radius:6px;color:#fff;height:25px;padding:0 6px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px}
+.rb .chp i:where(:not(.rpage *)){font-style:normal;font-size:12px}
+.rb .tft .ok:where(:not(.rpage *)){background:#13c2c2;height:30px;padding:0 12px;color:#fff;border-radius:6px;white-space:nowrap;display:grid;place-items:center;font-size:14px}
+.rb .phone .head-none:where(:not(.rpage *)){background:#f5f6f7}.rb .phone.tealtop .head-none:where(:not(.rpage *)){background:#13c2c2;color:#fff}
+.rb .body.col:where(:not(.rpage *)){display:flex;flex-direction:column}
+.rb .scroll:where(:not(.rpage *)){flex:1;overflow:hidden;position:relative}
+.rb .tsh:where(:not(.rpage *)){height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#000;background:#f5f6f7;position:relative}
+.rb .tsh .bk:where(:not(.rpage *)){position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
+.rb .tsh .capsule:where(:not(.rpage *)){top:6px}
+.rb .tsh .done:where(:not(.rpage *)){position:absolute;right:12px;bottom:-1px;background:#13c2c2;color:#fff;font-size:14px;font-weight:400;padding:6px 12px;border-radius:6px;z-index:2}
+.rb .tcn:where(:not(.rpage *)){background:#f5f6f7;color:#999;padding:12px;font-size:13px}
+.rb .tcl:where(:not(.rpage *)){padding:0 12px 12px;background:#fff;display:flex;flex-wrap:wrap}
+.rb .tg:where(:not(.rpage *)){padding:2px 12px;background:#f5f6f7;color:#999;border-radius:4px;margin:12px 12px 0 0;font-size:14px}
+.rb .tg.on:where(:not(.rpage *)){background:#13c2c2;color:#fff}
 /* template-list / select-type-list */
-.rb .tyl{padding:0 12px 100px}
-.rb .tyl .ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
-.rb .tyl .add{display:flex;align-items:center;gap:6px;font-weight:bold;color:#13c2c2;padding:12px;font-size:14px}
-.rb .tyl .add:before{content:"+";width:18px;height:18px;border-radius:50%;background:#13c2c2;color:#fff;display:grid;place-items:center;font-size:16px;font-weight:400;line-height:1}
-.rb .tyl .cgt{color:#999;padding:8px 12px;border-bottom:1px solid #f0f0f0;font-size:14px}
-.rb .tyl .ti{padding:12px 0;margin:0 12px;display:flex;align-items:center;border-bottom:1px solid #f0f0f0}
-.rb .tyl .ti .ic{width:25px;height:25px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
-.rb .tyl .ti .ic svg{width:22px;height:22px}
-.rb .tyl .ti .n{flex:1;font-size:15px}
-.rb .tyl .ti .a{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin-right:4px}
-.rb .stl{padding:0 12px 12px}
-.rb .tk{background:#fff;margin-bottom:12px;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
-.rb .tk:first-child{margin-top:12px}
-.rb .tk .h{padding:8px;border-bottom:1px solid #e5e6e7;color:#999;font-size:14px}
-.rb .tk .g{display:flex;flex-wrap:wrap}
-.rb .tk .gi{width:33.333%;height:100px;padding:12px;text-align:center;border-right:1px solid #e5e6e7;border-bottom:1px solid #e5e6e7;position:relative}
-.rb .tk .gi .ic{width:42px;height:42px;margin:6px auto 0;border-radius:6px;display:grid;place-items:center;color:#13c2c2}
-.rb .tk .gi .ic svg{width:30px;height:30px}
-.rb .tk .gi span{display:block;font-size:13px;color:#000}
-.rb .tk .gi b{position:absolute;right:0;top:0;font-size:8px;font-weight:400;background:#f5f6f7;padding:3px;border-radius:0 0 0 4px}
+.rb .tyl:where(:not(.rpage *)){padding:0 12px 100px}
+.rb .tyl .ci:where(:not(.rpage *)){margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.rb .tyl .add:where(:not(.rpage *)){display:flex;align-items:center;gap:6px;font-weight:bold;color:#13c2c2;padding:12px;font-size:14px}
+.rb .tyl .add:where(:not(.rpage *)):before{content:"+";width:18px;height:18px;border-radius:50%;background:#13c2c2;color:#fff;display:grid;place-items:center;font-size:16px;font-weight:400;line-height:1}
+.rb .tyl .cgt:where(:not(.rpage *)){color:#999;padding:8px 12px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rb .tyl .ti:where(:not(.rpage *)){padding:12px 0;margin:0 12px;display:flex;align-items:center;border-bottom:1px solid #f0f0f0}
+.rb .tyl .ti .ic:where(:not(.rpage *)){width:25px;height:25px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+.rb .tyl .ti .ic svg:where(:not(.rpage *)){width:22px;height:22px}
+.rb .tyl .ti .n:where(:not(.rpage *)){flex:1;font-size:15px}
+.rb .tyl .ti .a:where(:not(.rpage *)){width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin-right:4px}
+.rb .stl:where(:not(.rpage *)){padding:0 12px 12px}
+.rb .tk:where(:not(.rpage *)){background:#fff;margin-bottom:12px;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.rb .tk:first-child:where(:not(.rpage *)){margin-top:12px}
+.rb .tk .h:where(:not(.rpage *)){padding:8px;border-bottom:1px solid #e5e6e7;color:#999;font-size:14px}
+.rb .tk .g:where(:not(.rpage *)){display:flex;flex-wrap:wrap}
+.rb .tk .gi:where(:not(.rpage *)){width:33.333%;height:100px;padding:12px;text-align:center;border-right:1px solid #e5e6e7;border-bottom:1px solid #e5e6e7;position:relative}
+.rb .tk .gi .ic:where(:not(.rpage *)){width:42px;height:42px;margin:6px auto 0;border-radius:6px;display:grid;place-items:center;color:#13c2c2}
+.rb .tk .gi .ic svg:where(:not(.rpage *)){width:30px;height:30px}
+.rb .tk .gi span:where(:not(.rpage *)){display:block;font-size:13px;color:#000}
+.rb .tk .gi b:where(:not(.rpage *)){position:absolute;right:0;top:0;font-size:8px;font-weight:400;background:#f5f6f7;padding:3px;border-radius:0 0 0 4px}
 /* template-preview / template-tool */
-.rb .tl-h{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#fff;background:#13c2c2;position:relative}
-.rb .tl-h .bk{position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
-.rb .tl-h .capsule{top:6px}
-.rb .tl-h .more{position:absolute;right:12px;bottom:6px;font-size:27px;font-weight:bold;letter-spacing:1px;line-height:1;z-index:2}
-.rb .tpi{padding:14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e3e3e3}
-.rb .tpi .ic{width:60px;height:60px;border-radius:6px;background:#e7f9f9;display:grid;place-items:center;color:#13c2c2}
-.rb .tpi .ic svg{width:34px;height:34px}
-.rb .tpi .nm{font-size:16px;font-weight:bold}
-.rb .tpi .st{margin-top:2px;font-size:13px;color:#999}
-.rb .att{display:flex;height:44px;border-bottom:.5px solid #e5e5e5}
-.rb .att span{flex:1;display:grid;place-items:center;font-size:14px;color:#333;position:relative}
-.rb .att span.on{color:#13c2c2}
-.rb .att span.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
-.rb .pcd{margin:12px;padding:0 12px;background:#fff;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
-.rb .pct{padding:12px;margin:0 -12px;font-weight:bold;font-size:14px;border-bottom:1px solid #f0f0f0}
-.rb .pir{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px;gap:8px}
-.rb .pir .t{width:96px;flex:none}
-.rb .pir>span:nth-child(2){flex:1;text-align:right}
-.rb .pup{padding:12px 0;font-size:14px}
-.rb .upb{width:76px;height:76px;margin-top:10px;border:1px dashed #ccc;border-radius:4px;background:#f7f7f7;display:grid;place-items:center}
-.rb .upb:before{content:"+";font-size:30px;font-weight:200;color:#bbb;line-height:1}
-.rb .lgo{flex:none !important;width:40px;height:40px;border:.5px solid #e3e3e3;border-radius:6px;display:grid;place-items:center;color:#13c2c2;margin-left:auto}
-.rb .lgo svg{width:22px;height:22px}
-.rb .ctlx{padding:0 0 12px;background:#f5f6f7}
-.rb .cti{background:#fff;margin:0 12px;padding:0 12px;border-radius:6px}
-.rb .cti .top{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
-.rb .cti .ds{color:#999;font-size:13px}
-.rb .cti .bot{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:#666}
-.rb .cti .l{display:flex;align-items:center}
-.rb .cti .r{display:flex;align-items:center;gap:14px}
-.rb .cti .up,.rb .cti .dn{width:8px;height:8px;border-top:1.6px solid #333;border-left:1.6px solid #333;transform:rotate(45deg);margin-top:4px;display:inline-block}
-.rb .cti .dn{transform:rotate(225deg);margin-top:-4px}
-.rb .cti .dis{border-color:#999}
-.rb .cti .set{border:1px solid #999;color:#999;border-radius:4px;padding:1px 8px;font-size:12px}
-.rb .adi{text-align:center;padding:6px;margin:0 12px 12px;border:1px dashed #13c2c2;color:#13c2c2;border-radius:6px;font-size:14px}
-.rb .afl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:30px}
-.rb .afl .h{height:50px;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;border-bottom:.5px solid #eee}
-.rb .afl .h i{position:absolute;right:16px;font-style:normal;color:#999;font-size:22px}
-.rb .afl .gc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 18px}
-.rb .afl .gc>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#333}
-.rb .afl .gi2{width:70px;height:56px;border-radius:6px;background:#f5f5f5;display:grid;place-items:center;color:#4a90e2}
-.rb .afl .gi2 svg{width:22px;height:22px}
+.rb .tl-h:where(:not(.rpage *)){height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#fff;background:#13c2c2;position:relative}
+.rb .tl-h .bk:where(:not(.rpage *)){position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.rb .tl-h .capsule:where(:not(.rpage *)){top:6px}
+.rb .tl-h .more:where(:not(.rpage *)){position:absolute;right:12px;bottom:6px;font-size:27px;font-weight:bold;letter-spacing:1px;line-height:1;z-index:2}
+.rb .tpi:where(:not(.rpage *)){padding:14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e3e3e3}
+.rb .tpi .ic:where(:not(.rpage *)){width:60px;height:60px;border-radius:6px;background:#e7f9f9;display:grid;place-items:center;color:#13c2c2}
+.rb .tpi .ic svg:where(:not(.rpage *)){width:34px;height:34px}
+.rb .tpi .nm:where(:not(.rpage *)){font-size:16px;font-weight:bold}
+.rb .tpi .st:where(:not(.rpage *)){margin-top:2px;font-size:13px;color:#999}
+.rb .att:where(:not(.rpage *)){display:flex;height:44px;border-bottom:.5px solid #e5e5e5}
+.rb .att span:where(:not(.rpage *)){flex:1;display:grid;place-items:center;font-size:14px;color:#333;position:relative}
+.rb .att span.on:where(:not(.rpage *)){color:#13c2c2}
+.rb .att span.on:where(:not(.rpage *)):after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
+.rb .pcd:where(:not(.rpage *)){margin:12px;padding:0 12px;background:#fff;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.rb .pct:where(:not(.rpage *)){padding:12px;margin:0 -12px;font-weight:bold;font-size:14px;border-bottom:1px solid #f0f0f0}
+.rb .pir:where(:not(.rpage *)){display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px;gap:8px}
+.rb .pir .t:where(:not(.rpage *)){width:96px;flex:none}
+.rb .pir>span:nth-child(2):where(:not(.rpage *)){flex:1;text-align:right}
+.rb .pup:where(:not(.rpage *)){padding:12px 0;font-size:14px}
+.rb .upb:where(:not(.rpage *)){width:76px;height:76px;margin-top:10px;border:1px dashed #ccc;border-radius:4px;background:#f7f7f7;display:grid;place-items:center}
+.rb .upb:where(:not(.rpage *)):before{content:"+";font-size:30px;font-weight:200;color:#bbb;line-height:1}
+.rb .lgo:where(:not(.rpage *)){flex:none !important;width:40px;height:40px;border:.5px solid #e3e3e3;border-radius:6px;display:grid;place-items:center;color:#13c2c2;margin-left:auto}
+.rb .lgo svg:where(:not(.rpage *)){width:22px;height:22px}
+.rb .ctlx:where(:not(.rpage *)){padding:0 0 12px;background:#f5f6f7}
+.rb .cti:where(:not(.rpage *)){background:#fff;margin:0 12px;padding:0 12px;border-radius:6px}
+.rb .cti .top:where(:not(.rpage *)){display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rb .cti .ds:where(:not(.rpage *)){color:#999;font-size:13px}
+.rb .cti .bot:where(:not(.rpage *)){display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:#666}
+.rb .cti .l:where(:not(.rpage *)){display:flex;align-items:center}
+.rb .cti .r:where(:not(.rpage *)){display:flex;align-items:center;gap:14px}
+.rb .cti .up:where(:not(.rpage *)),.rb .cti .dn:where(:not(.rpage *)){width:8px;height:8px;border-top:1.6px solid #333;border-left:1.6px solid #333;transform:rotate(45deg);margin-top:4px;display:inline-block}
+.rb .cti .dn:where(:not(.rpage *)){transform:rotate(225deg);margin-top:-4px}
+.rb .cti .dis:where(:not(.rpage *)){border-color:#999}
+.rb .cti .set:where(:not(.rpage *)){border:1px solid #999;color:#999;border-radius:4px;padding:1px 8px;font-size:12px}
+.rb .adi:where(:not(.rpage *)){text-align:center;padding:6px;margin:0 12px 12px;border:1px dashed #13c2c2;color:#13c2c2;border-radius:6px;font-size:14px}
+.rb .afl:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:30px}
+.rb .afl .h:where(:not(.rpage *)){height:50px;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;border-bottom:.5px solid #eee}
+.rb .afl .h i:where(:not(.rpage *)){position:absolute;right:16px;font-style:normal;color:#999;font-size:22px}
+.rb .afl .gc:where(:not(.rpage *)){display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 18px}
+.rb .afl .gc>div:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#333}
+.rb .afl .gi2:where(:not(.rpage *)){width:70px;height:56px;border-radius:6px;background:#f5f5f5;display:grid;place-items:center;color:#4a90e2}
+.rb .afl .gi2 svg:where(:not(.rpage *)){width:22px;height:22px}
 /* catalog-list / Trends */
-.rb .dh{padding:0 30px}
-.rb .dh .t{margin-top:12px;height:28px}
-.rb .dh .e{padding:6px 0;font-size:14px;color:#999}
-.rb .cl2{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:16px;background:#fff;border-bottom:.5px solid #e5e5e5;position:relative;z-index:1}
-.rb .cl2 .th{width:28px;height:28px;border-radius:4px;background:#fff1e6;color:#ff7007;display:grid;place-items:center}
-.rb .cl2 .th svg{width:18px;height:18px}
-.rb .swp{position:relative;overflow:hidden}
-.rb .swp .rc{position:absolute;right:0;top:0;bottom:0;width:70px;background:red;color:#fff;display:grid;place-items:center;font-size:14px}
-.rb .am{position:absolute;left:38px;right:38px;top:40%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
-.rb .am .mt{text-align:center;font-size:16px;padding:20px 0 12px}
-.rb .am .in{margin:0 20px 20px;border:.5px solid #e5e5e5;border-radius:4px;padding:8px 10px;color:#999;font-size:14px}
-.rb .am .ft{display:flex;border-top:.5px solid #e5e5e5}
-.rb .am .ft span{flex:1;height:46px;display:grid;place-items:center;font-size:16px;color:#333}
-.rb .am .ft span+span{border-left:.5px solid #e5e5e5;color:#13c2c2}
-.rb .trd{padding:12px;font-size:14px}
-.rb .trd .tyr{font-size:16px}
-.rb .trd .tmo{color:#13c2c2;padding:12px 0}
-.rb .trd .dy{display:flex;margin-bottom:12px}
-.rb .trd .dt{width:15%;padding-top:12px;display:flex;flex-direction:column}
-.rb .trd .dt b{font-size:20px;font-weight:400}
-.rb .trd .dt span{font-size:12px;color:#333}
-.rb .trd .il2{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
-.rb .trd .ii{padding:12px 0;border-bottom:1px solid #e3e3e3}
-.rb .trd .ii:last-child{border-bottom:none}
-.rb .trd .nt{display:flex;align-items:center;gap:4px;color:#999;font-size:14px;margin-bottom:2px}
-.rb .okc{width:14px;height:14px;border-radius:50%;background:#52c41a;position:relative;flex:none}
-.rb .okc:after{content:"";position:absolute;left:4px;top:3.5px;width:5px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
-.rb .trd .ns{display:flex;font-size:16px;font-weight:bold}
-.rb .trd .tm{margin-top:3px;color:#333}
+.rb .dh:where(:not(.rpage *)){padding:0 30px}
+.rb .dh .t:where(:not(.rpage *)){margin-top:12px;height:28px}
+.rb .dh .e:where(:not(.rpage *)){padding:6px 0;font-size:14px;color:#999}
+.rb .cl2:where(:not(.rpage *)){display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:16px;background:#fff;border-bottom:.5px solid #e5e5e5;position:relative;z-index:1}
+.rb .cl2 .th:where(:not(.rpage *)){width:28px;height:28px;border-radius:4px;background:#fff1e6;color:#ff7007;display:grid;place-items:center}
+.rb .cl2 .th svg:where(:not(.rpage *)){width:18px;height:18px}
+.rb .swp:where(:not(.rpage *)){position:relative;overflow:hidden}
+.rb .swp .rc:where(:not(.rpage *)){position:absolute;right:0;top:0;bottom:0;width:70px;background:red;color:#fff;display:grid;place-items:center;font-size:14px}
+.rb .am:where(:not(.rpage *)){position:absolute;left:38px;right:38px;top:40%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.rb .am .mt:where(:not(.rpage *)){text-align:center;font-size:16px;padding:20px 0 12px}
+.rb .am .in:where(:not(.rpage *)){margin:0 20px 20px;border:.5px solid #e5e5e5;border-radius:4px;padding:8px 10px;color:#999;font-size:14px}
+.rb .am .ft:where(:not(.rpage *)){display:flex;border-top:.5px solid #e5e5e5}
+.rb .am .ft span:where(:not(.rpage *)){flex:1;height:46px;display:grid;place-items:center;font-size:16px;color:#333}
+.rb .am .ft span+span:where(:not(.rpage *)){border-left:.5px solid #e5e5e5;color:#13c2c2}
+.rb .trd:where(:not(.rpage *)){padding:12px;font-size:14px}
+.rb .trd .tyr:where(:not(.rpage *)){font-size:16px}
+.rb .trd .tmo:where(:not(.rpage *)){color:#13c2c2;padding:12px 0}
+.rb .trd .dy:where(:not(.rpage *)){display:flex;margin-bottom:12px}
+.rb .trd .dt:where(:not(.rpage *)){width:15%;padding-top:12px;display:flex;flex-direction:column}
+.rb .trd .dt b:where(:not(.rpage *)){font-size:20px;font-weight:400}
+.rb .trd .dt span:where(:not(.rpage *)){font-size:12px;color:#333}
+.rb .trd .il2:where(:not(.rpage *)){flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
+.rb .trd .ii:where(:not(.rpage *)){padding:12px 0;border-bottom:1px solid #e3e3e3}
+.rb .trd .ii:last-child:where(:not(.rpage *)){border-bottom:none}
+.rb .trd .nt:where(:not(.rpage *)){display:flex;align-items:center;gap:4px;color:#999;font-size:14px;margin-bottom:2px}
+.rb .okc:where(:not(.rpage *)){width:14px;height:14px;border-radius:50%;background:#52c41a;position:relative;flex:none}
+.rb .okc:where(:not(.rpage *)):after{content:"";position:absolute;left:4px;top:3.5px;width:5px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
+.rb .trd .ns:where(:not(.rpage *)){display:flex;font-size:16px;font-weight:bold}
+.rb .trd .tm:where(:not(.rpage *)){margin-top:3px;color:#333}
 </style></head>
 <body>
 <div id="stage">
 
-<!-- 1 选择员工 compon/staff-select -->
-<div class="board rb" data-s="staff">
-  <div class="screen" data-cap="选择员工 · 人员执行方式|青底白字导航；三张卡：任务执行方式、人员执行配置（四行）、最终执行人员（前 5 人 +「查看更多」）；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
-      <div class="sc"><div class="si" style="border-bottom:0"><span class="t">任务执行方式<em>*</em></span><span class="n"><span>人员执行方式</span><i class="ar"></i></span></div></div>
-      <div class="sc"><div class="sct">人员执行配置</div>
-        <div class="si"><span class="t">通讯录</span><span class="n"><span>共6人</span><i class="ar"></i></span></div>
-        <div class="si"><span class="t">战区标签</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
-        <div class="si"><span class="t">分组标签</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
-        <div class="si" style="border-bottom:0"><span class="t">全部人员</span><span class="n"><span>共6人</span><i class="ar"></i></span></div>
+<!-- 1 选择员工 compon/staff-picker（variant=exec） -->
+<div class="board" data-s="staff">
+  <div class="screen" data-cap="选择员工 · 人员执行方式|compon/staff-picker?variant=exec；青底白字导航；任务执行方式卡 + 人员执行配置（通讯录 / 战区标签 / 分组标签 / 全部人员，按调用方 range 显示）+ 最终执行人员（标题右侧「预计 N 人」，前 5 人，超出显示「查看更多」）；底部「取消 / 保存」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+      <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>人员执行方式</span><div class="chev"></div></div></div></div>
+      <div class="card">
+        <div class="card-title">人员执行配置</div>
+        <div class="row"><div class="t">通讯录</div><div class="n"><span>共8人</span><div class="chev"></div></div></div>
+        <div class="row"><div class="t">战区标签</div><div class="n"><span>共2个标签</span><div class="chev"></div></div></div>
+        <div class="row"><div class="t">分组标签</div><div class="n"><span class="ph">请选择</span><div class="chev"></div></div></div>
+        <div class="row last"><div class="t">全部人员</div><div class="n"><span>共8人</span><div class="chev"></div></div></div>
       </div>
-      <div class="sc"><div class="sct">最终执行人员</div><div class="sl">
-        <div class="sv"><span class="sav">林</span><span>林晓</span></div><div class="sv"><span class="sav b">周</span><span>周宁</span></div><div class="sv"><span class="sav o">陈</span><span>陈默</span></div>
-        <div class="sv"><span class="sav p">王</span><span>王一帆</span></div><div class="sv"><span class="sav g">李</span><span>李可</span></div>
-        <div class="lk"><span>查看更多</span><i class="ar"></i></div>
-      </div></div>
-    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div></div></div>
-  </div>
-  <div class="screen" data-cap="点「任务执行方式」· ActionSheet|两项：人员执行方式（当前项带对勾）/ 门店执行方式；底部「取消」；切换后清空已选，不提示">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
-      <div class="sc"><div class="si" style="border-bottom:0"><span class="t">任务执行方式<em>*</em></span><span class="n"><span>人员执行方式</span><i class="ar"></i></span></div></div>
-      <div class="sc"><div class="sct">人员执行配置</div>
-        <div class="si"><span class="t">通讯录</span><span class="n"><span>共6人</span><i class="ar"></i></span></div>
-        <div class="si"><span class="t">战区标签</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
-      </div>
-    </div>
-      <div class="mask"></div>
-      <div class="ats"><div class="it"><span>人员执行方式</span><i class="ckm"></i></div><div class="it"><span>门店执行方式</span></div><div class="ft"><span>取消</span></div></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="选择员工 · 门店执行方式|门店执行配置一行「配置的门店列表」；未选门店时最终执行门店显示 Empty「暂无数据」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
-      <div class="sc"><div class="si" style="border-bottom:0"><span class="t">任务执行方式<em>*</em></span><span class="n"><span>门店执行方式</span><i class="ar"></i></span></div></div>
-      <div class="sc"><div class="sct">门店执行配置</div><div class="si" style="border-bottom:0"><span class="t">配置的门店列表</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div></div>
-      <div class="sc"><div class="sct">最终执行门店</div><div style="position:relative;height:244px"><div class="tb-empty"><div class="il"></div><span>暂无数据</span></div></div></div>
-    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div></div></div>
-  </div>
-</div>
-
-<!-- 2 查看更多 / 删除确认 / 派发版 -->
-<div class="board rb" data-s="staff2">
-  <div class="screen" data-cap="查看更多 · AtDrawer|右侧滑出整屏抽屉：每行红色减号 + 头像 + 姓名 + 箭头；底部按钮组「取消 / 关闭」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body" style="background:#fff">
-      <div class="dl">
-        <div class="dr"><span class="l"><i class="mi"></i><span class="sav">林</span><span>林晓</span></span><i class="ar"></i></div>
-        <div class="dr"><span class="l"><i class="mi"></i><span class="sav b">周</span><span>周宁</span></span><i class="ar"></i></div>
-        <div class="dr"><span class="l"><i class="mi"></i><span class="sav o">陈</span><span>陈默</span></span><i class="ar"></i></div>
-        <div class="dr"><span class="l"><i class="mi"></i><span class="sav p">王</span><span>王一帆</span></span><i class="ar"></i></div>
-        <div class="dr"><span class="l"><i class="mi"></i><span class="sav g">李</span><span>李可</span></span><i class="ar"></i></div>
-        <div class="dr"><span class="l"><i class="mi"></i><span class="sav">赵</span><span>赵然</span></span><i class="ar"></i></div>
-      </div>
-      <div class="fbg"><span class="cl">取消</span><span class="sb2">关闭</span></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="点头像 / 减号 · 删除确认|showModal 无标题「确定要删除员工周宁吗？」，确定后从已选移除；门店为「确定要删除门店…吗？」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
-      <div class="sc"><div class="sct">最终执行人员</div><div class="sl">
-        <div class="sv"><span class="sav">林</span><span>林晓</span></div><div class="sv"><span class="sav b">周</span><span>周宁</span></div><div class="sv"><span class="sav o">陈</span><span>陈默</span></div>
-        <div class="sv"><span class="sav p">王</span><span>王一帆</span></div><div class="sv"><span class="sav g">李</span><span>李可</span></div>
-        <div class="lk"><span>查看更多</span><i class="ar"></i></div>
-      </div></div>
-    </div>
-      <div class="mask"></div>
-      <div class="wx-modal"><div class="c">确定要删除员工周宁吗？</div><div class="b"><span>取消</span><span>确定</span></div></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="选择员工 · 门店派发版（staff-selectTwo）|执行配置：门店*、是否企业内派发*（是 / 否）；选「否」出现报名配置：门店大小*、价格方式*、价格* 元">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
-      <div class="sc"><div class="sct">执行配置</div>
-        <div class="si"><span class="t">门店<em>*</em></span><span class="n"><span>鲜果时光南京西路店</span><i class="ar"></i></span></div>
-        <div class="si"><span class="t">是否企业内派发<em>*</em></span><span class="n"><span>否</span><i class="ar"></i></span></div>
-      </div>
-      <div class="sc"><div class="sct">报名配置</div>
-        <div class="si"><span class="t">门店大小<em>*</em></span><span class="n"><span class="ph">例：150平米</span></span></div>
-        <div class="si"><span class="t">价格方式<em>*</em></span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
-        <div class="si" style="border-bottom:0"><span class="t">价格<em>*</em></span><span class="n"><span class="ph">请输入价格</span><span style="color:#333;margin-left:4px">元</span></span></div>
-      </div>
-    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div></div></div>
-  </div>
-</div>
-
-<!-- 3 选择标签 -->
-<div class="board rb" data-s="tag">
-  <div class="screen" data-cap="选择标签 · 第一层（taro-base tag-select）|灰底搜索框「请输入名称」+ 筛选图标；行：勾选圈 · 标签图标 · 名称 · 箭头；底部灰条：已选横滚 +「确定 · N」">
-    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body">
-      <div class="flt"><div class="fs"><i class="sr"></i><span>请输入名称</span></div><i class="fi"></i></div>
-      <div class="tr"><span class="l"><i class="cko on"></i><span class="ti"><i data-i="tag"></i></span><span>华东战区</span></span><i class="ar"></i></div>
-      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>华南战区</span></span><i class="ar"></i></div>
-      <div class="tr"><span class="l"><i class="cko on"></i><span class="ti"><i data-i="tag"></i></span><span>华北战区</span></span><i class="ar"></i></div>
-      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>西南战区</span></span><i class="ar"></i></div>
-      <div class="tft"><div class="sc2"><span class="chp"><span>华北战区</span><i>×</i></span><span class="chp"><span>华东战区</span><i>×</i></span></div><span class="ok">确定 · 2</span></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="选择标签 · 下钻|战区类点行再开一层本页（标题为上级名称）；确定时 navigateBack 回退 level 层">
-    <div class="phone" data-head="brand" data-title="华东战区" data-back><div class="body">
-      <div class="flt"><div class="fs"><i class="sr"></i><span>请输入名称</span></div><i class="fi"></i></div>
-      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>上海区</span></span><i class="ar"></i></div>
-      <div class="tr"><span class="l"><i class="cko on"></i><span class="ti"><i data-i="tag"></i></span><span>杭州区</span></span><i class="ar"></i></div>
-      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>南京区</span></span><i class="ar"></i></div>
-      <div class="tft"><div class="sc2"><span class="chp"><span>杭州区</span><i>×</i></span><span class="chp"><span>华北战区</span><i>×</i></span><span class="chp"><span>华东战区</span><i>×</i></span></div><span class="ok">确定 · 3</span></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="标签列表 · 平铺（compon/tag/tag-select-list）|自绘浅灰顶栏：返回 + 粗体标题 + 青色「完成」（压在胶囊上）；已选区（空时「暂无已选择标签」）+ 按分类分组的标签块">
-    <div class="phone" data-head="none" style="--hd:#f5f6f7"><div class="body col">
-      <div class="tsh"><i class="bk"></i><span>选择标签</span><span class="capsule"><i></i><u></u></span><span class="done">完成</span></div>
-      <div class="scroll" style="background:#fff">
-        <div class="tcl"><span class="tg on">高价值</span><span class="tg on">复购</span></div>
-        <div class="tcn">客户等级</div><div class="tcl"><span class="tg on">高价值</span><span class="tg">普通</span><span class="tg">沉睡</span></div>
-        <div class="tcn">消费偏好</div><div class="tcl"><span class="tg">果切</span><span class="tg on">复购</span><span class="tg">鲜榨</span><span class="tg">礼盒</span></div>
-        <div class="tcn">来源渠道</div><div class="tcl"><span class="tg">门店扫码</span><span class="tg">朋友圈</span><span class="tg">社群</span></div>
-      </div>
-    </div></div>
-  </div>
-</div>
-
-<!-- 4 类型列表 -->
-<div class="board rb" data-s="type">
-  <div class="screen" data-cap="类型列表 · 管理（compon/list/template-list）|白底导航「门店类型列表」；「⊕ 新增分类」卡；调用方预置分组在前、自建分类在后，行：图标 + 名称 + 箭头；底部「取消 / 新增类型」">
-    <div class="phone" data-head="white" data-title="门店类型列表" data-back><div class="body"><div class="tyl">
-      <div class="ci"><div class="add"><span>新增分类</span></div></div>
-      <div class="ci"><div class="cgt">零售</div>
-        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">实体店铺</span><i class="a"></i></div>
-        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">商城店铺</span><i class="a"></i></div>
-        <div class="ti" style="border-bottom:0"><span class="ic"><i data-i="shop"></i></span><span class="n">知识店铺</span><i class="a"></i></div></div>
-      <div class="ci"><div class="cgt">电商</div>
-        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">微信小店</span><i class="a"></i></div>
-        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">京东店铺</span><i class="a"></i></div>
-        <div class="ti" style="border-bottom:0"><span class="ic"><i data-i="shop"></i></span><span class="n">淘宝店铺</span><i class="a"></i></div></div>
-      <div class="ci"><div class="cgt">社区店</div>
-        <div class="ti" style="border-bottom:0"><span class="ic"><i data-i="tag"></i></span><span class="n">社区团购点</span><i class="a"></i></div></div>
-    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">新增类型</span></div></div></div>
-  </div>
-  <div class="screen" data-cap="选择类型（taro-base select-type-list）|青底白字导航「选择类型」（或调用方 headTitle）；分组白卡 + 三列宫格（图标 + 名称）；系统预置分组的格子右上角「系统」">
-    <div class="phone" data-head="brand" data-title="选择类型" data-back><div class="body"><div class="stl">
-      <div class="tk"><div class="h">零售</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>实体店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>商城店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>知识店铺</span><b>系统</b></div></div></div>
-      <div class="tk"><div class="h">电商</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>微信小店</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>京东店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>淘宝店铺</span><b>系统</b></div></div></div>
-      <div class="tk"><div class="h">社区店</div><div class="g"><div class="gi"><span class="ic"><i data-i="tag"></i></span><span>社区团购点</span></div></div></div>
-    </div></div></div>
-  </div>
-  <div class="screen" data-cap="选择类型 · 待开放 / 未配置路径|点 disabled 的类型 toast「该类型待开放」；类型与调用方都没给路径时 toast「未配置路径信息」">
-    <div class="phone" data-head="brand" data-title="选择类型" data-back><div class="body"><div class="stl">
-      <div class="tk"><div class="h">零售</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>实体店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>商城店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>知识店铺</span><b>系统</b></div></div></div>
-      <div class="tk"><div class="h">电商</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>微信小店</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>京东店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>淘宝店铺</span><b>系统</b></div></div></div>
-    </div><div class="wx-toast"><span>该类型待开放</span></div></div></div>
-  </div>
-</div>
-
-<!-- 5 类型详情与编辑 -->
-<div class="board rb" data-s="typeform">
-  <div class="screen" data-cap="类型预览（compon/add/template-preview）|自绘青色顶栏只有返回与右侧「...」（无标题）；图标 + 名称 +「已启用」；类型 / 规则两个页签；控件按只读样式渲染；底部「取消 / 编辑」">
-    <div class="phone tealtop" data-head="none"><div class="body col" style="background:#fff">
-      <div class="tl-h head-brand"><i class="bk"></i><span></span><span class="capsule"><i></i><u></u></span><span class="more">...</span></div>
-      <div class="scroll">
-        <div class="tpi"><span class="ic"><i data-i="shop"></i></span><div><div class="nm">社区团购点</div><div class="st">已启用</div></div></div>
-        <div class="att"><span class="on">类型</span><span>规则</span></div>
-        <div class="pcd"><div class="pct">基本信息</div>
-          <div class="pir"><span class="t">团购点名称<em>*</em></span><span class="ph">请输入团购点名称</span></div>
-          <div class="pir"><span class="t">团长电话<em>*</em></span><span class="ph">请输入团长电话</span></div>
-          <div class="pup"><span class="t">门头照片<em>*</em></span><div class="upb"></div></div>
+      <div class="card">
+        <div class="card-title flex items-center"><span class="flex-1">最终执行人员</span><span class="cnt">预计 <span class="t-primary">8</span> 人</span></div>
+        <div class="list has-more">
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>林晓</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>周宁</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>陈默</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>王悦</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>赵一鸣</span></div></div>
+          <div class="more" data-go="staff2">查看更多<div class="chev pri"></div></div>
         </div>
       </div>
-      <div class="fbg"><span class="cl">取消</span><span class="sb2" style="background:#13c2c2">编辑</span></div>
-    </div></div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
+    </div></div></div>
   </div>
-  <div class="screen" data-cap="添加类型（compon/add/template-tool）|青底白字导航；类型 / 规则页签；基本信息：类型名称*（≤6 字）、类型图标*、类型分类；控件配置：每个控件一张卡（标题输入、说明、⊖ 属性、上 / 下移、设置）；虚线「新增控件」">
-    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body">
-      <div class="att" style="background:#fff"><span class="on">类型</span><span>规则</span></div>
-      <div class="pcd" style="margin-top:12px"><div class="pct">基本信息</div>
-        <div class="pir"><span class="t">类型名称<em>*</em></span><span>社区团购点</span></div>
-        <div class="pir"><span class="t">类型图标<em>*</em></span><span class="lgo"><i data-i="tag"></i></span><i class="ar"></i></div>
-        <div class="pir" style="border-bottom:0"><span class="t">类型分类</span><span>社区店</span><i class="ar"></i></div>
+  <div class="screen" data-cap="点「任务执行方式」· ActionSheet|wx.showActionSheet：人员执行方式 ✓ / 门店执行方式（调用方 range 含 shop 时才有）；已有选择时切换先确认「切换后将清空已选」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+      <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>人员执行方式</span><div class="chev"></div></div></div></div>
+      <div class="card">
+        <div class="card-title">人员执行配置</div>
+        <div class="row"><div class="t">通讯录</div><div class="n"><span>共8人</span><div class="chev"></div></div></div>
+        <div class="row"><div class="t">战区标签</div><div class="n"><span>共2个标签</span><div class="chev"></div></div></div>
+        <div class="row"><div class="t">分组标签</div><div class="n"><span class="ph">请选择</span><div class="chev"></div></div></div>
+        <div class="row last"><div class="t">全部人员</div><div class="n"><span>共8人</span><div class="chev"></div></div></div>
       </div>
-      <div class="pcd" style="border-radius:6px 6px 0 0;margin-bottom:0"><div class="pct" style="border-bottom:0">控件配置</div></div>
-      <div class="ctlx"><div class="cti"><div class="top"><span>团购点名称</span><span class="ds">待填写者输入</span></div><div class="bot"><span class="l"><i class="mi"></i><span>文本</span></span><span class="r"><i class="up"></i><i class="dn dis"></i><span class="set">设置</span></span></div></div></div>
-      <div class="ctlx" style="padding-top:0"><div class="cti"><div class="top"><span class="ph">请输入控件标题</span><span class="ds">待填写者上传</span></div><div class="bot"><span class="l"><i class="mi"></i><span>图片</span></span><span class="r"><i class="up"></i><i class="dn dis"></i><span class="set">设置</span></span></div></div></div>
-      <div class="adi"><span>新增控件</span></div>
-      <div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div>
+      <div class="card">
+        <div class="card-title flex items-center"><span class="flex-1">最终执行人员</span><span class="cnt">预计 <span class="t-primary">8</span> 人</span></div>
+        <div class="list has-more">
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>林晓</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>周宁</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>陈默</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>王悦</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>赵一鸣</span></div></div>
+          <div class="more">查看更多<div class="chev pri"></div></div>
+        </div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
     </div></div>
+      <div class="wx-mask"></div>
+      <div class="wx-as"><span class="i">人员执行方式 ✓</span><span class="i">门店执行方式</span><span class="i cancel">取消</span></div>
+    </div>
   </div>
-  <div class="screen" data-cap="新增控件 · 控件库（AtFloatLayout）|19 种控件宫格，只有文本、图片可用；其余点了 toast「功能待开放」；有未命名控件时先 toast「请输入控件标题」">
-    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body">
-      <div class="att" style="background:#fff"><span class="on">类型</span><span>规则</span></div>
-      <div class="mask"></div>
-      <div class="afl"><div class="h"><span>控件库</span><i>×</i></div><div class="gc">
-        <div><span class="gi2"><i data-i="edit"></i></span><span>文本</span></div><div><span class="gi2"><i data-i="image"></i></span><span>图片</span></div><div><span class="gi2"><i data-i="edit"></i></span><span>多行文本</span></div><div><span class="gi2"><i data-i="chart"></i></span><span>数字</span></div>
-        <div><span class="gi2"><i data-i="trade"></i></span><span>金额</span></div><div><span class="gi2"><i data-i="chart"></i></span><span>公式</span></div><div><span class="gi2"><i data-i="calendar"></i></span><span>日期</span></div><div><span class="gi2"><i data-i="calendar"></i></span><span>日期+时间</span></div>
-        <div><span class="gi2"><i data-i="calendar"></i></span><span>时长</span></div><div><span class="gi2"><i data-i="filter"></i></span><span>单选</span></div><div><span class="gi2"><i data-i="filter"></i></span><span>多选</span></div><div><span class="gi2"><i data-i="user"></i></span><span>成员</span></div>
-        <div><span class="gi2"><i data-i="users"></i></span><span>部门</span></div><div><span class="gi2"><i data-i="location"></i></span><span>位置</span></div><div><span class="gi2"><i data-i="link"></i></span><span>附件</span></div><div><span class="gi2"><i data-i="layers"></i></span><span>关联申请单</span></div>
-        <div><span class="gi2"><i data-i="layers"></i></span><span>明细</span></div><div><span class="gi2"><i data-i="edit"></i></span><span>说明文字</span></div><div><span class="gi2"><i data-i="phone"></i></span><span>手机号</span></div>
-      </div></div>
-    </div></div>
-  </div>
-</div>
-
-<!-- 6 分类列表与所有动态 -->
-<div class="board rb" data-s="catalog">
-  <div class="screen" data-cap="分类列表（compon/list/catalog-list）|白底导航「分类列表」；说明「左滑回收」；AtListItem 行（缩略图 + 名称），左滑露出红色「回收」；底部「取消 / 新增分类」">
-    <div class="phone" data-head="white" data-title="分类列表" data-back><div class="body" style="background:#fff">
-      <div class="dh"><div class="t"></div><div class="e">左滑回收</div></div>
-      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>零售</span></div>
-      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>电商</span></div>
-      <div class="swp"><div class="cl2" style="transform:translateX(-70px)"><span class="th"><i data-i="layers"></i></span><span>社区店</span></div><span class="rc">回收</span></div>
-      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>快闪店</span></div>
-      <div class="fbg"><span class="cl">取消</span><span class="sb2">新增分类</span></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="新增 / 编辑分类 · AtModal|标题「添加分类」（编辑时「编辑分类」）+ 输入框「请输入分类名称」；取消 / 确定；接口失败也 toast「新增成功」/「修改成功」">
-    <div class="phone" data-head="white" data-title="分类列表" data-back><div class="body" style="background:#fff">
-      <div class="dh"><div class="t"></div><div class="e">左滑回收</div></div>
-      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>零售</span></div>
-      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>电商</span></div>
-      <div class="mask"></div>
-      <div class="am"><div class="mt">添加分类</div><div class="in"><span>请输入分类名称</span></div><div class="ft"><span>取消</span><span>确定</span></div></div>
-    </div></div>
-  </div>
-  <div class="screen" data-cap="所有动态（taro-base Trends）|青底白字导航；年 → 月（青字）→ 日（日期 + 今天 / 周几）；灰底条目：对勾图标 + 对象名称、操作人 + 动作、时间；任何条目点击都进计划详情">
-    <div class="phone" data-head="brand" data-title="所有动态" data-back><div class="body" style="background:#fff"><div class="trd">
-      <div class="tyr">2026年</div><div class="tmo">12月</div>
-      <div class="dy"><div class="dt"><b>9</b><span>今天</span></div><div class="il2">
-        <div class="ii"><div class="nt"><i class="okc"></i><span>鲜果时光南京西路店</span></div><div class="ns"><span>林晓</span><span>&nbsp;&nbsp;编辑门店&nbsp;&nbsp;</span></div><div class="tm"><span>10:24</span></div></div>
-        <div class="ii"><div class="nt"><i class="okc"></i><span>鲜果时光静安店</span></div><div class="ns"><span>周宁</span><span>&nbsp;&nbsp;新增门店&nbsp;&nbsp;</span></div><div class="tm"><span>09:02</span></div></div>
-      </div></div>
-      <div class="dy"><div class="dt"><b>8</b><span>周二</span></div><div class="il2">
-        <div class="ii"><div class="nt"><i class="okc"></i><span>未查询到相关信息</span></div><div class="ns"><span>陈默</span><span>&nbsp;&nbsp;删除门店&nbsp;&nbsp;</span></div><div class="tm"><span>17:45</span></div></div>
-      </div></div>
+  <div class="screen" data-cap="选择员工 · 门店执行方式|门店执行配置一行「配置的门店列表」（多选门店）；未选门店时最终执行门店为空状态「暂未选择执行门店」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+      <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>门店执行方式</span><div class="chev"></div></div></div></div>
+      <div class="card">
+        <div class="card-title">门店执行配置</div>
+        <div class="row last"><div class="t">配置的门店列表</div><div class="n"><span class="ph">请选择</span><div class="chev"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title flex items-center"><span class="flex-1">最终执行门店</span></div>
+        <div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂未选择执行门店</div></div></div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
     </div></div></div>
   </div>
 </div>
 
+<!-- 2 查看更多 · 删除确认 · 派发版 -->
+<div class="board" data-s="staff2">
+  <div class="screen" data-cap="查看更多 · 整屏抽屉|盖住整页的白色抽屉：每行红色减号 + 头像 + 姓名；点减号先确认再移除；底部通栏「关闭」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page"></div>
+      <div class="drawer">
+        <div wx="scroll-view" class="drawer-body">
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>林晓</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>周宁</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>陈默</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>王悦</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>赵一鸣</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>孙可欣</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>李想</span></div></div>
+          <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>吴桐</span></div></div>
+        </div>
+        <div class="drawer-foot"><div class="btn block">关闭</div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="点头像 / 减号 · 删除确认|wx.showModal 无标题「确定要删除员工周宁吗？」，确定后从已选移除（抽屉同步刷新）；门店为「确定要删除门店…吗？」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+      <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>人员执行方式</span><div class="chev"></div></div></div></div>
+      <div class="card">
+        <div class="card-title">人员执行配置</div>
+        <div class="row"><div class="t">通讯录</div><div class="n"><span>共8人</span><div class="chev"></div></div></div>
+        <div class="row"><div class="t">战区标签</div><div class="n"><span>共2个标签</span><div class="chev"></div></div></div>
+        <div class="row"><div class="t">分组标签</div><div class="n"><span class="ph">请选择</span><div class="chev"></div></div></div>
+        <div class="row last"><div class="t">全部人员</div><div class="n"><span>共8人</span><div class="chev"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title flex items-center"><span class="flex-1">最终执行人员</span><span class="cnt">预计 <span class="t-primary">8</span> 人</span></div>
+        <div class="list has-more">
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>林晓</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>周宁</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>陈默</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>王悦</span></div></div>
+          <div class="person"><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name ellipsis"><span>赵一鸣</span></div></div>
+          <div class="more">查看更多<div class="chev pri"></div></div>
+        </div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
+    </div></div>
+      <div class="wx-mask"></div>
+      <div class="wx-modal"><div class="c">确定要删除员工周宁吗？</div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选择员工 · 门店派发版（variant=dispatch）|执行配置：门店*（单选门店）、是否企业内派发*（picker 是 / 否）；选「否」出现报名配置：门店大小*、价格方式*（体验价 / 优惠价 / 团购价 / 常规价）、价格* 元；选「是」改为人员执行配置">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+      <div class="card">
+        <div class="card-title">执行配置</div>
+        <div class="row"><div class="t">门店<span class="req">*</span></div><div class="n wide"><span class="ellipsis">鲜果时光·滨江店</span><div class="chev"></div></div></div>
+        <div wx="picker"><div class="row last"><div class="t">是否企业内派发<span class="req">*</span></div><div class="n"><span>否</span><div class="chev"></div></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">报名配置</div>
+        <div class="row"><div class="t">门店大小<span class="req">*</span></div><div class="ipt"><span>120平米</span></div></div>
+        <div wx="picker"><div class="row"><div class="t">价格方式<span class="req">*</span></div><div class="n"><span>体验价</span><div class="chev"></div></div></div></div>
+        <div class="row last"><div class="t">价格<span class="req">*</span></div><div class="ipt"><span class="ph">请输入价格</span></div><span class="unit">元</span></div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div>
+    </div></div></div>
+  </div>
+</div>
+
+<!-- 3 选择标签 compon/tag-picker -->
+<div class="board" data-s="tag">
+  <div class="screen" data-cap="选择标签 · 树形第一层（mode=tree）|灰底搜索框「请输入名称」+ 排序按钮；行：勾选圈 · 浅青标签图标 · 名称 · 箭头（战区标签可下钻）；底部灰条：已选横滑 +「确定 · N」">
+    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
+      <div class="filter">
+        <div class="r-search-bar flex-1"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div>
+        <div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div>
+      </div>
+      <div class="list">
+        <div class="row" data-go="tag"><div class="ck-hit"><div class="ck on"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">华东战区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">华南战区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck on"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">华北战区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">华中战区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">西南战区</div><div class="chev"></div></div>
+      </div>
+      <div class="foot-ph"></div>
+      <div class="foot"><div wx="scroll-view" class="picked"><div class="picked-row"><div class="pk">华东战区<span class="x">×</span></div><div class="pk">华北战区<span class="x">×</span></div></div></div><div class="ok">确定<span> · 2</span></div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="选择标签 · 页内下钻|点战区行在同一页下钻一层，搜索条下出现面包屑「全部 › 华东战区」，点「全部」回到上层；已选跨层保留，确定时一次回传">
+    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
+      <div class="filter">
+        <div class="r-search-bar flex-1"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div>
+        <div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div>
+      </div>
+      <div class="crumb"><span class="pri">全部</span><span class="sep">›</span><span class="cur">华东战区</span></div>
+      <div class="list">
+        <div class="row"><div class="ck-hit"><div class="ck on"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">上海一区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">上海二区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">杭州区</div><div class="chev"></div></div>
+        <div class="row"><div class="ck-hit"><div class="ck"></div></div><div class="ti"><img src="https://fbbc.cdn.bcebos.com/20240731/56b1d313f9854f9bb35854cb0c09d380.png" mode="widthFix"></div><div class="nm ellipsis">苏南区</div><div class="chev"></div></div>
+      </div>
+      <div class="foot-ph"></div>
+      <div class="foot"><div wx="scroll-view" class="picked"><div class="picked-row"><div class="pk">华东战区<span class="x">×</span></div><div class="pk">华北战区<span class="x">×</span></div><div class="pk">上海一区<span class="x">×</span></div></div></div><div class="ok">确定<span> · 3</span></div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="选择标签 · 平铺（mode=flat）|标题可由 ?title= 指定，默认「选择标签」；「已选」卡（空时「暂无已选择标签」）+ 按分类分组的标签块，选中为青底白字；底部已选横滑 +「完成 · N」">
+    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
+      <div class="sel-card"><div class="sel-h">已选</div><div class="chips"><div class="chip on">新店</div><div class="chip on">社区店</div></div></div>
+      <div class="grp"><div class="grp-h">门店规模</div><div class="chips"><div class="chip">旗舰店</div><div class="chip">标准店</div><div class="chip on">社区店</div><div class="chip">快闪店</div></div></div>
+      <div class="grp"><div class="grp-h">经营阶段</div><div class="chips"><div class="chip on">新店</div><div class="chip">成熟店</div><div class="chip">待整改</div></div></div>
+      <div class="grp"><div class="grp-h">商圈</div><div class="chips"><div class="chip">写字楼</div><div class="chip">住宅区</div><div class="chip">学校周边</div><div class="chip">商场</div></div></div>
+      <div class="foot-ph"></div>
+      <div class="foot"><div wx="scroll-view" class="picked"><div class="picked-row"><div class="pk">新店<span class="x">×</span></div><div class="pk">社区店<span class="x">×</span></div></div></div><div class="ok">完成<span> · 2</span></div></div>
+    </div></div></div>
+  </div>
+</div>
+
+<!-- 4 类型列表 compon/type-list -->
+<div class="board" data-s="type">
+  <div class="screen" data-cap="类型列表 · 管理（mode=manage）|白底导航「门店类型列表」；「+ 新增分类」卡；调用方预置分组在前、自建分类与「未分类」在后，行：图标 + 名称 + 箭头；底部「取消 / 新增类型」">
+    <div class="phone" data-title="门店类型列表" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
+      <div class="card add" data-go="catalog"><div class="plus">+</div>新增分类</div>
+      <div class="card"><div class="card-h">零售</div>
+        <div class="row" data-go="typeform"><img class="ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png" mode="aspectFit"><div class="nm ellipsis">实体店铺</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png" mode="aspectFit"><div class="nm ellipsis">商城店铺</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%9F%A5%E8%AF%86%E5%BA%93.png" mode="aspectFit"><div class="nm ellipsis">知识店铺</div><div class="chev"></div></div>
+      </div>
+      <div class="card"><div class="card-h">电商</div>
+        <div class="row"><img class="ic" src="https://fbbc.cdn.bcebos.com/20250616/8b530aaf5d784aab865bd6681ae3e8b2.png" mode="aspectFit"><div class="nm ellipsis">微信小店</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://fbbc.cdn.bcebos.com/20250616/6420fa4dd77c4c72b7c0cfd87c4c2e7f.png" mode="aspectFit"><div class="nm ellipsis">京东店铺</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://fbbc.cdn.bcebos.com/20250616/66d42b2f91a04944ad7dbfd1cc612053.png" mode="aspectFit"><div class="nm ellipsis">淘宝店铺</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://fbbc.cdn.bcebos.com/20250616/f0aaad19a7bb47b1a6df8f8394756121.png" mode="aspectFit"><div class="nm ellipsis">天猫店铺</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://fbbc.cdn.bcebos.com/20250616/ce5f7b88eb3548839845786690821959.png" mode="aspectFit"><div class="nm ellipsis">拼多多店铺</div><div class="chev"></div></div>
+        <div class="row"><img class="ic" src="https://fbbc.cdn.bcebos.com/20250616/826676962e8f4a3ca20eab5756842eee.png" mode="aspectFit"><div class="nm ellipsis">抖音店铺</div><div class="chev"></div></div>
+      </div>
+      <div class="card"><div class="card-h">社区门店</div>
+        <div class="row" data-go="typeform"><img class="ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"><div class="nm ellipsis">社区团购店</div><div class="chev"></div></div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">新增类型</div></div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="选择类型（mode=pick）|青底白字导航，标题取调用方 headTitle（缺省「选择类型」）；分组白卡 + 三列宫格（图标 + 名称）；系统预置分组的格子右上角「系统」；点格子跳调用方创建页并交出类型详情">
+    <div class="phone" data-head="brand" data-title="选择类型" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
+      <div class="card"><div class="card-h">零售</div><div class="grid">
+        <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png" mode="aspectFit"><div class="gn ellipsis">实体店铺</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png" mode="aspectFit"><div class="gn ellipsis">商城店铺</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%9F%A5%E8%AF%86%E5%BA%93.png" mode="aspectFit"><div class="gn ellipsis">知识店铺</div><div class="sys">系统</div></div>
+      </div></div>
+      <div class="card"><div class="card-h">电商</div><div class="grid">
+        <div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/8b530aaf5d784aab865bd6681ae3e8b2.png" mode="aspectFit"><div class="gn ellipsis">微信小店</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/6420fa4dd77c4c72b7c0cfd87c4c2e7f.png" mode="aspectFit"><div class="gn ellipsis">京东店铺</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/66d42b2f91a04944ad7dbfd1cc612053.png" mode="aspectFit"><div class="gn ellipsis">淘宝店铺</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/f0aaad19a7bb47b1a6df8f8394756121.png" mode="aspectFit"><div class="gn ellipsis">天猫店铺</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/ce5f7b88eb3548839845786690821959.png" mode="aspectFit"><div class="gn ellipsis">拼多多店铺</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/826676962e8f4a3ca20eab5756842eee.png" mode="aspectFit"><div class="gn ellipsis">抖音店铺</div><div class="sys">系统</div></div>
+      </div></div>
+      <div class="card"><div class="card-h">社区门店</div><div class="grid">
+        <div class="cell"><img class="gi" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"><div class="gn ellipsis">社区团购店</div></div>
+      </div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="选择类型 · 待开放 / 未配置路径|点 disabled 的类型 toast「该类型待开放」（格子置灰）；类型与调用方都没给跳转路径时 toast「未配置路径信息」">
+    <div class="phone" data-head="brand" data-title="选择商品类型" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
+      <div class="card"><div class="card-h">基本商品</div><div class="grid">
+        <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86.svg" mode="aspectFit"><div class="gn ellipsis">堂食商品</div><div class="sys">系统</div></div>
+        <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E7%94%B5%E5%95%86.svg" mode="aspectFit"><div class="gn ellipsis">外卖商品</div><div class="sys">系统</div></div>
+        <div class="cell off"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E9%97%A8%E5%BA%97%E8%90%A5%E5%BB%BA.svg" mode="aspectFit"><div class="gn ellipsis">商场商品</div><div class="sys">系统</div></div>
+      </div></div>
+      <div class="card"><div class="card-h">未分类</div><div class="grid">
+        <div class="cell"><img class="gi" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000003_in.svg" mode="aspectFit"><div class="gn ellipsis">鲜切果盒</div></div>
+        <div class="cell"><img class="gi" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000008_in.svg" mode="aspectFit"><div class="gn ellipsis">礼盒套装</div></div>
+      </div></div>
+    </div></div>
+      <div class="wx-toast">该类型待开放</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 类型详情 / 添加类型 compon/type-form -->
+<div class="board" data-s="typeform">
+  <div class="screen" data-cap="类型详情（mode=view）|青底白字导航「类型详情」；头部图标 + 名称 +「已启用 / 已停用」，自建且未禁用的类型右侧「···」（ActionSheet 红字「删除」，再确认）；类型 / 规则两个页签，控件按只读样式渲染；底部「取消 / 编辑」，预置类型「编辑」置灰">
+    <div class="phone" data-head="brand" data-title="类型详情" data-back><div class="body rpage pg-compon-type-form-index"><div class="view">
+      <div class="head"><img class="logo" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"><div class="flex-1"><div class="h-name ellipsis">社区团购店</div><div class="h-note">已启用</div></div><div class="more">···</div></div>
+      <div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">类型</div><div class="tab">规则</div></div></div></div>
+      <div class="pane">
+        <div class="card"><div class="card-title">其他配置</div>
+          <div class="frow"><div class="fl">营业面积<span class="req">*</span></div><div class="fi"><span class="ph">请输入营业面积</span></div></div>
+          <div class="frow"><div class="fl">团长人数<span class="req">*</span></div><div class="fi"><span class="ph">请输入团长人数</span></div></div>
+          <div class="frow col"><div class="fl">门头照片<span class="req">*</span></div><div class="up">+</div></div>
+        </div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">编辑</div></div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="添加类型（mode=edit）|标题「添加类型」（编辑已有为「编辑类型」）；基本信息：类型名称*（≤6 字）、类型图标*（弹层宫格）、类型分类（picker，缺省「未分类」），设备类型多「巡检模板*」；控件配置：每个控件一张卡（标题输入 + 说明、⊖ 属性、上 / 下移、灰色「设置」）；虚线「新增控件」；底部「取消 / 创建」">
+    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
+      <div class="card"><div class="card-title">基本信息</div>
+        <div class="frow"><div class="fl">类型名称<span class="req">*</span></div><div class="fi"><span>社区团购店</span></div></div>
+        <div class="frow"><div class="fl">类型图标<span class="req">*</span></div><div class="fv"><img class="pick-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"></div><div class="chev"></div></div>
+        <div wx="picker"><div class="frow last"><div class="fl">类型分类</div><div class="fv"><span>社区门店</span></div><div class="chev"></div></div></div>
+      </div>
+      <div class="card ctl-head"><div class="card-title">控件配置</div></div>
+      <div class="ctl first">
+        <div class="ctl-top"><div class="ctl-name"><span>营业面积</span></div><div class="ctl-desc">待填写者输入</div></div>
+        <div class="ctl-bottom"><div class="ctl-del"><div class="minus"></div>文本</div><div class="ctl-ops"><div class="arr up off"></div><div class="arr down"></div><div class="set">设置</div></div></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-top"><div class="ctl-name"><span>门头照片</span></div><div class="ctl-desc">待填写者上传</div></div>
+        <div class="ctl-bottom"><div class="ctl-del"><div class="minus"></div>图片</div><div class="ctl-ops"><div class="arr up"></div><div class="arr down off"></div><div class="set">设置</div></div></div>
+      </div>
+      <div class="add-ctl" data-go="typeform">新增控件</div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建</div></div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="新增控件 · 控件库弹层|popup「控件库」20 种控件宫格，只开放文本、图片（其余置灰，点了 toast「功能待开放」）；有未命名控件时先 toast「请输入控件标题」，不开弹层">
+    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
+      <div class="card"><div class="card-title">基本信息</div>
+        <div class="frow"><div class="fl">类型名称<span class="req">*</span></div><div class="fi"><span>社区团购店</span></div></div>
+        <div class="frow"><div class="fl">类型图标<span class="req">*</span></div><div class="fv"><img class="pick-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"></div><div class="chev"></div></div>
+        <div wx="picker"><div class="frow last"><div class="fl">类型分类</div><div class="fv"><span>社区门店</span></div><div class="chev"></div></div></div>
+      </div>
+      <div class="card ctl-head"><div class="card-title">控件配置</div></div>
+      <div class="ctl first">
+        <div class="ctl-top"><div class="ctl-name"><span>营业面积</span></div><div class="ctl-desc">待填写者输入</div></div>
+        <div class="ctl-bottom"><div class="ctl-del"><div class="minus"></div>文本</div><div class="ctl-ops"><div class="arr up off"></div><div class="arr down"></div><div class="set">设置</div></div></div>
+      </div>
+      <div class="add-ctl">新增控件</div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">创建</div></div></div>
+      <div class="r-popup"><div class="mask"></div><div class="panel in round"><div class="head"><span class="title">控件库</span><div class="x">×</div></div><div wx="scroll-view" class="body"><div class="slot"><div class="lib">
+        <div class="lib-cell"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalText$0ce7542a.svg" mode="aspectFit"><div>文本</div></div>
+        <div class="lib-cell"><img src="https://fbbc.cdn.bcebos.com/20240614/6ce7f1dc049a4009b3abba38d924a011.png?x-oss-process=image/resize,l_144" mode="aspectFit"><div>图片</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalTextarea$340d81a2.svg" mode="aspectFit"><div>多行文本</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalNumber$d25c450e.svg" mode="aspectFit"><div>数字</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalPirce$ba23fcce.svg" mode="aspectFit"><div>金额</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalFormula$db0a73a7.svg" mode="aspectFit"><div>公式</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalDate$97344c6e.svg" mode="aspectFit"><div>日期</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalDatehour$c30c9a34.svg" mode="aspectFit"><div>日期+时间</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/approvalduration$0f7bc3a6.svg" mode="aspectFit"><div>时长</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalSelect$f4eca9a7.svg" mode="aspectFit"><div>单选</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalCheckbox$aaab668c.svg" mode="aspectFit"><div>多选</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalPerson$501e6a33.svg" mode="aspectFit"><div>成员</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalDepartment$545925a8.svg" mode="aspectFit"><div>部门</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalLocation$c78f0ffa.svg" mode="aspectFit"><div>位置</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalFile$9d80ab2b.svg" mode="aspectFit"><div>附件</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalRelated$21a1d664.svg" mode="aspectFit"><div>关联申请单</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalList$487801fb.svg" mode="aspectFit"><div>明细</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wwmng/wwmng/style/images/icons/ApprovalDesc$63f1cde8.svg" mode="aspectFit"><div>说明文字</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wework/images/approvalPhone.094f3a2924.svg" mode="aspectFit"><div>手机号</div></div>
+        <div class="lib-cell off"><img src="https://wwcdn.weixin.qq.com/node/wework/images/account_bank_9b37e70b.svg" mode="aspectFit"><div>收款账户</div></div>
+      </div></div></div></div></div>
+    </div></div></div>
+  </div>
+</div>
+
+<!-- 6 分类列表 compon/catalog-list · 所有动态 compon/trends-list -->
+<div class="board" data-s="catalog">
+  <div class="screen" data-cap="分类列表|白底导航「分类列表」；说明「左滑回收」；调用方预置分类在前（标「预置」，只读），自建分类左滑露出红色「回收」（先确认「确定要删除X分类吗?」）；点行改名；底部「取消 / 新增分类」">
+    <div class="phone" data-title="分类列表" data-back><div class="body rpage pg-compon-catalog-list-index">
+      <div class="doc">左滑回收</div>
+      <div class="list">
+        <div class="sw"><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">零售</div><span class="pre">预置</span></div></div>
+        <div class="sw"><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">电商</div><span class="pre">预置</span></div></div>
+        <div class="sw"><div class="del">回收</div><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">社区门店</div></div></div>
+        <div class="sw"><div class="del">回收</div><div class="in" style="transform: translateX(-70px);"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">写字楼门店</div></div></div>
+        <div class="sw"><div class="del">回收</div><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">景区门店</div></div></div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">新增分类</div></div></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="新增 / 编辑分类 · 输入弹窗|wx.showModal（editable）标题「添加分类」（编辑时「编辑分类」）+ 输入框「请输入分类名称」；名称为空 toast「请输入分类名称」；成功才提示「新增成功 / 修改成功」；预置分类点了 toast「无权限操作」">
+    <div class="phone" data-title="分类列表" data-back><div class="body rpage pg-compon-catalog-list-index">
+      <div class="doc">左滑回收</div>
+      <div class="list">
+        <div class="sw"><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">零售</div><span class="pre">预置</span></div></div>
+        <div class="sw"><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">电商</div><span class="pre">预置</span></div></div>
+        <div class="sw"><div class="del">回收</div><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">社区门店</div></div></div>
+        <div class="sw"><div class="del">回收</div><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">写字楼门店</div></div></div>
+        <div class="sw"><div class="del">回收</div><div class="in"><img class="thumb" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%B4%A0%E6%9D%90%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="nm ellipsis">景区门店</div></div></div>
+      </div>
+      <div class="r-bottom-bar"><div class="placeholder button"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">新增分类</div></div></div>
+    </div>
+      <div class="wx-mask"></div>
+      <div class="wx-modal"><div class="t">添加分类</div><div class="ipt"><span>请输入分类名称</span></div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="所有动态 compon/trends-list|青底白字导航；年 → 月（青字）→ 日（日期 + 今天 / 周几）；灰底条目：对勾图标 + 对象名称、操作人 + 动作、时间；只有计划 / 任务条目带箭头可点（分别进计划详情 / 任务详情）；空时「暂无相关动态信息」">
+    <div class="phone" data-head="brand" data-title="所有动态" data-back><div class="body rpage pg-compon-trends-list-index"><div class="trends">
+      <div>
+        <div class="year">2026年</div>
+        <div>
+          <div class="month">12月</div>
+          <div class="day"><div class="dt"><div class="dn">10</div><div class="dw">今天</div></div>
+            <div class="items">
+              <div class="it"><div class="flex-1"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">周末巡店计划</span></div><div class="op"><span>林晓</span><span class="act">更新了计划</span></div><div class="tm">10:24</div></div><div class="chev"></div></div>
+              <div class="it"><div class="flex-1"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">滨江店陈列检查</span></div><div class="op"><span>周宁</span><span class="act">完成了任务</span></div><div class="tm">09:12</div></div><div class="chev"></div></div>
+            </div>
+          </div>
+          <div class="day"><div class="dt"><div class="dn">08</div><div class="dw">周二</div></div>
+            <div class="items">
+              <div class="it"><div class="flex-1"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">周末巡店计划</span></div><div class="op"><span>林晓</span><span class="act">添加了执行人</span><span class="sub">陈默</span></div><div class="tm">16:40</div></div><div class="chev"></div></div>
+              <div class="it"><div class="flex-1"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">周末巡店计划</span></div><div class="op"><span>林晓</span><span class="act">创建了计划</span></div><div class="tm">15:02</div></div><div class="chev"></div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="month">11月</div>
+          <div class="day"><div class="dt"><div class="dn">28</div><div class="dw">周六</div></div>
+            <div class="items">
+              <div class="it"><div class="flex-1"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光·滨江店</span></div><div class="op"><span>王悦</span><span class="act">修改了门店信息</span></div><div class="tm">11:30</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+</div>
 
 <!-- 7 组件板 · 一 -->
 <div class="board" data-s="kit1">

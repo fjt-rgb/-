@@ -5,9 +5,9 @@
   "hash": "#s=portal",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "素材首页（subpages/source/index）",
-  "sub": "InfoPage 橙色头 + 创建一个内容库 / 素材 / 频道 + 统计卡 + 折线；底部内容库 / 素材 / 频道 / 管理四个页签",
-  "caption": "左一：内容库页签，「共有内容素材」取的是 SHOUTING 类型条数，指标标签沿用「新增商家 / 商家总数」；左二：素材页签，企业全部素材数卡片里又套一层卡片，常用素材类型六个分段；右二：频道页签，「本月新增」「活跃客户数」写死 0；右一：管理页签七项。示意数据，不是运行截图。"
+  "title": "素材首页（subpages/content/index）",
+  "sub": "橙色自定义头 + 创建入口 + 统计卡；底部内容库 / 素材 / 频道 / 管理四个页签",
+  "caption": "左一：内容库页签，企业全部内容库、内容库类型前 3 个 + 展开更多、内容库数据（「本月新增」无接口显示「—」）、最新动态；左二：素材页签；右二：频道页签；右一：管理页签七项。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -15,9 +15,9 @@
   "hash": "#s=list",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "素材列表（source-list）",
-  "sub": "自定义导航但头部已注释：无导航栏、无返回键；分组宫格 + 搜索 + 类型 / 标签筛选；批量编辑标签与回收",
-  "caption": "左：素材列表，卡片带「...」/ 预览 / 编辑；中：批量操作，编辑标签先弹「编辑标签提示」；右：单条「...」只有回收，确认框「确认回收此素材？」。示意数据，不是运行截图。"
+  "title": "素材列表（subpages/content/material-list）",
+  "sub": "原生导航「素材列表」；分组宫格 + 搜索 + 类型 / 标签筛选；批量编辑标签与回收",
+  "caption": "左：素材列表，卡片带「···」/ 预览 / 编辑，底部「+ 新增素材 / 批量操作」；中：批量操作，编辑标签先弹「编辑标签提示」；右：单条「···」只有红色「回收」。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -25,9 +25,9 @@
   "hash": "#s=create",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "创建素材 · 选择类型与附件型表单（source-qw2-create）",
-  "sub": "公共选择类型页六组；青色自定义头，素材 / 设置两个页签；内容信息里文本 + 附件",
-  "caption": "左一：创建一个素材先进公共选择类型页；左二：空表单，底部「取消 / 保存」；右二：已填写，附件排在「+」前；右一：添加附件浮层（图片 / 视频 / 网页 / 小程序）。示意数据，不是运行截图。"
+  "title": "创建素材 · 选择类型与附件型表单（material-form）",
+  "sub": "公共选择类型页；青色原生导航，素材 / 设置两个页签；内容信息里文本 + 附件",
+  "caption": "左一：创建一个素材先进公共选择类型页；左二：空表单，底部「取消 / 创建」；右二：已填写，附件排在「+」前；右一：添加附件浮层（图片 / 视频 / 网页 / 小程序 + 取消）。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -35,9 +35,9 @@
   "hash": "#s=create-more",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "创建素材 · 内容块型、设置页签、选品素材",
-  "sub": "source-create 内容块；设置页签只有素材标签；source-product-update 绑定商品",
-  "caption": "左：source-create 下滑后的内容块（文字 / 大图 / 视频 / 更多）与「新增内容块」；中：设置页签「素材标签」；右：选品素材编辑页，无页签。示意数据，不是运行截图。"
+  "title": "创建素材 · 内容块型、设置页签、选品素材（material-form）",
+  "sub": "form=block 内容块编辑；设置页签只有素材标签；form=product 绑定商品",
+  "caption": "左：内容块型下滑后的内容块（文字 / 大图 / 视频 / 更多，可上移 / 下移 / 删除）与「新增内容块」；中：设置页签「素材标签」；右：选品素材编辑页，无页签，底栏多「预览」。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -45,9 +45,9 @@
   "hash": "#s=detail",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "素材详情（source-detail-yxdt / source-detail-two / source-wxVideo）",
-  "sub": "文案类走朋友圈式页，其余走封面 + 内容块页，视频号走只读表单页",
-  "caption": "左：source-detail-yxdt，默认白色导航，时间显示为空；中：source-detail-two，透明导航压在封面上，内容块锚点页签；右：视频号素材只读两项。示意数据，不是运行截图。"
+  "title": "素材详情（subpages/content/material-detail）",
+  "sub": "附件型走朋友圈式，内容块型走长图文，视频号走只读表单",
+  "caption": "左：朋友圈式，白色原生导航（标题 = 素材名），头像、创建人、创建时间、正文、图片与网页卡；中：长图文，封面横幅 + 标题信息 + 内容块锚点；右：视频号素材只读两项。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -55,9 +55,9 @@
   "hash": "#s=space",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "内容库列表与内容库详情（content-depot-list / source-detailXin）",
-  "sub": "列表无导航栏；详情为青色 InfoPage：内容库 / 素材 / 设置三个页签",
-  "caption": "左一：内容库列表，卡片浏览数「0/N」；左二：内容库页签，看板、数据、标签、动态；右二：素材页签，卡片角标固定写「类型字段」，右下「+」；右一：头部「...」动作面板（编辑 / 删除）。示意数据，不是运行截图。"
+  "title": "内容库列表与内容库详情（space-list / space-detail）",
+  "sub": "列表为原生导航；详情为青色自定义头：内容库 / 素材 / 设置三个页签",
+  "caption": "左一：内容库列表，卡片浏览数、「···」/ 编辑；左二：内容库页签，看板、标签、最新动态；右二：素材页签，分组宫格 + 素材卡，右下「+」；右一：头部「···」动作面板（编辑 / 删除）。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -66,8 +66,8 @@
   "selector": ".board:not([hidden])",
   "width": 1440,
   "title": "内容库设置、创建内容库、门店成员、选择素材",
-  "sub": "设置页签成员宫格；content-create；content-staff-list；source-select-list",
-  "caption": "左一：内容库详情设置页签，成员宫格与 (+)(−)、分组、标签；左二：创建内容库表单；右二：门店成员，「设为管理」开关与删除态「确认移除」；右一：选择素材，「加素材 / 已添加」。示意数据，不是运行截图。"
+  "sub": "space-detail 设置页签；space-form；staff-list；picker?kind=material",
+  "caption": "左一：内容库详情设置页签，成员宫格与 (+)(−)、分组、标签；左二：创建内容库表单；右二：门店成员，「设为管理」开关，底部「删除成员 / 新增成员」；右一：选择素材，「加素材 / 已添加」，底部「取消 / 完成（n）」。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -75,9 +75,9 @@
   "hash": "#s=channel",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "频道（channel-two-list / channel-group-list / channel-create）",
-  "sub": "频道列表与频道节点均无导航栏；创建频道为青色自定义头",
-  "caption": "左：频道列表，按频道分组列出 + 未分组，底部「添加频道」；中：频道节点，子频道 + 关联内容，「编辑」一律进选品编辑页；右：创建频道表单。示意数据，不是运行截图。"
+  "title": "频道（channel-list / channel-node / channel-form）",
+  "sub": "频道列表与频道节点为原生导航；创建频道为青色原生导航",
+  "caption": "左：频道列表，按频道分组折叠 + 未分组，底部「频道分组 / 添加频道」；中：频道节点，面包屑、子频道 + 关联内容，底部「更多管理 / 添加子频道 / 添加内容」；右：创建频道表单。示意数据，不是运行截图。"
  },
  {
   "src": "docs/design/_mockups/14-material/index.html",
@@ -85,8 +85,8 @@
   "hash": "#s=group",
   "selector": ".board:not([hidden])",
   "width": 1440,
-  "title": "素材分组（content-groupsc-list）",
+  "title": "素材分组（subpages/content/group-manage）",
   "sub": "一级分组列表、添加分组、二级关联内容、更多管理",
-  "caption": "左一：素材分组一级；左二：添加分组弹窗；右二：分组二级，导航改为分组名；右一：更多管理（编辑当前分组 / 移除素材 / 删除该分组）。示意数据，不是运行截图。"
+  "caption": "左一：素材分组一级；左二：添加分组输入弹窗；右二：分组二级，导航改为分组名；右一：更多管理（编辑当前分组 / 移除素材 / 删除该分组）。示意数据，不是运行截图。"
  }
 ]
