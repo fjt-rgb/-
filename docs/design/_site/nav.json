@@ -667,6 +667,16 @@
       "blurb": "文档总则 · 待确认汇总 · 全量页面表 · 实现台账",
       "entities": [
         {
+          "slug": "parity-plan",
+          "title": "第一阶段 · 开发与校验计划",
+          "audience": "internal"
+        },
+        {
+          "slug": "parity-ledger",
+          "title": "功能对齐台账",
+          "audience": "internal"
+        },
+        {
           "slug": "doc-spec",
           "title": "文档总则（含重构原则）",
           "audience": "internal"
