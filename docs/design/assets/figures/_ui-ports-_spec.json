@@ -1,7 +1,13 @@
 [
- {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-01","hash":"#s=tokens","selector":".board:not([hidden])","width":1440,"title":"现行设计令牌","sub":"颜色 · 字号 · 尺寸，取自 app.wxss 与公共组件","caption":"标准就是现状：橙色模块头、青色品牌色、#F5F6F7 页面底都是特意的设计，不改。"},
- {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-02","hash":"#s=home","selector":".board:not([hidden])","width":1440,"title":"模块主页（门店）","sub":"现状 = 规范，无待评审变更","caption":"门店 Tab 与管理 Tab，照抄 08-shop 已与真机比对的屏。示意数据。"},
- {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-03","hash":"#s=s1","selector":".board:not([hidden])","width":1440,"title":"S1 列表页：筛选类型大格子 → 一行横滑格","sub":"左：当前　右：待评审","caption":"同色同组件；紫色虚线框只标注变更位置。示意数据。"},
- {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-04","hash":"#s=s2","selector":".board:not([hidden])","width":1440,"title":"S2 详情页：底部图标 Tab → 头卡下顶部页签","sub":"左：当前　右：待评审","caption":"同色同组件；紫色虚线框只标注变更位置。示意数据。"},
- {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-05","hash":"#s=s3","selector":".board:not([hidden])","width":1440,"title":"S3 编辑页：多行文本带标签与字数，分组加说明","sub":"左：当前　右：待评审","caption":"同色同组件；紫色虚线框只标注变更位置。示意数据。"}
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-01", "hash": "#s=tokens", "selector": ".board:not([hidden])", "width": 1440, "title": "现行设计令牌", "sub": "颜色 · 字号 · 尺寸，取自 app.wxss 与公共组件", "caption": "标准就是现状：橙色模块头、青色品牌色、#F5F6F7 页面底都是特意的设计，不改。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-02", "hash": "#s=home", "selector": ".board:not([hidden])", "width": 1440, "title": "模块主页（门店标杆）", "sub": "门店 Tab 与管理 Tab", "caption": "照抄 08-shop 已与真机比对的屏。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-03", "hash": "#s=list", "selector": ".board:not([hidden])", "width": 1440, "title": "列表页与选择页（门店标杆）", "sub": "门店列表 · 统一选择页", "caption": "照抄 08-shop / 11-product 已与真机比对的屏。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-04", "hash": "#s=detail", "selector": ".board:not([hidden])", "width": 1440, "title": "详情页（门店标杆）", "sub": "门店详情", "caption": "info-shell 青色头卡 + ocard + 底部图标 Tab。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-05", "hash": "#s=edit", "selector": ".board:not([hidden])", "width": 1440, "title": "编辑页（门店标杆）", "sub": "创建门店", "caption": "nav-header + tabs + 分组白卡 + 取消 / 保存。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-06", "hash": "#s=g1", "selector": ".board:not([hidden])", "width": 1440, "title": "G1 素材列表对齐门店", "sub": "左：当前　右：对齐后", "caption": "同色同组件；紫色虚线框只标注变更位置。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-07", "hash": "#s=g2", "selector": ".board:not([hidden])", "width": 1440, "title": "G2 卡券列表对齐门店", "sub": "左：当前　右：对齐后", "caption": "同色同组件；紫色虚线框只标注变更位置。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-08", "hash": "#s=g3", "selector": ".board:not([hidden])", "width": 1440, "title": "G3 设备详情对齐门店", "sub": "左：当前　右：对齐后", "caption": "同色同组件；紫色虚线框只标注变更位置。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-09", "hash": "#s=g4", "selector": ".board:not([hidden])", "width": 1440, "title": "G4 新建优惠券对齐门店", "sub": "左：当前　右：对齐后", "caption": "同色同组件；紫色虚线框只标注变更位置。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-10", "hash": "#s=g5", "selector": ".board:not([hidden])", "width": 1440, "title": "G5 选择素材对齐门店", "sub": "左：当前　右：对齐后", "caption": "同色同组件；紫色虚线框只标注变更位置。示意数据。"},
+ {"src": "docs/design/_mockups/_spec/index.html", "slug": "ui-spec-11", "hash": "#s=g6", "selector": ".board:not([hidden])", "width": 1440, "title": "G6 模块主页「数据指标」对齐门店", "sub": "左：当前　右：对齐后", "caption": "同色同组件；紫色虚线框只标注变更位置。示意数据。"}
 ]

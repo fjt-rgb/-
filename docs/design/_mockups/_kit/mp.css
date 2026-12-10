@@ -264,7 +264,7 @@ svg.ic:where(:not(.rpage *)){width:1.2em;height:1.2em;flex:none;vertical-align:-
 /* 原生 button[disabled]（无 type）：近白底 + 浅灰字 */
 .rpage button[disabled]:not([type]){background:#fbfbfb !important;color:rgba(0,0,0,.3) !important;opacity:1}
 /* 原生 input：占位与文字在框内垂直居中（div.input 模拟） */
-.rpage div.input{display:flex;align-items:center}
+.rpage div.input{display:grid;align-content:center}
 /* 原生 textarea：未设 placeholder-class 时占位色 #808080、行高约 1.15 */
 .rpage textarea::placeholder,.rpage div.textarea .ph{color:#808080;line-height:1.15}
 /* 原生 slider：外边距 10px 18px，滑块 20px */
