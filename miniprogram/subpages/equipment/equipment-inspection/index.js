@@ -15,6 +15,8 @@ Page({
     this.load();
   },
   async load() {
+    // 无 id（直开 / 扫码参数缺失）不发请求，直接显示「设备不存在」
+    if (!this.id) { this.setData({ state: 'missing' }); return; }
     this.setData({ state: 'loading' });
     try {
       const { data } = await equip.devices.get(this.id, { silent: true });

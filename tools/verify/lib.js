@@ -239,14 +239,14 @@ async function text(page) {
 const BAD = /undefined|\[object Object\]|NaN\b/;
 
 class Recorder {
-  constructor(outDir, shotDir) {
+  constructor(outDir, shotDir, name = 'r1') {
     this.outDir = outDir;
     this.shotDir = shotDir;
     fs.mkdirSync(outDir, { recursive: true });
     fs.mkdirSync(shotDir, { recursive: true });
-    this.file = path.join(outDir, 'r1.json');
+    this.file = path.join(outDir, `${name}.json`);
     this.pages = fs.existsSync(this.file) && process.env.FRESH !== '1' ? JSON.parse(fs.readFileSync(this.file, 'utf8')) : [];
-    this.log = fs.createWriteStream(path.join(shotDir, 'r1.log'), { flags: 'a' });
+    this.log = fs.createWriteStream(path.join(shotDir, `${name}.log`), { flags: 'a' });
   }
   start(page, title) {
     this.pages = this.pages.filter((p) => p.page !== page);

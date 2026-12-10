@@ -76,7 +76,9 @@ Page({
       });
       this.tags = tags;
     } catch (e) {
-      this.setData({ state: this.raw ? 'ready' : (e && (e.statusCode === 404 || e.statusCode === 403) ? 'missing' : 'error') });
+      // 订单不存在：后端回 HTTP 200 + code 20801404（「订单不存在」），也可能是 404 / 403
+      const gone = e && (e.statusCode === 404 || e.statusCode === 403 || /404$/.test(String(e.code || '')));
+      this.setData({ state: this.raw ? 'ready' : (gone ? 'missing' : 'error') });
     }
   },
   async loadTrends() {

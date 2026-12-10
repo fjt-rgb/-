@@ -14,10 +14,12 @@ Page({
   },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()); },
   async load() {
+    // 缺客户标识（直开 / 外链参数丢失）不发请求：接口对空标识回 451
+    if (!this.q.unionId && !this.q.externalUserId) { this.setData({ state: 'missing' }); return; }
     if (!this.data.fields.length) this.setData({ state: 'loading' });
     try {
       const [info, names, values] = await Promise.all([
-        svc.scrm('/customer/c/info', this.q, {}, { silent: true }),
+        svc.scrm('/customer/c/info', { externalUserId: this.q.externalUserId }, {}, { silent: true }),
         svc.scrm('/customer/field/c/get_temp_config', {}, [], { silent: true }),
         svc.scrm('/customer/field/c/getInfo', this.q, [], { silent: true }),
       ]);

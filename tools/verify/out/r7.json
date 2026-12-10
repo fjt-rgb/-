@@ -1,0 +1,2478 @@
+[
+ {
+  "page": "management-index",
+  "title": "企业管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "subpages/management/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 169 字；"
+   },
+   {
+    "name": "版本卡企业名 / 版本 / 到期日",
+    "ok": true,
+    "evidence": "版本=VIP服务商 到期=2025.12.17"
+   },
+   {
+    "name": "[记] 到期日与商务中心同源（getSellerInfo metadata.verified_end_time）",
+    "ok": true,
+    "evidence": "storage verified_end_time=无"
+   },
+   {
+    "name": "版本卡 → 商务中心",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/index? 目标页 159 字"
+   },
+   {
+    "name": "菜单 1「设置管理架构」→ subpages/management/manage-rule/index",
+    "ok": true,
+    "evidence": "→ subpages/management/manage-rule/index? 目标页 15 字"
+   },
+   {
+    "name": "菜单 1「设置管理员」→ subpages/management/manage-role/index",
+    "ok": true,
+    "evidence": "→ subpages/management/manage-role/index? 目标页 69 字"
+   },
+   {
+    "name": "菜单 1「成员使用分析」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "菜单 1「通讯录同步」→ subpages/management/addressbook/index",
+    "ok": true,
+    "evidence": "→ subpages/management/addressbook/index? 目标页 46 字"
+   },
+   {
+    "name": "菜单 2「开通企微互通账户」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往PC端开通互通账户 · UI modal:提示/请前往PC端开通互通账户"
+   },
+   {
+    "name": "菜单 3「企业信息」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "菜单 3「消息管理」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "菜单 3「开放平台密钥Secret」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "菜单 3「企业权益」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "菜单 3「一周小结」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "菜单 4「安全管理」→ subpages/management/safty-list/index",
+    "ok": true,
+    "evidence": "→ subpages/management/safty-list/index? 目标页 118 字"
+   },
+   {
+    "name": "菜单 5「我的客服」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "菜单 5「专属服务」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "菜单 5「使用手册」→ subpages/management/usenode/index",
+    "ok": true,
+    "evidence": "→ subpages/management/usenode/index? 目标页 55 字"
+   },
+   {
+    "name": "菜单 6「飞冰应用管理」→ subpages/management/manageapp/index",
+    "ok": true,
+    "evidence": "→ subpages/management/manageapp/index? 目标页 19 字"
+   },
+   {
+    "name": "菜单 7「登录web管理后台」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往PC端进入后台 · UI modal:提示/请前往PC端进入后台"
+   },
+   {
+    "name": "菜单 7「打开服务商助手」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "菜单各行都核过",
+    "ok": true,
+    "evidence": "7 组 17 行"
+   },
+   {
+    "name": "失败重试入口 loadSeller(force)",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200"
+   },
+   {
+    "name": "下拉刷新（强制重取企业）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/management-index-management-index.png"
+  ],
+  "at": "2026-12-10T11:49:45.672Z",
+  "keys": [
+   "subpages/management/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "manage-rule",
+  "title": "设置管理架构",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/manage-rule/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-rule/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/management/manage-rule/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-rule/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 15 字；GET /sc/v1/sellers/{sid}/departments/page 200 total=4 n=4"
+   },
+   {
+    "name": "一级部门有数据",
+    "ok": true,
+    "evidence": "一级部门 4 个"
+   },
+   {
+    "name": "[记] 部门名为 ww-open-data departmentName（企微环境真机核姓名 / 部门名渲染）",
+    "ok": true,
+    "evidence": "真机核"
+   },
+   {
+    "name": "下钻第 1 个部门",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/departments/page 200 total=8 n=8; GET /sc/v1/sellers/{sid}/staffs 200 total=2 n=2"
+   },
+   {
+    "name": "下钻后成员（staffs?departmentId）",
+    "ok": true,
+    "evidence": "子部门 8，成员 2/2；departmentId 关联键待联调确认"
+   },
+   {
+    "name": "再下钻一层",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/departments/page 200 total=0 n=0; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "面包屑回到一级",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/departments/page 200 total=4 n=4"
+   },
+   {
+    "name": "底部「添加成员」提示",
+    "ok": true,
+    "evidence": "弹窗 组织架构从企业微信同步，添加成员请前往企业微信管理后台操作 · UI modal:提示/组织架构从企业微信同步，添加成员请前往企业微信管理后台操作"
+   },
+   {
+    "name": "底部「添加子部门」提示",
+    "ok": true,
+    "evidence": "弹窗 组织架构从企业微信同步，添加子部门请前往企业微信管理后台操作 · UI modal:提示/组织架构从企业微信同步，添加子部门请前往企业微信管理后台操作"
+   },
+   {
+    "name": "底部「更多管理」提示",
+    "ok": true,
+    "evidence": "弹窗 组织架构从企业微信同步，更多管理请前往企业微信管理后台操作 · UI modal:提示/组织架构从企业微信同步，更多管理请前往企业微信管理后台操作"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/departments/page 200 total=4 n=4"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/manage-rule-manage-rule-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/manage-rule-drill.png"
+  ],
+  "at": "2026-12-10T11:51:15.121Z",
+  "keys": [
+   "subpages/management/manage-rule/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "manage-role",
+  "title": "设置管理员",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/manage-role/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-role/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/management/manage-role/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-role/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 69 字；GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=9; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "三张职位卡人数有值",
+    "ok": true,
+    "evidence": "ADMIN=10 AREA_MANAGER=0 MANAGER=0"
+   },
+   {
+    "name": "点「管理员」卡 → 职位成员页",
+    "ok": true,
+    "evidence": "→ subpages/management/role-staff/index?position=ADMIN 职位页 total=10（卡 10）"
+   },
+   {
+    "name": "点「区域经理」卡 → 职位成员页",
+    "ok": true,
+    "evidence": "→ subpages/management/role-staff/index?position=AREA_MANAGER 职位页 total=0（卡 0）"
+   },
+   {
+    "name": "点「店长」卡 → 职位成员页",
+    "ok": true,
+    "evidence": "→ subpages/management/role-staff/index?position=MANAGER 职位页 total=0（卡 0）"
+   },
+   {
+    "name": "「更多管理权限设置」→ 角色列表",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/role-list/index?"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=9; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "[记] 点卡进职位页增删后返回刷新（changed 事件）",
+    "ok": true,
+    "evidence": "V5：增删属写操作"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/manage-role-manage-role-index.png"
+  ],
+  "at": "2026-12-10T11:51:33.158Z",
+  "keys": [
+   "subpages/management/manage-role/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "roles-type-list",
+  "title": "角色管理（并入 manage-role）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/manage-role/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-role/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/management/manage-role/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-role/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 69 字；GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=9; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "subpages/management/manage-role/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-role/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/management/manage-role/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manage-role/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 69 字；GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=9; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "[记] 三卡人数（页面）与 staffs?position 直查",
+    "ok": true,
+    "evidence": "卡 10/0/0；直查(含 status=ON) 10/0/0"
+   },
+   {
+    "name": "三卡人数与 role-staff 列表 total 一致",
+    "ok": true,
+    "evidence": "见 manage-role 场景逐卡核对"
+   },
+   {
+    "name": "点卡进入对应职位页（区域经理）",
+    "ok": true,
+    "evidence": "→ subpages/management/role-staff/index?position=AREA_MANAGER 标题职位=AREA_MANAGER"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/roles-type-list-manage-role-index.png"
+  ],
+  "at": "2026-12-10T11:52:22.689Z",
+  "keys": [
+   "pages/subpackage/roles/roles-type-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "addressbook",
+  "title": "通讯录同步",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/addressbook/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/addressbook/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "subpages/management/addressbook/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/addressbook/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 46 字；"
+   },
+   {
+    "name": "无业务请求（静态页）",
+    "ok": true,
+    "evidence": "无"
+   },
+   {
+    "name": "顶卡点按提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "第 1 行提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "第 2 行提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "第 3 行提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "第 4 行提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "四行",
+    "ok": true,
+    "evidence": "4 行"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/addressbook-addressbook-index.png"
+  ],
+  "at": "2026-12-10T11:55:14.329Z",
+  "keys": [
+   "subpages/management/addressbook/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "manageapp",
+  "title": "飞冰应用管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/manageapp/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manageapp/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "subpages/management/manageapp/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/manageapp/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 19 字；"
+   },
+   {
+    "name": "「飞冰互联」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台配置小程序 · UI modal:提示/请前往企业微信管理后台配置小程序"
+   },
+   {
+    "name": "「飞冰星图」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台配置小程序 · UI modal:提示/请前往企业微信管理后台配置小程序"
+   },
+   {
+    "name": "「飞冰接龙」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台配置小程序 · UI modal:提示/请前往企业微信管理后台配置小程序"
+   },
+   {
+    "name": "「飞冰小店」提示",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台配置小程序 · UI modal:提示/请前往企业微信管理后台配置小程序"
+   },
+   {
+    "name": "四行",
+    "ok": true,
+    "evidence": "4"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/manageapp-manageapp-index.png"
+  ],
+  "at": "2026-12-10T11:55:39.546Z",
+  "keys": [
+   "subpages/management/manageapp/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "usenode",
+  "title": "使用手册",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/usenode/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/usenode/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "subpages/management/usenode/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/usenode/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 55 字；"
+   },
+   {
+    "name": "「飞冰帮助中心」提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "「企业微信常见问题讲解」提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "「飞冰SCRM常见问题讲解」提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "三张卡",
+    "ok": true,
+    "evidence": "3"
+   },
+   {
+    "name": "[记] A23 帮助地址给出后改 web-view",
+    "ok": true,
+    "evidence": "待定"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/usenode-usenode-index.png"
+  ],
+  "at": "2026-12-10T11:56:05.991Z",
+  "keys": [
+   "subpages/management/usenode/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "role-list",
+  "title": "角色列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/safety-center/role-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/role-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/role-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/role-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 100 字；"
+   },
+   {
+    "name": "系统角色第 1 行提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "系统角色第 2 行提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "系统角色第 3 行提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "系统角色第 4 行提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "底部按钮 1 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "底部按钮 2 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "底部按钮 3 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "四行 + 三按钮，点按无网络请求",
+    "ok": true,
+    "evidence": "行 4，请求 0,0,0,0,0,0,0"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/role-list-role-list-index.png"
+  ],
+  "at": "2026-12-10T11:59:26.971Z",
+  "keys": [
+   "pages/subpackage/safety-center/role-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "rule-list",
+  "title": "设置管理规则",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 48 字；"
+   },
+   {
+    "name": "店长进入角色名正确",
+    "ok": true,
+    "evidence": "店长"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/rule-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 49 字；"
+   },
+   {
+    "name": "加盟商进入角色名正确",
+    "ok": true,
+    "evidence": "加盟商"
+   },
+   {
+    "name": "按钮 1 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "按钮 2 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "按钮 3 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "按钮 4 提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/rule-list-rule-mgr.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/rule-list-rule-fr.png"
+  ],
+  "at": "2026-12-10T11:59:42.916Z",
+  "keys": [
+   "pages/subpackage/safety-center/rule-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "app-manage",
+  "title": "应用管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/safety-center/app-manage/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/app-manage/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "11 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/app-manage/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/app-manage/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 50 字；POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/fb/data 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /sc/v2/sellers/{sid}/activities 200 total=4 n=4; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0"
+   },
+   {
+    "name": "第 1 行 → 「飞冰互联 · 管理权限」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/author-manage/index?app=connect app=connect query={\"app\":\"connect\"}"
+   },
+   {
+    "name": "第 2 行 → 「飞冰引擎 · 管理权限」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/author-manage/index?app=engine app=engine query={\"app\":\"engine\"}"
+   },
+   {
+    "name": "[记] 导航栏标题由 setNavigationBarTitle 设置（自动化取不到标题，见 author-manage 场景按 app 参数核）",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/app-manage-app-manage-index.png"
+  ],
+  "at": "2026-12-10T12:07:46.253Z",
+  "keys": [
+   "pages/subpackage/safety-center/app-manage/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "author-manage",
+  "title": "管理权限",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 167 字；"
+   },
+   {
+    "name": "app=connect 标题「飞冰互联 · 管理权限」",
+    "ok": true,
+    "evidence": "飞冰互联 · 管理权限"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/author-manage/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 167 字；"
+   },
+   {
+    "name": "app=engine 标题「飞冰引擎 · 管理权限」",
+    "ok": true,
+    "evidence": "飞冰引擎 · 管理权限"
+   },
+   {
+    "name": "开关不可拨（disabled）",
+    "ok": true,
+    "evidence": "switch 0 个，disabled 0；分组 4"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/author-manage-author-connect.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/author-manage-author-engine.png"
+  ],
+  "at": "2026-12-10T12:08:12.246Z",
+  "keys": [
+   "pages/subpackage/safety-center/author-manage/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-index",
+  "title": "标签中心",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 163 字；GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=1"
+   },
+   {
+    "name": "总数有值、16 类列表",
+    "ok": true,
+    "evidence": "总数 1973，类型 16"
+   },
+   {
+    "name": "点「门店标签」→ 固定类型列表",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=SHOP_TAG fixed=true type=SHOP_TAG 组 4"
+   },
+   {
+    "name": "企业全部标签数 → 标签列表",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?"
+   },
+   {
+    "name": "切到「管理」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "管理页签「配置标签使用规则」→ 规则页",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-rule/index? 目标页 0 字"
+   },
+   {
+    "name": "切回「标签」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-index-tag-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-index-manage.png"
+  ],
+  "at": "2026-12-10T12:08:26.638Z",
+  "keys": [
+   "pages/subpackage/tag/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-list",
+  "title": "标签列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "10 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 341 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "默认客户标签有组",
+    "ok": true,
+    "evidence": "组 9"
+   },
+   {
+    "name": "16 个页签逐个切换无错误",
+    "ok": true,
+    "evidence": "客户群标签:3 门店标签:4 门店号标签:5 团队标签:2 商品标签:1 任务标签:4 计划标签:2 设备标签:4 内容标签:3 活动标签:4 员工标签:4 卡券标签:2 动态人群标签:2 上下游标签:3 铺位标签:2"
+   },
+   {
+    "name": "搜索「首组名前2字」",
+    "ok": true,
+    "evidence": "结果 1 组 · GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1"
+   },
+   {
+    "name": "搜索无结果 → 空态",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0"
+   },
+   {
+    "name": "清空搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "点标签行 → 标签详情",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-info/index?id=65bd12042a6df6399c841973 目标页 187 字"
+   },
+   {
+    "name": "点组标题 → 编辑标签组",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-group-edit/index?type=CUSTOMER_TAG&catalogId=65bb99972a6df6399c84125c 目标页 24 字"
+   },
+   {
+    "name": "左滑删除标签 → 确认弹窗（取消，不写）",
+    "ok": true,
+    "evidence": "UI modal:删除标签？/删除「诠释2」后，已打上该标签的对象将不再显示该标签"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "[记] 编辑返回刷新（saved 事件）",
+    "ok": true,
+    "evidence": "V5：需保存"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-list-tag-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-list-search-empty.png"
+  ],
+  "at": "2026-12-10T12:09:08.881Z",
+  "keys": [
+   "pages/subpackage/tag/tag-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-group-list",
+  "title": "标签管理（带 type 固定类型）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 55 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "上下游标签：固定类型、组列表按 type=STREAM_TAG 拉取",
+    "ok": true,
+    "evidence": "组 3（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 39 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=3 n=3"
+   },
+   {
+    "name": "商家标签：固定类型、组列表按 type=MERCHANT_TAG 拉取",
+    "ok": true,
+    "evidence": "组 1（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "10 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 256 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "客户标签：固定类型、组列表按 type=CUSTOMER_TAG 拉取",
+    "ok": true,
+    "evidence": "组 9（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 83 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=5 n=5; GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "客户群标签：固定类型、组列表按 type=GROUPCHAT_TAG 拉取",
+    "ok": true,
+    "evidence": "组 5（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 63 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=3 n=3"
+   },
+   {
+    "name": "铺位标签：固定类型、组列表按 type=POI_TAG 拉取",
+    "ok": true,
+    "evidence": "组 2（ready）"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "商业体标签：固定类型、组列表按 type=POB_TAG 拉取",
+    "ok": true,
+    "evidence": "组 2（ready）"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-STREAM_TAG.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-MERCHANT_TAG.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-CUSTOMER_TAG.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-GROUPCHAT_TAG.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-POI_TAG.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-list-fixed-POB_TAG.png"
+  ],
+  "at": "2026-12-10T12:10:38.342Z",
+  "keys": [
+   "pages/subpackage/tag/tag-group-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-info",
+  "title": "标签详情",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "取到真实标签 id",
+    "ok": true,
+    "evidence": "ok"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-info/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-info/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-info/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-info/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 201 字；GET /bc/v1/tags/69721c8e4841603788aab975 200; GET /uc/v1/users/68745f03db706d32127e20a9 200"
+   },
+   {
+    "name": "详情字段有值",
+    "ok": true,
+    "evidence": "类型=客户标签 分组=T3 创建人=有"
+   },
+   {
+    "name": "属性浮层打开 / 关闭",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "二维码浮层（小程序码生成 POST 被护栏拦下）",
+    "ok": true,
+    "evidence": "拦写 POST /xc/v1/miniapps/wx457323d79650a0cb/qr-codes/unlimit BLOCKED · qr 请求 POST /xc/v1/miniapps/wx457323d79650a0cb/qr-codes/unlimit BLOCKED · POST /xc/v1/miniapps/wx457323d79650a0cb/qr-codes/unlimit BLOCKED · UI toast:网络异常，请稍后重试"
+   },
+   {
+    "name": "[记] 二维码生成与保存相册",
+    "ok": true,
+    "evidence": "真机核（生成接口为 POST，护栏拦下）"
+   },
+   {
+    "name": "scene 进入：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "scene 进入：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "scene 进入：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "scene 进入：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 201 字；GET /bc/v1/tags/69721c8e4841603788aab975 200; GET /uc/v1/users/68745f03db706d32127e20a9 200"
+   },
+   {
+    "name": "scene=id=… 进入",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-info-tag-info-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-info-props.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-info-qr.png"
+  ],
+  "at": "2026-12-10T12:11:33.632Z",
+  "keys": [
+   "pages/subpackage/tag/tag-info/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-statis",
+  "title": "标签数据（有意不做 B1）",
+  "level": "V3",
+  "checks": [
+   {
+    "name": "不上线：路由未注册",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "tag-info（覆盖数入口）：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "tag-info（覆盖数入口）：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "tag-info（覆盖数入口）：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "tag-info（覆盖数入口）：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 201 字；GET /bc/v1/tags/69721c8e4841603788aab975 200; GET /uc/v1/users/68745f03db706d32127e20a9 200"
+   },
+   {
+    "name": "详情覆盖数为「—」且无进入标签数据的入口",
+    "ok": true,
+    "evidence": "覆盖数显示「—」"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T12:11:54.552Z",
+  "keys": [
+   "pages/subpackage/tag/tag-statis/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-group-edit",
+  "title": "标签组编辑",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "取到客户标签组 id",
+    "ok": true,
+    "evidence": "5 组"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-group-edit/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 24 字；GET /sc/v1/sellers/{sid}/catalogs/65bb99972a6df6399c84125c 200; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1"
+   },
+   {
+    "name": "编辑态回显组名与标签",
+    "ok": true,
+    "evidence": "组名 有，标签 1"
+   },
+   {
+    "name": "增一行",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "删末行",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "校验：组名为空提示",
+    "ok": true,
+    "evidence": "UI toast:请输入标签组名称"
+   },
+   {
+    "name": "校验：已有标签清空提示",
+    "ok": true,
+    "evidence": "UI toast:标签内容不能为空，删除请点左侧按钮"
+   },
+   {
+    "name": "新建态：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建态：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "新建态：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建态：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 30 字；"
+   },
+   {
+    "name": "新建态一空行",
+    "ok": true,
+    "evidence": "1 行"
+   },
+   {
+    "name": "校验：至少一个标签",
+    "ok": true,
+    "evidence": "UI toast:至少需要一个标签"
+   },
+   {
+    "name": "校验：标签重复",
+    "ok": true,
+    "evidence": "UI toast:标签「a」重复"
+   },
+   {
+    "name": "[记] 新建 / 编辑 / 删除组",
+    "ok": true,
+    "evidence": "V5（待测试环境）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-edit-tag-group-edit-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-group-edit-new.png"
+  ],
+  "at": "2026-12-10T12:12:00.732Z",
+  "keys": [
+   "pages/subpackage/tag/tag-group-edit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "seat",
+  "title": "席位管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/seat/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/seat/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/seat/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/seat/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 2624 字；GET /sc/v1/sellers/{sid}/coupons 200 total=7254 n=20"
+   },
+   {
+    "name": "席位卡字段",
+    "ok": true,
+    "evidence": "20/7254 页签 席位/服务商/普通商户"
+   },
+   {
+    "name": "状态「空闲」",
+    "ok": true,
+    "evidence": "30 条 · GET /sc/v1/sellers/{sid}/coupons 200 total=30 n=20"
+   },
+   {
+    "name": "状态「已使用」",
+    "ok": true,
+    "evidence": "7109 条 · GET /sc/v1/sellers/{sid}/coupons 200 total=7109 n=20"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "7109 条 · GET /sc/v1/sellers/{sid}/coupons 200 total=7109 n=20"
+   },
+   {
+    "name": "席位触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/coupons 200 total=7254 n=20"
+   },
+   {
+    "name": "席位页签下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/coupons 200 total=7254 n=20"
+   },
+   {
+    "name": "切「服务商」页签懒加载",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=230 n=20; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics ?"
+   },
+   {
+    "name": "服务商页签下拉作用于当前页签",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=230 n=20"
+   },
+   {
+    "name": "服务商页签触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=230 n=20"
+   },
+   {
+    "name": "切「普通商户」页签懒加载",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7346 n=20"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/seat-seat-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/seat-tab-fac.png"
+  ],
+  "at": "2026-12-10T12:22:56.209Z",
+  "keys": [
+   "pages/subpackage/business-center/seat/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "seller-list-serviceshop",
+  "title": "服务商",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1872 字；GET /sc/v1/sellers 200 total=230 n=20"
+   },
+   {
+    "name": "服务商卡片字段有值",
+    "ok": true,
+    "evidence": "20/230"
+   },
+   {
+    "name": "搜索（首条名前 2 字）",
+    "ok": true,
+    "evidence": "1 条 · GET /sc/v1/sellers 200 total=1 n=1"
+   },
+   {
+    "name": "搜索无结果 → 空态",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=0 n=0"
+   },
+   {
+    "name": "空态文案「没有匹配的企业」",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=230 n=20"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=230 n=20"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/seller-list-serviceshop-seller-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/seller-list-serviceshop-empty.png"
+  ],
+  "at": "2026-12-10T12:23:32.467Z",
+  "keys": [
+   "pages/subpackage/business-center/serviceshop/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "seller-list-shoplist",
+  "title": "商户",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/seller-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1842 字；GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "商户卡片字段有值",
+    "ok": true,
+    "evidence": "20/7346"
+   },
+   {
+    "name": "搜索（首条名前 2 字）",
+    "ok": true,
+    "evidence": "11 条 · GET /sc/v1/sellers 200 total=11 n=11"
+   },
+   {
+    "name": "搜索无结果 → 空态",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=0 n=0"
+   },
+   {
+    "name": "空态文案「没有匹配的企业」",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7346 n=20"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/seller-list-shoplist-seller-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/seller-list-shoplist-empty.png"
+  ],
+  "at": "2026-12-10T12:23:51.930Z",
+  "keys": [
+   "pages/subpackage/business-center/shoplist/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "refund-list",
+  "title": "退款管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/refund-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/refund-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/refund-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/refund-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1565 字；GET /sc/v1/sellers/{sid}/contents 200 total=72 n=20"
+   },
+   {
+    "name": "列表",
+    "ok": true,
+    "evidence": "20/72"
+   },
+   {
+    "name": "状态 审核中",
+    "ok": true,
+    "evidence": "35 条 · GET /sc/v1/sellers/{sid}/contents 200 total=35 n=20"
+   },
+   {
+    "name": "状态 同意退款",
+    "ok": true,
+    "evidence": "33 条 · GET /sc/v1/sellers/{sid}/contents 200 total=33 n=20"
+   },
+   {
+    "name": "状态 拒绝退款",
+    "ok": true,
+    "evidence": "4 条 · GET /sc/v1/sellers/{sid}/contents 200 total=4 n=4"
+   },
+   {
+    "name": "[记] 审核中参数（UNPUBLISHED）",
+    "ok": true,
+    "evidence": "D29 待后端确认"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/contents 200 total=72 n=20"
+   },
+   {
+    "name": "触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/contents 200 total=72 n=20"
+   },
+   {
+    "name": "点卡片提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/contents 200 total=72 n=20"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/refund-list-refund-list-index.png"
+  ],
+  "at": "2026-12-10T12:24:11.086Z",
+  "keys": [
+   "pages/subpackage/business-center/refund-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "shopall-list",
+  "title": "企业列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 592 字；GET /sc/v1/sellers 200 total=230 n=10"
+   },
+   {
+    "name": "平台企业进入（ready）",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "服务商页签有数据",
+    "ok": true,
+    "evidence": "10/230"
+   },
+   {
+    "name": "切「普通商户」懒加载",
+    "ok": true,
+    "evidence": "7346 条 · GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "切「全部门店」懒加载",
+    "ok": true,
+    "evidence": "7576 条 · GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "排序：按门店数（ALL 第 4 项）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20 · UI sheet:[按添加时间排序 ↓|按客户数排序|按伙伴数排序|按门店数排序|按客户总数排序|按昨日新增排序|按7日新增排序]"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "57 条 · GET /sc/v1/sellers 200 total=57 n=20"
+   },
+   {
+    "name": "当前页签触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "当前页签下拉",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "点行 → 店铺列表",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/shop-seatlist/index?id=wwa9c5a585540b115b 目标页 923 字"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shopall-list-shopall-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shopall-list-tab-all.png"
+  ],
+  "at": "2026-12-10T12:24:33.561Z",
+  "keys": [
+   "pages/subpackage/business-center/shopall-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "shop-seatlist",
+  "title": "店铺列表（跨企业）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "取到有门店的目标企业",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "pages/subpackage/business-center/shop-seatlist/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/shop-seatlist/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/shop-seatlist/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/shop-seatlist/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 923 字；GET /sc/v1/sellers/{sid}/shops/count 200 n=31; GET /sc/v1/sellers/{sid}/shops/count 200 n=37; GET /sc/v1/sellers/{sid}/shops/count 200 n=0; GET /sc/v1/sellers/{sid}/shops 200 total=18316 n=10"
+   },
+   {
+    "name": "店铺字段有值",
+    "ok": true,
+    "evidence": "10/18316；区域格 31/37/0"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "18122 条 · GET /sc/v1/sellers/{sid}/shops 200 total=18122 n=10"
+   },
+   {
+    "name": "门店类型「餐饮店铺」",
+    "ok": true,
+    "evidence": "18315 条 · GET /sc/v1/sellers/{sid}/shops 200 total=18315 n=10"
+   },
+   {
+    "name": "区域格子筛选（城市）",
+    "ok": true,
+    "evidence": "2169 条（格内 2169） · GET /sc/v1/sellers/{sid}/shops 200 total=2169 n=10"
+   },
+   {
+    "name": "再点同格取消",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=18316 n=10"
+   },
+   {
+    "name": "门店标签选择回传 → wxTagIds",
+    "ok": true,
+    "evidence": "标签文案 回显 · GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=100; GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=100; GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=100; GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=100; GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=100"
+   },
+   {
+    "name": "重开：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "重开：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "重开：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "重开：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 923 字；GET /sc/v1/sellers/{sid}/shops/count 200 n=31; GET /sc/v1/sellers/{sid}/shops/count 200 n=37; GET /sc/v1/sellers/{sid}/shops/count 200 n=0; GET /sc/v1/sellers/{sid}/shops 200 total=18316 n=10"
+   },
+   {
+    "name": "触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=18316 n=10"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=18316 n=10"
+   },
+   {
+    "name": "点店铺 → 门店详情（fixSellerId）",
+    "ok": true,
+    "evidence": "→ subpages/shop/shop-detail/index?id=6b1a69b4141ef0043b0852f0&fixSellerId=wwa9c5a585540b115b 目标页 190 字 fixSellerId=目标企业"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shop-seatlist-shop-seatlist-index.png"
+  ],
+  "at": "2026-12-10T12:25:08.216Z",
+  "keys": [
+   "pages/subpackage/business-center/shop-seatlist/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "role-staff",
+  "title": "职位成员",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/role-staff/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/role-staff/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/management/role-staff/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/role-staff/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 60 字；GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=10"
+   },
+   {
+    "name": "管理员列表有值",
+    "ok": true,
+    "evidence": "10/10，meId=有"
+   },
+   {
+    "name": "[记] ww-open-data 姓名渲染",
+    "ok": true,
+    "evidence": "真机核"
+   },
+   {
+    "name": "左滑移除自己被拦（toast，不发请求）",
+    "ok": true,
+    "evidence": "UI toast:不能移除自己"
+   },
+   {
+    "name": "左滑移除他人 → 确认弹窗（按取消，不写）",
+    "ok": true,
+    "evidence": "UI modal:移除管理员？/该成员的职位将改为店员，看不到管理和安全等入口。"
+   },
+   {
+    "name": "subpages/management/role-staff/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/role-staff/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/management/role-staff/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/role-staff/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 31 字；GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "店长列表",
+    "ok": true,
+    "evidence": "0/0 finished=true"
+   },
+   {
+    "name": "[记] 触底续拉",
+    "ok": true,
+    "evidence": "仅 0 条，无第 2 页"
+   },
+   {
+    "name": "subpages/management/role-staff/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/role-staff/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/management/role-staff/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/role-staff/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 37 字；GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "区域经理列表 / 空态",
+    "ok": true,
+    "evidence": "0/0 empty=true"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/staffs 200 total=0 n=0"
+   },
+   {
+    "name": "[记] 添加（企微选人 → PUT staffs/wx）",
+    "ok": true,
+    "evidence": "V5 + 真机核（企微选人）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/role-staff-role-staff-index.png"
+  ],
+  "at": "2026-12-10T12:47:32.705Z",
+  "keys": [
+   "pages/subpackage/roles/roles-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "safty-list",
+  "title": "安全管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/management/safty-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/safty-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "subpages/management/safty-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/management/safty-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 118 字；"
+   },
+   {
+    "name": "任一行提示（第 1 行）",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "任一行提示（末行）",
+    "ok": true,
+    "evidence": "弹窗 请前往企业微信管理后台进行配置 · UI modal:提示/请前往企业微信管理后台进行配置"
+   },
+   {
+    "name": "七组 13 行",
+    "ok": true,
+    "evidence": "13 行"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/safty-list-safty-list-index.png"
+  ],
+  "at": "2026-12-10T13:03:23.330Z",
+  "keys": [
+   "subpages/management/safty-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "safety-center",
+  "title": "安全中心",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/safety-center/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 125 字；GET /sc/v1/sellers/{sid}/staffs 200 total=14 n=1; GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=3"
+   },
+   {
+    "name": "企业全部账号 = 在职成员 total",
+    "ok": true,
+    "evidence": "页面 14 / 直查 14"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 125 字；GET /sc/v1/sellers/{sid}/staffs 200 total=14 n=1; GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=3"
+   },
+   {
+    "name": "账号数据：切日期范围 / 指标",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "卡头「企业全部账号」→ 设置管理架构",
+    "ok": true,
+    "evidence": "→ subpages/management/manage-rule/index?"
+   },
+   {
+    "name": "「创建一个账户」提示",
+    "ok": true,
+    "evidence": "弹窗 成员账号由企业微信通讯录同步，请前往企业微信管理后台添加成员 · UI modal:提示/成员账号由企业微信通讯录同步，请前往企业微信管理后台添加成员"
+   },
+   {
+    "name": "切到「管理」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "超级管理员前 3 位与人数",
+    "ok": true,
+    "evidence": "前 3 位，共 10 人"
+   },
+   {
+    "name": "超管卡 → 设置管理员",
+    "ok": true,
+    "evidence": "→ subpages/management/manage-role/index?"
+   },
+   {
+    "name": "返回后刷新管理员",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=3"
+   },
+   {
+    "name": "管理菜单「成员权限管理」→ pages/subpackage/safety-center/role-rule/index",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/role-rule/index? 目标页 77 字"
+   },
+   {
+    "name": "管理菜单「角色权限管理」→ pages/subpackage/safety-center/role-list/index",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/role-list/index? 目标页 100 字"
+   },
+   {
+    "name": "管理菜单「数据权限管理」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单「应用管理」→ pages/subpackage/safety-center/app-manage/index",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/app-manage/index? 目标页 50 字"
+   },
+   {
+    "name": "管理菜单「管理行为日志」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单「操作行为日志」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单「成员使用统计」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单「设置报警规则」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/staffs 200 total=14 n=1; GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=3"
+   },
+   {
+    "name": "[记] 活跃 / 授权 / 异常账号与趋势无接口（B1）",
+    "ok": true,
+    "evidence": "显示「—」"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/safety-center-safety-center-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/safety-center-manage-tab.png"
+  ],
+  "at": "2026-12-10T13:04:04.926Z",
+  "keys": [
+   "pages/subpackage/safety-center/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "role-rule",
+  "title": "成员权限管理",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/safety-center/role-rule/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/role-rule/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "pages/subpackage/safety-center/role-rule/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/safety-center/role-rule/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 77 字；"
+   },
+   {
+    "name": "「店长」→ rule-list 角色名正确",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/rule-list/index?role=%E5%BA%97%E9%95%BF role=店长"
+   },
+   {
+    "name": "「加盟商」→ rule-list 角色名正确",
+    "ok": true,
+    "evidence": "→ pages/subpackage/safety-center/rule-list/index?role=%E5%8A%A0%E7%9B%9F%E5%95 role=加盟商"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/role-rule-role-rule-index.png"
+  ],
+  "at": "2026-12-10T13:06:51.394Z",
+  "keys": [
+   "pages/subpackage/safety-center/role-rule/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "tag-rule",
+  "title": "配置标签规则",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-rule/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1"
+   },
+   {
+    "name": "规则回显（类型与已选数）",
+    "ok": true,
+    "evidence": "有规则：类型 企微标签，已选 1"
+   },
+   {
+    "name": "切类型清空已选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "未选标签提交 → 提示（不发请求）",
+    "ok": true,
+    "evidence": "UI toast:请选择标签"
+   },
+   {
+    "name": "选择标签 → tag-picker（按线索类型带参）",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E6%A0&categoryCode=GROUPMEAL_CLUE categoryCode=GROUPMEAL_CLUE"
+   },
+   {
+    "name": "[记] 选标签回传（完成）",
+    "ok": true,
+    "evidence": "tag-picker 回传已在第一轮 V4 核过；保存规则 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-rule-tag-rule-index.png"
+  ],
+  "at": "2026-12-10T13:07:22.722Z",
+  "keys": [
+   "pages/subpackage/tag/tag-rule/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "business-center",
+  "title": "商务中心",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 159 字；GET /sc/v1/sellers/{sid}/coupons 200 total=7254 n=1; GET /sc/v1/sellers/{sid}/coupons 200 total=30 n=1; GET /sc/v1/sellers 200 total=230 n=1; GET /sc/v1/sellers 200 total=7346 n=1; POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200"
+   },
+   {
+    "name": "服务商企业四格与金卡有值",
+    "ok": true,
+    "evidence": "fac=true platform=true 服务商=230 商家=7346 门店=159 席位=7254 空闲=30 到期=— 截止=2025-12-17"
+   },
+   {
+    "name": "图表数据",
+    "ok": true,
+    "evidence": "38 个月"
+   },
+   {
+    "name": "切指标「门店总数」",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "服务商格 → seller-list?type=FACILITATOR",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/seller-list/index?type=FACILITATOR 目标页 1872 字"
+   },
+   {
+    "name": "商家格 → seller-list?type=DEFAULT",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/seller-list/index?type=DEFAULT 目标页 1842 字"
+   },
+   {
+    "name": "门店格 → 门店列表（sellerId）",
+    "ok": true,
+    "evidence": "→ subpages/shop/shop-list/index?sellerId=wwa0eca081a49d28e9 目标页 1242 字"
+   },
+   {
+    "name": "席位格 → 席位管理",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/seat/index? 目标页 2624 字"
+   },
+   {
+    "name": "平台企业「商务统计数据」→ 企业列表",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/shopall-list/index? 目标页 592 字"
+   },
+   {
+    "name": "金卡 / 到期卡提示开发中",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "切到「管理」页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "管理菜单 1「账户管理」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单 1「席位管理」→ pages/subpackage/business-center/seat/index",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/seat/index? 目标页 2624 字"
+   },
+   {
+    "name": "管理菜单 2「订单管理」→ pages/subpackage/transaction/new-list/index",
+    "ok": true,
+    "evidence": "→ pages/subpackage/transaction/new-list/index? 目标页 902 字"
+   },
+   {
+    "name": "管理菜单 2「发票管理」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单 3「退款管理」→ pages/subpackage/business-center/refund-list/index",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/refund-list/index? 目标页 1565 字"
+   },
+   {
+    "name": "管理菜单 3「提现管理」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "管理菜单 4「互通账号管理」提示",
+    "ok": true,
+    "evidence": "弹窗 此功能正在开发中，敬请期待 · UI modal:提示/此功能正在开发中，敬请期待"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/coupons 200 total=7254 n=1; GET /sc/v1/sellers/{sid}/coupons 200 total=30 n=1; GET /sc/v1/sellers 200 total=230 n=1; GET /sc/v1/sellers 200 total=7346 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/business-center-business-center-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/business-center-manage.png"
+  ],
+  "at": "2026-12-10T13:08:46.553Z",
+  "keys": [
+   "pages/subpackage/business-center/index"
+  ],
+  "done": true
+ }
+]

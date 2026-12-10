@@ -1,4 +1,5 @@
 <view wx:if="{{state === 'loading'}}" class="sk"><view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="sk-row"></view></view>
+<empty wx:elif="{{state === 'missing'}}" text="缺少客户信息，请从客户画像进入" />
 <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
 <block wx:elif="{{!editing}}">
   <view class="group">

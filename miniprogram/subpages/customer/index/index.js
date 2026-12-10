@@ -116,9 +116,11 @@ Page({
     const it = e.detail.item || {};
     const id = it.targetId || (it.target && it.target.id);
     if (!id) return;
-    const t = it.targetType || '';
+    // footprint 的类型在 target.type（如 VINCI_SC_SHOP / sellerShop / sellerMember），没有 targetType 字段
+    const t = it.targetType || (it.target && it.target.type) || '';
     if (/group/i.test(t)) go(`/subpages/customer/groupchat-detail/index?id=${id}`);
-    else go(`/subpages/customer/user-detail/index?id=${id}`);
+    else if (/shop/i.test(t)) go(`/subpages/shop/shop-detail/index?id=${id}`);
+    else if (/member|customer|user/i.test(t)) go(`/subpages/customer/user-detail/index?id=${id}`);
   },
   retryCustTrends() { this.loadTrends('sellerMember', 'custTrends', 'custTrendState'); },
   retryGroupTrends() { this.loadTrends('selllerGroupChat', 'groupTrends', 'groupTrendState'); },

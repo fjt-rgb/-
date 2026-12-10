@@ -1,0 +1,1095 @@
+[
+ {
+  "page": "task-index",
+  "title": "任务首页",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/index/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/index/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "subpages/task/index/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/index/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "三页签数字 / 动态",
+    "ok": true,
+    "evidence": "{}"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=144 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "页签 2",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "类型分段",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "展开",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "查看全部任务",
+    "ok": true,
+    "evidence": "→ subpages/task/task-list/index?"
+   },
+   {
+    "name": "查看全部动态",
+    "ok": true,
+    "evidence": "→ compon/trends-list/index?targetType=task_v2"
+   },
+   {
+    "name": "管理「任务类型管理」",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=manage&type=TASK_TYPE_MANAGE"
+   },
+   {
+    "name": "管理「任务分组管理」",
+    "ok": true,
+    "evidence": "→ subpages/task/template-group-list/index?type=TASK"
+   },
+   {
+    "name": "管理「任务标签管理」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=TASK_TAG"
+   },
+   {
+    "name": "管理「任务优先级管理」",
+    "ok": true,
+    "evidence": "→ subpages/task/task-risk-list/index?type=Task_PROIO_MANAGE"
+   },
+   {
+    "name": "管理「任务风险级管理」",
+    "ok": true,
+    "evidence": "→ subpages/task/task-risk-list/index?type=Task_Risk_MANAGE"
+   },
+   {
+    "name": "管理「计划类型管理」",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=manage&type=PLAN_TYPE_MANAGE"
+   },
+   {
+    "name": "管理「计划分组管理」",
+    "ok": true,
+    "evidence": "→ subpages/task/template-group-list/index?type=PLAN"
+   },
+   {
+    "name": "管理「计划标签管理」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=PLAN_TAG"
+   },
+   {
+    "name": "创建任务 → 选类型",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=pick&type=TASK_TYPE_MANAGE&headTitle=%E9%80%89%E6%8B%A9%E4%BB"
+   },
+   {
+    "name": "创建计划 → 选类型",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=pick&type=PLAN_TYPE_MANAGE&headTitle=%E9%80%89%E6%8B%A9%E8%AE"
+   },
+   {
+    "name": "[记] 非管理员无权限态",
+    "ok": true,
+    "evidence": "当前账号为管理员"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:44:36.509Z",
+  "keys": [
+   "subpages/task/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-list",
+  "title": "任务列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/task-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/task/task-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1151 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /mc/v2/tasks 200 total=1180 n=10"
+   },
+   {
+    "name": "列表 / 计数 / 类型角标",
+    "ok": true,
+    "evidence": "10 条 total=1180；角标 10"
+   },
+   {
+    "name": "分组筛选",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=1093 n=10"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=133 n=10"
+   },
+   {
+    "name": "类型筛选",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=551 n=10"
+   },
+   {
+    "name": "标签筛选 → tag-picker",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&categoryCode=TASK_TAG&title=%E9%80%89%E6%8B%A9%E6%A0"
+   },
+   {
+    "name": "卡片 → 详情",
+    "ok": true,
+    "evidence": "→ subpages/task/task-detail/index?id=6ad875f7117c06fc7f6a0823"
+   },
+   {
+    "name": "卡片「导出」→ 导出页",
+    "ok": true,
+    "evidence": "→ subpages/task/task-export/index?id=6ad875f7117c06fc7f6a0823"
+   },
+   {
+    "name": "编辑按类型进表单",
+    "ok": true,
+    "evidence": "→ subpages/task/task-addAndEdit/index?type=TASK_TYPE_WX_MOMENTS&id=6ad875f7117c06fc7f6a0823"
+   },
+   {
+    "name": "批量模式全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=1093 n=10"
+   },
+   {
+    "name": "[记] 开启 / 关闭 / 删除 / 批量标签与回收",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:47:03.348Z",
+  "keys": [
+   "subpages/task/task-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-sublist",
+  "title": "子任务列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/task-sublist/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-sublist/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/task/task-sublist/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-sublist/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 99 字；GET /mc/v2/tasks 200 total=1 n=1"
+   },
+   {
+    "name": "[记] 子任务",
+    "ok": true,
+    "evidence": "1 条"
+   },
+   {
+    "name": "点卡进详情",
+    "ok": true,
+    "evidence": "→ subpages/task/task-detail/index?id=6ad875f7117c06fc7f6a0824"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=1 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:48:27.243Z",
+  "keys": [
+   "subpages/task/task-sublist/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-detail-talent",
+  "title": "任务详情（达人）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/task-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "9 个请求"
+   },
+   {
+    "name": "subpages/task/task-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 175 字；GET /mc/v2/tasks/696cadaaa637c611b0b65bdc 200; GET /mc/v2/tasks 200 total=1 n=1; GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=0 n=0; GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=0 n=0; GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=1 n=1; GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=0 n=0"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=1 n=1"
+   },
+   {
+    "name": "页签 1：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "页签 1：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "页签 1：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "页签 1：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 84 字；"
+   },
+   {
+    "name": "页签 2",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "页签 2：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "页签 2：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "页签 2：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "页签 2：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 158 字；"
+   },
+   {
+    "name": "页签 3",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "页签 3：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "页签 3：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "页签 3：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "页签 3：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 222 字；"
+   },
+   {
+    "name": "[记] 报名列表",
+    "ok": true,
+    "evidence": "1 条；execTabs 报名/执行/奖励/排行"
+   },
+   {
+    "name": "执行页签 1",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=0 n=0"
+   },
+   {
+    "name": "执行页签 2",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=1 n=1"
+   },
+   {
+    "name": "执行页签 3",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=1 n=1"
+   },
+   {
+    "name": "状态筛选",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks/696cadaaa637c611b0b65bdc/subTasks 200 total=0 n=0"
+   },
+   {
+    "name": "查看全部子任务",
+    "ok": true,
+    "evidence": "→ subpages/task/task-sublist/index?parentId=696cadaaa637c611b0b65bdc"
+   },
+   {
+    "name": "查看全部动态",
+    "ok": true,
+    "evidence": "→ compon/trends-list/index?targetType=task_v2&id=696cadaaa637c611b0b65bdc"
+   },
+   {
+    "name": "分组选择页",
+    "ok": true,
+    "evidence": "→ subpages/task/group-select-list/index?type=TASK&checkId="
+   },
+   {
+    "name": "[记] 通过 / 驳回 / 审核、改标签、删除",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:49:15.676Z",
+  "keys": [
+   "subpages/task/task-detail/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-detail-wx",
+  "title": "任务详情（企微）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/task-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "9 个请求"
+   },
+   {
+    "name": "subpages/task/task-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 178 字；GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823 200; GET /mc/v2/tasks 200 total=1 n=1; GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks 200 total=1 n=1; GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks 200 total=0 n=0; GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks 200 total=0 n=0; GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks 200 total=0 n=0"
+   },
+   {
+    "name": "执行人抽屉",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "关联计划 → 计划选择页",
+    "ok": true,
+    "evidence": "→ subpages/task/task-select-list/index?type=PLAN"
+   },
+   {
+    "name": "查看全部计划",
+    "ok": true,
+    "evidence": "→ subpages/task/plan-task-list/index?taskId=6ad875f7117c06fc7f6a0823"
+   },
+   {
+    "name": "「…」菜单（取消）",
+    "ok": true,
+    "evidence": "UI sheet:[开启|导出|编辑|删除]"
+   },
+   {
+    "name": "[记] 开启 / 关闭 / 删除 / 关联移除计划",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:50:40.697Z",
+  "keys": [
+   "subpages/task/task-detail-b/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-export",
+  "title": "导出任务",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/task-export/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-export/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "subpages/task/task-export/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/task-export/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 65 字；"
+   },
+   {
+    "name": "提交提示未开放（不写）",
+    "ok": true,
+    "evidence": "UI toast:导出功能暂未开放"
+   },
+   {
+    "name": "[记] 入口：列表卡片 / 详情「…」",
+    "ok": true,
+    "evidence": "见 task-list、task-detail 场景"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:51:49.505Z",
+  "keys": [
+   "subpages/task/task-export/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "plan-staff-list",
+  "title": "计划成员",
+  "level": "V3",
+  "checks": [
+   {
+    "name": "subpages/task/plan-staff-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-staff-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/task/plan-staff-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-staff-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 7 字；GET /mc/v1/plans/692054aad9176d05e22d9c0d 200"
+   },
+   {
+    "name": "「−」进入勾选态：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "「−」进入勾选态：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "「−」进入勾选态：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "「−」进入勾选态：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 18 字；GET /mc/v1/plans/692054aad9176d05e22d9c0d 200"
+   },
+   {
+    "name": "勾选态",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 新增 / 移除成员",
+    "ok": true,
+    "evidence": "V5；企微选人真机核"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:52:19.888Z",
+  "keys": [
+   "subpages/task/plan-staff-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-template-group",
+  "title": "任务 / 计划分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "TASK 一级：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "TASK 一级：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "7 个请求"
+   },
+   {
+    "name": "TASK 一级：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "TASK 一级：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 68 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1 n=1; GET /mc/v2/tasks 200 total=6 n=1; GET /mc/v2/tasks 200 total=8 n=1; GET /mc/v2/tasks 200 total=6 n=1"
+   },
+   {
+    "name": "[记] TASK 分组",
+    "ok": true,
+    "evidence": "6 组"
+   },
+   {
+    "name": "TASK 进组",
+    "ok": true,
+    "evidence": "→ subpages/task/template-group-list/index?type=TASK&pid=696f6ce5cde9d3067e58623b&name=%E6%B5%8B%E8%AF%954"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "添加 → 选择页回显",
+    "ok": true,
+    "evidence": "→ subpages/task/task-select-list/index?type=TASK 预选 0"
+   },
+   {
+    "name": "PLAN 一级：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "PLAN 一级：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "7 个请求"
+   },
+   {
+    "name": "PLAN 一级：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "PLAN 一级：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 80 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /mc/v1/plans 200 total=3 n=1; GET /mc/v1/plans 200 total=5 n=1; GET /mc/v1/plans 200 total=4 n=1; GET /mc/v1/plans 200 total=4 n=1; GET /mc/v1/plans 200 total=2 n=1"
+   },
+   {
+    "name": "[记] PLAN 分组",
+    "ok": true,
+    "evidence": "6 组"
+   },
+   {
+    "name": "PLAN 进组",
+    "ok": true,
+    "evidence": "→ subpages/task/template-group-list/index?type=PLAN&pid=695cfb9f2a830006b5605921&name=133456"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡进详情",
+    "ok": true,
+    "evidence": "→ subpages/task/plan-detail/index?id=692054aad9176d05e22d9c0d"
+   },
+   {
+    "name": "添加 → 选择页回显",
+    "ok": true,
+    "evidence": "→ subpages/task/task-select-list/index?type=PLAN 预选 0"
+   },
+   {
+    "name": "[记] 加入 / 移除 / 编辑 / 删除分组",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:52:53.541Z",
+  "keys": [
+   "subpages/task/template-group-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-add-edit",
+  "title": "任务表单（企微 / 项目）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "编辑回显：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "编辑回显：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 113 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/catalogs 200 total=5 n=5; GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823 200"
+   },
+   {
+    "name": "编辑回显",
+    "ok": true,
+    "evidence": "名称 有"
+   },
+   {
+    "name": "今天 / 明天",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "更多设置展开",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "分类 picker",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "优先级 picker",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "风险 picker",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "标签选择",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&categoryCode=TASK_TAG&title=%E5%85%B3%E9%94%AE%E8%AF"
+   },
+   {
+    "name": "新建空表单：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建空表单：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "新建空表单：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建空表单：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 187 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/catalogs 200 total=5 n=5; GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6"
+   },
+   {
+    "name": "空提交 → 校验（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入任务名称"
+   },
+   {
+    "name": "[记] 执行方式选人与人数预估",
+    "ok": true,
+    "evidence": "企微真机核；新建 / 编辑保存 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:54:06.536Z",
+  "keys": [
+   "subpages/task/task-addAndEdit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "plan-add-edit",
+  "title": "计划表单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "编辑回显：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "编辑回显：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 133 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11; GET /mc/v1/plans/692054aad9176d05e22d9c0d 200; GET /sc/v1/sellers/{sid}/count_expect_send 200"
+   },
+   {
+    "name": "图标浮层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "新建：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "新建：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 130 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11"
+   },
+   {
+    "name": "空提交 → 校验（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入计划名称"
+   },
+   {
+    "name": "[记] 保存体 departments+members / 人数预估 / from=index 去向",
+    "ok": true,
+    "evidence": "V5；选部门企微真机核"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:55:27.337Z",
+  "keys": [
+   "subpages/task/plan-addAndEdit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-select-list",
+  "title": "任务 / 计划选择页",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "TASK 选择页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "TASK 选择页：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "TASK 选择页：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "TASK 选择页：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1738 字；GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /mc/v2/tasks 200 total=1180 n=20"
+   },
+   {
+    "name": "[记] TASK 列表",
+    "ok": true,
+    "evidence": "20 条"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=70 n=20"
+   },
+   {
+    "name": "清空",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=1180 n=20"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks 200 total=1180 n=20"
+   },
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "PLAN 选择页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "PLAN 选择页：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "PLAN 选择页：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "PLAN 选择页：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1079 字；GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11; GET /mc/v1/plans 200 total=144 n=20"
+   },
+   {
+    "name": "[记] PLAN 列表",
+    "ok": true,
+    "evidence": "20 条"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=12 n=12"
+   },
+   {
+    "name": "清空",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=144 n=20"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=144 n=20"
+   },
+   {
+    "name": "[记] 添加 / 移除即时生效",
+    "ok": true,
+    "evidence": "写操作随调用方 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:56:07.980Z",
+  "keys": [
+   "subpages/task/task-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "plan-list",
+  "title": "计划列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/plan-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/task/plan-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 634 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11; GET /mc/v1/plans 200 total=144 n=10"
+   },
+   {
+    "name": "[记] 列表",
+    "ok": true,
+    "evidence": "10 条 total=144"
+   },
+   {
+    "name": "分组筛选页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "状态筛选",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=0 n=0"
+   },
+   {
+    "name": "类型",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=10 n=10"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /mc/v1/plans 200 total=4 n=4"
+   },
+   {
+    "name": "标签筛选",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&categoryCode=PLAN_TAG&title=%E9%80%89%E6%8B%A9%E6%A0"
+   },
+   {
+    "name": "批量全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡 → 计划详情",
+    "ok": true,
+    "evidence": "→ subpages/task/plan-detail/index?id=692054aad9176d05e22d9c0d"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 批量回收计数",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:56:42.498Z",
+  "keys": [
+   "subpages/task/plan-list/index"
+  ],
+  "done": true
+ }
+]
