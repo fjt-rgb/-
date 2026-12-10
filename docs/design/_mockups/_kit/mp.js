@@ -65,7 +65,7 @@
   const svg = (k, sw = 1.7, attrs = '') => `<svg class="ic" ${attrs} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ICONS.more}</svg>`;
   const TABS = { home: '首页', connect: '互联', customer: '客户', data: '数据', manage: '管理' };
 
-  const CAPSULE = '<b class="cd"></b><b class="cs"></b><b class="cr"></b>';
+  const CAPSULE = '<b class="cap-d"></b><b class="cap-s"></b><b class="cap-r"></b>';
   const SB = (light) => `<div class="sb${light ? ' light' : ''}"><span class="tm">9:41</span><i class="island"></i><span class="sig"><i class="w"></i><i class="b"></i></span></div>`;
   // 底栏 Tab：与 components/tab-bar + utils/tabs.js 一致（图标为 CDN 原图的本地副本，字节相同）
   const TAB_IMG = { home: 'tab-home', connect: 'tab-space', customer: 'tab-customer', data: 'tab-data', manage: 'tab-manager' };
@@ -182,7 +182,7 @@
   function init() {
     document.querySelectorAll('.phone').forEach(chrome);
     // 手写的胶囊（<span class="capsule"><i></i><u></u></span>）统一换成真实画法
-    document.querySelectorAll('.capsule').forEach((c) => { if (!c.querySelector('b.cd')) c.insertAdjacentHTML('beforeend', CAPSULE); });
+    document.querySelectorAll('.capsule').forEach((c) => { if (!c.querySelector('b.cap-d')) c.insertAdjacentHTML('beforeend', CAPSULE); });
     document.querySelectorAll('.r-line-chart[data-series]').forEach(realLineChart);
     document.querySelectorAll('i[data-i]').forEach((i) => { i.outerHTML = svg(i.dataset.i, i.dataset.w || 1.7, i.getAttribute('style') ? `style="${i.getAttribute('style')}"` : ''); });
     document.querySelectorAll('.chart[data-line]').forEach(chart);
