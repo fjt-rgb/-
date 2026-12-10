@@ -1,0 +1,1277 @@
+[
+ {
+  "page": "ADMIN-tabs",
+  "title": "管理员 · 底栏与首页",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[ADMIN] 底栏 = 老版（index/space/customer/data/manager）",
+    "ok": true,
+    "evidence": "新 index/space/customer/data/manager；appletCustom={\"custom\":false,\"conectCheck\":[]}"
+   },
+   {
+    "name": "[ADMIN] 首页 isAdmin=true（查看信息 / 互联活动卡仅管理员）",
+    "ok": true,
+    "evidence": "isAdmin=true 文本含查看信息=true"
+   },
+   {
+    "name": "[ADMIN] 首页无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /sc/v2/sellers/{sid}/activities 200 total=4 n=4; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0 "
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-tabs-tabs-index.png"
+  ],
+  "at": "2026-12-10T18:54:44.661Z",
+  "keys": [
+   "pages/page-tabBar/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "ADMIN-grid",
+  "title": "管理员 · 管理宫格",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[ADMIN] 管理宫格 = 老版 newList root 过滤",
+    "ok": true,
+    "evidence": "新 [管理和安全/企业管理 管理和安全/安全中心 管理和安全/标签中心 管理和安全/商务中心 组织和协同/上下游 组织和协同/任务 线下零售网络/铺位 线下零售网络/门店 线下零售网络/门店号 线下零售网络/设备 线下零售网络/商品 线下零售网络/交易 线上客户网络/客户 线上客户网络/素材 线上客户网络/卡券 线上客户网络/接龙] / 老 [管理和安全/企业管理 管理和安全/安全中心 管理和安全/标签中心 管理和安全/商务中心 组织和协同/上下游 组织和协同/任务 线下零售网络/铺位 线下零售网络/门店 线下零售网络/门店号 线下零售网络/设备 线下零售网络/商品 线下零售网络/交易 线上客户网络/客户 线上客户网络/素材 线上客户网络/卡券 线上客户网络/接龙]"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-grid-grid.png"
+  ],
+  "at": "2026-12-10T18:54:58.680Z",
+  "keys": [
+   "pages/tool/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "ADMIN-modules",
+  "title": "管理员 · 模块首页门控",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[ADMIN] 管理和安全/企业管理 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 0（）"
+   },
+   {
+    "name": "[ADMIN] 管理和安全/安全中心 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 2（GET /sc/v1/sellers/{sid}/staffs 200 total=14 n=1; GET /sc/v1/sellers/{sid}/staffs 200 total=10 n=3）"
+   },
+   {
+    "name": "[ADMIN] 管理和安全/标签中心 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 1（GET /sc/v1/sellers/{sid}/tags 200 total=1973 n=1）"
+   },
+   {
+    "name": "[ADMIN] 管理和安全/商务中心 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 5（GET /sc/v1/sellers/{sid}/coupons 200 total=7254 n=1; GET /sc/v1/sellers/{sid}/coupons 200 total=30 n=1; GET /sc/v1/sellers 200 total=230 n=1; GET /sc/v1/sellers 200 total=7346 n=1）"
+   },
+   {
+    "name": "[ADMIN] 组织和协同/上下游 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 10（GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 组织和协同/任务 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 6（GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0）"
+   },
+   {
+    "name": "[ADMIN] 线下零售网络/铺位 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 8（GET /sc/v1/sellers/{sid}/pois 200 total=4 n=1; GET /sc/v1/sellers/{sid}/pois 200 total=4 n=1; GET /sc/v1/sellers/{sid}/pois 200 total=4 n=1; GET /sc/v1/sellers/{sid}/pobs 200 total=6 n=1）"
+   },
+   {
+    "name": "[ADMIN] 线下零售网络/门店 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 8（POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 线下零售网络/门店号 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 7（GET /sc/v1/sellers/{sid}/places 200 total=2593 n=1; GET /sc/v1/sellers/{sid}/places 200 total=213 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 线下零售网络/设备 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 3（GET /cc/v1/device 200 total=20 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=8 n=5; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 线下零售网络/商品 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 4（GET /sc/v1/products 200 total=331 n=1; GET /sc/v1/sellers/{sid}/products 200 total=320 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 线下零售网络/交易 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 3（GET /tc/v1/orders 200 total=326 n=1; GET /tc/v1/orders 200 total=50 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 线上客户网络/客户 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 5（GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1）"
+   },
+   {
+    "name": "[ADMIN] 线上客户网络/素材 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 5（GET /cc/v1/spaces 200 total=14 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=514 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=37 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6）"
+   },
+   {
+    "name": "[ADMIN] 线上客户网络/卡券 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 4（GET /sc/v1/sellers/{sid}/coupon-molds 200 total=276 n=1; GET /sc/v1/sellers/{sid}/coupon-molds 200 total=168 n=1; GET /sc/v1/sellers/{sid}/coupon-molds 200 total=87 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[ADMIN] 线上客户网络/接龙 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 3（GET /mc/v1/activities 200 total=998 n=1; GET /mc/v1/activities 200 total=610 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-企业管理.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-安全中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-标签中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-商务中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-上下游.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-任务.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-铺位.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-门店.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-门店号.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-设备.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-商品.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-交易.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-客户.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-素材.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-卡券.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-modules-m-接龙.png"
+  ],
+  "at": "2026-12-10T18:55:12.768Z",
+  "keys": [],
+  "done": true
+ },
+ {
+  "page": "ADMIN-data",
+  "title": "管理员 · 数据 Tab 看板",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[ADMIN] 看板 [\"corp\",\"area\",\"owner\",\"shop\"]，默认 corp",
+    "ok": true,
+    "evidence": "boards=platform/corp/area/owner/shop 默认=corp"
+   },
+   {
+    "name": "[ADMIN] 数据 Tab 无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-data-data.png"
+  ],
+  "at": "2026-12-10T18:57:25.583Z",
+  "keys": [
+   "pages/data/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "ADMIN-picker",
+  "title": "管理员 · 门店选择（filter=area）",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[ADMIN] 管理员：显示城市 / 战区宫格，不限战区",
+    "ok": true,
+    "evidence": "drill=true GET /sc/v1/sellers/{sid}/shops 200 total=106 n=20"
+   },
+   {
+    "name": "[ADMIN] 门店选择无写请求",
+    "ok": true,
+    "evidence": "none"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-picker-picker-area.png"
+  ],
+  "at": "2026-12-10T18:57:55.688Z",
+  "keys": [
+   "subpages/shop/picker"
+  ],
+  "done": true
+ },
+ {
+  "page": "ADMIN-customer",
+  "title": "管理员 · 客户 Tab",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[ADMIN] 切到好友段",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=18 n=18"
+   },
+   {
+    "name": "[ADMIN] 管理员：好友列表不限本人",
+    "ok": true,
+    "evidence": "segs=FACILITATOR/DEFAULT/friend；GET /sc/v1/sellers/{sid}/members 200 total=18 n=18"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/ADMIN-customer-customer.png"
+  ],
+  "at": "2026-12-10T18:58:31.063Z",
+  "keys": [
+   "pages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-tabs",
+  "title": "区域经理 · 底栏与首页",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 底栏 = 老版（index/customer/data/manager）",
+    "ok": true,
+    "evidence": "新 index/customer/data/manager；appletCustom={\"custom\":false,\"conectCheck\":[]}"
+   },
+   {
+    "name": "[AREA_MANAGER] 首页 isAdmin=false（查看信息 / 互联活动卡仅管理员）",
+    "ok": true,
+    "evidence": "isAdmin=false 文本含查看信息=false"
+   },
+   {
+    "name": "[AREA_MANAGER] 首页无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200 "
+   },
+   {
+    "name": "[AREA_MANAGER] 直开 ?key=space 回落首页（无互联 Tab）",
+    "ok": true,
+    "evidence": "current=index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-tabs-tabs-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-tabs-tabs-space.png"
+  ],
+  "at": "2026-12-10T18:58:47.730Z",
+  "keys": [
+   "pages/page-tabBar/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-grid",
+  "title": "区域经理 · 管理宫格",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 管理宫格 = 老版 newList root 过滤",
+    "ok": true,
+    "evidence": "新 [线上客户网络/客户 线上客户网络/卡券 线上客户网络/接龙] / 老 [线上客户网络/客户 线上客户网络/卡券 线上客户网络/接龙]"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-grid-grid.png"
+  ],
+  "at": "2026-12-10T18:59:10.970Z",
+  "keys": [
+   "pages/tool/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-data",
+  "title": "区域经理 · 数据 Tab 看板",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 看板 [\"area\",\"owner\"]，默认 area",
+    "ok": true,
+    "evidence": "boards=area/owner 默认=area"
+   },
+   {
+    "name": "[AREA_MANAGER] 战区看板二级 = 本人战区（改写响应 → 北方大区）",
+    "ok": true,
+    "evidence": "areas=北方大区"
+   },
+   {
+    "name": "[AREA_MANAGER] 数据 Tab 无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; POST /sc/v1/sellers/{sid}/vinci_seller_date_agg_shop_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_seller_date_agg_shop_stat/statistics 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-data-data.png"
+  ],
+  "at": "2026-12-10T19:02:44.667Z",
+  "keys": [
+   "pages/data/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-customer",
+  "title": "区域经理 · 客户 Tab",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 非管理员：只有好友段，列表 staffWxUserid=本人",
+    "ok": true,
+    "evidence": "segs=friend；/sc/v1/sellers/{sid}/members {\"pageNum\":1,\"pageSize\":20,\"sort\":\"createdTime,desc\",\"createdTimeGte\":1794297600000,\"staffWxUserid\":\"YangZhiHong\"}"
+   },
+   {
+    "name": "[AREA_MANAGER] 商户详情直开：无权限态",
+    "ok": true,
+    "evidence": "state=denied 文本 商户详情 仅管理员可查看商户详情 返回 商家 门店 数据 选择时间范围 × 开始日期 请选择 结束日期 请选择 确定"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-customer-customer.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-customer-seller-detail.png"
+  ],
+  "at": "2026-12-10T19:03:00.564Z",
+  "keys": [
+   "pages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-picker",
+  "title": "区域经理 · 门店选择（filter=area）",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 区域经理：无宫格，门店只查本人战区（wxTagIds=北方大区）",
+    "ok": true,
+    "evidence": "drill=false 列表 12 条 total=12；GET /sc/v1/sellers/{sid}/shops 200 total=12 n=12"
+   },
+   {
+    "name": "[记] 改写的战区响应",
+    "ok": true,
+    "evidence": "北方大区 6acf167e06eeb5043afaa612；改写次数 2"
+   },
+   {
+    "name": "[AREA_MANAGER] 门店选择无写请求",
+    "ok": true,
+    "evidence": "none"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-picker-picker-area.png"
+  ],
+  "at": "2026-12-10T19:03:23.346Z",
+  "keys": [
+   "subpages/shop/picker"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-mycoupon",
+  "title": "区域经理 · 我的兑换券",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 兑换券列表带本人 userId",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0; {\"sort\":\"createdTime,desc\",\"moldId\":\"-\",\"append\":\"COUPON_MOLD_DETAIL\",\"pageNum\":1,\"pageSize\":20,\"sta"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-mycoupon-my-coupon.png"
+  ],
+  "at": "2026-12-10T19:03:37.706Z",
+  "keys": [
+   "pages/subpackage/coupon/coupon-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-tabs",
+  "title": "区域经理（未绑战区） · 底栏与首页",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 底栏 = 老版（index/customer/data/manager）",
+    "ok": true,
+    "evidence": "新 index/customer/data/manager；appletCustom={\"custom\":false,\"conectCheck\":[]}"
+   },
+   {
+    "name": "[AREA_NOZONE] 首页 isAdmin=false（查看信息 / 互联活动卡仅管理员）",
+    "ok": true,
+    "evidence": "isAdmin=false 文本含查看信息=false"
+   },
+   {
+    "name": "[AREA_NOZONE] 首页无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200 "
+   },
+   {
+    "name": "[AREA_NOZONE] 直开 ?key=space 回落首页（无互联 Tab）",
+    "ok": true,
+    "evidence": "current=index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-tabs-tabs-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-tabs-tabs-space.png"
+  ],
+  "at": "2026-12-10T19:03:51.229Z",
+  "keys": [
+   "pages/page-tabBar/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-grid",
+  "title": "区域经理（未绑战区） · 管理宫格",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 管理宫格 = 老版 newList root 过滤",
+    "ok": true,
+    "evidence": "新 [线上客户网络/客户 线上客户网络/卡券 线上客户网络/接龙] / 老 [线上客户网络/客户 线上客户网络/卡券 线上客户网络/接龙]"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-grid-grid.png"
+  ],
+  "at": "2026-12-10T19:04:14.119Z",
+  "keys": [
+   "pages/tool/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-data",
+  "title": "区域经理（未绑战区） · 数据 Tab 看板",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 看板 [\"area\",\"owner\"]，默认 area",
+    "ok": true,
+    "evidence": "boards=area/owner 默认=area"
+   },
+   {
+    "name": "[AREA_NOZONE] 未绑战区：战区列表为空且不报错",
+    "ok": true,
+    "evidence": "areas=空；文本 战区数据 飞冰科技 数据截至 昨日 您还没有负责的战区 看个人数据 切换看板 × 战区数据 个人数据 切换战区 × 首页 客户 数据 管理"
+   },
+   {
+    "name": "[AREA_NOZONE] 数据 Tab 无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-data-data.png"
+  ],
+  "at": "2026-12-10T19:07:47.840Z",
+  "keys": [
+   "pages/data/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-customer",
+  "title": "区域经理（未绑战区） · 客户 Tab",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 非管理员：只有好友段，列表 staffWxUserid=本人",
+    "ok": true,
+    "evidence": "segs=friend；/sc/v1/sellers/{sid}/members {\"pageNum\":1,\"pageSize\":20,\"sort\":\"createdTime,desc\",\"createdTimeGte\":1794297600000,\"staffWxUserid\":\"YangZhiHong\"}"
+   },
+   {
+    "name": "[AREA_NOZONE] 商户详情直开：无权限态",
+    "ok": true,
+    "evidence": "state=denied 文本 商户详情 仅管理员可查看商户详情 返回 商家 门店 数据 选择时间范围 × 开始日期 请选择 结束日期 请选择 确定"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-customer-customer.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-customer-seller-detail.png"
+  ],
+  "at": "2026-12-10T19:08:03.377Z",
+  "keys": [
+   "pages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-picker",
+  "title": "区域经理（未绑战区） · 门店选择（filter=area）",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 未绑战区：提示「您未绑定战区无法查询」且不查门店",
+    "ok": true,
+    "evidence": "denyText=您未绑定战区无法查询；"
+   },
+   {
+    "name": "[AREA_NOZONE] 门店选择无写请求",
+    "ok": true,
+    "evidence": "none"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-picker-picker-area.png"
+  ],
+  "at": "2026-12-10T19:08:25.792Z",
+  "keys": [
+   "subpages/shop/picker"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-mycoupon",
+  "title": "区域经理（未绑战区） · 我的兑换券",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 兑换券列表带本人 userId",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0; {\"sort\":\"createdTime,desc\",\"moldId\":\"-\",\"append\":\"COUPON_MOLD_DETAIL\",\"pageNum\":1,\"pageSize\":20,\"sta"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-mycoupon-my-coupon.png"
+  ],
+  "at": "2026-12-10T19:08:39.812Z",
+  "keys": [
+   "pages/subpackage/coupon/coupon-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "MANAGER-tabs",
+  "title": "店长 · 底栏与首页",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[MANAGER] 底栏 = 老版（index/customer/data/manager）",
+    "ok": true,
+    "evidence": "新 index/customer/data/manager；appletCustom={\"custom\":false,\"conectCheck\":[]}"
+   },
+   {
+    "name": "[MANAGER] 首页 isAdmin=false（查看信息 / 互联活动卡仅管理员）",
+    "ok": true,
+    "evidence": "isAdmin=false 文本含查看信息=false"
+   },
+   {
+    "name": "[MANAGER] 首页无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200 "
+   },
+   {
+    "name": "[MANAGER] 直开 ?key=space 回落首页（无互联 Tab）",
+    "ok": true,
+    "evidence": "current=index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-tabs-tabs-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-tabs-tabs-space.png"
+  ],
+  "at": "2026-12-10T19:08:52.975Z",
+  "keys": [
+   "pages/page-tabBar/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "MANAGER-grid",
+  "title": "店长 · 管理宫格",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[MANAGER] 管理宫格 = 老版 newList root 过滤",
+    "ok": true,
+    "evidence": "新 [线上客户网络/客户] / 老 [线上客户网络/客户]"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-grid-grid.png"
+  ],
+  "at": "2026-12-10T19:09:15.871Z",
+  "keys": [
+   "pages/tool/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "MANAGER-data",
+  "title": "店长 · 数据 Tab 看板",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[MANAGER] 看板 [\"owner\",\"shop\"]，默认 owner",
+    "ok": true,
+    "evidence": "boards=owner/shop 默认=owner"
+   },
+   {
+    "name": "[MANAGER] 数据 Tab 无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=5 n=5; POST /sc/v1/sellers/{sid}/fb/data 200; POST /sc/v1/sellers/{sid}/fb/data 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-data-data.png"
+  ],
+  "at": "2026-12-10T19:12:48.775Z",
+  "keys": [
+   "pages/data/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "MANAGER-customer",
+  "title": "店长 · 客户 Tab",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[MANAGER] 非管理员：只有好友段，列表 staffWxUserid=本人",
+    "ok": true,
+    "evidence": "segs=friend；/sc/v1/sellers/{sid}/members {\"pageNum\":1,\"pageSize\":20,\"sort\":\"createdTime,desc\",\"createdTimeGte\":1794297600000,\"staffWxUserid\":\"YangZhiHong\"}"
+   },
+   {
+    "name": "[MANAGER] 商户详情直开：无权限态",
+    "ok": true,
+    "evidence": "state=denied 文本 商户详情 仅管理员可查看商户详情 返回 商家 门店 数据 选择时间范围 × 开始日期 请选择 结束日期 请选择 确定"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-customer-customer.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-customer-seller-detail.png"
+  ],
+  "at": "2026-12-10T19:13:04.328Z",
+  "keys": [
+   "pages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "MANAGER-mycoupon",
+  "title": "店长 · 我的兑换券",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[MANAGER] 兑换券列表带本人 userId",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0; {\"sort\":\"createdTime,desc\",\"moldId\":\"-\",\"append\":\"COUPON_MOLD_DETAIL\",\"pageNum\":1,\"pageSize\":20,\"sta"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-mycoupon-my-coupon.png"
+  ],
+  "at": "2026-12-10T19:13:26.741Z",
+  "keys": [
+   "pages/subpackage/coupon/coupon-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "WAITER-tabs",
+  "title": "店员 · 底栏与首页",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[WAITER] 底栏 = 老版（index/customer/data/manager）",
+    "ok": true,
+    "evidence": "新 index/customer/data/manager；appletCustom={\"custom\":false,\"conectCheck\":[]}"
+   },
+   {
+    "name": "[WAITER] 首页 isAdmin=false（查看信息 / 互联活动卡仅管理员）",
+    "ok": true,
+    "evidence": "isAdmin=false 文本含查看信息=false"
+   },
+   {
+    "name": "[WAITER] 首页无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200 "
+   },
+   {
+    "name": "[WAITER] 直开 ?key=space 回落首页（无互联 Tab）",
+    "ok": true,
+    "evidence": "current=index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-tabs-tabs-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-tabs-tabs-space.png"
+  ],
+  "at": "2026-12-10T19:13:39.232Z",
+  "keys": [
+   "pages/page-tabBar/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "WAITER-grid",
+  "title": "店员 · 管理宫格",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[WAITER] 管理宫格 = 老版 newList root 过滤",
+    "ok": true,
+    "evidence": "新 [] / 老 []"
+   },
+   {
+    "name": "[WAITER] 无可见项显示「暂无可用功能」",
+    "ok": true,
+    "evidence": "管理 暂无可用功能 首页 客户 数据 管理"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-grid-grid.png"
+  ],
+  "at": "2026-12-10T19:14:02.822Z",
+  "keys": [
+   "pages/tool/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "WAITER-data",
+  "title": "店员 · 数据 Tab 看板",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[WAITER] 看板 [\"owner\",\"shop\"]，默认 owner",
+    "ok": true,
+    "evidence": "boards=owner/shop 默认=owner"
+   },
+   {
+    "name": "[WAITER] 数据 Tab 无写请求 / 无异常",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=5 n=5; POST /sc/v1/sellers/{sid}/fb/data 200; POST /sc/v1/sellers/{sid}/fb/data 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-data-data.png"
+  ],
+  "at": "2026-12-10T19:17:35.785Z",
+  "keys": [
+   "pages/data/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "WAITER-customer",
+  "title": "店员 · 客户 Tab",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[WAITER] 非管理员：只有好友段，列表 staffWxUserid=本人",
+    "ok": true,
+    "evidence": "segs=friend；/sc/v1/sellers/{sid}/members {\"pageNum\":1,\"pageSize\":20,\"sort\":\"createdTime,desc\",\"createdTimeGte\":1794297600000,\"staffWxUserid\":\"YangZhiHong\"}"
+   },
+   {
+    "name": "[WAITER] 商户详情直开：无权限态",
+    "ok": true,
+    "evidence": "state=denied 文本 商户详情 仅管理员可查看商户详情 返回 商家 门店 数据 选择时间范围 × 开始日期 请选择 结束日期 请选择 确定"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-customer-customer.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-customer-seller-detail.png"
+  ],
+  "at": "2026-12-10T19:17:51.317Z",
+  "keys": [
+   "pages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "WAITER-mycoupon",
+  "title": "店员 · 我的兑换券",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[WAITER] 兑换券列表带本人 userId",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0; {\"sort\":\"createdTime,desc\",\"moldId\":\"-\",\"append\":\"COUPON_MOLD_DETAIL\",\"pageNum\":1,\"pageSize\":20,\"sta"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-mycoupon-my-coupon.png"
+  ],
+  "at": "2026-12-10T19:18:13.709Z",
+  "keys": [
+   "pages/subpackage/coupon/coupon-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "AREA_MANAGER-modules",
+  "title": "区域经理 · 模块首页门控",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_MANAGER] 管理和安全/企业管理 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 2（GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_MANAGER] 管理和安全/安全中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_MANAGER] 管理和安全/标签中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_MANAGER] 管理和安全/商务中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_MANAGER] 组织和协同/上下游 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 6（GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200）"
+   },
+   {
+    "name": "[AREA_MANAGER] 组织和协同/任务 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅对企业管理员开放」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线下零售网络/铺位 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线下零售网络/门店 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线下零售网络/门店号 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线下零售网络/设备 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线下零售网络/商品 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线下零售网络/交易 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线上客户网络/客户 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 5（GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线上客户网络/素材 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 5（GET /cc/v1/spaces 200 total=14 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=514 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=37 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线上客户网络/卡券 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 4（GET /sc/v1/sellers/{sid}/coupon-molds 200 total=276 n=1; GET /sc/v1/sellers/{sid}/coupon-molds 200 total=168 n=1; GET /sc/v1/sellers/{sid}/coupon-molds 200 total=87 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[AREA_MANAGER] 线上客户网络/接龙 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 3（GET /mc/v1/activities 200 total=998 n=1; GET /mc/v1/activities 200 total=610 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-企业管理.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-安全中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-标签中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-商务中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-上下游.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-任务.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-铺位.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-门店.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-门店号.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-设备.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-商品.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-交易.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-客户.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-素材.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-卡券.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_MANAGER-modules-m-接龙.png"
+  ],
+  "at": "2026-12-10T19:19:00.495Z",
+  "keys": [],
+  "done": true
+ },
+ {
+  "page": "AREA_NOZONE-modules",
+  "title": "区域经理（未绑战区） · 模块首页门控",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[AREA_NOZONE] 管理和安全/企业管理 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_NOZONE] 管理和安全/安全中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_NOZONE] 管理和安全/标签中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_NOZONE] 管理和安全/商务中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[AREA_NOZONE] 组织和协同/上下游 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 6（GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200）"
+   },
+   {
+    "name": "[AREA_NOZONE] 组织和协同/任务 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅对企业管理员开放」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线下零售网络/铺位 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线下零售网络/门店 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线下零售网络/门店号 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线下零售网络/设备 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线下零售网络/商品 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线下零售网络/交易 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线上客户网络/客户 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 5（GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线上客户网络/素材 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 5（GET /cc/v1/spaces 200 total=14 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=514 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=37 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线上客户网络/卡券 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 4（GET /sc/v1/sellers/{sid}/coupon-molds 200 total=276 n=1; GET /sc/v1/sellers/{sid}/coupon-molds 200 total=168 n=1; GET /sc/v1/sellers/{sid}/coupon-molds 200 total=87 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   },
+   {
+    "name": "[AREA_NOZONE] 线上客户网络/接龙 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 3（GET /mc/v1/activities 200 total=998 n=1; GET /mc/v1/activities 200 total=610 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-企业管理.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-安全中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-标签中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-商务中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-上下游.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-任务.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-铺位.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-门店.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-门店号.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-设备.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-商品.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-交易.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-客户.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-素材.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-卡券.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/AREA_NOZONE-modules-m-接龙.png"
+  ],
+  "at": "2026-12-10T19:22:10.814Z",
+  "keys": [],
+  "done": true
+ },
+ {
+  "page": "MANAGER-modules",
+  "title": "店长 · 模块首页门控",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[MANAGER] 管理和安全/企业管理 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[MANAGER] 管理和安全/安全中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[MANAGER] 管理和安全/标签中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[MANAGER] 管理和安全/商务中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[MANAGER] 组织和协同/上下游 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 6（GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200）"
+   },
+   {
+    "name": "[MANAGER] 组织和协同/任务 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅对企业管理员开放」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线下零售网络/铺位 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线下零售网络/门店 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线下零售网络/门店号 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线下零售网络/设备 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线下零售网络/商品 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线下零售网络/交易 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线上客户网络/客户 可用（未出无权限态）",
+    "ok": true,
+    "evidence": "无门控；请求 5（GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1）"
+   },
+   {
+    "name": "[MANAGER] 线上客户网络/素材 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 5（GET /cc/v1/spaces 200 total=14 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=514 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=37 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6）"
+   },
+   {
+    "name": "[MANAGER] 线上客户网络/卡券 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[MANAGER] 线上客户网络/接龙 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-企业管理.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-安全中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-标签中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-商务中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-上下游.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-任务.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-铺位.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-门店.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-门店号.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-设备.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-商品.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-交易.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-客户.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-素材.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-卡券.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/MANAGER-modules-m-接龙.png"
+  ],
+  "at": "2026-12-10T19:25:30.427Z",
+  "keys": [],
+  "done": true
+ },
+ {
+  "page": "WAITER-modules",
+  "title": "店员 · 模块首页门控",
+  "level": "V2",
+  "checks": [
+   {
+    "name": "[WAITER] 管理和安全/企业管理 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[WAITER] 管理和安全/安全中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[WAITER] 管理和安全/标签中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[WAITER] 管理和安全/商务中心 非本职位：无权限态",
+    "ok": true,
+    "evidence": "弹窗「仅管理员可使用该功能」→ pages/page-tabBar/index；请求 3（GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/fb/data 200）"
+   },
+   {
+    "name": "[WAITER] 组织和协同/上下游 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 6（GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200）"
+   },
+   {
+    "name": "[WAITER] 组织和协同/任务 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅对企业管理员开放」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线下零售网络/铺位 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线下零售网络/门店 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「仅企业管理员可用」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线下零售网络/门店号 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线下零售网络/设备 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「无权限访问，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线下零售网络/商品 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线下零售网络/交易 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线上客户网络/客户 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 5（GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1）"
+   },
+   {
+    "name": "[WAITER] 线上客户网络/素材 非本职位：无权限态",
+    "ok": false,
+    "evidence": "无门控；请求 5（GET /cc/v1/spaces 200 total=14 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=514 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=37 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6）"
+   },
+   {
+    "name": "[WAITER] 线上客户网络/卡券 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   },
+   {
+    "name": "[WAITER] 线上客户网络/接龙 非本职位：无权限态",
+    "ok": true,
+    "evidence": "页内「暂无权限，请联系管理员」；请求 0（）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-企业管理.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-安全中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-标签中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-商务中心.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-上下游.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-任务.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-铺位.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-门店.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-门店号.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-设备.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-商品.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-交易.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-客户.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-素材.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-卡券.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/roles/WAITER-modules-m-接龙.png"
+  ],
+  "at": "2026-12-10T19:28:49.407Z",
+  "keys": [],
+  "done": true
+ }
+]
