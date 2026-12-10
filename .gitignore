@@ -55,3 +55,4 @@ coverage/
 # 设计站构建产物
 docs/design/dist/
 docs/design/dist-public/
+.shots/
