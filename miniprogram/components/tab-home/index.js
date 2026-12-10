@@ -10,6 +10,13 @@ const { request } = require('../../utils/request');
 const { DEFAULT_AVATAR, APPID } = require('../../config/index');
 const { go } = require('../../utils/nav');
 
+/** 视图只用到的字段：企业（id / 名称 / 简称）、活动卡（见 home-activity-card） */
+const slimSeller = (s) => s && { id: s.id, name: s.name, description: s.description };
+const slimAct = (a) => a && {
+  id: a.id, name: a.name, sellerId: a.sellerId,
+  metadata: { guideCatalogId: (a.metadata || {}).guideCatalogId, marketShopId: (a.metadata || {}).marketShopId },
+};
+
 Component({
   options: { addGlobalClass: true },
   data: {
@@ -28,7 +35,7 @@ Component({
         return;
       }
       const isAdmin = !!staff && staff.position === 'ADMIN';
-      this.setData({ state: 'ready', seller, staff, isAdmin, avatar: (staff && staff.avatar) || this.data.avatar || DEFAULT_AVATAR });
+      this.setData({ state: 'ready', seller: slimSeller(seller), staff, isAdmin, avatar: (staff && staff.avatar) || this.data.avatar || DEFAULT_AVATAR });
       this.syncAvatar(staff);
       // 子卡片重取（首次挂载时它们自己会取）
       if (this.mounted) {
@@ -56,7 +63,7 @@ Component({
       try {
         if (!c.connectDone) {
           const res = await home.listConnect(c.connect);
-          const list = base('connectList').concat(res.data || []);
+          const list = base('connectList').concat((res.data || []).map(slimAct));
           c.connect += 1;
           c.connectDone = (res.total || 0) <= list.length || !(res.data || []).length;
           const patch = { connectList: list };
@@ -66,7 +73,8 @@ Component({
         } else {
           const res = await home.listJoined(c.joined, this.data.seller && this.data.seller.id);
           const rows = (res.data || []).filter((it) => it.activity
-            && String((it.activity.metadata && it.activity.metadata.partnerRole) || '').includes(it.metadata && it.metadata.role));
+            && String((it.activity.metadata && it.activity.metadata.partnerRole) || '').includes(it.metadata && it.metadata.role))
+            .map((it) => ({ id: it.id, activity: slimAct(it.activity) }));
           c.joined += 1;
           c.joinedDone = (res.total || 0) <= (c.joined - 1) * 5 || !(res.data || []).length;
           this.setData({ partnerList: this.data.partnerList.concat(rows) });

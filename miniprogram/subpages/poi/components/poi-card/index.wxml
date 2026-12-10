@@ -1,7 +1,8 @@
+<wxs src="../../../../utils/thumb.wxs" module="img" />
 <view class="card" hover-class="hover">
   <view wx:if="{{selectable}}" class="check {{checked ? 'on' : ''}}"></view>
   <view class="body">
-    <image wx:if="{{item._img}}" class="img" src="{{item._img}}" mode="aspectFill" lazy-load />
+    <image wx:if="{{item._img}}" class="img" src="{{img.thumb(item._img, 750)}}" mode="aspectFill" lazy-load />
     <view class="head">
       <text class="name ellipsis">{{item.name || '未命名'}}</text>
       <text wx:if="{{item._typeName}}" class="badge">{{item._typeName}}</text>

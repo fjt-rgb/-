@@ -921,221 +921,6 @@
   "done": true
  },
  {
-  "page": "shop-index",
-  "title": "门店首页",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/shop/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/shop/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "8 个请求"
-   },
-   {
-    "name": "subpages/shop/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/shop/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 233 字；POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=1; GET /sc/v1/sellers/{sid}/shops 200 total=2 n=1"
-   },
-   {
-    "name": "计数有值",
-    "ok": true,
-    "evidence": "{\"shops\":106,\"shopsMonth\":2,\"staffs\":14,\"grids\":4,\"gridsMonth\":0}"
-   },
-   {
-    "name": "切日期重请求",
-    "ok": true,
-    "evidence": "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200"
-   },
-   {
-    "name": "切指标",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "动态查看全部",
-    "ok": true,
-    "evidence": "→ compon/trends-list/index?targetType=sellerShop"
-   },
-   {
-    "name": "切到网格页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "切到管理页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "管理「门店类型管理」",
-    "ok": true,
-    "evidence": "→ compon/type-list/index?mode=manage&type=SHOP_TYPE_MANAGE 目标页 81 字"
-   },
-   {
-    "name": "管理「门店分组管理」",
-    "ok": true,
-    "evidence": "→ subpages/shop/classify?kind=group 目标页 17 字"
-   },
-   {
-    "name": "管理「门店标签管理」",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-list/index?type=SHOP_TAG 目标页 114 字"
-   },
-   {
-    "name": "管理「门店架构管理」",
-    "ok": true,
-    "evidence": "→ subpages/shop/classify?kind=org 目标页 338 字"
-   },
-   {
-    "name": "管理「门店城市区域管理」",
-    "ok": true,
-    "evidence": "→ subpages/shop/shop-city-list/index? 目标页 14 字"
-   },
-   {
-    "name": "管理「门店裂变群管理」",
-    "ok": true,
-    "evidence": "→ subpages/shop/shop-group-configuration/index? 目标页 1669 字"
-   },
-   {
-    "name": "创建门店 → 选择类型页",
-    "ok": true,
-    "evidence": "→ compon/type-list/index?mode=pick&type=SHOP_TYPE_MANAGE&headTitle=%E9%80%89%E6%8B%A9%E7%B1"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=1"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/shop-index-shop-index.png"
-  ],
-  "at": "2026-12-10T13:25:08.858Z",
-  "keys": [
-   "subpages/shop/index"
-  ],
-  "done": true
- },
- {
-  "page": "shop-list",
-  "title": "门店列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/shop/shop-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/shop/shop-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "subpages/shop/shop-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/shop/shop-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1242 字；GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11; GET /sc/v1/sellers/{sid}/shops/count 200 n=23; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
-   },
-   {
-    "name": "列表与宫格",
-    "ok": true,
-    "evidence": "10 条 total=106；宫格 23；类型 全部类型/微信小店/服务站/实体店铺/商城店铺/知识店铺/微信小店/京东店铺/淘宝店铺/天猫店铺/拼多多店铺/抖音店铺/测试/测试/test1/test3/舞舞舞饭店类型/test/自营门店/测试/test2/test/1111"
-   },
-   {
-    "name": "宫格下钻 1 级",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=3; GET /sc/v1/sellers/{sid}/shops 200 total=62 n=10"
-   },
-   {
-    "name": "下钻 2 级",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=3; GET /sc/v1/sellers/{sid}/shops 200 total=59 n=10"
-   },
-   {
-    "name": "第 3 级过滤",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=42 n=10"
-   },
-   {
-    "name": "面包屑回顶",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=23; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
-   },
-   {
-    "name": "宫格维度 1",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=51; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
-   },
-   {
-    "name": "宫格维度 2",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=2; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=55 n=10"
-   },
-   {
-    "name": "类型筛选「微信小店」",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=3 n=3"
-   },
-   {
-    "name": "[记] 自定义类型出现在类型下拉",
-    "ok": true,
-    "evidence": "全部类型/微信小店/服务站/实体店铺/商城店铺/知识店铺/微信小店/京东店铺/淘宝店铺/天猫店铺/拼多多店铺/抖音店铺/测试/测试/test1/test3/舞舞舞饭店类型/test/自营门店/测试/test2/test/1111"
-   },
-   {
-    "name": "清除筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=23; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
-   },
-   {
-    "name": "标签筛选 → 标签选择页",
-    "ok": true,
-    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E9%97"
-   },
-   {
-    "name": "[记] 从 shop-city-list 带 cityCode 进入",
-    "ok": true,
-    "evidence": "见 shop-city-list 场景（接口 500 时无城市可点）"
-   },
-   {
-    "name": "[记] 上下架 / 删除 / 批量编辑标签 / 回收",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T13:26:36.486Z",
-  "keys": [
-   "subpages/shop/shop-list/index"
-  ],
-  "done": true
- },
- {
   "page": "shop-detail",
   "title": "门店详情",
   "level": "V4",
@@ -2441,105 +2226,6 @@
   "done": true
  },
  {
-  "page": "equip-list",
-  "title": "设备列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/equipment/equipment-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/equipment/equipment-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "subpages/equipment/equipment-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/equipment/equipment-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1074 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=4 n=4; GET /sc/v1/sellers/{sid}/contents 200 total=8 n=8; GET /cc/v1/device 200 total=20 n=20"
-   },
-   {
-    "name": "列表与宫格",
-    "ok": true,
-    "evidence": "20 张；分组 4；类型 16"
-   },
-   {
-    "name": "分组宫格",
-    "ok": true,
-    "evidence": "GET /cc/v1/device 200 total=20 n=20"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "GET /cc/v1/device 200 total=4 n=4"
-   },
-   {
-    "name": "类型筛选",
-    "ok": true,
-    "evidence": "GET /cc/v1/device 200 total=1 n=1"
-   },
-   {
-    "name": "清除",
-    "ok": true,
-    "evidence": "GET /cc/v1/device 200 total=20 n=20"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "批量全选",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "从门店进入：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "从门店进入：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "4 个请求"
-   },
-   {
-    "name": "从门店进入：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "从门店进入：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 78 字；GET /sc/v1/sellers/{sid}/shops/6b10d9e66f0c69041b4775d2 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=4 n=4; GET /sc/v1/sellers/{sid}/contents 200 total=8 n=8; GET /cc/v1/device 200 total=0 n=0"
-   },
-   {
-    "name": "门店进入请求带 shopId",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "[记] 删除 / 批量标签 / 回收",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T13:34:27.476Z",
-  "keys": [
-   "subpages/equipment/equipment-list/index"
-  ],
-  "done": true
- },
- {
   "page": "equip-tpl-list",
   "title": "巡检模板列表",
   "level": "V4",
@@ -3078,90 +2764,6 @@
   "at": "2026-12-10T13:39:02.323Z",
   "keys": [
    "subpages/poi/index"
-  ],
-  "done": true
- },
- {
-  "page": "poi-list",
-  "title": "点位列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/poi/list：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/poi/list：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "subpages/poi/list：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/poi/list：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 454 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=4 n=4; GET /sc/v1/sellers/{sid}/pois 200 total=4 n=4"
-   },
-   {
-    "name": "列表",
-    "ok": true,
-    "evidence": "4 条 total=4；分组 4"
-   },
-   {
-    "name": "分组筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=0 n=0"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=0 n=0"
-   },
-   {
-    "name": "类型筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=0 n=0"
-   },
-   {
-    "name": "清除筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=4 n=4"
-   },
-   {
-    "name": "标签筛选 → tag-picker",
-    "ok": true,
-    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E7%82"
-   },
-   {
-    "name": "批量全选 / 取消",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=4 n=4"
-   },
-   {
-    "name": "[记] 批量编辑标签 / 回收",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T13:40:02.763Z",
-  "keys": [
-   "subpages/poi/poi-list/index"
   ],
   "done": true
  },
@@ -3798,115 +3400,6 @@
   "at": "2026-12-10T13:44:05.418Z",
   "keys": [
    "native/page/workspace/assistantShopList/index"
-  ],
-  "done": true
- },
- {
-  "page": "ip-all-list",
-  "title": "门店号列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "门店号列表：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "门店号列表：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "门店号列表：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "门店号列表：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 794 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=21 n=21; GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
-   },
-   {
-    "name": "门店号列表有数据",
-    "ok": true,
-    "evidence": "total=2593 卡 10；分组格 21"
-   },
-   {
-    "name": "分组格筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=0 n=0"
-   },
-   {
-    "name": "清除筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
-   },
-   {
-    "name": "搜索关键字",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=0 n=0"
-   },
-   {
-    "name": "清空搜索",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
-   },
-   {
-    "name": "排序切升序",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10 · UI sheet:[按添加时间排序（降序 ↓）]"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
-   },
-   {
-    "name": "复制 code",
-    "ok": true,
-    "evidence": "UI toast:复制成功"
-   },
-   {
-    "name": "更多 › 下载桌台码（预览）",
-    "ok": true,
-    "evidence": "UI sheet:[下载桌台码|下载桌贴码|删除]"
-   },
-   {
-    "name": "更多 › 下载桌贴码（合成预览或提示未设置）",
-    "ok": true,
-    "evidence": "拦写 POST /bc/v1/tools/picture BLOCKED · |生成预览失败 · POST /bc/v1/tools/picture BLOCKED · UI sheet:[下载桌台码|下载桌贴码|删除] ; toast:生成预览失败"
-   },
-   {
-    "name": "[记] 桌贴码合成出图",
-    "ok": true,
-    "evidence": "合成走 POST /bc/v1/tools/picture，只读护栏拦下；出图与保存相册真机核"
-   },
-   {
-    "name": "按门店筛选 → 选择门店（单选）",
-    "ok": true,
-    "evidence": "subpages/shop/picker?kind=shop"
-   },
-   {
-    "name": "选门店回传后列表按门店刷新",
-    "ok": true,
-    "evidence": "shop=有 0 条"
-   },
-   {
-    "name": "[记] 复制 / 桌台码下载",
-    "ok": true,
-    "evidence": "保存相册属真机核；加好友开关、批量操作属 V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T13:46:34.326Z",
-  "keys": [
-   "subpages/ip/ip-all-list/index"
   ],
   "done": true
  },
@@ -4643,6 +4136,523 @@
   "at": "2026-12-10T13:55:43.514Z",
   "keys": [
    "subpages/equipment/group-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "ip-all-list",
+  "title": "门店号列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "门店号列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "门店号列表：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "门店号列表：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "门店号列表：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 794 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=21 n=21; GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
+   },
+   {
+    "name": "门店号列表有数据",
+    "ok": true,
+    "evidence": "total=2593 卡 10；分组格 21"
+   },
+   {
+    "name": "分组格筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=0 n=0"
+   },
+   {
+    "name": "清除筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
+   },
+   {
+    "name": "搜索关键字",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=0 n=0"
+   },
+   {
+    "name": "清空搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
+   },
+   {
+    "name": "排序切升序",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10 · UI sheet:[按添加时间排序（降序 ↓）]"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/places 200 total=2593 n=10"
+   },
+   {
+    "name": "复制 code",
+    "ok": true,
+    "evidence": "UI toast:复制成功"
+   },
+   {
+    "name": "更多 › 下载桌台码（预览）",
+    "ok": true,
+    "evidence": "UI sheet:[下载桌台码|下载桌贴码|删除]"
+   },
+   {
+    "name": "更多 › 下载桌贴码（合成预览或提示未设置）",
+    "ok": true,
+    "evidence": "拦写 POST /bc/v1/tools/picture BLOCKED · |生成预览失败 · POST /bc/v1/tools/picture BLOCKED · UI sheet:[下载桌台码|下载桌贴码|删除] ; toast:生成预览失败"
+   },
+   {
+    "name": "[记] 桌贴码合成出图",
+    "ok": true,
+    "evidence": "合成走 POST /bc/v1/tools/picture，只读护栏拦下；出图与保存相册真机核"
+   },
+   {
+    "name": "按门店筛选 → 选择门店（单选）",
+    "ok": true,
+    "evidence": "subpages/shop/picker?kind=shop"
+   },
+   {
+    "name": "选门店回传后列表按门店刷新",
+    "ok": true,
+    "evidence": "shop=有 0 条"
+   },
+   {
+    "name": "[记] 复制 / 桌台码下载",
+    "ok": true,
+    "evidence": "保存相册属真机核；加好友开关、批量操作属 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/ip-all-list-门店号列表.png"
+  ],
+  "at": "2026-12-10T16:32:37.095Z",
+  "keys": [
+   "subpages/ip/ip-all-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "shop-index",
+  "title": "门店首页",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/shop/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/shop/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "subpages/shop/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/shop/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 233 字；POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=1; GET /sc/v1/sellers/{sid}/shops 200 total=2 n=1"
+   },
+   {
+    "name": "计数有值",
+    "ok": true,
+    "evidence": "{\"shops\":106,\"shopsMonth\":2,\"staffs\":14,\"grids\":4,\"gridsMonth\":0}"
+   },
+   {
+    "name": "切日期重请求",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200"
+   },
+   {
+    "name": "切指标",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "动态查看全部",
+    "ok": true,
+    "evidence": "→ compon/trends-list/index?targetType=sellerShop"
+   },
+   {
+    "name": "切到网格页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "切到管理页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "管理「门店类型管理」",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=manage&type=SHOP_TYPE_MANAGE 目标页 81 字"
+   },
+   {
+    "name": "管理「门店分组管理」",
+    "ok": true,
+    "evidence": "→ subpages/shop/classify?kind=group 目标页 17 字"
+   },
+   {
+    "name": "管理「门店标签管理」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=SHOP_TAG 目标页 114 字"
+   },
+   {
+    "name": "管理「门店架构管理」",
+    "ok": true,
+    "evidence": "→ subpages/shop/classify?kind=org 目标页 338 字"
+   },
+   {
+    "name": "管理「门店城市区域管理」",
+    "ok": true,
+    "evidence": "→ subpages/shop/shop-city-list/index? 目标页 14 字"
+   },
+   {
+    "name": "管理「门店裂变群管理」",
+    "ok": true,
+    "evidence": "→ subpages/shop/shop-group-configuration/index? 目标页 1669 字"
+   },
+   {
+    "name": "创建门店 → 选择类型页",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=pick&type=SHOP_TYPE_MANAGE&headTitle=%E9%80%89%E6%8B%A9%E7%B1"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/shop-index-shop-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/shop-index-manage.png"
+  ],
+  "at": "2026-12-10T16:33:11.415Z",
+  "keys": [
+   "subpages/shop/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "shop-list",
+  "title": "门店列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/shop/shop-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/shop/shop-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/shop/shop-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/shop/shop-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1242 字；GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11; GET /sc/v1/sellers/{sid}/shops/count 200 n=23; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
+   },
+   {
+    "name": "列表与宫格",
+    "ok": true,
+    "evidence": "10 条 total=106；宫格 23；类型 全部类型/微信小店/服务站/实体店铺/商城店铺/知识店铺/微信小店/京东店铺/淘宝店铺/天猫店铺/拼多多店铺/抖音店铺/测试/测试/test1/test3/舞舞舞饭店类型/test/自营门店/测试/test2/test/1111"
+   },
+   {
+    "name": "宫格下钻 1 级",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=3; GET /sc/v1/sellers/{sid}/shops 200 total=62 n=10"
+   },
+   {
+    "name": "下钻 2 级",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=3; GET /sc/v1/sellers/{sid}/shops 200 total=59 n=10"
+   },
+   {
+    "name": "第 3 级过滤",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=42 n=10"
+   },
+   {
+    "name": "面包屑回顶",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=23; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
+   },
+   {
+    "name": "宫格维度 1",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=51; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
+   },
+   {
+    "name": "宫格维度 2",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=2; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=55 n=10"
+   },
+   {
+    "name": "类型筛选「微信小店」",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=3 n=3"
+   },
+   {
+    "name": "[记] 自定义类型出现在类型下拉",
+    "ok": true,
+    "evidence": "全部类型/微信小店/服务站/实体店铺/商城店铺/知识店铺/微信小店/京东店铺/淘宝店铺/天猫店铺/拼多多店铺/抖音店铺/测试/测试/test1/test3/舞舞舞饭店类型/test/自营门店/测试/test2/test/1111"
+   },
+   {
+    "name": "清除筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/count 200 n=23; GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops 200 total=106 n=10"
+   },
+   {
+    "name": "标签筛选 → 标签选择页",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E9%97"
+   },
+   {
+    "name": "[记] 从 shop-city-list 带 cityCode 进入",
+    "ok": true,
+    "evidence": "见 shop-city-list 场景（接口 500 时无城市可点）"
+   },
+   {
+    "name": "[记] 上下架 / 删除 / 批量编辑标签 / 回收",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/shop-list-shop-list-index.png"
+  ],
+  "at": "2026-12-10T16:34:41.915Z",
+  "keys": [
+   "subpages/shop/shop-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "equip-list",
+  "title": "设备列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/equipment/equipment-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/equipment/equipment-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/equipment/equipment-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/equipment/equipment-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1074 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=4 n=4; GET /sc/v1/sellers/{sid}/contents 200 total=8 n=8; GET /cc/v1/device 200 total=20 n=20"
+   },
+   {
+    "name": "列表与宫格",
+    "ok": true,
+    "evidence": "20 张；分组 4；类型 16"
+   },
+   {
+    "name": "分组宫格",
+    "ok": true,
+    "evidence": "GET /cc/v1/device 200 total=20 n=20"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /cc/v1/device 200 total=4 n=4"
+   },
+   {
+    "name": "类型筛选",
+    "ok": true,
+    "evidence": "GET /cc/v1/device 200 total=1 n=1"
+   },
+   {
+    "name": "清除",
+    "ok": true,
+    "evidence": "GET /cc/v1/device 200 total=20 n=20"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "批量全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "从门店进入：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "从门店进入：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "从门店进入：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "从门店进入：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 78 字；GET /sc/v1/sellers/{sid}/shops/6b10d9e66f0c69041b4775d2 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=4 n=4; GET /sc/v1/sellers/{sid}/contents 200 total=8 n=8; GET /cc/v1/device 200 total=0 n=0"
+   },
+   {
+    "name": "门店进入请求带 shopId",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 删除 / 批量标签 / 回收",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/equip-list-equipment-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/equip-list-从门店进入.png"
+  ],
+  "at": "2026-12-10T16:35:22.950Z",
+  "keys": [
+   "subpages/equipment/equipment-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "poi-list",
+  "title": "点位列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/poi/list：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/poi/list：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/poi/list：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/poi/list：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 454 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=4 n=4; GET /sc/v1/sellers/{sid}/pois 200 total=4 n=4"
+   },
+   {
+    "name": "列表",
+    "ok": true,
+    "evidence": "4 条 total=4；分组 4"
+   },
+   {
+    "name": "分组筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=0 n=0"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=0 n=0"
+   },
+   {
+    "name": "类型筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=0 n=0"
+   },
+   {
+    "name": "清除筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=4 n=4"
+   },
+   {
+    "name": "标签筛选 → tag-picker",
+    "ok": true,
+    "evidence": "→ compon/tag-picker/index?mode=flat&title=%E9%80%89%E6%8B%A9%E7%82"
+   },
+   {
+    "name": "批量全选 / 取消",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/pois 200 total=4 n=4"
+   },
+   {
+    "name": "[记] 批量编辑标签 / 回收",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r3/poi-list-poi-list.png"
+  ],
+  "at": "2026-12-10T16:35:51.553Z",
+  "keys": [
+   "subpages/poi/poi-list/index"
   ],
   "done": true
  }

@@ -1,0 +1,63 @@
+{
+ "tag": "before",
+ "at": "2026-12-10T16:21:55.927Z",
+ "median": 1130,
+ "min": 1109,
+ "max": 1258,
+ "runs": [
+  {
+   "ms": 1258,
+   "t": 1796919703485,
+   "reqs": [
+    "POST /uc/v1/auth/login/wx-miniapp +508..696",
+    "POST /sc/v1/user/login/wx-cp/miniapp +836..1213",
+    "GET /sc/v1/sellers/{sid}/staffs +1214..1257"
+   ]
+  },
+  {
+   "ms": 1130,
+   "t": 1796919705728,
+   "reqs": [
+    "POST /uc/v1/auth/login/wx-miniapp +389..607",
+    "POST /sc/v1/user/login/wx-cp/miniapp +745..1092",
+    "GET /sc/v1/sellers/{sid}/staffs +1094..1130"
+   ]
+  },
+  {
+   "ms": 1194,
+   "t": 1796919707772,
+   "reqs": [
+    "POST /uc/v1/auth/login/wx-miniapp +409..578",
+    "POST /sc/v1/user/login/wx-cp/miniapp +718..1155",
+    "GET /sc/v1/sellers/{sid}/staffs +1156..1194"
+   ]
+  },
+  {
+   "ms": 1109,
+   "t": 1796919709814,
+   "reqs": [
+    "POST /uc/v1/auth/login/wx-miniapp +339..513",
+    "POST /sc/v1/user/login/wx-cp/miniapp +681..1070",
+    "GET /sc/v1/sellers/{sid}/staffs +1072..1108"
+   ]
+  },
+  {
+   "ms": 1121,
+   "t": 1796919711849,
+   "reqs": [
+    "POST /uc/v1/auth/login/wx-miniapp +376..525",
+    "POST /sc/v1/user/login/wx-cp/miniapp +657..1051",
+    "GET /sc/v1/sellers/{sid}/staffs +1052..1121"
+   ]
+  },
+  {
+   "ms": 1188,
+   "t": 1796919713886,
+   "reqs": [
+    "POST /uc/v1/auth/login/wx-miniapp +391..649",
+    "POST /sc/v1/user/login/wx-cp/miniapp +824..1147",
+    "GET /sc/v1/sellers/{sid}/staffs +1148..1187"
+   ]
+  }
+ ]
+}

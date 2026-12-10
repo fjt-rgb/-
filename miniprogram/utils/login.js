@@ -22,9 +22,13 @@ async function wxLogin() {
   return res.data;
 }
 
-async function qwLogin(wxResult) {
+/** 企业微信登录接口（只依赖 qy.login 的 code，与微信登录互不依赖） */
+async function qwAuth() {
   const { code } = await wxApi.qy.login();
-  const res = await req({ url: '/sc/v1/user/login/wx-cp/miniapp', method: 'POST', data: { authCode: code, suiteId: SUITEID } });
+  return req({ url: '/sc/v1/user/login/wx-cp/miniapp', method: 'POST', data: { authCode: code, suiteId: SUITEID } });
+}
+
+function qwLogin(wxResult, res) {
   const account = {
     ...res.data.account,
     user: { ...(res.data.account && res.data.account.user), wxUser: wxResult && wxResult.wxUser, metadata: wxResult && wxResult.metadata },
@@ -54,12 +58,16 @@ async function loadStaff(account) {
 }
 
 async function doLogin() {
-  const wxResult = await wxLogin();
   if (!isQy()) {
+    const wxResult = await wxLogin();
     session = { account: null, user: wxResult.user, staff: null };
     return session;
   }
-  const account = await qwLogin(wxResult);
+  // 微信登录与企业微信登录并行（原为先后两段网络往返）；结果合并方式不变
+  const qw = qwAuth();
+  qw.catch(() => {}); // 微信登录先失败时避免未处理的拒绝
+  const wxResult = await wxLogin();
+  const account = qwLogin(wxResult, await qw);
   const staff = await loadStaff(account);
   session = { account, user: account.user, staff };
   return session;

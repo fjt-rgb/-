@@ -105,14 +105,16 @@ Page({
     const month = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
     const count = (extra) => svc.tasks.list({ pageNum: 1, pageSize: 1, ...extra }, { silent: true }).then((r) => r.total || 0).catch(() => 0);
     if (!quiet) this.setData({ statsLoading: true, customLoading: true });
-    const [total, todayN, monthN] = await Promise.all([count({}), count({ createdTimeGte: today }), count({ createdTimeGte: month })]);
-    this.setData({ stats: { total, today: todayN, month: monthN }, statsLoading: false });
+    // 统计、自定义类型、动态互不依赖：同时发出（原先等统计回来才取后两项）
+    const stats = Promise.all([count({}), count({ createdTimeGte: today }), count({ createdTimeGte: month })]);
     svc.customTypes('TASK_TYPE_MANAGE', { silent: true }).then((r) => {
       const list = types.setCustom('TASK', r.data);
       this.setData({ custom: list.slice(0, 5), customLoading: false });
     }).catch(() => this.setData({ customLoading: false }));
     this.loadTaskTrends();
     if (quiet) { const c = this.selectComponent('#taskChart'); if (c) c.reload(); }
+    const [total, todayN, monthN] = await stats;
+    this.setData({ stats: { total, today: todayN, month: monthN }, statsLoading: false });
   },
 
   loadTaskTrends() {

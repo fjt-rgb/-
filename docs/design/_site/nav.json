@@ -677,6 +677,11 @@
           "audience": "internal"
         },
         {
+          "slug": "perf",
+          "title": "性能基线与优化",
+          "audience": "internal"
+        },
+        {
           "slug": "doc-spec",
           "title": "文档总则（含重构原则）",
           "audience": "internal"

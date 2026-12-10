@@ -1,0 +1,4933 @@
+{
+ "tag": "baseline",
+ "static": {
+  "at": "2026-12-10T15:47:49.371Z",
+  "limits": {
+   "mainMB": 2,
+   "subMB": 2,
+   "totalMB": 20
+  },
+  "main": {
+   "files": 246,
+   "raw": 419570,
+   "est": 341701,
+   "byExt": {
+    "js": 273359,
+    "json": 14458,
+    "wxss": 59129,
+    "svg": 227,
+    "wxml": 70911,
+    "wxs": 1486
+   },
+   "ok": true
+  },
+  "subpackages": [
+   {
+    "root": "subpages/task",
+    "files": 122,
+    "raw": 325815,
+    "est": 283163,
+    "ok": true
+   },
+   {
+    "root": "subpages/content",
+    "files": 102,
+    "raw": 212562,
+    "est": 186371,
+    "ok": true
+   },
+   {
+    "root": "subpages/shop",
+    "files": 60,
+    "raw": 206180,
+    "est": 173306,
+    "ok": true
+   },
+   {
+    "root": "subpages/ip",
+    "files": 69,
+    "raw": 197001,
+    "est": 173627,
+    "ok": true
+   },
+   {
+    "root": "subpages/customer",
+    "files": 80,
+    "raw": 194542,
+    "est": 163643,
+    "ok": true
+   },
+   {
+    "root": "subpages/stream",
+    "files": 49,
+    "raw": 129540,
+    "est": 111555,
+    "ok": true
+   },
+   {
+    "root": "subpages/connect",
+    "files": 67,
+    "raw": 113353,
+    "est": 97501,
+    "ok": true
+   },
+   {
+    "root": "subpages/equipment",
+    "files": 49,
+    "raw": 94807,
+    "est": 82706,
+    "ok": true
+   },
+   {
+    "root": "compon",
+    "files": 26,
+    "raw": 90946,
+    "est": 76800,
+    "ok": true
+   },
+   {
+    "root": "subpages/poi",
+    "files": 24,
+    "raw": 75037,
+    "est": 63579,
+    "ok": true
+   },
+   {
+    "root": "subpages/product",
+    "files": 27,
+    "raw": 73703,
+    "est": 61788,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/coupons",
+    "files": 21,
+    "raw": 51674,
+    "est": 44531,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/business-center",
+    "files": 29,
+    "raw": 48112,
+    "est": 40773,
+    "ok": true
+   },
+   {
+    "root": "subpages/activitys",
+    "files": 22,
+    "raw": 44766,
+    "est": 37460,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/tag",
+    "files": 21,
+    "raw": 38736,
+    "est": 31589,
+    "ok": true
+   },
+   {
+    "root": "pages/store-product",
+    "files": 13,
+    "raw": 37087,
+    "est": 32746,
+    "ok": true
+   },
+   {
+    "root": "subpages/management",
+    "files": 33,
+    "raw": 32787,
+    "est": 26502,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/transaction",
+    "files": 13,
+    "raw": 31326,
+    "est": 26609,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/group",
+    "files": 14,
+    "raw": 28820,
+    "est": 24087,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/safety-center",
+    "files": 25,
+    "raw": 24668,
+    "est": 19554,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/groupchat",
+    "files": 16,
+    "raw": 17975,
+    "est": 15110,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/template",
+    "files": 5,
+    "raw": 11167,
+    "est": 9401,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/attachment",
+    "files": 4,
+    "raw": 10580,
+    "est": 9112,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/employee",
+    "files": 4,
+    "raw": 6615,
+    "est": 5847,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/coupon",
+    "files": 4,
+    "raw": 4687,
+    "est": 3753,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/order",
+    "files": 4,
+    "raw": 4130,
+    "est": 3576,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/secondMenu",
+    "files": 4,
+    "raw": 4078,
+    "est": 3206,
+    "ok": true
+   },
+   {
+    "root": "pages/subpackage/success",
+    "files": 4,
+    "raw": 2305,
+    "est": 1677,
+    "ok": true
+   }
+  ],
+  "total": {
+   "raw": 2532569,
+   "est": 2151273,
+   "ok": true
+  },
+  "largestFiles": [
+   {
+    "file": "subpages/shop/shop-detail/index.js",
+    "raw": 25130,
+    "est": 20263
+   },
+   {
+    "file": "subpages/task/task-detail/index.js",
+    "raw": 18466,
+    "est": 15375
+   },
+   {
+    "file": "subpages/customer/user-detail/index.js",
+    "raw": 16980,
+    "est": 13705
+   },
+   {
+    "file": "subpages/ip/utils.js",
+    "raw": 16941,
+    "est": 14459
+   },
+   {
+    "file": "subpages/task/utils/pools.js",
+    "raw": 15945,
+    "est": 12327
+   },
+   {
+    "file": "subpages/shop/classify.js",
+    "raw": 15325,
+    "est": 12268
+   },
+   {
+    "file": "subpages/shop/shop-detail/index.wxml",
+    "raw": 14231,
+    "est": 11850
+   },
+   {
+    "file": "subpages/ip/ip-edit/index.js",
+    "raw": 14224,
+    "est": 12264
+   },
+   {
+    "file": "subpages/task/task-addAndEdit/index.js",
+    "raw": 13926,
+    "est": 11735
+   },
+   {
+    "file": "services/shop.js",
+    "raw": 13045,
+    "est": 10388
+   },
+   {
+    "file": "subpages/shop/components/shop-list/index.js",
+    "raw": 13021,
+    "est": 9748
+   },
+   {
+    "file": "subpages/content/utils/const.js",
+    "raw": 12997,
+    "est": 10941
+   },
+   {
+    "file": "subpages/task/task-detail/index.wxml",
+    "raw": 12937,
+    "est": 11422
+   },
+   {
+    "file": "subpages/shop/shop-edit/index.js",
+    "raw": 12754,
+    "est": 10331
+   },
+   {
+    "file": "compon/staff-picker/index.js",
+    "raw": 12696,
+    "est": 10380
+   },
+   {
+    "file": "subpages/product/product-list-new/index.js",
+    "raw": 12684,
+    "est": 9868
+   },
+   {
+    "file": "subpages/task/task-form/index.js",
+    "raw": 12389,
+    "est": 10597
+   },
+   {
+    "file": "subpages/customer/index/index.js",
+    "raw": 12305,
+    "est": 10837
+   },
+   {
+    "file": "subpages/connect/connect-detail/index.js",
+    "raw": 12020,
+    "est": 9869
+   },
+   {
+    "file": "subpages/poi/detail.js",
+    "raw": 11314,
+    "est": 8987
+   }
+  ],
+  "unusedFiles": [
+   {
+    "file": "assets/icons/manage/ip.svg",
+    "bytes": 817
+   },
+   {
+    "file": "assets/icons/manage/business.svg",
+    "bytes": 638
+   },
+   {
+    "file": "assets/icons/manage/tag.svg",
+    "bytes": 624
+   },
+   {
+    "file": "assets/icons/manage/shop.svg",
+    "bytes": 617
+   },
+   {
+    "file": "assets/icons/manage/coupon.svg",
+    "bytes": 602
+   },
+   {
+    "file": "assets/icons/manage/stream.svg",
+    "bytes": 586
+   },
+   {
+    "file": "assets/icons/manage/relay.svg",
+    "bytes": 584
+   },
+   {
+    "file": "assets/icons/manage/task.svg",
+    "bytes": 581
+   },
+   {
+    "file": "assets/icons/manage/material.svg",
+    "bytes": 563
+   },
+   {
+    "file": "assets/icons/manage/trade.svg",
+    "bytes": 559
+   },
+   {
+    "file": "assets/icons/manage/enterprise.svg",
+    "bytes": 543
+   },
+   {
+    "file": "assets/icons/manage/customer.svg",
+    "bytes": 538
+   },
+   {
+    "file": "subpages/customer/components/grid-radio/index.wxss",
+    "bytes": 531
+   },
+   {
+    "file": "assets/icons/manage/safety.svg",
+    "bytes": 528
+   },
+   {
+    "file": "assets/icons/manage/product.svg",
+    "bytes": 523
+   },
+   {
+    "file": "assets/icons/manage/poi.svg",
+    "bytes": 522
+   },
+   {
+    "file": "assets/icons/manage/equipment.svg",
+    "bytes": 509
+   },
+   {
+    "file": "subpages/customer/components/grid-radio/index.js",
+    "bytes": 421
+   },
+   {
+    "file": "subpages/customer/components/grid-radio/index.wxml",
+    "bytes": 222
+   },
+   {
+    "file": "subpages/customer/components/grid-radio/index.json",
+    "bytes": 22
+   }
+  ],
+  "mainOnlyUsedBySubpackages": [
+   {
+    "dir": "services",
+    "bytes": 75907,
+    "usedBy": [
+     "pages/subpackage/template",
+     "subpages/management",
+     "pages/subpackage/safety-center",
+     "pages/subpackage/tag",
+     "pages/subpackage/business-center",
+     "subpages/stream",
+     "subpages/task",
+     "subpages/poi",
+     "subpages/shop",
+     "subpages/customer",
+     "compon",
+     "subpages/ip",
+     "subpages/equipment",
+     "subpages/product",
+     "pages/subpackage/group",
+     "pages/store-product",
+     "subpages/activitys",
+     "pages/subpackage/coupons",
+     "pages/subpackage/coupon",
+     "pages/subpackage/transaction",
+     "pages/subpackage/order",
+     "subpages/content"
+    ]
+   },
+   {
+    "dir": "components/offline-group",
+    "bytes": 19288,
+    "usedBy": [
+     "subpages/ip",
+     "subpages/equipment"
+    ]
+   },
+   {
+    "dir": "components/info-shell",
+    "bytes": 11176,
+    "usedBy": [
+     "pages/subpackage/safety-center",
+     "pages/subpackage/tag",
+     "pages/subpackage/business-center",
+     "subpages/stream",
+     "subpages/task",
+     "subpages/poi",
+     "subpages/shop",
+     "subpages/ip",
+     "subpages/equipment",
+     "subpages/product",
+     "pages/subpackage/transaction",
+     "pages/subpackage/coupons",
+     "subpages/activitys",
+     "subpages/customer"
+    ]
+   },
+   {
+    "dir": "components/trends-feed",
+    "bytes": 7629,
+    "usedBy": [
+     "subpages/stream",
+     "subpages/task",
+     "subpages/poi",
+     "subpages/shop",
+     "subpages/ip",
+     "subpages/equipment",
+     "subpages/product",
+     "pages/subpackage/transaction",
+     "subpages/content",
+     "pages/subpackage/coupons",
+     "subpages/activitys",
+     "subpages/customer"
+    ]
+   },
+   {
+    "dir": "components/location-field",
+    "bytes": 5478,
+    "usedBy": [
+     "subpages/poi",
+     "subpages/shop"
+    ]
+   },
+   {
+    "dir": "components/offline-member-picker",
+    "bytes": 5152,
+    "usedBy": [
+     "subpages/ip",
+     "subpages/equipment"
+    ]
+   },
+   {
+    "dir": "components/menu-group",
+    "bytes": 3856,
+    "usedBy": [
+     "subpages/management",
+     "pages/subpackage/safety-center",
+     "pages/subpackage/tag",
+     "pages/subpackage/business-center"
+    ]
+   },
+   {
+    "dir": "components/swipe-action",
+    "bytes": 2822,
+    "usedBy": [
+     "subpages/management",
+     "pages/subpackage/tag"
+    ]
+   },
+   {
+    "dir": "components/offline-pick-list",
+    "bytes": 2486,
+    "usedBy": [
+     "subpages/ip",
+     "subpages/equipment"
+    ]
+   },
+   {
+    "dir": "components/input-modal",
+    "bytes": 2396,
+    "usedBy": [
+     "pages/subpackage/group",
+     "pages/store-product"
+    ]
+   },
+   {
+    "dir": "components/image-upload",
+    "bytes": 2300,
+    "usedBy": [
+     "subpages/stream",
+     "subpages/task",
+     "subpages/poi",
+     "subpages/shop",
+     "subpages/ip",
+     "subpages/equipment",
+     "subpages/product",
+     "pages/store-product",
+     "subpages/content",
+     "subpages/connect",
+     "subpages/customer"
+    ]
+   },
+   {
+    "dir": "components/location-card",
+    "bytes": 2037,
+    "usedBy": [
+     "subpages/poi",
+     "subpages/shop"
+    ]
+   },
+   {
+    "dir": "utils",
+    "bytes": 1885,
+    "usedBy": [
+     "pages/subpackage/attachment",
+     "subpages/stream",
+     "subpages/task",
+     "subpages/poi",
+     "subpages/shop",
+     "subpages/ip",
+     "subpages/equipment",
+     "subpages/product",
+     "pages/store-product",
+     "subpages/content",
+     "subpages/connect",
+     "subpages/customer"
+    ]
+   },
+   {
+    "dir": "components/cell",
+    "bytes": 1665,
+    "usedBy": [
+     "subpages/customer"
+    ]
+   },
+   {
+    "dir": "components/form-item",
+    "bytes": 1583,
+    "usedBy": [
+     "pages/subpackage/tag",
+     "subpages/task",
+     "subpages/equipment",
+     "subpages/product",
+     "pages/store-product",
+     "subpages/content",
+     "subpages/customer"
+    ]
+   }
+  ],
+  "preloadRule": {},
+  "lazyCodeLoading": "requiredComponents",
+  "risks": {
+   "concatAppend": [
+    "behaviors/paged-list.js: list",
+    "compon/tag-picker/index.js: path",
+    "components/image-upload/index.js: value",
+    "components/tab-connect/index.js: list",
+    "components/tab-data/data-shop/index.js: groups",
+    "components/tab-data/shop-board/index.js: list",
+    "components/tab-home/index.js: partnerList",
+    "pages/store-product/form/index.js: draftNorms",
+    "pages/store-product/form/index.js: draftAttrs",
+    "pages/subpackage/coupons/coupon-edit/index.js: tiers",
+    "pages/subpackage/group/single-select/index.js: rows",
+    "pages/subpackage/tag/tag-group-edit/index.js: rows",
+    "subpages/connect/connect-report-edit/index.js: sellers",
+    "subpages/content/channel-node.js: path",
+    "subpages/content/components/attachment-editor/index.js: list",
+    "subpages/content/components/attachment-editor/index.js: list",
+    "subpages/content/components/block-editor/index.js: list",
+    "subpages/content/components/block-editor/index.js: list",
+    "subpages/content/product-picker.js: list",
+    "subpages/equipment/inspection-template-edit/index.js: items",
+    "subpages/management/manage-rule/index.js: staffs",
+    "subpages/management/manage-rule/index.js: crumbs",
+    "subpages/shop/classify.js: path",
+    "subpages/shop/components/shop-list/index.js: path",
+    "subpages/shop/shop-money-list/index.js: bound",
+    "subpages/task/form-field-setting/index.js: list",
+    "subpages/task/task-detail/index.js: rows"
+   ],
+   "pagedListUsers": [
+    "compon/catalog-list/index.js",
+    "compon/tag-picker/index.js",
+    "compon/trends-list/index.js",
+    "components/offline-group/index.js",
+    "components/offline-member-picker/index.js",
+    "components/tab-customer/seller-list/index.js",
+    "pages/subpackage/business-center/components/seller-list-view/index.js",
+    "pages/subpackage/business-center/refund-list/index.js",
+    "pages/subpackage/business-center/seat/index.js",
+    "pages/subpackage/business-center/shop-seatlist/index.js",
+    "pages/subpackage/coupon/coupon-list/index.js",
+    "pages/subpackage/coupons/coupon-list/index.js",
+    "pages/subpackage/employee/employee-list/index.js",
+    "pages/subpackage/group/group-list/index.js",
+    "pages/subpackage/group/pick-list/index.js",
+    "pages/subpackage/groupchat/groupchat-template-list/index.js",
+    "pages/subpackage/order/order-list/index.js",
+    "pages/subpackage/template/index.js",
+    "pages/subpackage/transaction/new-list/index.js",
+    "subpages/activitys/activitys-list-two/index.js",
+    "subpages/connect/connect-apply-list/index.js",
+    "subpages/connect/connect-partners-school/index.js",
+    "subpages/connect/connect-report-list/index.js",
+    "subpages/connect/member-list/index.js",
+    "subpages/content/channel-node.js",
+    "subpages/content/material-list.js",
+    "subpages/content/picker.js",
+    "subpages/content/space-list.js",
+    "subpages/customer/clientele/index.js",
+    "subpages/customer/clientele-group-list/index.js",
+    "subpages/customer/components/customer-list/index.js",
+    "subpages/customer/inspection-template-list/index.js",
+    "subpages/customer/record-list/index.js",
+    "subpages/equipment/equipment-inspection-record/index.js",
+    "subpages/equipment/equipment-list/index.js",
+    "subpages/equipment/inspection-template-list/index.js",
+    "subpages/ip/ip-all-list/index.js",
+    "subpages/ip/template-list/index.js",
+    "subpages/management/role-staff/index.js",
+    "subpages/poi/list.js",
+    "subpages/product/product-list-new/index.js",
+    "subpages/shop/classify.js",
+    "subpages/shop/components/shop-list/index.js",
+    "subpages/shop/picker.js",
+    "subpages/shop/shop-group-configuration/index.js",
+    "subpages/shop/shop-tag-info/index.js",
+    "subpages/stream/group-list/index.js",
+    "subpages/stream/picker/index.js",
+    "subpages/stream/stream-list/index.js",
+    "subpages/stream/stream-seller-list/index.js",
+    "subpages/task/plan-group/index.js",
+    "subpages/task/plan-list/index.js",
+    "subpages/task/task-list/index.js",
+    "subpages/task/task-select-list/index.js",
+    "subpages/task/task-sublist/index.js",
+    "subpages/task/template-group-list/index.js"
+   ],
+   "fullListSetData": [],
+   "wxmlWithImages": [
+    {
+     "file": "subpages/ip/ip-detail/index.wxml",
+     "images": 21,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/attachment-editor/index.wxml",
+     "images": 9,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/ip-edit/index.wxml",
+     "images": 9,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/plan-detail/index.wxml",
+     "images": 9,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/task-detail/index.wxml",
+     "images": 9,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/user-detail/index.wxml",
+     "images": 8,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/shop-edit/index.wxml",
+     "images": 8,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/components/media-editor/index.wxml",
+     "images": 6,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/block-editor/index.wxml",
+     "images": 6,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/material-detail.wxml",
+     "images": 6,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/ip-template-design/index.wxml",
+     "images": 6,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/index/index.wxml",
+     "images": 6,
+     "thumbParam": false
+    },
+    {
+     "file": "compon/type-form/index.wxml",
+     "images": 5,
+     "thumbParam": false
+    },
+    {
+     "file": "components/info-shell/index.wxml",
+     "images": 5,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-connect/index.wxml",
+     "images": 5,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/components/customer-list/index.wxml",
+     "images": 5,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/ip-template-preview/index.wxml",
+     "images": 5,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/index.wxml",
+     "images": 5,
+     "thumbParam": false
+    },
+    {
+     "file": "compon/staff-picker/index.wxml",
+     "images": 4,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/index/index.wxml",
+     "images": 4,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/product/index.wxml",
+     "images": 4,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/shop-detail/index.wxml",
+     "images": 4,
+     "thumbParam": false
+    },
+    {
+     "file": "components/bottom-bar/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-connect/alliance-card/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-data/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/me/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/coupons/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/activitys/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/components/media-view/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-detail/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-edit/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-introduce/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-report-edit/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/channel-node.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/portal-head/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/material-form.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/space-detail.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/space-form.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/components/customer-card/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/equipment/equipment-info/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/equipment/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/components/welcome-preview/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/ip-template-edit/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/poi/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/product/product-detail/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/product/product-edit-new/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/product/product-info/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/components/attachment-editor/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/components/plan-card/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/plan-addAndEdit/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/task-form/index.wxml",
+     "images": 3,
+     "thumbParam": false
+    },
+    {
+     "file": "compon/catalog-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "compon/type-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "components/home-activity-card/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "components/menu-group/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-customer/seller-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/store-product/catalog/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/store-product/form/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/store-product/list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/coupons/coupons-detail/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/group/group-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/groupchat/groupchat-template-edit/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/order/order-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/safety-center/role-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/tag/tag-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/template/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/transaction/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/transaction/new-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/transaction/transaction-detail/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/activitys/activitys-detail/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/activitys/activitys-list-two/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-apply-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-partners-school/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/channel-list.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/block-preview/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/group-manage.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/groupchat-detail/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/record-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/equipment/equipment-edit/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/equipment/equipment-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/equipment/inspection-template-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/components/sticker-canvas/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/components/welcome-form/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/table-sticker-edit/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/table-sticker-preview/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/template-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/management/manage-rule/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/poi/form.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/poi/list.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/product/product-list-new/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/components/shop-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/shop-money-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/components/stream-card/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/stream-detail/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/components/attachment-view/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/group-select-list/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/task-addAndEdit/index.wxml",
+     "images": 2,
+     "thumbParam": false
+    },
+    {
+     "file": "compon/tag-picker/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "compon/trends-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/cell/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/empty/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/image-upload/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/line-chart/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/location-field/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/offline-group/card.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/offline-group/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/offline-pick-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-bar/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-data/data-shop/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-data/rank-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-home/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/tab-manage/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "components/trends-feed/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/attachment/attachment-edit/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/business-center/components/seller-list-view/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/business-center/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/coupon/coupon-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/group/pick-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/group/single-select/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/safety-center/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "pages/subpackage/tag/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/activitys/activitys-info/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/connect-market/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/connect/member-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/channel-form.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/icon-popup/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/material-card/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/portal-tabbar/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/qrcode-popup/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/components/staff-grid/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/picker.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/product-picker.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/space-list.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/content/staff-list.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/clientele/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/clientele-group-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/components/group-card/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/components/service-chat/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/customer-edit/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/customer-field/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/customer-followup/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/customer-limit/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/follower-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/customer/inspection-template-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/ip/ip-all-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/management/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/management/manage-role/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/management/role-staff/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/poi/components/poi-card/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/poi/detail.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/classify.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/picker.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/shop-group-configuration/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/shop-staff-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/shop/shop-tag-info/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/components/seller-card/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/group-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/pos-add/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/space-form/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/stream-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/stream/stream-seller-detail/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/action-edit/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/attachment-item/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/components/deadline-field/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/components/task-card/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/plan-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/plan-staff-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/task-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/task-risk-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    },
+    {
+     "file": "subpages/task/template-group-list/index.wxml",
+     "images": 1,
+     "thumbParam": false
+    }
+   ]
+  }
+ },
+ "runtime": {
+  "tag": "baseline",
+  "pages": [
+   {
+    "id": "tab-index",
+    "url": "/pages/page-tabBar/index?key=index",
+    "kind": "tab",
+    "idleMs": 1503,
+    "perf": {
+     "route": 178,
+     "firstRender": 148,
+     "firstPaint": 113,
+     "fcp": 181,
+     "lcp": 465,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 12,
+     "dup": 3,
+     "dupList": [
+      "POST /sc/v1/sellers/{sid}/fb/data ×2",
+      "GET /cc/v1/contents ×3"
+     ],
+     "depth": 3,
+     "chain": [
+      "/seller",
+      "/common_seller_stat/statistics",
+      "/partners"
+     ],
+     "firstAt": 172,
+     "netDoneAt": 563,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid} +172..322",
+      "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +326..528",
+      "POST /sc/v1/sellers/{sid}/fb/data +326..529",
+      "POST /sc/v1/sellers/{sid}/fb/data +326..530",
+      "GET /sc/v2/sellers/{sid}/activities +326..531",
+      "GET /sc/v1/sellers/{sid}/partners +535..618",
+      "GET /cc/v1/contents +536..629",
+      "GET /sc/v1/sellers/{sid}/partners +536..617",
+      "GET /cc/v1/contents +536..708",
+      "GET /sc/v1/sellers/{sid}/partners +536..618",
+      "GET /cc/v1/contents +536..814",
+      "GET /sc/v1/sellers/{sid}/partners +537..618"
+     ],
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "setData": {
+     "count": 88,
+     "bytes": 117437,
+     "max": 51811,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 564,
+     "counts": [
+      88,
+      88
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 1,
+      "count": 6,
+      "bytes": 494,
+      "max": 100,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 56
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 53,
+     "noThumb": 53,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "fb-dev.oss-cn-shanghai.aliyuncs.com",
+      "rescdn.qqmail.com",
+      "fdev.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+      "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+      "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+     ]
+    }
+   },
+   {
+    "id": "tab-space",
+    "url": "/pages/page-tabBar/index?key=space",
+    "kind": "tab",
+    "idleMs": 1504,
+    "perf": {
+     "route": 189,
+     "firstRender": 160,
+     "firstPaint": 99,
+     "fcp": 199,
+     "lcp": 251,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 1,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/spaces"
+     ],
+     "firstAt": 189,
+     "netDoneAt": 186,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/spaces +189..240"
+     ],
+     "counts": [
+      1,
+      1
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 27824,
+     "max": 19836,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 187,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 16,
+     "noThumb": 16,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+      "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+      "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+     ]
+    }
+   },
+   {
+    "id": "tab-customer",
+    "url": "/pages/page-tabBar/index?key=customer",
+    "kind": "tab",
+    "idleMs": 1504,
+    "perf": {
+     "route": 183,
+     "firstRender": 154,
+     "firstPaint": 105,
+     "fcp": 189,
+     "lcp": 205,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 1,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/sc/v1/sellers"
+     ],
+     "firstAt": 172,
+     "netDoneAt": 1175,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers +172..1335"
+     ],
+     "counts": [
+      1,
+      1
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 212815,
+     "max": 190500,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 1179,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 549364,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 403445,
+      "max": 403218,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 1026
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 549364,
+      "max": 549137,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 860
+     }
+    },
+    "images": {
+     "total": 19,
+     "noThumb": 19,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "rescdn.qqmail.com",
+      "fb-dev.oss-cn-shanghai.aliyuncs.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+      "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+      "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+     ]
+    }
+   },
+   {
+    "id": "tab-data",
+    "url": "/pages/page-tabBar/index?key=data",
+    "kind": "tab",
+    "idleMs": 1502,
+    "perf": {
+     "route": 305,
+     "firstRender": 276,
+     "firstPaint": 167,
+     "fcp": 309,
+     "lcp": 487,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 11,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/seller",
+      "/common_seller_stat/statistics"
+     ],
+     "firstAt": 195,
+     "netDoneAt": 625,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid} +195..341",
+      "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +195..324",
+      "POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics +196..280",
+      "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics +196..255",
+      "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics +196..280",
+      "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics +196..293",
+      "POST /sc/v1/sellers/{sid}/vinci_connect_operate_data/statistics +197..295",
+      "GET /sc/v1/sellers/{sid}/tags +197..323",
+      "GET /sc/v1/sellers/{sid}/shops +197..270",
+      "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +342..625",
+      "POST /sc/v1/sellers/{sid}/h5visit_num/statistics +342..392"
+     ],
+     "counts": [
+      11,
+      11
+     ]
+    },
+    "setData": {
+     "count": 34,
+     "bytes": 28247,
+     "max": 19836,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 908,
+     "counts": [
+      34,
+      34
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 19,
+     "noThumb": 19,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+      "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+      "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+     ]
+    }
+   },
+   {
+    "id": "tab-manager",
+    "url": "/pages/page-tabBar/index?key=manager",
+    "kind": "tab",
+    "idleMs": 1504,
+    "perf": {
+     "route": 183,
+     "firstRender": 153,
+     "firstPaint": 93,
+     "fcp": 193,
+     "lcp": 225,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 0,
+     "dup": 0,
+     "dupList": [],
+     "depth": 0,
+     "chain": [],
+     "firstAt": null,
+     "netDoneAt": null,
+     "blocked": 0,
+     "urls": [],
+     "counts": [
+      0,
+      0
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 23586,
+     "max": 19836,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 147,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 15,
+     "noThumb": 15,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+      "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+      "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+     ]
+    }
+   },
+   {
+    "id": "home-customer",
+    "url": "/subpages/customer/index/index",
+    "kind": "home",
+    "idleMs": 1506,
+    "perf": {
+     "route": 167,
+     "firstRender": 137,
+     "firstPaint": 95,
+     "fcp": 179,
+     "lcp": 179,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 5,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/seller"
+     ],
+     "firstAt": 251,
+     "netDoneAt": 232,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid} +251..351",
+      "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +251..517",
+      "POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics +251..316",
+      "GET /sc/v1/sellers/{sid}/contents +251..344",
+      "GET /sc/v1/sellers/{sid}/footprints +252..291"
+     ],
+     "counts": [
+      5,
+      5
+     ]
+    },
+    "setData": {
+     "count": 16,
+     "bytes": 11223,
+     "max": 7888,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 232,
+     "counts": [
+      16,
+      16
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 13,
+     "noThumb": 13,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+      "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3a8baa2e794b4fa4b47817810c63befd.png"
+     ]
+    }
+   },
+   {
+    "id": "home-shop",
+    "url": "/subpages/shop/index",
+    "kind": "home",
+    "idleMs": 1504,
+    "perf": {
+     "route": 152,
+     "firstRender": 123,
+     "firstPaint": 115,
+     "fcp": 167,
+     "lcp": 283,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 8,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/vinci_seller_shop_count_stat/statistics"
+     ],
+     "firstAt": 224,
+     "netDoneAt": 175,
+     "blocked": 0,
+     "urls": [
+      "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics +224..336",
+      "GET /sc/v1/sellers/{sid}/footprints +224..332",
+      "POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics +225..335",
+      "GET /sc/v1/sellers/{sid}/footprints +225..333",
+      "GET /sc/v1/sellers/{sid}/shops +225..334",
+      "GET /sc/v1/sellers/{sid}/shops +225..334",
+      "GET /sc/v1/sellers/{sid}/staffs +225..334",
+      "GET /sc/v1/sellers/{sid}/catalogs +225..334"
+     ],
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "setData": {
+     "count": 24,
+     "bytes": 12120,
+     "max": 6217,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 247,
+     "counts": [
+      24,
+      24
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 16,
+     "noThumb": 16,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png",
+      "https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png",
+      "https://fbbc.cdn.bcebos.com/20250408/1ee6ed4dce9c478685c68bec6b9223ae.png"
+     ]
+    }
+   },
+   {
+    "id": "home-task",
+    "url": "/subpages/task/index/index",
+    "kind": "home",
+    "idleMs": 1503,
+    "perf": {
+     "route": 149,
+     "firstRender": 118,
+     "firstPaint": 99,
+     "fcp": 167,
+     "lcp": 315,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 8,
+     "dup": 2,
+     "dupList": [
+      "GET /mc/v2/tasks ×2",
+      "GET /mc/v2/tasks ×2"
+     ],
+     "depth": 2,
+     "chain": [
+      "/mc/v2/tasks",
+      "/contents"
+     ],
+     "firstAt": 299,
+     "netDoneAt": 389,
+     "blocked": 0,
+     "urls": [
+      "GET /mc/v2/tasks +299..442",
+      "GET /mc/v2/tasks +299..442",
+      "GET /mc/v2/tasks +299..546",
+      "GET /mc/v2/tasks +299..611",
+      "GET /mc/v2/tasks +300..470",
+      "GET /mc/v2/tasks +300..442",
+      "GET /sc/v1/sellers/{sid}/contents +613..648",
+      "GET /sc/v1/sellers/{sid}/footprints +613..644"
+     ],
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "setData": {
+     "count": 22,
+     "bytes": 18714,
+     "max": 12287,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 390,
+     "counts": [
+      22,
+      22
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 12,
+     "noThumb": 12,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png"
+     ]
+    }
+   },
+   {
+    "id": "home-ip",
+    "url": "/subpages/ip/index",
+    "kind": "home",
+    "idleMs": 1503,
+    "perf": {
+     "route": 163,
+     "firstRender": 132,
+     "firstPaint": 92,
+     "fcp": 172,
+     "lcp": 441,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 7,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/places"
+     ],
+     "firstAt": 252,
+     "netDoneAt": 513,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/places +252..542",
+      "GET /sc/v1/sellers/{sid}/places +252..504",
+      "GET /sc/v1/sellers/{sid}/footprints +253..309",
+      "GET /sc/v1/sellers/{sid}/footprints +253..301",
+      "GET /sc/v1/sellers/{sid}/preh5config/get +253..351",
+      "GET /sc/v1/sellers/{sid} +253..381",
+      "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics +253..319"
+     ],
+     "counts": [
+      7,
+      7
+     ]
+    },
+    "setData": {
+     "count": 24,
+     "bytes": 12832,
+     "max": 7339,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 521,
+     "counts": [
+      24,
+      24
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 14,
+     "noThumb": 14,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240222/cc69bbf246474167b70dafd70ebe219e.png",
+      "https://fbbc.cdn.bcebos.com/20240222/d6af4283064f4759a43a315496501191.png",
+      "https://fbbc.cdn.bcebos.com/20240222/16b4760d072f4413bc684069123f9ca0.png"
+     ]
+    }
+   },
+   {
+    "id": "home-equipment",
+    "url": "/subpages/equipment/index",
+    "kind": "home",
+    "idleMs": 1503,
+    "perf": {
+     "route": 131,
+     "firstRender": 101,
+     "firstPaint": 89,
+     "fcp": 141,
+     "lcp": 141,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/cc/v1/device"
+     ],
+     "firstAt": 246,
+     "netDoneAt": 118,
+     "blocked": 0,
+     "urls": [
+      "GET /cc/v1/device +246..390",
+      "GET /sc/v1/sellers/{sid}/contents +246..385",
+      "GET /sc/v1/sellers/{sid}/footprints +246..338"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 8115,
+     "max": 5205,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 118,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 7,
+     "noThumb": 7,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E7%B1%BB%E5%9E%8B.png"
+     ]
+    }
+   },
+   {
+    "id": "home-product",
+    "url": "/subpages/product/index",
+    "kind": "home",
+    "idleMs": 1506,
+    "perf": {
+     "route": 172,
+     "firstRender": 141,
+     "firstPaint": 98,
+     "fcp": 182,
+     "lcp": 182,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 4,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/sc/v1/products"
+     ],
+     "firstAt": 230,
+     "netDoneAt": 145,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/products +230..293",
+      "GET /sc/v1/sellers/{sid}/products +230..390",
+      "GET /sc/v1/sellers/{sid}/contents +230..268",
+      "GET /sc/v1/sellers/{sid}/footprints +230..305"
+     ],
+     "counts": [
+      4,
+      4
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 9215,
+     "max": 6278,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 146,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 6,
+     "noThumb": 6,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png"
+     ]
+    }
+   },
+   {
+    "id": "home-content",
+    "url": "/subpages/content/index",
+    "kind": "home",
+    "idleMs": 1505,
+    "perf": {
+     "route": 161,
+     "firstRender": 131,
+     "firstPaint": 108,
+     "fcp": 172,
+     "lcp": 172,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 5,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/cc/v1/spaces"
+     ],
+     "firstAt": 260,
+     "netDoneAt": 161,
+     "blocked": 0,
+     "urls": [
+      "GET /cc/v1/spaces +260..286",
+      "GET /sc/v1/sellers/{sid}/contents +261..336",
+      "GET /sc/v1/sellers/{sid}/catalogs +261..335",
+      "GET /sc/v1/sellers/{sid}/contents +261..301",
+      "GET /sc/v1/sellers/{sid}/footprints +261..323"
+     ],
+     "counts": [
+      5,
+      5
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 13372,
+     "max": 10123,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 161,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 21,
+     "noThumb": 21,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png"
+     ]
+    }
+   },
+   {
+    "id": "home-stream",
+    "url": "/subpages/stream/index",
+    "kind": "home",
+    "idleMs": 1503,
+    "perf": {
+     "route": 163,
+     "firstRender": 135,
+     "firstPaint": 88,
+     "fcp": 168,
+     "lcp": 168,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 10,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/catalogs",
+      "/contents"
+     ],
+     "firstAt": 234,
+     "netDoneAt": 353,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +234..299",
+      "GET /sc/v1/sellers/{sid}/spaces +234..274",
+      "GET /sc/v1/sellers/{sid}/footprints +234..302",
+      "GET /sc/v1/sellers/{sid}/footprints +234..275",
+      "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +235..540",
+      "GET /sc/v1/sellers +235..356",
+      "GET /sc/v1/sellers +235..507",
+      "GET /sc/v1/sellers/{sid}/contents +300..341",
+      "GET /sc/v1/sellers/{sid}/contents +301..341",
+      "GET /sc/v1/sellers/{sid}/contents +301..341"
+     ],
+     "counts": [
+      10,
+      6
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 12597,
+     "max": 7743,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 407,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 11,
+     "noThumb": 11,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E8%8C%83%E5%9B%B4%E8%A7%84%E5%88%99.png"
+     ]
+    }
+   },
+   {
+    "id": "home-poi",
+    "url": "/subpages/poi/index",
+    "kind": "home",
+    "idleMs": 1505,
+    "perf": {
+     "route": 154,
+     "firstRender": 123,
+     "firstPaint": 101,
+     "fcp": 169,
+     "lcp": 169,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 8,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/pois",
+      "/footprints"
+     ],
+     "firstAt": 712,
+     "netDoneAt": 217,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/pois +712..790",
+      "GET /sc/v1/sellers/{sid}/pois +712..809",
+      "GET /sc/v1/sellers/{sid}/pois +713..790",
+      "GET /sc/v1/sellers/{sid}/pobs +713..789",
+      "GET /sc/v1/sellers/{sid}/pobs +713..799",
+      "GET /sc/v1/sellers/{sid}/pobs +713..789",
+      "GET /sc/v1/sellers/{sid}/footprints +810..841",
+      "GET /sc/v1/sellers/{sid}/footprints +811..848"
+     ],
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 10038,
+     "max": 6033,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 218,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 5,
+     "noThumb": 5,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png"
+     ]
+    }
+   },
+   {
+    "id": "home-coupons",
+    "url": "/pages/subpackage/coupons/index",
+    "kind": "home",
+    "idleMs": 1506,
+    "perf": {
+     "route": 161,
+     "firstRender": 131,
+     "firstPaint": 111,
+     "fcp": 159,
+     "lcp": 159,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 4,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/coupon-molds"
+     ],
+     "firstAt": 214,
+     "netDoneAt": 140,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/coupon-molds +214..302",
+      "GET /sc/v1/sellers/{sid}/coupon-molds +214..298",
+      "GET /sc/v1/sellers/{sid}/coupon-molds +214..303",
+      "GET /sc/v1/sellers/{sid}/footprints +214..272"
+     ],
+     "counts": [
+      4,
+      4
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 7756,
+     "max": 5559,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 141,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 9,
+     "noThumb": 9,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20250609/7c12efb2548d4e37985074fc486ca4b7.png",
+      "https://fbbc.cdn.bcebos.com/20250609/a5249a25c1424724ac13e5bc29d24cb6.png",
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+     ]
+    }
+   },
+   {
+    "id": "home-trade",
+    "url": "/pages/subpackage/transaction/index",
+    "kind": "home",
+    "idleMs": 1507,
+    "perf": {
+     "route": 156,
+     "firstRender": 127,
+     "firstPaint": 97,
+     "fcp": 161,
+     "lcp": 161,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/tc/v1/orders"
+     ],
+     "firstAt": 218,
+     "netDoneAt": 167,
+     "blocked": 0,
+     "urls": [
+      "GET /tc/v1/orders +218..384",
+      "GET /tc/v1/orders +218..377",
+      "GET /sc/v1/sellers/{sid}/footprints +218..291"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 7146,
+     "max": 4991,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 168,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 7,
+     "noThumb": 7,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+      "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+     ]
+    }
+   },
+   {
+    "id": "home-activity",
+    "url": "/subpages/activitys/index",
+    "kind": "home",
+    "idleMs": 1505,
+    "perf": {
+     "route": 156,
+     "firstRender": 127,
+     "firstPaint": 95,
+     "fcp": 163,
+     "lcp": 163,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/mc/v1/activities"
+     ],
+     "firstAt": 210,
+     "netDoneAt": 149,
+     "blocked": 0,
+     "urls": [
+      "GET /mc/v1/activities +210..336",
+      "GET /mc/v1/activities +211..336",
+      "GET /sc/v1/sellers/{sid}/footprints +211..244"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 9462,
+     "max": 7301,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 149,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 5,
+     "noThumb": 5,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png"
+     ]
+    }
+   },
+   {
+    "id": "home-tag",
+    "url": "/pages/subpackage/tag/index",
+    "kind": "home",
+    "idleMs": 1506,
+    "perf": {
+     "route": 146,
+     "firstRender": 114,
+     "firstPaint": 97,
+     "fcp": 145,
+     "lcp": 145,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 1,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/tags"
+     ],
+     "firstAt": 320,
+     "netDoneAt": 122,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/tags +320..386"
+     ],
+     "counts": [
+      1,
+      1
+     ]
+    },
+    "setData": {
+     "count": 4,
+     "bytes": 4778,
+     "max": 4568,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 123,
+     "counts": [
+      4,
+      4
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 5,
+     "noThumb": 5,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+      "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+     ]
+    }
+   },
+   {
+    "id": "home-management",
+    "url": "/subpages/management/index",
+    "kind": "home",
+    "idleMs": 1504,
+    "perf": {
+     "route": 116,
+     "firstRender": 87,
+     "firstPaint": 83,
+     "fcp": 131,
+     "lcp": 131,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 0,
+     "dup": 0,
+     "dupList": [],
+     "depth": 0,
+     "chain": [],
+     "firstAt": null,
+     "netDoneAt": null,
+     "blocked": 0,
+     "urls": [],
+     "counts": [
+      0,
+      0
+     ]
+    },
+    "setData": {
+     "count": 4,
+     "bytes": 4121,
+     "max": 3836,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 69,
+     "counts": [
+      4,
+      4
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 12,
+     "noThumb": 12,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20241223/bf6a3fdc7dee4ffbbe2c0fda7e772713.png",
+      "https://fbbc.cdn.bcebos.com/20241223/ba225f51da3640eb94fd6c2be0d9e81f.png",
+      "https://fbbc.cdn.bcebos.com/20241223/4cc2a09ac90940308c5a43cc93505c06.png"
+     ]
+    }
+   },
+   {
+    "id": "list-customer",
+    "url": "/subpages/customer/customer-list/index",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 159,
+     "firstRender": 130,
+     "firstPaint": 106,
+     "fcp": 158,
+     "lcp": 274,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/contents"
+     ],
+     "firstAt": 218,
+     "netDoneAt": 178,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/contents +218..250",
+      "GET /sc/v1/sellers/{sid}/members +219..2372"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 16,
+     "bytes": 47681,
+     "max": 32545,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 180,
+     "counts": [
+      16,
+      16
+     ]
+    },
+    "bottom": {
+     "count": 6,
+     "bytes": 95489,
+     "first": {
+      "req": 1,
+      "count": 6,
+      "bytes": 63706,
+      "max": 63314,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 145
+     },
+     "second": {
+      "req": 1,
+      "count": 6,
+      "bytes": 95489,
+      "max": 95097,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 132
+     }
+    },
+    "images": {
+     "total": 8,
+     "noThumb": 8,
+     "hosts": [
+      "feibingassets.oss-cn-beijing.aliyuncs.com",
+      "feibingassets.cdn.bcebos.com",
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+      "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+      "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"
+     ]
+    }
+   },
+   {
+    "id": "list-clientele",
+    "url": "/subpages/customer/clientele/index",
+    "kind": "list",
+    "idleMs": 1506,
+    "perf": {
+     "route": 151,
+     "firstRender": 123,
+     "firstPaint": 101,
+     "fcp": 153,
+     "lcp": 201,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/catalogs"
+     ],
+     "firstAt": 218,
+     "netDoneAt": 146,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +218..263",
+      "GET /sc/v2/sellers/{sid}/activities +218..447"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 61127,
+     "max": 53097,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 150,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 198443,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 131435,
+      "max": 131208,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 93
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 198443,
+      "max": 198216,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 99
+     }
+    },
+    "images": {
+     "total": 9,
+     "noThumb": 9,
+     "hosts": [
+      "feibingassets.oss-cn-beijing.aliyuncs.com",
+      "feibingassets.cdn.bcebos.com",
+      "fbbc.cdn.bcebos.com",
+      "rescdn.qqmail.com"
+     ],
+     "sample": [
+      "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+      "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+      "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"
+     ]
+    }
+   },
+   {
+    "id": "list-shop",
+    "url": "/subpages/shop/shop-list/index",
+    "kind": "list",
+    "idleMs": 1506,
+    "perf": {
+     "route": 153,
+     "firstRender": 122,
+     "firstPaint": 111,
+     "fcp": 159,
+     "lcp": 227,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/contents",
+      "/shops/count"
+     ],
+     "firstAt": 205,
+     "netDoneAt": 167,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/contents +205..244",
+      "GET /sc/v1/sellers/{sid}/shops/count +245..274",
+      "GET /sc/v1/sellers/{sid}/shops +245..310"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 16,
+     "bytes": 39755,
+     "max": 27873,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 169,
+     "counts": [
+      16,
+      16
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 87142,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 60789,
+      "max": 60558,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 108
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 87142,
+      "max": 86911,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 100
+     }
+    },
+    "images": {
+     "total": 15,
+     "noThumb": 15,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "rescdn.qqmail.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png"
+     ]
+    }
+   },
+   {
+    "id": "list-task",
+    "url": "/subpages/task/task-list/index",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 154,
+     "firstRender": 125,
+     "firstPaint": 99,
+     "fcp": 163,
+     "lcp": 247,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/catalogs"
+     ],
+     "firstAt": 252,
+     "netDoneAt": 166,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +252..291",
+      "GET /sc/v1/sellers/{sid}/contents +253..288",
+      "GET /mc/v2/tasks +253..400"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 49470,
+     "max": 42533,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 168,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 161294,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 97198,
+      "max": 96971,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 118
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 161294,
+      "max": 161067,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 144
+     }
+    },
+    "images": {
+     "total": 4,
+     "noThumb": 4,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "web-scrm-test.feibing.tech"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+      "https://fbbc.cdn.bcebos.com/20261021/40639beb7e824332b8446bf2bde3b476.jpg"
+     ]
+    }
+   },
+   {
+    "id": "list-plan",
+    "url": "/subpages/task/plan-list/index",
+    "kind": "list",
+    "idleMs": 1506,
+    "perf": {
+     "route": 152,
+     "firstRender": 122,
+     "firstPaint": 105,
+     "fcp": 157,
+     "lcp": 221,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/catalogs",
+      "/mc/v1/plans"
+     ],
+     "firstAt": 243,
+     "netDoneAt": 155,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +243..285",
+      "GET /sc/v1/sellers/{sid}/contents +243..281",
+      "GET /mc/v1/plans +286..330"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 21546,
+     "max": 14443,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 157,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 45643,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 30923,
+      "max": 30696,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 79
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 45643,
+      "max": 45416,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 56
+     }
+    },
+    "images": {
+     "total": 6,
+     "noThumb": 6,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "rescdn.qqmail.com",
+      "web-scrm-test.feibing.tech"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+      "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg"
+     ]
+    }
+   },
+   {
+    "id": "list-equipment",
+    "url": "/subpages/equipment/equipment-list/index",
+    "kind": "list",
+    "idleMs": 1507,
+    "perf": {
+     "route": 166,
+     "firstRender": 128,
+     "firstPaint": 104,
+     "fcp": 152,
+     "lcp": 236,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/catalogs"
+     ],
+     "firstAt": 202,
+     "netDoneAt": 172,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +202..279",
+      "GET /sc/v1/sellers/{sid}/contents +202..265",
+      "GET /cc/v1/device +202..235"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 16,
+     "bytes": 273888,
+     "max": 133395,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 178,
+     "counts": [
+      16,
+      16
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 19,
+     "noThumb": 18,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "rescdn.qqmail.com",
+      "web-scrm-test.feibing.tech",
+      "fdev.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://fbbc.cdn.bcebos.com/20250613/968fc90cadb3409db07eca9b8a245160.png",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80%E6%A8%A1%E7%89%88.png"
+     ]
+    }
+   },
+   {
+    "id": "list-product",
+    "url": "/subpages/product/product-list-new/index",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 136,
+     "firstRender": 107,
+     "firstPaint": 93,
+     "fcp": 145,
+     "lcp": 277,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/catalogs",
+      "/sc/v1/products"
+     ],
+     "firstAt": 207,
+     "netDoneAt": 164,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +207..277",
+      "GET /sc/v1/sellers/{sid}/contents +207..239",
+      "GET /sc/v1/products +278..333"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 21531,
+     "max": 15486,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 166,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 45439,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 30618,
+      "max": 30391,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 119
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 45439,
+      "max": 45212,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 64
+     }
+    },
+    "images": {
+     "total": 34,
+     "noThumb": 34,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "fdev.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://fbbc.cdn.bcebos.com/20260309/bf9ad3fa652445fdab0b172393d882de.png",
+      "https://fbbc.cdn.bcebos.com/20260116/c1fb54dd48e3440abb4f250457ebf107.jpg"
+     ]
+    }
+   },
+   {
+    "id": "list-material",
+    "url": "/subpages/content/material-list",
+    "kind": "list",
+    "idleMs": 1504,
+    "perf": {
+     "route": 146,
+     "firstRender": 117,
+     "firstPaint": 94,
+     "fcp": 146,
+     "lcp": 246,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/contents",
+      "/contents"
+     ],
+     "firstAt": 224,
+     "netDoneAt": 176,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +224..263",
+      "GET /sc/v1/sellers/{sid}/contents +224..256",
+      "GET /sc/v1/sellers/{sid}/contents +257..332"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 49118,
+     "max": 42994,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 179,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 197177,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 132346,
+      "max": 132115,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 92
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 197177,
+      "max": 196946,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 84
+     }
+    },
+    "images": {
+     "total": 4,
+     "noThumb": 4,
+     "hosts": [
+      "rescdn.qqmail.com",
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+      "https://fbbc.cdn.bcebos.com/20260121/3d032fba93cf44289f5bb357e250e480.png",
+      "https://fbbc.cdn.bcebos.com/20260113/fee0cb9d067a4ef884576b9afde5bb51.jpg"
+     ]
+    }
+   },
+   {
+    "id": "list-stream",
+    "url": "/subpages/stream/stream-list/index",
+    "kind": "list",
+    "idleMs": 1504,
+    "perf": {
+     "route": 151,
+     "firstRender": 122,
+     "firstPaint": 110,
+     "fcp": 158,
+     "lcp": 242,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/catalogs"
+     ],
+     "firstAt": 203,
+     "netDoneAt": 190,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +203..244",
+      "GET /sc/v1/sellers/{sid}/spaces +203..238"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 8871,
+     "max": 4611,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 190,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 4,
+     "noThumb": 4,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://fbbc.cdn.bcebos.com/20251224/a8be7370605f4d6c8e7fb306e2a125f5.jpg",
+      "https://fbbc.cdn.bcebos.com/20250528/a404967e170e4e03aa2cca8e5286e37b.jpeg"
+     ]
+    }
+   },
+   {
+    "id": "list-coupon",
+    "url": "/pages/subpackage/coupons/coupon-list/index",
+    "kind": "list",
+    "idleMs": 1504,
+    "perf": {
+     "route": 141,
+     "firstRender": 112,
+     "firstPaint": 98,
+     "fcp": 150,
+     "lcp": 182,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 1,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/coupon-molds"
+     ],
+     "firstAt": 222,
+     "netDoneAt": 137,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/coupon-molds +222..287"
+     ],
+     "counts": [
+      1,
+      1
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 9575,
+     "max": 5688,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 138,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 16657,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 11095,
+      "max": 10868,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 70
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 16657,
+      "max": 16430,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 75
+     }
+    },
+    "images": {
+     "total": 1,
+     "noThumb": 1,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png"
+     ]
+    }
+   },
+   {
+    "id": "list-activity",
+    "url": "/subpages/activitys/activitys-list-two/index",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 130,
+     "firstRender": 101,
+     "firstPaint": 94,
+     "fcp": 126,
+     "lcp": 226,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/catalogs"
+     ],
+     "firstAt": 187,
+     "netDoneAt": 160,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +187..229",
+      "GET /mc/v1/activities +188..314"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 13293,
+     "max": 7256,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 161,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 21665,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 14557,
+      "max": 14330,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 101
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 21665,
+      "max": 21438,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 105
+     }
+    },
+    "images": {
+     "total": 5,
+     "noThumb": 5,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "web-scrm-test.feibing.tech",
+      "fbwebassets.su.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+      "https://fbwebassets.su.bcebos.com/xcx-static/images/default_banner.jpeg"
+     ]
+    }
+   },
+   {
+    "id": "list-trade",
+    "url": "/pages/subpackage/transaction/new-list/index",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 139,
+     "firstRender": 109,
+     "firstPaint": 105,
+     "fcp": 137,
+     "lcp": 305,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 1,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/tc/v1/orders"
+     ],
+     "firstAt": 178,
+     "netDoneAt": 234,
+     "blocked": 0,
+     "urls": [
+      "GET /tc/v1/orders +178..244"
+     ],
+     "counts": [
+      1,
+      1
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 5713,
+     "max": 3171,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 235,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": {
+     "count": 4,
+     "bytes": 10741,
+     "first": {
+      "req": 1,
+      "count": 4,
+      "bytes": 6886,
+      "max": 6659,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 106
+     },
+     "second": {
+      "req": 1,
+      "count": 4,
+      "bytes": 10741,
+      "max": 10514,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 76
+     }
+    },
+    "images": {
+     "total": 4,
+     "noThumb": 4,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20241203/2b136c0303d54a66ad395214ce50d75f.png",
+      "https://fbbc.cdn.bcebos.com/20260116/c1fb54dd48e3440abb4f250457ebf107.jpg",
+      "https://fbbc.cdn.bcebos.com/20240918/5edd14405f424534a904fc2b0794e0af.jpg"
+     ]
+    }
+   },
+   {
+    "id": "list-tag",
+    "url": "/pages/subpackage/tag/tag-list/index",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 134,
+     "firstRender": 105,
+     "firstPaint": 96,
+     "fcp": 132,
+     "lcp": 132,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 10,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/catalogs",
+      "/tags"
+     ],
+     "firstAt": 214,
+     "netDoneAt": 201,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +214..255",
+      "GET /sc/v1/sellers/{sid}/tags +256..344",
+      "GET /sc/v1/sellers/{sid}/tags +256..345",
+      "GET /sc/v1/sellers/{sid}/tags +257..344",
+      "GET /sc/v1/sellers/{sid}/tags +257..342",
+      "GET /sc/v1/sellers/{sid}/tags +257..343",
+      "GET /sc/v1/sellers/{sid}/tags +257..340",
+      "GET /sc/v1/sellers/{sid}/tags +257..345",
+      "GET /sc/v1/sellers/{sid}/tags +257..344",
+      "GET /sc/v1/sellers/{sid}/tags +258..344"
+     ],
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "setData": {
+     "count": 8,
+     "bytes": 4930,
+     "max": 2659,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 202,
+     "counts": [
+      8,
+      8
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 0,
+     "noThumb": 0,
+     "hosts": [],
+     "sample": []
+    }
+   },
+   {
+    "id": "list-poi",
+    "url": "/subpages/poi/list?kind=poi",
+    "kind": "list",
+    "idleMs": 1505,
+    "perf": {
+     "route": 143,
+     "firstRender": 114,
+     "firstPaint": 104,
+     "fcp": 152,
+     "lcp": 204,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/contents",
+      "/catalogs"
+     ],
+     "firstAt": 239,
+     "netDoneAt": 126,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/contents +239..277",
+      "GET /sc/v1/sellers/{sid}/catalogs +278..314",
+      "GET /sc/v1/sellers/{sid}/pois +278..312"
+     ],
+     "counts": [
+      3,
+      2
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 15654,
+     "max": 6156,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 128,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": {
+     "count": 0,
+     "bytes": 0,
+     "first": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     },
+     "second": {
+      "req": 0,
+      "count": 0,
+      "bytes": 0,
+      "max": 0,
+      "lastAt": null
+     }
+    },
+    "images": {
+     "total": 5,
+     "noThumb": 5,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://fbbc.cdn.bcebos.com/20260106/24536959091647a89d7fbcb252b3ed3e.jpg",
+      "https://fbbc.cdn.bcebos.com/20250425/dab2793ca51f4e69bd7c291a2b26f78e.png"
+     ]
+    }
+   },
+   {
+    "id": "list-ip",
+    "url": "/subpages/ip/ip-all-list/index?code=preQrCode",
+    "kind": "list",
+    "idleMs": 1506,
+    "perf": {
+     "route": 635,
+     "firstRender": 605,
+     "firstPaint": 580,
+     "fcp": 644,
+     "lcp": 728,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/catalogs"
+     ],
+     "firstAt": 729,
+     "netDoneAt": 647,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/catalogs +729..773",
+      "GET /sc/v1/sellers/{sid}/places +729..1008"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 71878,
+     "max": 61164,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 651,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": {
+     "count": 6,
+     "bytes": 178687,
+     "first": {
+      "req": 1,
+      "count": 6,
+      "bytes": 118922,
+      "max": 113653,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 887
+     },
+     "second": {
+      "req": 1,
+      "count": 6,
+      "bytes": 178687,
+      "max": 170907,
+      "maxKeys": "",
+      "maxWho": "vdSyncBatch",
+      "lastAt": 187
+     }
+    },
+    "images": {
+     "total": 34,
+     "noThumb": 34,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "fbac.cdn.bcebos.com",
+      "fdev.cdn.bcebos.com",
+      "rescdn.qqmail.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+      "https://fbac.cdn.bcebos.com/20261202/8f675da01c7f485587ea561ce94cc73b.jpg",
+      "https://fbac.cdn.bcebos.com/20261202/71a3247654114b6c8c143fa778735ddd.jpg"
+     ]
+    }
+   },
+   {
+    "id": "detail-shop",
+    "url": "/subpages/shop/shop-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1506,
+    "perf": {
+     "route": 151,
+     "firstRender": 119,
+     "firstPaint": 92,
+     "fcp": 160,
+     "lcp": 192,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/shops/6b10d9e66f0c69041b4775d2",
+      "/rpt_daily_shop_data_stat/statistics"
+     ],
+     "firstAt": 181,
+     "netDoneAt": 226,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/shops/6b10d9e66f0c69041b4775d2 +181..217",
+      "POST /sc/v1/sellers/{sid}/rpt_daily_shop_data_stat/statistics +220..339",
+      "GET /sc/v1/sellers/{sid}/footprints +221..263"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 13965,
+     "max": 8020,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 227,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 22,
+     "noThumb": 22,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "rescdn.qqmail.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png",
+      "https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png",
+      "https://fbbc.cdn.bcebos.com/20250408/e562859410a24b6c8dd45f1cc81db039.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-user",
+    "url": "/subpages/customer/user-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1505,
+    "perf": {
+     "route": 158,
+     "firstRender": 129,
+     "firstPaint": 105,
+     "fcp": 153,
+     "lcp": 185,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 7,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/members/6b17e50d117c066750d498e1",
+      "/fb/data"
+     ],
+     "firstAt": 242,
+     "netDoneAt": 216,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/members/6b17e50d117c066750d498e1 +242..289",
+      "POST /sc/v1/sellers/{sid}/fb/data +292..417",
+      "GET /tc/v1/orders +292..327",
+      "GET /sc/v2/sellers/{sid}/activities +292..328",
+      "GET /sc/v1/sellers/{sid}/participants +292..776",
+      "GET /sc/v1/sellers/{sid}/coupons +292..328",
+      "POST /sc/v1/sellers/{sid}/fb/data +292..411"
+     ],
+     "counts": [
+      7,
+      7
+     ]
+    },
+    "setData": {
+     "count": 22,
+     "bytes": 10117,
+     "max": 6308,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 217,
+     "counts": [
+      22,
+      22
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 11,
+     "noThumb": 11,
+     "hosts": [
+      "feibingassets.oss-cn-beijing.aliyuncs.com",
+      "feibingassets.cdn.bcebos.com",
+      "fbbc.cdn.bcebos.com",
+      "rescdn.qqmail.com"
+     ],
+     "sample": [
+      "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+      "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+      "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-task",
+    "url": "/subpages/task/task-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1503,
+    "perf": {
+     "route": 161,
+     "firstRender": 131,
+     "firstPaint": 109,
+     "fcp": 157,
+     "lcp": 277,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 9,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/mc/v2/tasks/6ad875f7117c06fc7f6a0823",
+      "/mc/v2/tasks"
+     ],
+     "firstAt": 252,
+     "netDoneAt": 251,
+     "blocked": 0,
+     "urls": [
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823 +252..292",
+      "GET /mc/v2/tasks +299..493",
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +299..492",
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +299..492",
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +300..492",
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +300..492",
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +300..492",
+      "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +300..494",
+      "GET /sc/v1/sellers/{sid}/footprints +301..350"
+     ],
+     "counts": [
+      9,
+      9
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 18874,
+     "max": 6828,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 252,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 15,
+     "noThumb": 15,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "web-scrm-test.feibing.tech"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240524/1faa220881a64450b44dd7fba50f0a42.png",
+      "https://fbbc.cdn.bcebos.com/20240524/d4244c5fe2ae4a4280e32f1a73ac7614.png",
+      "https://fbbc.cdn.bcebos.com/20240812/10550c2b137547f3be4e2c1aefa2cedf.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-plan",
+    "url": "/subpages/task/plan-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1506,
+    "perf": {
+     "route": 149,
+     "firstRender": 120,
+     "firstPaint": 106,
+     "fcp": 158,
+     "lcp": 206,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 5,
+     "dup": 0,
+     "dupList": [],
+     "depth": 3,
+     "chain": [
+      "/mc/v1/plans/692054aad9176d05e22d9c0d",
+      "/contents",
+      "/mc/v2/tasks"
+     ],
+     "firstAt": 241,
+     "netDoneAt": 304,
+     "blocked": 0,
+     "urls": [
+      "GET /mc/v1/plans/692054aad9176d05e22d9c0d +241..298",
+      "GET /sc/v1/sellers/{sid}/contents +303..340",
+      "GET /sc/v1/sellers/{sid}/footprints +303..338",
+      "GET /mc/v2/tasks +340..491",
+      "GET /mc/v2/tasks +341..438"
+     ],
+     "counts": [
+      5,
+      5
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 54490,
+     "max": 48728,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 305,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 9,
+     "noThumb": 9,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "rescdn.qqmail.com",
+      "web-scrm-test.feibing.tech",
+      "fb-dev.oss-cn-shanghai.aliyuncs.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-connect",
+    "url": "/subpages/connect/connect-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1506,
+    "perf": {
+     "route": 133,
+     "firstRender": 104,
+     "firstPaint": 91,
+     "fcp": 159,
+     "lcp": 159,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/mc/v1/activities/wrV3cNDAAAhj3LGaMw3nFFKE1gwNxtmg",
+      "/partners"
+     ],
+     "firstAt": 228,
+     "netDoneAt": 156,
+     "blocked": 0,
+     "urls": [
+      "GET /mc/v1/activities/wrV3cNDAAAhj3LGaMw3nFFKE1gwNxtmg +228..264",
+      "GET /sc/v1/sellers/{sid}/partners +267..310"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 6211,
+     "max": 2562,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 157,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 1,
+     "noThumb": 1,
+     "hosts": [
+      "fb-dev.oss-cn-shanghai.aliyuncs.com"
+     ],
+     "sample": [
+      "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20220523/337928adaa0f4f1ca1ddb120b5370f2e.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-equipment",
+    "url": "/subpages/equipment/equipment-info/index?id=…",
+    "kind": "detail",
+    "idleMs": 1506,
+    "perf": {
+     "route": 132,
+     "firstRender": 102,
+     "firstPaint": 108,
+     "fcp": 144,
+     "lcp": 192,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/cc/v1/devices/688767d82505643cfb068dd5",
+      "/cc/v1/scannerdevice"
+     ],
+     "firstAt": 214,
+     "netDoneAt": 150,
+     "blocked": 0,
+     "urls": [
+      "GET /cc/v1/devices/688767d82505643cfb068dd5 +214..246",
+      "GET /cc/v1/scannerdevice +248..288"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 12041,
+     "max": 9328,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 151,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 3,
+     "noThumb": 3,
+     "hosts": [
+      "rescdn.qqmail.com",
+      "fbbc.cdn.bcebos.com",
+      "web-scrm-test.feibing.tech"
+     ],
+     "sample": [
+      "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+      "https://fbbc.cdn.bcebos.com/20250722/97f509ae53374f1bb328cfc6be31c5b7.jpg",
+      "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg"
+     ]
+    }
+   },
+   {
+    "id": "detail-product",
+    "url": "/subpages/product/product-info/index?id=…",
+    "kind": "detail",
+    "idleMs": 1505,
+    "perf": {
+     "route": 132,
+     "firstRender": 101,
+     "firstPaint": 102,
+     "fcp": 138,
+     "lcp": 170,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/products/69b9101bc3242c0fee0fd674"
+     ],
+     "firstAt": 189,
+     "netDoneAt": 119,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/products/69b9101bc3242c0fee0fd674 +189..237",
+      "GET /sc/v1/sellers/{sid}/footprints +189..224"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 5053,
+     "max": 3721,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 119,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 2,
+     "noThumb": 2,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-ip",
+    "url": "/subpages/ip/ip-detail/index?id=…&code=preQrCode",
+    "kind": "detail",
+    "idleMs": 1506,
+    "perf": {
+     "route": 144,
+     "firstRender": 114,
+     "firstPaint": 101,
+     "fcp": 153,
+     "lcp": 169,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/places/6b0feb59eea88b0437dc83f9"
+     ],
+     "firstAt": 234,
+     "netDoneAt": 130,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/places/6b0feb59eea88b0437dc83f9 +234..326",
+      "GET /sc/v1/sellers/{sid}/footprints +235..333"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 7738,
+     "max": 5340,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 131,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 21,
+     "noThumb": 21,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com",
+      "fdev.cdn.bcebos.com",
+      "fbac.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+      "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-material",
+    "url": "/subpages/content/material-detail?id=…",
+    "kind": "detail",
+    "idleMs": 1504,
+    "perf": {
+     "route": 127,
+     "firstRender": 96,
+     "firstPaint": 100,
+     "fcp": 136,
+     "lcp": 184,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 1,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/contents/695f9dceb8ec429e9d5f8cfc"
+     ],
+     "firstAt": 207,
+     "netDoneAt": 121,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/contents/695f9dceb8ec429e9d5f8cfc +207..242"
+     ],
+     "counts": [
+      1,
+      1
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 4240,
+     "max": 1875,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 122,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 2,
+     "noThumb": 2,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "feibingassets.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20260108/452901bf24e74db6bd078f0092d2d707.jpg",
+      "https://feibingassets.cdn.bcebos.com/images/connect/%E5%9B%BE%E7%89%87_list_2.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-coupon",
+    "url": "/pages/subpackage/coupons/coupons-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1506,
+    "perf": {
+     "route": 131,
+     "firstRender": 99,
+     "firstPaint": 100,
+     "fcp": 148,
+     "lcp": 148,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/coupon-molds/6aad62f1117c065456596865"
+     ],
+     "firstAt": 194,
+     "netDoneAt": 119,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/coupon-molds/6aad62f1117c065456596865 +194..227",
+      "GET /sc/v1/sellers/{sid}/footprints +194..234"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 5042,
+     "max": 3698,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 119,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 4,
+     "noThumb": 4,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+      "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+     ]
+    }
+   },
+   {
+    "id": "detail-tag",
+    "url": "/pages/subpackage/tag/tag-info/index?id=…",
+    "kind": "detail",
+    "idleMs": 1505,
+    "perf": {
+     "route": 152,
+     "firstRender": 120,
+     "firstPaint": 107,
+     "fcp": 155,
+     "lcp": 171,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/bc/v1/tags/69721c8e4841603788aab975",
+      "/uc/v1/users/68745f03db706d32127e20a9"
+     ],
+     "firstAt": 195,
+     "netDoneAt": 162,
+     "blocked": 0,
+     "urls": [
+      "GET /bc/v1/tags/69721c8e4841603788aab975 +195..235",
+      "GET /uc/v1/users/68745f03db706d32127e20a9 +239..271"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 10,
+     "bytes": 4003,
+     "max": 3026,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 162,
+     "counts": [
+      10,
+      10
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 0,
+     "noThumb": 0,
+     "hosts": [],
+     "sample": []
+    }
+   },
+   {
+    "id": "detail-stream",
+    "url": "/subpages/stream/stream-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1505,
+    "perf": {
+     "route": 143,
+     "firstRender": 113,
+     "firstPaint": 117,
+     "fcp": 153,
+     "lcp": 517,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 3,
+     "dup": 0,
+     "dupList": [],
+     "depth": 2,
+     "chain": [
+      "/spaces/694c9b5ac3242c04b5e6be9e",
+      "/common_seller_stat/statistics"
+     ],
+     "firstAt": 216,
+     "netDoneAt": 414,
+     "blocked": 0,
+     "urls": [
+      "GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e +216..246",
+      "GET /sc/v1/sellers/{sid}/footprints +216..252",
+      "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +256..544"
+     ],
+     "counts": [
+      3,
+      3
+     ]
+    },
+    "setData": {
+     "count": 14,
+     "bytes": 8363,
+     "max": 5737,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 468,
+     "counts": [
+      14,
+      14
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 5,
+     "noThumb": 5,
+     "hosts": [
+      "fbbc.cdn.bcebos.com",
+      "tmp"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+      "https://fbbc.cdn.bcebos.com/20251224/a8be7370605f4d6c8e7fb306e2a125f5.jpg"
+     ]
+    }
+   },
+   {
+    "id": "detail-activity",
+    "url": "/subpages/activitys/activitys-detail/index?id=…",
+    "kind": "detail",
+    "idleMs": 1505,
+    "perf": {
+     "route": 134,
+     "firstRender": 102,
+     "firstPaint": 96,
+     "fcp": 148,
+     "lcp": 164,
+     "loadPackage": [],
+     "evaluateScript": []
+    },
+    "req": {
+     "count": 2,
+     "dup": 0,
+     "dupList": [],
+     "depth": 1,
+     "chain": [
+      "/mc/v1/activities/6ac8665191d74f0414dc97a5/info"
+     ],
+     "firstAt": 206,
+     "netDoneAt": 125,
+     "blocked": 0,
+     "urls": [
+      "GET /mc/v1/activities/6ac8665191d74f0414dc97a5/info +206..246",
+      "GET /sc/v1/sellers/{sid}/footprints +207..251"
+     ],
+     "counts": [
+      2,
+      2
+     ]
+    },
+    "setData": {
+     "count": 12,
+     "bytes": 5104,
+     "max": 3761,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 125,
+     "counts": [
+      12,
+      12
+     ]
+    },
+    "bottom": null,
+    "images": {
+     "total": 2,
+     "noThumb": 2,
+     "hosts": [
+      "fbbc.cdn.bcebos.com"
+     ],
+     "sample": [
+      "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+      "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+     ]
+    }
+   }
+  ],
+  "at": "2026-12-10T15:15:33.908Z",
+  "runs": 2
+ }
+}

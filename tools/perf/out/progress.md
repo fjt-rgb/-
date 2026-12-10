@@ -1,0 +1,142 @@
+# 性能基线与优化 进度
+
+- 2026-12-10 06:57 开始：探查项目结构（verify lib/engine、gen-app-json、paged-list、request）。preloadRule 为空；lazyCodeLoading 已开。
+- 2026-12-10T15:14 [probe] tab-index req 12 深 3 重 3 · setData 90/117539 · 首渲 472 · 空闲 1504 · 触底 0/0
+- 2026-12-10T15:14 [probe] list-shop req 3 深 2 重 0 · setData 16/39755 · 首渲 267 · 空闲 1505 · 触底 4/87142
+- 2026-12-10T15:14 [probe] detail-shop req 4 深 3 重 0 · setData 14/13965 · 首渲 318 · 空闲 1504
+- 07:40 静态测量 measure.mjs 完成（主包 409.9KB 源码 / 估 333.8KB；总 2473KB；28 分包均 <2MB）。
+- 07:40 运行时探针：setData 为不可配置访问器，改包 WeixinJSBridge.publish 记 vdSync/vdSyncBatch；3 页试跑通过。旧项目无 dist、构建需私有 git 凭据 → 不构建，子代理读码完成旧版请求对比。
+- 07:41 开始全量基线 runtime.js baseline（RUNS=2）
+- 2026-12-10T15:15 [baseline] tab-index req 12 深 3 重 3 · setData 88/117437 · 首渲 148 · 空闲 1503 · 触底 0/0
+- 2026-12-10T15:16 [baseline] tab-space req 1 深 1 重 0 · setData 8/27824 · 首渲 160 · 空闲 1504 · 触底 0/0
+- 2026-12-10T15:16 [baseline] tab-customer req 1 深 1 重 0 · setData 10/212815 · 首渲 154 · 空闲 1504 · 触底 4/549364
+- 2026-12-10T15:16 [baseline] tab-data req 11 深 2 重 0 · setData 34/28247 · 首渲 276 · 空闲 1502 · 触底 0/0
+- 2026-12-10T15:16 [baseline] tab-manager req 0 深 0 重 0 · setData 8/23586 · 首渲 153 · 空闲 1504 · 触底 0/0
+- 2026-12-10T15:17 [baseline] home-customer req 5 深 1 重 0 · setData 16/11223 · 首渲 137 · 空闲 1506
+- 2026-12-10T15:17 [baseline] home-shop req 8 深 1 重 0 · setData 24/12120 · 首渲 123 · 空闲 1504
+- 2026-12-10T15:17 [baseline] home-task req 8 深 2 重 2 · setData 22/18714 · 首渲 118 · 空闲 1503
+- 2026-12-10T15:17 [baseline] home-ip req 7 深 1 重 0 · setData 24/12832 · 首渲 132 · 空闲 1503
+- 2026-12-10T15:17 [baseline] home-equipment req 3 深 1 重 0 · setData 10/8115 · 首渲 101 · 空闲 1503
+- 2026-12-10T15:18 [baseline] home-product req 4 深 1 重 0 · setData 10/9215 · 首渲 141 · 空闲 1506
+- 2026-12-10T15:18 [baseline] home-content req 5 深 1 重 0 · setData 10/13372 · 首渲 131 · 空闲 1505
+- 2026-12-10T15:18 [baseline] home-stream req 10 深 2 重 0 · setData 14/12597 · 首渲 135 · 空闲 1503
+- 2026-12-10T15:18 [baseline] home-poi req 8 深 2 重 0 · setData 14/10038 · 首渲 123 · 空闲 1505
+- 2026-12-10T15:18 [baseline] home-coupons req 4 深 1 重 0 · setData 8/7756 · 首渲 131 · 空闲 1506
+- 2026-12-10T15:19 [baseline] home-trade req 3 深 1 重 0 · setData 8/7146 · 首渲 127 · 空闲 1507
+- 2026-12-10T15:19 [baseline] home-activity req 3 深 1 重 0 · setData 8/9462 · 首渲 127 · 空闲 1505
+- 2026-12-10T15:19 [baseline] home-tag req 1 深 1 重 0 · setData 4/4778 · 首渲 114 · 空闲 1506
+- 2026-12-10T15:19 [baseline] home-management req 0 深 0 重 0 · setData 4/4121 · 首渲 87 · 空闲 1504
+- 2026-12-10T15:20 [baseline] list-customer req 2 深 1 重 0 · setData 16/47681 · 首渲 130 · 空闲 1505 · 触底 6/95489
+- 2026-12-10T15:20 [baseline] list-clientele req 2 深 1 重 0 · setData 14/61127 · 首渲 123 · 空闲 1506 · 触底 4/198443
+- 2026-12-10T15:20 [baseline] list-shop req 3 深 2 重 0 · setData 16/39755 · 首渲 122 · 空闲 1506 · 触底 4/87142
+- 2026-12-10T15:20 [baseline] list-task req 3 深 1 重 0 · setData 10/49470 · 首渲 125 · 空闲 1505 · 触底 4/161294
+- 2026-12-10T15:21 [baseline] list-plan req 3 深 2 重 0 · setData 10/21546 · 首渲 122 · 空闲 1506 · 触底 4/45643
+- 2026-12-10T15:21 [baseline] list-equipment req 3 深 1 重 0 · setData 16/273888 · 首渲 128 · 空闲 1507 · 触底 0/0
+- 2026-12-10T15:21 [baseline] list-product req 3 深 2 重 0 · setData 12/21531 · 首渲 107 · 空闲 1505 · 触底 4/45439
+- 2026-12-10T15:21 [baseline] list-material req 3 深 2 重 0 · setData 14/49118 · 首渲 117 · 空闲 1504 · 触底 4/197177
+- 2026-12-10T15:22 [baseline] list-stream req 2 深 1 重 0 · setData 12/8871 · 首渲 122 · 空闲 1504 · 触底 0/0
+- 2026-12-10T15:22 [baseline] list-coupon req 1 深 1 重 0 · setData 10/9575 · 首渲 112 · 空闲 1504 · 触底 4/16657
+- 2026-12-10T15:22 [baseline] list-activity req 2 深 1 重 0 · setData 12/13293 · 首渲 101 · 空闲 1505 · 触底 4/21665
+- 2026-12-10T15:22 [baseline] list-trade req 1 深 1 重 0 · setData 8/5713 · 首渲 109 · 空闲 1505 · 触底 4/10741
+- 2026-12-10T15:23 [baseline] list-tag req 10 深 2 重 0 · setData 8/4930 · 首渲 105 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:23 [baseline] list-poi req 3 深 2 重 0 · setData 14/15654 · 首渲 114 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:23 [baseline] list-ip req 2 深 1 重 0 · setData 14/71878 · 首渲 605 · 空闲 1506 · 触底 6/178687
+- 2026-12-10T15:23 [baseline] detail-shop req 3 深 2 重 0 · setData 14/13965 · 首渲 119 · 空闲 1506
+- 2026-12-10T15:24 [baseline] detail-user req 7 深 2 重 0 · setData 22/10117 · 首渲 129 · 空闲 1505
+- 2026-12-10T15:24 [baseline] detail-task req 9 深 2 重 0 · setData 14/18874 · 首渲 131 · 空闲 1503
+- 2026-12-10T15:24 [baseline] detail-plan req 5 深 3 重 0 · setData 10/54490 · 首渲 120 · 空闲 1506
+- 2026-12-10T15:24 [baseline] detail-connect req 2 深 2 重 0 · setData 12/6211 · 首渲 104 · 空闲 1506
+- 2026-12-10T15:24 [baseline] detail-equipment req 2 深 2 重 0 · setData 12/12041 · 首渲 102 · 空闲 1506
+- 2026-12-10T15:25 [baseline] detail-product req 2 深 1 重 0 · setData 12/5053 · 首渲 101 · 空闲 1505
+- 2026-12-10T15:25 [baseline] detail-ip req 2 深 1 重 0 · setData 14/7738 · 首渲 114 · 空闲 1506
+- 2026-12-10T15:25 [baseline] detail-material req 1 深 1 重 0 · setData 10/4240 · 首渲 96 · 空闲 1504
+- 2026-12-10T15:25 [baseline] detail-coupon req 2 深 1 重 0 · setData 12/5042 · 首渲 99 · 空闲 1506
+- 2026-12-10T15:26 [baseline] detail-tag req 2 深 2 重 0 · setData 10/4003 · 首渲 120 · 空闲 1505
+- 2026-12-10T15:26 [baseline] detail-stream req 3 深 2 重 0 · setData 14/8363 · 首渲 113 · 空闲 1505
+- 2026-12-10T15:26 [baseline] detail-activity req 2 深 1 重 0 · setData 12/5104 · 首渲 102 · 空闲 1505
+- 15:30 基线完成 47 页 → tools/perf/out/baseline.json/.md。要点：tab-customer 加载 208KB/触底 537KB；list-equipment 加载 268KB；列表触底整表重发（clientele 194KB、material 193KB、ip 175KB、task 158KB）；重复请求 tab-index（fb/data×2、contents×3）、home-task（tasks×2×2）；BCE CDN 支持 @w_ 缩放（jpg 324KB→31KB；png 会转 jpg，不用于 png），OSS 支持 x-oss-process。
+- 15:30 开始优化：①paged-list 路径追加 ②seller-list/equipment-list 纯数据字段 ③GET 并发去重 ④任务首页/首页员工卡去重与并行 ⑤登录并行 ⑥列表缩略图
+- 15:55 已改：paged-list 路径追加；seller-list/equipment-list 纯数据 list + 增量；request.js GET 并发去重；home-staff-card 共用统计；任务首页并行；login 微信/企微登录并行；utils/thumb.wxs 列表缩略图（9 个模板）。gen+check OK。开始试测 after。
+- 2026-12-10T15:35 [try] tab-index req 9 深 3 重 0 · setData 84/117254 · 首渲 877 · 空闲 1508 · 触底 0/0
+- 2026-12-10T15:35 [try] tab-customer req 1 深 1 重 0 · setData 10/27938 · 首渲 287 · 空闲 1505 · 触底 4/434
+- 2026-12-10T15:35 [try] home-task req 6 深 1 重 0 · setData 22/18715 · 首渲 384 · 空闲 1507
+- 2026-12-10T15:35 [try] list-clientele req 2 深 1 重 0 · setData 14/61127 · 首渲 323 · 空闲 1506 · 触底 4/68363
+- 2026-12-10T15:35 [try] list-task req 3 深 1 重 0 · setData 10/49470 · 首渲 314 · 空闲 1505 · 触底 4/64991
+- 2026-12-10T15:35 [try] list-equipment req 3 深 1 重 0 · setData 16/140708 · 首渲 290 · 空闲 1506 · 触底 0/0
+- 2026-12-10T15:36 [try] list-material req 3 深 2 重 0 · setData 14/49118 · 首渲 327 · 空闲 1506 · 触底 4/66193
+- 16:10 试测 7 页：tab-index 请求 12→9（重复 3→0）；tab-customer 加载 208→28KB、触底 537KB→(修 observer 'list.**' 后重测)；home-task 请求 8→6、串行 2→1；clientele/task/material 触底 194/158/193→68/65/66KB；equipment 加载 268→141KB（再精简卡片字段）。追加：tab-home 精简 seller/活动卡字段、equipment 卡片精简+缩略图。开始全量 after。
+- 2026-12-10T15:40 [after] tab-index req 9 深 3 重 0 · setData 84/41739 · 首渲 251 · 空闲 1503 · 触底 0/0
+- 2026-12-10T15:40 [after] tab-space req 1 深 1 重 0 · setData 8/27830 · 首渲 151 · 空闲 1506 · 触底 0/0
+- 2026-12-10T15:41 [after] tab-customer req 1 深 1 重 0 · setData 10/27938 · 首渲 154 · 空闲 1507 · 触底 4/6584
+- 2026-12-10T15:41 [after] tab-data req 11 深 2 重 0 · setData 34/28253 · 首渲 154 · 空闲 1504 · 触底 0/0
+- 2026-12-10T15:41 [after] tab-manager req 0 深 0 重 0 · setData 8/23592 · 首渲 151 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:41 [after] home-customer req 5 深 1 重 0 · setData 16/11223 · 首渲 130 · 空闲 1507
+- 2026-12-10T15:42 [after] home-shop req 8 深 1 重 0 · setData 24/12120 · 首渲 130 · 空闲 1506
+- 2026-12-10T15:42 [after] home-task req 6 深 1 重 0 · setData 22/18715 · 首渲 116 · 空闲 1505
+- 2026-12-10T15:42 [after] home-ip req 7 深 1 重 0 · setData 24/12831 · 首渲 112 · 空闲 1506
+- 2026-12-10T15:42 [after] home-equipment req 3 深 1 重 0 · setData 10/8115 · 首渲 112 · 空闲 1504
+- 2026-12-10T15:42 [after] home-product req 4 深 1 重 0 · setData 10/9215 · 首渲 124 · 空闲 1506
+- 2026-12-10T15:43 [after] home-content req 5 深 1 重 0 · setData 10/13372 · 首渲 120 · 空闲 1507
+- 2026-12-10T15:43 [after] home-stream req 10 深 2 重 0 · setData 14/12597 · 首渲 138 · 空闲 1507
+- 2026-12-10T15:43 [after] home-poi req 8 深 2 重 0 · setData 14/10038 · 首渲 120 · 空闲 1505
+- 2026-12-10T15:43 [after] home-coupons req 4 深 1 重 0 · setData 8/7756 · 首渲 129 · 空闲 1505
+- 2026-12-10T15:43 [after] home-trade req 3 深 1 重 0 · setData 8/7146 · 首渲 127 · 空闲 1505
+- 2026-12-10T15:44 [after] home-activity req 3 深 1 重 0 · setData 8/9462 · 首渲 136 · 空闲 1506
+- 2026-12-10T15:44 [after] home-tag req 1 深 1 重 0 · setData 4/4778 · 首渲 123 · 空闲 1506
+- 2026-12-10T15:44 [after] home-management req 0 深 0 重 0 · setData 4/4121 · 首渲 95 · 空闲 1506
+- 2026-12-10T15:44 [after] list-customer req 2 深 1 重 0 · setData 16/47681 · 首渲 144 · 空闲 1505 · 触底 6/33304
+- 2026-12-10T15:45 [after] list-clientele req 2 深 1 重 0 · setData 14/61127 · 首渲 132 · 空闲 1507 · 触底 4/68363
+- 2026-12-10T15:45 [after] list-shop req 3 深 2 重 0 · setData 16/39755 · 首渲 121 · 空闲 1504 · 触底 4/27875
+- 2026-12-10T15:45 [after] list-task req 3 深 1 重 0 · setData 10/49470 · 首渲 120 · 空闲 1505 · 触底 4/64991
+- 2026-12-10T15:45 [after] list-plan req 3 深 2 重 0 · setData 10/21546 · 首渲 113 · 空闲 1505 · 触底 4/15614
+- 2026-12-10T15:46 [after] list-equipment req 3 深 1 重 0 · setData 16/12673 · 首渲 122 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:46 [after] list-product req 3 深 2 重 0 · setData 12/21531 · 首渲 115 · 空闲 1505 · 触底 4/16255
+- 2026-12-10T15:46 [after] list-material req 3 深 2 重 0 · setData 14/49118 · 首渲 98 · 空闲 1504 · 触底 4/66193
+- 2026-12-10T15:46 [after] list-stream req 2 深 1 重 0 · setData 12/8871 · 首渲 103 · 空闲 1506 · 触底 0/0
+- 2026-12-10T15:47 [after] list-coupon req 1 深 1 重 0 · setData 10/9575 · 首渲 102 · 空闲 1506 · 触底 4/6916
+- 2026-12-10T15:47 [after] list-activity req 2 深 1 重 0 · setData 12/13293 · 首渲 125 · 空闲 1507 · 触底 4/7922
+- 2026-12-10T15:47 [after] list-trade req 1 深 1 重 0 · setData 8/5713 · 首渲 218 · 空闲 1505 · 触底 4/4479
+- 2026-12-10T15:48 [after] list-tag req 10 深 2 重 0 · setData 8/4930 · 首渲 226 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:48 [after] list-poi req 3 深 2 重 0 · setData 14/15654 · 首渲 110 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:48 [after] list-ip req 2 深 1 重 0 · setData 14/71878 · 首渲 97 · 空闲 1505 · 触底 6/65436
+- 2026-12-10T15:48 [after] detail-shop req 4 深 3 重 0 · setData 14/13965 · 首渲 121 · 空闲 1504
+- 2026-12-10T15:48 [after] detail-user req 7 深 2 重 0 · setData 22/10117 · 首渲 120 · 空闲 1506
+- 2026-12-10T15:49 [after] detail-task req 9 深 2 重 0 · setData 14/18874 · 首渲 136 · 空闲 1507
+- 2026-12-10T15:49 [after] detail-plan req 5 深 3 重 0 · setData 10/54490 · 首渲 112 · 空闲 1504
+- 2026-12-10T15:49 [after] detail-connect req 2 深 2 重 0 · setData 12/6211 · 首渲 108 · 空闲 1505
+- 2026-12-10T15:49 [after] detail-equipment req 2 深 2 重 0 · setData 12/12041 · 首渲 79 · 空闲 1503
+- 2026-12-10T15:50 [after] detail-product req 2 深 1 重 0 · setData 12/5053 · 首渲 82 · 空闲 1504
+- 2026-12-10T15:50 [after] detail-ip req 2 深 1 重 0 · setData 14/7738 · 首渲 106 · 空闲 1506
+- 2026-12-10T15:50 [after] detail-material req 1 深 1 重 0 · setData 10/4240 · 首渲 95 · 空闲 1504
+- 2026-12-10T15:50 [after] detail-coupon req 2 深 1 重 0 · setData 12/5042 · 首渲 283 · 空闲 1505
+- 2026-12-10T15:50 [after] detail-tag req 2 深 2 重 0 · setData 10/4003 · 首渲 112 · 空闲 1504
+- 2026-12-10T15:51 [after] detail-stream req 3 深 2 重 0 · setData 14/8365 · 首渲 114 · 空闲 1505
+- 2026-12-10T15:51 [after] detail-activity req 2 深 1 重 0 · setData 12/5104 · 首渲 105 · 空闲 1505
+- 2026-12-10T15:54 [recheck] tab-index req 9 深 3 重 0 · setData 88/41934 · 首渲 147 · 空闲 1507 · 触底 0/0
+- 2026-12-10T15:54 [recheck] detail-shop req 3 深 2 重 0 · setData 14/13965 · 首渲 125 · 空闲 1508
+- 2026-12-10T15:55 [img] list-task req 3 深 1 重 0 · setData 10/49470 · 首渲 257 · 空闲 1507 · 触底 4/64991
+- 2026-12-10T15:55 [img] list-plan req 3 深 2 重 0 · setData 10/21546 · 首渲 842 · 空闲 1506 · 触底 4/15614
+- 2026-12-10T15:55 [img] list-equipment req 3 深 1 重 0 · setData 16/12673 · 首渲 229 · 空闲 1505 · 触底 0/0
+- 2026-12-10T15:56 [img] list-product req 3 深 2 重 0 · setData 12/21531 · 首渲 255 · 空闲 1506 · 触底 4/16255
+- 2026-12-10T15:56 [img] list-material req 3 深 2 重 0 · setData 14/49118 · 首渲 267 · 空闲 1504 · 触底 4/66193
+- 2026-12-10T15:56 [img] list-stream req 2 深 1 重 0 · setData 12/8871 · 首渲 266 · 空闲 1506 · 触底 0/0
+- 2026-12-10T15:56 [img] list-activity req 2 深 1 重 0 · setData 12/13293 · 首渲 236 · 空闲 1505 · 触底 4/7922
+- 2026-12-10T15:56 [img] list-trade req 1 深 1 重 0 · setData 8/5713 · 首渲 231 · 空闲 1506 · 触底 4/4479
+- 2026-12-10T15:56 [img] list-poi req 2 深 1 重 0 · setData 14/15654 · 首渲 245 · 空闲 1506 · 触底 0/0
+- 2026-12-10T15:57 [img] list-ip req 2 深 1 重 0 · setData 14/71878 · 首渲 261 · 空闲 1508 · 触底 6/65436
+- 2026-12-10T16:10 登录链 [after] 中位 594ms（572–686，6 次）
+- 2026-12-10T16:11 登录链 [before] 中位 685ms（607–764，6 次）
+- 16:30 全量 after 完成 → after.json/.md、compare.md：请求 179→175；加载期 setData 合计 1368→858KB；触底合计 1570→375KB；重复请求 5→0；任务首页串行 2→1。
+- 16:40 缩略图估算 images.mjs：列表首屏图片 11.7MB→2.1MB（product 6.8MB→1.25MB、ip 2.7MB→0.36MB）；equipment 封面原图即 750 宽、缩放反而变大 → 撤销该页缩略图；BCE 参数加 l_1 防放大。
+- 16:50 登录链 after 中位 594ms（6 次）；before 需回退 login.js 并重启开发者工具（热重编译未生效），重启中（端口不稳）。
+- 2026-12-10T16:21 登录链 [before] 中位 1130ms（1109–1258，6 次）
+- 2026-12-10T16:27 登录链 [after] 中位 635ms（523–722，6 次）
+- 08:28 开始回归（r2–r7 相关场景 + r1 shell/customerTab）
+- 08:32 回归 r2 ^(customer-index|customer-list|clientele|user-detail)$ 完成
+- 08:36 回归 r3 ^(ip-all-list|equip-list|poi-list|shop-list|shop-index)$ 完成
+- 08:43 回归 r4 ^(task-index|task-list|plan-list|plan-detail|stream-list|stream-index)$ 完成
+- 08:48 回归 r5 ^(coupons-list|activitys-list-two|material-list|content-index)$ 完成
+- 08:50 回归 r6 ^(transaction-new-list|product-list-new)$ 完成
+- 08:53 回归 r7 ^(tag-list|business-center|shopall-list)$ 完成
+- 回归完成：r1 shell/customerTab、r2 4 场景、r3 5、r4 6、r5 4、r6 2、r7 3 全部 V4 通过（tools/perf/out/regress.log）。登录链串行 1130ms（HEAD 代码 + 重启）→ 并行 594/635ms。
+- 文档 docs/design/99-appendix/perf.md 写完，nav.json 已加（附录 parity-ledger 之后）。

@@ -931,93 +931,6 @@
   "done": true
  },
  {
-  "page": "tag-list",
-  "title": "标签列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "10 个请求"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 341 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "默认客户标签有组",
-    "ok": true,
-    "evidence": "组 9"
-   },
-   {
-    "name": "16 个页签逐个切换无错误",
-    "ok": true,
-    "evidence": "客户群标签:3 门店标签:4 门店号标签:5 团队标签:2 商品标签:1 任务标签:4 计划标签:2 设备标签:4 内容标签:3 活动标签:4 员工标签:4 卡券标签:2 动态人群标签:2 上下游标签:3 铺位标签:2"
-   },
-   {
-    "name": "搜索「首组名前2字」",
-    "ok": true,
-    "evidence": "结果 1 组 · GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1"
-   },
-   {
-    "name": "搜索无结果 → 空态",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0"
-   },
-   {
-    "name": "清空搜索",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "点标签行 → 标签详情",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-info/index?id=65bd12042a6df6399c841973 目标页 187 字"
-   },
-   {
-    "name": "点组标题 → 编辑标签组",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-group-edit/index?type=CUSTOMER_TAG&catalogId=65bb99972a6df6399c84125c 目标页 24 字"
-   },
-   {
-    "name": "左滑删除标签 → 确认弹窗（取消，不写）",
-    "ok": true,
-    "evidence": "UI modal:删除标签？/删除「诠释2」后，已打上该标签的对象将不再显示该标签"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
-   },
-   {
-    "name": "[记] 编辑返回刷新（saved 事件）",
-    "ok": true,
-    "evidence": "V5：需保存"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-list-tag-list-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-list-search-empty.png"
-  ],
-  "at": "2026-12-10T12:09:08.881Z",
-  "keys": [
-   "pages/subpackage/tag/tag-list/index"
-  ],
-  "done": true
- },
- {
   "page": "tag-group-list",
   "title": "标签管理（带 type 固定类型）",
   "level": "V4",
@@ -1735,88 +1648,6 @@
   "done": true
  },
  {
-  "page": "shopall-list",
-  "title": "企业列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "pages/subpackage/business-center/shopall-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/business-center/shopall-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "pages/subpackage/business-center/shopall-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "pages/subpackage/business-center/shopall-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 592 字；GET /sc/v1/sellers 200 total=230 n=10"
-   },
-   {
-    "name": "平台企业进入（ready）",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "服务商页签有数据",
-    "ok": true,
-    "evidence": "10/230"
-   },
-   {
-    "name": "切「普通商户」懒加载",
-    "ok": true,
-    "evidence": "7346 条 · GET /sc/v1/sellers 200 total=7346 n=20"
-   },
-   {
-    "name": "切「全部门店」懒加载",
-    "ok": true,
-    "evidence": "7576 条 · GET /sc/v1/sellers 200 total=7576 n=20"
-   },
-   {
-    "name": "排序：按门店数（ALL 第 4 项）",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20 · UI sheet:[按添加时间排序 ↓|按客户数排序|按伙伴数排序|按门店数排序|按客户总数排序|按昨日新增排序|按7日新增排序]"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "57 条 · GET /sc/v1/sellers 200 total=57 n=20"
-   },
-   {
-    "name": "当前页签触底",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20"
-   },
-   {
-    "name": "当前页签下拉",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20"
-   },
-   {
-    "name": "点行 → 店铺列表",
-    "ok": true,
-    "evidence": "→ pages/subpackage/business-center/shop-seatlist/index?id=wwa9c5a585540b115b 目标页 923 字"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shopall-list-shopall-list-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shopall-list-tab-all.png"
-  ],
-  "at": "2026-12-10T12:24:33.561Z",
-  "keys": [
-   "pages/subpackage/business-center/shopall-list/index"
-  ],
-  "done": true
- },
- {
   "page": "shop-seatlist",
   "title": "店铺列表（跨企业）",
   "level": "V4",
@@ -2349,6 +2180,93 @@
   "done": true
  },
  {
+  "page": "tag-list",
+  "title": "标签列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/tag/tag-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "10 个请求"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/tag/tag-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 341 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "默认客户标签有组",
+    "ok": true,
+    "evidence": "组 9"
+   },
+   {
+    "name": "16 个页签逐个切换无错误",
+    "ok": true,
+    "evidence": "客户群标签:3 门店标签:4 门店号标签:5 团队标签:2 商品标签:1 任务标签:4 计划标签:2 设备标签:4 内容标签:3 活动标签:4 员工标签:4 卡券标签:2 动态人群标签:2 上下游标签:3 铺位标签:2"
+   },
+   {
+    "name": "搜索「首组名前2字」",
+    "ok": true,
+    "evidence": "结果 1 组 · GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1"
+   },
+   {
+    "name": "搜索无结果 → 空态",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0"
+   },
+   {
+    "name": "清空搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "点标签行 → 标签详情",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-info/index?id=65bd12042a6df6399c841973 目标页 187 字"
+   },
+   {
+    "name": "点组标题 → 编辑标签组",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-group-edit/index?type=CUSTOMER_TAG&catalogId=65bb99972a6df6399c84125c 目标页 24 字"
+   },
+   {
+    "name": "左滑删除标签 → 确认弹窗（取消，不写）",
+    "ok": true,
+    "evidence": "UI modal:删除标签？/删除「诠释2」后，已打上该标签的对象将不再显示该标签"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/catalogs 200 total=9 n=9; GET /sc/v1/sellers/{sid}/tags 200 total=1 n=1; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=4 n=4; GET /sc/v1/sellers/{sid}/tags 200 total=2 n=2"
+   },
+   {
+    "name": "[记] 编辑返回刷新（saved 事件）",
+    "ok": true,
+    "evidence": "V5：需保存"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-list-tag-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/tag-list-search-empty.png"
+  ],
+  "at": "2026-12-10T16:50:29.251Z",
+  "keys": [
+   "pages/subpackage/tag/tag-list/index"
+  ],
+  "done": true
+ },
+ {
   "page": "business-center",
   "title": "商务中心",
   "level": "V4",
@@ -2469,9 +2387,91 @@
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/business-center-business-center-index.png",
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/business-center-manage.png"
   ],
-  "at": "2026-12-10T13:08:46.553Z",
+  "at": "2026-12-10T16:51:32.265Z",
   "keys": [
    "pages/subpackage/business-center/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "shopall-list",
+  "title": "企业列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "pages/subpackage/business-center/shopall-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 592 字；GET /sc/v1/sellers 200 total=230 n=10"
+   },
+   {
+    "name": "平台企业进入（ready）",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "服务商页签有数据",
+    "ok": true,
+    "evidence": "10/230"
+   },
+   {
+    "name": "切「普通商户」懒加载",
+    "ok": true,
+    "evidence": "7346 条 · GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "切「全部门店」懒加载",
+    "ok": true,
+    "evidence": "7576 条 · GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "排序：按门店数（ALL 第 4 项）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20 · UI sheet:[按添加时间排序 ↓|按客户数排序|按伙伴数排序|按门店数排序|按客户总数排序|按昨日新增排序|按7日新增排序]"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "57 条 · GET /sc/v1/sellers 200 total=57 n=20"
+   },
+   {
+    "name": "当前页签触底",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "当前页签下拉",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "点行 → 店铺列表",
+    "ok": true,
+    "evidence": "→ pages/subpackage/business-center/shop-seatlist/index?id=wwa9c5a585540b115b 目标页 923 字"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shopall-list-shopall-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r7/shopall-list-tab-all.png"
+  ],
+  "at": "2026-12-10T16:53:07.922Z",
+  "keys": [
+   "pages/subpackage/business-center/shopall-list/index"
   ],
   "done": true
  }

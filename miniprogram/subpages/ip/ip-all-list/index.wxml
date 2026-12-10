@@ -1,3 +1,4 @@
+<wxs src="../../../utils/thumb.wxs" module="img" />
 <view class="page {{batch ? 'in-batch' : ''}}">
   <!-- 门店号才有分组筛选（原 areaCard：筛选类型 + CustomGridChecked） -->
   <filter-grid wx:if="{{code === 'preQrCode'}}" class="fg" items="{{groupItems}}" value="{{groupId}}" collapse="{{2}}" bind:change="onGroup" />
@@ -18,7 +19,7 @@
       <view wx:if="{{batch}}" class="ck {{checked[item.id] ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onCheck"></view>
       <view class="pcard">
         <view class="info">
-          <image class="qr" src="{{item.qr}}" mode="aspectFill" lazy-load data-i="{{index}}" catchtap="onPreview" />
+          <image class="qr" src="{{img.thumb(item.qr, 300)}}" mode="aspectFill" lazy-load data-i="{{index}}" catchtap="onPreview" />
           <view class="main" hover-class="hv-op" data-i="{{index}}" bindtap="onCard">
             <view class="head"><text class="name ellipsis">{{item.name}}（{{item.code}}）</text><text class="st {{item.ok ? 'ok' : ''}}">{{item.ok ? '正常' : '关闭'}}</text></view>
             <view class="ln ellipsis">门店：{{item.shop}}</view>

@@ -1,3 +1,4 @@
+<wxs src="../../../../utils/thumb.wxs" module="img" />
 <empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
 <block wx:else>
   <!-- 原 Filter：搜索 + 排序，下方状态 / 标签两栏 -->
@@ -22,7 +23,7 @@
       <text class="status">{{item.statusName}}</text>
     </view>
     <view wx:for="{{item.items}}" wx:for-item="g" wx:key="k" class="goods">
-      <image class="g-img" src="{{g.img}}" mode="aspectFill" lazy-load />
+      <image class="g-img" src="{{img.thumb(g.img, 300)}}" mode="aspectFill" lazy-load />
       <text class="flex-1 ellipsis">{{g.name}}</text>
       <view class="g-r"><view>¥{{g.price}}</view><view class="g-q">x{{g.quantity}}</view></view>
     </view>

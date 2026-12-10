@@ -25,13 +25,18 @@ module.exports = Behavior({
         const res = (await this.fetchPage({ pageNum, pageSize })) || {};
         if (seq !== this._seq && this._seq) return; // 过期请求丢弃（搜索 / 筛选快速切换）
         const rows = res.data || [];
-        const list = reset ? rows : this.data.list.concat(rows);
-        const total = res.total != null ? res.total : list.length;
-        this.setData({
-          list, total, pageNum: pageNum + 1, loading: false,
-          finished: list.length >= total || rows.length < pageSize,
-          empty: list.length === 0, error: '',
-        });
+        const base = reset ? 0 : this.data.list.length;
+        const len = base + rows.length;
+        const total = res.total != null ? res.total : len;
+        const patch = {
+          total, pageNum: pageNum + 1, loading: false,
+          finished: len >= total || rows.length < pageSize,
+          empty: len === 0, error: '',
+        };
+        // 翻页只传新增的行（list[i] 路径），不把整表重新传给视图层
+        if (reset) patch.list = rows;
+        else rows.forEach((r, i) => { patch[`list[${base + i}]`] = r; });
+        this.setData(patch);
       } catch (e) {
         this.setData({ loading: false, error: '加载失败，请稍后重试' });
       } finally {

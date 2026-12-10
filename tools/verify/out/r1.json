@@ -1,168 +1,5 @@
 [
  {
-  "page": "pages/page-tabBar/index",
-  "title": "应用壳 · 底栏",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "登录后进入 ready",
-    "ok": true,
-    "evidence": "ready"
-   },
-   {
-    "name": "底栏 Tab 列表（当前账号）",
-    "ok": true,
-    "evidence": "index:首页 / space:互联 / customer:客户 / data:数据 / manager:管理；current=index；职位=未知"
-   },
-   {
-    "name": "首次进入弹窗（若出现只点「跳过」）",
-    "ok": true,
-    "evidence": "未出现（企业 initApp 已含本 appId）"
-   },
-   {
-    "name": "首页 Tab：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "首页 Tab：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 677 字"
-   },
-   {
-    "name": "底栏项数与 tabs 一致",
-    "ok": true,
-    "evidence": "5 项"
-   },
-   {
-    "name": "点「首页」切换并渲染 <tab-home>",
-    "ok": true,
-    "evidence": "current=index"
-   },
-   {
-    "name": "Tab 首页：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "Tab 首页：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 677 字"
-   },
-   {
-    "name": "点「互联」切换并渲染 <tab-connect>",
-    "ok": true,
-    "evidence": "current=space"
-   },
-   {
-    "name": "Tab 互联：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "Tab 互联：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 300 字"
-   },
-   {
-    "name": "点「客户」切换并渲染 <tab-customer>",
-    "ok": true,
-    "evidence": "current=customer"
-   },
-   {
-    "name": "Tab 客户：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "Tab 客户：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 1176 字"
-   },
-   {
-    "name": "点「数据」切换并渲染 <tab-data>",
-    "ok": true,
-    "evidence": "current=data"
-   },
-   {
-    "name": "Tab 数据：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "Tab 数据：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 559 字"
-   },
-   {
-    "name": "点「管理」切换并渲染 <tab-manage>",
-    "ok": true,
-    "evidence": "current=manager"
-   },
-   {
-    "name": "Tab 管理：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "Tab 管理：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 101 字"
-   },
-   {
-    "name": "切 Tab 过程无被拦写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "?key=space → space",
-    "ok": true,
-    "evidence": "current=space"
-   },
-   {
-    "name": "?key=data → data",
-    "ok": true,
-    "evidence": "current=data"
-   },
-   {
-    "name": "?key=bogus → index",
-    "ok": true,
-    "evidence": "current=index"
-   },
-   {
-    "name": "下拉刷新转发给首页并重取",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=2 n=2"
-   },
-   {
-    "name": "触底转发给首页 loadMore",
-    "ok": true,
-    "evidence": "admin=true；请求 GET /sc/v3/partners 200 total=0 n=0；发起 4→4，参与 0→0"
-   },
-   {
-    "name": "首页触底：发起的拉完再拉参与的",
-    "ok": true,
-    "evidence": "发起 4 条，参与 0 条；"
-   },
-   {
-    "name": "首页角色卡片",
-    "ok": true,
-    "evidence": "isAdmin=true；飞冰科技 飞冰科技 查看信息 飞冰超级会员合作计划 已签约 0 伙伴数 0 商户数 — 门店数 — 采购业绩 日期范围 近7天近30天 数据指标 新伙伴数 绘图区域 暂无数据 日期范围 近7天近30天 数据指标 总伙伴数 绘图区域 暂无数据 常用工具 商品采购 飞冰超级会员活动计划 已签约 0 伙伴数 0 商户数 — "
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-index.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-index.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-space.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-customer.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-data.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-manager.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-home-bottom.png"
-  ],
-  "at": "2026-12-10T09:57:12.385Z"
- },
- {
   "page": "[tab] pages/space",
   "title": "互联 Tab",
   "level": "V4",
@@ -869,142 +706,6 @@
    "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/trends-VINCI_SC_PRODUCT.png"
   ],
   "at": "2026-12-10T10:16:57.109Z"
- },
- {
-  "page": "[tab] pages/customer/customer-list",
-  "title": "客户 Tab",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "分段（按企业类型/职位）",
-    "ok": true,
-    "evidence": "服务商 / 普通商户 / 企微好友"
-   },
-   {
-    "name": "客户首屏：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "客户首屏：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 1176 字"
-   },
-   {
-    "name": "分段「服务商」列表",
-    "ok": true,
-    "evidence": "20 条 / total=230；"
-   },
-   {
-    "name": "分段 FACILITATOR：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "分段 FACILITATOR：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 1176 字"
-   },
-   {
-    "name": "分段 FACILITATOR 触底",
-    "ok": true,
-    "evidence": "20→40；GET /sc/v1/sellers 200 total=230 n=20"
-   },
-   {
-    "name": "分段 FACILITATOR 排序（同项再点切升降）",
-    "ok": true,
-    "evidence": "defaultSellerCount,desc → defaultSellerCount,asc"
-   },
-   {
-    "name": "分段 FACILITATOR 搜索",
-    "ok": true,
-    "evidence": "9 条；GET /sc/v1/sellers 200 total=9 n=9"
-   },
-   {
-    "name": "分段「普通商户」列表",
-    "ok": true,
-    "evidence": "20 条 / total=7346；GET /sc/v1/sellers 200 total=230 n=20; GET /sc/v1/sellers 200 total=7346 n=20"
-   },
-   {
-    "name": "分段 DEFAULT：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "分段 DEFAULT：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 1463 字"
-   },
-   {
-    "name": "分段 DEFAULT 触底",
-    "ok": true,
-    "evidence": "20→40；GET /sc/v1/sellers 200 total=7346 n=20"
-   },
-   {
-    "name": "分段 DEFAULT 排序（同项再点切升降）",
-    "ok": true,
-    "evidence": "shopCount,desc → shopCount,asc"
-   },
-   {
-    "name": "分段 DEFAULT 搜索",
-    "ok": true,
-    "evidence": "20 条；GET /sc/v1/sellers 200 total=48 n=20"
-   },
-   {
-    "name": "分段「企微好友」列表",
-    "ok": true,
-    "evidence": "18 条 / total=18；GET /sc/v1/sellers 200 total=7346 n=20; GET /sc/v1/sellers/{sid}/members 200 total=18 n=18"
-   },
-   {
-    "name": "分段 friend：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "分段 friend：渲染有内容且无 undefined/[object Object]",
-    "ok": true,
-    "evidence": "文字 845 字"
-   },
-   {
-    "name": "分段 friend 触底",
-    "ok": true,
-    "evidence": "18→18；无请求（已到底）"
-   },
-   {
-    "name": "分段 friend 排序（同项再点切升降）",
-    "ok": true,
-    "evidence": "modifiedTime,desc → modifiedTime,asc"
-   },
-   {
-    "name": "分段 friend 搜索",
-    "ok": true,
-    "evidence": "0 条；GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "企微好友 近90日",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=18 n=18; GET /sc/v1/sellers/{sid}/members 200 total=64 n=20"
-   },
-   {
-    "name": "僵尸粉 lost=1 + 修改时间排序 + 限本人",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=6 n=6"
-   },
-   {
-    "name": "多选 删除/转让 提示开发中（A14）",
-    "ok": true,
-    "evidence": ""
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-0.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-seg-FACILITATOR.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-seg-DEFAULT.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-seg-friend.png",
-   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-friend-ops.png"
-  ],
-  "at": "2026-12-10T10:18:36.309Z"
  },
  {
   "page": "[tab] pages/tool",
@@ -1842,5 +1543,301 @@
    "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/success-pay.png"
   ],
   "at": "2026-12-10T10:34:30.727Z"
+ },
+ {
+  "page": "pages/page-tabBar/index",
+  "title": "应用壳 · 底栏",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "登录后进入 ready",
+    "ok": true,
+    "evidence": "ready"
+   },
+   {
+    "name": "底栏 Tab 列表（当前账号）",
+    "ok": true,
+    "evidence": "index:首页 / space:互联 / customer:客户 / data:数据 / manager:管理；current=index；职位=未知"
+   },
+   {
+    "name": "首次进入弹窗（若出现只点「跳过」）",
+    "ok": true,
+    "evidence": "未出现（企业 initApp 已含本 appId）"
+   },
+   {
+    "name": "首页 Tab：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "首页 Tab：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 677 字"
+   },
+   {
+    "name": "底栏项数与 tabs 一致",
+    "ok": true,
+    "evidence": "5 项"
+   },
+   {
+    "name": "点「首页」切换并渲染 <tab-home>",
+    "ok": true,
+    "evidence": "current=index"
+   },
+   {
+    "name": "Tab 首页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 首页：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 677 字"
+   },
+   {
+    "name": "点「互联」切换并渲染 <tab-connect>",
+    "ok": true,
+    "evidence": "current=space"
+   },
+   {
+    "name": "Tab 互联：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 互联：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 300 字"
+   },
+   {
+    "name": "点「客户」切换并渲染 <tab-customer>",
+    "ok": true,
+    "evidence": "current=customer"
+   },
+   {
+    "name": "Tab 客户：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 客户：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1176 字"
+   },
+   {
+    "name": "点「数据」切换并渲染 <tab-data>",
+    "ok": true,
+    "evidence": "current=data"
+   },
+   {
+    "name": "Tab 数据：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 数据：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 559 字"
+   },
+   {
+    "name": "点「管理」切换并渲染 <tab-manage>",
+    "ok": true,
+    "evidence": "current=manager"
+   },
+   {
+    "name": "Tab 管理：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 管理：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 101 字"
+   },
+   {
+    "name": "切 Tab 过程无被拦写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "?key=space → space",
+    "ok": true,
+    "evidence": "current=space"
+   },
+   {
+    "name": "?key=data → data",
+    "ok": true,
+    "evidence": "current=data"
+   },
+   {
+    "name": "?key=bogus → index",
+    "ok": true,
+    "evidence": "current=index"
+   },
+   {
+    "name": "下拉刷新转发给首页并重取",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/fb/data 200"
+   },
+   {
+    "name": "触底转发给首页 loadMore",
+    "ok": true,
+    "evidence": "admin=true；请求 GET /sc/v3/partners 200 total=0 n=0；发起 4→4，参与 0→0"
+   },
+   {
+    "name": "首页触底：发起的拉完再拉参与的",
+    "ok": true,
+    "evidence": "发起 4 条，参与 0 条；"
+   },
+   {
+    "name": "首页角色卡片",
+    "ok": true,
+    "evidence": "isAdmin=true；飞冰科技 飞冰科技 查看信息 飞冰超级会员合作计划 已签约 0 伙伴数 0 商户数 — 门店数 — 采购业绩 日期范围 近7天近30天 数据指标 新伙伴数 绘图区域 暂无数据 日期范围 近7天近30天 数据指标 总伙伴数 绘图区域 暂无数据 常用工具 商品采购 飞冰超级会员活动计划 已签约 0 伙伴数 0 商户数 — "
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/tmp/verify/r1/shell-index.png",
+   "/tmp/verify/r1/shell-tab-index.png",
+   "/tmp/verify/r1/shell-tab-space.png",
+   "/tmp/verify/r1/shell-tab-customer.png",
+   "/tmp/verify/r1/shell-tab-data.png",
+   "/tmp/verify/r1/shell-tab-manager.png",
+   "/tmp/verify/r1/shell-home-bottom.png"
+  ],
+  "at": "2026-12-10T16:53:53.337Z"
+ },
+ {
+  "page": "[tab] pages/customer/customer-list",
+  "title": "客户 Tab",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "分段（按企业类型/职位）",
+    "ok": true,
+    "evidence": "服务商 / 普通商户 / 企微好友"
+   },
+   {
+    "name": "客户首屏：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "客户首屏：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1176 字"
+   },
+   {
+    "name": "分段「服务商」列表",
+    "ok": true,
+    "evidence": "20 条 / total=230；"
+   },
+   {
+    "name": "分段 FACILITATOR：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分段 FACILITATOR：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1176 字"
+   },
+   {
+    "name": "分段 FACILITATOR 触底",
+    "ok": true,
+    "evidence": "20→40；GET /sc/v1/sellers 200 total=230 n=20"
+   },
+   {
+    "name": "分段 FACILITATOR 排序（同项再点切升降）",
+    "ok": true,
+    "evidence": "defaultSellerCount,desc → defaultSellerCount,asc"
+   },
+   {
+    "name": "分段 FACILITATOR 搜索",
+    "ok": true,
+    "evidence": "9 条；GET /sc/v1/sellers 200 total=9 n=9"
+   },
+   {
+    "name": "分段「普通商户」列表",
+    "ok": true,
+    "evidence": "20 条 / total=7346；GET /sc/v1/sellers 200 total=230 n=20; GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "分段 DEFAULT：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分段 DEFAULT：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1463 字"
+   },
+   {
+    "name": "分段 DEFAULT 触底",
+    "ok": true,
+    "evidence": "20→40；GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "分段 DEFAULT 排序（同项再点切升降）",
+    "ok": true,
+    "evidence": "shopCount,desc → shopCount,asc"
+   },
+   {
+    "name": "分段 DEFAULT 搜索",
+    "ok": true,
+    "evidence": "20 条；GET /sc/v1/sellers 200 total=48 n=20"
+   },
+   {
+    "name": "分段「企微好友」列表",
+    "ok": true,
+    "evidence": "18 条 / total=18；GET /sc/v1/sellers 200 total=7346 n=20; GET /sc/v1/sellers/{sid}/members 200 total=18 n=18"
+   },
+   {
+    "name": "分段 friend：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分段 friend：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 845 字"
+   },
+   {
+    "name": "分段 friend 触底",
+    "ok": true,
+    "evidence": "18→18；无请求（已到底）"
+   },
+   {
+    "name": "分段 friend 排序（同项再点切升降）",
+    "ok": true,
+    "evidence": "modifiedTime,desc → modifiedTime,asc"
+   },
+   {
+    "name": "分段 friend 搜索",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "企微好友 近90日",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=18 n=18; GET /sc/v1/sellers/{sid}/members 200 total=64 n=20"
+   },
+   {
+    "name": "僵尸粉 lost=1 + 修改时间排序 + 限本人",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=6 n=6"
+   },
+   {
+    "name": "多选 删除/转让 提示开发中（A14）",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/tmp/verify/r1/customer-0.png",
+   "/tmp/verify/r1/customer-seg-FACILITATOR.png"
+  ],
+  "at": "2026-12-10T16:55:08.878Z"
  }
 ]

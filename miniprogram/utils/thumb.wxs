@@ -1,0 +1,17 @@
+/**
+ * 列表缩略图：按显示宽度取 CDN 缩放图，原图只在预览 / 详情里用。
+ * - 百度云 BOS / CDN（*.bcebos.com）：「@w_宽,l_1」图片处理（l_1 不放大小图）；只用于 jpg（png 会被转成 jpg、丢透明底）
+ * - 阿里云 OSS（*.aliyuncs.com）：?x-oss-process=image/resize,w_宽（保持原格式，不放大）
+ * 已带参数（? / @）或其它域名原样返回。实测：1170×2532 jpg 324KB → @w_300,l_1 约 54KB。
+ */
+var BCE = getRegExp('^https?://[^/?#@]+\\.bcebos\\.com/[^?#@]+\\.jpe?g$', 'i');
+var OSS = getRegExp('^https?://[^/?#@]+\\.aliyuncs\\.com/[^?#@]+\\.(jpe?g|png|webp)$', 'i');
+
+function thumb(url, w) {
+  if (typeof url !== 'string' || !url) return url;
+  if (BCE.test(url)) return url + '@w_' + w + ',l_1';
+  if (OSS.test(url)) return url + '?x-oss-process=image/resize,w_' + w;
+  return url;
+}
+
+module.exports = { thumb: thumb };

@@ -16,8 +16,17 @@ const EXTRA_GROUPS = [{
   data_list: FIXED_DEVICE_TYPES.slice(0, 3).map((t) => ({ id: t.id, title: t.title, status: 'PUBLISHED', body: JSON.stringify({ logo: t.icon }) })),
 }];
 
+/** 列表卡片视图字段（对应 index.wxml） */
+const toCard = (r) => ({
+  id: r.id, cover: r.cover, name: r.name, typeName: r.typeName, createdText: r.createdText, bad: r.bad,
+  creator: { name: (r.creator && r.creator.name) || '' },
+  tags: (r.tags || []).map((t) => ({ id: t.id, name: t.name })),
+});
+
 Page({
   behaviors: [pagedList],
+  // 分页行为的 list 与 cards 同为设备行：视图只渲染 cards，list 不传视图层
+  options: { pureDataPattern: /^list$/ },
   data: {
     shopId: '', groupItems: [], groupId: '', keyword: '',
     types: [ALL_TYPE], typeIdx: 0, tags: [], tagText: '不限标签',
@@ -67,8 +76,15 @@ Page({
   async fetchPage({ pageNum, pageSize }) {
     const res = await equip.devices.list({ ...this.params(), pageNum, pageSize }, { silent: true });
     const rows = (res.data || []).map(viewDevice);
+    const base = pageNum === 1 ? 0 : (this.rows || []).length;
     this.rows = pageNum === 1 ? rows : (this.rows || []).concat(rows);
-    this.setData({ cards: this.rows, hasFilter: !!(this.data.groupId || this.data.keyword || this.typeId || this.data.tags.length) });
+    const patch = { hasFilter: !!(this.data.groupId || this.data.keyword || this.typeId || this.data.tags.length) };
+    // 翻页只传新增卡片（cards[i] 路径）
+    // 视图只拿卡片用到的字段（完整设备记录留在 this.rows 供操作用）
+    const cards = rows.map(toCard);
+    if (pageNum === 1) patch.cards = cards;
+    else cards.forEach((r, i) => { patch[`cards[${base + i}]`] = r; });
+    this.setData(patch);
     return { data: rows, total: res.total };
   },
 

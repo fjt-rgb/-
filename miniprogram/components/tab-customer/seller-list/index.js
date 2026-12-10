@@ -25,43 +25,53 @@ const SORTS = {
 
 Component({
   behaviors: [pagedList],
-  options: { addGlobalClass: true },
+  // list（接口原始记录，字段很多）只在逻辑层用，不传视图层；视图只渲染精简后的 rows
+  options: { addGlobalClass: true, pureDataPattern: /^list$/ },
   properties: { type: { type: String, value: 'FACILITATOR' }, sellerId: String },
   data: { nameLike: '', sort: 'createdTime,desc', rows: [] },
   observers: {
-    list(list) {
-      this.setData({
-        rows: list.map((s) => {
-          const md = s.metadata || {};
-          const st = s.corpStatisticsVo || {};
-          const type = s.type || this.data.type;
-          const num = (v) => (v === undefined || v === null || v === '' ? 0 : v);
-          return {
-            id: s.id, type, logo: s.logo || (s.media && s.media[0] && s.media[0].url) || '',
-            name: s.name || s.description || '',
-            // 原：服务商首行为名称，普通商户为简介
-            note: type === 'FACILITATOR' ? (s.name || '') : (s.description || s.name || ''),
-            // 原：一级、二级行业都有才显示胶囊
-            industry: md.corp_sub_industry && md.corp_industry ? md.corp_sub_industry : '',
-            stats: type === 'FACILITATOR'
-              ? [
-                { k: '伙伴数', v: num(s.facilitatorSellerCount) },
-                { k: '客户数', v: num(s.defaultSellerCount) },
-              ]
-              : [
-                { k: '昨日新增', v: num(st.yesterdayIncreaseCustomerCount) },
-                { k: '7日新增', v: num(st.weekIncreaseCustomerCount) },
-                { k: '现有门店', v: num(s.shopCount) },
-                { k: '客户总数', v: num(st.lxCustomerCount) },
-              ],
-            date: formatDate(s.createdTime, 'YYYY-MM-DD HH:mm:ss') || '-',
-          };
-        }),
-      });
+    // 'list.**'：分页行为按 list[i] 路径追加，普通 list 观察器收不到
+    'list.**'(list) {
+      // 触底追加：只映射并传新增的行（rows[i] 路径）；重新加载则整表替换
+      const from = this.srcFirst && list[0] === this.srcFirst && list.length >= this.srcLen ? this.srcLen : 0;
+      this.srcFirst = list[0];
+      this.srcLen = list.length;
+      const mapped = list.slice(from).map((s) => this.toRow(s));
+      if (!from) { this.setData({ rows: mapped }); return; }
+      if (!mapped.length) return;
+      const patch = {};
+      mapped.forEach((r, i) => { patch[`rows[${from + i}]`] = r; });
+      this.setData(patch);
     },
   },
   lifetimes: { attached() { this.pageSize = 20; this.reload(); } },
   methods: {
+    toRow(s) {
+      const md = s.metadata || {};
+      const st = s.corpStatisticsVo || {};
+      const type = s.type || this.data.type;
+      const num = (v) => (v === undefined || v === null || v === '' ? 0 : v);
+      return {
+        id: s.id, type, logo: s.logo || (s.media && s.media[0] && s.media[0].url) || '',
+        name: s.name || s.description || '',
+        // 原：服务商首行为名称，普通商户为简介
+        note: type === 'FACILITATOR' ? (s.name || '') : (s.description || s.name || ''),
+        // 原：一级、二级行业都有才显示胶囊
+        industry: md.corp_sub_industry && md.corp_industry ? md.corp_sub_industry : '',
+        stats: type === 'FACILITATOR'
+          ? [
+            { k: '伙伴数', v: num(s.facilitatorSellerCount) },
+            { k: '客户数', v: num(s.defaultSellerCount) },
+          ]
+          : [
+            { k: '昨日新增', v: num(st.yesterdayIncreaseCustomerCount) },
+            { k: '7日新增', v: num(st.weekIncreaseCustomerCount) },
+            { k: '现有门店', v: num(s.shopCount) },
+            { k: '客户总数', v: num(st.lxCustomerCount) },
+          ],
+        date: formatDate(s.createdTime, 'YYYY-MM-DD HH:mm:ss') || '-',
+      };
+    },
     fetchPage({ pageNum, pageSize }) {
       const p = { pageNum, pageSize, sort: this.data.sort, type: this.data.type };
       if (this.data.nameLike) p.nameLike = this.data.nameLike;

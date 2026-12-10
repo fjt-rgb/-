@@ -1,0 +1,3942 @@
+{
+ "tag": "after",
+ "pages": [
+  {
+   "id": "tab-index",
+   "url": "/pages/page-tabBar/index?key=index",
+   "kind": "tab",
+   "idleMs": 1503,
+   "perf": {
+    "route": 280,
+    "firstRender": 251,
+    "firstPaint": 196,
+    "fcp": 296,
+    "lcp": 680,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 9,
+    "dup": 0,
+    "dupList": [],
+    "depth": 3,
+    "chain": [
+     "/seller",
+     "/activities",
+     "/partners"
+    ],
+    "firstAt": 658,
+    "netDoneAt": 767,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid} +658..744",
+     "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +747..865",
+     "POST /sc/v1/sellers/{sid}/fb/data +748..814",
+     "GET /sc/v2/sellers/{sid}/activities +748..800",
+     "GET /sc/v1/sellers/{sid}/partners +803..870",
+     "GET /cc/v1/contents +803..866",
+     "GET /sc/v1/sellers/{sid}/partners +803..871",
+     "GET /sc/v1/sellers/{sid}/partners +803..871",
+     "GET /sc/v1/sellers/{sid}/partners +803..871"
+    ],
+    "counts": [
+     9,
+     9
+    ]
+   },
+   "setData": {
+    "count": 84,
+    "bytes": 41739,
+    "max": 19842,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 769,
+    "counts": [
+     84,
+     88
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 1,
+     "count": 6,
+     "bytes": 494,
+     "max": 100,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 42
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 43,
+    "noThumb": 43,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png",
+     "https://fbbc.cdn.bcebos.com/20240513/8102cfa792054aea9c839806731dccd2.png",
+     "https://feibingassets.cdn.bcebos.com/common/%E8%BE%BE%E4%BA%BA%E6%A6%9C.png",
+     "https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png",
+     "https://fbbc.cdn.bcebos.com/20240220/27392c76986f4dbbb6b71f4ecbc99643.png",
+     "https://fbbc.cdn.bcebos.com/20240320/a9dde6cac74644e0b6c4d3d08ea4faaf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png",
+     "https://fbbc.cdn.bcebos.com/20240320/9ce7d749a3a043d6bf277e05d303daab.png",
+     "https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png",
+     "https://fbbc.cdn.bcebos.com/20240320/23a829e785e1463a86bb72804131935a.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "http://tmp/2J9DWwvjAPPF4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/ORB034370Fif4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/3zr4QK6POJAsaa37c018f356b39dec67014d3a3aa628.png",
+     "http://tmp/f9bnKguv9Wrp601c1f296afe488e301e792948ae9d97.png",
+     "http://tmp/QudNOS4ZO3Eyaa37c018f356b39dec67014d3a3aa628.png",
+     "http://tmp/n0dB7WPArw5D601c1f296afe488e301e792948ae9d97.png",
+     "http://tmp/g0dJRR7L8awU4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/uP4BXbmgd2o44dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/vNqGOUunziW14dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/8RRC2Q6yEahB4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/PKe5mAiQRbid4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/hyP9UAX0ot5c4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/PcPqGfY1slyZ4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/PDrdpnISoEJl4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/etcC2nD2xC4V4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/kFDo35yyP5c84dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/xeotqPjBCWew4fe321fed72b66851fbaf59f7d086a13.png",
+     "http://tmp/xzGoRzxUDCbd4fe321fed72b66851fbaf59f7d086a13.png",
+     "http://tmp/xu0Pxcm2yz6R4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/m03Mc4kPrIHW4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/kqpUBnHLcRDG4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/I6cahjsXWIMS4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/jiopXW3UtWX14dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/ZWKiuDdiMGQA4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/SNDUhfKoAJSQ4dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/DEmMMaVvycL64dbc332b86e11b9057e31f5861479e42.png",
+     "http://tmp/7KbDkFhMO7HFaa37c018f356b39dec67014d3a3aa628.png",
+     "http://tmp/cwdGpYaYsrkG601c1f296afe488e301e792948ae9d97.png"
+    ]
+   }
+  },
+  {
+   "id": "tab-space",
+   "url": "/pages/page-tabBar/index?key=space",
+   "kind": "tab",
+   "idleMs": 1506,
+   "perf": {
+    "route": 181,
+    "firstRender": 151,
+    "firstPaint": 93,
+    "fcp": 193,
+    "lcp": 245,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 1,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/spaces"
+    ],
+    "firstAt": 177,
+    "netDoneAt": 181,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/spaces +177..232"
+    ],
+    "counts": [
+     1,
+     1
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 27830,
+    "max": 19842,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 182,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 16,
+    "noThumb": 16,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png",
+     "https://fbbc.cdn.bcebos.com/20240513/8102cfa792054aea9c839806731dccd2.png",
+     "https://feibingassets.cdn.bcebos.com/common/%E8%BE%BE%E4%BA%BA%E6%A6%9C.png",
+     "https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png",
+     "https://fbbc.cdn.bcebos.com/20240220/27392c76986f4dbbb6b71f4ecbc99643.png",
+     "https://fbbc.cdn.bcebos.com/20240320/a9dde6cac74644e0b6c4d3d08ea4faaf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png",
+     "https://fbbc.cdn.bcebos.com/20240320/9ce7d749a3a043d6bf277e05d303daab.png",
+     "https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png",
+     "https://fbbc.cdn.bcebos.com/20240320/23a829e785e1463a86bb72804131935a.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20250423/7b4d6d0b44ee4e1e8c6d88f582a2673f.jpg"
+    ]
+   }
+  },
+  {
+   "id": "tab-customer",
+   "url": "/pages/page-tabBar/index?key=customer",
+   "kind": "tab",
+   "idleMs": 1507,
+   "perf": {
+    "route": 184,
+    "firstRender": 154,
+    "firstPaint": 91,
+    "fcp": 191,
+    "lcp": 207,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 1,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/sc/v1/sellers"
+    ],
+    "firstAt": 189,
+    "netDoneAt": 1138,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers +189..1148"
+    ],
+    "counts": [
+     1,
+     1
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 27938,
+    "max": 19842,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 1140,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 6584,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 6320,
+     "max": 6093,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 1113
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 6584,
+     "max": 6357,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 926
+    }
+   },
+   "images": {
+    "total": 18,
+    "noThumb": 18,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "fb-dev.oss-cn-shanghai.aliyuncs.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png",
+     "https://fbbc.cdn.bcebos.com/20240513/8102cfa792054aea9c839806731dccd2.png",
+     "https://feibingassets.cdn.bcebos.com/common/%E8%BE%BE%E4%BA%BA%E6%A6%9C.png",
+     "https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png",
+     "https://fbbc.cdn.bcebos.com/20240220/27392c76986f4dbbb6b71f4ecbc99643.png",
+     "https://fbbc.cdn.bcebos.com/20240320/a9dde6cac74644e0b6c4d3d08ea4faaf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png",
+     "https://fbbc.cdn.bcebos.com/20240320/9ce7d749a3a043d6bf277e05d303daab.png",
+     "https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png",
+     "https://fbbc.cdn.bcebos.com/20240320/23a829e785e1463a86bb72804131935a.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20220523/337928adaa0f4f1ca1ddb120b5370f2e.png",
+     "https://fbbc.cdn.bcebos.com/20230913/6eda76265dc847a3b2877f40f1218bf0.jpeg",
+     "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20230607/bde1a3b2571144e7832c8b04c5b4f580.jpg"
+    ]
+   }
+  },
+  {
+   "id": "tab-data",
+   "url": "/pages/page-tabBar/index?key=data",
+   "kind": "tab",
+   "idleMs": 1504,
+   "perf": {
+    "route": 185,
+    "firstRender": 154,
+    "firstPaint": 96,
+    "fcp": 196,
+    "lcp": 396,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 11,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/seller",
+     "/common_seller_stat/statistics"
+    ],
+    "firstAt": 189,
+    "netDoneAt": 608,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid} +189..346",
+     "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +190..346",
+     "POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics +190..285",
+     "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics +190..280",
+     "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics +190..272",
+     "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics +190..263",
+     "POST /sc/v1/sellers/{sid}/vinci_connect_operate_data/statistics +191..302",
+     "GET /sc/v1/sellers/{sid}/tags +191..268",
+     "GET /sc/v1/sellers/{sid}/shops +191..282",
+     "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +348..608",
+     "POST /sc/v1/sellers/{sid}/h5visit_num/statistics +348..402"
+    ],
+    "counts": [
+     11,
+     11
+    ]
+   },
+   "setData": {
+    "count": 34,
+    "bytes": 28253,
+    "max": 19842,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 655,
+    "counts": [
+     34,
+     34
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 19,
+    "noThumb": 19,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png",
+     "https://fbbc.cdn.bcebos.com/20240513/8102cfa792054aea9c839806731dccd2.png",
+     "https://feibingassets.cdn.bcebos.com/common/%E8%BE%BE%E4%BA%BA%E6%A6%9C.png",
+     "https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png",
+     "https://fbbc.cdn.bcebos.com/20240220/27392c76986f4dbbb6b71f4ecbc99643.png",
+     "https://fbbc.cdn.bcebos.com/20240320/a9dde6cac74644e0b6c4d3d08ea4faaf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png",
+     "https://fbbc.cdn.bcebos.com/20240320/9ce7d749a3a043d6bf277e05d303daab.png",
+     "https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png",
+     "https://fbbc.cdn.bcebos.com/20240320/23a829e785e1463a86bb72804131935a.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "http://tmp/xq04qNDU9roh3ed2b6a2b1817f817e78a446be287c62.png",
+     "http://tmp/JPVv1K3YOf6015314358622fa2fe19753c78f4209a51.png",
+     "http://tmp/ZOyay4yzazmx3ed2b6a2b1817f817e78a446be287c62.png",
+     "http://tmp/Q3EKp2mPAF5n15314358622fa2fe19753c78f4209a51.png"
+    ]
+   }
+  },
+  {
+   "id": "tab-manager",
+   "url": "/pages/page-tabBar/index?key=manager",
+   "kind": "tab",
+   "idleMs": 1505,
+   "perf": {
+    "route": 181,
+    "firstRender": 151,
+    "firstPaint": 101,
+    "fcp": 185,
+    "lcp": 201,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 0,
+    "dup": 0,
+    "dupList": [],
+    "depth": 0,
+    "chain": [],
+    "firstAt": null,
+    "netDoneAt": null,
+    "blocked": 0,
+    "urls": [],
+    "counts": [
+     0,
+     0
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 23592,
+    "max": 19842,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 146,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 15,
+    "noThumb": 15,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240510/a31e5187b6284d97a42dace0baa645df.png",
+     "https://fbbc.cdn.bcebos.com/20240510/fe7bf543fd96444c85cdc70211deeb78.png",
+     "https://fbbc.cdn.bcebos.com/20240510/994c26d03e0343d892b6beca626009e7.png",
+     "https://fbbc.cdn.bcebos.com/20240513/8102cfa792054aea9c839806731dccd2.png",
+     "https://feibingassets.cdn.bcebos.com/common/%E8%BE%BE%E4%BA%BA%E6%A6%9C.png",
+     "https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png",
+     "https://fbbc.cdn.bcebos.com/20240220/27392c76986f4dbbb6b71f4ecbc99643.png",
+     "https://fbbc.cdn.bcebos.com/20240320/a9dde6cac74644e0b6c4d3d08ea4faaf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/ca0ab61af408467a8b15b2f4220b0ccf.png",
+     "https://fbbc.cdn.bcebos.com/20240320/be1138ef6c2540f9a7e74902323f9a09.png",
+     "https://fbbc.cdn.bcebos.com/20240320/9ce7d749a3a043d6bf277e05d303daab.png",
+     "https://fbbc.cdn.bcebos.com/20240320/6869e247efb44f36a955e1df3e9a098c.png",
+     "https://fbbc.cdn.bcebos.com/20240320/23a829e785e1463a86bb72804131935a.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+    ]
+   }
+  },
+  {
+   "id": "home-customer",
+   "url": "/subpages/customer/index/index",
+   "kind": "home",
+   "idleMs": 1507,
+   "perf": {
+    "route": 160,
+    "firstRender": 130,
+    "firstPaint": 91,
+    "fcp": 175,
+    "lcp": 175,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 5,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/seller"
+    ],
+    "firstAt": 268,
+    "netDoneAt": 206,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid} +268..384",
+     "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +268..384",
+     "POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics +269..364",
+     "GET /sc/v1/sellers/{sid}/contents +269..311",
+     "GET /sc/v1/sellers/{sid}/footprints +269..327"
+    ],
+    "counts": [
+     5,
+     5
+    ]
+   },
+   "setData": {
+    "count": 16,
+    "bytes": 11223,
+    "max": 7888,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 206,
+    "counts": [
+     16,
+     16
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 13,
+    "noThumb": 13,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+     "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3a8baa2e794b4fa4b47817810c63befd.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+     "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3a8baa2e794b4fa4b47817810c63befd.png",
+     "https://fbbc.cdn.bcebos.com/20240219/ab41618222884d6dba64423498e179d7.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20240218/80bb3d74ee2c44f4a8f49ec5a2c11f96.png",
+     "https://fbbc.cdn.bcebos.com/20240218/aa0c0c1c88744829b028c140c0d92ee9.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%AE%A2%E6%88%B7%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86%E6%9E%B6%E6%9E%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%9F%8E%E5%B8%82%E6%9E%B6%E6%9E%84.png"
+    ]
+   }
+  },
+  {
+   "id": "home-shop",
+   "url": "/subpages/shop/index",
+   "kind": "home",
+   "idleMs": 1506,
+   "perf": {
+    "route": 160,
+    "firstRender": 130,
+    "firstPaint": 108,
+    "fcp": 176,
+    "lcp": 256,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 8,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/vinci_seller_shop_count_stat/statistics"
+    ],
+    "firstAt": 252,
+    "netDoneAt": 198,
+    "blocked": 0,
+    "urls": [
+     "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics +252..323",
+     "GET /sc/v1/sellers/{sid}/footprints +253..306",
+     "POST /sc/v1/sellers/{sid}/vinci_date_shop_group_data_stat/statistics +253..349",
+     "GET /sc/v1/sellers/{sid}/footprints +253..307",
+     "GET /sc/v1/sellers/{sid}/shops +253..318",
+     "GET /sc/v1/sellers/{sid}/shops +253..310",
+     "GET /sc/v1/sellers/{sid}/staffs +253..312",
+     "GET /sc/v1/sellers/{sid}/catalogs +253..311"
+    ],
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "setData": {
+    "count": 24,
+    "bytes": 12120,
+    "max": 6217,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 210,
+    "counts": [
+     24,
+     24
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 16,
+    "noThumb": 16,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png",
+     "https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png",
+     "https://fbbc.cdn.bcebos.com/20250408/1ee6ed4dce9c478685c68bec6b9223ae.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png",
+     "https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png",
+     "https://fbbc.cdn.bcebos.com/20250408/1ee6ed4dce9c478685c68bec6b9223ae.png",
+     "https://fbbc.cdn.bcebos.com/20250408/fab358abf10e4094b1c353e71899cc61.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20250408/90d8fa59cd2e4b4fb452165a1088d904.png",
+     "https://fbbc.cdn.bcebos.com/20250408/9b1df3e3f16942efbf6971ab24f77f83.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86%E6%9E%B6%E6%9E%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%9F%8E%E5%B8%82%E6%9E%B6%E6%9E%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%AE%A2%E6%88%B7%E7%BE%A4%E6%A8%A1%E7%89%88.png",
+     "http://tmp/bGgIMq3n85Efc1b3518a16942b500a23fb9a843c009a.png",
+     "http://tmp/A7TCxhNHjC4qc1b3518a16942b500a23fb9a843c009a.png"
+    ]
+   }
+  },
+  {
+   "id": "home-task",
+   "url": "/subpages/task/index/index",
+   "kind": "home",
+   "idleMs": 1505,
+   "perf": {
+    "route": 149,
+    "firstRender": 116,
+    "firstPaint": 95,
+    "fcp": 163,
+    "lcp": 311,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 6,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/mc/v2/tasks"
+    ],
+    "firstAt": 296,
+    "netDoneAt": 181,
+    "blocked": 0,
+    "urls": [
+     "GET /mc/v2/tasks +296..323",
+     "GET /mc/v2/tasks +297..326",
+     "GET /mc/v2/tasks +297..351",
+     "GET /mc/v2/tasks +297..326",
+     "GET /sc/v1/sellers/{sid}/contents +297..339",
+     "GET /sc/v1/sellers/{sid}/footprints +297..340"
+    ],
+    "counts": [
+     6,
+     6
+    ]
+   },
+   "setData": {
+    "count": 22,
+    "bytes": 18715,
+    "max": 12287,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 245,
+    "counts": [
+     22,
+     22
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 12,
+    "noThumb": 12,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E4%BC%98%E5%85%88%E7%BA%A7.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E9%A3%8E%E9%99%A9.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://fbbc.cdn.bcebos.com/20250704/9e62b4de103047b69d0cd448a201b446.png",
+     "https://fbbc.cdn.bcebos.com/20250704/addbc122df94485fa004408dffaf653d.png",
+     "https://fbbc.cdn.bcebos.com/20250704/358227455078453a9b4b5733bdabfd5d.png",
+     "http://tmp/hwBHITvFViEY5286a790e58b3f5660f0b22312d9214f.png",
+     "http://tmp/Dnbp5BJXmZmF5286a790e58b3f5660f0b22312d9214f.png"
+    ]
+   }
+  },
+  {
+   "id": "home-ip",
+   "url": "/subpages/ip/index",
+   "kind": "home",
+   "idleMs": 1506,
+   "perf": {
+    "route": 142,
+    "firstRender": 112,
+    "firstPaint": 88,
+    "fcp": 152,
+    "lcp": 252,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 7,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/places"
+    ],
+    "firstAt": 253,
+    "netDoneAt": 192,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/places +253..399",
+     "GET /sc/v1/sellers/{sid}/places +254..389",
+     "GET /sc/v1/sellers/{sid}/footprints +254..388",
+     "GET /sc/v1/sellers/{sid}/footprints +254..369",
+     "GET /sc/v1/sellers/{sid}/preh5config/get +255..412",
+     "GET /sc/v1/sellers/{sid} +255..424",
+     "POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics +255..408"
+    ],
+    "counts": [
+     7,
+     7
+    ]
+   },
+   "setData": {
+    "count": 24,
+    "bytes": 12831,
+    "max": 7339,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 205,
+    "counts": [
+     24,
+     24
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 14,
+    "noThumb": 14,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240222/cc69bbf246474167b70dafd70ebe219e.png",
+     "https://fbbc.cdn.bcebos.com/20240222/d6af4283064f4759a43a315496501191.png",
+     "https://fbbc.cdn.bcebos.com/20240222/16b4760d072f4413bc684069123f9ca0.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240222/cc69bbf246474167b70dafd70ebe219e.png",
+     "https://fbbc.cdn.bcebos.com/20240222/d6af4283064f4759a43a315496501191.png",
+     "https://fbbc.cdn.bcebos.com/20240222/16b4760d072f4413bc684069123f9ca0.png",
+     "https://fbbc.cdn.bcebos.com/20240222/ededd8a625d04415ad4ea718f39f8d52.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20250512/9b67bad72be241698347d2dd4265bd12.png",
+     "https://fbbc.cdn.bcebos.com/20240222/4882264df2104b72b9144a7ee2a9a6d6.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%8F%B7%E6%A8%A1%E7%89%88.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E9%A3%8E%E9%99%A9.png",
+     "http://tmp/wcj9gTEOc1tO9751e4a68f2b9440bd56852387e3db3d.png",
+     "http://tmp/mDgA6dIPSEdT9751e4a68f2b9440bd56852387e3db3d.png"
+    ]
+   }
+  },
+  {
+   "id": "home-equipment",
+   "url": "/subpages/equipment/index",
+   "kind": "home",
+   "idleMs": 1504,
+   "perf": {
+    "route": 141,
+    "firstRender": 112,
+    "firstPaint": 90,
+    "fcp": 154,
+    "lcp": 154,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/cc/v1/device"
+    ],
+    "firstAt": 233,
+    "netDoneAt": 123,
+    "blocked": 0,
+    "urls": [
+     "GET /cc/v1/device +233..259",
+     "GET /sc/v1/sellers/{sid}/contents +233..271",
+     "GET /sc/v1/sellers/{sid}/footprints +234..272"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 8115,
+    "max": 5205,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 124,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 7,
+    "noThumb": 7,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E7%B1%BB%E5%9E%8B.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80%E6%A8%A1%E7%89%88.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png"
+    ]
+   }
+  },
+  {
+   "id": "home-product",
+   "url": "/subpages/product/index",
+   "kind": "home",
+   "idleMs": 1506,
+   "perf": {
+    "route": 153,
+    "firstRender": 124,
+    "firstPaint": 94,
+    "fcp": 162,
+    "lcp": 162,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 4,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/sc/v1/products"
+    ],
+    "firstAt": 204,
+    "netDoneAt": 143,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/products +204..239",
+     "GET /sc/v1/sellers/{sid}/products +204..287",
+     "GET /sc/v1/sellers/{sid}/contents +204..240",
+     "GET /sc/v1/sellers/{sid}/footprints +204..255"
+    ],
+    "counts": [
+     4,
+     4
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 9215,
+    "max": 6278,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 144,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 6,
+    "noThumb": 6,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%95%86%E5%93%81%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%95%86%E5%93%81%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%95%86%E5%93%81%E6%A0%87%E7%AD%BE.png"
+    ]
+   }
+  },
+  {
+   "id": "home-content",
+   "url": "/subpages/content/index",
+   "kind": "home",
+   "idleMs": 1507,
+   "perf": {
+    "route": 150,
+    "firstRender": 120,
+    "firstPaint": 101,
+    "fcp": 153,
+    "lcp": 153,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 5,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/cc/v1/spaces"
+    ],
+    "firstAt": 260,
+    "netDoneAt": 137,
+    "blocked": 0,
+    "urls": [
+     "GET /cc/v1/spaces +260..289",
+     "GET /sc/v1/sellers/{sid}/contents +260..305",
+     "GET /sc/v1/sellers/{sid}/catalogs +261..320",
+     "GET /sc/v1/sellers/{sid}/contents +261..303",
+     "GET /sc/v1/sellers/{sid}/footprints +261..309"
+    ],
+    "counts": [
+     5,
+     5
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 13372,
+    "max": 10123,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 138,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 21,
+    "noThumb": 21,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%9C%8B%E5%8F%8B%E5%9C%88_2.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%BE%A4%E5%8F%91_2.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%A7%81%E8%81%8A_2.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%B0%8F%E7%BA%A2%E4%B9%A6_3.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%82%B9%E8%AF%84_2.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0_2.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%8F%B7%E7%A0%81.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%93%E9%A2%98.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%9F%A5%E8%AF%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%85%AC%E5%91%8A.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AF%9D%E6%9C%AF.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%82%B9%E8%AF%84%E7%A0%81_2.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%B8%A0%E9%81%93%E7%A0%81.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%9B%BE%E7%89%87.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%96%87%E4%BB%B6.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%A7%86%E9%A2%91.png"
+    ]
+   }
+  },
+  {
+   "id": "home-stream",
+   "url": "/subpages/stream/index",
+   "kind": "home",
+   "idleMs": 1507,
+   "perf": {
+    "route": 167,
+    "firstRender": 138,
+    "firstPaint": 118,
+    "fcp": 170,
+    "lcp": 170,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 10,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/catalogs",
+     "/contents"
+    ],
+    "firstAt": 242,
+    "netDoneAt": 354,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +242..307",
+     "GET /sc/v1/sellers/{sid}/spaces +242..283",
+     "GET /sc/v1/sellers/{sid}/footprints +243..290",
+     "GET /sc/v1/sellers/{sid}/footprints +243..287",
+     "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +243..554",
+     "GET /sc/v1/sellers +244..332",
+     "GET /sc/v1/sellers +244..489",
+     "GET /sc/v1/sellers/{sid}/contents +308..356",
+     "GET /sc/v1/sellers/{sid}/contents +308..356",
+     "GET /sc/v1/sellers/{sid}/contents +309..356"
+    ],
+    "counts": [
+     10,
+     6
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 12597,
+    "max": 7743,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 415,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 11,
+    "noThumb": 11,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%8C%83%E5%9B%B4%E8%A7%84%E5%88%99.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%8C%83%E5%9B%B4%E8%A7%84%E5%88%99.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "http://tmp/skJ52KHdodDm60a4fd533e77c4767f9a285f75b345ca.png",
+     "http://tmp/pSaLFjhWznBt60a4fd533e77c4767f9a285f75b345ca.png"
+    ]
+   }
+  },
+  {
+   "id": "home-poi",
+   "url": "/subpages/poi/index",
+   "kind": "home",
+   "idleMs": 1505,
+   "perf": {
+    "route": 151,
+    "firstRender": 120,
+    "firstPaint": 95,
+    "fcp": 163,
+    "lcp": 163,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 8,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/pois",
+     "/footprints"
+    ],
+    "firstAt": 221,
+    "netDoneAt": 177,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/pois +221..337",
+     "GET /sc/v1/sellers/{sid}/pois +221..329",
+     "GET /sc/v1/sellers/{sid}/pois +222..341",
+     "GET /sc/v1/sellers/{sid}/pobs +222..335",
+     "GET /sc/v1/sellers/{sid}/pobs +222..340",
+     "GET /sc/v1/sellers/{sid}/pobs +222..335",
+     "GET /sc/v1/sellers/{sid}/footprints +343..481",
+     "GET /sc/v1/sellers/{sid}/footprints +343..482"
+    ],
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 10038,
+    "max": 6033,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 178,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 5,
+    "noThumb": 5,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%AA%92%E4%BD%93%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png"
+    ]
+   }
+  },
+  {
+   "id": "home-coupons",
+   "url": "/pages/subpackage/coupons/index",
+   "kind": "home",
+   "idleMs": 1505,
+   "perf": {
+    "route": 159,
+    "firstRender": 129,
+    "firstPaint": 98,
+    "fcp": 166,
+    "lcp": 166,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 4,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/coupon-molds"
+    ],
+    "firstAt": 204,
+    "netDoneAt": 146,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/coupon-molds +204..250",
+     "GET /sc/v1/sellers/{sid}/coupon-molds +205..249",
+     "GET /sc/v1/sellers/{sid}/coupon-molds +205..249",
+     "GET /sc/v1/sellers/{sid}/footprints +205..244"
+    ],
+    "counts": [
+     4,
+     4
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 7756,
+    "max": 5559,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 146,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 9,
+    "noThumb": 9,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20250609/7c12efb2548d4e37985074fc486ca4b7.png",
+     "https://fbbc.cdn.bcebos.com/20250609/a5249a25c1424724ac13e5bc29d24cb6.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20250609/7c12efb2548d4e37985074fc486ca4b7.png",
+     "https://fbbc.cdn.bcebos.com/20250609/a5249a25c1424724ac13e5bc29d24cb6.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20250609/1b47aa112bf44b8a9ef44856e5c7eb78.png",
+     "https://fbbc.cdn.bcebos.com/20250609/eb13f54d323c46fe8cf396e21b033ff0.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%8D%A1%E5%88%B8%E6%A0%87%E7%AD%BE.png"
+    ]
+   }
+  },
+  {
+   "id": "home-trade",
+   "url": "/pages/subpackage/transaction/index",
+   "kind": "home",
+   "idleMs": 1505,
+   "perf": {
+    "route": 157,
+    "firstRender": 127,
+    "firstPaint": 96,
+    "fcp": 164,
+    "lcp": 164,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/tc/v1/orders"
+    ],
+    "firstAt": 196,
+    "netDoneAt": 173,
+    "blocked": 0,
+    "urls": [
+     "GET /tc/v1/orders +196..257",
+     "GET /tc/v1/orders +197..321",
+     "GET /sc/v1/sellers/{sid}/footprints +197..272"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 7146,
+    "max": 4991,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 174,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 7,
+    "noThumb": 7,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20250408/90d8fa59cd2e4b4fb452165a1088d904.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png"
+    ]
+   }
+  },
+  {
+   "id": "home-activity",
+   "url": "/subpages/activitys/index",
+   "kind": "home",
+   "idleMs": 1506,
+   "perf": {
+    "route": 166,
+    "firstRender": 136,
+    "firstPaint": 99,
+    "fcp": 163,
+    "lcp": 163,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/mc/v1/activities"
+    ],
+    "firstAt": 217,
+    "netDoneAt": 138,
+    "blocked": 0,
+    "urls": [
+     "GET /mc/v1/activities +217..280",
+     "GET /mc/v1/activities +217..280",
+     "GET /sc/v1/sellers/{sid}/footprints +217..255"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 9462,
+    "max": 7301,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 139,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 5,
+    "noThumb": 5,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png"
+    ]
+   }
+  },
+  {
+   "id": "home-tag",
+   "url": "/pages/subpackage/tag/index",
+   "kind": "home",
+   "idleMs": 1506,
+   "perf": {
+    "route": 153,
+    "firstRender": 123,
+    "firstPaint": 109,
+    "fcp": 157,
+    "lcp": 157,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 1,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/tags"
+    ],
+    "firstAt": 232,
+    "netDoneAt": 148,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/tags +232..289"
+    ],
+    "counts": [
+     1,
+     1
+    ]
+   },
+   "setData": {
+    "count": 4,
+    "bytes": 4778,
+    "max": 4568,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 148,
+    "counts": [
+     4,
+     4
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 5,
+    "noThumb": 5,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%A0%87%E7%AD%BE%E8%A7%84%E5%88%99.png"
+    ]
+   }
+  },
+  {
+   "id": "home-management",
+   "url": "/subpages/management/index",
+   "kind": "home",
+   "idleMs": 1506,
+   "perf": {
+    "route": 127,
+    "firstRender": 95,
+    "firstPaint": 134,
+    "fcp": 134,
+    "lcp": 134,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 0,
+    "dup": 0,
+    "dupList": [],
+    "depth": 0,
+    "chain": [],
+    "firstAt": null,
+    "netDoneAt": null,
+    "blocked": 0,
+    "urls": [],
+    "counts": [
+     0,
+     0
+    ]
+   },
+   "setData": {
+    "count": 4,
+    "bytes": 4121,
+    "max": 3836,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 79,
+    "counts": [
+     4,
+     4
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 12,
+    "noThumb": 12,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20241223/bf6a3fdc7dee4ffbbe2c0fda7e772713.png",
+     "https://fbbc.cdn.bcebos.com/20241223/ba225f51da3640eb94fd6c2be0d9e81f.png",
+     "https://fbbc.cdn.bcebos.com/20241223/4cc2a09ac90940308c5a43cc93505c06.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20241223/bf6a3fdc7dee4ffbbe2c0fda7e772713.png",
+     "https://fbbc.cdn.bcebos.com/20241223/ba225f51da3640eb94fd6c2be0d9e81f.png",
+     "https://fbbc.cdn.bcebos.com/20241223/4cc2a09ac90940308c5a43cc93505c06.png",
+     "https://fbbc.cdn.bcebos.com/20241223/c2161aadf7564611a3214a7859cc39aa.png",
+     "https://fbbc.cdn.bcebos.com/20241224/9677e3097c204e38bb816529388fb737.png",
+     "https://fbbc.cdn.bcebos.com/20241224/434ff341f891438a80b77edd30852d5a.png",
+     "https://fbbc.cdn.bcebos.com/20241224/894d56a0386b4a2dabe62623d25ba827.png",
+     "https://fbbc.cdn.bcebos.com/20241227/cd426734b8ba491294b13720e1adb0d4.png",
+     "https://fbbc.cdn.bcebos.com/20241227/81fbcc41b58348f0af6185d772f520e7.png",
+     "https://fbbc.cdn.bcebos.com/20241227/1b0109cffd164b8e84b61c81ef3562fc.png",
+     "https://fbbc.cdn.bcebos.com/20241227/ef129dd1d40f45eb87dffee30333ed86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png"
+    ]
+   }
+  },
+  {
+   "id": "list-customer",
+   "url": "/subpages/customer/customer-list/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 172,
+    "firstRender": 144,
+    "firstPaint": 105,
+    "fcp": 173,
+    "lcp": 289,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/contents"
+    ],
+    "firstAt": 265,
+    "netDoneAt": 186,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/contents +265..306",
+     "GET /sc/v1/sellers/{sid}/members +265..682"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 16,
+    "bytes": 47681,
+    "max": 32545,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 189,
+    "counts": [
+     16,
+     16
+    ]
+   },
+   "bottom": {
+    "count": 6,
+    "bytes": 33304,
+    "first": {
+     "req": 1,
+     "count": 6,
+     "bytes": 32213,
+     "max": 31821,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 140
+    },
+    "second": {
+     "req": 1,
+     "count": 6,
+     "bytes": 33304,
+     "max": 32912,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 128
+    }
+   },
+   "images": {
+    "total": 8,
+    "noThumb": 8,
+    "hosts": [
+     "feibingassets.oss-cn-beijing.aliyuncs.com",
+     "feibingassets.cdn.bcebos.com",
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"
+    ],
+    "all": [
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/icon/ADMIN.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/champion.png",
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20240218/dc3200e8a26e484ab01ea890adc362f1.png"
+    ]
+   }
+  },
+  {
+   "id": "list-clientele",
+   "url": "/subpages/customer/clientele/index",
+   "kind": "list",
+   "idleMs": 1507,
+   "perf": {
+    "route": 161,
+    "firstRender": 132,
+    "firstPaint": 111,
+    "fcp": 159,
+    "lcp": 211,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/catalogs"
+    ],
+    "firstAt": 227,
+    "netDoneAt": 149,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +227..283",
+     "GET /sc/v2/sellers/{sid}/activities +227..291"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 61127,
+    "max": 53097,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 153,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 68363,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 79464,
+     "max": 79237,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 96
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 68363,
+     "max": 68136,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 99
+    }
+   },
+   "images": {
+    "total": 9,
+    "noThumb": 9,
+    "hosts": [
+     "feibingassets.oss-cn-beijing.aliyuncs.com",
+     "feibingassets.cdn.bcebos.com",
+     "fbbc.cdn.bcebos.com",
+     "rescdn.qqmail.com"
+    ],
+    "sample": [
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"
+    ],
+    "all": [
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/icon/ADMIN.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/champion.png",
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbbc.cdn.bcebos.com/20260916/2d350e59d35046c59262986d3413b65f.png"
+    ]
+   }
+  },
+  {
+   "id": "list-shop",
+   "url": "/subpages/shop/shop-list/index",
+   "kind": "list",
+   "idleMs": 1504,
+   "perf": {
+    "route": 150,
+    "firstRender": 121,
+    "firstPaint": 108,
+    "fcp": 160,
+    "lcp": 392,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/contents",
+     "/shops/count"
+    ],
+    "firstAt": 215,
+    "netDoneAt": 333,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/contents +215..255",
+     "GET /sc/v1/sellers/{sid}/shops/count +256..289",
+     "GET /sc/v1/sellers/{sid}/shops +256..508"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 16,
+    "bytes": 39755,
+    "max": 27873,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 334,
+    "counts": [
+     16,
+     16
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 27875,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 34200,
+     "max": 33969,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 74
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 27875,
+     "max": 27644,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 63
+    }
+   },
+   "images": {
+    "total": 15,
+    "noThumb": 15,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "rescdn.qqmail.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%9F%A5%E8%AF%86%E5%BA%93.png",
+     "https://fbbc.cdn.bcebos.com/20250616/8b530aaf5d784aab865bd6681ae3e8b2.png",
+     "https://fbbc.cdn.bcebos.com/20250616/6420fa4dd77c4c72b7c0cfd87c4c2e7f.png",
+     "https://fbbc.cdn.bcebos.com/20250616/66d42b2f91a04944ad7dbfd1cc612053.png",
+     "https://fbbc.cdn.bcebos.com/20250616/f0aaad19a7bb47b1a6df8f8394756121.png",
+     "https://fbbc.cdn.bcebos.com/20250616/ce5f7b88eb3548839845786690821959.png",
+     "https://fbbc.cdn.bcebos.com/20250616/826676962e8f4a3ca20eab5756842eee.png",
+     "https://fbbc.cdn.bcebos.com/20250205/6d610476115d4631b92ead545b77662c.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbbc.cdn.bcebos.com/20261202/5a4e96150bf345fd95690376d77022e8.jpg",
+     "https://fbbc.cdn.bcebos.com/20260916/2d350e59d35046c59262986d3413b65f.png",
+     "https://fbbc.cdn.bcebos.com/20260904/a5e4ea11d67e4878964749a90d981411.jpeg"
+    ]
+   }
+  },
+  {
+   "id": "list-task",
+   "url": "/subpages/task/task-list/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 150,
+    "firstRender": 120,
+    "firstPaint": 107,
+    "fcp": 159,
+    "lcp": 223,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/catalogs"
+    ],
+    "firstAt": 841,
+    "netDoneAt": 160,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +841..884",
+     "GET /sc/v1/sellers/{sid}/contents +841..881",
+     "GET /mc/v2/tasks +841..986"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 49470,
+    "max": 42533,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 163,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 64991,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 55333,
+     "max": 55106,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 110
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 64991,
+     "max": 64764,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 130
+    }
+   },
+   "images": {
+    "total": 4,
+    "noThumb": 4,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "web-scrm-test.feibing.tech"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20261021/40639beb7e824332b8446bf2bde3b476.jpg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20261021/40639beb7e824332b8446bf2bde3b476.jpg",
+     "https://fbbc.cdn.bcebos.com/20261015/37c2ebd7b567420bb0a1e517e57755d6.jpg"
+    ]
+   }
+  },
+  {
+   "id": "list-plan",
+   "url": "/subpages/task/plan-list/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 143,
+    "firstRender": 113,
+    "firstPaint": 105,
+    "fcp": 153,
+    "lcp": 221,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/catalogs",
+     "/mc/v1/plans"
+    ],
+    "firstAt": 223,
+    "netDoneAt": 160,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +223..264",
+     "GET /sc/v1/sellers/{sid}/contents +223..262",
+     "GET /mc/v1/plans +266..295"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 21546,
+    "max": 14443,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 161,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 15614,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 17147,
+     "max": 16920,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 52
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 15614,
+     "max": 15387,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 53
+    }
+   },
+   "images": {
+    "total": 6,
+    "noThumb": 6,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "rescdn.qqmail.com",
+     "web-scrm-test.feibing.tech"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20250826/7152b2524f2d476a9acef866af49b628.jpg",
+     "https://fbbc.cdn.bcebos.com/20251106/04caa29d947c47e988a610c005e59e8c.png",
+     "https://fbbc.cdn.bcebos.com/20251110/b3cb1aa400b04dc08df5a933505c207b.jpg"
+    ]
+   }
+  },
+  {
+   "id": "list-equipment",
+   "url": "/subpages/equipment/equipment-list/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 152,
+    "firstRender": 122,
+    "firstPaint": 102,
+    "fcp": 154,
+    "lcp": 222,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/catalogs"
+    ],
+    "firstAt": 196,
+    "netDoneAt": 143,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +196..247",
+     "GET /sc/v1/sellers/{sid}/contents +197..254",
+     "GET /cc/v1/device +197..238"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 16,
+    "bytes": 12673,
+    "max": 5254,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 147,
+    "counts": [
+     16,
+     16
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 9,
+    "noThumb": 9,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "web-scrm-test.feibing.tech"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20250613/968fc90cadb3409db07eca9b8a245160.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80%E6%A8%A1%E7%89%88.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20250613/968fc90cadb3409db07eca9b8a245160.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E5%B7%A1%E6%A3%80%E6%A8%A1%E7%89%88.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20250611/c3a10df063ed4aacbd38c9fecaf8be73.jpg",
+     "https://fbbc.cdn.bcebos.com/20250526/0cb1dbac530d4ffd8ed8bef963f724c8.png",
+     "https://fbbc.cdn.bcebos.com/20241217/3cbd50f9f1ea4b4ea80745ecce9155fa.png",
+     "https://fbbc.cdn.bcebos.com/20250425/dab2793ca51f4e69bd7c291a2b26f78e.png",
+     "https://fbbc.cdn.bcebos.com/20241204/939896be6e0f4d31bfa0ff2f4eb7e0af.png"
+    ]
+   }
+  },
+  {
+   "id": "list-product",
+   "url": "/subpages/product/product-list-new/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 144,
+    "firstRender": 115,
+    "firstPaint": 96,
+    "fcp": 144,
+    "lcp": 344,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/catalogs",
+     "/sc/v1/products"
+    ],
+    "firstAt": 202,
+    "netDoneAt": 196,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +202..248",
+     "GET /sc/v1/sellers/{sid}/contents +202..244",
+     "GET /sc/v1/products +249..313"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 21531,
+    "max": 15486,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 197,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 16255,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 16293,
+     "max": 16066,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 141
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 16255,
+     "max": 16028,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 75
+    }
+   },
+   "images": {
+    "total": 34,
+    "noThumb": 34,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "fdev.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20260309/bf9ad3fa652445fdab0b172393d882de.png",
+     "https://fbbc.cdn.bcebos.com/20260116/c1fb54dd48e3440abb4f250457ebf107.jpg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20260309/bf9ad3fa652445fdab0b172393d882de.png",
+     "https://fbbc.cdn.bcebos.com/20260116/c1fb54dd48e3440abb4f250457ebf107.jpg",
+     "https://fbbc.cdn.bcebos.com/20260106/1d46d130883a4c3a922c734bca88d21f.jpg",
+     "https://fbbc.cdn.bcebos.com/20251113/6b1649975eb14541800ad48e85f90024.png",
+     "https://fbbc.cdn.bcebos.com/20240413/972d687443224d1391c27e8075794cc5.png",
+     "https://fdev.cdn.bcebos.com/20220525/ea96025f688646dbb979307bdef70e68.png",
+     "https://fdev.cdn.bcebos.com/20220523/59fb83cae32443f588d2935643ca12f1.png",
+     "https://fbbc.cdn.bcebos.com/20240413/77761703b358404c93415c004cc39d6e.png",
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fdev.cdn.bcebos.com/20220523/cd02f6fafaab4289bc2cd9287c368834.png",
+     "https://fbbc.cdn.bcebos.com/20251105/14cc97b9aa1640928e8dd19775b8afed.webp",
+     "https://fbbc.cdn.bcebos.com/20250425/45286195490b419ba6ae2deb70ba7750.jpg",
+     "https://fbbc.cdn.bcebos.com/20241106/9b55990b22254c7ba13f5dc1c03f0937.png",
+     "https://fbbc.cdn.bcebos.com/20250423/160abcfdcfc747f9bd172dd8704fa035.jpeg",
+     "https://fbbc.cdn.bcebos.com/20250423/2106629ca1cc420c83edf788d6ce1236.jpeg",
+     "https://fbbc.cdn.bcebos.com/20250423/8bd5e0a57bd24d93a152dfad44205eb2.jpeg",
+     "https://fbbc.cdn.bcebos.com/20250423/833119ca92e34409aec6574daef89f59.jpg",
+     "https://fbbc.cdn.bcebos.com/20250423/58176e943dec49ecb16481d42fa7808c.jpg",
+     "https://fbbc.cdn.bcebos.com/20250422/2151d63eba194afd8eaacf722c96b619.jpg",
+     "https://fbbc.cdn.bcebos.com/20250422/1f6654a13cd74ba78a430b02890b5e12.jpg",
+     "https://fbbc.cdn.bcebos.com/20250421/8acf813719ff4ac3b53557070ef824be.png",
+     "https://fdev.cdn.bcebos.com/20220523/337928adaa0f4f1ca1ddb120b5370f2e.png",
+     "https://fbbc.cdn.bcebos.com/20250219/effa1a88294445b7b673171585b5f523.jpg",
+     "https://fbbc.cdn.bcebos.com/20240918/5edd14405f424534a904fc2b0794e0af.jpg",
+     "https://fbbc.cdn.bcebos.com/20240918/e579948db6264618a7b3cc16ecb3d644.jpg",
+     "https://fbbc.cdn.bcebos.com/20240820/c00a753364dc420f92d56f3de8c93a65.jpg",
+     "https://fbbc.cdn.bcebos.com/20240910/db9ab7baf4d14648813d27cd5cb9ba25.gif",
+     "https://fbbc.cdn.bcebos.com/20240903/f544327826fa484d890a8ae6108122cf.jpg",
+     "https://fbbc.cdn.bcebos.com/20240312/971d71b989b640b2b32c6369d7d6c80e.jpg",
+     "https://fbbc.cdn.bcebos.com/20231209/fad571f437f846e6bf156e1cc1c174cb.jpg",
+     "https://fbbc.cdn.bcebos.com/20230915/0b8718ec5cad42a289c6b9f2ba84b2b4.jpeg",
+     "https://fbbc.cdn.bcebos.com/20230918/19c99f2790904f098d9d5623369ec81a.jpg",
+     "https://fbbc.cdn.bcebos.com/20231102/e5be1a6c056546679956bc173cf4e0eb.jpg"
+    ]
+   }
+  },
+  {
+   "id": "list-material",
+   "url": "/subpages/content/material-list",
+   "kind": "list",
+   "idleMs": 1504,
+   "perf": {
+    "route": 129,
+    "firstRender": 98,
+    "firstPaint": 86,
+    "fcp": 134,
+    "lcp": 218,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/catalogs",
+     "/contents"
+    ],
+    "firstAt": 225,
+    "netDoneAt": 157,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +225..264",
+     "GET /sc/v1/sellers/{sid}/contents +225..261",
+     "GET /sc/v1/sellers/{sid}/contents +262..339"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 49118,
+    "max": 42994,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 161,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 66193,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 90478,
+     "max": 90247,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 100
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 66193,
+     "max": 65962,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 158
+    }
+   },
+   "images": {
+    "total": 4,
+    "noThumb": 4,
+    "hosts": [
+     "rescdn.qqmail.com",
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbbc.cdn.bcebos.com/20260121/3d032fba93cf44289f5bb357e250e480.png",
+     "https://fbbc.cdn.bcebos.com/20260113/fee0cb9d067a4ef884576b9afde5bb51.jpg"
+    ],
+    "all": [
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbbc.cdn.bcebos.com/20260121/3d032fba93cf44289f5bb357e250e480.png",
+     "https://fbbc.cdn.bcebos.com/20260113/fee0cb9d067a4ef884576b9afde5bb51.jpg",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%9B%BE%E7%89%87_list_2.png"
+    ]
+   }
+  },
+  {
+   "id": "list-stream",
+   "url": "/subpages/stream/stream-list/index",
+   "kind": "list",
+   "idleMs": 1506,
+   "perf": {
+    "route": 133,
+    "firstRender": 103,
+    "firstPaint": 91,
+    "fcp": 143,
+    "lcp": 175,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/catalogs"
+    ],
+    "firstAt": 199,
+    "netDoneAt": 106,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +199..245",
+     "GET /sc/v1/sellers/{sid}/spaces +200..248"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 8871,
+    "max": 4611,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 107,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 4,
+    "noThumb": 4,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20251224/a8be7370605f4d6c8e7fb306e2a125f5.jpg",
+     "https://fbbc.cdn.bcebos.com/20250528/a404967e170e4e03aa2cca8e5286e37b.jpeg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20251224/a8be7370605f4d6c8e7fb306e2a125f5.jpg",
+     "https://fbbc.cdn.bcebos.com/20250528/a404967e170e4e03aa2cca8e5286e37b.jpeg",
+     "https://fbbc.cdn.bcebos.com/20250222/afb30efe26474d0eb6c4e7cf4f9b84fd.jpg"
+    ]
+   }
+  },
+  {
+   "id": "list-coupon",
+   "url": "/pages/subpackage/coupons/coupon-list/index",
+   "kind": "list",
+   "idleMs": 1506,
+   "perf": {
+    "route": 134,
+    "firstRender": 102,
+    "firstPaint": 95,
+    "fcp": 127,
+    "lcp": 179,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 1,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/coupon-molds"
+    ],
+    "firstAt": 213,
+    "netDoneAt": 138,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/coupon-molds +213..352"
+    ],
+    "counts": [
+     1,
+     1
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 9575,
+    "max": 5688,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 140,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 6916,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 6532,
+     "max": 6305,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 74
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 6916,
+     "max": 6689,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 101
+    }
+   },
+   "images": {
+    "total": 1,
+    "noThumb": 1,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png"
+    ]
+   }
+  },
+  {
+   "id": "list-activity",
+   "url": "/subpages/activitys/activitys-list-two/index",
+   "kind": "list",
+   "idleMs": 1507,
+   "perf": {
+    "route": 154,
+    "firstRender": 125,
+    "firstPaint": 104,
+    "fcp": 152,
+    "lcp": 236,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/catalogs"
+    ],
+    "firstAt": 197,
+    "netDoneAt": 169,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +197..237",
+     "GET /mc/v1/activities +197..298"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 13293,
+    "max": 7256,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 170,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 7922,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 7892,
+     "max": 7665,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 95
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 7922,
+     "max": 7695,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 100
+    }
+   },
+   "images": {
+    "total": 5,
+    "noThumb": 5,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "web-scrm-test.feibing.tech",
+     "fbwebassets.su.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbwebassets.su.bcebos.com/xcx-static/images/default_banner.jpeg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbwebassets.su.bcebos.com/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20260824/543c40b5867b4452bb350dabbb6bec96.png",
+     "https://fbbc.cdn.bcebos.com/20260902/e20db6397daa491e965a4ea8a706266a.jpg"
+    ]
+   }
+  },
+  {
+   "id": "list-trade",
+   "url": "/pages/subpackage/transaction/new-list/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 246,
+    "firstRender": 218,
+    "firstPaint": 181,
+    "fcp": 249,
+    "lcp": 329,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 1,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/tc/v1/orders"
+    ],
+    "firstAt": 176,
+    "netDoneAt": 262,
+    "blocked": 0,
+    "urls": [
+     "GET /tc/v1/orders +176..262"
+    ],
+    "counts": [
+     1,
+     1
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 5713,
+    "max": 3171,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 263,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": {
+    "count": 4,
+    "bytes": 4479,
+    "first": {
+     "req": 1,
+     "count": 4,
+     "bytes": 4116,
+     "max": 3889,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 182
+    },
+    "second": {
+     "req": 1,
+     "count": 4,
+     "bytes": 4479,
+     "max": 4252,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 83
+    }
+   },
+   "images": {
+    "total": 4,
+    "noThumb": 4,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20241203/2b136c0303d54a66ad395214ce50d75f.png",
+     "https://fbbc.cdn.bcebos.com/20260116/c1fb54dd48e3440abb4f250457ebf107.jpg",
+     "https://fbbc.cdn.bcebos.com/20240918/5edd14405f424534a904fc2b0794e0af.jpg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20241203/2b136c0303d54a66ad395214ce50d75f.png",
+     "https://fbbc.cdn.bcebos.com/20260116/c1fb54dd48e3440abb4f250457ebf107.jpg",
+     "https://fbbc.cdn.bcebos.com/20240918/5edd14405f424534a904fc2b0794e0af.jpg",
+     "https://fbbc.cdn.bcebos.com/20250208/f1e7aaeb3fd34848abc9c0e34a71fc09.jpg"
+    ]
+   }
+  },
+  {
+   "id": "list-tag",
+   "url": "/pages/subpackage/tag/tag-list/index",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 256,
+    "firstRender": 226,
+    "firstPaint": 198,
+    "fcp": 267,
+    "lcp": 267,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 10,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/catalogs",
+     "/tags"
+    ],
+    "firstAt": 226,
+    "netDoneAt": 332,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +226..270",
+     "GET /sc/v1/sellers/{sid}/tags +271..389",
+     "GET /sc/v1/sellers/{sid}/tags +271..388",
+     "GET /sc/v1/sellers/{sid}/tags +271..389",
+     "GET /sc/v1/sellers/{sid}/tags +272..388",
+     "GET /sc/v1/sellers/{sid}/tags +272..389",
+     "GET /sc/v1/sellers/{sid}/tags +272..388",
+     "GET /sc/v1/sellers/{sid}/tags +273..388",
+     "GET /sc/v1/sellers/{sid}/tags +273..389",
+     "GET /sc/v1/sellers/{sid}/tags +273..388"
+    ],
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "setData": {
+    "count": 8,
+    "bytes": 4930,
+    "max": 2659,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 333,
+    "counts": [
+     8,
+     8
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 0,
+    "noThumb": 0,
+    "hosts": [],
+    "sample": [],
+    "all": []
+   }
+  },
+  {
+   "id": "list-poi",
+   "url": "/subpages/poi/list?kind=poi",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 139,
+    "firstRender": 110,
+    "firstPaint": 90,
+    "fcp": 138,
+    "lcp": 174,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/contents",
+     "/catalogs"
+    ],
+    "firstAt": 210,
+    "netDoneAt": 121,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/contents +210..269",
+     "GET /sc/v1/sellers/{sid}/catalogs +270..316",
+     "GET /sc/v1/sellers/{sid}/pois +270..314"
+    ],
+    "counts": [
+     3,
+     2
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 15654,
+    "max": 6156,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 122,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": {
+    "count": 0,
+    "bytes": 0,
+    "first": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    },
+    "second": {
+     "req": 0,
+     "count": 0,
+     "bytes": 0,
+     "max": 0,
+     "lastAt": null
+    }
+   },
+   "images": {
+    "total": 5,
+    "noThumb": 5,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20260106/24536959091647a89d7fbcb252b3ed3e.jpg",
+     "https://fbbc.cdn.bcebos.com/20250425/dab2793ca51f4e69bd7c291a2b26f78e.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbbc.cdn.bcebos.com/20260106/24536959091647a89d7fbcb252b3ed3e.jpg",
+     "https://fbbc.cdn.bcebos.com/20250425/dab2793ca51f4e69bd7c291a2b26f78e.png",
+     "https://fbbc.cdn.bcebos.com/20241204/939896be6e0f4d31bfa0ff2f4eb7e0af.png",
+     "https://fbbc.cdn.bcebos.com/20241018/db28145f28c940f5b150b91c41905299.png"
+    ]
+   }
+  },
+  {
+   "id": "list-ip",
+   "url": "/subpages/ip/ip-all-list/index?code=preQrCode",
+   "kind": "list",
+   "idleMs": 1505,
+   "perf": {
+    "route": 126,
+    "firstRender": 97,
+    "firstPaint": 89,
+    "fcp": 125,
+    "lcp": 205,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/catalogs"
+    ],
+    "firstAt": 225,
+    "netDoneAt": 133,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/catalogs +225..269",
+     "GET /sc/v1/sellers/{sid}/places +225..456"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 71878,
+    "max": 61164,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 135,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": {
+    "count": 6,
+    "bytes": 65436,
+    "first": {
+     "req": 1,
+     "count": 6,
+     "bytes": 58160,
+     "max": 52891,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 235
+    },
+    "second": {
+     "req": 1,
+     "count": 6,
+     "bytes": 65436,
+     "max": 57656,
+     "maxKeys": "",
+     "maxWho": "vdSyncBatch",
+     "lastAt": 172
+    }
+   },
+   "images": {
+    "total": 34,
+    "noThumb": 34,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "fbac.cdn.bcebos.com",
+     "fdev.cdn.bcebos.com",
+     "rescdn.qqmail.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbac.cdn.bcebos.com/20261202/8f675da01c7f485587ea561ce94cc73b.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/71a3247654114b6c8c143fa778735ddd.jpg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png",
+     "https://fbac.cdn.bcebos.com/20261202/8f675da01c7f485587ea561ce94cc73b.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/71a3247654114b6c8c143fa778735ddd.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/cbcd279fd35347eba64b51c3c212c07c.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/c8fd0e04096b4bc38c4c45dddf4cdf9c.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/e76d6e318e89436ca4ba21b8a9dfc498.jpg",
+     "https://fbac.cdn.bcebos.com/20261210/e397411ed9244532949456f3f075a7aa.jpg",
+     "https://fbac.cdn.bcebos.com/20261201/eb4360404e2c40b49ef2160298d9d09c.jpg",
+     "https://fbac.cdn.bcebos.com/20261126/eb0619708d4940a5b55ae851cb6418dd.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/1920fb76a62642e3a8d2a405eac0e0dc.jpg",
+     "https://fbac.cdn.bcebos.com/20261113/eb719414e437497f921c803b69771749.jpg",
+     "https://fbbc.cdn.bcebos.com/20260916/2d350e59d35046c59262986d3413b65f.png",
+     "https://fbac.cdn.bcebos.com/20261202/049572d0832144f58f4a297fb565fd71.png",
+     "https://fdev.cdn.bcebos.com/20211106/cc05cd06d8b0483b9c5c98ea477771e5.jpg",
+     "https://fbbc.cdn.bcebos.com/20261202/5a4e96150bf345fd95690376d77022e8.jpg",
+     "https://fdev.cdn.bcebos.com/20230711/79dc2da81da64a07b4d91573a8661198.png",
+     "https://fdev.cdn.bcebos.com/20260807/1786097464262368880.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/13fccb3185204b6495172a98bb121317.png",
+     "https://fdev.cdn.bcebos.com/20260713/1783915701507025850.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/e56bab488cec430d82e0396c1a8d3fc8.png",
+     "https://fbbc.cdn.bcebos.com/20260910/ed499b39110a44079759565a1f88b3a1.jpg",
+     "https://fdev.cdn.bcebos.com/20261113/1794567918730688212.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/09da0969a8834ae68318e9bebe209c88.png",
+     "https://fdev.cdn.bcebos.com/20261113/1794567902317849631.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/70d5d7aefdb44cb5b9daa4e11609f52c.png",
+     "https://fbbc.cdn.bcebos.com/20260227/ce2998f1993940d4ac43884578d960b3.png",
+     "https://fdev.cdn.bcebos.com/20261105/1793878369989299508.jpg",
+     "https://fbac.cdn.bcebos.com/20261210/310f3f16af214f1f877002ea85180bee.png",
+     "https://fbac.cdn.bcebos.com/20261201/6d79a42e533f48d4b208995be1f01b4e.png",
+     "https://fdev.cdn.bcebos.com/20261201/1796110064611294266.jpg",
+     "https://fbac.cdn.bcebos.com/20261126/2e2e083f0c8a4eb7aa5c4175ac1e05b4.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbac.cdn.bcebos.com/20261113/9d5bea0d900e41269ac5bbb1b3270a40.png",
+     "https://fbac.cdn.bcebos.com/20261113/2f96eb9c14cc4a51add0690ead74aca9.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-shop",
+   "url": "/subpages/shop/shop-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1504,
+   "perf": {
+    "route": 152,
+    "firstRender": 121,
+    "firstPaint": 90,
+    "fcp": 158,
+    "lcp": 174,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 4,
+    "dup": 0,
+    "dupList": [],
+    "depth": 3,
+    "chain": [
+     "/cc/v1/contents",
+     "/shops/6b10d9e66f0c69041b4775d2",
+     "/rpt_daily_shop_data_stat/statistics"
+    ],
+    "firstAt": 245,
+    "netDoneAt": 199,
+    "blocked": 0,
+    "urls": [
+     "GET /cc/v1/contents +245..273",
+     "GET /sc/v1/sellers/{sid}/shops/6b10d9e66f0c69041b4775d2 +273..307",
+     "POST /sc/v1/sellers/{sid}/rpt_daily_shop_data_stat/statistics +310..375",
+     "GET /sc/v1/sellers/{sid}/footprints +310..346"
+    ],
+    "counts": [
+     4,
+     3
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 13965,
+    "max": 8020,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 200,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 22,
+    "noThumb": 22,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "rescdn.qqmail.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png",
+     "https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png",
+     "https://fbbc.cdn.bcebos.com/20250408/e562859410a24b6c8dd45f1cc81db039.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png",
+     "https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png",
+     "https://fbbc.cdn.bcebos.com/20250408/e562859410a24b6c8dd45f1cc81db039.png",
+     "https://fbbc.cdn.bcebos.com/20250408/e479f70eccc6426abea941446eb4be9f.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86%E6%9E%B6%E6%9E%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%AE%A2%E6%88%B7%E7%BE%A4%E6%A8%A1%E7%89%88.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%AA%92%E4%BD%93%E7%9F%A9%E9%98%B5.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%A7%81%E5%9F%9F%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E7%89%A9%E6%96%99%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%B4%BB%E5%8A%A8%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A2%E5%8D%95%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%8D%A1%E5%88%B8%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%91%98%E5%B7%A5%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%95%86%E5%93%81%E7%B1%BB%E5%9E%8B.png",
+     "https://fbbc.cdn.bcebos.com/20250205/6d610476115d4631b92ead545b77662c.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-user",
+   "url": "/subpages/customer/user-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1506,
+   "perf": {
+    "route": 149,
+    "firstRender": 120,
+    "firstPaint": 102,
+    "fcp": 154,
+    "lcp": 170,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 7,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/members/6b17e50d117c066750d498e1",
+     "/fb/data"
+    ],
+    "firstAt": 238,
+    "netDoneAt": 301,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/members/6b17e50d117c066750d498e1 +238..277",
+     "POST /sc/v1/sellers/{sid}/fb/data +280..420",
+     "GET /tc/v1/orders +280..311",
+     "GET /sc/v2/sellers/{sid}/activities +280..325",
+     "GET /sc/v1/sellers/{sid}/participants +280..495",
+     "GET /sc/v1/sellers/{sid}/coupons +280..332",
+     "POST /sc/v1/sellers/{sid}/fb/data +281..368"
+    ],
+    "counts": [
+     7,
+     7
+    ]
+   },
+   "setData": {
+    "count": 22,
+    "bytes": 10117,
+    "max": 6308,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 302,
+    "counts": [
+     22,
+     22
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 11,
+    "noThumb": 11,
+    "hosts": [
+     "feibingassets.oss-cn-beijing.aliyuncs.com",
+     "feibingassets.cdn.bcebos.com",
+     "fbbc.cdn.bcebos.com",
+     "rescdn.qqmail.com"
+    ],
+    "sample": [
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"
+    ],
+    "all": [
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/wechat.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/qy-wechat.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/icon/ADMIN.png",
+     "https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/champion.png",
+     "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+     "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-task",
+   "url": "/subpages/task/task-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1507,
+   "perf": {
+    "route": 166,
+    "firstRender": 136,
+    "firstPaint": 106,
+    "fcp": 170,
+    "lcp": 290,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 9,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/mc/v2/tasks/6ad875f7117c06fc7f6a0823",
+     "/mc/v2/tasks"
+    ],
+    "firstAt": 247,
+    "netDoneAt": 266,
+    "blocked": 0,
+    "urls": [
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823 +247..325",
+     "GET /mc/v2/tasks +331..492",
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +332..491",
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +332..493",
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +332..491",
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +332..490",
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +332..491",
+     "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823/subTasks +332..491",
+     "GET /sc/v1/sellers/{sid}/footprints +332..387"
+    ],
+    "counts": [
+     9,
+     9
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 18874,
+    "max": 6828,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 267,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 15,
+    "noThumb": 15,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "web-scrm-test.feibing.tech"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240524/1faa220881a64450b44dd7fba50f0a42.png",
+     "https://fbbc.cdn.bcebos.com/20240524/d4244c5fe2ae4a4280e32f1a73ac7614.png",
+     "https://fbbc.cdn.bcebos.com/20240812/10550c2b137547f3be4e2c1aefa2cedf.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240524/1faa220881a64450b44dd7fba50f0a42.png",
+     "https://fbbc.cdn.bcebos.com/20240524/d4244c5fe2ae4a4280e32f1a73ac7614.png",
+     "https://fbbc.cdn.bcebos.com/20240812/10550c2b137547f3be4e2c1aefa2cedf.png",
+     "https://fbbc.cdn.bcebos.com/20240812/70d4314e320740ec9484d738f8a5e30a.png",
+     "https://fbbc.cdn.bcebos.com/20240812/db2cd6d2bf9f479bb3968510a7a08a25.png",
+     "https://fbbc.cdn.bcebos.com/20240812/88b3c2b4ee614c04867c73a16f1eb099.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%9F%8E%E5%B8%82%E6%9E%B6%E6%9E%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%8C%83%E5%9B%B4%E8%A7%84%E5%88%99.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20261021/40639beb7e824332b8446bf2bde3b476.jpg",
+     "https://fbbc.cdn.bcebos.com/20240815/c645ce800d554625acc94e366a9d95d2.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-plan",
+   "url": "/subpages/task/plan-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1504,
+   "perf": {
+    "route": 140,
+    "firstRender": 112,
+    "firstPaint": 98,
+    "fcp": 146,
+    "lcp": 198,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 5,
+    "dup": 0,
+    "dupList": [],
+    "depth": 3,
+    "chain": [
+     "/mc/v1/plans/692054aad9176d05e22d9c0d",
+     "/contents",
+     "/mc/v2/tasks"
+    ],
+    "firstAt": 242,
+    "netDoneAt": 307,
+    "blocked": 0,
+    "urls": [
+     "GET /mc/v1/plans/692054aad9176d05e22d9c0d +242..297",
+     "GET /sc/v1/sellers/{sid}/contents +301..340",
+     "GET /sc/v1/sellers/{sid}/footprints +302..337",
+     "GET /mc/v2/tasks +341..478",
+     "GET /mc/v2/tasks +341..477"
+    ],
+    "counts": [
+     5,
+     5
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 54490,
+    "max": 48728,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 308,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 9,
+    "noThumb": 9,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "rescdn.qqmail.com",
+     "web-scrm-test.feibing.tech",
+     "fb-dev.oss-cn-shanghai.aliyuncs.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg",
+     "https://fbbc.cdn.bcebos.com/20240413/77761703b358404c93415c004cc39d6e.png",
+     "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20220523/59fb83cae32443f588d2935643ca12f1.png",
+     "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20220525/ea96025f688646dbb979307bdef70e68.png",
+     "https://fbbc.cdn.bcebos.com/20240413/848ed4e8c07941e889bef9571f7e4c74.png",
+     "https://fbbc.cdn.bcebos.com/20251117/b054c7571c7c461cb04c3d4f09598c5d.jpg"
+    ]
+   }
+  },
+  {
+   "id": "detail-connect",
+   "url": "/subpages/connect/connect-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1505,
+   "perf": {
+    "route": 138,
+    "firstRender": 108,
+    "firstPaint": 103,
+    "fcp": 171,
+    "lcp": 171,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/mc/v1/activities/wrV3cNDAAAhj3LGaMw3nFFKE1gwNxtmg",
+     "/partners"
+    ],
+    "firstAt": 220,
+    "netDoneAt": 170,
+    "blocked": 0,
+    "urls": [
+     "GET /mc/v1/activities/wrV3cNDAAAhj3LGaMw3nFFKE1gwNxtmg +220..259",
+     "GET /sc/v1/sellers/{sid}/partners +261..299"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 6211,
+    "max": 2562,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 170,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 1,
+    "noThumb": 1,
+    "hosts": [
+     "fb-dev.oss-cn-shanghai.aliyuncs.com"
+    ],
+    "sample": [
+     "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20220523/337928adaa0f4f1ca1ddb120b5370f2e.png"
+    ],
+    "all": [
+     "https://fb-dev.oss-cn-shanghai.aliyuncs.com/20220523/337928adaa0f4f1ca1ddb120b5370f2e.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-equipment",
+   "url": "/subpages/equipment/equipment-info/index?id=…",
+   "kind": "detail",
+   "idleMs": 1503,
+   "perf": {
+    "route": 109,
+    "firstRender": 79,
+    "firstPaint": 75,
+    "fcp": 123,
+    "lcp": 175,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/cc/v1/devices/688767d82505643cfb068dd5",
+     "/cc/v1/scannerdevice"
+    ],
+    "firstAt": 215,
+    "netDoneAt": 125,
+    "blocked": 0,
+    "urls": [
+     "GET /cc/v1/devices/688767d82505643cfb068dd5 +215..252",
+     "GET /cc/v1/scannerdevice +254..295"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 12041,
+    "max": 9328,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 126,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 3,
+    "noThumb": 3,
+    "hosts": [
+     "rescdn.qqmail.com",
+     "fbbc.cdn.bcebos.com",
+     "web-scrm-test.feibing.tech"
+    ],
+    "sample": [
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbbc.cdn.bcebos.com/20250722/97f509ae53374f1bb328cfc6be31c5b7.jpg",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg"
+    ],
+    "all": [
+     "https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png",
+     "https://fbbc.cdn.bcebos.com/20250722/97f509ae53374f1bb328cfc6be31c5b7.jpg",
+     "https://web-scrm-test.feibing.tech/xcx-static/images/default_banner.jpeg"
+    ]
+   }
+  },
+  {
+   "id": "detail-product",
+   "url": "/subpages/product/product-info/index?id=…",
+   "kind": "detail",
+   "idleMs": 1504,
+   "perf": {
+    "route": 110,
+    "firstRender": 82,
+    "firstPaint": 88,
+    "fcp": 120,
+    "lcp": 156,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/products/69b9101bc3242c0fee0fd674"
+    ],
+    "firstAt": 227,
+    "netDoneAt": 106,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/products/69b9101bc3242c0fee0fd674 +227..275",
+     "GET /sc/v1/sellers/{sid}/footprints +227..262"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 5053,
+    "max": 3721,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 107,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 2,
+    "noThumb": 2,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-ip",
+   "url": "/subpages/ip/ip-detail/index?id=…&code=preQrCode",
+   "kind": "detail",
+   "idleMs": 1506,
+   "perf": {
+    "route": 136,
+    "firstRender": 106,
+    "firstPaint": 96,
+    "fcp": 144,
+    "lcp": 196,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/places/6b0feb59eea88b0437dc83f9"
+    ],
+    "firstAt": 230,
+    "netDoneAt": 153,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/places/6b0feb59eea88b0437dc83f9 +230..289",
+     "GET /sc/v1/sellers/{sid}/footprints +230..404"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 7738,
+    "max": 5340,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 154,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 21,
+    "noThumb": 21,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com",
+     "fdev.cdn.bcebos.com",
+     "fbac.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+     "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/74f62308f18c4b8ab48a2b3772072abe.png",
+     "https://fbbc.cdn.bcebos.com/20240219/5070be7d9cbe4f4a82df4dfd03a1b431.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%8F%B7%E6%A8%A1%E7%89%88.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E9%A3%8E%E9%99%A9.png",
+     "https://fbbc.cdn.bcebos.com/20240222/ededd8a625d04415ad4ea718f39f8d52.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%8F%B7%E7%B1%BB%E5%9E%8B.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%B8%A0%E9%81%93%E5%8F%B7%E6%A0%87%E7%AD%BE.png",
+     "https://fdev.cdn.bcebos.com/20220523/337928adaa0f4f1ca1ddb120b5370f2e.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E8%8C%83%E5%9B%B4%E8%A7%84%E5%88%99.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%9F%8E%E5%B8%82%E6%9E%B6%E6%9E%84.png",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E6%A8%A1%E6%9D%BF%E8%AE%BE%E7%BD%AE.png",
+     "https://feibingassets.cdn.bcebos.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png",
+     "https://fbbc.cdn.bcebos.com/20241220/55fad92905be43e39c1355e9816dc23e.png",
+     "https://fbbc.cdn.bcebos.com/20241220/61656d64883747dc9e5cd1ccf0cf230a.png",
+     "https://fbac.cdn.bcebos.com/20261202/8f675da01c7f485587ea561ce94cc73b.jpg",
+     "https://fbac.cdn.bcebos.com/20261202/049572d0832144f58f4a297fb565fd71.png",
+     "https://fbbc.cdn.bcebos.com/20260916/2d350e59d35046c59262986d3413b65f.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-material",
+   "url": "/subpages/content/material-detail?id=…",
+   "kind": "detail",
+   "idleMs": 1504,
+   "perf": {
+    "route": 127,
+    "firstRender": 95,
+    "firstPaint": 100,
+    "fcp": 148,
+    "lcp": 184,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 1,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/contents/695f9dceb8ec429e9d5f8cfc"
+    ],
+    "firstAt": 235,
+    "netDoneAt": 122,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/contents/695f9dceb8ec429e9d5f8cfc +235..302"
+    ],
+    "counts": [
+     1,
+     1
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 4240,
+    "max": 1875,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 122,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 2,
+    "noThumb": 2,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "feibingassets.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20260108/452901bf24e74db6bd078f0092d2d707.jpg",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%9B%BE%E7%89%87_list_2.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20260108/452901bf24e74db6bd078f0092d2d707.jpg",
+     "https://feibingassets.cdn.bcebos.com/images/connect/%E5%9B%BE%E7%89%87_list_2.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-coupon",
+   "url": "/pages/subpackage/coupons/coupons-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1505,
+   "perf": {
+    "route": 314,
+    "firstRender": 283,
+    "firstPaint": 252,
+    "fcp": 320,
+    "lcp": 336,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/coupon-molds/6aad62f1117c065456596865"
+    ],
+    "firstAt": 250,
+    "netDoneAt": 299,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/coupon-molds/6aad62f1117c065456596865 +250..292",
+     "GET /sc/v1/sellers/{sid}/footprints +250..299"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 5042,
+    "max": 3698,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 299,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 4,
+    "noThumb": 4,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240321/c9fe6ff5a0ce466e9c9a3bf08dafa487.png",
+     "https://fbbc.cdn.bcebos.com/20240321/7fb8d34ced8f4f1794c8fc041af9ce0e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-tag",
+   "url": "/pages/subpackage/tag/tag-info/index?id=…",
+   "kind": "detail",
+   "idleMs": 1504,
+   "perf": {
+    "route": 141,
+    "firstRender": 112,
+    "firstPaint": 87,
+    "fcp": 135,
+    "lcp": 171,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/bc/v1/tags/69721c8e4841603788aab975",
+     "/uc/v1/users/68745f03db706d32127e20a9"
+    ],
+    "firstAt": 210,
+    "netDoneAt": 161,
+    "blocked": 0,
+    "urls": [
+     "GET /bc/v1/tags/69721c8e4841603788aab975 +210..246",
+     "GET /uc/v1/users/68745f03db706d32127e20a9 +249..293"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 10,
+    "bytes": 4003,
+    "max": 3026,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 161,
+    "counts": [
+     10,
+     10
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 0,
+    "noThumb": 0,
+    "hosts": [],
+    "sample": [],
+    "all": []
+   }
+  },
+  {
+   "id": "detail-stream",
+   "url": "/subpages/stream/stream-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1505,
+   "perf": {
+    "route": 144,
+    "firstRender": 114,
+    "firstPaint": 101,
+    "fcp": 153,
+    "lcp": 569,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 3,
+    "dup": 0,
+    "dupList": [],
+    "depth": 2,
+    "chain": [
+     "/spaces/694c9b5ac3242c04b5e6be9e",
+     "/common_seller_stat/statistics"
+    ],
+    "firstAt": 217,
+    "netDoneAt": 476,
+    "blocked": 0,
+    "urls": [
+     "GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e +217..260",
+     "GET /sc/v1/sellers/{sid}/footprints +217..265",
+     "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics +270..529"
+    ],
+    "counts": [
+     3,
+     3
+    ]
+   },
+   "setData": {
+    "count": 14,
+    "bytes": 8365,
+    "max": 5737,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 533,
+    "counts": [
+     14,
+     14
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 5,
+    "noThumb": 5,
+    "hosts": [
+     "fbbc.cdn.bcebos.com",
+     "tmp"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20251224/a8be7370605f4d6c8e7fb306e2a125f5.jpg"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png",
+     "https://fbbc.cdn.bcebos.com/20251224/a8be7370605f4d6c8e7fb306e2a125f5.jpg",
+     "http://tmp/a39A6IXdYlyi60a4fd533e77c4767f9a285f75b345ca.png",
+     "http://tmp/ZGu6TKXGD65z60a4fd533e77c4767f9a285f75b345ca.png"
+    ]
+   }
+  },
+  {
+   "id": "detail-activity",
+   "url": "/subpages/activitys/activitys-detail/index?id=…",
+   "kind": "detail",
+   "idleMs": 1505,
+   "perf": {
+    "route": 139,
+    "firstRender": 105,
+    "firstPaint": 96,
+    "fcp": 148,
+    "lcp": 180,
+    "loadPackage": [],
+    "evaluateScript": []
+   },
+   "req": {
+    "count": 2,
+    "dup": 0,
+    "dupList": [],
+    "depth": 1,
+    "chain": [
+     "/mc/v1/activities/6ac8665191d74f0414dc97a5/info"
+    ],
+    "firstAt": 196,
+    "netDoneAt": 129,
+    "blocked": 0,
+    "urls": [
+     "GET /mc/v1/activities/6ac8665191d74f0414dc97a5/info +196..234",
+     "GET /sc/v1/sellers/{sid}/footprints +197..240"
+    ],
+    "counts": [
+     2,
+     2
+    ]
+   },
+   "setData": {
+    "count": 12,
+    "bytes": 5104,
+    "max": 3761,
+    "maxKeys": "",
+    "maxWho": "vdSyncBatch",
+    "lastAt": 129,
+    "counts": [
+     12,
+     12
+    ]
+   },
+   "bottom": null,
+   "images": {
+    "total": 2,
+    "noThumb": 2,
+    "hosts": [
+     "fbbc.cdn.bcebos.com"
+    ],
+    "sample": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+    ],
+    "all": [
+     "https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png",
+     "https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png"
+    ]
+   }
+  }
+ ],
+ "at": "2026-12-10T15:40:23.459Z",
+ "runs": 2
+}

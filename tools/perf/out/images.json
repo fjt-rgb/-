@@ -1,0 +1,59 @@
+{
+ "at": "2026-12-10T15:58:38.878Z",
+ "pages": [
+  {
+   "id": "list-task",
+   "images": 2,
+   "before": 136724,
+   "after": 70700
+  },
+  {
+   "id": "list-plan",
+   "images": 2,
+   "before": 546945,
+   "after": 77844
+  },
+  {
+   "id": "list-product",
+   "images": 20,
+   "before": 6978422,
+   "after": 1283593
+  },
+  {
+   "id": "list-material",
+   "images": 1,
+   "before": 239575,
+   "after": 43148
+  },
+  {
+   "id": "list-stream",
+   "images": 3,
+   "before": 249900,
+   "after": 55185
+  },
+  {
+   "id": "list-activity",
+   "images": 2,
+   "before": 411820,
+   "after": 79820
+  },
+  {
+   "id": "list-trade",
+   "images": 3,
+   "before": 500852,
+   "after": 113864
+  },
+  {
+   "id": "list-poi",
+   "images": 1,
+   "before": 113069,
+   "after": 63992
+  },
+  {
+   "id": "list-ip",
+   "images": 13,
+   "before": 2788486,
+   "after": 372394
+  }
+ ]
+}

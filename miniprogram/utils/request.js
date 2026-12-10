@@ -52,11 +52,34 @@ async function buildHeader(url) {
 }
 
 /**
+ * 并发去重：同一时刻发出的相同 GET（url + 参数 + 头 + silent 一致）只走一次网络。
+ * 首个调用方拿原响应体，其余拿深拷贝（与各自请求一样互不影响）；请求结束即移除，不做缓存。
+ */
+const inflight = new Map();
+function dedupeKey(params) {
+  if (params.method && String(params.method).toUpperCase() !== 'GET') return null;
+  try { return JSON.stringify([params.url, params.data || null, params.header || null, !!params.silent, !!params.inLogin, params.timeout || 0]); } catch (e) { return null; }
+}
+const clone = (v) => (v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v);
+
+/**
  * @param {{url:string, method?:string, data?:object, silent?:boolean, header?:object, inLogin?:boolean}} params
  *   inLogin：登录流程内部请求，不等待登录（避免自锁）
  * @returns {Promise<any>} 响应体（含 data / total 等）
  */
-async function request(params, attempt = 0) {
+function request(params, attempt = 0) {
+  const key = attempt === 0 ? dedupeKey(params) : null;
+  if (!key) return send(params, attempt);
+  const hit = inflight.get(key);
+  if (hit) return hit.then(clone);
+  const p = send(params, attempt);
+  inflight.set(key, p);
+  const done = () => { if (inflight.get(key) === p) inflight.delete(key); };
+  p.then(done, done);
+  return p;
+}
+
+async function send(params, attempt = 0) {
   const login = require('./login');
   let url = params.url;
   if (!url.includes('/login') && !params.inLogin) await login.ensureLogin();

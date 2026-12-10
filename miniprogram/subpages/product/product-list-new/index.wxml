@@ -1,3 +1,4 @@
+<wxs src="../../../utils/thumb.wxs" module="img" />
 <empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
 <!-- 菜单视图（原 product-shop-list）：一张白卡内搜索、筛选、计数与行列表 -->
 <view wx:elif="{{view === 'menu'}}" class="page">
@@ -41,7 +42,7 @@
         <text class="pc-status">{{item.statusName}}</text>
       </view>
       <view class="pc-body">
-        <image class="pc-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
+        <image class="pc-img" src="{{img.thumb(item.cover, 300)}}" mode="aspectFill" lazy-load />
         <view class="flex-1">
           <view class="pc-title">
             <text class="pc-name ellipsis">{{item.name}}</text>

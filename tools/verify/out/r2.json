@@ -1,234 +1,5 @@
 [
  {
-  "page": "customer-list",
-  "title": "客户列表（管理）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/customer-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/customer-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "9 个请求"
-   },
-   {
-    "name": "subpages/customer/customer-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/customer-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1122 字；GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0"
-   },
-   {
-    "name": "列表有数据",
-    "ok": true,
-    "evidence": "20 条 total=13894"
-   },
-   {
-    "name": "宫格类型筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "宫格类型取消",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "渠道筛选（下拉）",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2897 n=20"
-   },
-   {
-    "name": "排序：同项再点切升降",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "搜索姓名",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2 n=2"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "批量模式全选",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "[记] 标签下拉 / 批量编辑标签",
-    "ok": true,
-    "evidence": "批量编辑标签写操作 V5；聊天按钮真机核"
-   },
-   {
-    "name": "带 shopId：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "带 shopId：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "带 shopId：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "带 shopId：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 98 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "带 shopId 请求含 shopIds",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-customer-list-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-带_shopId.png"
-  ],
-  "at": "2026-12-10T12:35:50.910Z",
-  "keys": [
-   "subpages/customer/customer-list/index"
-  ],
-  "done": true
- },
- {
-  "page": "clientele",
-  "title": "群聊列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/clientele/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/clientele/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "subpages/customer/clientele/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/clientele/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1279 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20"
-   },
-   {
-    "name": "群列表与分组宫格",
-    "ok": true,
-    "evidence": "20 条 total=1591；分组 7 个"
-   },
-   {
-    "name": "分组宫格筛选",
-    "ok": true,
-    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=13 n=13"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=771 n=20"
-   },
-   {
-    "name": "排序切换升序",
-    "ok": true,
-    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20 · UI sheet:[按创建时间排序 ↓]"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20"
-   },
-   {
-    "name": "点群 → 群详情",
-    "ok": true,
-    "evidence": "→ subpages/customer/groupchat-detail/index?id=wrV3cNDAAAhj3LGaMw3nFFKE"
-   },
-   {
-    "name": "关联门店：确认弹窗按取消不跳转",
-    "ok": true,
-    "evidence": "UI modal:更改关联门店提示/确定要更改关联门店吗?"
-   },
-   {
-    "name": "取客户标识：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "取客户标识：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "7 个请求"
-   },
-   {
-    "name": "取客户标识：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "取客户标识：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 239 字；GET /sc/v1/sellers/{sid}/members/6b17e50d117c066750d498e1 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
-   },
-   {
-    "name": "actorId 进入：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "actorId 进入：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "actorId 进入：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "actorId 进入：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 18 字；GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0"
-   },
-   {
-    "name": "actorId 进入：无宫格、请求带 actorId",
-    "ok": true,
-    "evidence": "0 条"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-clientele-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-actorId_进入.png"
-  ],
-  "at": "2026-12-10T12:36:24.146Z",
-  "keys": [
-   "subpages/customer/clientele/index"
-  ],
-  "done": true
- },
- {
   "page": "clientele-group-list",
   "title": "客户群分组",
   "level": "V4",
@@ -567,119 +338,6 @@
   "keys": [
    "pages/subpackage/groupchat/groupchat-detail/index",
    "subpages/customer/customer-base/index"
-  ],
-  "done": true
- },
- {
-  "page": "user-detail",
-  "title": "客户详情（eid / uid&quick）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "eid 进入：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "eid 进入：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "7 个请求"
-   },
-   {
-    "name": "eid 进入：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "eid 进入：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 239 字；GET /sc/v1/sellers/{sid}/members 200 total=1 n=1; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
-   },
-   {
-    "name": "eid 进入找到客户",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "uid&quick 进入：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "uid&quick 进入：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "8 个请求"
-   },
-   {
-    "name": "uid&quick 进入：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "uid&quick 进入：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 238 字；GET /sc/v1/sellers/{sid}/members 200 total=1 n=1; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
-   },
-   {
-    "name": "uid 进入找到客户",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "quick=true 自动弹出建群浮层",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "id 进入：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "id 进入：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "7 个请求"
-   },
-   {
-    "name": "id 进入：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "id 进入：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 239 字；GET /sc/v1/sellers/{sid}/members/6b17e50d117c066750d498e1 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
-   },
-   {
-    "name": "客户动态「follow」可打开",
-    "ok": true,
-    "evidence": "→ subpages/customer/record-list/index?kind=follow&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 6 字"
-   },
-   {
-    "name": "客户动态「track」可打开",
-    "ok": true,
-    "evidence": "→ subpages/customer/record-list/index?kind=track&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 65 字"
-   },
-   {
-    "name": "客户动态「scan」可打开",
-    "ok": true,
-    "evidence": "→ subpages/customer/record-list/index?kind=scan&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 24 字"
-   },
-   {
-    "name": "客户动态「form」可打开",
-    "ok": true,
-    "evidence": "→ subpages/customer/record-list/index?kind=form&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 6 字"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/user-detail-eid_进入.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/user-detail-uid&quick_进入.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/user-detail-id_进入.png"
-  ],
-  "at": "2026-12-10T12:39:43.375Z",
-  "keys": [
-   "subpages/customer/user-detail/index"
   ],
   "done": true
  },
@@ -2134,134 +1792,6 @@
   "done": true
  },
  {
-  "page": "customer-index",
-  "title": "客户枢纽",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/index/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/index/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "5 个请求"
-   },
-   {
-    "name": "subpages/customer/index/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/index/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 337 字；GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
-   },
-   {
-    "name": "客户页统计格有值",
-    "ok": true,
-    "evidence": "企微总客户数=14038 流失总客户数=1003 今日新增=0 今日新增（飞冰）=— 昨日新增=1 昨日新增（飞冰）=0 7日新增=8 7日新增（飞冰）=1 30日新增=18 30日新增（飞冰）=13"
-   },
-   {
-    "name": "客户类型名称非空",
-    "ok": true,
-    "evidence": "1 类：意向客户"
-   },
-   {
-    "name": "点类型 → 客户列表按类型过滤",
-    "ok": true,
-    "evidence": "→ subpages/customer/customer-list/index?memberType=66ab785ae3442165c87763fb memberType=66ab785ae3442165c87763fb"
-   },
-   {
-    "name": "切到客户群页签",
-    "ok": true,
-    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=1; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; POST /sc/v1/sellers/{sid}/vinci_seller_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
-   },
-   {
-    "name": "客户群统计有值",
-    "ok": true,
-    "evidence": "总数 1591，本月 0；折线 7 点"
-   },
-   {
-    "name": "切换折线指标",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "区间 近30日",
-    "ok": true,
-    "evidence": "POST /sc/v1/sellers/{sid}/vinci_seller_group_data_stat/statistics 200"
-   },
-   {
-    "name": "自定义区间弹层",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "[记] 自定义区间少于 1 天提示",
-    "ok": true,
-    "evidence": "date-range 组件已渲染（提示逻辑见组件，人工核）"
-   },
-   {
-    "name": "客户群动态 → 群详情",
-    "ok": true,
-    "evidence": "→ subpages/shop/shop-detail/index?id=shop05-mobile-grid-20261"
-   },
-   {
-    "name": "切到管理页签",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "管理第 1 项「客户类型管理」",
-    "ok": true,
-    "evidence": "→ compon/type-list/index?mode=manage&type=CUSTOMET_TYPE_PATTERN&headTitle=客户类型"
-   },
-   {
-    "name": "管理第 2 项「客户标签管理」",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-list/index?type=CUSTOMER_TAG"
-   },
-   {
-    "name": "管理第 3 项「客户群分组管理」",
-    "ok": true,
-    "evidence": "→ subpages/customer/clientele-group-list/index?"
-   },
-   {
-    "name": "管理第 4 项「客户群标签管理」",
-    "ok": true,
-    "evidence": "→ pages/subpackage/tag/tag-list/index?type=GROUPCHAT_TAG"
-   },
-   {
-    "name": "管理第 5 项「客户群模板管理」",
-    "ok": true,
-    "evidence": "→ pages/subpackage/groupchat/groupchat-template-list/index?"
-   },
-   {
-    "name": "客户动态 → 画像",
-    "ok": true,
-    "evidence": "→ subpages/shop/shop-detail/index?id=shop05-mobile-grid-20261"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-index-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-group-tab.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-manage-tab.png"
-  ],
-  "at": "2026-12-10T13:01:40.194Z",
-  "keys": [
-   "subpages/customer/index"
-  ],
-  "done": true
- },
- {
   "page": "seller-detail",
   "title": "商户详情",
   "level": "V4",
@@ -2492,6 +2022,456 @@
   "at": "2026-12-10T13:06:00.688Z",
   "keys": [
    "subpages/customer/user-detail-new/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "customer-index",
+  "title": "客户枢纽",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/index/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/index/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "subpages/customer/index/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/index/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 337 字；GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "客户页统计格有值",
+    "ok": true,
+    "evidence": "企微总客户数=14038 流失总客户数=1003 今日新增=0 今日新增（飞冰）=— 昨日新增=1 昨日新增（飞冰）=0 7日新增=8 7日新增（飞冰）=1 30日新增=18 30日新增（飞冰）=13"
+   },
+   {
+    "name": "客户类型名称非空",
+    "ok": true,
+    "evidence": "1 类：意向客户"
+   },
+   {
+    "name": "点类型 → 客户列表按类型过滤",
+    "ok": true,
+    "evidence": "→ subpages/customer/customer-list/index?memberType=66ab785ae3442165c87763fb memberType=66ab785ae3442165c87763fb"
+   },
+   {
+    "name": "切到客户群页签",
+    "ok": true,
+    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=1; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; POST /sc/v1/sellers/{sid}/vinci_seller_group_data_stat/statistics 200; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "客户群统计有值",
+    "ok": true,
+    "evidence": "总数 1591，本月 0；折线 7 点"
+   },
+   {
+    "name": "切换折线指标",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "区间 近30日",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/vinci_seller_group_data_stat/statistics 200"
+   },
+   {
+    "name": "自定义区间弹层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 自定义区间少于 1 天提示",
+    "ok": true,
+    "evidence": "date-range 组件已渲染（提示逻辑见组件，人工核）"
+   },
+   {
+    "name": "客户群动态 → 群详情",
+    "ok": true,
+    "evidence": "→ subpages/shop/shop-detail/index?id=shop05-mobile-grid-20261"
+   },
+   {
+    "name": "切到管理页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "管理第 1 项「客户类型管理」",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=manage&type=CUSTOMET_TYPE_PATTERN&headTitle=客户类型"
+   },
+   {
+    "name": "管理第 2 项「客户标签管理」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=CUSTOMER_TAG"
+   },
+   {
+    "name": "管理第 3 项「客户群分组管理」",
+    "ok": true,
+    "evidence": "→ subpages/customer/clientele-group-list/index?"
+   },
+   {
+    "name": "管理第 4 项「客户群标签管理」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=GROUPCHAT_TAG"
+   },
+   {
+    "name": "管理第 5 项「客户群模板管理」",
+    "ok": true,
+    "evidence": "→ pages/subpackage/groupchat/groupchat-template-list/index?"
+   },
+   {
+    "name": "客户动态 → 画像",
+    "ok": true,
+    "evidence": "→ subpages/shop/shop-detail/index?id=shop05-mobile-grid-20261"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; POST /sc/v1/sellers/{sid}/vinci_rpt_custome_login_stat/statistics 200; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-index-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-group-tab.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-manage-tab.png"
+  ],
+  "at": "2026-12-10T16:28:43.070Z",
+  "keys": [
+   "subpages/customer/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "customer-list",
+  "title": "客户列表（管理）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/customer-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/customer-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/customer/customer-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/customer-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1122 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "列表有数据",
+    "ok": true,
+    "evidence": "20 条 total=13894"
+   },
+   {
+    "name": "宫格类型筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "宫格类型取消",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "渠道筛选（下拉）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2897 n=20"
+   },
+   {
+    "name": "排序：同项再点切升降",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "搜索姓名",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2 n=2"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "批量模式全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 标签下拉 / 批量编辑标签",
+    "ok": true,
+    "evidence": "批量编辑标签写操作 V5；聊天按钮真机核"
+   },
+   {
+    "name": "带 shopId：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "带 shopId：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "带 shopId：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "带 shopId：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 98 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "带 shopId 请求含 shopIds",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-customer-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-带_shopId.png"
+  ],
+  "at": "2026-12-10T16:30:17.804Z",
+  "keys": [
+   "subpages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "clientele",
+  "title": "群聊列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/clientele/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/clientele/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/customer/clientele/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/clientele/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1279 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20"
+   },
+   {
+    "name": "群列表与分组宫格",
+    "ok": true,
+    "evidence": "20 条 total=1591；分组 7 个"
+   },
+   {
+    "name": "分组宫格筛选",
+    "ok": true,
+    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=13 n=13"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=771 n=20"
+   },
+   {
+    "name": "排序切换升序",
+    "ok": true,
+    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20 · UI sheet:[按创建时间排序 ↓]"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20"
+   },
+   {
+    "name": "点群 → 群详情",
+    "ok": true,
+    "evidence": "→ subpages/customer/groupchat-detail/index?id=wrV3cNDAAAhj3LGaMw3nFFKE"
+   },
+   {
+    "name": "关联门店：确认弹窗按取消不跳转",
+    "ok": true,
+    "evidence": "UI modal:更改关联门店提示/确定要更改关联门店吗?"
+   },
+   {
+    "name": "actorId 进入：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "actorId 进入：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "actorId 进入：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "actorId 进入：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 18 字；GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0"
+   },
+   {
+    "name": "actorId 进入：无宫格、请求带 actorId",
+    "ok": true,
+    "evidence": "0 条"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-clientele-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-actorId_进入.png"
+  ],
+  "at": "2026-12-10T16:30:55.143Z",
+  "keys": [
+   "subpages/customer/clientele/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "user-detail",
+  "title": "客户详情（eid / uid&quick）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "eid 进入：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "eid 进入：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "7 个请求"
+   },
+   {
+    "name": "eid 进入：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "eid 进入：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 239 字；GET /sc/v1/sellers/{sid}/members 200 total=1 n=1; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
+   },
+   {
+    "name": "eid 进入找到客户",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "uid&quick 进入：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "uid&quick 进入：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "uid&quick 进入：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "uid&quick 进入：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 238 字；GET /sc/v1/sellers/{sid}/members 200 total=1 n=1; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
+   },
+   {
+    "name": "uid 进入找到客户",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "quick=true 自动弹出建群浮层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "id 进入：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "id 进入：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "7 个请求"
+   },
+   {
+    "name": "id 进入：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "id 进入：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 239 字；GET /sc/v1/sellers/{sid}/members/6b17e50d117c066750d498e1 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0; GET /sc/v1/sellers/{sid}/participants 200 total=0 n=0; GET /sc/v1/sellers/{sid}/coupons 200 total=0 n=0"
+   },
+   {
+    "name": "客户动态「follow」可打开",
+    "ok": true,
+    "evidence": "→ subpages/customer/record-list/index?kind=follow&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 6 字"
+   },
+   {
+    "name": "客户动态「track」可打开",
+    "ok": true,
+    "evidence": "→ subpages/customer/record-list/index?kind=track&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 65 字"
+   },
+   {
+    "name": "客户动态「scan」可打开",
+    "ok": true,
+    "evidence": "→ subpages/customer/record-list/index?kind=scan&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 24 字"
+   },
+   {
+    "name": "客户动态「form」可打开",
+    "ok": true,
+    "evidence": "→ subpages/customer/record-list/index?kind=form&unionId=oHw2bt53T9aDVH1FNVwu8_i4&externalUserId=wmV3cNDAAAJpYFjVENUL8Lvu&buyerId=wmV3cNDAAAJpYFjVENUL8Lvu 目标页 6 字"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/user-detail-eid_进入.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/user-detail-uid&quick_进入.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/user-detail-id_进入.png"
+  ],
+  "at": "2026-12-10T16:31:33.826Z",
+  "keys": [
+   "subpages/customer/user-detail/index"
   ],
   "done": true
  }

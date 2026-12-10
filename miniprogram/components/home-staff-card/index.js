@@ -24,16 +24,20 @@ Component({
   },
   methods: {
     /** 宿主下拉刷新时调用 */
-    refresh() { return Promise.all([this.loadNew(), this.loadAll()]); },
+    refresh() {
+      // 两张图区间相同（默认都是近 7 日）时共用一次统计请求
+      const shared = this.data.newDate === this.data.allDate ? this.fetch(this.data.newDate) : null;
+      return Promise.all([this.loadNew(shared), this.loadAll(shared)]);
+    },
     async fetch(idx) {
       const account = wx.getStorageSync('account') || {};
       const [s, e] = range(idx === 1 ? 30 : 7);
       const rows = await home.staffCustomerStats(account.openId, s, e).catch(() => null);
       return Array.isArray(rows) ? rows : null;
     },
-    async loadNew() {
+    async loadNew(shared) {
       this.setData({ newLoading: true });
-      const rows = await this.fetch(this.data.newDate);
+      const rows = await (shared || this.fetch(this.data.newDate));
       const patch = { newLoading: false };
       if (rows) {
         const last = rows[rows.length - 1];
@@ -43,9 +47,9 @@ Component({
       }
       this.setData(patch);
     },
-    async loadAll() {
+    async loadAll(shared) {
       this.setData({ allLoading: true });
-      const rows = await this.fetch(this.data.allDate);
+      const rows = await (shared || this.fetch(this.data.allDate));
       const patch = { allLoading: false };
       if (rows) patch.allChart = { x: rows.map((r) => r.date), series: [{ name: '总客户数', data: rows.map((r) => Number(r.total) || 0), color: 1 }] };
       this.setData(patch);

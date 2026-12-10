@@ -1,8 +1,9 @@
+<wxs src="../../../../utils/thumb.wxs" module="img" />
 <view class="card {{mode}}" hover-class="card-hover" bindtap="onTap">
   <block wx:if="{{mode === 'large'}}">
     <view class="lg-wrap">
       <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}"></view>
-      <image class="lg-cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <image class="lg-cover" src="{{img.thumb(item.cover, 750)}}" mode="aspectFill" lazy-load />
     </view>
     <view class="title">
       <text class="name ellipsis">{{item.name}}</text>
@@ -31,7 +32,7 @@
   </block>
   <view wx:else class="top">
     <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}"></view>
-    <image class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    <image class="cover" src="{{img.thumb(item.cover, 300)}}" mode="aspectFill" lazy-load />
     <view class="main">
       <view class="title">
         <text class="name ellipsis">{{item.name}}</text>

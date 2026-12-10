@@ -1,3 +1,4 @@
+<wxs src="../../../utils/thumb.wxs" module="img" />
 <empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
 <view wx:else class="wrapper">
   <!-- 原 areaCard：「筛选类型 · 分组」+ 分组格子（再点取消 = 全部） -->
@@ -20,7 +21,7 @@
   <view wx:for="{{list}}" wx:key="id" class="rc" hover-class="hover" data-id="{{item.id}}" bindtap="onOpen">
     <view class="rc-top">
       <view wx:if="{{batch}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
-      <image class="rc-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <image class="rc-img" src="{{img.thumb(item.cover, 300)}}" mode="aspectFill" lazy-load />
       <view class="flex-1">
         <view class="rc-title">
           <text class="rc-name ellipsis">{{item.name || '未命名接龙'}}</text>
