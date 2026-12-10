@@ -98,6 +98,8 @@ Page({
   },
 
   onOpen(e) { go(`/subpages/task/task-detail/index?id=${e.detail.id}`); },
+  /** 原卡片「导出」→ task-export?id（导出接口未定，提交按 B1 提示未开放） */
+  onExport(e) { go(`/subpages/task/task-export/index?id=${e.detail.id}`); },
   onEdit(e) {
     const item = this.data.list.find((i) => i.id === e.detail.id);
     if (item) go(types.formUrl(item.type, `id=${item.id}`));
@@ -105,7 +107,7 @@ Page({
   onMore(e) {
     const item = this.data.list.find((i) => i.id === e.detail.id);
     if (!item) return;
-    // 原「…」只有 开启/关闭、删除；编辑在卡片按钮上。B1：导出入口接口确定前隐藏
+    // 原「…」只有 开启/关闭、删除；导出、编辑在卡片按钮上
     const acts = [item.open ? '关闭' : '开启', '删除'];
     wx.showActionSheet({
       itemList: acts,

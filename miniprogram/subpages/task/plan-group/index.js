@@ -2,6 +2,7 @@
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/task');
 const codec = require('../utils/codec');
+const types = require('../utils/types');
 const { go } = require('../../../utils/nav');
 const { toast, confirm } = require('../../../utils/util');
 
@@ -10,8 +11,11 @@ Page({
   data: { name: '', removing: false, removeMap: {}, removeCount: 0 },
   onLoad(q) {
     this.planId = q.id || '';
-    this.setData({ name: q.name ? decodeURIComponent(q.name) : '' });
-    this.reload();
+    const name = q.name || q.pid; // 原参数 pid = 组名
+    this.setData({ name: name ? decodeURIComponent(name) : '' });
+    if (this.data.name) wx.setNavigationBarTitle({ title: this.data.name }); // 原 level=2 标题为组名
+    // 类型角标含自定义任务类型（原 TASK_TYPE_MANAGE）
+    svc.customTypes('TASK_TYPE_MANAGE', { silent: true }).then((r) => types.setCustom('TASK', r.data)).catch(() => {}).then(() => this.reload());
   },
   onShow() { if (this.hidden) { this.hidden = false; this.reload(); } },
   onHide() { this.hidden = true; },
@@ -29,10 +33,16 @@ Page({
       url: '/subpages/task/task-select-list/index?type=TASK',
       events: {
         async selectChange({ item }) {
-          if (!(item.plans || []).some((p) => p.id === page.planId)) await svc.tasks.addPlan(item.id, page.planId).catch(() => {});
-          await svc.tasks.setPlanGroup(item.id, page.planId, page.data.name).catch(() => {});
+          try {
+            if (!(item.plans || []).some((p) => p.id === page.planId)) await svc.tasks.addPlan(item.id, page.planId);
+            await svc.tasks.setPlanGroup(item.id, page.planId, page.data.name);
+            toast('添加成功', 'success');
+          } catch (e) { /* 请求层已提示 */ }
         },
-        async selectRemove({ item }) { await page.detach([item]); },
+        async selectRemove({ item }) {
+          const [r] = await page.detach([item]);
+          if (r.status === 'fulfilled') toast('移除成功', 'success');
+        },
       },
       success: (res) => res.eventChannel.emit('init', { selected: page.data.list.map((i) => i.raw) }),
     });
@@ -47,12 +57,22 @@ Page({
     wx.showActionSheet({
       itemList: ['移除任务', '删除该分组'],
       success: async ({ tapIndex }) => {
-        if (tapIndex === 0) { this.setData({ removing: true, removeMap: {}, removeCount: 0 }); return; }
+        if (tapIndex === 0) {
+          if (!this.data.list.length) { toast('暂无可移除的任务'); return; } // 原：列表为空时该项不生效
+          this.setData({ removing: true, removeMap: {}, removeCount: 0 });
+          return;
+        }
         if (!(await confirm('删除分组后，组内任务将移出本计划', '确认删除该分组？'))) return;
         wx.showLoading({ title: '请稍后', mask: true });
         try {
           await svc.plans.removeGroup(this.planId, this.data.name);
-          await this.detach(this.data.list.map((i) => i.raw));
+          // 原只移出已加载的那几页；这里先取全组再移出
+          let all = this.data.list.map((i) => i.raw);
+          if (!this.data.finished) {
+            const r = await svc.tasks.list({ planId: this.planId, metadataKey: 'PlanGroup', metadataValue: this.data.name, pageNum: 1, pageSize: Math.max(this.data.total || 0, 20) }, { silent: true }).catch(() => null);
+            if (r && r.data) all = r.data;
+          }
+          await this.detach(all);
           wx.hideLoading();
           toast('操作成功', 'success');
           setTimeout(() => wx.navigateBack(), 800);

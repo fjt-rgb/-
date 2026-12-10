@@ -30,10 +30,10 @@
     </picker>
     <form-item label="关键词" value="{{tagsText}}" placeholder="请选择" arrow bind:tap="onTags" />
     <picker range="{{priorities}}" range-key="name" value="{{priorityIdx}}" bindchange="onPriority">
-      <form-item label="优先级" value="{{priorities[priorityIdx].name}}" arrow />
+      <form-item label="优先级" value="{{priorityText}}" arrow />
     </picker>
     <picker range="{{risks}}" range-key="name" value="{{riskIdx}}" bindchange="onRisk">
-      <form-item label="风险等级" value="{{risks[riskIdx].name}}" arrow />
+      <form-item label="风险等级" value="{{riskText}}" arrow />
     </picker>
   </card>
 </view>

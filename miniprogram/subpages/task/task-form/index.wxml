@@ -34,7 +34,7 @@
       <block wx:if="{{otherOpen}}">
         <view class="field col"><view class="label">联系二维码</view><image-upload value="{{form.qr}}" max="{{1}}" bind:change="onQr" /></view>
         <form-item label="分享设置" value="{{shareOptions[form.share === '1' ? 1 : 0].label}}" arrow bind:tap="openShare" />
-        <picker mode="region" value="{{form.region}}" bindchange="onRegion">
+        <picker mode="multiSelector" range="{{regionCols}}" value="{{regionIdx}}" bindcolumnchange="onRegionColumn" bindchange="onRegion">
           <form-item label="达人IP要求" value="{{ipText}}" placeholder="请选择省市区" arrow />
         </picker>
         <form-item wx:if="{{hasShop}}" label="门店地址" value="{{form.shopAddress.length ? '已填写' + form.shopAddress.length + '个' : '请创建'}}" arrow bind:tap="onShops" />

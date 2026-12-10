@@ -33,7 +33,14 @@ Page({
     svc.getCatalog(q.pid).then((r) => { this.catalog = r.data; }).catch(() => {});
     this.reload();
   },
-  onShow() { if (this.shown && this.data.level === 1) this.loadGroups(); this.shown = true; },
+  /** 原 useDidShow 一、二级都重拉（从详情改了分组 / 解散后返回即更新）；移除勾选中不打断 */
+  onShow() {
+    if (this.shown) {
+      if (this.data.level === 1) this.loadGroups();
+      else if (!this.data.removeMode) this.reload();
+    }
+    this.shown = true;
+  },
 
   /* ---------- 一级 ---------- */
   async loadGroups() {
@@ -132,7 +139,7 @@ Page({
           await svc.updateCatalog({ ...(this.catalog || {}), id: this.data.pid, name });
           this.catalog = { ...(this.catalog || {}), name };
           wx.setNavigationBarTitle({ title: name });
-          toast('修改成功', 'success');
+          toast('编辑成功', 'success'); // 原版文案
         } catch (e) { /* 请求层已提示 */ }
       },
     });
@@ -169,7 +176,7 @@ Page({
   cancelRemove() { this.setData({ removeMode: false, checked: {}, checkedCount: 0 }); },
   async confirmRemove() {
     const ids = Object.keys(this.data.checked);
-    if (!ids.length) { toast(`请选择要移除的${this.data.noun}`); return; }
+    if (!ids.length) { toast(`请选择需要移除的${this.data.noun}`); return; }
     wx.showLoading({ title: '处理中', mask: true });
     const res = await batch(ids, (id) => this.putItem(id, [DEFAULT_CATALOG]));
     wx.hideLoading();

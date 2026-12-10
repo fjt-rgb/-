@@ -785,6 +785,15 @@ const POOLS = [
     ]
    }
   ]
+ },
+ // 巡检任务（原 src/config/let.ts customer_task_form 末组，inspection 页用；无默认勾选项）
+ {
+  type: ["INSPECT_TASK", "TASK_TYPE_WX_INSPECTION"],
+  shop_authority: [],
+  list: [
+   { id: "vh1axLTJ8uouaRX6ZHCpb2gQ2TU0a40v", childTypeArr: ["INSPECT_TASK", "TASK_TYPE_WX_INSPECTION"], title: "门店名称", form_type: "text", required: true, select_list: ["", ""] },
+   { id: "wHrwbN28zZ4s87Ya7nMr9ALeUoP2Lvi7", childTypeArr: ["INSPECT_TASK", "TASK_TYPE_WX_INSPECTION"], title: "物料拍摄", form_type: "image", required: true, select_list: ["", ""] }
+  ]
  }
 ];
 

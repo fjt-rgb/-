@@ -29,7 +29,8 @@ Page({
     wx.setNavigationBarTitle({ title: id ? '编辑任务' : '创建任务' });
     const session = await login().catch(() => ({}));
     const account = session.account || {};
-    this.userId = (account.user && account.user.wx && account.user.wx.openId) || account.openId || '';
+    // 原 getAccountInfo().openId；缺省再取 user.wx.openId
+    this.userId = account.openId || (account.user && account.user.wx && account.user.wx.openId) || '';
     const crowd = await svc.fb({ page: 1, pageSize: 999, userId: this.userId, api: '/crowd/c/list' }).catch(() => null);
     const crowds = (crowd && crowd.list) || [];
     this.setData({ crowds });
@@ -135,7 +136,7 @@ Page({
       if (!this.data.id) {
         const [session, seller] = await Promise.all([login(), getSellerInfo()]);
         const now = new Date();
-        await svc.tasks.create({
+        const res = await svc.tasks.create({
           owner: (session.account && session.account.user) || session.user, seller: { id: seller.id, name: seller.name, type: 'VINCI_UC_USER', metadata: {} },
           name: f.planName, type: f.type, media: [], staffPosition: ['ADMIN', 'WAITER', 'HR', 'MANAGER'], departments: [], execStaffs: [],
           catalogs: [{ id: 'default', name: '未分类', metadata: {} }], tags: [], startTime: now.getTime(), endTime: now.getTime() + 864e5,
@@ -146,6 +147,9 @@ Page({
             attachments: JSON.stringify([{ msgtype: 'text', text: { content: '' } }]),
           },
         });
+        // 原提交体写 plan:{id,name}（非 Task 字段）且 metadata 拼成 metadate，任务实际不挂计划；这里显式挂到计划
+        const newId = res && res.data && res.data.id;
+        if (newId && this.planId) await svc.tasks.addPlan(newId, this.planId).catch(() => {});
       }
       toast('发布成功', 'success');
       setTimeout(() => wx.navigateBack(), 600);

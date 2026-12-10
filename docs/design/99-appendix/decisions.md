@@ -3,7 +3,7 @@ title: 待确认汇总
 subtitle: 各节点末节里只需业主拍板的产品口径 · 技术缺陷已按重构原则直接定案，不在此列 · 每条给出建议默认做法
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-tab-connect/*.md, docs/design/30-tab-customer/*.md, docs/design/40-tab-data/*.md, docs/design/50-tab-manage/**/*.md, docs/design/60-common/*.md]
 ---
 
@@ -12,7 +12,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 > **② 怎么用** —— 每条看"建议默认"，同意就打 ✅，不同意在"业主决定"栏写结论；拍板后回写到「节点」栏链接的文档。
 > **③ 不在此列** —— 死链、字段写错、回传失效等技术缺陷：已在各节点写成"原行为 → 重构后行为"。
 > **④ 分类** —— A 范围 · B 占位数据 · C 写死的业务口径 · D 需后端给出 · E 环境与联调。
-> **⑤ 现状** —— 共 89 条（A39 · B2 · C16 · D30 · E2），A19 已定，其余待定。
+> **⑤ 现状** —— 共 92 条（A41 · B2 · C17 · D30 · E2），A19 已定，其余待定。
 
 ## A · 范围（做不做）
 
@@ -59,6 +59,8 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | A37 | 商务中心「他企门店」列表去掉「新增门店 / 批量操作」底栏（看的是别家企业）；应用管理四个应用的一句话说明需产品确认 | 去掉底栏；说明待产品定稿 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) | |
 | A38 | 门店号「渠道码检查」里「检查员工接口付费」原指向 `pages/subpackage/account/account-list`（老 app.config 已注释，死链），新版无此页 | 保留该项、不可点击；接口付费页确定后再接 | [门店号](../50-tab-manage/3-offline/09-ip/ip-prototype.md) | |
 | A39 | 商户详情「门店」页签内嵌的只读门店列表，是否显示门店卡操作行（门店号 / 一店一群）—— 老版门店号无点击、一店一群拨打 `metadata.custom.eid`（见 C4），且他企群无法打开 | 只读模式隐藏整行操作，仅保留点卡进门店详情（带 fixSellerId） | [门店](../50-tab-manage/3-offline/08-shop/shop-prototype.md) · [客户 Tab](../30-tab-customer/customer-prototype.md) | |
+| A40 | 达人任务存量「等级阶梯 / 粉丝阶梯佣金」（`commission_model` 1/2）与自报价（`offer=1`）：老版新建入口早已不可达，只有存量数据会出现；新版表单只做常规佣金 | 编辑此类存量任务时按常规佣金保存（阶梯数组原样保留不删）；后端确认有存量后再定只读展示或禁止编辑 | [任务](../50-tab-manage/2-collab/06-task/task-prototype.md) | |
+| A41 | 苏涤五类清洁任务（日常清洁 / 专业消杀 / 油烟清洗 / 设备清洁 / 环境卫生，`task-sudiAddAndEdit` 及其「执行配置」派发选人）是否恢复：老版入口在 `src/constants/typeList.ts` 整段注释，不可达 | 不恢复；`compon/staff-picker` 的 `variant=dispatch` 分支保留不接线，确认后删除 | [任务](../50-tab-manage/2-collab/06-task/task-architecture.md) · [公共组件](../60-common/comp-architecture.md) | |
 
 ## B · 占位数据（原为写死或恒为 0）
 
@@ -91,6 +93,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | C14 | 安全中心在统计开放前是否默认打开"管理"页签 | 仍默认"安全"，保留两个快捷入口 | [安全中心](../50-tab-manage/1-security/02-safety/safety-prototype.md) | |
 | C15 | 商品销售单位可选值与存值（原借用状态码 STASH=斤…） | 斤/个/颗/头/包/杯，存中文 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 | C16 | 市场商品详情"联系客服"的客服归属 | 由后端按平台配置下发，企业不可改 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
+| C17 | 上下游商家标签用哪个标签分类：老版商家详情 `CUSTOME_SELLER`、商家列表批量 `TEAM_TAG`、新增商家与中枢「商家标签管理」`MERCHANT_TAG`，三处不一致 | 统一 `MERCHANT_TAG`（与中枢管理入口一致）；老数据 `metadata.tags` 照常显示名称，重新选择时以 `MERCHANT_TAG` 列表为准 | [上下游](../50-tab-manage/2-collab/05-stream/stream-prototype.md) | |
 
 ## D · 需后端给出
 

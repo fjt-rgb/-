@@ -7,8 +7,8 @@ const { toast, confirm } = require('../../../utils/util');
 const C = require('../utils/consts');
 
 const TEXT = {
-  talent: { title: '报名表单', pick: '点击选择报名项', list: '达人报名时需填写的信息', custom: '自定义报名选项', type: '报名类型', name: '报名项名称', desc: '报名项描述', more: '添加更多报名选项' },
-  inspection: { title: '巡检表单', pick: '点击选择巡检项', list: '门店执行任务时需填写的信息', custom: '自定义巡检项', type: '巡检项类型', name: '巡检项名称', desc: '巡检项描述', more: '添加更多巡检选项' },
+  talent: { title: '达人报名信息', pick: '点击选择报名项', list: '达人报名时需填写的信息', custom: '自定义报名选项', type: '报名类型', name: '报名项名称', desc: '报名项描述', more: '添加更多报名选项' },
+  inspection: { title: '巡检任务项', pick: '点击选择巡检项', list: '门店执行任务时需填写的信息', custom: '自定义巡检项', type: '巡检项类型', name: '巡检项名称', desc: '巡检项描述', more: '添加更多巡检选项' },
 };
 const blank = () => ({ id: '', title: '', checked: true, required: true, note: '', form_type: 'text', select_list: ['', ''] });
 

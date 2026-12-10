@@ -1,6 +1,8 @@
 /**
  * 计划表单（原 src/subpages/task/plan-addAndEdit）：计划 / 设置 两页签
  * 重构：开始日期不限；保存合并 metadata；先校验再取负责人
+ * 负责人：原 StaffSelector 通讯录（成员 + 部门）/ 全部；人数按 count_expect_send 预估（D23 suiteId）；
+ * 原战区 / 分组标签两项选了也不进 members、人数为 0 提交不了（老版缺陷）→ 不提供
  */
 const svc = require('../../../services/task');
 const types = require('../utils/types');
@@ -21,6 +23,7 @@ Page({
   onLoad(q) {
     this.q = q;
     this.staff = [];
+    this.departments = [];
     this.plan = null;
     const type = q.type ? decodeURIComponent(q.type) : '';
     this.setData({ 'form.type': type, typeFixed: type === 'PLAN_T35' });
@@ -53,6 +56,7 @@ Page({
     this.plan = p;
     this.catalogId = ((p.catalogs || [])[0] || {}).id || 'default';
     this.staff = (p.members || []).map((m) => ({ ...m, id: m.eid || m.id }));
+    this.departments = p.departments || [];
     const md = p.metadata || {};
     // 简介可能是富文本（PC 端编辑）：输入框里显示纯文本；未改动时保存原值，不丢格式
     this.origDesc = p.description || '';
@@ -66,12 +70,13 @@ Page({
         endDate: p.endTime ? formatDate(p.endTime, 'YYYY-MM-DD') : '', endTime: p.endTime ? formatDate(p.endTime, 'HH:mm') : '',
         tags: p.tags || [],
       },
-      staffCount: this.staff.length,
+      staffCount: this.staff.length + this.departments.length,
       tagsText: (p.tags || []).map((t) => t.name).join('、'),
       catalogIdx: Math.max(0, this.data.catalogs.findIndex((c) => c.id === this.catalogId)),
       typeIdx: this.data.planTypes.findIndex((x) => x.type === p.type),
     });
     wx.setNavigationBarTitle({ title: '编辑计划' });
+    this.countStaff();
   },
   onTab(e) { this.setData({ current: e.detail.index }); },
   onInput(e) { this.setData({ [`form.${e.currentTarget.dataset.k}`]: e.detail.value }); },
@@ -83,10 +88,27 @@ Page({
   onTypeFixed() { toast('该计划类型不可修改'); },
   onCatalog(e) { this.setData({ catalogIdx: Number(e.detail.value) }); },
   async onStaff() {
-    const r = await openPage('/compon/staff-picker/index?variant=exec', { value: { staffList: this.staff, execStaffs: this.staff }, range: ['all'] }).catch(() => null);
+    const value = { staffList: this.staff, execStaffs: this.staff, departments: this.departments };
+    const r = await openPage('/compon/staff-picker/index?variant=exec', { value, range: ['departments', 'all'] }).catch(() => null);
     if (!r) return;
     this.staff = r.execStaffs || r.staffList || [];
-    this.setData({ staffCount: this.staff.length });
+    this.departments = r.departments || [];
+    this.countStaff();
+  },
+  /** 原 getUserLength：GET count_expect_send（部门 + 成员）预估人数，失败回退已选人数 */
+  async countStaff() {
+    const seq = (this.countSeq = (this.countSeq || 0) + 1);
+    const fallback = this.staff.length + this.departments.length;
+    if (!fallback) { this.setData({ staffCount: 0 }); return; }
+    let n = fallback;
+    try {
+      const r = await svc.countExpectSend({
+        wxDepartmentIds: this.departments.map((d) => d.eid).filter(Boolean).join(','),
+        wxUserIds: this.staff.map((s) => s.id).join(','),
+      });
+      n = Number(r && r.data) || fallback;
+    } catch (e) { /* 静默：保留已选数 */ }
+    if (seq === this.countSeq) this.setData({ staffCount: n });
   },
   async onTags() {
     const r = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=PLAN_TAG&title=' + encodeURIComponent('计划标签'), { selected: this.data.form.tags }).catch(() => null);
@@ -105,7 +127,7 @@ Page({
     if (this.data.saving) return;
     const { form } = this.data;
     if (!form.name.trim()) { toast('请输入计划名称'); return; }
-    if (!this.staff.length) { toast('请选择计划负责人'); return; }
+    if (!this.staff.length && !this.departments.length) { toast('请选择计划负责人'); return; }
     if (!form.startDate) { toast('请选择开始日期'); return; }
     if (!form.startTime) { toast('请选择开始时间'); return; }
     if (!form.cover.length) { toast('请上传封面图'); return; }
@@ -136,6 +158,7 @@ Page({
         sellerId: seller.id,
         metadata: md, // 合并原 metadata，不覆盖
         members: this.staff.map((s) => ({ eid: s.id, name: s.name })),
+        departments: this.departments, // 原 ...formData 带上 StaffSelector 的部门
       };
       if (base.id) await svc.plans.update(body); else await svc.plans.create(body);
       toast('操作成功', 'success');

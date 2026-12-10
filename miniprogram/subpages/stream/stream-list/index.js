@@ -49,6 +49,8 @@ Page({
     const res = await svc.listSpaces(params, { silent: true });
     return { total: res.total, data: (res.data || []).map((s) => { this.raws[s.id] = s; return streamView(s, this.typeMap); }) };
   },
+  /** 原 useDidShow 每次显示都重拉（详情里解散 / 编辑后返回列表即更新） */
+  onShow() { if (this.shown) this.reload(); this.shown = true; },
   onPullDownRefresh() { this.reload(); },
   onReachBottom() { this.loadMore(); },
 

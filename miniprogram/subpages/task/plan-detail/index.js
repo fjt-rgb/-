@@ -64,8 +64,10 @@ Page({
     }
   },
   retry() { this.load(); },
-  /** 每个计划内分组拉任务（前 20，展示前 3，各自展开） */
+  /** 每个计划内分组拉任务（前 20，展示前 3，各自展开）；类型角标含自定义任务类型（原 TASK_TYPE_MANAGE，只拉一次） */
   async loadGroups(names) {
+    if (!this.typesP) this.typesP = svc.customTypes('TASK_TYPE_MANAGE', { silent: true }).then((r) => types.setCustom('TASK', r.data)).catch(() => { this.typesP = null; });
+    await this.typesP;
     const prev = {};
     this.data.groups.forEach((g) => { prev[g.name] = g.open; });
     const groups = await Promise.all(names.map((name) => svc.tasks.list({ planId: this.id, metadataKey: 'PlanGroup', metadataValue: name, pageNum: 1, pageSize: 20 }, { silent: true })

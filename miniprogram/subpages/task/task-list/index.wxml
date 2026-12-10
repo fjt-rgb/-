@@ -17,7 +17,7 @@
   <text>已选择{{checkedCount}}条</text>
   <view class="b-link" hover-class="hover" bindtap="onClearCheck">取消选择</view>
 </view>
-<task-card wx:for="{{list}}" wx:key="id" item="{{item}}" checkable="{{batch}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" bind:more="onMore" bind:edit="onEdit" />
+<task-card wx:for="{{list}}" wx:key="id" item="{{item}}" checkable="{{batch}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" bind:more="onMore" bind:export="onExport" bind:edit="onEdit" />
 <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
 <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
 <empty wx:elif="{{empty}}" text="暂无任务" />

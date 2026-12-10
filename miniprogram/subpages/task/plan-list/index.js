@@ -26,8 +26,8 @@ Page({
     this.type = q.type ? decodeURIComponent(q.type) : '';
     this.tags = [];
     this.typeList = [{ name: '全部类型', type: '' }].concat(types.PLAN_TYPES.map((t) => ({ name: t.name, type: t.type })));
-    this.loadMeta();
-    this.reload();
+    // 先取自定义计划类型（PLAN_TYPE_MANAGE）再拉列表，卡片类型角标才认得自定义类型
+    this.loadMeta().then(() => this.reload());
   },
   onShow() { if (this.hidden) { this.hidden = false; this.reload(); } },
   onHide() { this.hidden = true; },

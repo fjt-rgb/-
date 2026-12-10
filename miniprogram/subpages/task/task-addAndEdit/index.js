@@ -35,6 +35,8 @@ Page({
     priorityIdx: 1,
     risks: C.RISK,
     riskIdx: 0,
+    priorityText: '中等',
+    riskText: '无风险',
     tagsText: '',
     saving: false,
     loading: false,
@@ -89,12 +91,21 @@ Page({
     }
     this.syncPickers();
   },
+  /**
+   * 值不在当前分级列表里（默认 Middle / Low、或分级已删）时不把第 0 项当成已选：
+   * 显示名取 metadata 存的名称 → 固定三档名称 → 请选择，提交仍写原值（D25）
+   */
   syncPickers() {
     const { form, catalogs, priorities, risks } = this.data;
+    const pi = priorities.findIndex((p) => p.id === form.priority);
+    const ri = risks.findIndex((p) => p.id === form.risk);
+    const fixedName = (list, id) => (list.find((x) => x.id === id) || {}).name;
     this.setData({
       catalogIdx: Math.max(0, catalogs.findIndex((c) => c.id === form.catalog.id)),
-      priorityIdx: Math.max(0, priorities.findIndex((p) => p.id === form.priority)),
-      riskIdx: Math.max(0, risks.findIndex((p) => p.id === form.risk)),
+      priorityIdx: Math.max(0, pi),
+      riskIdx: Math.max(0, ri),
+      priorityText: pi > -1 ? priorities[pi].name : (this.savedPriorityName || fixedName(C.PRIORITY, form.priority) || '请选择'),
+      riskText: ri > -1 ? risks[ri].name : (this.savedRiskName || fixedName(C.RISK, form.risk) || '请选择'),
     });
   },
 
@@ -108,6 +119,8 @@ Page({
       const md = t.metadata || {};
       this.media = t.media && t.media.length ? t.media : codec.initMedia();
       const remind = C.REMIND.indexOf(md.remind);
+      this.savedPriorityName = md.priorityName || '';
+      this.savedRiskName = md.riskName || '';
       this.setData({
         form: {
           name: t.name || '',
@@ -140,8 +153,8 @@ Page({
   onControlImg(e) { this.setData({ [`form.controlList[${e.currentTarget.dataset.i}].value`]: e.detail.value[0] || '' }); },
   toggleMore() { this.setData({ moreOpen: !this.data.moreOpen }); },
   onCatalog(e) { const i = Number(e.detail.value); this.setData({ catalogIdx: i, 'form.catalog': this.data.catalogs[i] }); },
-  onPriority(e) { const i = Number(e.detail.value); this.setData({ priorityIdx: i, 'form.priority': this.data.priorities[i].id }); },
-  onRisk(e) { const i = Number(e.detail.value); this.setData({ riskIdx: i, 'form.risk': this.data.risks[i].id }); },
+  onPriority(e) { const i = Number(e.detail.value); const p = this.data.priorities[i]; this.setData({ priorityIdx: i, 'form.priority': p.id, priorityText: p.name }); },
+  onRisk(e) { const i = Number(e.detail.value); const r = this.data.risks[i]; this.setData({ riskIdx: i, 'form.risk': r.id, riskText: r.name }); },
   async onTags() {
     const r = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=TASK_TAG&title=' + encodeURIComponent('关键词'), { selected: this.data.form.tags }).catch(() => null);
     if (!r) return;
@@ -216,8 +229,6 @@ Page({
       const base = this.task || {};
       const md = { ...(base.metadata || {}) };
       const attachments = form.attachments.map((a) => (a.msgtype === 'video' ? { ...a, video: { url: a.video.url } } : a));
-      const pr = this.data.priorities[this.data.priorityIdx] || {};
-      const rk = this.data.risks[this.data.riskIdx] || {};
       Object.assign(md, {
         attachments: JSON.stringify(attachments),
         remind: C.REMIND[form.remind] || '',
@@ -231,8 +242,8 @@ Page({
         cover: JSON.stringify(form.cover || []),
         isQW: 'yes',
         risk: form.risk,
-        riskName: rk.name || '',
-        priorityName: pr.name || '',
+        riskName: this.data.riskText === '请选择' ? '' : this.data.riskText,
+        priorityName: this.data.priorityText === '请选择' ? '' : this.data.priorityText,
       });
       if (!md.task_mode) md.task_mode = 'DISTRIBUTE';
       if (type === 'TASK_TYPE_WX_MOMENTS') md.eventHandler = 'friendMomentHandler';
@@ -269,10 +280,7 @@ Page({
       if (!id && newId) await svc.tasks.open(newId).catch(() => {}); // 等开启完成再回跳
       if (stage && stage !== '全部' && planId && newId) await svc.tasks.setPlanGroup(newId, planId, stage).catch(() => {});
       toast(id ? '编辑成功' : '创建成功', 'success');
-      setTimeout(() => {
-        if (from === 'index') wx.redirectTo({ url: `/subpages/task/task-list/index?type=${encodeURIComponent(type)}` });
-        else wx.navigateBack();
-      }, 600);
+      setTimeout(() => types.backAfterSave(from, type), 600);
     } catch (e) {
       this.setData({ saving: false });
     }

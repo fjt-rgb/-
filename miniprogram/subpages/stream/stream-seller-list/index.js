@@ -1,6 +1,6 @@
 /**
  * 商家列表（原 subpages/stream/stream-seller-list）
- * 搜索 + 7 项排序；四项统计（服务商显示伙伴数 / 客户数）；批量编辑标签（metadata.tags）。
+ * 搜索 + 5 项排序（原版 type 固定 DEFAULT 分支）；四项统计（服务商显示伙伴数 / 客户数）；批量编辑标签（metadata.tags）。
  * 重构：恢复底栏批量入口；空状态「暂无数据」；支持 parentId（只列该上下游的下游商家）；白名单企业 id 读 config。
  */
 const pagedList = require('../../../behaviors/paged-list');
@@ -9,10 +9,9 @@ const { sellerView, batch, batchToast, parse } = require('../utils');
 const { go, openPage } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 
+// 原版 type 固定 'DEFAULT'，走的是 5 项排序分支（客户数 / 伙伴数两项只在服务商分支，不可达）
 const SORTS = [
   { value: 'createdTime', label: '按添加时间排序' },
-  { value: 'defaultSellerCount', label: '按客户数排序' },
-  { value: 'facilitatorSellerCount', label: '按伙伴数排序' },
   { value: 'shopCount', label: '按门店数排序' },
   { value: 'memberCount', label: '按客户总数排序' },
   { value: 'yesterdayIncreaseCustomerCount', label: '按昨日新增排序' },
@@ -27,7 +26,7 @@ Page({
       exit: 'https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png',
     },
     sortIdx: 0, sortDir: 'desc', sortLabel: SORTS[0].label, parentId: '', batchMode: false, checked: {}, checkedCount: 0 },
-  pageSize: 10,
+  pageSize: 20, // 原版 pageSize 20
 
   async onLoad(q) {
     this.kw = '';

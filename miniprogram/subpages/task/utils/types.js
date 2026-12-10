@@ -105,6 +105,16 @@ function formUrl(type, query = '') {
   return `${base}?type=${encodeURIComponent(type || '')}${query ? `&${query}` : ''}`;
 }
 
+/**
+ * 保存后回跳：from=index（任务首页创建）转到任务列表；否则返回，上一页是类型选择页时连它一起退（原达人表单 delta 2）
+ */
+function backAfterSave(from, type) {
+  if (from === 'index') { wx.redirectTo({ url: `/subpages/task/task-list/index?type=${encodeURIComponent(type || '')}` }); return; }
+  const pages = getCurrentPages();
+  const prev = pages[pages.length - 2];
+  wx.navigateBack({ delta: prev && prev.route === 'compon/type-list/index' ? 2 : 1 });
+}
+
 /** 给类型选择页（compon/type-list）的预置分组；from=index 时表单保存后转到列表 */
 function typeGroups(kind, from = '') {
   const groups = kind === 'PLAN' ? PLAN_GROUPS : TASK_GROUPS;
@@ -122,5 +132,5 @@ const PLAN_PICK = PLAN_TYPES.map((t) => ({ name: t.name, type: t.type }));
 
 module.exports = {
   TASK_GROUPS, PLAN_GROUPS, TASK_TYPES, PLAN_TYPES, B_TYPES, CONTENT_TYPES, PLAN_PICK,
-  isB, taskType, planType, taskTypeName, planTypeName, formUrl, typeGroups, setCustom, getCustom,
+  isB, taskType, planType, taskTypeName, planTypeName, formUrl, backAfterSave, typeGroups, setCustom, getCustom,
 };

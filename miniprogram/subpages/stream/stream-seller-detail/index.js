@@ -8,6 +8,7 @@ const svc = require('../../../services/stream');
 const { pickStaffs, parse } = require('../utils');
 const { toast, formatDate } = require('../../../utils/util');
 const { openPage } = require('../../../utils/nav');
+const { getSellerId } = require('../../../utils/seller');
 
 const A = 'https://feibingassets.cdn.bcebos.com';
 const GENDER = { MALE: '男', FEMALE: '女', UNKNOWN: '未知' };
@@ -48,7 +49,9 @@ Page({
       this.setData({
         state: 'ready',
         info: { name: s.name || '', logo: s.logo || md.logo || '', date: s.createdTime ? formatDate(s.createdTime, 'YYYY-MM-DD') : '-', qrcode: md.qrcode || md.qrCode || '' },
-        owner: (ownerObj && (ownerObj.id || ownerObj.name)) || '', corpid: s.sellerId || '',
+        // 原版 owner 存企微选人后的员工记录，展示取 .name 作 openid；新写入带 login=userid（同 streamView 的 login || name）
+        owner: (ownerObj && (ownerObj.login || ownerObj.name || ownerObj.id)) || '',
+        corpid: (await getSellerId().catch(() => '')) || s.sellerId || '', // 原版 corpid 取当前企业 sellerId（管理员是本企业员工）
         stageIdx: svc.STAGES.findIndex((x) => x.value === md.stage),
         tags: (parse(md.tags, []) || []).map((t) => t.name).filter(Boolean),
         basic: [
@@ -101,7 +104,7 @@ Page({
       const picked = await pickStaffs(this.data.owner ? [this.data.owner] : [], 'single');
       if (!picked.length) return;
       const u = picked[picked.length - 1]; // 单选：取最后一位
-      this.put({ owner: JSON.stringify({ id: u.id, name: u.name }) }, '切换成功');
+      this.put({ owner: JSON.stringify({ id: u.id, login: u.id, name: u.name }) }, '切换成功');
     } catch (e) { /* 取消 */ }
   },
   onStage(e) {

@@ -1,6 +1,6 @@
 /**
  * 导出任务（原 src/subpages/task/task-export）
- * B1：导出接口确定前入口隐藏；本页保留筛选表单，提交如实提示未开放（原页面只 toast「导出成功」）
+ * 原入口：任务列表卡片「导出」、任务详情「…」→ 导出（?id，原页并不读 id）。入口按原版保留；B1：导出接口未定，本页保留筛选表单，提交如实提示未开放（原页面只 toast「导出成功」、不发请求）
  */
 const types = require('../utils/types');
 const { toast } = require('../../../utils/util');

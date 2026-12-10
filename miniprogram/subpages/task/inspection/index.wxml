@@ -10,6 +10,7 @@
   </card>
   <card title="巡检表单">
     <form-item label="巡检内容项" value="已设置{{form.fields.length}}项" arrow bind:tap="onFields" />
+    <view wx:if="{{fieldsText}}" class="note">{{fieldsText}}</view>
   </card>
 </view>
 <bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="{{isEdit ? '保存' : '创建'}}" loading="{{saving}}" bind:confirm="onSubmit" />

@@ -5,7 +5,7 @@
 const { onInit, emitBack } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 
-const TITLES = { link: '编辑网页附件', miniprogram: '编辑小程序附件', text: '编辑文本' };
+const TITLES = { link: '网页附件', miniprogram: '小程序附件', text: '文本' };
 const URL_RE = /(https?|ftp|file):\/\/[-A-Za-z0-9+&@#/%?=~_|!:,.;]+[-A-Za-z0-9+&@#/%=~_|]/;
 
 Page({
@@ -13,8 +13,12 @@ Page({
   onLoad(q) {
     const type = TITLES[q.type] ? q.type : 'link';
     this.setData({ type });
-    wx.setNavigationBarTitle({ title: TITLES[type] });
-    onInit(this, (data) => { if (data && data[type]) this.setData({ item: { ...data[type] } }); });
+    wx.setNavigationBarTitle({ title: `添加${TITLES[type]}` });
+    onInit(this, (data) => {
+      if (!data || !data[type]) return;
+      this.setData({ item: { ...data[type] } });
+      wx.setNavigationBarTitle({ title: `编辑${TITLES[type]}` });
+    });
   },
   onImg(e) { this.setData({ 'item.imgUrl': e.detail.value[0] || '' }); },
   onInput(e) { this.setData({ [`item.${e.currentTarget.dataset.k}`]: e.detail.value }); },

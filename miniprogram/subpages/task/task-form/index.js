@@ -26,11 +26,14 @@ Page({
     hasShop: false,
     form: {
       name: '', description: '', endTime: 0, startTime: 0, remind: 0, repeat: 0,
-      reverse: '0', streaming: '0', share: '0', region: [], qr: [], cover: [],
+      reverse: '0', streaming: '0', share: '0', ip: {}, qr: [], cover: [],
       registration: [], shopAddress: [],
       taskMoney: '', needPeople: '', balance: '',
     },
     regText: '',
+    ipText: '',
+    regionCols: [[], [], []],
+    regionIdx: [0, 0, 0],
     needOptions: C.NEED_OPTIONS,
     streamingOptions: C.STREAMING_OPTIONS,
     shareOptions: C.SHARE_OPTIONS,
@@ -52,6 +55,7 @@ Page({
     this.media = codec.initMedia();
     this.requirements = { fans: 0, offer: '0', interval: '0', grade_option: [], fans_options: [], balance: '', commission_model: '0', fans_info: {} };
     this.applyType(this.type);
+    this.loadRegions();
     if (q.id) this.load(q.id);
     else this.setData({ 'form.registration': pools.defaults(this.type), 'form.qr': [], 'form.cover': [codec.DEFAULT_COVER] }, () => this.syncTexts());
   },
@@ -76,21 +80,22 @@ Page({
       form: {
         name: t.name || '', description: codec.mediaDoc(this.media), endTime: t.endTime || 0, startTime: t.startTime || 0, remind: 0, repeat: 0,
         reverse: md.reverse_selection || '0', streaming: md.streaming_type || '0', share: md.setting_share || '0',
-        region: ip.province ? [ip.province, ip.city, ip.area] : [],
+        ip: ip && ip.province ? ip : {},
         qr: codec.mediaQr(this.media) ? [codec.mediaQr(this.media)] : [],
         cover: codec.mediaCover(this.media) ? [codec.mediaCover(this.media)] : [],
         registration: d.registrationForm || [], shopAddress: d.shopAddress || [],
         taskMoney: fans.task_money === '' ? '' : String(fans.task_money), needPeople: fans.need_people ? String(fans.need_people) : '',
         balance: d.requirements.balance || '',
       },
-    }, () => { this.applyType(this.type); this.syncTexts(); this.calc(); });
+    }, () => { this.applyType(this.type); this.syncTexts(); this.calc(); this.syncRegionIdx(); });
+    this.setData({ agree: md.agree === 'true' });
   },
 
   syncTexts() {
     const { form } = this.data;
     this.setData({
       regText: form.registration.map((i) => i.title).join('/'),
-      ipText: form.region.length ? form.region.join(' ') : '',
+      ipText: form.ip.province ? `${form.ip.province.name || ''}-${(form.ip.city || {}).name || ''}-${(form.ip.area || {}).name || ''}` : '',
     });
   },
 
@@ -109,7 +114,45 @@ Page({
   toggleOther() { this.setData({ otherOpen: !this.data.otherOpen }); },
   onQr(e) { this.setData({ 'form.qr': e.detail.value }); },
   onCover(e) { this.setData({ 'form.cover': e.detail.value }); },
-  onRegion(e) { this.setData({ 'form.region': e.detail.value }, () => this.syncTexts()); },
+  /* 达人 IP 要求：原 RegionsPicker（pc categories 省市区树，存 {province, city, area} 节点对象，以 code 回显） */
+  async loadRegions() {
+    const r = await svc.regions().catch(() => null);
+    this.tree = (r && r.data) || [];
+    this.syncRegionIdx();
+  },
+  syncRegionIdx() {
+    const tree = this.tree || [];
+    const ip = this.data.form.ip || {};
+    const i0 = Math.max(0, tree.findIndex((n) => ip.province && n.code === ip.province.code));
+    const cities = (tree[i0] && tree[i0].childs) || [];
+    const i1 = Math.max(0, cities.findIndex((n) => ip.city && n.code === ip.city.code));
+    const areas = (cities[i1] && cities[i1].childs) || [];
+    const i2 = Math.max(0, areas.findIndex((n) => ip.area && n.code === ip.area.code));
+    this.setRegionIdx([i0, i1, i2]);
+  },
+  setRegionIdx(idx) {
+    const tree = this.tree || [];
+    const cities = (tree[idx[0]] && tree[idx[0]].childs) || [];
+    const areas = (cities[idx[1]] && cities[idx[1]].childs) || [];
+    const names = (l) => l.map((n) => n.name);
+    this.setData({ regionIdx: idx, regionCols: [names(tree), names(cities), names(areas)] });
+  },
+  onRegionColumn(e) {
+    const { column, value } = e.detail;
+    const idx = this.data.regionIdx.slice();
+    idx[column] = value;
+    for (let c = column + 1; c < 3; c += 1) idx[c] = 0;
+    this.setRegionIdx(idx);
+  },
+  onRegion(e) {
+    const [a, b, c] = e.detail.value;
+    const strip = (n) => { if (!n) return null; const o = { ...n }; delete o.childs; return o; };
+    const p = (this.tree || [])[a];
+    const city = p && p.childs && p.childs[b];
+    const area = city && city.childs && city.childs[c];
+    if (!p || !city || !area) return;
+    this.setData({ 'form.ip': { ...this.data.form.ip, province: strip(p), city: strip(city), area: strip(area) } }, () => this.syncTexts());
+  },
 
   openShare() { this.setData({ shareShow: true, shareTmp: this.data.form.share }); },
   onShareTmp(e) { this.setData({ shareTmp: e.currentTarget.dataset.v }); },
@@ -196,7 +239,8 @@ Page({
         streaming_type: form.streaming,
         registration_form: JSON.stringify(form.registration),
         setting_share: form.share,
-        ip_address: JSON.stringify(form.region.length ? { province: form.region[0], city: form.region[1], area: form.region[2] } : {}),
+        ip_address: JSON.stringify(form.ip || {}),
+        agree: this.data.agree ? 'true' : 'false',
         shop_address: JSON.stringify(form.shopAddress),
         requirements: JSON.stringify(requirements),
       };
@@ -220,10 +264,7 @@ Page({
         if (res && res.data && res.data.id) await svc.tasks.open(res.data.id).catch(() => {});
         toast('创建成功', 'success');
       }
-      setTimeout(() => {
-        if (this.from === 'index') wx.redirectTo({ url: `/subpages/task/task-list/index?type=${encodeURIComponent(this.type)}` });
-        else wx.navigateBack();
-      }, 600);
+      setTimeout(() => types.backAfterSave(this.from, this.type), 600);
     } catch (e) {
       this.setData({ saving: false });
     }

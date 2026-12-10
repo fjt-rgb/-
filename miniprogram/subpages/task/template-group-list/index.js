@@ -5,6 +5,7 @@
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/task');
 const codec = require('../utils/codec');
+const types = require('../utils/types');
 const C = require('../utils/consts');
 const { go } = require('../../../utils/nav');
 const { toast, confirm } = require('../../../utils/util');
@@ -27,7 +28,11 @@ Page({
     const groupName = q.name ? decodeURIComponent(q.name) : '';
     this.setData({ type, kindName, level, groupName });
     wx.setNavigationBarTitle({ title: level === 2 ? groupName : `${kindName}分组` });
-    if (level === 1) this.loadGroups(); else this.reload();
+    if (level === 1) { this.loadGroups(); return; }
+    // 原 getTypeFn：组内卡片的自定义类型名，会话内未缓存时拉一次
+    this.typesReady = types.getCustom(type).length ? Promise.resolve()
+      : svc.customTypes(type === 'PLAN' ? 'PLAN_TYPE_MANAGE' : 'TASK_TYPE_MANAGE', { silent: true }).then((r) => types.setCustom(type, r.data)).catch(() => {});
+    this.reload();
   },
   onShow() { if (this.hidden) { this.hidden = false; if (this.data.level === 1) this.loadGroups(); else this.reload(); } },
   onHide() { this.hidden = true; },
@@ -66,6 +71,7 @@ Page({
   /* ---------- 二级 ---------- */
   async fetchPage({ pageNum, pageSize }) {
     const isPlan = this.data.type === 'PLAN';
+    await this.typesReady;
     const r = await (isPlan ? svc.plans.list : svc.tasks.list)({ catalogId: this.pid, pageNum, pageSize }, { silent: true });
     return { data: (r.data || []).map(isPlan ? codec.decoratePlan : codec.decorateTask), total: r.total || 0 };
   },
@@ -101,6 +107,8 @@ Page({
           wx.setNavigationBarTitle({ title: name });
           toast('编辑成功', 'success');
         } else if (tapIndex === 1) {
+          // 原版组内无内容时此项不响应
+          if (!this.data.list.length) { toast(`暂无可移除的${this.data.kindName}`); return; }
           this.setData({ removing: true, removeMap: {}, removeCount: 0 });
         } else {
           if (!(await confirm('请确认是否要删除该分组'))) return;

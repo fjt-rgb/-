@@ -64,7 +64,8 @@ Page({
       const res = await svc.listSpaces(params, { silent: true });
       return { total: res.total, data: (res.data || []).map((s) => { this.cache(s); return streamView(s, this.typeMap); }) };
     }
-    const res = await svc.listSellers({ ...params, sort: 'createdTime,desc' }, { silent: true });
+    // 原 template-select-list?type=SELLER 只列普通商户（type=DEFAULT）
+    const res = await svc.listSellers({ ...params, sort: 'createdTime,desc', type: 'DEFAULT' }, { silent: true });
     return { total: res.total, data: (res.data || []).map((s) => { this.cache(s); return sellerView(s); }) };
   },
   cache(s) { this.raws = this.raws || {}; this.raws[s.id] = s; },

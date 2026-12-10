@@ -9,7 +9,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 > **一分钟读懂**
 > **① 这页答什么** —— 老版每个页面的接口与跳转，在承接它的新页面里有没有；缺的是真缺、挪到别的页，还是有意不做。
-> **② 总数** —— 老页面 460（范围内 259，已映射 256）；范围内接口 992 条，覆盖 651、缺失 341（其中 281 条已在别的新页）；跳转 649 条，覆盖 507、缺失 142。
+> **② 总数** —— 老页面 460（范围内 259，已映射 258）；范围内接口 992 条，覆盖 658、缺失 334（其中 274 条已在别的新页）；跳转 649 条，覆盖 511、缺失 138。
 > **③ 怎么读** —— 「缺失接口」后缀 `→ 已在 X` = 接口在别的新页面用到（多为拆页 / 合并，核一下即可）；`≈ Y` = 承接页有路径相近的接口（参数位不同），需人工判断。接口按「方法 + 归一路径」比对，`SC:` = `/sc/v1/sellers/{sellerId}`。
 > **④ 状态列** —— 人工填写：`待核` / `已对齐` / `有意不做（决策号）` / `缺口`。可直接改本页表格或 `tools/parity/manual.json`，重跑 `node tools/parity/scan.mjs` 不会冲掉。
 > **⑤ 精度** —— 静态 + 沙箱探测，接口只认能确定的；无法静态确定的记为 unresolved（见 inventory.json），不猜。已知误差见文末。
@@ -30,8 +30,8 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 | 管理 › 安全中心 | 6 | 34 / 0 / 34 | 12 / 5 / 7 |  |
 | 管理 › 标签中心 | 7 | 18 / 17 / 1 | 11 / 8 / 3 | 1 |
 | 管理 › 商务中心 | 7 | 40 / 12 / 28 | 23 / 9 / 14 |  |
-| 管理 › 上下游 | 14 | 73 / 51 / 22 | 47 / 34 / 13 | 2 |
-| 管理 › 任务 | 25 | 124 / 88 / 36 | 74 / 66 / 8 |  |
+| 管理 › 上下游 | 14 | 73 / 51 / 22 | 47 / 35 / 12 |  |
+| 管理 › 任务 | 25 | 124 / 95 / 29 | 74 / 69 / 5 |  |
 | 管理 › 铺位 | 7 | 53 / 22 / 31 | 60 / 28 / 32 |  |
 | 管理 › 门店 | 24 | 108 / 85 / 23 | 55 / 52 / 3 |  |
 | 管理 › 门店号 | 16 | 49 / 31 / 18 | 41 / 35 / 6 |  |
@@ -154,9 +154,9 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 |---|---|---|---|---|---|---|
 | `pages/subpackage/roles/roles-list/index` | `subpages/management/role-staff/index` | 3/3 | — | 0/1 | `pages/subpackage/employee/employee-list/index` | 待核 |
 | `pages/subpackage/roles/roles-type-list/index` | `subpages/management/manage-role/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/management/addressbook/index` | `subpages/management/addressbook/index` | 0/4 | `GET MC2:/tasks → 已在 task/index 等 8 页` · `GET SC:/footprints → 已在 subpages/stream 等 25 页` · `GET MC:/plans → 已在 task/index 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 0/0 | — | 待核 |
+| `subpages/management/addressbook/index` | `subpages/management/addressbook/index` | 0/4 | `GET MC2:/tasks → 已在 task/index 等 8 页` · `GET SC:/footprints → 已在 subpages/stream 等 25 页` · `GET MC:/plans → 已在 task/index 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 0/0 | — | 待核 |
 | `subpages/management/index` | `subpages/management/index` | 0/0 | — | 6/7 | `pages/subpackage/tag/tag-info/index` | 待核 |
-| `subpages/management/manage-role/index` | `subpages/management/manage-role/index` | 0/4 | `GET MC2:/tasks → 已在 task/index 等 8 页` · `GET SC:/footprints → 已在 subpages/stream 等 25 页` · `GET MC:/plans → 已在 task/index 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 1/4 | `pages/subpackage/safety-center/app-manage/index` · `pages/subpackage/safety-center/role-rule/index` · `pages/subpackage/secondMenu/index` | 待核 |
+| `subpages/management/manage-role/index` | `subpages/management/manage-role/index` | 0/4 | `GET MC2:/tasks → 已在 task/index 等 8 页` · `GET SC:/footprints → 已在 subpages/stream 等 25 页` · `GET MC:/plans → 已在 task/index 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 1/4 | `pages/subpackage/safety-center/app-manage/index` · `pages/subpackage/safety-center/role-rule/index` · `pages/subpackage/secondMenu/index` | 待核 |
 | `subpages/management/manage-rule/index` | `subpages/management/manage-rule/index` | 1/10 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `GET SC:/catalogs/{} → 已在 tag/tag-group-edit 等 11 页` · `DELETE SC:/catalogs/{} → 已在 tag/tag-group-edit 等 13 页` · `PUT SC:/catalogs/{} → 已在 tag/tag-group-edit 等 14 页` · `POST SC:/catalogs → 已在 tag/tag-group-edit 等 15 页` · 等 9 条 | 0/3 | `subpages/task/plan-detail/index` · `subpages/task/task-detail/index` · `subpages/task/task-select-list/index` | 待核 |
 | `subpages/management/manageapp/index` | `subpages/management/manageapp/index` | 0/2 | `GET SC:/tags → 已在 subpackage/tag 等 7 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 0/1 | `pages/subpackage/tag/tag-info/index` | 待核 |
 | `subpages/management/safty-list/index` | `subpages/management/safty-list/index` | 0/2 | `GET SC:/tags → 已在 subpackage/tag 等 7 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 0/3 | `pages/subpackage/tag/tag-info/index` · `subpages/management/manage-role/index` · `subpages/management/manage-rule/index` | 待核 |
@@ -172,7 +172,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 |---|---|---|---|---|---|---|
 | `pages/subpackage/safety-center/app-manage/index` | `pages/subpackage/safety-center/app-manage/index` | 0/10 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/licenses/batch/get/active/info/by/sellerId` · `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` · `GET SC:/staffs → 已在 management/manage-rule 等 10 页` · `GET SC:/accounts → 已在 subpackage/business-center` · 等 10 条 | 1/2 | `pages/subpackage/secondMenu/index` | 待核 |
 | `pages/subpackage/safety-center/author-manage/index` | `pages/subpackage/safety-center/author-manage/index` | 0/2 | `GET SC:/tags → 已在 subpackage/tag 等 7 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 0/1 | `pages/subpackage/tag/tag-info/index` | 待核 |
-| `pages/subpackage/safety-center/index` | `pages/subpackage/safety-center/index` | 0/4 | `GET MC2:/tasks → 已在 task/index 等 8 页` · `GET SC:/footprints → 已在 subpages/stream 等 25 页` · `GET MC:/plans → 已在 task/index 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 3/6 | `compon/list/select-type-list/index` · `pages/subpackage/secondMenu/index` · `subpages/task/task-addAndEdit/index` | 待核 |
+| `pages/subpackage/safety-center/index` | `pages/subpackage/safety-center/index` | 0/4 | `GET MC2:/tasks → 已在 task/index 等 8 页` · `GET SC:/footprints → 已在 subpages/stream 等 25 页` · `GET MC:/plans → 已在 task/index 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 3/6 | `compon/list/select-type-list/index` · `pages/subpackage/secondMenu/index` · `subpages/task/task-addAndEdit/index` | 待核 |
 | `pages/subpackage/safety-center/role-list/index` | `pages/subpackage/safety-center/role-list/index` | 0/8 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `GET SC:/catalogs/{} → 已在 tag/tag-group-edit 等 11 页` · `DELETE SC:/catalogs/{} → 已在 tag/tag-group-edit 等 13 页` · `PUT SC:/catalogs/{} → 已在 tag/tag-group-edit 等 14 页` · `POST SC:/catalogs → 已在 tag/tag-group-edit 等 15 页` · 等 8 条 | 0/1 | `subpages/content/content-select-list/index` | 待核 |
 | `pages/subpackage/safety-center/role-rule/index` | `pages/subpackage/safety-center/role-rule/index` | 0/10 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/licenses/batch/get/active/info/by/sellerId` · `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` · `GET SC:/staffs → 已在 management/manage-rule 等 10 页` · `GET SC:/accounts → 已在 subpackage/business-center` · 等 10 条 | 1/2 | `pages/subpackage/secondMenu/index` | 待核 |
 | `pages/subpackage/safety-center/rule-list/index` | `pages/subpackage/safety-center/rule-list/index` | 0/0 | — | 0/0 | — | 待核 |
@@ -203,68 +203,68 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 |---|---|---|---|---|---|---|
 | `pages/subpackage/business-center/index` | `pages/subpackage/business-center/index` | 4/10 | `GET SC:/licenses/batch/get/active/info/by/sellerId` · `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` · `GET SC:/staffs → 已在 management/manage-rule 等 10 页` · `POST SC:/vinci_shop_rpt_fb_customer_stat/statistics → 已在 poi/detail 等 4 页` · `GET SC:/tags → 已在 subpackage/tag 等 7 页` · 等 6 条 | 7/8 | `pages/subpackage/secondMenu/index` | 待核 |
 | `pages/subpackage/business-center/refund-list/index` | `pages/subpackage/business-center/refund-list/index` | 1/5 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/2 | `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
-| `pages/subpackage/business-center/seat/index` | `pages/subpackage/business-center/seat/index` | 2/6 | `GET SC:/contents → 已在 subpackage/template 等 36 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/3 | `compon/list/select-type-list/index` · `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
-| `pages/subpackage/business-center/serviceshop/index` | `pages/subpackage/business-center/seller-list/index` | 1/6 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/2 | `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
-| `pages/subpackage/business-center/shop-seatlist/index` | `pages/subpackage/business-center/shop-seatlist/index` | 2/6 | `GET CC:/device → 已在 subpages/equipment 等 2 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 1/5 | `compon/list/select-type-list/index` · `compon/tag/tag-select-list/index` · `subpages/shop/shop-edit/index` · `subpages/shop/shop-list/index` | 待核 |
+| `pages/subpackage/business-center/seat/index` | `pages/subpackage/business-center/seat/index` | 2/6 | `GET SC:/contents → 已在 subpackage/template 等 41 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/3 | `compon/list/select-type-list/index` · `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
+| `pages/subpackage/business-center/serviceshop/index` | `pages/subpackage/business-center/seller-list/index` | 1/6 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/2 | `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
+| `pages/subpackage/business-center/shop-seatlist/index` | `pages/subpackage/business-center/shop-seatlist/index` | 2/6 | `GET CC:/device → 已在 subpages/equipment 等 2 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 1/5 | `compon/list/select-type-list/index` · `compon/tag/tag-select-list/index` · `subpages/shop/shop-edit/index` · `subpages/shop/shop-list/index` | 待核 |
 | `pages/subpackage/business-center/shopall-list/index` | `pages/subpackage/business-center/shopall-list/index` | 1/1 | — | 1/1 | — | 待核 |
-| `pages/subpackage/business-center/shoplist/index` | `pages/subpackage/business-center/seller-list/index` | 1/6 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/2 | `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
+| `pages/subpackage/business-center/shoplist/index` | `pages/subpackage/business-center/seller-list/index` | 1/6 | `GET SC:/coupons → 已在 subpackage/business-center 等 6 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` · `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `DELETE SC:/shops/{} → 已在 shop/shop-list 等 3 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 0/2 | `compon/tag/tag-select-list/index` · `subpages/shop/shop-list/index` | 待核 |
 
 ## 十二 · 管理 › 上下游
 
-页面 14 · 接口 老 73 / 覆盖 51 / 缺失 22 · 跳转 老 47 / 覆盖 34 / 缺失 13
+页面 14 · 接口 老 73 / 覆盖 51 / 缺失 22 · 跳转 老 47 / 覆盖 35 / 缺失 12
 
 {cols: 17% 15% 7% 24% 7% 18% auto}
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `subpages/stream/group-select-list/index` | `subpages/stream/picker/index` | 1/1 | — | 0/0 | — | 待核 |
-| `subpages/stream/index` | `subpages/stream/index` | 6/6 | — | 9/11 | `pages/subpackage/secondMenu/index` · `subpages/team/team-invite-member/index` | 待核 |
-| `subpages/stream/pos-add/index` | `subpages/stream/pos-add/index` | 3/5 | `GET SC:/ → 已在 subpages/management 等 25 页` · `PUT SC:/ → 已在 stream/group-list 等 3 页` | 1/1 | — | 待核 |
-| `subpages/stream/stream-add/index` | `subpages/stream/space-form/index` | 4/5 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 3/3 | — | 待核 |
-| `subpages/stream/stream-detail/index` | `subpages/stream/stream-detail/index` | 4/6 | `GET SC:/spaces → 已在 subpages/stream 等 6 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 8/10 | `pages/subpackage/secondMenu/index` · `subpages/connect/connect-detail/index` | 待核 |
-| `subpages/stream/stream-group-list/index` | `subpages/stream/group-list/index` | 8/8 | — | 2/2 | — | 待核 |
-| `subpages/stream/stream-list/index` | `subpages/stream/stream-list/index` | 5/5 | — | 4/4 | — | 待核 |
-| `subpages/stream/stream-seller-detail/index` | `subpages/stream/stream-seller-detail/index` | 7/8 | `DELETE UC:/teams/{}` | 1/4 | `subpages/connect/connect-detail/index` · `subpages/shop/shop-detail/index` · `subpages/shop/shop-edit/index` | 待核 |
-| `subpages/stream/stream-seller-list/index` | `subpages/stream/stream-seller-list/index` | 2/4 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `DELETE SC:/` | 3/4 | `subpages/stream/pos-add/index` | 待核 |
-| `subpages/stream/template-group-list-merchant/index` | `subpages/stream/group-list/index` | 7/9 | `GET MC:/plans → 已在 task/index 等 4 页` · `PUT MC:/plans/{} → 已在 task/template-group-list 等 3 页` | 2/4 | `subpages/task/plan-detail/index` · `subpages/task/task-select-list/index` | 待核 |
-| `subpages/stream/template-select-list/index` | `subpages/stream/picker/index` | 3/3 | — | 0/0 | — | 待核 |
-| `subpages/team/team-invite-member/index` | **未映射** | 0/6 | `GET SC:/shops/{} → 已在 poi/detail 等 20 页` · `PUT SC:/shops/{} → 已在 shop/shop-list 等 11 页` · `POST SC:/shops → 已在 shop/shop-edit` · `GET sc/v1:/coupons → 已在 shop/shop-edit` · `PUT sc/v1:/coupons/{}/activate/sellers/{sellerId} → 已在 shop/shop-edit` · 等 6 条 | 0/3 | `compon/tag/tag-select-list/index` · `pages/subpackage/groupchat/groupchat-list/index` · `subpages/shop/defined-tag-list/index` | 待核 |
-| `subpages/team/team-staff-list/index` | **未映射** | 0/2 | `GET SC:/shops/{} → 已在 poi/detail 等 20 页` · `PUT SC:/shops/{} → 已在 shop/shop-list 等 11 页` | 0/0 | — | 待核 |
-| `subpages/union/union-add/index` | `subpages/stream/space-form/index` | 1/5 | `GET SC:/ → 已在 subpages/management 等 25 页` · `PUT SC:/ → 已在 stream/group-list 等 3 页` · `POST SC:/spaces/{}/add/company → 已在 stream/pos-add` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 1/1 | — | 待核 |
+| `subpages/stream/group-select-list/index` | `subpages/stream/picker/index` | 1/1 | — | 0/0 | — | 已对齐 |
+| `subpages/stream/index` | `subpages/stream/index` | 6/6 | — | 10/11 | `pages/subpackage/secondMenu/index` | 已对齐 |
+| `subpages/stream/pos-add/index` | `subpages/stream/pos-add/index` | 3/5 | `GET SC:/ → 已在 subpages/management 等 25 页` · `PUT SC:/ → 已在 stream/group-list 等 3 页` | 1/1 | — | 已对齐 |
+| `subpages/stream/stream-add/index` | `subpages/stream/space-form/index` | 4/5 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 3/3 | — | 已对齐 |
+| `subpages/stream/stream-detail/index` | `subpages/stream/stream-detail/index` | 4/6 | `GET SC:/spaces → 已在 subpages/stream 等 6 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 8/10 | `pages/subpackage/secondMenu/index` · `subpages/connect/connect-detail/index` | 已对齐 |
+| `subpages/stream/stream-group-list/index` | `subpages/stream/group-list/index` | 8/8 | — | 2/2 | — | 已对齐 |
+| `subpages/stream/stream-list/index` | `subpages/stream/stream-list/index` | 5/5 | — | 4/4 | — | 已对齐 |
+| `subpages/stream/stream-seller-detail/index` | `subpages/stream/stream-seller-detail/index` | 7/8 | `DELETE UC:/teams/{}` | 1/4 | `subpages/connect/connect-detail/index` · `subpages/shop/shop-detail/index` · `subpages/shop/shop-edit/index` | 已对齐 |
+| `subpages/stream/stream-seller-list/index` | `subpages/stream/stream-seller-list/index` | 2/4 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `DELETE SC:/` | 3/4 | `subpages/stream/pos-add/index` | 已对齐 |
+| `subpages/stream/template-group-list-merchant/index` | `subpages/stream/group-list/index` | 7/9 | `GET MC:/plans → 已在 task/index 等 4 页` · `PUT MC:/plans/{} → 已在 task/template-group-list 等 3 页` | 2/4 | `subpages/task/plan-detail/index` · `subpages/task/task-select-list/index` | 已对齐 |
+| `subpages/stream/template-select-list/index` | `subpages/stream/picker/index` | 3/3 | — | 0/0 | — | 已对齐 |
+| `subpages/team/team-invite-member/index` | `subpages/stream/index` | 0/6 | `GET SC:/shops/{} → 已在 poi/detail 等 20 页` · `PUT SC:/shops/{} → 已在 shop/shop-list 等 11 页` · `POST SC:/shops → 已在 shop/shop-edit` · `GET sc/v1:/coupons → 已在 shop/shop-edit` · `PUT sc/v1:/coupons/{}/activate/sellers/{sellerId} → 已在 shop/shop-edit` · 等 6 条 | 0/3 | `compon/tag/tag-select-list/index` · `pages/subpackage/groupchat/groupchat-list/index` · `subpages/shop/defined-tag-list/index` | 有意不做（D5） |
+| `subpages/team/team-staff-list/index` | `subpages/stream/stream-detail/index` | 0/2 | `GET SC:/shops/{} → 已在 poi/detail 等 20 页` · `PUT SC:/shops/{} → 已在 shop/shop-list 等 11 页` | 0/0 | — | 已对齐 |
+| `subpages/union/union-add/index` | `subpages/stream/space-form/index` | 1/5 | `GET SC:/ → 已在 subpages/management 等 25 页` · `PUT SC:/ → 已在 stream/group-list 等 3 页` · `POST SC:/spaces/{}/add/company → 已在 stream/pos-add` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 1/1 | — | 已对齐 |
 
 ## 十三 · 管理 › 任务
 
-页面 25 · 接口 老 124 / 覆盖 88 / 缺失 36 · 跳转 老 74 / 覆盖 66 / 缺失 8
+页面 25 · 接口 老 124 / 覆盖 95 / 缺失 29 · 跳转 老 74 / 覆盖 69 / 缺失 5
 
 {cols: 17% 15% 7% 24% 7% 18% auto}
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `pages/subpackage/calendar/action-edit/index` | `subpages/task/action-edit/index` | 2/3 | `GET MC:/plans/{} → 已在 task/task-detail 等 4 页` | 1/1 | — | 待核 |
-| `star-maps/pages/task/addItem/index` | `subpages/task/attachment-item/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/task/addTime/index` | `subpages/task/addTime/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/task/group-select-list/index` | `subpages/task/group-select-list/index` | 1/1 | — | 0/0 | — | 待核 |
-| `subpages/task/index` | `subpages/task/index/index` | 4/4 | — | 10/11 | `pages/subpackage/secondMenu/index` | 待核 |
-| `subpages/task/inspection/index` | `subpages/task/inspection/index` | 4/5 | `GET SC:/count_expect_send → 已在 task/task-addAndEdit` | 2/2 | — | 待核 |
-| `subpages/task/inspection/registration-form-setting/index` | `subpages/task/form-field-setting/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/task/plan-addAndEdit/index` | `subpages/task/plan-addAndEdit/index` | 4/5 | `GET SC:/count_expect_send → 已在 task/task-addAndEdit` | 2/2 | — | 待核 |
-| `subpages/task/plan-detail/index` | `subpages/task/plan-detail/index` | 7/13 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{}` · `GET MC:/plans/{}/create/plannedCatalog/{} ≈ MC:/plans/{}/create/plannedCatalog/%E9%BB%98%E8%AE%A4%E5%88%86%E7%BB%84` · `DELETE MC:/plans/{}/members/{}` · `POST SC:/fb/data → 已在 task/action-edit 等 8 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · 等 6 条 | 9/10 | `subpages/task/task-select-list/index` | 待核 |
-| `subpages/task/plan-group/index` | `subpages/task/plan-group/index` | 3/9 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{} ≈ MC2:/tasks/{}/plannedcatalogs/{}/%7B%7D` · `GET MC:/plans/{} → 已在 task/task-detail 等 4 页` · `DELETE MC:/plans/{}/remove/plannedCatalog/{} ≈ MC:/plans/{}/remove/plannedCatalog/%7B%7D` · `POST MC:/plans/{}/update/plannedCatalog` · `GET MC:/plans/{}/create/plannedCatalog/{}` · 等 6 条 | 2/2 | — | 待核 |
-| `subpages/task/plan-list/index` | `subpages/task/plan-list/index` | 5/5 | — | 4/4 | — | 待核 |
-| `subpages/task/plan-staff-list/index` | `subpages/task/plan-staff-list/index` | 0/6 | `GET MC:/plans/{} → 已在 task/task-detail 等 4 页` · `DELETE MC:/plans/{}/members/{}` · `POST MC:/plans/{}/members → 已在 task/plan-detail` · `GET MC2:/tasks/{} → 已在 task/task-detail 等 5 页` · `DELETE MC2:/tasks/{}/members/{}` · 等 6 条 | 0/0 | — | 待核 |
-| `subpages/task/plan-task-list/index` | `subpages/task/plan-task-list/index` | 0/2 | `GET MC:/tasks → 已在 customer/inspection-template-list` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 1/1 | — | 待核 |
-| `subpages/task/task-addAndEdit/index` | `subpages/task/task-addAndEdit/index` | 9/10 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{} ≈ MC2:/tasks/{}/plannedcatalogs/{}/%7B%7D` | 5/5 | — | 待核 |
-| `subpages/task/task-detail-b/index` | `subpages/task/task-detail/index` | 11/15 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{} ≈ MC2:/tasks/{}/plannedcatalogs/{}/%7B%7D` · `GET MC:/plans/{}/create/plannedCatalog/{} ≈ MC:/plans/{}/create/plannedCatalog/%7B%7D` · `POST SC:/common_seller_stat/statistics → 已在 subpages/stream 等 7 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 9/10 | `subpages/task/task-export/index` | 待核 |
-| `subpages/task/task-detail/index` | `subpages/task/task-detail/index` | 9/11 | `POST SC:/common_seller_stat/statistics → 已在 subpages/stream 等 7 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 8/9 | `subpages/task/task-export/index` | 待核 |
-| `subpages/task/task-export/index` | `subpages/task/task-export/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/task/task-form/index` | `subpages/task/task-form/index` | 5/5 | — | 4/4 | — | 待核 |
-| `subpages/task/task-form/registration-form-setting/index` | `subpages/task/form-field-setting/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/task/task-form/shop-address/index` | `subpages/task/shop-address/index` | 0/0 | — | 0/0 | — | 待核 |
-| `subpages/task/task-list/index` | `subpages/task/task-list/index` | 7/7 | — | 6/7 | `subpages/task/task-export/index` | 待核 |
-| `subpages/task/task-risk-list/index` | `subpages/task/task-risk-list/index` | 4/8 | `GET SC:/catalogs/{} → 已在 tag/tag-group-edit 等 11 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` · `PUT SC:/contents/{} → 已在 tag/tag-rule 等 12 页` · `DELETE SC:/contents/{} → 已在 ip/ip-template-edit 等 3 页` | 0/1 | `subpages/content/content-select-list/index` | 待核 |
-| `subpages/task/task-select-list/index` | `subpages/task/task-select-list/index` | 3/3 | — | 0/0 | — | 待核 |
-| `subpages/task/task-sublist/index` | `subpages/task/task-sublist/index` | 1/2 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 2/2 | — | 待核 |
-| `subpages/task/template-group-list/index` | `subpages/task/template-group-list/index` | 9/10 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 1/3 | `subpages/task/plan-detail/index` · `subpages/task/task-detail/index` | 待核 |
+| `pages/subpackage/calendar/action-edit/index` | `subpages/task/action-edit/index` | 2/3 | `GET MC:/plans/{} → 已在 task/task-detail 等 4 页` | 1/1 | — | 已对齐 |
+| `star-maps/pages/task/addItem/index` | `subpages/task/attachment-item/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `subpages/task/addTime/index` | `subpages/task/addTime/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `subpages/task/group-select-list/index` | `subpages/task/group-select-list/index` | 1/1 | — | 0/0 | — | 已对齐 |
+| `subpages/task/index` | `subpages/task/index/index` | 4/4 | — | 10/11 | `pages/subpackage/secondMenu/index` | 已对齐 |
+| `subpages/task/inspection/index` | `subpages/task/inspection/index` | 5/5 | — | 2/2 | — | 已对齐 |
+| `subpages/task/inspection/registration-form-setting/index` | `subpages/task/form-field-setting/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `subpages/task/plan-addAndEdit/index` | `subpages/task/plan-addAndEdit/index` | 5/5 | — | 2/2 | — | 已对齐 |
+| `subpages/task/plan-detail/index` | `subpages/task/plan-detail/index` | 8/13 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{}` · `GET MC:/plans/{}/create/plannedCatalog/{} ≈ MC:/plans/{}/create/plannedCatalog/%E9%BB%98%E8%AE%A4%E5%88%86%E7%BB%84` · `DELETE MC:/plans/{}/members/{}` · `POST SC:/fb/data → 已在 task/action-edit 等 8 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 9/10 | `subpages/task/task-select-list/index` | 已对齐 |
+| `subpages/task/plan-group/index` | `subpages/task/plan-group/index` | 4/9 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{} ≈ MC2:/tasks/{}/plannedcatalogs/{}/%7B%7D` · `GET MC:/plans/{} → 已在 task/task-detail 等 4 页` · `DELETE MC:/plans/{}/remove/plannedCatalog/{} ≈ MC:/plans/{}/remove/plannedCatalog/%7B%7D` · `POST MC:/plans/{}/update/plannedCatalog` · `GET MC:/plans/{}/create/plannedCatalog/{}` | 2/2 | — | 已对齐 |
+| `subpages/task/plan-list/index` | `subpages/task/plan-list/index` | 5/5 | — | 4/4 | — | 已对齐 |
+| `subpages/task/plan-staff-list/index` | `subpages/task/plan-staff-list/index` | 0/6 | `GET MC:/plans/{} → 已在 task/task-detail 等 4 页` · `DELETE MC:/plans/{}/members/{}` · `POST MC:/plans/{}/members → 已在 task/plan-detail` · `GET MC2:/tasks/{} → 已在 task/task-detail 等 5 页` · `DELETE MC2:/tasks/{}/members/{}` · 等 6 条 | 0/0 | — | 已对齐 |
+| `subpages/task/plan-task-list/index` | `subpages/task/plan-task-list/index` | 1/2 | `GET MC:/tasks → 已在 customer/inspection-template-list` | 1/1 | — | 已对齐 |
+| `subpages/task/task-addAndEdit/index` | `subpages/task/task-addAndEdit/index` | 9/10 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{} ≈ MC2:/tasks/{}/plannedcatalogs/{}/%7B%7D` | 5/5 | — | 已对齐 |
+| `subpages/task/task-detail-b/index` | `subpages/task/task-detail/index` | 11/15 | `PUT MC2:/tasks/{}/plannedcatalogs/{}/{} ≈ MC2:/tasks/{}/plannedcatalogs/{}/%7B%7D` · `GET MC:/plans/{}/create/plannedCatalog/{} ≈ MC:/plans/{}/create/plannedCatalog/%7B%7D` · `POST SC:/common_seller_stat/statistics → 已在 subpages/stream 等 7 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 10/10 | — | 已对齐 |
+| `subpages/task/task-detail/index` | `subpages/task/task-detail/index` | 9/11 | `POST SC:/common_seller_stat/statistics → 已在 subpages/stream 等 7 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 9/9 | — | 已对齐 |
+| `subpages/task/task-export/index` | `subpages/task/task-export/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `subpages/task/task-form/index` | `subpages/task/task-form/index` | 5/5 | — | 4/4 | — | 已对齐 |
+| `subpages/task/task-form/registration-form-setting/index` | `subpages/task/form-field-setting/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `subpages/task/task-form/shop-address/index` | `subpages/task/shop-address/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `subpages/task/task-list/index` | `subpages/task/task-list/index` | 7/7 | — | 7/7 | — | 已对齐 |
+| `subpages/task/task-risk-list/index` | `subpages/task/task-risk-list/index` | 4/8 | `GET SC:/catalogs/{} → 已在 tag/tag-group-edit 等 11 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` · `PUT SC:/contents/{} → 已在 tag/tag-rule 等 12 页` · `DELETE SC:/contents/{} → 已在 ip/ip-template-edit 等 3 页` | 0/1 | `subpages/content/content-select-list/index` | 已对齐 |
+| `subpages/task/task-select-list/index` | `subpages/task/task-select-list/index` | 3/3 | — | 0/0 | — | 已对齐 |
+| `subpages/task/task-sublist/index` | `subpages/task/task-sublist/index` | 2/2 | — | 2/2 | — | 已对齐 |
+| `subpages/task/template-group-list/index` | `subpages/task/template-group-list/index` | 10/10 | — | 1/3 | `subpages/task/plan-detail/index` · `subpages/task/task-detail/index` | 已对齐 |
 
 ## 十四 · 管理 › 铺位
 
@@ -296,22 +296,22 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 | `subpages/poi/template-group-list/index` | `subpages/shop/classify` | 9/9 | — | 3/3 | — | 已对齐 |
 | `subpages/poi/template-select-list/index` | `subpages/shop/picker` | 0/2 | `GET SC:/pois → 已在 subpages/poi 等 3 页` · `GET SC:/pobs → 已在 subpages/poi 等 2 页` | 0/0 | — | 已对齐 |
 | `subpages/search-city/index` | `subpages/shop/picker` | 3/3 | — | 0/0 | — | 已对齐 |
-| `subpages/shop/defined-tag-list/index` | `subpages/shop/classify` | 7/8 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 2/2 | — | 已对齐 |
+| `subpages/shop/defined-tag-list/index` | `subpages/shop/classify` | 7/8 | `GET SC:/contents → 已在 subpackage/template 等 41 页` | 2/2 | — | 已对齐 |
 | `subpages/shop/group-select-list/index` | `subpages/shop/picker` | 2/2 | — | 0/0 | — | 已对齐 |
-| `subpages/shop/index` | `subpages/shop/index` | 6/9 | `POST SC:/vinci_shop_rpt_fb_customer_stat/statistics → 已在 poi/detail 等 4 页` · `GET SC:/tags → 已在 subpackage/tag 等 7 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 10/12 | `pages/subpackage/secondMenu/index` · `pages/subpackage/template/template-manage-list/index` | 已对齐 |
+| `subpages/shop/index` | `subpages/shop/index` | 6/9 | `POST SC:/vinci_shop_rpt_fb_customer_stat/statistics → 已在 poi/detail 等 4 页` · `GET SC:/tags → 已在 subpackage/tag 等 7 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 10/12 | `pages/subpackage/secondMenu/index` · `pages/subpackage/template/template-manage-list/index` | 已对齐 |
 | `subpages/shop/shop-checked/index` | `subpages/shop/picker` | 1/1 | — | 0/0 | — | 已对齐 |
 | `subpages/shop/shop-city-list/index` | `subpages/shop/shop-city-list/index` | 1/1 | — | 1/1 | — | 已对齐 |
 | `subpages/shop/shop-detail/index` | `subpages/shop/shop-detail/index` | 12/14 | `POST sc/v1:/sellers/wwa0eca081a49d28e9/rpt_shop_task_stat/statistics` · `GET BC:/tags → 已在 shop/picker` | 16/16 | — | 已对齐 |
 | `subpages/shop/shop-edit/index` | `subpages/shop/shop-edit/index` | 6/8（+1 未解析） | `GET SC:/tags → 已在 subpackage/tag 等 7 页` · `GET CC:/contents/{} → 已在 pages/guide 等 2 页` | 6/7 | `pages/subpackage/groupchat/groupchat-list/index` | 已对齐 |
-| `subpages/shop/shop-grid-list/index` | `subpages/shop/classify` | 7/8 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 2/2 | — | 已对齐 |
-| `subpages/shop/shop-grid-select-list/index` | `subpages/shop/picker` | 1/2 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 0/0 | — | 已对齐 |
+| `subpages/shop/shop-grid-list/index` | `subpages/shop/classify` | 7/8 | `GET SC:/contents → 已在 subpackage/template 等 41 页` | 2/2 | — | 已对齐 |
+| `subpages/shop/shop-grid-select-list/index` | `subpages/shop/picker` | 1/2 | `GET SC:/contents → 已在 subpackage/template 等 41 页` | 0/0 | — | 已对齐 |
 | `subpages/shop/shop-group-configuration/index` | `subpages/shop/shop-group-configuration/index` | 2/5 | `GET BC:/tags/{} → 已在 tag/tag-info` · `GET SC2:/activities → 已在 customer/user-detail 等 6 页` · `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` | 1/1 | — | 已对齐 |
 | `subpages/shop/shop-group-setup/index` | `subpages/shop/shop-group-setup/index` | 3/5 | `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` · `GET SC2:/activities → 已在 customer/user-detail 等 6 页` | 1/1 | — | 已对齐 |
 | `subpages/shop/shop-info/index` | `subpages/shop/shop-detail/index` | 10/10 | — | 2/2 | — | 已对齐 |
 | `subpages/shop/shop-list/index` | `subpages/shop/shop-list/index` | 5/6 | `GET BC:/tags/{} → 已在 tag/tag-info` | 5/5 | — | 已对齐 |
 | `subpages/shop/shop-money-list/index` | `subpages/shop/shop-money-list/index` | 1/1 | — | 0/0 | — | 已对齐 |
 | `subpages/shop/shop-select-configuration/index` | `subpages/shop/picker` | 1/2 | `GET SC2:/activities → 已在 customer/user-detail 等 6 页` | 1/1 | — | 已对齐 |
-| `subpages/shop/shop-select-list/index` | `subpages/shop/picker` | 1/2 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 0/0 | — | 已对齐 |
+| `subpages/shop/shop-select-list/index` | `subpages/shop/picker` | 1/2 | `GET SC:/contents → 已在 subpackage/template 等 41 页` | 0/0 | — | 已对齐 |
 | `subpages/shop/shop-staff-list/index` | `subpages/shop/shop-staff-list/index` | 1/1（+1 未解析） | — | 0/0 | — | 已对齐 |
 | `subpages/shop/shop-tag-info/index` | `subpages/shop/shop-tag-info/index` | 4/4 | — | 2/2 | — | 已对齐 |
 
@@ -323,10 +323,10 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `subpages/ip/index` | `subpages/ip/index` | 5/6 | `GET SC:/contents → 已在 subpackage/template 等 36 页` | 9/9 | — | 已对齐 |
+| `subpages/ip/index` | `subpages/ip/index` | 5/6 | `GET SC:/contents → 已在 subpackage/template 等 41 页` | 9/9 | — | 已对齐 |
 | `subpages/ip/ip-all-list/index` | `subpages/ip/ip-all-list/index` | 5/5 | — | 5/5 | — | 已对齐 |
-| `subpages/ip/ip-detail/index` | `subpages/ip/ip-detail/index` | 4/12 | `POST SC:/fb/data → 已在 task/action-edit 等 8 页` · `GET SC:/members/{} → 已在 stream/stream-seller-detail 等 2 页` · `GET SC:/members → 已在 stream/stream-seller-detail 等 5 页` · `GET SC:/staffs → 已在 management/manage-rule 等 10 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` · 等 8 条 | 7/11 | `pages/subpackage/groupchat/groupchat-detail/index` · `subpages/customer/customer-field/index` · `subpages/customer/follower-list/index` · `subpages/customer/user-detail-new/index` | 已对齐 |
-| `subpages/ip/ip-edit/index` | `subpages/ip/ip-edit/index` | 1/4 | `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 5/5 | — | 已对齐 |
+| `subpages/ip/ip-detail/index` | `subpages/ip/ip-detail/index` | 4/12 | `POST SC:/fb/data → 已在 task/action-edit 等 8 页` · `GET SC:/members/{} → 已在 stream/stream-seller-detail 等 2 页` · `GET SC:/members → 已在 stream/stream-seller-detail 等 5 页` · `GET SC:/staffs → 已在 management/manage-rule 等 10 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` · 等 8 条 | 7/11 | `pages/subpackage/groupchat/groupchat-detail/index` · `subpages/customer/customer-field/index` · `subpages/customer/follower-list/index` · `subpages/customer/user-detail-new/index` | 已对齐 |
+| `subpages/ip/ip-edit/index` | `subpages/ip/ip-edit/index` | 1/4 | `GET SC:/shops → 已在 business-center/shop-seatlist 等 10 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 5/5 | — | 已对齐 |
 | `subpages/ip/ip-group-list/index` | `subpages/ip/catalog-list/index` | 4/7 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `GET SC:/places → 已在 subpages/ip 等 2 页` · `PUT SC:/places/{} → 已在 ip/ip-all-list 等 3 页` | 0/2 | `subpages/ip/ip-detail/index` · `subpages/ip/ip-group-select-list/index` | 已对齐 |
 | `subpages/ip/ip-group-select-list/index` | `subpages/ip/member-picker/index` | 0/1 | `GET SC:/places → 已在 subpages/ip 等 2 页` | 0/0 | — | 已对齐 |
 | `subpages/ip/ip-poster-list/index` | `subpages/ip/template-list/index` | 1/1 | — | 1/1 | — | 已对齐 |
@@ -348,7 +348,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `subpages/equipment/equipment-edit/index` | `subpages/equipment/equipment-edit/index` | 2/6 | `GET SC:/contents → 已在 subpackage/template 等 36 页` · `GET CC:/devices/{} → 已在 equipment/equipment-list 等 3 页` · `PUT CC:/devices/{} → 已在 equipment/equipment-list 等 2 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 4/5 | `subpages/equipment/index` | 已对齐 |
+| `subpages/equipment/equipment-edit/index` | `subpages/equipment/equipment-edit/index` | 2/6 | `GET SC:/contents → 已在 subpackage/template 等 41 页` · `GET CC:/devices/{} → 已在 equipment/equipment-list 等 3 页` · `PUT CC:/devices/{} → 已在 equipment/equipment-list 等 2 页` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 4/5 | `subpages/equipment/index` | 已对齐 |
 | `subpages/equipment/equipment-group-list/index` | `subpages/equipment/catalog-list/index` | 4/7 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `GET CC:/device → 已在 subpages/equipment 等 2 页` · `PUT CC:/devices/{} → 已在 equipment/equipment-list 等 2 页` | 0/3 | `subpages/content/content-select-listsc/index` · `subpages/equipment/equipment-info/index` · `subpages/equipment/equipment-select-list/index` | 已对齐 |
 | `subpages/equipment/equipment-info/index` | `subpages/equipment/equipment-info/index` | 4/5 | `POST XC:/miniapps/{}/qr-codes/unlimit ≈ XC:/miniapps/wx457323d79650a0cb/qr-codes/unlimit` | 4/4 | — | 已对齐 |
 | `subpages/equipment/equipment-inspection-info/index` | `subpages/equipment/equipment-inspection-info/index` | 1/1 | — | 0/0 | — | 已对齐 |
@@ -356,7 +356,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 | `subpages/equipment/equipment-inspection/index` | `subpages/equipment/equipment-inspection/index` | 2/2 | — | 0/0 | — | 已对齐 |
 | `subpages/equipment/equipment-list/index` | `subpages/equipment/equipment-list/index` | 5/5 | — | 5/5 | — | 已对齐 |
 | `subpages/equipment/equipment-select-list/index` | `subpages/equipment/member-picker/index` | 0/1 | `GET CC:/device → 已在 subpages/equipment 等 2 页` | 0/0 | — | 已对齐 |
-| `subpages/equipment/group-select-list/index` | `subpages/equipment/pick-list/index` | 0/2 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 0/0 | — | 已对齐 |
+| `subpages/equipment/group-select-list/index` | `subpages/equipment/pick-list/index` | 0/2 | `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 0/0 | — | 已对齐 |
 | `subpages/equipment/index` | `subpages/equipment/index` | 3/3 | — | 8/9 | `pages/subpackage/secondMenu/index` | 已对齐 |
 | `subpages/equipment/inspection-template-edit/index` | `subpages/equipment/inspection-template-edit/index` | 3/3 | — | 0/0 | — | 已对齐 |
 | `subpages/equipment/inspection-template-list/index` | `subpages/equipment/inspection-template-list/index` | 1/1 | — | 1/1 | — | 已对齐 |
@@ -389,9 +389,9 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 | `subpages/product/product-info/index` | `subpages/product/product-info/index` | 4/7 | `PUT SC:/products/{}/on ≈ SC:/products/{}/{}` · `PUT SC:/products/{}/off ≈ SC:/products/{}/{}` · `GET SC:/catalogs → 已在 tag/tag-list 等 40 页` | 4/4 | — | 待核 |
 | `subpages/product/product-list-new/index` | `subpages/product/product-list-new/index` | 5/7 | `PUT SC:/products/{}/on ≈ SC:/products/{}/{}` · `PUT SC:/products/{}/off ≈ SC:/products/{}/{}` | 4/4 | — | 待核 |
 | `subpages/product/product-list/index` | `subpages/product/product-list-new/index` | 2/4 | `PUT SC:/products/{}/on ≈ SC:/products/{}/{}` · `PUT SC:/products/{}/off ≈ SC:/products/{}/{}` | 3/3 | — | 待核 |
-| `subpages/product/product-select-list/index` | `pages/subpackage/group/pick-list/index` | 0/2 | `GET sc/v1:/products → 已在 subpages/product 等 3 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 0/0 | — | 待核 |
+| `subpages/product/product-select-list/index` | `pages/subpackage/group/pick-list/index` | 0/2 | `GET sc/v1:/products → 已在 subpages/product 等 3 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 0/0 | — | 待核 |
 | `subpages/product/product-shop-list/index` | `subpages/product/product-list-new/index` | 2/4 | `GET SC:/shops/count → 已在 business-center/shop-seatlist 等 5 页` · `GET BC:/tags/{} → 已在 tag/tag-info` | 2/3 | `subpages/shop/shop-list/index` | 待核 |
-| `subpages/product/template-group-list-product/index` | `pages/subpackage/group/group-list/index` | 5/8 | `GET sc/v1:/products → 已在 subpages/product 等 3 页` · `PUT SC:/products/{} → 已在 product/product-list-new 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 36 页` | 2/2 | — | 待核 |
+| `subpages/product/template-group-list-product/index` | `pages/subpackage/group/group-list/index` | 5/8 | `GET sc/v1:/products → 已在 subpages/product 等 3 页` · `PUT SC:/products/{} → 已在 product/product-list-new 等 4 页` · `GET SC:/contents → 已在 subpackage/template 等 41 页` | 2/2 | — | 待核 |
 
 ## 十九 · 管理 › 交易
 

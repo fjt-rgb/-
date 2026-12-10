@@ -87,7 +87,7 @@ Page({
     const fail = (msg, tab) => { toast(msg); this.setData({ tab }); return false; };
     if (kind === 'union') {
       if (!form.name.trim()) return fail('请输入联盟名称', 0);
-      if (!form.brief.trim()) return fail('请输入招募要求', 0);
+      if (!form.brief.trim()) return fail('请输入联盟简介', 0); // 原 union-add 文案
       if (!form.cover.length) return fail('请上传封面', 0);
       if (!form.staffs.length) return fail('请选择管理员', 1);
       return true;

@@ -350,12 +350,13 @@ Page({
   /* ---------- 「…」 ---------- */
   onMore() {
     const open = this.data.task && this.data.task.open;
-    // B1：导出入口接口确定前隐藏
-    const acts = [open ? '关闭' : '开启', '编辑', '删除'];
+    // 原 task-detail-b：开启/关闭、导出、编辑、删除（原 task-detail 无开启/关闭）。导出页提交按 B1 如实提示未开放
+    const acts = [open ? '关闭' : '开启', '导出', '编辑', '删除'];
     wx.showActionSheet({
       itemList: acts,
       success: async ({ tapIndex }) => {
         const act = acts[tapIndex];
+        if (act === '导出') { go(`/subpages/task/task-export/index?id=${this.id}`); return; }
         if (act === '编辑') { go(types.formUrl(this.task.type, `id=${this.id}`)); return; }
         if (act === '删除') {
           if (!(await confirm('删除后相应任务将会永久失效', '确认删除此任务？'))) return;
@@ -367,7 +368,10 @@ Page({
         if (open) {
           if (!(await confirm('关闭后相应任务将会失效', '确认关闭此任务？'))) return;
           await svc.tasks.close(this.id);
-        } else await svc.tasks.open(this.id);
+        } else {
+          if (!(await confirm('开启后相应任务将会重新生效', '确认开启此任务？'))) return;
+          await svc.tasks.open(this.id);
+        }
         toast('操作成功', 'success');
         this.load(true);
       },

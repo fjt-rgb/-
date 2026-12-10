@@ -3,7 +3,7 @@
  * 原 taro-base/services/mc/task_v2.ts、mc/plan.ts、sc/catalogs、sc/contents、sc/footprints、sc/seller.countExpectSend、sc/money、sc/fb、xc/miniapps、xc/cp.materialUpload
  */
 const { request, createService } = require('../utils/request');
-const { MC_API, SC_API, XC_API, SC_BASE } = require('./api');
+const { MC_API, SC_API, XC_API, PC_API, SC_BASE } = require('./api');
 const { DOMAIN, APPID, SUITEID } = require('../config/index');
 const KEYS = require('../utils/storage-keys');
 const { ensureLogin, getSellerIdSync } = require('../utils/login');
@@ -86,6 +86,8 @@ module.exports = {
   countExpectSend: (data) => request({ url: `${SC_BASE}/sellers/{sellerId}/count_expect_send`, data: { suiteId: COUNT_SUITE_ID, ...data }, silent: true }),
   /** 预付余额（分） */
   money: () => request({ url: SC_API.money }),
+  /** 省市区树（达人 IP 要求，原 pc/categories.getRegionsApi；节点 {code,name,childs}） */
+  regions: () => request({ url: `${PC_API.categories}/regions`, data: { scope: 'PROVINCE_CITY_AREA' }, silent: true }),
   /** 小程序码 */
   qrcode: (path) => {
     const [page, query = ''] = path.split('?');

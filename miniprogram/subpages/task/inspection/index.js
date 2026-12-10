@@ -1,6 +1,7 @@
 /** 巡检任务表单（原 src/subpages/task/inspection + basic-information）：名称、描述、截止、负责人、巡检内容项 */
 const svc = require('../../../services/task');
 const codec = require('../utils/codec');
+const types = require('../utils/types');
 const pools = require('../utils/pools');
 const C = require('../utils/consts');
 const { openPage } = require('../../../utils/nav');
@@ -16,6 +17,7 @@ Page({
     isEdit: false,
     form: { name: '', description: '', endTime: 0, startTime: 0, remind: 0, repeat: 0, fields: [] },
     staffText: '请选择',
+    fieldsText: '',
     saving: false,
   },
   onLoad(q) {
@@ -26,7 +28,7 @@ Page({
     this.media = codec.initMedia();
     wx.setNavigationBarTitle({ title: q.id ? '编辑巡检任务' : '创建巡检任务' });
     if (q.id) this.load(q.id);
-    else this.setData({ 'form.fields': pools.defaults(this.type) });
+    else this.setData({ 'form.fields': pools.defaults(this.type), fieldsText: pools.defaults(this.type).map((i) => i.title).join('/') });
   },
   async load(id) {
     const t = (await svc.tasks.get(id)).data || {};
@@ -38,12 +40,14 @@ Page({
     this.setData({
       isEdit: true,
       form: { name: t.name || '', description: codec.mediaDoc(this.media), endTime: t.endTime || 0, startTime: t.startTime || 0, remind: 0, repeat: 0, fields: d.registrationForm || [] },
+      fieldsText: (d.registrationForm || []).map((i) => i.title).join('/'),
     });
   },
   onInput(e) { this.setData({ [`form.${e.currentTarget.dataset.k}`]: e.detail.value }); },
   onTime(e) { const { endTime, startTime, remind, repeat } = e.detail; this.setData({ 'form.endTime': endTime || 0, 'form.startTime': startTime || 0, 'form.remind': remind || 0, 'form.repeat': repeat || 0 }); },
   async onStaff() {
-    const r = await openPage('/compon/staff-picker/index?variant=exec', { value: this.scope || {} }).catch(() => null);
+    // 原 StaffSelector 浮层只有 全部 / 组织架构 / 战区标签 / 分组标签，无门店执行方式
+    const r = await openPage('/compon/staff-picker/index?variant=exec', { value: this.scope || {}, range: ['all', 'departments', 'definedTag', 'groupTag'] }).catch(() => null);
     if (r) this.applyScope(r);
   },
   applyScope(r) {
@@ -51,9 +55,25 @@ Page({
     SCOPE_KEYS.forEach((k) => { s[k] = (r && r[k]) || (k === 'targetType' ? 'STAFF' : []); });
     if (!s.execStaffs.length && s.staffList.length) s.execStaffs = s.staffList;
     this.scope = s;
-    const n = s.execStaffs.length;
-    const any = n || s.departments.length || s.sellerDefinedTagList.length || s.groupTagList.length || s.shops.length;
-    this.setData({ staffText: any ? (n ? `${n}位员工` : '已设置') : '请选择' });
+    const key = JSON.stringify(s);
+    if (key === this.scopeKey) return;
+    this.scopeKey = key;
+    this.count();
+  },
+  /** 负责人人数：原 count_expect_send（企微 suiteId，D23），范围变化才重算；失败回落已选员工数 */
+  async count() {
+    const s = this.scope;
+    if (!this.hasStaff()) { this.setData({ staffText: '请选择' }); return; }
+    let n = 0;
+    try {
+      const r = await svc.countExpectSend({
+        wxTagIds: s.sellerDefinedTagList.concat(s.groupTagList).map((i) => i.id).join(','),
+        wxDepartmentIds: s.departments.map((i) => i.eid).filter(Boolean).join(','),
+        wxUserIds: s.execStaffs.map((i) => i.id).join(','),
+      });
+      n = Number(r.data) || 0;
+    } catch (e) { n = s.execStaffs.length; }
+    this.setData({ staffText: n ? `${n}位员工` : '请选择' });
   },
   hasStaff() {
     const s = this.scope || {};
@@ -61,7 +81,7 @@ Page({
   },
   async onFields() {
     const r = await openPage('/subpages/task/form-field-setting/index?scene=inspection', { selected: this.data.form.fields, pool: pools.pool(this.type) }, 'fieldsChange').catch(() => null);
-    if (r) this.setData({ 'form.fields': r.list || [] });
+    if (r) this.setData({ 'form.fields': r.list || [], fieldsText: (r.list || []).map((i) => i.title).join('/') });
   },
   onCancel() { wx.navigateBack(); },
   async onSubmit() {
@@ -102,10 +122,7 @@ Page({
         if (res && res.data && res.data.id) await svc.tasks.open(res.data.id).catch(() => {});
         toast('创建成功', 'success');
       }
-      setTimeout(() => {
-        if (this.from === 'index') wx.redirectTo({ url: `/subpages/task/task-list/index?type=${this.type}` });
-        else wx.navigateBack();
-      }, 600);
+      setTimeout(() => types.backAfterSave(this.from, this.type), 600);
     } catch (e) { this.setData({ saving: false }); }
   },
 });
