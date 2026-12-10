@@ -75,7 +75,7 @@ Page({
   async onAddAtt(index) {
     const i = typeof index === 'number' ? index : -1;
     const init = i > -1 ? this.data.form.attachments[i] : undefined;
-    const item = await openPage('/pages/subpackage/attachment/attachment-edit/index', init, 'saved').catch(() => null);
+    const item = await openPage('/pages/subpackage/attachment/attachment-edit/index', init, 'addItem').catch(() => null);
     if (!item) return;
     const list = this.data.form.attachments.slice();
     if (i > -1) list[i] = item; else list.push(item);

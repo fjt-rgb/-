@@ -52,13 +52,13 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `main/index/index` | `pages/page-tabBar/index` | 0/0 | — | 1/1 | — | 待核 |
-| `pages/page-tabBar/index` | `pages/page-tabBar/index` | 0/0 | — | 0/0 | — | 待核 |
-| `pages/subpackage/attachment/attachment-edit/index` | `pages/subpackage/attachment/attachment-edit/index` | 0/0 | — | 0/0 | — | 待核 |
-| `pages/subpackage/secondMenu/index` | `pages/subpackage/secondMenu/index` | 0/0 | — | 0/0 | — | 待核 |
-| `pages/subpackage/success/index` | `pages/subpackage/success/index` | 0/0 | — | 1/2 | `subpages/product/product-list/index` | 待核 |
-| `pages/subpackage/template/template-list/index` | `pages/subpackage/template/index` | 1/1 | — | 0/0 | — | 待核 |
-| `pages/subpackage/template/template-manage-list/index` | `pages/subpackage/template/index` | 1/1 | — | 1/1 | — | 待核 |
+| `main/index/index` | `pages/page-tabBar/index` | 0/0 | — | 1/1 | — | 已对齐 |
+| `pages/page-tabBar/index` | `pages/page-tabBar/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `pages/subpackage/attachment/attachment-edit/index` | `pages/subpackage/attachment/attachment-edit/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `pages/subpackage/secondMenu/index` | `pages/subpackage/secondMenu/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `pages/subpackage/success/index` | `pages/subpackage/success/index` | 0/0 | — | 1/2 | `subpages/product/product-list/index` | 已对齐 |
+| `pages/subpackage/template/template-list/index` | `pages/subpackage/template/index` | 1/1 | — | 0/0 | — | 已对齐 |
+| `pages/subpackage/template/template-manage-list/index` | `pages/subpackage/template/index` | 1/1 | — | 1/1 | — | 已对齐 |
 
 ## 三 · 首页 Tab
 
@@ -68,9 +68,9 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `[tab] pages/index` | `components/tab-home` | 7/7 | — | 8/8 | — | 待核 |
-| `pages/index/guide/index` | `pages/me/index` · `pages/guide/index` | 1/1 | — | 0/0 | — | 待核 |
-| `pages/index/me/index` | `pages/me/index` · `pages/guide/index` | 0/0 | — | 2/2 | — | 待核 |
+| `[tab] pages/index` | `components/tab-home` | 7/7 | — | 8/8 | — | 已对齐 |
+| `pages/index/guide/index` | `pages/me/index` · `pages/guide/index` | 1/1 | — | 0/0 | — | 已对齐 |
+| `pages/index/me/index` | `pages/me/index` · `pages/guide/index` | 0/0 | — | 2/2 | — | 已对齐 |
 
 ## 四 · 互联 Tab
 
@@ -80,7 +80,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `[tab] pages/space` | `components/tab-connect` | 1/3 | `GET SC2:/activities → 已在 customer/user-detail 等 6 页` · `GET MC:/activities → 已在 subpages/activitys 等 2 页` | 2/2 | — | 待核 |
+| `[tab] pages/space` | `components/tab-connect` | 1/3 | `GET SC2:/activities → 已在 customer/user-detail 等 6 页` · `GET MC:/activities → 已在 subpages/activitys 等 2 页` | 2/2 | — | 已对齐 |
 | `subpages/connect/connect-apply-list/index` | `subpages/connect/connect-apply-list/index` | 2/2 | — | 0/0 | — | 待核 |
 | `subpages/connect/connect-customer-list/index` | `subpages/connect/member-list/index` | 1/2 | `POST SC:/partners/{}/metadata → 已在 connect/connect-apply-list 等 2 页` | 1/1 | — | 待核 |
 | `subpages/connect/connect-data-radar/index` | `subpages/connect/connect-data-radar/index` | 0/0 | — | 0/0 | — | 待核 |
@@ -103,7 +103,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `[tab] pages/customer/customer-list` | `components/tab-customer` | 2/2 | — | 2/2 | — | 待核 |
+| `[tab] pages/customer/customer-list` | `components/tab-customer` | 2/2 | — | 2/2 | — | 已对齐 |
 | `pages/subpackage/groupchat/groupchat-detail/index` | `subpages/customer/groupchat-detail/index` | 2/2 | — | 0/0 | — | 待核 |
 | `subpages/customer/clientele-group-list/index` | `subpages/customer/clientele-group-list/index` | 6/7 | `GET MC:/activities → 已在 subpages/activitys 等 2 页` | 2/2 | — | 待核 |
 | `subpages/customer/clientele-select-list/index` | `subpages/customer/clientele/index` | 0/1 | `GET MC:/activities → 已在 subpages/activitys 等 2 页` | 0/0 | — | 待核 |
@@ -132,7 +132,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `[tab] pages/data` | `components/tab-data` | 18/23 | `GET SC2:/activities → 已在 customer/user-detail 等 6 页` · `GET /sc/v3/partners → 已在 connect/connect-report-edit 等 2 页` · `POST SC:/vinci_connect_operate_data/statistics → 已在 shop/shop-detail` · `GET BC:/tags/{} → 已在 tag/tag-info` · `POST SC:/connect_private_data/statistics ≈ SC:/{}/statistics` | 1/1 | — | 待核 |
+| `[tab] pages/data` | `components/tab-data` | 18/23 | `GET SC2:/activities → 已在 customer/user-detail 等 6 页` · `GET /sc/v3/partners → 已在 connect/connect-report-edit 等 2 页` · `POST SC:/vinci_connect_operate_data/statistics → 已在 shop/shop-detail` · `GET BC:/tags/{} → 已在 tag/tag-info` · `POST SC:/connect_private_data/statistics ≈ SC:/{}/statistics` | 1/1 | — | 已对齐 |
 
 ## 七 · 管理 Tab
 
@@ -142,7 +142,7 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `[tab] pages/tool` | `components/tab-manage` | 0/0 | — | 17/21 | `pages/subpackage/groupchat/groupchat-list/index` · `pages/subpackage/groupchat/groupchat-template-list/index` · `pages/subpackage/roles/roles-type-list/index` · `subpages/customer/customer-limit/index` | 待核 |
+| `[tab] pages/tool` | `components/tab-manage` | 0/0 | — | 17/21 | `pages/subpackage/groupchat/groupchat-list/index` · `pages/subpackage/groupchat/groupchat-template-list/index` · `pages/subpackage/roles/roles-type-list/index` · `subpages/customer/customer-limit/index` | 已对齐 |
 
 ## 八 · 管理 › 企业管理
 
@@ -497,18 +497,18 @@ sources: [tools/parity/scan.mjs, tools/parity/out/inventory.json, tools/parity/m
 
 | 老页面 | 新页面 | 接口 覆盖/总数 | 缺失接口 | 跳转 覆盖/总数 | 缺失跳转 | 状态 |
 |---|---|---|---|---|---|---|
-| `compon/add/template-preview/index` | `compon/type-form/index` | 1/1 | — | 1/1 | — | 待核 |
-| `compon/add/template-tool/index` | `compon/type-form/index` | 4/4 | — | 1/1 | — | 待核 |
-| `compon/list/catalog-list/index` | `compon/catalog-list/index` | 4/4 | — | 0/0 | — | 待核 |
-| `compon/list/select-type-list/index` | `compon/type-list/index` | 0/0 | — | 0/0 | — | 待核 |
-| `compon/list/template-list/index` | `compon/type-list/index` | 2/2 | — | 3/3 | — | 待核 |
-| `compon/list/trends-list/index` | `compon/trends-list/index` | 0/0 | — | 0/0 | — | 待核 |
-| `compon/staff-select/index` | `compon/staff-picker/index` | 2/2 | — | 2/2 | — | 待核 |
-| `compon/staff-selectTwo/index` | `compon/staff-picker/index` | 2/2 | — | 3/3 | — | 待核 |
-| `compon/tag-select/index` | `compon/tag-picker/index` | 0/0 | — | 0/0 | — | 待核 |
-| `compon/tag/tag-select-list/index` | `compon/tag-picker/index` | 1/1 | — | 0/0 | — | 待核 |
-| `pages/subpackage/tag/tag-select-list/index` | `compon/tag-picker/index` | 1/1 | — | 0/0 | — | 待核 |
-| `subpages/source/source-content-select/index` | `compon/tag-picker/index` | 1/1 | — | 0/0 | — | 待核 |
+| `compon/add/template-preview/index` | `compon/type-form/index` | 1/1 | — | 1/1 | — | 已对齐 |
+| `compon/add/template-tool/index` | `compon/type-form/index` | 4/4 | — | 1/1 | — | 已对齐 |
+| `compon/list/catalog-list/index` | `compon/catalog-list/index` | 4/4 | — | 0/0 | — | 已对齐 |
+| `compon/list/select-type-list/index` | `compon/type-list/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `compon/list/template-list/index` | `compon/type-list/index` | 2/2 | — | 3/3 | — | 已对齐 |
+| `compon/list/trends-list/index` | `compon/trends-list/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `compon/staff-select/index` | `compon/staff-picker/index` | 2/2 | — | 2/2 | — | 已对齐 |
+| `compon/staff-selectTwo/index` | `compon/staff-picker/index` | 2/2 | — | 3/3 | — | 已对齐 |
+| `compon/tag-select/index` | `compon/tag-picker/index` | 0/0 | — | 0/0 | — | 已对齐 |
+| `compon/tag/tag-select-list/index` | `compon/tag-picker/index` | 1/1 | — | 0/0 | — | 已对齐 |
+| `pages/subpackage/tag/tag-select-list/index` | `compon/tag-picker/index` | 1/1 | — | 0/0 | — | 已对齐 |
+| `subpages/source/source-content-select/index` | `compon/tag-picker/index` | 1/1 | — | 0/0 | — | 已对齐 |
 
 ## 二十五 · 不在范围的老页面
 

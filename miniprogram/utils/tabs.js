@@ -11,16 +11,18 @@ const TABS = [
 ];
 
 /**
- * 职位配置（appletCustom.custom）为真：只保留 conectCheck 命中 customRole‖url‖key 的项，忽略 root；
- * 否则按 root 过滤（无 root 或含当前职位）。
+ * 先按 root 过滤（无 root 或含当前职位）；职位配置（appletCustom.custom）为真时再只保留
+ * conectCheck 命中 customRole‖url‖key 的项，结果为空则退回 root 过滤结果。
+ * 同原 page-tabBar：getCustomList 作用在已按 root 过滤后的列表上（互联 Tab 仍只给 ADMIN）。
  */
 function filterTabs(position) {
+  const base = TABS.filter((t) => !t.root || t.root.includes(position));
   const custom = wx.getStorageSync(KEYS.APPLET_CUSTOM);
   if (custom && custom.custom && Array.isArray(custom.conectCheck)) {
-    const list = TABS.filter((t) => custom.conectCheck.includes(t.customRole || t.url || t.key));
+    const list = base.filter((t) => custom.conectCheck.includes(t.customRole || t.url || t.key));
     if (list.length) return list;
   }
-  return TABS.filter((t) => !t.root || t.root.includes(position));
+  return base;
 }
 
 /** 通用：按职位配置与 root 过滤菜单（管理 Tab 分组 / 入口共用） */

@@ -95,7 +95,7 @@ sources: [src/app.tsx, src/app.config.ts, src/app.scss, src/main/index/index.tsx
 | 步 | 规则 |
 |---|---|
 | 1 | 默认集：首页 · 互联（`root=[ADMIN]`）· 客户 · 数据 · 管理；保留无 `root` 或 `root` 含当前 `position` 的项 |
-| 2 | `appletCustom.custom` 为真：只保留 `conectCheck` 命中 `item.customRole ‖ item.url ‖ item.key` 的项，并忽略 `root` |
+| 2 | `appletCustom.custom` 为真：在第 1 步结果上再只保留 `conectCheck` 命中 `item.customRole ‖ item.url ‖ item.key` 的项（原 getCustomList 作用于已按 `root` 过滤的列表，互联仍只给 ADMIN）；结果为空退回第 1 步 |
 | 3 | 职位取不到：按无职位过滤（无互联），内容区显示可重试状态 |
 | 4 | `key` 参数指向被过滤掉的 Tab：回落首页 |
 

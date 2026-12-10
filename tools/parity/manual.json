@@ -1,7 +1,87 @@
 {
+  "main/index/index": {
+    "status": "已对齐",
+    "note": "V2 静态。企微 → 壳页（新版 page-tabBar 即启动页，登录中显示「正在进入…」代替老版闪屏图）✓；非企微 → 商城 market-list 属 A1（待定，页面不在范围），新版提示「请在企业微信中打开」，A1 拍板后接入"
+  },
+  "pages/page-tabBar/index": {
+    "status": "已对齐",
+    "note": "V2 静态。底栏：首页/互联(root=ADMIN)/客户/数据/管理 ✓；职位配置 appletCustom 在 root 过滤后再按 conectCheck 裁剪、为空退回（已修 utils/tabs.js，原实现忽略 root 会把互联给非管理员）✓；?key= 指定初始 Tab，被过滤则回首页 ✓；下拉刷新/触底/onShow 转发当前 Tab ✓；登录失败可重试 ✓；分享：老版占位标题「自定义标题」+ /pages/index/index?id=123（老版缺陷）→ 飞冰互联 + 壳页。非企微商城/我的 Tab → A1。登录链（utils/login.js）：wx.login → wx-cp 登录 → 员工档案(position) → 职位 appletInter.conectCheckInter ✓；app.js 启动清 token/groupEnterInfo/appletCustom/environment ✓、更新提示 ✓；老版 5 个特殊小程序（茉莉奶白等）登录分支 / 星图 appId 分支不属本小程序，不做；originalSeller 新版无读取方不清"
+  },
+  "pages/index/guide/index": {
+    "status": "已对齐",
+    "note": "V2 静态。承接 pages/guide：GET CC:/contents/{id} ✓、导航栏标题=内容标题 ✓、富文本 ✓、下拉刷新 ✓；新增空态（无 id/无内容）与错误重试。老版每次 onShow 重拉 → 新版 onLoad + 下拉刷新（内容静态，无功能差异）"
+  },
+  "pages/index/me/index": {
+    "status": "已对齐",
+    "note": "V2 静态。承接 pages/me：我的订单 → order-list?type=corp ✓、我的兑换券 → coupon-list ✓；头部头像昵称按员工/用户资料显示（老版 OpenData 已统一返回「微信用户」）"
+  },
+  "pages/subpackage/attachment/attachment-edit/index": {
+    "status": "已对齐",
+    "note": "V2 静态。类型 图片/链接/小程序 ✓；封面上传（单张，可预览/删除）✓；校验：图片要封面；链接要链接/标题/摘要/有效期；小程序要标题/appId/路径/封面 ✓（另加有效期>0）；默认 linkExpire=15、noticeType=0（发送欢迎语开）✓；回显 linkTrackConfig/miniprogram/imageUrl ✓；回传 addItem 结构同老版 ✓。已修：任务 action-edit 以 'saved' 监听而本页 emit 'addItem'，附件回传丢失 → subpages/task/action-edit/index.js:78 改监听 addItem。门店号欢迎语附件新版改为组件内编辑（ip welcome-form），不经本页"
+  },
+  "pages/subpackage/success/index": {
+    "status": "已对齐",
+    "note": "V2 静态。type=pay：支付完成 + 返回商城 / 查看订单 ✓（老版 switchTab 到非 Tab 页无效 → redirectTo）。缺失跳转 product-list 与「返回主页/继续添加/管理商品」属 type=product/connect/peoplePackage 分支，全仓无调用方（老版死代码）→ 不做。唯一调用方 market-pay 属 A1"
+  },
+  "pages/subpackage/template/template-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。并入 template/index?mode=pick：平台模板宫格（platform.js 常量）✓、点项跳调用方编辑页（url 中 preview→edit，带 templateId/type）或项自带 url ✓、无路径提示 ✓、标题 ?title= 默认「添加模板」✓。老版自建模板页签 tabList 为空不可见（仍请求 contents）→ 不做。老调用方：门店首页 SHOP_TEMPLATE、铺位 CERT_TEMPLATE（A7 隐藏），入口归各节点轮次"
+  },
+  "pages/subpackage/template/template-manage-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。mode=manage：GET SC:/contents?type= 按分类分组 ✓、「添加模板」（TASK_TEMPLATE → task-edit，否则 pick 模式）✓、点项 → url?id=&type= ✓、编辑页回传 saved 刷新（老版 onShow 重拉）✓、下拉刷新 ✓、触底分页（老版无触发）、空/错态 ✓。老调用方：门店首页 SHOP_TEMPLATE、商品首页 PRODUCT_TEMPLATE，新版入口归各节点轮次核"
+  },
+  "pages/subpackage/secondMenu/index": {
+    "status": "已对齐",
+    "note": "V2 静态。init{title, secondMenu} 设标题并列出 ✓；有 children 再开一级 ✓、叶子 go(url) ✓；描述/适用范围副文本 ✓；栈满页内下钻 + 返回上级、无数据空态（新增）。新版目前无调用方：老调用方（门店/铺位/上下游首页、usenode、manage-role、team）各自节点轮次核对"
+  },
   "pages/subpackage/coupons/template-group-list/index": {
     "newRoute": "pages/subpackage/group/group-list/index",
     "note": "映射：商品架构「通用分组页」kind=coupon（文档写作「三个 template-group-list*」，脚本解析不了）"
+  },
+  "pages/subpackage/tag/tag-select-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。同 compon/tag/tag-select-list 并入 tag-picker?mode=flat（老版只取 searchParams.categoryCode）；完成回传 ✓"
+  },
+  "compon/list/catalog-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET SC:/catalogs 分页(20) ✓、下拉刷新/触底 ✓；预置分类（init.presets）在前只读 ✓；点行改名、底部「新增分类」弹输入（空名提示）✓ PUT/POST ✓；左滑「回收」确认后 DELETE ✓；预置/只读点击提示「无权限操作 / 无权限删除」✓；「取消」返回 ✓；变更后 emit saved 通知类型列表刷新。老版失败也提示成功（老版缺陷）→ 成功才提示"
+  },
+  "compon/list/template-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。type-list?mode=manage：标题「X类型列表」✓；GET SC:/catalogs + 每分类 GET SC:/contents(status=PUBLISHED) + 「未分类」✓；调用方预置分组（init.extraGroups，原 OtherTypeList）在前并补拉服务端内容 ✓；空分组隐藏 ✓；「新增分类」→ catalog-list（带预置）✓；点类型 → type-form 预览（带 basicForm/ruleForm）✓；「新增类型」→ type-form 编辑 ✓；子页 saved 后刷新、下拉刷新 ✓；空/错态 ✓"
+  },
+  "compon/list/trends-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。GET SC:/footprints type=LOG + targetType + targetId 分页(20) ✓、下拉刷新/触底 ✓；年/月/日分组、今天/周几 ✓；对象名取值顺序同原 Trends ✓；操作人 ww-open-data ✓；空态「暂无相关动态信息」✓。老版任何条目都进计划详情（老版缺陷）→ 仅计划/任务条目可点"
+  },
+  "compon/list/select-type-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。type-list?mode=pick：标题 headTitle 默认「选择类型」✓；宫格 + 「系统」角标 ✓；disabled 提示「该类型待开放」、无路径提示「未配置路径信息」✓；跳 url&type=id 并把类型详情经 init 交给创建页（原 setBackInfo typeDetail）✓"
+  },
+  "compon/add/template-tool/index": {
+    "status": "已对齐",
+    "note": "V2 静态。type-form?mode=edit：GET/PUT/POST SC:/contents ✓；类型名称(≤6) / 类型图标（图标库弹层）/ 设备类型的巡检模板（→ equipment inspection-template-list 选择）/ 类型分类（GET catalogs + 未分类）✓；控件：改名、上移下移、删除（至少保留一项）、设置「该功能开发中」、新增控件（有未命名先提示；只开放文本/图片，其余「功能待开放」）✓；校验 名称/图标/巡检模板 ✓（另要求控件标题非空，老版此校验被注释）；默认新表单 status=PUBLISHED、TEXT、未分类、一项文本控件 ✓；保存后 emit saved 返回 ✓。老版「规则」页签为空壳 → 编辑态不显示"
+  },
+  "compon/add/template-preview/index": {
+    "status": "已对齐",
+    "note": "V2 静态。type-form?mode=view：头部图标/名称/已启用·已停用 ✓；类型页签渲染调用方 basicForm + 其他配置(control_list) ✓；规则页签 ruleForm ✓；有 id 且非 disabled 才有「···」→ 删除（PUT status=TRASHED，新增确认）✓ 与「编辑」✓；预置类型（无 id）不可编辑 ✓；删除/编辑后 saved 通知列表刷新"
+  },
+  "compon/tag/tag-select-list/index": {
+    "status": "已对齐",
+    "note": "V2 静态。tag-picker?mode=flat：init{selected, searchParams} ✓；GET SC:/tags 全量按 catalogs[0]（source=third 按 category）分组 ✓；已选区「暂无已选择标签」✓、点选/取消 ✓、「完成」回传 ✓；标题 ?title= 默认「选择标签」✓。老版把 categoryCode 改名 type 查询，新版传 categoryCode（comp-prototype 定案）→ V3 需核过滤是否生效；无分类标签归「未分组」（老版报错）"
+  },
+  "compon/tag-select/index": {
+    "status": "已对齐",
+    "note": "V2 静态。tag-picker?mode=tree：GET SC:/tags 分页(20) onlyTop/parentId ✓；搜索 nameLike、排序「按添加时间排序」✓；SELLER_DEFINED 行点击下钻（老版多级页面 → 页内面包屑），其他类别行点击即勾选 ✓；勾选框独立 ✓；底部已选横滑可移除 + 「确定 · N」✓；回传 kind=sellerDefinedTagList/groupTagList（原 setBackInfo 键）✓；下拉刷新/触底、空态 ✓"
+  },
+  "compon/staff-select/index": {
+    "status": "已对齐",
+    "note": "V2 静态。staff-picker?variant=exec：任务执行方式 人员/门店（切换先确认清空）✓；通讯录 selectEnterpriseContact(user+department) → staffs 按 wxUserids / departmentWxId 拉取去重 ✓、战区标签/分组标签（tag-picker tree）✓、全部人员 GET staffs ✓，三者互斥 ✓；门店方式 → 门店 picker 多选 ✓；最终执行人员/门店前 5 个 + 查看更多抽屉 + 点击确认删除 ✓；执行人数 POST MC2:/tasks_user_stat（老版写死 owner=XuYaBing、时间 1 → 当前员工与任务实际值）✓；保存回传 targetType、execStaffs=staffList ✓。非企微通讯录禁用提示。init 按传入值回显执行方式"
+  },
+  "compon/staff-selectTwo/index": {
+    "status": "已对齐",
+    "note": "V2 静态。staff-picker?variant=dispatch（原 staff-select-list）：门店单选（原 search-city）✓、是否企业内派发 ✓、门店大小/价格方式/价格（APPLICATION）✓、人员配置同 exec ✓；校验：请选择门店 / 请选择是否企业内派发 / 请选择门店大小 / 请选择价格方式 / 请输入有效价格（保留两位）/ DISTRIBUTE 时人数为 0 提示「员工查询失败请重新尝试」✓；老版 Picker 回显绑错 priority（老版缺陷）→ 绑 task_mode/pricingType。新版暂无调用方：老调用方 task-sdAddAndEdit 归任务节点轮次"
   },
   "subpages/activitys/template-group-list/index": {
     "newRoute": "pages/subpackage/group/group-list/index",
@@ -17,6 +97,27 @@
   },
   "subpages/source/source-content-select/index": {
     "newRoute": "compon/tag-picker/index",
-    "note": "映射：素材架构「公共标签选择页（内容库标签分类）」"
+    "note": "V2 静态。同 compon/tag/tag-select-list 拷贝，并入 tag-picker?mode=flat（素材节点调用方传 categoryCode/title）✓",
+    "status": "已对齐"
+  },
+  "[tab] pages/index": {
+    "status": "已对齐",
+    "note": "V2 静态。接口 7/7；跳转 8/8（market-list 属 A1 非企微链路，由壳处理）。操作：头像行→我的 ✓、管理员「查看信息」→商户详情 ✓、活动卡「已签约」→活动详情 ✓、服务指引前 5 条 + 超 5 条「查看全部」✓、常用工具「商品采购」（有 marketShopId）/「活跃补贴报备」（仅 CONNECTID）✓、日期 7/30 天切换 ✓；下拉刷新（壳转发 refresh，保留旧数据）✓、触底：先自己发起的活动 5 条/页，再已签约参与的活动（按 partnerRole 过滤）✓。职位：活动卡 + 品牌数据卡仅 ADMIN ✓，员工数据卡全员 ✓。首次进入：initApp 无本 appId → 引导弹窗（C11 文案修正，确认/跳过都记 initApp；写入只在用户点击后）✓。企微头像 getAvatar 与档案不同才回写 staffs（老版每次都写）；老版取头像失败 toast 未保留（无功能影响）。老版缺陷：参与活动卡点「商品采购」时 activityInfo 为空会报错 → 新版取 activity。门店数/采购业绩/图表老版写死 0 → B1 显示「—」/暂无数据。错误态：首页加载失败可重试 ✓"
+  },
+  "[tab] pages/space": {
+    "status": "已对齐",
+    "note": "V2 静态。缺失接口 GET SC2:/activities、GET MC:/activities 有意不做（A19/A20）：老版新版本分支只在 oldVersion 渲染 connectList，MC 分支被 topCurrent==0 守卫永不执行，属死代码。跳转：五张联盟卡 → 新建联盟（并入 stream/space-form?kind=union，保存回传后切到该类型并刷新）✓；企业主页「查看详情」→ 商户详情（C1 改当前企业）✓。操作：合作广场五类型页签筛 spaces(type) ✓；联盟「我发起的/我参与的」按员工 name 传 creatorId/memberId（D10）✓；下拉刷新（老版只合作广场生效，新版三子页都刷）✓；触底分页（老版无，新增）✓；空态/错误态 ✓。企业主页三子页：老版写死另一家企业常量 → C1 取当前企业，无字段项显示「—」，合作品牌为空态（老版点击 toast 暂未开发）。老版缺陷：点换量/城市联盟会冒泡同时触发星图联盟跳转 → 新版各自独立。扫码按钮、旧版「我的/推荐/发现」仅 oldVersion → A19 不做。联盟卡老版无点击 ✓"
+  },
+  "[tab] pages/customer/customer-list": {
+    "status": "已对齐",
+    "note": "V2 静态。接口 2/2，跳转 2/2。分段：服务商/普通商户/企微好友，本企业 type=DEFAULT 或非 ADMIN 只显示企微好友 ✓。商户列表：wxMiniAppFbContactInstalled + append=wx_cp_statistics + facilitatorId（飞冰企业例外不传）✓、名称搜索 nameLike ✓、排序（服务商 3 项 / 普通商户 5 项，同项再点切升降）✓、行业胶囊（一二级都有才显示）✓、下拉刷新/触底 20 条 ✓、空态 ✓；点进商户详情（老版两段都传 role=FACILITATOR → 按实际类型传）。企微好友（subpages/customer/components/customer-list scope=tab）：realNameLike 搜索 ✓、近30日/近90日/自定义区间（至少 1 天）✓、联系人清单(total) ✓、排序 添加时间/修改时间 ✓、筛选 标签（tag-picker CUSTOMER_TAG）✓、多选（删除/转让提示开发中，A14）✓、僵尸粉 lost=1 + 按修改时间排序 + 限本人 ✓、非 ADMIN 只看 staffWxUserid=本人 ✓、来源 addWay 与 @企业名 ✓、→ 客户详情 ✓。联系人总览老版 baseStatis 从未赋值恒为 0 → B1 隐藏"
+  },
+  "[tab] pages/data": {
+    "status": "已对齐",
+    "note": "V2 静态。接口：vinci_connect_operate_data 实际在 tab-data/yday-card（企业›运营›总览、基础），扫描深度 >2 层漏算；connect_private_data 老版写死 userId=quanchao（老版缺陷），新版个人数据改按 fb table_data 每日数据画折线；GET BC:/tags/{} 只在老 shop-task-ranking 作为独立页 from=tag/parentTag 时取上级标签，数据 Tab 内不可达，新版组件内下钻 + 面包屑无需该接口；GET SC2:/activities、GET /sc/v3/partners 只供「互联数据」看板（ConnectStatis 全为写死数据）→ 有意不做(B1)，该看板隐藏。看板：飞冰平台(平台企业+ADMIN)/企业/战区/个人/门店 按职位可见 ✓，默认 ADMIN→企业、AREA_MANAGER→战区、其他→个人 ✓；多于一个看板才可切换 ✓；战区/门店二级切换(多于一项才可切) ✓；空态「您还没有绑定门店哦」✓，无战区补空态+去个人数据（老版渲染空 tagInfo）。企业子页 基础/门店/排行/运营/任务 ✓；门店：搜索、12 项排序、门店类型、复制昨日信息、区域下钻、点门店进 shop-detail ✓；下拉刷新、触底加载经 page-tabBar 转发 ✓；门店数据→群详情跳转 ✓。老版 dataFlag 存储读取后传入的 flag 无人使用（死代码）不做。"
+  },
+  "[tab] pages/tool": {
+    "status": "已对齐",
+    "note": "V2 静态。只实现新版宫格 newList（A19）：管理和安全/组织和协同/线下零售网络 ADMIN 可见，线上客户网络 ADMIN/AREA_MANAGER/MANAGER，素材仅 ADMIN、卡券/接龙 ADMIN/AREA_MANAGER ✓；素材入口老 /subpages/source/index → 新 /subpages/content/index。缺失跳转 groupchat-list、groupchat-template-list、roles-type-list、customer-limit 均只在旧版 moduleList → 有意不做(A19)；版本切换条目与 manager-version 存储 → 有意不做(A19)；getCustomList 职位定制裁剪只作用旧版列表 → 不做(C2)；customRole:'upDown' 老版未读取。todo「功能开发中」弹窗：新版列表无 todo 项。新增无可用功能空态。"
   }
 }
