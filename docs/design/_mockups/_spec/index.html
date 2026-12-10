@@ -2,302 +2,480 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>界面规范（对标企业微信）· 页面类型 · 门店试点</title>
+<title>界面规范 · 现行令牌 · 门店试点「当前 / 待评审」</title>
 <link rel="stylesheet" href="../_kit/mp.css">
+<link rel="stylesheet" href="../_kit/real.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-shop-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-shop-shop-list-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-shop-shop-detail-index.css">
+<link rel="stylesheet" href="../_kit/real-pages/subpages-shop-shop-edit-index.css">
+<!-- 当前屏照抄 08-shop/index.html（已与真机截图逐像素比对）；规范稿用同一套真组件类，只在变更处加下面几条本地样式。
+     08-shop 的对应屏改了，这里的「当前」屏要同步重抄。 -->
 <style>
-/* ===== 规范令牌（对标企业微信原生；品牌主色保留青色） ===== */
-.ws{--w-bg:#EBEDF0;--w-cell:#fff;--w-line:rgba(0,0,0,.07);--w-t1:#1A1A1A;--w-t2:#737373;--w-t3:#999;--w-t4:#C0C7D1;
-  --w-pri:#13C2C2;--w-pri-d:#0F9B9B;--w-pri-bg:#E7F9F9;--w-red:#FF3C32;--w-green:#26BF4C;--w-orange:#FA8F25;--w-grey-btn:rgba(0,11,26,.05);
-  background:var(--w-bg);color:var(--w-t1);font-size:16px}
-.ws .body{background:var(--w-bg)}
-/* 分组：通栏白底，组间 8px，组标题灰 14px */
-.ws .g{background:#fff;margin-bottom:8px}
-.ws .gt{font-size:14px;color:var(--w-t3);padding:16px 16px 8px}
-.ws .gt-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px;background:#fff}
-.ws .gt-row b{font-size:16px;font-weight:600}
-.ws .gt-row span{font-size:14px;color:var(--w-t3)}
-.ws .gt-row span:after{content:" ›"}
-/* 单元格：56px 高，左右 16px，分割线左缩进 16px */
-.ws .c{display:flex;align-items:center;min-height:56px;padding:0 16px;position:relative;gap:12px}
-.ws .c+.c:before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--w-line)}
-.ws .c.ind+.c.ind:before{left:60px}
-.ws .c .l{font-size:16px}
-.ws .c .sub{font-size:13px;color:var(--w-t3);margin-top:2px}
-.ws .c .r{margin-left:auto;font-size:15px;color:var(--w-t3);text-align:right}
-.ws .c.a .r:after,.ws .c.a:not(:has(.r)):after{content:"";display:inline-block;width:7px;height:7px;border-top:1.6px solid #C8C8CD;border-right:1.6px solid #C8C8CD;transform:rotate(45deg);margin-left:8px}
-.ws .c.a:not(:has(.r)):after{margin-left:auto}
-.ws .c .req{color:var(--w-red);margin-left:2px}
-.ws .c .ph{margin-left:auto;color:var(--w-t4);font-size:16px}
-.ws .c .ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
-.ws .c .ic svg{width:19px;height:19px}
-/* 概览：大数字 26px 中粗 + 12px 说明 */
-.ws .ov{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 16px}
-.ws .ov div{text-align:center}
-.ws .ov b{display:block;font-size:26px;font-weight:600;font-family:"DIN Alternate","SF Pro Display",var(--font);line-height:1.25}
-.ws .ov s{display:block;text-decoration:none;font-size:12px;color:var(--w-t3);margin-top:2px}
-/* 快捷入口 4 列 */
-.ws .qg{display:grid;grid-template-columns:repeat(4,1fr);row-gap:18px;padding:16px 0 18px}
-.ws .qg a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--w-t1);text-decoration:none}
-.ws .qg i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
-.ws .qg i svg{width:24px;height:24px}
-.ws .qg i i{display:contents;color:#fff}
-.b1{background:linear-gradient(160deg,#FDAA4E,#FA8F25)}.b2{background:linear-gradient(160deg,#5B9DF5,#267EF0)}.b3{background:linear-gradient(160deg,#3CCBCB,#13B0B5)}.b4{background:linear-gradient(160deg,#4CD474,#26BF4C)}
-/* 搜索 + 筛选条 */
-.ws .sb2{background:#fff;padding:8px 16px}
-.ws .sb2 .in{height:36px;border-radius:6px;background:#F5F6F7;display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--w-t4);font-size:15px}
-.ws .sb2 .in:before{content:"";width:12px;height:12px;border:1.6px solid #B2B2B2;border-radius:50%}
-.ws .fb{display:flex;background:#fff;border-top:.5px solid var(--w-line);height:44px;align-items:center}
-.ws .fb span{flex:1;text-align:center;font-size:14px;color:var(--w-t1)}
-.ws .fb span:after{content:"";display:inline-block;margin-left:5px;border:4px solid transparent;border-top-color:#B2B2B2;transform:translateY(2px)}
-.ws .fb span.on{color:var(--w-pri)}.ws .fb span.on:after{border-top-color:var(--w-pri)}
-.ws .chips{display:flex;gap:8px;padding:10px 16px;background:#fff;overflow:hidden;border-top:.5px solid var(--w-line)}
-.ws .chips span{flex:none;height:28px;line-height:28px;padding:0 12px;border-radius:14px;background:#F5F6F7;font-size:13px;color:var(--w-t2)}
-.ws .chips span.on{background:var(--w-pri-bg);color:var(--w-pri-d)}
-.ws .cnt{font-size:13px;color:var(--w-t3);padding:10px 16px 6px}
-/* 列表项：72px 双行 */
-.ws .li{display:flex;gap:12px;padding:12px 16px;background:#fff;position:relative}
-.ws .li+.li:before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--w-line)}
-.ws .li .th{width:48px;height:48px;border-radius:6px;background:linear-gradient(135deg,#d7f3f3,#9fdede);flex:none;display:grid;place-items:center;color:#0F9B9B}
-.ws .li .th svg{width:24px;height:24px}
-.ws .li .m{flex:1;min-width:0}
-.ws .li .t{display:flex;align-items:center;gap:6px;font-size:16px}
-.ws .li .t b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ws .li .d{font-size:13px;color:var(--w-t3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ws .li .st{margin-left:auto;font-size:13px;flex:none}
-.ws .tg{flex:none;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px;background:#FFF3E8;color:#FA8F25}
-.ws .tg.b{background:#EAF2FE;color:#267EF0}.ws .tg.g{background:#E9F8EE;color:#26BF4C}
-/* 底栏 */
-.ws .bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:.5px solid var(--w-line);padding:8px 16px 30px;display:flex;gap:12px;z-index:3}
-.ws .bt{flex:1;height:44px;border-radius:6px;display:grid;place-items:center;font-size:17px;font-weight:500}
-.ws .bt.p{background:var(--w-pri);color:#fff}.ws .bt.s{background:var(--w-grey-btn);color:var(--w-t1)}
-/* 详情头部 */
-.ws .pf{background:#fff;padding:16px 16px 0}
-.ws .pf .row{display:flex;gap:12px;align-items:center}
-.ws .pf .av{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#d7f3f3,#9fdede);display:grid;place-items:center;color:#0F9B9B}
-.ws .pf .av svg{width:30px;height:30px}
-.ws .pf h3{margin:0;font-size:20px;font-weight:600}
-.ws .pf p{margin:4px 0 0;font-size:13px;color:var(--w-t3)}
-.ws .acts{display:flex;justify-content:space-around;padding:16px 0 14px}
-.ws .acts a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--w-t2);text-decoration:none}
-.ws .acts .ci{width:44px;height:44px;border-radius:50%;background:#F5F6F7;display:grid;place-items:center;color:var(--w-t1)}
-.ws .acts .ci svg{width:21px;height:21px}
-.ws .tabs{display:flex;background:#fff;border-top:.5px solid var(--w-line);border-bottom:.5px solid var(--w-line);height:46px}
-.ws .tabs span{flex:1;display:grid;place-items:center;font-size:15px;color:var(--w-t2);position:relative}
-.ws .tabs span.on{color:var(--w-t1);font-weight:600}
-.ws .tabs span.on:after{content:"";position:absolute;bottom:0;left:50%;width:24px;margin-left:-12px;height:3px;border-radius:2px;background:var(--w-pri)}
-.ws .kv{display:flex;padding:12px 16px;font-size:15px;position:relative}
-.ws .kv+.kv:before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:var(--w-line)}
-.ws .kv s{text-decoration:none;width:84px;flex:none;color:var(--w-t3)}
-.ws .tl{padding:4px 16px 12px}
-.ws .tl div{position:relative;padding:8px 0 8px 18px;font-size:14px}
-.ws .tl div:before{content:"";position:absolute;left:3px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--w-pri)}
-.ws .tl div:after{content:"";position:absolute;left:6px;top:24px;bottom:-8px;width:1px;background:var(--w-line)}
-.ws .tl div:last-child:after{display:none}
-.ws .tl small{display:block;color:var(--w-t3);font-size:12px;margin-top:2px}
-/* 编辑 */
-.ws .ta{padding:12px 16px 10px;background:#fff}
-.ws .ta .l{font-size:16px;margin-bottom:8px}
-.ws .ta .box{height:84px;color:var(--w-t4);font-size:16px;position:relative}
-.ws .ta .box em{position:absolute;right:0;bottom:0;font-style:normal;font-size:13px;color:var(--w-t3)}
-.ws .tip{font-size:13px;color:var(--w-t3);padding:8px 16px 0}
-.ws .up{width:48px;height:48px;border-radius:6px;background:#F5F6F7;display:grid;place-items:center;color:#B2B2B2;font-size:28px;margin-left:auto}
-/* 当前截图 */
-.cur{width:375px;border-radius:40px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.vs{font-size:13px;color:#5c5b57;align-self:center;writing-mode:vertical-rl;letter-spacing:4px}
-/* 令牌板 */
-.tok{background:#fff;border-radius:14px;padding:24px 28px;width:1160px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:13px;color:#333}
+/* —— S2 顶部页签：tabs 组件放在头卡下，作为第一张白卡压在色块上（同模块主页「创建」行的压角做法） —— */
+.s2-tabs{display:block;position:relative}
+.s2-tabs .tabs{border-radius:4px;box-shadow:0 0 1px 1px #ededed}
+/* —— S1 第 1 级与下钻层同版式：area 白卡 + 筛选类型 + 一行横滑格（20% 宽，最右露半格提示可滑） —— */
+.s1-area{padding-top:0;padding-bottom:10px;margin-bottom:12px}
+.s1-head{display:flex;align-items:center}
+.s1-head>.r-chart-options{display:block;flex:1;min-width:0}
+.s1-more{flex:none;display:flex;align-items:center;font-size:13px;color:#999}
+.s1-more i{width:5px;height:5px;margin:-3px 0 0 6px;border-right:1.5px solid #999;border-bottom:1.5px solid #999;transform:rotate(45deg)}
+.s1-area .child-area.s1-chips{flex-wrap:nowrap;overflow:hidden;margin-right:-12px}
+.s1-area .s1-chips .child{flex:none;width:20%}
+/* —— S3 简介：标签在上（同 row col），右下角字数；门店图片组下说明（同 location-field 的 .tip 字号色值） —— */
+.s3-ta{position:relative}
+.s3-ta .ta{height:110px}
+.s3-cnt{position:absolute;right:0;bottom:8px;font-size:12px;color:#999}
+.s3-hint{padding:6px 12px 0;font-size:12px;color:#999;line-height:1.5}
+/* —— 标注：变更位置 —— */
+.chg{outline:2px dashed #8b5cf6;outline-offset:1px}
+/* —— 说明卡（在手机外） —— */
+.vs{align-self:center;font-size:28px;color:#b0aea8;padding:0 2px}
+.note{width:330px;align-self:flex-start;margin-top:4px;background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.1);font-size:13px;line-height:1.6;color:#3d3d3a}
+.note-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.note-h b{font-size:15px;color:#141413}
+.sid{font:600 12px/20px ui-monospace,Menlo,monospace;background:#141413;color:#fff;border-radius:4px;padding:0 6px}
+.pend{margin-left:auto;flex:none;white-space:nowrap;font-size:12px;line-height:20px;padding:0 8px;border-radius:10px;background:#fff4e5;color:#b25e00}
+.note h5{margin:12px 0 2px;font-size:12px;color:#8a8984;font-weight:600}
+.note ol{margin:0;padding-left:18px}.note p{margin:0}
+.note .legend{margin-top:12px;font-size:12px;color:#8b5cf6}
+/* —— 令牌板 —— */
+.tok{background:#fff;border-radius:14px;padding:24px 28px;width:1200px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:13px;color:#333}
 .tok h2{margin:0 0 4px;font-size:20px}.tok>p{margin:0 0 18px;color:#777}
-.tok .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tok .cols{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:24px}
 .tok h4{margin:0 0 10px;font-size:14px}
-.sw{display:flex;align-items:center;gap:10px;margin:7px 0}
-.sw i{width:30px;height:30px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
-.sw small{display:block;color:#999}
-.ty div{margin:7px 0;display:flex;align-items:baseline;gap:10px}
+.sw{display:flex;align-items:center;gap:10px;margin:6px 0}
+.sw i{width:28px;height:28px;border-radius:6px;flex:none}
+.sw b{font-weight:600}
+.sw small{display:block;color:#999;line-height:1.4}
+.ty div{margin:6px 0;display:flex;align-items:baseline;gap:10px;color:#333}
 .ty div span:last-child{color:#999;font-size:12px}
-.rule{margin:6px 0;line-height:1.55}
+.rule{margin:5px 0;line-height:1.55}
 .rule b{color:#111}
 </style>
 </head>
 <body>
 <div id="stage">
 
-<!-- ================= 0 令牌 ================= -->
+<!-- ================= 0 现行令牌（app.wxss + 公共组件实测） ================= -->
 <div class="board" data-s="tokens">
   <div class="tok">
-    <h2>界面规范 · 设计令牌（对标企业微信原生）</h2>
-    <p>品牌主色保留青色 #13C2C2；背景、文字、分割线、功能色取企业微信官方色板（开发文档 94600）与 WeUI for Work。1px（设计稿 375 宽）= 2rpx。</p>
+    <h2>现行设计令牌（标准 = 现状，颜色不改）</h2>
+    <p>取自 miniprogram/app.wxss 的变量与公共组件 wxss。尺寸按 375 宽设计稿写 px（= rpx ÷ 2）。橙色模块头、青色品牌色、#F5F6F7 页面底都是特意的设计。</p>
     <div class="cols">
       <div>
         <h4>颜色</h4>
-        <div class="sw"><i style="background:#13C2C2"></i><div>主色 #13C2C2<small>按钮、选中、链接；按压 #0F9B9B</small></div></div>
-        <div class="sw"><i style="background:#EBEDF0"></i><div>页面背景 #EBEDF0<small>企微官方页面底色</small></div></div>
-        <div class="sw"><i style="background:#1A1A1A"></i><div>主文 #1A1A1A<small>标题、列表主文、表单值</small></div></div>
-        <div class="sw"><i style="background:#737373"></i><div>正文次级 #737373</div></div>
-        <div class="sw"><i style="background:#999"></i><div>辅助 #999<small>组标题、说明、时间</small></div></div>
-        <div class="sw"><i style="background:#C0C7D1"></i><div>占位 #C0C7D1</div></div>
-        <div class="sw"><i style="background:rgba(0,0,0,.07)"></i><div>分割线 黑 7%<small>0.5px，左缩进 16px</small></div></div>
-        <div class="sw"><i style="background:#FF3C32"></i><div>危险 #FF3C32 · 成功 #26BF4C · 提醒 #FA8F25</div></div>
+        <div class="sw"><i style="background:#13C2C2"></i><div><b>品牌青</b> #13C2C2<small>详情 / 编辑头、选中、Tab 下划线、筛选格选中、标签实底</small></div></div>
+        <div class="sw"><i style="background:#4ED1D1"></i><div><b>青·浅</b> #4ED1D1<small>底栏「保存」底色、「取消」字色</small></div></div>
+        <div class="sw"><i style="background:#E7F9F9"></i><div><b>青·浅底</b> #E7F9F9<small>浅色标签底</small></div></div>
+        <div class="sw"><i style="background:#FF7007"></i><div><b>模块橙</b> #FF7007<small>模块主页 info-shell 头与头卡（theme=sub）</small></div></div>
+        <div class="sw"><i style="background:#FA8F25"></i><div><b>角标橙</b> #FA8F25<small>类型角标、上架状态字、店员角标</small></div></div>
+        <div class="sw"><i style="background:#26BF4C"></i><div><b>管理员绿</b> #26BF4C<small>管理员角标</small></div></div>
+        <div class="sw"><i style="background:#FF3C32"></i><div><b>必填 / 错误红</b> #FF3C32<small>必填星号、校验失败标签；变量 --color-danger 为 #FF4D4F（危险按钮）</small></div></div>
+        <div class="sw"><i style="background:#F5F6F7;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>页面背景</b> #F5F6F7<small>所有页面 page 底色</small></div></div>
+        <div class="sw"><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>卡片</b> #FFFFFF<small>白卡；描边 0 0 1px 1px #EDEDED</small></div></div>
+        <div class="sw"><i style="background:#F2F2F2;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>块底</b> #F2F2F2<small>搜索框、卡片操作钮；信息块 #F6F6F6、统计条 #F7F7F7</small></div></div>
+      </div>
+      <div>
+        <h4>文字与线</h4>
+        <div class="sw"><i style="background:#333333"></i><div><b>主文</b> #333333<small>标题、正文、表单标签与值</small></div></div>
+        <div class="sw"><i style="background:#666666"></i><div><b>次文</b> #666666<small>说明、弱操作</small></div></div>
+        <div class="sw"><i style="background:#999999"></i><div><b>辅助</b> #999999<small>卡片右侧附注、计数说明、时间、列表信息行</small></div></div>
+        <div class="sw"><i style="background:#C0C7D1;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>占位（表单）</b> #C0C7D1<small>编辑页输入占位；搜索框占位 #BBB</small></div></div>
+        <div class="sw"><i style="background:rgba(0,0,0,.07);box-shadow:inset 0 0 0 1px #ddd"></i><div><b>行内分割线</b> rgba(0,0,0,.07)<small>表单行、筛选行，0.5px</small></div></div>
+        <div class="sw"><i style="background:#EEEEEE;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>底栏顶线</b> #EEEEEE<small>Tab 底栏 / 工具底栏 0.5px</small></div></div>
+        <div class="sw"><i style="background:#D6E4EF;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>筛选格线</b> #D6E4EF<small>filter-grid 格子内框线</small></div></div>
+        <div class="sw"><i style="background:#C7C7CC;box-shadow:inset 0 0 0 1px #ddd"></i><div><b>箭头</b> #C7C7CC<small>行尾 › 箭头</small></div></div>
       </div>
       <div class="ty">
-        <h4>字号（px / rpx）</h4>
-        <div><span style="font-size:17px;font-weight:600">导航标题</span><span>17 / 34 中粗</span></div>
-        <div><span style="font-size:20px;font-weight:600">详情名称</span><span>20 / 40 中粗</span></div>
-        <div><span style="font-size:26px;font-weight:600">1,286</span><span>概览大数字 26 / 52</span></div>
-        <div><span style="font-size:16px">列表主文 · 表单</span><span>16 / 32</span></div>
-        <div><span style="font-size:15px">单元格右值</span><span>15 / 30</span></div>
-        <div><span style="font-size:14px;color:#999">组标题</span><span>14 / 28 #999</span></div>
-        <div><span style="font-size:13px;color:#999">列表副文 · 说明</span><span>13 / 26</span></div>
-        <div><span style="font-size:12px;color:#999">数字说明 · 角标</span><span>12 / 24</span></div>
+        <h4>字号（px，375 宽）</h4>
+        <div><span style="font-size:16px;font-weight:500">导航标题</span><span>16 中粗</span></div>
+        <div><span style="font-size:15px;font-weight:700">头卡标题 · 卡片标题</span><span>15 粗</span></div>
+        <div><span style="font-size:27px;font-weight:700">128</span><span>大数字 27 粗 + 单位 12</span></div>
+        <div><span style="font-size:16px;font-weight:700">门店名（列表卡）</span><span>16 粗</span></div>
+        <div><span style="font-size:15px">表单标签 · 底栏按钮</span><span>15</span></div>
+        <div><span style="font-size:14px">正文 · 表单值 · 页签</span><span>14（page 默认，行高 1.5）</span></div>
+        <div><span style="font-size:13px;color:#999">卡片附注 · 底栏图标字</span><span>13</span></div>
+        <div><span style="font-size:12px;color:#999">头卡描述 · 信息行 · 数字说明</span><span>12</span></div>
+        <div><span style="font-size:10px;color:#fff;background:#FA8F25;padding:0 6px;border-radius:0 6px 0 6px">实体店铺</span><span>角标 10</span></div>
       </div>
       <div>
         <h4>尺寸与间距</h4>
-        <div class="rule"><b>页边</b> 16px（32rpx）</div>
-        <div class="rule"><b>分组</b> 通栏白底，组间 8px；组标题在组外上方</div>
-        <div class="rule"><b>单元格</b> 单行 56px，双行 ≥ 72px；左右 16px</div>
-        <div class="rule"><b>按钮</b> 44px 高，圆角 6px，17px 字；主＝主色白字，次＝黑 5% 灰底黑字</div>
-        <div class="rule"><b>缩略图</b> 列表 48px 圆角 6px；详情头像 56px 圆角 8px</div>
-        <div class="rule"><b>可点区域</b> ≥ 44px；按压态底色黑 4%</div>
-        <div class="rule"><b>圆角</b> 只有 6 / 8 / 12px 三档，通栏分组无圆角</div>
-      </div>
-      <div>
-        <h4>页面类型</h4>
-        <div class="rule"><b>模块主页</b> 白导航 → 概览（大数字）→ 快捷入口 4 列 → 分类单元格 → 最新动态</div>
-        <div class="rule"><b>列表页</b> 搜索 → 筛选条（下拉）→ 分组横滑标签 → 计数 → 双行列表 → 底栏「批量 / 新增」</div>
-        <div class="rule"><b>详情页</b> 资料头（56 头像 + 名称 + 副信息 + 圆形操作）→ 顶部页签 → 分组信息 / 数据 / 动态</div>
-        <div class="rule"><b>编辑页</b> 分组表单（标签左、值右、星号在标签后）→ 多行文本整行 → 组下说明 → 底栏「取消 / 保存」</div>
-        <div class="rule"><b>状态</b> 加载骨架、空态（图 + 一句话 + 可选按钮，区域垂直居中）、错误态（一句话 + 重试），不弹后端原话</div>
+        <div class="rule"><b>页边</b> 12（24rpx）；卡片内边距 12</div>
+        <div class="rule"><b>卡片</b> 白底，信息卡圆角 4、表单 / 列表卡圆角 6；卡间距 10–12</div>
+        <div class="rule"><b>自定义头</b> info-shell 头高 90（状态栏 50 + 导航 40）；头卡 padding 20 / 25 / 42，内容上压 25</div>
+        <div class="rule"><b>表单行</b> ≥ 48 高，标签宽 110，值右对齐，星号在标签后</div>
+        <div class="rule"><b>底栏</b> 按钮 42 高、圆角 6、15 字；图标底栏 / Tab 底栏 70 高（图标 26 + 13 字）+ 安全区 34</div>
+        <div class="rule"><b>页签</b> tabs 组件：14 字，上下 12，选中青字 + 60% 宽 2px 青线</div>
+        <div class="rule"><b>按压</b> 底色 #F7F7F7 或透明度 .6–.7</div>
+        <div class="rule"><b>页面类型</b> 模块主页（橙头 + Tab 底栏）· 列表（原生白导航 + 筛选区 + 卡片 + 图标底栏）· 详情（青头 + 头卡 + 卡片）· 编辑（青色自定义头 + 页签 + 分组白卡 + 取消 / 保存）</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ================= 1 模块主页 ================= -->
+<!-- ================= 1 模块主页：现状即规范，无待评审变更 ================= -->
 <div class="board" data-s="home">
-  <div class="screen" data-cap="当前|橙色通栏头 + 创建入口 + 卡片；信息块各自为政，主次不清">
-    <img class="cur" src="../../assets/figures/spec/shop-home.png" alt="当前门店首页">
-  </div>
-  <div class="vs">→ 规范稿</div>
-  <div class="screen" data-cap="模块主页 · 规范稿|白导航；概览大数字可点进数据；4 列快捷入口（含新建）；分类单元格带数量；最新动态时间线">
-    <div class="phone ws" data-head="white" data-title="门店" data-back>
-      <div class="body">
-        <div class="g">
-          <div class="gt-row"><b>门店概览</b><span>数据</span></div>
-          <div class="ov"><div><b>106</b><s>全部门店</s></div><div><b>14</b><s>店员</s></div><div><b>2</b><s>本月新增</s></div></div>
-        </div>
-        <div class="g">
-          <div class="qg">
-            <a><i class="b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span>新建门店</span></a>
-            <a><i class="b2"><i data-i="shop"></i></i><span>门店列表</span></a>
-            <a><i class="b1"><i data-i="poi"></i></i><span>城市架构</span></a>
-            <a><i class="b4"><i data-i="tag"></i></i><span>门店标签</span></a>
+  <div class="screen" data-cap="模块主页 · 门店 Tab（现状 = 规范）|橙色 info-shell 头 + 头卡；白卡「创建一个门店」压在色块上；企业全部门店（大数字 → 列表）、门店数据（统计条 + 日期 / 指标 + 折线）、最新动态；底部图标 Tab">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-shop-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title"></span></div></div>
+          <div class="shell has-tabs">
+            <div class="hero sub">
+              <img class="hero-icon" src="https://fbbc.cdn.bcebos.com/20250408/90d8fa59cd2e4b4fb452165a1088d904.png" mode="aspectFill">
+              <div class="hero-info"><div class="hero-title ellipsis">门店</div><div class="hero-desc ellipsis-2">门店是线下连锁企业最基础的经营单元，在这里从加盟到开店到经营一站式管理门店全生命周期</div></div>
+            </div>
+            <div class="container">
+              <div class="create" data-go="edit"><img class="create-icon" src="https://fbbc.cdn.bcebos.com/20250408/9b1df3e3f16942efbf6971ab24f77f83.png"><span class="create-text ellipsis">创建一个门店</span><div class="chev"></div></div>
+              <div class="slot">
+                <div class="ocard" data-go="list">
+                  <div class="ocard-title"><span>企业全部门店</span><div class="extra"><div class="chev"></div></div></div>
+                  <div class="statis-lg"><div class="statis-lg-item"><div class="statis-lg-num">128<span class="statis-lg-unit">个</span></div><div class="statis-lg-name">共<span class="side-num">16</span>位店员</div></div></div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title">门店数据</div>
+                  <div class="statis-list">
+                    <div class="statis-cell"><div class="statis-data">128</div><div class="statis-name">门店总数</div></div>
+                    <div class="statis-cell"><div class="statis-data">3</div><div class="statis-name">本月新增</div></div>
+                    <div class="statis-cell"><div class="statis-data">—</div><div class="statis-name">活跃门店数</div></div>
+                  </div>
+                  <div class="chart-box">
+                    <div class="r-chart-options"><div class="opts"><div class="name">日期范围</div><div wx="scroll-view" class="tags"><div class="tag on">近7天</div><div class="tag">近30天</div></div></div></div>
+                    <div class="r-chart-options"><div class="opts"><div class="name">数据指标</div><div wx="scroll-view" class="tags"><div class="tag on">新增门店</div><div class="tag">门店总数</div></div></div></div>
+                    <div class="r-line-chart" data-height="400" data-x="12-03 00:00,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,12-09 00:00" data-series='[{"name":"新增门店","color":0,"data":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0]}]'></div>
+                  </div>
+                </div>
+                <div class="ocard">
+                  <div class="ocard-title"><span>最新动态</span><div class="extra">查看全部<div class="chev"></div></div></div>
+                  <div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div>
+                    <div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items">
+                      <div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光万象店</span></div><div class="op"><span>林晓</span><span class="act">创建了门店</span></div><div class="tm">10:32</div></div><div class="chev"></div></div>
+                    </div></div>
+                  </div></div></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png" mode="aspectFit"><span>门店</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/1ee6ed4dce9c478685c68bec6b9223ae.png" mode="aspectFit"><span>门店网格</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>管理</span></div>
           </div>
         </div>
-        <div class="gt">门店类型</div>
-        <div class="g">
-          <div class="c a"><span class="l">实体店铺</span><span class="r">82</span></div>
-          <div class="c a"><span class="l">外卖店铺</span><span class="r">16</span></div>
-          <div class="c a"><span class="l">直营店</span><span class="r">8</span></div>
-        </div>
-        <div class="gt-row" style="margin-top:0"><b>最新动态</b><span>全部</span></div>
-        <div class="g tl">
-          <div>新增门店「鲜果时光·万达店」<small>林晓 · 今天 10:24</small></div>
-          <div>「鲜果时光·滨江店」更换店长<small>周宁 · 昨天 18:02</small></div>
-        </div>
       </div>
     </div>
   </div>
-</div>
-
-<!-- ================= 2 列表页 ================= -->
-<div class="board" data-s="list">
-  <div class="screen" data-cap="当前|大块「筛选类型」格子占半屏；搜索、下拉、计数挤在卡片里；底栏图标按钮">
-    <img class="cur" src="../../assets/figures/spec/shop-list.png" alt="当前门店列表">
-  </div>
-  <div class="vs">→ 规范稿</div>
-  <div class="screen" data-cap="列表页 · 规范稿|搜索在顶；筛选条三个下拉（城市 / 类型 / 标签）；分组横滑标签；双行列表 72px；底栏「批量管理 / 新增门店」">
-    <div class="phone ws" data-head="white" data-title="门店列表" data-back>
-      <div class="body">
-        <div class="sb2"><div class="in">搜索门店名称</div></div>
-        <div class="fb"><span class="on">上海市</span><span>全部类型</span><span>全部标签</span></div>
-        <div class="chips"><span class="on">全部</span><span>华东战区</span><span>华南战区</span><span>加盟</span></div>
-        <div class="cnt">共 62 家门店</div>
-        <div class="li"><div class="th"><i data-i="shop"></i></div><div class="m"><div class="t"><b>鲜果时光·万达店</b><span class="tg">实体</span><span class="st" style="color:#26BF4C">营业中</span></div><div class="d">浦东新区 · 店长 林晓 · 员工 12</div></div></div>
-        <div class="li"><div class="th"><i data-i="shop"></i></div><div class="m"><div class="t"><b>鲜果时光·滨江店</b><span class="tg b">外卖</span><span class="st" style="color:#26BF4C">营业中</span></div><div class="d">徐汇区 · 店长 周宁 · 员工 8</div></div></div>
-        <div class="li"><div class="th"><i data-i="shop"></i></div><div class="m"><div class="t"><b>鲜果时光·静安寺店</b><span class="tg">实体</span><span class="st" style="color:#999">已下架</span></div><div class="d">静安区 · 店长 陈然 · 员工 6</div></div></div>
-        <div class="li"><div class="th"><i data-i="shop"></i></div><div class="m"><div class="t"><b>鲜果时光·五角场店</b><span class="tg">实体</span><span class="st" style="color:#26BF4C">营业中</span></div><div class="d">杨浦区 · 店长 王珂 · 员工 10</div></div></div>
-        <div class="li"><div class="th"><i data-i="shop"></i></div><div class="m"><div class="t"><b>鲜果时光·虹桥天地店</b><span class="tg g">直营</span><span class="st" style="color:#26BF4C">营业中</span></div><div class="d">闵行区 · 店长 赵一 · 员工 9</div></div></div>
-        <div class="bar"><div class="bt s">批量管理</div><div class="bt p">新增门店</div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= 3 详情页 ================= -->
-<div class="board" data-s="detail">
-  <div class="screen" data-cap="当前|青色通栏头；底部 4 个图片页签；「···」与二维码挤在头卡">
-    <img class="cur" src="../../assets/figures/spec/shop-detail.png" alt="当前门店详情">
-  </div>
-  <div class="vs">→ 规范稿</div>
-  <div class="screen" data-cap="详情页 · 规范稿|资料头 + 圆形常用操作（二维码 / 导航 / 店员 / 更多）；顶部页签替代底部图片页签；数据与信息分组；动态时间线">
-    <div class="phone ws" data-head="white" data-title="门店详情" data-back>
-      <div class="body">
-        <div class="pf">
-          <div class="row"><div class="av"><i data-i="shop"></i></div><div><h3>鲜果时光·万达店</h3><p>实体店铺 · 上海市浦东新区 · 营业中</p></div></div>
-          <div class="acts">
-            <a><span class="ci"><i data-i="qr"></i></span><span>门店码</span></a>
-            <a><span class="ci"><i data-i="poi"></i></span><span>导航</span></a>
-            <a><span class="ci"><i data-i="users"></i></span><span>店员</span></a>
-            <a><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span>更多</span></a>
+  <div class="screen" data-cap="模块主页 · 管理 Tab（现状 = 规范）|不显示头卡；管理入口每项一张白卡：图标 + 名称 + 说明 + ›">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-shop-index">
+        <div class="r-info-shell">
+          <div class="head sub" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title"></span></div></div>
+          <div class="shell has-tabs">
+            <div class="plain"><div class="slot"><div class="manage">
+                <div class="manage-item"><img class="manage-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="flex-1"><div class="manage-title">门店类型管理</div><div class="manage-desc">通过定义不同的门店类型，我们可以根据场景使用对应类型的门店进行业务管理</div></div><div class="chev"></div></div>
+                <div class="manage-item" data-go="grid"><img class="manage-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><div class="flex-1"><div class="manage-title">门店分组管理</div><div class="manage-desc">通过定义不同的场景分组，我们可以结合门店的场景对门店进行分组</div></div><div class="chev"></div></div>
+                <div class="manage-item"><img class="manage-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png" mode="aspectFit"><div class="flex-1"><div class="manage-title">门店标签管理</div><div class="manage-desc">企业门店标签由管理员或一级管理规则的负责人配置。配置后，企业成员可以对门店打企业门店标签</div></div><div class="chev"></div></div>
+                <div class="manage-item" data-go="classify"><img class="manage-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86%E6%9E%B6%E6%9E%84.png" mode="aspectFit"><div class="flex-1"><div class="manage-title">门店架构管理</div><div class="manage-desc">企业门店架构管理由管理员或一级管理规则的负责人配置的门店管理组织层级</div></div><div class="chev"></div></div>
+                <div class="manage-item" data-go="list-states"><img class="manage-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%9F%8E%E5%B8%82%E6%9E%B6%E6%9E%84.png" mode="aspectFit"><div class="flex-1"><div class="manage-title">门店城市区域管理</div><div class="manage-desc">企业门店城市区域根据中国省市区层级对门店进行管理</div></div><div class="chev"></div></div>
+                <div class="manage-item" data-go="fission"><img class="manage-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%AE%A2%E6%88%B7%E7%BE%A4%E6%A8%A1%E7%89%88.png" mode="aspectFit"><div class="flex-1"><div class="manage-title">门店裂变群管理</div><div class="manage-desc">企业门店裂变群配置管理</div></div><div class="chev"></div></div>
+            </div></div></div>
+          </div>
+          <div class="tabbar">
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png" mode="aspectFit"><span>门店</span></div>
+            <div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/1ee6ed4dce9c478685c68bec6b9223ae.png" mode="aspectFit"><span>门店网格</span></div>
+            <div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png" mode="aspectFit"><span>管理</span></div>
           </div>
         </div>
-        <div class="tabs"><span class="on">概况</span><span>经营</span><span>数据</span><span>设置</span></div>
-        <div class="g" style="margin-top:8px">
-          <div class="ov" style="padding-top:14px"><div><b>12</b><s>员工</s></div><div><b>1,286</b><s>客户</s></div><div><b>436</b><s>群成员</s></div></div>
-        </div>
-        <div class="gt">门店信息</div>
-        <div class="g">
-          <div class="kv"><s>地址</s><span>浦东新区张杨路 500 号 1 层</span></div>
-          <div class="kv"><s>营业时间</s><span>09:00–22:00</span></div>
-          <div class="kv"><s>门店标签</s><span><span class="tg b">商圈店</span> <span class="tg b">夜宵</span></span></div>
-        </div>
-        <div class="gt-row"><b>最新动态</b><span>全部</span></div>
-        <div class="g tl"><div>店长变更为 林晓<small>周宁 · 12-08 18:02</small></div></div>
       </div>
     </div>
   </div>
 </div>
+</div>
 
-<!-- ================= 4 编辑页 ================= -->
-<div class="board" data-s="edit">
-  <div class="screen" data-cap="当前|卡片表单；顶部「门店 / 设置」页签；简介框与字段混排">
-    <img class="cur" src="../../assets/figures/spec/shop-edit.png" alt="当前门店编辑">
-  </div>
-  <div class="vs">→ 规范稿</div>
-  <div class="screen" data-cap="编辑页 · 规范稿|分组表单：标签左 16px、值右对齐、星号在标签后；多行文本整行带字数；组下灰色说明；底栏「取消 / 保存」">
-    <div class="phone ws long" data-head="white" data-title="新建门店" data-back>
-      <div class="body" style="padding-bottom:90px">
-        <div class="gt">基本信息</div>
-        <div class="g">
-          <div class="c"><span class="l">门店名称<span class="req">*</span></span><span class="ph">请输入</span></div>
-          <div class="c a"><span class="l">门店类型<span class="req">*</span></span><span class="r" style="color:#1A1A1A">实体店铺</span></div>
-          <div class="c a"><span class="l">激活码<span class="req">*</span></span><span class="r" style="color:#C0C7D1">请选择</span></div>
-          <div class="c" style="min-height:72px"><span class="l">门店图片</span><span class="up">+</span></div>
-        </div>
-        <div class="g ta"><div class="l">门店简介</div><div class="box">描述门店的场景等信息<em>0/200</em></div></div>
-        <div class="gt">地址信息</div>
-        <div class="g">
-          <div class="c a"><span class="l">所在地区<span class="req">*</span></span><span class="r" style="color:#C0C7D1">省 / 市 / 区</span></div>
-          <div class="c a"><span class="l">详细地址<span class="req">*</span></span><span class="r" style="color:#C0C7D1">在地图上选择</span></div>
-        </div>
-        <div class="tip">经纬度按所选地址自动生成，无需手填</div>
-        <div class="gt">设置</div>
-        <div class="g">
-          <div class="c a"><span class="l">门店分组</span><span class="r">华东战区</span></div>
-          <div class="c"><span class="l">上架</span><span class="r"><span class="switch on" style="display:inline-block;vertical-align:middle"></span></span></div>
-        </div>
-        <div class="bar"><div class="bt s">取消</div><div class="bt p">保存</div></div>
+<!-- ================= 2 S1 列表页 ================= -->
+<div class="board" data-s="s1">
+  <div class="screen" data-cap="当前 · 门店列表第 1 级|筛选类型 + 3 × 3 格子（名称 / 门店数）+「展开」，筛选区约占首屏可视区的 4 成，只看得到一张门店卡">
+    <div class="phone" data-title="门店列表" data-back>
+      <div class="body rpage pg-subpages-shop-shop-list-index">
+        <div class="r-shop-list"><div class="page">
+          <div class="grid-wrap">
+            <div class="r-filter-grid"><div class="card">
+              <div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">城市</div><div class="tag">战区</div><div class="tag">自定义</div></div></div></div></div>
+              <div class="row"><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">上海市</div><div class="sub">58</div></div></div><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">广东省</div><div class="sub">9</div></div></div><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">北京市</div><div class="sub">6</div></div></div></div>
+              <div class="row"><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">浙江省</div><div class="sub">5</div></div></div><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">江苏省</div><div class="sub">4</div></div></div><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">福建省</div><div class="sub">3</div></div></div></div>
+              <div class="row"><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">天津市</div><div class="sub">2</div></div></div><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">湖南省</div><div class="sub">2</div></div></div><div class="cell" style="flex:0 0 33.3333%"><div class="txt"><div class="label">重庆市</div><div class="sub">2</div></div></div></div>
+              <div class="fold"><span>展开</span><div class="arr"></div></div>
+            </div></div>
+          </div>
+          <div class="shop-box">
+            <div class="search"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div></div>
+            <div class="filter-row">
+              <div wx="picker" class="filter-cell"><div class="filter-txt"><span class="ellipsis">全部类型</span><div class="down"></div></div></div>
+              <div class="filter-sep"></div>
+              <div class="filter-cell"><div class="filter-txt"><span class="ellipsis">不限标签</span><div class="down"></div></div></div>
+            </div>
+            <div class="count">现有门店128家</div>
+          </div>
+          <div class="r-shop-card"><div class="card"><div class="body">
+            <div class="head"><span class="name ellipsis">鲜果时光万象店</span><span class="badge">实体店铺</span><span class="status">已上架</span></div>
+            <div class="box">
+              <div class="line ellipsis">地址：广东省深圳市南山区深南大道9668号华润万象城一层L128号商铺(近地铁站)</div>
+              <div class="line ellipsis">城市架构：广东省-深圳市-南山区</div>
+              <div class="line ellipsis">管理架构：华南战区事业部/深圳一区/22222222222222</div>
+            </div>
+            <div class="between"><div class="admins ellipsis">门店管理员：</div><span class="time">2026-12-02 18:54</span></div>
+            <div class="foot"><div class="act more">···</div><div class="act">门店号</div><div class="act">编辑</div></div>
+          </div></div></div>
+          <div class="r-shop-card"><div class="card"><div class="body">
+            <div class="head"><span class="name ellipsis">鲜果时光海岸城店</span><span class="badge">实体店铺</span><span class="status off">未上架</span></div>
+            <div class="box">
+              <div class="line ellipsis">地址：广东省深圳市南山区文心五路33号海岸城购物中心二层</div>
+              <div class="line ellipsis">城市架构：广东省-深圳市-南山区</div>
+              <div class="line ellipsis">管理架构：-</div>
+            </div>
+            <div class="between"><div class="admins ellipsis">门店管理员：<span>-</span></div><span class="time">2026-11-28 09:41</span></div>
+            <div class="foot"><div class="act more">···</div><div class="act">门店号</div><div class="act">编辑</div></div>
+          </div></div></div>
+          <div class="r-shop-card"><div class="card"><div class="body">
+            <div class="head"><span class="name ellipsis">鲜果时光科技园店</span><span class="badge">实体店铺</span><span class="status">已上架</span></div>
+            <div class="box">
+              <div class="line ellipsis">地址：广东省深圳市南山区科苑路15号科兴科学园B座一层</div>
+              <div class="line ellipsis">城市架构：广东省-深圳市-南山区</div>
+              <div class="line ellipsis">管理架构：华南战区事业部/深圳二区</div>
+            </div>
+            <div class="between"><div class="admins ellipsis">门店管理员：<span>周雨</span></div><span class="time">2026-11-20 14:05</span></div>
+            <div class="foot"><div class="act more">···</div><div class="act">门店号</div><div class="act">编辑</div></div>
+          </div></div></div>
+          <div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool">
+            <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
+            <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
+          </div></div>
+        </div></div>
       </div>
     </div>
+  </div>
+  <div class="vs">→</div>
+  <div class="screen" data-cap="S1 · 待评审|第 1 级改成与下钻层同一张 area 白卡：筛选类型 + 一行横滑格；门店卡上移约 130px，首屏多看到第二张卡的大半">
+    <div class="phone" data-title="门店列表" data-back>
+      <div class="body rpage pg-subpages-shop-shop-list-index">
+        <div class="r-shop-list"><div class="page">
+          <div class="area s1-area chg">
+            <div class="s1-head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">城市</div><div class="tag">战区</div><div class="tag">自定义</div></div></div></div><div class="s1-more">展开<i></i></div></div>
+            <div wx="scroll-view" class="child-area s1-chips"><div class="child"><div class="child-name ellipsis">上海市</div><div class="child-count">58</div></div><div class="child"><div class="child-name ellipsis">广东省</div><div class="child-count">9</div></div><div class="child"><div class="child-name ellipsis">北京市</div><div class="child-count">6</div></div><div class="child"><div class="child-name ellipsis">浙江省</div><div class="child-count">5</div></div><div class="child"><div class="child-name ellipsis">江苏省</div><div class="child-count">4</div></div><div class="child"><div class="child-name ellipsis">福建省</div><div class="child-count">3</div></div><div class="child"><div class="child-name ellipsis">天津市</div><div class="child-count">2</div></div></div>
+          </div>
+          <div class="shop-box">
+            <div class="search"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div></div>
+            <div class="filter-row">
+              <div wx="picker" class="filter-cell"><div class="filter-txt"><span class="ellipsis">全部类型</span><div class="down"></div></div></div>
+              <div class="filter-sep"></div>
+              <div class="filter-cell"><div class="filter-txt"><span class="ellipsis">不限标签</span><div class="down"></div></div></div>
+            </div>
+            <div class="count">现有门店128家</div>
+          </div>
+          <div class="r-shop-card"><div class="card"><div class="body">
+            <div class="head"><span class="name ellipsis">鲜果时光万象店</span><span class="badge">实体店铺</span><span class="status">已上架</span></div>
+            <div class="box">
+              <div class="line ellipsis">地址：广东省深圳市南山区深南大道9668号华润万象城一层L128号商铺(近地铁站)</div>
+              <div class="line ellipsis">城市架构：广东省-深圳市-南山区</div>
+              <div class="line ellipsis">管理架构：华南战区事业部/深圳一区/22222222222222</div>
+            </div>
+            <div class="between"><div class="admins ellipsis">门店管理员：</div><span class="time">2026-12-02 18:54</span></div>
+            <div class="foot"><div class="act more">···</div><div class="act">门店号</div><div class="act">编辑</div></div>
+          </div></div></div>
+          <div class="r-shop-card"><div class="card"><div class="body">
+            <div class="head"><span class="name ellipsis">鲜果时光海岸城店</span><span class="badge">实体店铺</span><span class="status off">未上架</span></div>
+            <div class="box">
+              <div class="line ellipsis">地址：广东省深圳市南山区文心五路33号海岸城购物中心二层</div>
+              <div class="line ellipsis">城市架构：广东省-深圳市-南山区</div>
+              <div class="line ellipsis">管理架构：-</div>
+            </div>
+            <div class="between"><div class="admins ellipsis">门店管理员：<span>-</span></div><span class="time">2026-11-28 09:41</span></div>
+            <div class="foot"><div class="act more">···</div><div class="act">门店号</div><div class="act">编辑</div></div>
+          </div></div></div>
+          <div class="r-shop-card"><div class="card"><div class="body">
+            <div class="head"><span class="name ellipsis">鲜果时光科技园店</span><span class="badge">实体店铺</span><span class="status">已上架</span></div>
+            <div class="box">
+              <div class="line ellipsis">地址：广东省深圳市南山区科苑路15号科兴科学园B座一层</div>
+              <div class="line ellipsis">城市架构：广东省-深圳市-南山区</div>
+              <div class="line ellipsis">管理架构：华南战区事业部/深圳二区</div>
+            </div>
+            <div class="between"><div class="admins ellipsis">门店管理员：<span>周雨</span></div><span class="time">2026-11-20 14:05</span></div>
+            <div class="foot"><div class="act more">···</div><div class="act">门店号</div><div class="act">编辑</div></div>
+          </div></div></div>
+          <div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool">
+            <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
+            <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
+          </div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="note-h"><span class="sid">S1</span><b>列表页：筛选类型大格子 → 一行横滑格</b><span class="pend">待评审</span></div>
+    <h5>改什么</h5><ol><li>第 1 级的 3 列大格子（含「展开」）换成下钻层已经在用的 area 白卡：上面「筛选类型」，下面一行灰格（名称 + 门店数，约 1/5 宽）横向滑动，最右露出半格提示可滑。</li><li>右上「展开」：把这一行展开成多行（同下钻层的换行排布），再点收起。</li><li>点格子行为不变：进入下一级（面包屑 + 下级格），末级点选即按区筛选。</li></ol>
+    <h5>为什么</h5><p>现在第 1 级筛选区高约 245px，首屏只看得到一张门店卡；第 1 级和第 2、3 级还是两种样子。改后约 115px，门店卡上移约 130px；第 1 级与下钻层同一版式，各节点的门店数仍然直接可见。</p>
+    <h5>涉及公共组件</h5><p>shop-list 的第 1 级不再用 filter-grid（filter-grid 还被任务、计划、活动、设备、商品、客户等约 10 个列表用，S1 通过后再逐个评估是否跟进）。</p>
+    <h5>不变</h5><p>颜色、搜索框、类型 / 标签下拉、「现有门店 N 家」、门店卡、底部「新增门店 / 批量操作」。</p>
+    <p class="legend">紫色虚线框只是标注变更位置，不属于界面。</p>
+  </div>
+</div>
+
+<!-- ================= 3 S2 详情页 ================= -->
+<div class="board" data-s="s2">
+  <div class="screen" data-cap="当前 · 门店详情|青色头卡；底部 4 个图标 Tab（门店 / 经营 / 数据 / 设置）">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-shop-shop-detail-index">
+<div class="r-info-shell">
+<div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title"></span></div></div>
+<div class="shell has-tabs">
+<div class="hero brand"><img class="hero-icon" src="https://fbbc.cdn.bcebos.com/20250408/90d8fa59cd2e4b4fb452165a1088d904.png" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光万象店</div><div class="hero-desc ellipsis-2">广东省-深圳市-南山区</div></div><img class="hero-qr" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"><div class="hero-more">···</div></div>
+<div class="container"><div class="slot">
+<div class="ocard">
+  <div class="ocard-title"><span>门店数据</span><div class="extra"><div class="chev"></div></div></div>
+  <div class="statis-lg">
+    <div class="statis-lg-item"><div class="statis-lg-num">6</div><div class="statis-lg-name">员工数</div></div>
+    <div class="statis-lg-item"><div class="statis-lg-num">1286</div><div class="statis-lg-name">客户数</div></div>
+    <div class="statis-lg-item"><div class="statis-lg-num">342</div><div class="statis-lg-name">群人数</div></div>
+  </div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>门店信息</span><div class="extra">实体店铺 · 已上架</div></div>
+  <div class="ocard-body">
+    <div class="r-location-card"><div class="loc"><div class="map" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27375%27%20height%3D%27300%27%20viewBox%3D%270%200%20375%20300%27%3E%3Crect%20width%3D%27375%27%20height%3D%27300%27%20fill%3D%27%23f2efe9%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%27120%27%20height%3D%2790%27%20fill%3D%27%23e4ecd9%27/%3E%3Crect%20x%3D%27250%27%20y%3D%27190%27%20width%3D%27125%27%20height%3D%27110%27%20fill%3D%27%23e4ecd9%27/%3E%3Cpath%20d%3D%27M0%20220%20Q120%20200%20200%20240%20T375%20230%20V300%20H0z%27%20fill%3D%27%23cfe1f2%27/%3E%3Cg%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M0%20120%20H375%27/%3E%3Cpath%20d%3D%27M150%200%20V300%27/%3E%3Cpath%20d%3D%27M0%2040%20L375%20170%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M260%200%20V300%27/%3E%3Cpath%20d%3D%27M0%20175%20H375%27/%3E%3Cpath%20d%3D%27M60%200%20V300%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23f6c75b%27%20stroke-width%3D%276%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M0%20120%20H375%27/%3E%3C/g%3E%3C/svg%3E&quot;) center/cover;position:relative"><svg xmlns='http://www.w3.org/2000/svg' width='22' height='30' viewBox='0 0 22 30' style='position:absolute;left:50%;top:50%;margin:-30px 0 0 -11px'><path d='M11 0C5 0 0 4.8 0 10.8 0 19 11 30 11 30s11-11 11-19.2C22 4.8 17 0 11 0z' fill='#f5483b'/><circle cx='11' cy='11' r='4' fill='#fff'/></svg></div><div class="info"><div class="addr"><div class="t ellipsis-2">广东省深圳市南山区深南大道9668号华润万象城一层L128号</div><div class="s">广东省 / 深圳市 / 南山区</div></div><div class="nav">导航</div></div></div></div>
+    <div class="kv-line">联系人：林晓  0755-8888 6666</div>
+  </div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>门店标签</span><div class="extra"><div class="chev"></div></div></div>
+  <div class="tag-box"><span class="stag">旗舰店</span><span class="stag">商场店</span><span class="stag">24小时</span></div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>最新动态</span><div class="extra">查看全部<div class="chev"></div></div></div>
+  <div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div><div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items"><div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光万象店</span></div><div class="op"><span>林晓</span><span class="act">编辑了门店</span></div><div class="tm">10:32</div></div><div class="chev"></div></div></div></div></div></div></div></div></div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>多渠道门店</span><div class="extra">查看全部<div class="chev"></div></div></div>
+  <div class="ocard-body"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无数据</div></div></div></div>
+</div>
+</div></div>
+</div>
+<div class="tabbar"><div class="tab on"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/2e43b016db1c4c9399845a17ff8d523b.png" mode="aspectFit"><span>门店</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/d15157789f3b4cb2a27f24f0e73df901.png" mode="aspectFit"><span>经营</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20250408/e562859410a24b6c8dd45f1cc81db039.png" mode="aspectFit"><span>数据</span></div><div class="tab"><img class="tab-icon" src="https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png" mode="aspectFit"><span>设置</span></div></div>
+
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="vs">→</div>
+  <div class="screen" data-cap="S2 · 待评审|同色同卡；页签移到头卡下第一张白卡（tabs 组件），去掉底部 Tab 栏">
+    <div class="phone" data-nav="custom">
+      <div class="body rpage pg-subpages-shop-shop-detail-index">
+<div class="r-info-shell">
+<div class="head brand" style="height:var(--head-h)"><div class="head-bar" style="top:var(--status-h);height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><span class="head-title"></span></div></div>
+<div class="shell">
+<div class="hero brand"><img class="hero-icon" src="https://fbbc.cdn.bcebos.com/20250408/90d8fa59cd2e4b4fb452165a1088d904.png" mode="aspectFill"><div class="hero-info"><div class="hero-title ellipsis">鲜果时光万象店</div><div class="hero-desc ellipsis-2">广东省-深圳市-南山区</div></div><img class="hero-qr" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png"><div class="hero-more">···</div></div>
+<div class="container"><div class="r-tabs s2-tabs chg"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">门店</div><div class="tab">经营</div><div class="tab">数据</div><div class="tab">设置</div></div></div></div><div class="slot">
+<div class="ocard">
+  <div class="ocard-title"><span>门店数据</span><div class="extra"><div class="chev"></div></div></div>
+  <div class="statis-lg">
+    <div class="statis-lg-item"><div class="statis-lg-num">6</div><div class="statis-lg-name">员工数</div></div>
+    <div class="statis-lg-item"><div class="statis-lg-num">1286</div><div class="statis-lg-name">客户数</div></div>
+    <div class="statis-lg-item"><div class="statis-lg-num">342</div><div class="statis-lg-name">群人数</div></div>
+  </div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>门店信息</span><div class="extra">实体店铺 · 已上架</div></div>
+  <div class="ocard-body">
+    <div class="r-location-card"><div class="loc"><div class="map" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27375%27%20height%3D%27300%27%20viewBox%3D%270%200%20375%20300%27%3E%3Crect%20width%3D%27375%27%20height%3D%27300%27%20fill%3D%27%23f2efe9%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%27120%27%20height%3D%2790%27%20fill%3D%27%23e4ecd9%27/%3E%3Crect%20x%3D%27250%27%20y%3D%27190%27%20width%3D%27125%27%20height%3D%27110%27%20fill%3D%27%23e4ecd9%27/%3E%3Cpath%20d%3D%27M0%20220%20Q120%20200%20200%20240%20T375%20230%20V300%20H0z%27%20fill%3D%27%23cfe1f2%27/%3E%3Cg%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M0%20120%20H375%27/%3E%3Cpath%20d%3D%27M150%200%20V300%27/%3E%3Cpath%20d%3D%27M0%2040%20L375%20170%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M260%200%20V300%27/%3E%3Cpath%20d%3D%27M0%20175%20H375%27/%3E%3Cpath%20d%3D%27M60%200%20V300%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23f6c75b%27%20stroke-width%3D%276%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M0%20120%20H375%27/%3E%3C/g%3E%3C/svg%3E&quot;) center/cover;position:relative"><svg xmlns='http://www.w3.org/2000/svg' width='22' height='30' viewBox='0 0 22 30' style='position:absolute;left:50%;top:50%;margin:-30px 0 0 -11px'><path d='M11 0C5 0 0 4.8 0 10.8 0 19 11 30 11 30s11-11 11-19.2C22 4.8 17 0 11 0z' fill='#f5483b'/><circle cx='11' cy='11' r='4' fill='#fff'/></svg></div><div class="info"><div class="addr"><div class="t ellipsis-2">广东省深圳市南山区深南大道9668号华润万象城一层L128号</div><div class="s">广东省 / 深圳市 / 南山区</div></div><div class="nav">导航</div></div></div></div>
+    <div class="kv-line">联系人：林晓  0755-8888 6666</div>
+  </div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>门店标签</span><div class="extra"><div class="chev"></div></div></div>
+  <div class="tag-box"><span class="stag">旗舰店</span><span class="stag">商场店</span><span class="stag">24小时</span></div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>最新动态</span><div class="extra">查看全部<div class="chev"></div></div></div>
+  <div class="ocard-body"><div class="r-trends-feed"><div class="trends"><div><div class="year">2026年</div><div><div class="month">12月</div><div class="day"><div class="dt"><div class="dn">09</div><div class="dw">今天</div></div><div class="items"><div class="it"><div class="main"><div class="tt"><img class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg"><span class="ellipsis">鲜果时光万象店</span></div><div class="op"><span>林晓</span><span class="act">编辑了门店</span></div><div class="tm">10:32</div></div><div class="chev"></div></div></div></div></div></div></div></div></div>
+</div>
+<div class="ocard">
+  <div class="ocard-title"><span>多渠道门店</span><div class="extra">查看全部<div class="chev"></div></div></div>
+  <div class="ocard-body"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无数据</div></div></div></div>
+</div>
+</div></div>
+</div>
+
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="note-h"><span class="sid">S2</span><b>详情页：底部图标 Tab → 头卡下顶部页签</b><span class="pend">待评审</span></div>
+    <h5>改什么</h5><ol><li>底部 4 个图标 Tab 去掉，改为头卡下方的文字页签（与编辑页同一个 tabs 组件：选中青字 + 青色下划线）。</li><li>页签作为第一张白卡压在青色头卡上，向上滚动时吸顶在导航下。</li><li>切到「设置」时头卡不再收起，页签位置不跳。</li></ol>
+    <h5>为什么</h5><p>底部 Tab 在小程序里通常是“换模块”，放在详情页里容易被当成离开当前门店；企业微信原生详情（客户、客户群）都是资料头 + 顶部页签。顶部页签和编辑页一致，且底部让出 70 + 34px。</p>
+    <h5>涉及公共组件</h5><p>info-shell 增加页签位置参数（详情页传「顶部」，模块主页仍用底部 Tab；按页面传，不按头部颜色）；复用 tabs。约 13 个详情页随之变化（门店、客户、客户群、商户、上下游、商家、任务、计划、活动、商品、卡券、交易、点位）。</p>
+    <h5>不变</h5><p>颜色、头卡内容（图标、名称、地区、二维码、···）、各页签内容、「数据」页签里的 基础 / 渠道 / 群数据 子切换。</p>
+    <p class="legend">紫色虚线框只是标注变更位置，不属于界面。</p>
+  </div>
+</div>
+
+<!-- ================= 4 S3 编辑页 ================= -->
+<div class="board" data-s="s3">
+  <div class="screen" data-cap="当前 · 创建门店|简介是一个无标题的大文本框，填写后看不出是什么字段、也不知道上限 500 字；图片张数限制不提示">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-subpages-shop-shop-edit-index">
+<div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">创建门店</div></div></div></div>
+<div class="form"><div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">门店</div><div class="tab">设置</div></div></div></div>
+<div class="tab-body">
+<div class="ecard"><div class="ecard-title">基本信息</div>
+<div class="row"><span class="k">门店类型</span><span class="v">实体店铺</span></div>
+<div class="row"><span class="k">店铺名称<span class="req">*</span></span><div class="v input">鲜果时光万象店</div></div>
+<div class="row ta-row"><div class="ta">主营鲜切水果与果汁，商场一层临街位。</div></div>
+<div class="row"><span class="k">绑定激活码<span class="req">*</span></span><span class="v">FB2026120801</span><div class="chev"></div></div>
+</div>
+<div class="ecard"><div class="ecard-title">地址信息</div><div class="loc"><div class="r-location-field"><div class="row"><div class="label">详细地址<span class="req">*</span></div><div class="ipt input">广东省深圳市南山区深南大道9668号</div><img class="map" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%9C%B0%E5%9B%BE.svg" mode="aspectFit"></div><div class="tip">经纬度将根据选择地址自动生成</div><div class="row"><div class="label">经度<span class="req">*</span></div><div class="ipt input">113.9534</div></div><div class="row"><div class="label">纬度<span class="req">*</span></div><div class="ipt input">22.5401</div></div></div></div></div>
+<div class="ecard"><div class="ecard-title">门店图片</div>
+<div class="row col"><span class="k">门店头图<span class="req">*</span></span><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%20viewBox%3D%270%200%20300%20200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d9c7a7%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238a6d4b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27300%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2770%27%20width%3D%27220%27%20height%3D%27110%27%20fill%3D%27%23f4efe6%27%20opacity%3D%27.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2758%27%20width%3D%27220%27%20height%3D%2722%27%20fill%3D%27%238a6d4b%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2770%27%20height%3D%2780%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27100%27%20width%3D%2790%27%20height%3D%2750%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%27300%27%20height%3D%2720%27%20fill%3D%27%237d7d7d%27/%3E%3C/svg%3E" mode="aspectFill"><div class="del">×</div></div></div></div></div>
+<div class="row col"><span class="k">门店环境照片</span><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%20viewBox%3D%270%200%20300%20200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23b9d3c9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234f7d6e%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27300%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2770%27%20width%3D%27220%27%20height%3D%27110%27%20fill%3D%27%23f4efe6%27%20opacity%3D%27.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2758%27%20width%3D%27220%27%20height%3D%2722%27%20fill%3D%27%234f7d6e%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2770%27%20height%3D%2780%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27100%27%20width%3D%2790%27%20height%3D%2750%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%27300%27%20height%3D%2720%27%20fill%3D%27%237d7d7d%27/%3E%3C/svg%3E" mode="aspectFill"><div class="del">×</div></div><div class="cell"><img class="img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%20viewBox%3D%270%200%20300%20200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c9cfe0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2359627d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27300%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2770%27%20width%3D%27220%27%20height%3D%27110%27%20fill%3D%27%23f4efe6%27%20opacity%3D%27.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2758%27%20width%3D%27220%27%20height%3D%2722%27%20fill%3D%27%2359627d%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2770%27%20height%3D%2780%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27100%27%20width%3D%2790%27%20height%3D%2750%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%27300%27%20height%3D%2720%27%20fill%3D%27%237d7d7d%27/%3E%3C/svg%3E" mode="aspectFill"><div class="del">×</div></div><div class="cell add"><span class="plus">+</span></div></div></div></div></div>
+<div class="ecard"><div class="ecard-title">营业信息</div><div class="row"><span class="k">联系人</span><div class="v input">林晓</div></div><div class="row"><span class="k">联系电话<span class="req">*</span></span><div class="v input">075588886666</div></div></div>
+<div class="ecard"><div class="ecard-title">门店运营信息</div><div class="row"><span class="k">三方门店Code</span><div class="v input"><span class="ph">请填写</span></div></div><div class="row"><span class="k">入群链接</span><div class="v input"><span class="ph">请填写</span></div></div></div>
+</div>
+<div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="vs">→</div>
+  <div class="screen" data-cap="S3 · 待评审|简介加标签和字数；门店图片组下加一行说明；其余字段与分组不动">
+    <div class="phone long" data-nav="custom">
+      <div class="body rpage pg-subpages-shop-shop-edit-index">
+<div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">创建门店</div></div></div></div>
+<div class="form"><div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">门店</div><div class="tab">设置</div></div></div></div>
+<div class="tab-body">
+<div class="ecard"><div class="ecard-title">基本信息</div>
+<div class="row"><span class="k">门店类型</span><span class="v">实体店铺</span></div>
+<div class="row"><span class="k">店铺名称<span class="req">*</span></span><div class="v input">鲜果时光万象店</div></div>
+<div class="row col ta-row s3-ta chg"><span class="k">门店简介</span><div class="ta">主营鲜切水果与果汁，商场一层临街位。</div><span class="s3-cnt">18/500</span></div>
+<div class="row"><span class="k">绑定激活码<span class="req">*</span></span><span class="v">FB2026120801</span><div class="chev"></div></div>
+</div>
+<div class="ecard"><div class="ecard-title">地址信息</div><div class="loc"><div class="r-location-field"><div class="row"><div class="label">详细地址<span class="req">*</span></div><div class="ipt input">广东省深圳市南山区深南大道9668号</div><img class="map" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%9C%B0%E5%9B%BE.svg" mode="aspectFit"></div><div class="tip">经纬度将根据选择地址自动生成</div><div class="row"><div class="label">经度<span class="req">*</span></div><div class="ipt input">113.9534</div></div><div class="row"><div class="label">纬度<span class="req">*</span></div><div class="ipt input">22.5401</div></div></div></div></div>
+<div class="ecard"><div class="ecard-title">门店图片</div><div class="s3-hint chg">头图 1 张，用于门店列表与详情头部；环境照片最多 3 张</div>
+<div class="row col"><span class="k">门店头图<span class="req">*</span></span><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%20viewBox%3D%270%200%20300%20200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d9c7a7%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238a6d4b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27300%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2770%27%20width%3D%27220%27%20height%3D%27110%27%20fill%3D%27%23f4efe6%27%20opacity%3D%27.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2758%27%20width%3D%27220%27%20height%3D%2722%27%20fill%3D%27%238a6d4b%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2770%27%20height%3D%2780%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27100%27%20width%3D%2790%27%20height%3D%2750%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%27300%27%20height%3D%2720%27%20fill%3D%27%237d7d7d%27/%3E%3C/svg%3E" mode="aspectFill"><div class="del">×</div></div></div></div></div>
+<div class="row col"><span class="k">门店环境照片</span><div class="r-image-upload"><div class="grid"><div class="cell"><img class="img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%20viewBox%3D%270%200%20300%20200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23b9d3c9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234f7d6e%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27300%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2770%27%20width%3D%27220%27%20height%3D%27110%27%20fill%3D%27%23f4efe6%27%20opacity%3D%27.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2758%27%20width%3D%27220%27%20height%3D%2722%27%20fill%3D%27%234f7d6e%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2770%27%20height%3D%2780%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27100%27%20width%3D%2790%27%20height%3D%2750%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%27300%27%20height%3D%2720%27%20fill%3D%27%237d7d7d%27/%3E%3C/svg%3E" mode="aspectFill"><div class="del">×</div></div><div class="cell"><img class="img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%20viewBox%3D%270%200%20300%20200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c9cfe0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2359627d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27300%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2770%27%20width%3D%27220%27%20height%3D%27110%27%20fill%3D%27%23f4efe6%27%20opacity%3D%27.85%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2758%27%20width%3D%27220%27%20height%3D%2722%27%20fill%3D%27%2359627d%27/%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2770%27%20height%3D%2780%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27100%27%20width%3D%2790%27%20height%3D%2750%27%20fill%3D%27%239fb3bf%27/%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%27300%27%20height%3D%2720%27%20fill%3D%27%237d7d7d%27/%3E%3C/svg%3E" mode="aspectFill"><div class="del">×</div></div><div class="cell add"><span class="plus">+</span></div></div></div></div></div>
+<div class="ecard"><div class="ecard-title">营业信息</div><div class="row"><span class="k">联系人</span><div class="v input">林晓</div></div><div class="row"><span class="k">联系电话<span class="req">*</span></span><div class="v input">075588886666</div></div></div>
+<div class="ecard"><div class="ecard-title">门店运营信息</div><div class="row"><span class="k">三方门店Code</span><div class="v input"><span class="ph">请填写</span></div></div><div class="row"><span class="k">入群链接</span><div class="v input"><span class="ph">请填写</span></div></div></div>
+</div>
+<div class="r-bottom-bar"><div class="placeholder"></div><div class="bar"><div class="b cancel">取消</div><div class="b ok">保存</div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <div class="note-h"><span class="sid">S3</span><b>编辑页：多行文本带标签与字数，分组加说明</b><span class="pend">待评审</span></div>
+    <h5>改什么</h5><ol><li>「门店简介」大文本框上方加标签（同图片行的标签在上排布），右下角显示「已输入 / 500」，框高 150 → 110px。</li><li>「门店图片」组标题下加一行 12px 灰字说明张数与用途（头图 1 张；环境照片最多 3 张）。</li><li>规则沉淀为编辑页通用约定：多行文本一律有标签和字数；有数量 / 格式限制的组在组下说明，不等提交后再 toast。</li></ol>
+    <h5>为什么</h5><p>现在简介只有占位文字当标签，一填就看不出是哪个字段；500 字上限和图片张数上限都是“超了才发现”。企业微信审批表单的多行文本都带标签和字数。</p>
+    <h5>涉及公共组件</h5><p>编辑页公共约定（shop-edit 先行；form-item 的多行类型补标签与字数；自定义类型字段 multiline 同样处理）。</p>
+    <h5>不变</h5><p>颜色、自定义青色头、门店 / 设置页签、分组白卡、必填星号、取消 / 保存底栏、提交校验顺序。</p>
+    <p class="legend">紫色虚线框只是标注变更位置，不属于界面。</p>
   </div>
 </div>
 

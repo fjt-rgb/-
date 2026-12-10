@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>设计令牌</title>
+<title>现行设计令牌</title>
 <style>
   :root{
     --bg:#FBFBF9;--bg-subtle:#F5F5F4;--surface:#FFFFFF;
@@ -37,87 +37,106 @@
   /* 复位:优先级压到与 .sN 同级(:where 不计分),写在它们前面,于是类规则胜出;svg 子元素不复位(会抹掉 d/stroke 等表现属性) */
   .mp-stage :where(.mp-root){all:revert}
   .mp-stage :where(.mp-root *:not(svg *)){all:revert}
-  .mp-root{width:1188px;pointer-events:none;color-scheme:light}
+  .mp-root{width:1228px;pointer-events:none;color-scheme:light}
   .mp-root svg{max-width:none}
 .s0{accent-color:auto;align-items:flex-start;border-collapse:separate;box-sizing:border-box;caption-side:top;color:rgb(51, 51, 51);color-scheme:normal;column-gap:36px;direction:ltr;display:flex;dominant-baseline:auto;empty-cells:show;fill:rgb(0, 0, 0);fill-opacity:1;fill-rule:nonzero;font-family:-apple-system, "system-ui", "PingFang SC", "Helvetica Neue", sans-serif;font-feature-settings:normal;font-kerning:auto;font-optical-sizing:auto;font-palette:normal;font-size:16px;font-size-adjust:none;font-stretch:100%;font-style:normal;font-synthesis-style:auto;font-synthesis-weight:auto;font-variant:normal;font-variation-settings:normal;font-weight:400;hyphens:manual;letter-spacing:normal;line-break:auto;line-height:normal;list-style-image:none;list-style-position:outside;list-style-type:disc;math-depth:0;math-style:normal;min-height:auto;min-width:auto;orphans:2;overflow-wrap:normal;padding-bottom:14px;padding-left:14px;padding-right:14px;padding-top:14px;paint-order:normal;quotes:auto;row-gap:36px;row-rule-color:rgb(51, 51, 51);ruby-position:over;stroke:none;stroke-dasharray:none;stroke-dashoffset:0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-width:1px;tab-size:8;text-align:start;text-anchor:start;text-decoration-skip-ink:auto;text-indent:0px;text-rendering:auto;text-shadow:none;text-size-adjust:auto;text-transform:none;text-underline-position:auto;text-wrap-mode:wrap;text-wrap-style:auto;visibility:visible;white-space-collapse:collapse;widows:2;word-break:normal;word-spacing:0px;writing-mode:horizontal-tb}
 .s1{background-color:rgb(255, 255, 255);border-bottom-left-radius:14px;border-bottom-right-radius:14px;border-top-left-radius:14px;border-top-right-radius:14px;box-shadow:rgba(0, 0, 0, 0.08) 0px 1px 3px 0px;box-sizing:border-box;font-size:13px;min-height:auto;min-width:auto;padding-bottom:24px;padding-left:28px;padding-right:28px;padding-top:24px;row-rule-color:rgb(51, 51, 51)}
 .s2{box-sizing:border-box;font-size:20px;font-weight:700;margin-bottom:4px;margin-left:0px;margin-right:0px;margin-top:0px;row-rule-color:rgb(51, 51, 51)}
 .s3{box-sizing:border-box;color:rgb(119, 119, 119);margin-bottom:18px;margin-left:0px;margin-right:0px;margin-top:0px;row-rule-color:rgb(119, 119, 119)}
-.s4{box-sizing:border-box;column-gap:22px;display:grid;grid-template-columns:259.5px 259.5px 259.5px 259.5px;grid-template-rows:347px;row-gap:22px;row-rule-color:rgb(51, 51, 51)}
+.s4{box-sizing:border-box;column-gap:24px;display:grid;grid-template-columns:297.047px 258.312px 258.312px 258.312px;grid-template-rows:467.031px;row-gap:24px;row-rule-color:rgb(51, 51, 51)}
 .s5{box-sizing:border-box;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
 .s6{box-sizing:border-box;font-size:14px;font-weight:700;margin-bottom:10px;margin-left:0px;margin-right:0px;margin-top:0px;row-rule-color:rgb(51, 51, 51)}
-.s7{align-items:center;box-sizing:border-box;column-gap:10px;display:flex;margin-bottom:7px;margin-left:0px;margin-right:0px;margin-top:7px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
-.s8{background-color:rgb(19, 194, 194);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s9{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:10.8333px;row-rule-color:rgb(153, 153, 153)}
-.s10{background-color:rgb(235, 237, 240);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s11{background-color:rgb(26, 26, 26);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s12{background-color:rgb(115, 115, 115);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s13{background-color:rgb(153, 153, 153);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s14{background-color:rgb(192, 199, 209);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s15{background-color:rgba(0, 0, 0, 0.07);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s16{background-color:rgb(255, 60, 50);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s17{align-items:baseline;box-sizing:border-box;column-gap:10px;display:flex;margin-bottom:7px;margin-left:0px;margin-right:0px;margin-top:7px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
-.s18{box-sizing:border-box;display:block;font-size:17px;font-weight:600;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s19{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:12px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
-.s20{box-sizing:border-box;display:block;font-size:20px;font-weight:600;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s21{box-sizing:border-box;display:block;font-size:26px;font-weight:600;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s22{box-sizing:border-box;display:block;font-size:16px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s23{box-sizing:border-box;display:block;font-size:15px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
-.s24{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:14px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
-.s25{box-sizing:border-box;color:rgb(153, 153, 153);display:block;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
-.s26{box-sizing:border-box;line-height:20.15px;margin-bottom:6px;margin-left:0px;margin-right:0px;margin-top:6px;row-rule-color:rgb(51, 51, 51)}
-.s27{box-sizing:border-box;color:rgb(17, 17, 17);font-weight:700;row-rule-color:rgb(17, 17, 17)}
+.s7{align-items:center;box-sizing:border-box;column-gap:10px;display:flex;margin-bottom:6px;margin-left:0px;margin-right:0px;margin-top:6px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s8{background-color:rgb(19, 194, 194);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s9{box-sizing:border-box;font-weight:600;row-rule-color:rgb(51, 51, 51)}
+.s10{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:10.8333px;line-height:15.1667px;row-rule-color:rgb(153, 153, 153)}
+.s11{background-color:rgb(78, 209, 209);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s12{background-color:rgb(231, 249, 249);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s13{background-color:rgb(255, 112, 7);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s14{background-color:rgb(250, 143, 37);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s15{background-color:rgb(38, 191, 76);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s16{background-color:rgb(255, 60, 50);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s17{background-color:rgb(245, 246, 247);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s18{background-color:rgb(255, 255, 255);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s19{background-color:rgb(242, 242, 242);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s20{background-color:rgb(51, 51, 51);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s21{background-color:rgb(102, 102, 102);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s22{background-color:rgb(153, 153, 153);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s23{background-color:rgb(192, 199, 209);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s24{background-color:rgba(0, 0, 0, 0.07);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s25{background-color:rgb(238, 238, 238);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s26{background-color:rgb(214, 228, 239);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s27{background-color:rgb(199, 199, 204);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(221, 221, 221) 0px 0px 0px 1px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s28{align-items:baseline;box-sizing:border-box;column-gap:10px;display:flex;margin-bottom:6px;margin-left:0px;margin-right:0px;margin-top:6px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s29{box-sizing:border-box;display:block;font-size:16px;font-weight:500;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s30{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:12px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s31{box-sizing:border-box;display:block;font-size:15px;font-weight:700;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s32{box-sizing:border-box;display:block;font-size:27px;font-weight:700;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s33{box-sizing:border-box;display:block;font-size:16px;font-weight:700;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s34{box-sizing:border-box;display:block;font-size:15px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s35{box-sizing:border-box;display:block;font-size:14px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s36{box-sizing:border-box;color:rgb(153, 153, 153);display:block;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s37{background-color:rgb(250, 143, 37);border-bottom-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;color:rgb(255, 255, 255);display:block;font-size:10px;min-height:auto;min-width:auto;padding-left:6px;padding-right:6px;row-rule-color:rgb(255, 255, 255)}
+.s38{box-sizing:border-box;line-height:20.15px;margin-bottom:5px;margin-left:0px;margin-right:0px;margin-top:5px;row-rule-color:rgb(51, 51, 51)}
+.s39{box-sizing:border-box;color:rgb(17, 17, 17);font-weight:700;row-rule-color:rgb(17, 17, 17)}
 </style></head><body><div class="page">
-<h1>设计令牌</h1>
-<p class="sub">对标企业微信原生：颜色 · 字号 · 尺寸 · 页面类型</p>
-<figure class="mp-stage" data-w="1188"><div style="width:1188px" class="s0 mp-root">
-  <div style="width:1160px" class="s1">
-    <h2 class="s2">界面规范 · 设计令牌（对标企业微信原生）</h2>
-    <p class="s3">品牌主色保留青色 #13C2C2；背景、文字、分割线、功能色取企业微信官方色板（开发文档 94600）与 WeUI for Work。1px（设计稿 375 宽）= 2rpx。</p>
+<h1>现行设计令牌</h1>
+<p class="sub">颜色 · 字号 · 尺寸，取自 app.wxss 与公共组件</p>
+<figure class="mp-stage" data-w="1228"><div style="width:1228px" class="s0 mp-root">
+  <div style="width:1200px" class="s1">
+    <h2 class="s2">现行设计令牌（标准 = 现状，颜色不改）</h2>
+    <p class="s3">取自 miniprogram/app.wxss 的变量与公共组件 wxss。尺寸按 375 宽设计稿写 px（= rpx ÷ 2）。橙色模块头、青色品牌色、#F5F6F7 页面底都是特意的设计。</p>
     <div class="s4">
       <div class="s5">
         <h4 class="s6">颜色</h4>
-        <div class="s7"><i style="height:30px;width:30px" class="s8"></i><div class="s5">主色 #13C2C2<small class="s9">按钮、选中、链接；按压 #0F9B9B</small></div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s10"></i><div class="s5">页面背景 #EBEDF0<small class="s9">企微官方页面底色</small></div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s11"></i><div class="s5">主文 #1A1A1A<small class="s9">标题、列表主文、表单值</small></div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s12"></i><div class="s5">正文次级 #737373</div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s13"></i><div class="s5">辅助 #999<small class="s9">组标题、说明、时间</small></div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s14"></i><div class="s5">占位 #C0C7D1</div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s15"></i><div class="s5">分割线 黑 7%<small class="s9">0.5px，左缩进 16px</small></div></div>
-        <div class="s7"><i style="height:30px;width:30px" class="s16"></i><div class="s5">危险 #FF3C32 · 成功 #26BF4C · 提醒 #FA8F25</div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s8"></i><div class="s5"><b class="s9">品牌青</b> #13C2C2<small class="s10">详情 / 编辑头、选中、Tab 下划线、筛选格选中、标签实底</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s11"></i><div class="s5"><b class="s9">青·浅</b> #4ED1D1<small class="s10">底栏「保存」底色、「取消」字色</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s12"></i><div class="s5"><b class="s9">青·浅底</b> #E7F9F9<small class="s10">浅色标签底</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s13"></i><div class="s5"><b class="s9">模块橙</b> #FF7007<small class="s10">模块主页 info-shell 头与头卡（theme=sub）</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s14"></i><div class="s5"><b class="s9">角标橙</b> #FA8F25<small class="s10">类型角标、上架状态字、店员角标</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s15"></i><div class="s5"><b class="s9">管理员绿</b> #26BF4C<small class="s10">管理员角标</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s16"></i><div class="s5"><b class="s9">必填 / 错误红</b> #FF3C32<small class="s10">必填星号、校验失败标签；变量 --color-danger 为 #FF4D4F（危险按钮）</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s17"></i><div class="s5"><b class="s9">页面背景</b> #F5F6F7<small class="s10">所有页面 page 底色</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s18"></i><div class="s5"><b class="s9">卡片</b> #FFFFFF<small class="s10">白卡；描边 0 0 1px 1px #EDEDED</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s19"></i><div class="s5"><b class="s9">块底</b> #F2F2F2<small class="s10">搜索框、卡片操作钮；信息块 #F6F6F6、统计条 #F7F7F7</small></div></div>
       </div>
       <div class="s5">
-        <h4 class="s6">字号（px / rpx）</h4>
-        <div class="s17"><span class="s18">导航标题</span><span class="s19">17 / 34 中粗</span></div>
-        <div class="s17"><span class="s20">详情名称</span><span class="s19">20 / 40 中粗</span></div>
-        <div class="s17"><span class="s21">1,286</span><span class="s19">概览大数字 26 / 52</span></div>
-        <div class="s17"><span class="s22">列表主文 · 表单</span><span class="s19">16 / 32</span></div>
-        <div class="s17"><span class="s23">单元格右值</span><span class="s19">15 / 30</span></div>
-        <div class="s17"><span class="s24">组标题</span><span class="s19">14 / 28 #999</span></div>
-        <div class="s17"><span class="s25">列表副文 · 说明</span><span class="s19">13 / 26</span></div>
-        <div class="s17"><span class="s19">数字说明 · 角标</span><span class="s19">12 / 24</span></div>
+        <h4 class="s6">文字与线</h4>
+        <div class="s7"><i style="height:28px;width:28px" class="s20"></i><div class="s5"><b class="s9">主文</b> #333333<small class="s10">标题、正文、表单标签与值</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s21"></i><div class="s5"><b class="s9">次文</b> #666666<small class="s10">说明、弱操作</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s22"></i><div class="s5"><b class="s9">辅助</b> #999999<small class="s10">卡片右侧附注、计数说明、时间、列表信息行</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s23"></i><div class="s5"><b class="s9">占位（表单）</b> #C0C7D1<small class="s10">编辑页输入占位；搜索框占位 #BBB</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s24"></i><div class="s5"><b class="s9">行内分割线</b> rgba(0,0,0,.07)<small class="s10">表单行、筛选行，0.5px</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s25"></i><div class="s5"><b class="s9">底栏顶线</b> #EEEEEE<small class="s10">Tab 底栏 / 工具底栏 0.5px</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s26"></i><div class="s5"><b class="s9">筛选格线</b> #D6E4EF<small class="s10">filter-grid 格子内框线</small></div></div>
+        <div class="s7"><i style="height:28px;width:28px" class="s27"></i><div class="s5"><b class="s9">箭头</b> #C7C7CC<small class="s10">行尾 › 箭头</small></div></div>
+      </div>
+      <div class="s5">
+        <h4 class="s6">字号（px，375 宽）</h4>
+        <div class="s28"><span class="s29">导航标题</span><span class="s30">16 中粗</span></div>
+        <div class="s28"><span class="s31">头卡标题 · 卡片标题</span><span class="s30">15 粗</span></div>
+        <div class="s28"><span class="s32">128</span><span class="s30">大数字 27 粗 + 单位 12</span></div>
+        <div class="s28"><span class="s33">门店名（列表卡）</span><span class="s30">16 粗</span></div>
+        <div class="s28"><span class="s34">表单标签 · 底栏按钮</span><span class="s30">15</span></div>
+        <div class="s28"><span class="s35">正文 · 表单值 · 页签</span><span class="s30">14（page 默认，行高 1.5）</span></div>
+        <div class="s28"><span class="s36">卡片附注 · 底栏图标字</span><span class="s30">13</span></div>
+        <div class="s28"><span class="s30">头卡描述 · 信息行 · 数字说明</span><span class="s30">12</span></div>
+        <div class="s28"><span class="s37">实体店铺</span><span class="s30">角标 10</span></div>
       </div>
       <div class="s5">
         <h4 class="s6">尺寸与间距</h4>
-        <div class="s26"><b class="s27">页边</b> 16px（32rpx）</div>
-        <div class="s26"><b class="s27">分组</b> 通栏白底，组间 8px；组标题在组外上方</div>
-        <div class="s26"><b class="s27">单元格</b> 单行 56px，双行 ≥ 72px；左右 16px</div>
-        <div class="s26"><b class="s27">按钮</b> 44px 高，圆角 6px，17px 字；主＝主色白字，次＝黑 5% 灰底黑字</div>
-        <div class="s26"><b class="s27">缩略图</b> 列表 48px 圆角 6px；详情头像 56px 圆角 8px</div>
-        <div class="s26"><b class="s27">可点区域</b> ≥ 44px；按压态底色黑 4%</div>
-        <div class="s26"><b class="s27">圆角</b> 只有 6 / 8 / 12px 三档，通栏分组无圆角</div>
-      </div>
-      <div class="s5">
-        <h4 class="s6">页面类型</h4>
-        <div class="s26"><b class="s27">模块主页</b> 白导航 → 概览（大数字）→ 快捷入口 4 列 → 分类单元格 → 最新动态</div>
-        <div class="s26"><b class="s27">列表页</b> 搜索 → 筛选条（下拉）→ 分组横滑标签 → 计数 → 双行列表 → 底栏「批量 / 新增」</div>
-        <div class="s26"><b class="s27">详情页</b> 资料头（56 头像 + 名称 + 副信息 + 圆形操作）→ 顶部页签 → 分组信息 / 数据 / 动态</div>
-        <div class="s26"><b class="s27">编辑页</b> 分组表单（标签左、值右、星号在标签后）→ 多行文本整行 → 组下说明 → 底栏「取消 / 保存」</div>
-        <div class="s26"><b class="s27">状态</b> 加载骨架、空态（图 + 一句话 + 可选按钮，区域垂直居中）、错误态（一句话 + 重试），不弹后端原话</div>
+        <div class="s38"><b class="s39">页边</b> 12（24rpx）；卡片内边距 12</div>
+        <div class="s38"><b class="s39">卡片</b> 白底，信息卡圆角 4、表单 / 列表卡圆角 6；卡间距 10–12</div>
+        <div class="s38"><b class="s39">自定义头</b> info-shell 头高 90（状态栏 50 + 导航 40）；头卡 padding 20 / 25 / 42，内容上压 25</div>
+        <div class="s38"><b class="s39">表单行</b> ≥ 48 高，标签宽 110，值右对齐，星号在标签后</div>
+        <div class="s38"><b class="s39">底栏</b> 按钮 42 高、圆角 6、15 字；图标底栏 / Tab 底栏 70 高（图标 26 + 13 字）+ 安全区 34</div>
+        <div class="s38"><b class="s39">页签</b> tabs 组件：14 字，上下 12，选中青字 + 60% 宽 2px 青线</div>
+        <div class="s38"><b class="s39">按压</b> 底色 #F7F7F7 或透明度 .6–.7</div>
+        <div class="s38"><b class="s39">页面类型</b> 模块主页（橙头 + Tab 底栏）· 列表（原生白导航 + 筛选区 + 卡片 + 图标底栏）· 详情（青头 + 头卡 + 卡片）· 编辑（青色自定义头 + 页签 + 分组白卡 + 取消 / 保存）</div>
       </div>
     </div>
   </div>
 </div></figure>
-<p class="note">品牌主色保留青色；其余取企业微信官方色板与 WeUI for Work。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/_spec/index.html #s=tokens · .board:not([hidden])。</p>
+<p class="note">标准就是现状：橙色模块头、青色品牌色、#F5F6F7 页面底都是特意的设计，不改。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/_spec/index.html #s=tokens · .board:not([hidden])。</p>
 </div><script>(function(){function fit(){document.querySelectorAll('.mp-stage').forEach(function(st){var r=st.querySelector('.mp-root');if(!r)return;var w=+st.getAttribute('data-w')||r.scrollWidth;var z=Math.min(1,st.clientWidth/w);r.style.zoom='';r.style.transformOrigin='0 0';r.style.transform=z<1?'scale('+z+')':'';st.style.height=Math.ceil(r.offsetHeight*z)+'px';st.querySelectorAll('[data-mp-scroll]').forEach(function(e){var v=e.getAttribute('data-mp-scroll').split(',');e.scrollTop=+v[0];e.scrollLeft=+v[1];});});}
 if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);})();</script></body></html>
