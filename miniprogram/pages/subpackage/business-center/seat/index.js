@@ -23,7 +23,8 @@ Page({
     if (!(await guardAdmin())) return;
     const s = await getSellerInfo().catch(() => null);
     const tabs = [{ key: 'seat', title: '席位' }];
-    if (s && s.type === 'FACILITATOR') tabs.push({ key: 'FACILITATOR', title: '服务商' }, { key: 'DEFAULT', title: '普通商户' });
+    // 同老版 getTopTabListFn：只有普通商户（DEFAULT）裁掉服务商 / 普通商户页签，供应商、个人商户等仍显示
+    if (s && s.type !== 'DEFAULT') tabs.push({ key: 'FACILITATOR', title: '服务商' }, { key: 'DEFAULT', title: '普通商户' });
     this.setData({
       tabs, tabTitles: tabs.map((t) => t.title), ready: true,
       facilitatorId: s && !biz.isPlatform(s.id) ? s.id : '',

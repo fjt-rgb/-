@@ -18,10 +18,11 @@ Page({
   },
   async onLoad(q) {
     if (!(await guardAdmin())) return;
-    const fixed = !!(q.type && typeName(q.type));
+    // 同原 tag-group-list：带任意 type 即固定该类型（未登记的类型标题用原默认「标签管理」）
+    const fixed = !!q.type;
     const type = fixed ? q.type : 'CUSTOMER_TAG';
-    if (fixed) wx.setNavigationBarTitle({ title: typeName(type) });
-    this.setData({ fixed, type, typeLabel: typeName(type), tabIndex: Math.max(0, TAG_TYPES.findIndex((t) => t.type === type)) });
+    if (fixed) wx.setNavigationBarTitle({ title: typeName(type) || '标签管理' });
+    this.setData({ fixed, type, typeLabel: typeName(type) || '标签', tabIndex: Math.max(0, TAG_TYPES.findIndex((t) => t.type === type)) });
     this.load();
   },
   onPullDownRefresh() { this.load(); },

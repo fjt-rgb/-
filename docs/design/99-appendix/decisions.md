@@ -12,7 +12,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 > **② 怎么用** —— 每条看"建议默认"，同意就打 ✅，不同意在"业主决定"栏写结论；拍板后回写到「节点」栏链接的文档。
 > **③ 不在此列** —— 死链、字段写错、回传失效等技术缺陷：已在各节点写成"原行为 → 重构后行为"。
 > **④ 分类** —— A 范围 · B 占位数据 · C 写死的业务口径 · D 需后端给出 · E 环境与联调。
-> **⑤ 现状** —— 共 96 条（A44 · B2 · C18 · D30 · E2），A19 已定，其余待定。
+> **⑤ 现状** —— 共 99 条（A46 · B2 · C18 · D31 · E2），A19 已定，其余待定。
 
 ## A · 范围（做不做）
 
@@ -64,6 +64,8 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | A42 | 商品「菜单」Tab 是否保留（A6 建议隐藏）：老版菜单 Tab「企业全部菜单」→ 选门店 → 原生门店商品是该功能的唯一活入口，新版菜单 Tab「门店菜单 / 创建一个菜单」也是 `store-product` 的唯一入口 | 保留菜单 Tab（企业全部菜单、门店菜单入口；菜单模版 / 模板绑定提示开发中、统计按 B1）；A6 只作用于卡券「卡券包」Tab | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 | A43 | 门店商品表单「商品描述」：老版是图文编辑器（文字 / 大图 / 小图 / 视频 / 加粉块），新版只编辑一段文字 | 本期只编辑文字；已有图片 / 视频 / 加粉块保存时原样保留，不丢 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 | A44 | 旧商品列表（商品类型「查看全部」）下拉「未分类 / 堂食 / 卡券 / 外卖 / 商城商品」按门店商品标签码（`dine-product` 等）传 `tagCode`，合并后是否保留 | 不保留：按合并后的商品类型下拉（`type`）+ 商品标签 `PRODUCT_TAG` 筛选 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
+| A45 | 席位页（seat）与跨企业店铺列表（shop-seatlist）底栏「新增门店 / 批量操作」：老版拷贝自门店列表——新增门店走门店类型选择 → 门店表单（建出的门店落在本企业而非目标企业），批量编辑门店号 / 欢迎语把席位 id 当门店 id 传，编辑标签确认后无动作 | 不做；新增门店入口在门店节点 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) | |
+| A46 | 服务商 / 商户列表（seller-list）卡片工具条「下载」（无动作）「关闭加好友」（实为拨打 `metadata.custom.eid`，企业对象无此字段）与顶部本企业门店区域格子（点格子进门店列表下钻）：均拷贝自门店列表 | 不做 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) | |
 
 ## B · 占位数据（原为写死或恒为 0）
 
@@ -133,8 +135,9 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | D26 | 子任务接口是否支持 `subStatus=FAIL` 过滤（驳回人数） | 按此调用 | [任务](../50-tab-manage/2-collab/06-task/task-prototype.md) |
 | D27 | 订单打标签接口（暂按 `PUT /tc/v1/orders/{id}` 传 `{id, tags}`）；订单与券模板列表能否按 `tagCode` 过滤 | 按此调用，后端确认后修正 | [交易](../50-tab-manage/3-offline/12-trade/trade-prototype.md) |
 | D28 | 素材「小店选品」返回字段（`data.products`、`nextKey`、`skus[0]`）是否仍为现状；商品频道目录引用类型 `FILE_TYPE_MANAGE` 是否为 C 端所读 | 按原代码字段 | [素材](../50-tab-manage/4-online/14-material/material-prototype.md) |
-| D29 | 席位「已使用」= `status=CONSUMED`、退款「审核中」= `UNPUBLISHED` 是否正确；`seller.metadata.location` 格式；员工记录无部门字段 | 按此筛选；部门不显示 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) |
+| D29 | 席位「已使用」= `status=CONSUMED`、退款「审核中」= `UNPUBLISHED` 是否正确（第七轮核老源码：两页老版都无状态筛选；`UNPUBLISHED`=待审核取自老版退款状态表，`CONSUMED` 无老版依据，见 D15；新版席位卡「已使用」按非 NORMAL 或有门店名判定，与筛选口径待枚举确认后统一）；`seller.metadata.location` 格式；员工记录无部门字段 | 按此筛选；部门不显示 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) |
 | D30 | 门店号贴纸合成服务能否拉取 https 图片（原代码改成 http） | 用 https，失败再回退 | [门店号](../50-tab-manage/3-offline/09-ip/ip-prototype.md) |
+| D31 | 商务中心「服务商 / 商家」计数、seller-list 与席位页服务商 / 普通商户页签的企业列表过滤参数：老版 `GET /sc/v1/sellers` 带 `sellerId=本企业`（该路径无 sellerId 占位，后端是否认此过滤未知），新版带 `facilitatorId=本企业`（平台企业不带，同客户 Tab / 上下游） | 保留 `facilitatorId`（只看本服务商名下企业）；联调时对比两种参数的 total | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) |
 
 ## E · 环境与联调
 

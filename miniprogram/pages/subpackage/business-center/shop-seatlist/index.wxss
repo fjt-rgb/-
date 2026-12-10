@@ -15,7 +15,8 @@
 .cell-in.on .cell-n, .cell-in.on .cell-c { color: #fff; }
 .search-card { margin: 20rpx 24rpx 0; padding-bottom: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
 .filter-row { display: flex; align-items: center; justify-content: center; padding: 8rpx 24rpx 20rpx; border-bottom: 1rpx solid #e3e3e3; }
-.picker { display: flex; align-items: center; min-height: 56rpx; font-size: 26rpx; color: #999; }
+.fcell { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.picker { display: flex; max-width: 100%; align-items: center; min-height: 56rpx; font-size: 26rpx; color: #999; }
 .down { width: 0; height: 0; margin-left: 8rpx; border-left: 10rpx solid transparent; border-right: 10rpx solid transparent; border-top: 12rpx solid #999; }
 .count { padding: 20rpx 24rpx 0; font-size: 32rpx; color: #333; }
 .card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx; }

@@ -15,9 +15,10 @@
 <view class="search-card">
   <search-bar placeholder="请输入门店名称" bind:search="onSearch" />
   <view class="filter-row">
-    <picker range="{{typeNames}}" value="{{typeIndex}}" bindchange="onType">
+    <picker class="fcell" range="{{typeNames}}" value="{{typeIndex}}" bindchange="onType">
       <view class="picker">{{typeNames[typeIndex]}}<view class="down"></view></view>
     </picker>
+    <view class="fcell" hover-class="hover" bindtap="onTags"><view class="picker"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
   </view>
   <view class="count">现有门店{{total}}家</view>
 </view>
@@ -37,5 +38,5 @@
 </view>
 <view wx:if="{{loading}}" class="load-more">加载中…</view>
 <empty wx:elif="{{error && !list.length}}" type="error" bind:action="reload" />
-<empty wx:elif="{{empty}}" text="{{keyword || picked || typeIndex ? '没有匹配的门店' : '暂无门店'}}" />
+<empty wx:elif="{{empty}}" text="{{keyword || picked || typeIndex || tags.length ? '没有匹配的门店' : '暂无门店'}}" />
 <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>

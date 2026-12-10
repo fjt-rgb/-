@@ -6,7 +6,10 @@ const pagedList = require('../../../../behaviors/paged-list');
 const biz = require('../../../../services/biz');
 const { guardAdmin, notice } = require('../../../../services/ent');
 
-/** PUBLISHED 同意 · TRASHED 拒绝 · 其它 审核中（审核中按 UNPUBLISHED 筛，联调确认） */
+/**
+ * PUBLISHED 同意 · TRASHED 拒绝 · 其它 审核中。审核中按 UNPUBLISHED 筛：老版列表请求不带 status（无状态筛选），
+ * 但老版 getTypeFn 的状态表写明 UNPUBLISHED=待审核 / PUBLISHED=同意退款 / TRASHED=拒绝退款（refund-list/index.tsx:178-184），D29 待后端确认
+ */
 const FILTERS = [{ label: '全部', status: '' }, { label: '审核中', status: 'UNPUBLISHED' }, { label: '同意退款', status: 'PUBLISHED' }, { label: '拒绝退款', status: 'TRASHED' }];
 
 Page({
