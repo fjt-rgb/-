@@ -1,18 +1,18 @@
 ---
 title: 企业管理 原型
-subtitle: 企业管理首页 · 设置管理架构 · 设置管理员与职位成员 · 通讯录同步 · 安全管理 · 飞冰应用管理 · 使用手册 · 7 个原页 + 重构新增职位成员页 · 18 屏高保真原型
+subtitle: 企业管理首页 · 设置管理架构 · 设置管理员与职位成员 · 通讯录同步 · 安全管理 · 飞冰应用管理 · 使用手册 · 分包 subpages/management 8 页 · 6 组高保真原型
 audience: internal
 state: 草案
-updated: 2026-12-09
-sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule/index.tsx, src/subpages/management/manage-role/index.tsx, src/subpages/management/addressbook/index.tsx, src/subpages/management/safty-list/index.tsx, src/subpages/management/manageapp/index.tsx, src/subpages/management/usenode/index.tsx, src/pages/subpackage/roles/roles-list/index.tsx, src/constants/typeList.ts, docs/design/_legacy/40-enterprise/ent-prototype.md, docs/design/_mockups/01-enterprise/index.html]
+updated: 2026-12-10
+sources: [miniprogram/subpages/management/index.js, miniprogram/subpages/management/index.wxml, miniprogram/subpages/management/menu.js, miniprogram/subpages/management/manage-rule/**, miniprogram/subpages/management/manage-role/**, miniprogram/subpages/management/role-staff/**, miniprogram/subpages/management/addressbook/**, miniprogram/subpages/management/safty-list/**, miniprogram/subpages/management/manageapp/**, miniprogram/subpages/management/usenode/**, miniprogram/services/ent.js, miniprogram/components/menu-group/**, docs/design/_mockups/01-enterprise/index.html, src/subpages/management/index.tsx, src/subpages/management/manage-rule/index.tsx, src/subpages/management/manage-role/index.tsx, src/subpages/management/addressbook/index.tsx, src/subpages/management/safty-list/index.tsx, src/subpages/management/manageapp/index.tsx, src/subpages/management/usenode/index.tsx, src/pages/subpackage/roles/roles-list/index.tsx, docs/design/_legacy/40-enterprise/ent-prototype.md]
 ---
 
 > **一分钟读懂**
-> **① 入口** —— 管理 Tab ›「管理和安全」› 企业管理（仅管理员）。
-> **② 主屏** —— 青色导航栏；写死的「飞冰商务中心 · 企业版：2025.09.01」顶卡 + 六张带标题的卡（组织管理、企业微信接口付费、企业设置、企业安全、专属服务、应用管理）+ 末尾两行。
-> **③ 关键状态** —— 无地址项弹只有标题的 `showModal`；子页几乎都是静态菜单，行没有点击事件。
-> **④ 重构要改的** —— 版本卡、部门、管理员人数改取真实数据；「设置管理员」补上职位写入（单独一组「重构后」图）；无事件行、空地址跳转改为明确提示。见第八节。
-> **⑤ 现状** —— 高保真原型，照源码还原当前界面（重构后样子只在 `ui-ent-06`），示意数据，不是运行截图。原型文件：`docs/design/_mockups/01-enterprise/index.html`。结构见 [企业管理 架构](ent-architecture.md)。
+> **① 入口** —— 管理 Tab ›「管理和安全」› 企业管理（仅管理员；各页 `onLoad` 再用 `guardAdmin` 校验一次）。
+> **② 主屏** —— 主色导航栏；版本卡显示当前企业名、版本与到期日，点进商务中心；`menu-group` 列出组织管理、企业微信接口付费、企业设置、企业安全、专属服务、应用管理与末尾两行。
+> **③ 关键状态** —— 无地址项弹统一提示 `showModal`（标题「提示」+ 说明 +「知道了」）；版本卡加载骨架 / 失败重试；设置管理架构空与失败状态；职位成员空状态。
+> **④ 与原版的差别** —— 版本卡、部门、职位人数改取真实数据；设置管理员并入职位写入（A4）；无事件行、空地址跳转改为统一提示。见第八节。
+> **⑤ 现状** —— 高保真原型，照原生实现 `miniprogram/subpages/management/` 还原，示意数据，不是运行截图。原型文件：`docs/design/_mockups/01-enterprise/index.html`。结构见 [企业管理 架构](ent-architecture.md)。
 
 ## 一 · 入口与位置
 
@@ -22,11 +22,11 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 入口 | 落点 | 条件 |
 |---|---|---|
-| 管理 Tab ›「管理和安全」› 企业管理 | `subpages/management/index` | `position === 'ADMIN'` |
+| 管理 Tab ›「管理和安全」› 企业管理 | `/subpages/management/index` | 宫格按 `position === 'ADMIN'` 过滤；页面内 `guardAdmin` 再校验 |
 
 ## 二 · 主屏 · 企业管理
 
-**一页静态菜单：顶卡写死，六张卡片按组列出企业级设置；有地址的进子页，没地址的弹一句只有标题的提示。**
+**一页菜单：版本卡取真实企业信息；菜单常量 `menu.js` 交给 `menu-group` 渲染，有 `url` 的进子页，有 `modal` 的弹统一提示。**
 
 ![fig:ui-ent-01]
 
@@ -34,28 +34,29 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
-| **导航栏** | 「企业管理」，背景 `#15c2c0`，黑字 | `index.config.ts` |
-| **顶卡** | 图标 +「飞冰商务中心」+ 灰字「企业版：2025.09.01」+ 右箭头，无点击 | 写死 |
-| **组织管理** | 设置管理架构 · 设置管理员 · 成员使用分析 · 通讯录同步 | 常量 `listData.management` |
+| **导航栏** | 「企业管理」，背景 `#13c2c2`，黑字；支持下拉刷新 | `index.json` |
+| **版本卡** | 图标 + 企业名 + 灰字「{版本}：{到期日}」+ 右箭头，整卡点进商务中心 | `getSellerInfo`：`type`（VIP服务商 / 供应商版 / 个人版，缺省企业版）、`metadata.verified_end_time` |
+| **组织管理** | 设置管理架构 · 设置管理员 · 成员使用分析 · 通讯录同步 | 常量 `menu.js` |
 | **企业微信接口付费** | 开通企微互通账户 | 常量 |
 | **企业设置** | 企业信息 · 消息管理 · 开放平台密钥Secret · 企业权益 · 一周小结 | 常量 |
 | **企业安全** | 安全管理 | 常量 |
-| **专属服务** | 我的客服 · 专属服务 · 使用手册（三项没有图标，留出图标位） | 常量 |
+| **专属服务** | 我的客服 · 专属服务 · 使用手册（三项没有图标） | 常量 |
 | **应用管理** | 飞冰应用管理（无图标） | 常量 |
-| **末尾一卡** | 登录web管理后台 · 打开服务商助手 | 常量，点击只绑在文字上 |
+| **末尾一组** | 登录web管理后台 · 打开服务商助手 | 常量 |
 
-每行都是 图标 + 标题 + 右箭头（`infoPage` 参数默认有值，箭头恒显示），行尾不标去向。
+每行 图标 + 标题 + 右箭头，整行可点，行尾不标去向。
 
 {cols: 34% auto}
 
 | 操作 | 结果 |
 |---|---|
-| 设置管理架构 / 设置管理员 / 通讯录同步 / 安全管理 / 使用手册 / 飞冰应用管理 | `navigateTo` 对应子页 |
-| 成员使用分析、我的客服、专属服务、点「打开服务商助手」文字 | `showModal` 只有标题「此功能正在开发中，尽请期待」· 知道了 |
-| 开通企微互通账户 | 同上，标题「请前往PC端开通互通账户」 |
-| 企业设置五项 | 同上，标题「请前往企业微信管理后台进行配置」 |
-| 点「登录web管理后台」文字 | 同上，标题「请前往PC端进入后台」 |
-| 点顶卡、点末尾两行的图标或箭头 | 无反应 |
+| 点版本卡 | `/pages/subpackage/business-center/index` |
+| 设置管理架构 / 设置管理员 / 通讯录同步 / 安全管理 / 使用手册 / 飞冰应用管理 | `go` 进对应子页 |
+| 成员使用分析、我的客服、专属服务、打开服务商助手 | 提示「此功能正在开发中，敬请期待」 |
+| 开通企微互通账户 | 提示「请前往PC端开通互通账户」 |
+| 企业设置五项 | 提示「请前往企业微信管理后台进行配置」 |
+| 登录web管理后台 | 提示「请前往PC端进入后台」 |
+| 下拉刷新 | 强制重取企业信息 |
 
 ## 三 · 关键状态
 
@@ -63,9 +64,10 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 状态 | 表现 |
 |---|---|
-| 加载 | 页面全是常量，不发请求，立即显示 |
-| 无地址项 | `showModal({title, confirmText:'知道了', showCancel:false})`，没有 content，见上表 |
-| 无权限 | 非管理员在管理 Tab 看不到入口；页面自身不校验职位 |
+| 加载 | 菜单是常量立即显示；版本卡企业名与日期两条骨架 |
+| 企业信息失败 | 版本卡「企业信息加载失败」+ 主色「重试」 |
+| 无地址项 | `wx.showModal({title:'提示', content, showCancel:false, confirmText:'知道了'})` |
+| 无权限 | 非管理员看不到入口；直达时 `guardAdmin` 弹「仅管理员可使用该功能」，确定后返回（无上一页则回 Tab 壳） |
 
 ## 四 · 设置管理架构 · `subpages/management/manage-rule/index`
 
@@ -75,13 +77,14 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 项 | 说明 |
 |---|---|
-| 导航栏 | 白底「设置管理架构」（全局默认样式） |
-| 部门行 | 写死四行：渠道部、技术部、运营部、运营部；图标 + 名称 + 右箭头，行无点击 |
-| 底部三按钮 | 「添加成员」「添加子部门」「更多管理」，`level == 1` 时显示，均无事件 |
-| 请求 | 进页请求 `departments/page`（参数拼成 `sataus`），结果只 `console.log` |
-| 下拉刷新 | 回调要有 `pid` 才请求，进页无 `pid`，因此既不请求也不 `stopPullDownRefresh`，刷新指示停在顶部 |
+| 导航栏 | 白底「设置管理架构」（全局默认样式），支持下拉刷新 |
+| 部门行 | 企业微信同步的部门（`departments/page`，`metadataKey=wx_dept_parentid`，一级 `pid=1`）；计划分组图标 + `ww-open-data` 部门名 + 右箭头，整行点击同页下钻 |
+| 面包屑 | 下钻后顶部横滑「全部 / 当前部门」，点上级回退 |
+| 本部门成员 | 下钻后先列「本部门成员 N 人」（`staffs?departmentId=`，20 条 / 页，触底续拉），再列「下级部门」；都没有时「该部门下没有子部门和成员」 |
+| 底部三按钮 | 「添加成员」「添加子部门」「更多管理」，点按提示「组织架构从企业微信同步，{按钮}请前往企业微信管理后台操作」 |
+| 状态 | 加载四行骨架；失败 `empty type=error` 可重试；一级无部门「暂无部门 · 请先在企业微信管理后台同步通讯录」；下拉刷新每次都停止 |
 
-页面里还留着从任务 / 计划分组页拷来的「绑定成员」「关联任务 / 计划」列表、编辑分组弹窗与「编辑当前分组 / 移除任务 / 删除该分组」动作面板，本入口不带 `type` / `pid`，这些都不会出现。
+入口可带 `?pid=&id=` 直接落到某部门。
 
 ## 五 · 设置管理员 · `subpages/management/manage-role/index`
 
@@ -91,26 +94,27 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 项 | 说明 |
 |---|---|
-| 导航栏 | 「设置管理员」，`#15c2c0` 黑字 |
-| 第一张卡 | 虚线「+」方块；下方「配置超级管理员」+ 灰字「0人 ›」（人数写死 0）；无点击 |
-| 第二张卡 | 「更多管理权限设置 ›」，无点击 |
-| 请求 | 进页（`useDidShow`）请求任务数、计划数、今日 / 本月新增、已完成任务、任务与计划动态、`contents`，都不展示 |
+| 导航栏 | 「设置管理员」，`#13c2c2` 黑字，支持下拉刷新 |
+| 职位卡 | 管理员 / 区域经理 / 店长各一张：上排前 9 位成员头像 + `ww-open-data` 姓名 + 虚线「+」；下排「配置{职位}  N人 ›」；人数失败显示「—」 |
+| 点卡 | `navigateTo` `/subpages/management/role-staff/index?position=ADMIN｜AREA_MANAGER｜MANAGER`，成员页 `eventChannel` 回传 `changed` 后重拉 |
+| 更多管理权限设置 | 进 `/pages/subpackage/safety-center/role-list/index`（安全中心 › 角色列表） |
+| 页尾说明 | 「未设置职位的员工默认为店员，只看到首页、客户、数据和自己的任务。」 |
+| 请求 | `staffs?position=&status=ON` 每职位一次，不再发原页的任务 / 计划 / footprints 请求 |
 
-新版没有任何写职位的界面。按 [A4](../../../99-appendix/decisions.md) 建议默认，把老版 `roles-list` 的能力并入设置管理员，重构后样子单独画在下图。
+职位成员页 `role-staff` 是 A4 新增页（迁自老版 `roles-list`），见下图。
 
 ![fig:ui-ent-06]
 
 {cols: 30% auto}
 
-| 项（重构后） | 说明 |
+| 项 | 说明 |
 |---|---|
-| 三种职位 | 管理员 / 区域经理（原称「督导」）/ 店长，各带一句可见范围说明与人数；点进 `role-staff?position=ADMIN｜AREA_MANAGER｜MANAGER` |
-| 更多管理权限设置 | 进入安全中心 › 角色列表 |
-| 职位成员列表 | 企业微信头像与姓名（`ww-open-data`）、所在部门；当前用户带「我」；每页 20，触底续拉 |
-| 添加 | 底部按钮 → 公共员工选择页多选 → `PUT staffs/wx {userid[], position}` → 刷新并 toast「操作成功」 |
-| 移除 | 左滑「移除」→ 确认弹窗 → `PUT staffs/{id}` 职位改为 `WAITER`（店员）→ 刷新 |
-| 保护 | 不能移除自己；管理员只剩一人时不可移除，提示「至少保留一名管理员」 |
-| 空状态 | 「还没有{职位}」+ 添加按钮 |
+| 导航栏 | 标题为职位名（管理员 / 区域经理 / 店长），`#13c2c2` 黑字 |
+| 列表 | 顶部说明「左滑可移除，移除后职位改为店员」；职位图标 + `ww-open-data` 姓名，当前用户带「我」；每页 20，触底续拉，到底「共 N 人」 |
+| 添加 | 底栏 `bottom-bar`「添加{职位}」→ 企业微信通讯录多选 `wx.qy.selectEnterpriseContact` → `PUT staffs/wx {userid[], position}` → toast「操作成功」并刷新；选中自己时剔除并提示「不能修改自己的职位」；企业微信外提示「请在企业微信中使用」 |
+| 移除 | `swipe-action` 左滑「移除」→ 确认「移除{职位}？」（管理员另说明看不到管理和安全等入口）→ `PUT staffs/{id}` 职位改 `WAITER` 店员 → toast「已移除」 |
+| 保护 | 不能移除自己（「不能移除自己」）；管理员只剩一人时提示「至少保留一名管理员」 |
+| 空状态 | 「还没有{职位}」+「添加{职位}」 |
 
 ## 六 · 通讯录同步与安全管理
 
@@ -120,8 +124,8 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 页面 | 说明 |
 |---|---|
-| 通讯录同步 `addressbook` | 导航标题「通信录」（`#15c2c0`）；顶卡虚线「+」方块 +「通讯录同步」，下方文字是拷来的「配置超级管理员」；两张卡：同步方式、权限；接收事件服务器URL、企业可信IP。行都无点击。进页同样请求任务计数与动态，不展示 |
-| 安全管理 `safty-list` | 导航标题「安全管理」（`#15c2c0`）；七组：账号（成员加入、登录管理）· 通讯（外部沟通管理）· 信息防泄露（文件防泄露、通信录信息防泄露、水印设置、截屏/录屏管理、分享到外部管理）· 设备与网络（设备管理、IP访问限制）· 预警 · 自主加密 · 数据资产。行都无点击（「成员加入」「登录管理」带 `url` 但没绑定）。进页与下拉刷新时 `showLoading('加载中')` 请求标签分组与标签，结果不展示 |
+| 通讯录同步 `addressbook` | 导航标题「通讯录同步」（`#13c2c2`）；顶卡虚线「+」方块 +「通讯录同步」，下行「员工与部门从企业微信自动同步」；两组通栏行：同步方式、权限；接收事件服务器URL、企业可信IP。顶卡与任一行点按提示「请前往企业微信管理后台进行配置」。不发请求 |
+| 安全管理 `safty-list` | 导航标题「安全管理」（`#13c2c2`）；七组分组标题 + 白卡行（无图标）：账号（成员加入、登录管理）· 通讯（外部沟通管理）· 信息防泄露（文件防泄露、通讯录信息防泄露、水印设置、截屏/录屏管理、分享到外部管理）· 设备与网络（设备管理、IP访问限制）· 预警（文件敏感行为预警）· 自主加密（企业自主加密）· 数据资产（数据资产交换）。任一项提示「请前往企业微信管理后台进行配置」。不发请求 |
 
 ## 七 · 飞冰应用管理与使用手册
 
@@ -131,8 +135,8 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 页面 | 说明 |
 |---|---|
-| 飞冰应用管理 `manageapp` | 导航标题仍是「安全管理」；一张卡：飞冰互联、飞冰星图、飞冰接龙、飞冰小店（图标 + 名称 + 箭头）；点击弹只有标题的「请前往企业微信管理后台配置小程序」· 知道了。进页同样 `showLoading('加载中')` 请求标签 |
-| 使用手册 `usenode` | 导航标题「使用手册」（`#15c2c0`）；三张卡：飞冰帮助中心 / 飞冰常见问题、企业微信常见问题讲解 / 企业微信常见问题、飞冰SCRM常见问题讲解 / 常见问题在线解答，均为默认二维码图标；点击 `navigateTo` 空地址，静默失败 |
+| 飞冰应用管理 `manageapp` | 导航标题「飞冰应用管理」（`#13c2c2`）；`menu-group` 一组四行：飞冰互联、飞冰星图、飞冰接龙、飞冰小店（图标 + 名称 + 箭头）；点击提示「请前往企业微信管理后台配置小程序」。不发请求 |
+| 使用手册 `usenode` | 导航标题「使用手册」（`#13c2c2`）；`menu-group variant=cards` 三张卡：飞冰帮助中心 / 飞冰常见问题、企业微信常见问题讲解 / 企业微信常见问题、飞冰SCRM常见问题讲解 / 常见问题在线解答，均为二维码图标；点击提示「此功能正在开发中，敬请期待」（A23） |
 
 ## 八 · 重构调整
 
@@ -140,25 +144,29 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | 原行为 | 重构后行为 |
 |---|---|
-| 版本卡写死「飞冰商务中心 · 企业版：2025.09.01」，无事件 | 取当前企业名、版本与到期日，点进商务中心 |
-| 每行只有右箭头，看不出点了是进子页还是弹提示 | 行尾灰字标去向：「企业微信后台」「PC 端」「开发中」 |
+| 版本卡写死「飞冰商务中心 · 企业版：2025.09.01」，无事件 | 取当前企业名、版本（按 `type`）与到期日（秒级时间戳按秒换算），点进商务中心；加载骨架、失败可重试 |
+| 每行只有右箭头，看不出点了是进子页还是弹提示 | 保持同老版，行尾不加去向标注（只统一提示文案） |
 | 提示弹窗只有标题，文案「尽请期待」 | 统一 `wx.showModal({title:'提示', content, showCancel:false, confirmText:'知道了'})`，改为「敬请期待」 |
 | 末尾两行只有文字可点，图标与箭头点了无反应 | 整行可点 |
-| 设置管理架构写死四个部门（含两个「运营部」），`departments/page` 结果只打印；三个底部按钮无事件 | 用接口返回的部门逐级渲染（一级 `pid=1`，同页 `?pid=&level=` 下钻，面包屑回上级，下钻后列出本部门成员）；去掉无事件按钮，改为顶部说明「组织架构从企业微信同步，增删部门与成员请在企业微信管理后台操作」；加载骨架，空状态「暂无部门 · 请先在企业微信管理后台同步通讯录」 |
-| 设置管理员是静态「配置超级管理员 0人」，新版没有写职位的入口 | 三种职位 + 成员页，添加 / 移除即写 `staffs`（A4，见 `ui-ent-06`） |
+| 页面自身不校验职位 | 各页 `onLoad` 调 `guardAdmin`，非管理员提示「仅管理员可使用该功能」后返回 |
+| 主屏无下拉刷新 | 下拉强制重取企业信息 |
+| 设置管理架构写死四个部门（含两个「运营部」），`departments/page`（参数拼成 `sataus`）结果只打印；三个底部按钮无事件 | 用接口返回的部门逐级渲染（一级 `pid=1`，同页下钻，面包屑回上级，下钻后列出本部门成员）；三个底部按钮保留，点按说明「组织架构从企业微信同步…请前往企业微信管理后台操作」；加载骨架，空状态「暂无部门 · 请先在企业微信管理后台同步通讯录」 |
+| 设置管理架构页留有从任务 / 计划分组页拷来的「绑定成员」「关联任务 / 计划」、编辑分组弹窗与动作面板（本入口不会出现） | 删除 |
+| 设置管理员是静态「配置超级管理员 0人」，新版没有写职位的入口 | 三种职位卡（前 9 位成员 + 真实人数）+ 职位成员页，添加 / 移除即写 `staffs`（A4，见 `ui-ent-06`） |
+| 老版 `roles-list` 添加成员 | 职位成员页用企业微信通讯录多选（`selectEnterpriseContact`），不能改自己的职位 |
 | 删除管理员时不校验（老版 `roles-list`），能把自己或最后一名管理员移除 | 不能移除自己，至少保留一名管理员 |
-| 「更多管理权限设置」无事件 | 进入安全中心 › 角色列表 |
-| 通讯录同步导航标题「通信录」，顶卡文字是拷来的「配置超级管理员」；行无事件 | 标题「通讯录同步」，顶卡说明「员工与部门从企业微信自动同步」；四项点击提示「请前往企业微信管理后台进行配置」 |
+| 「更多管理权限设置」无事件 | 进入安全中心 › 角色列表 `role-list` |
+| 通讯录同步导航标题「通信录」，顶卡文字是拷来的「配置超级管理员」；行无事件 | 标题「通讯录同步」，顶卡说明「员工与部门从企业微信自动同步」；顶卡与四项点击提示「请前往企业微信管理后台进行配置」 |
 | 安全管理行无事件（「成员加入 / 登录管理」带地址却未绑定）；文案「通信录信息防泄露」 | 任一项提示「请前往企业微信管理后台进行配置」；改为「通讯录信息防泄露」 |
 | 使用手册 `navigateTo url:''` 静默失败 | 地址确定前弹「此功能正在开发中，敬请期待」（A23） |
-| 飞冰应用管理导航标题是「安全管理」 | 改为「飞冰应用管理」，每个应用加一句说明 |
+| 飞冰应用管理导航标题是「安全管理」 | 改为「飞冰应用管理」；应用行不加说明，同老版 |
 | 设置管理员 / 通讯录 / 安全管理 / 应用管理进页发任务计数、footprints、标签等不展示的请求，并弹「加载中」 | 不发 |
 | 设置管理架构下拉刷新无 `pid` 时不停止 | 每次都 `stopPullDownRefresh` |
-| 子页导航栏 `#15c2c0`，与主色 `#13c2c2` 不一致，部分页白底 | 统一一种导航栏样式（[[待确认: 子页导航栏颜色。建议默认：全部白底黑字]]） |
+| 子页导航栏 `#15c2c0`，与主色 `#13c2c2` 不一致，部分页白底 | 主屏与其余子页统一 `#13c2c2` 黑字；设置管理架构仍为全局默认白底（见末节待确认） |
 
 ## 九 · 与实际运行的差距
 
-尚未与企业微信中实际运行逐屏核对；本组图按源码还原，图标为 CDN 图片，图中用套件图标近似。重构新增的数据（部门、人数、职位写入）需联调时用测试企业核对 `departments/page` 与 `staffs` 的返回字段。
+尚未与企业微信中实际运行逐屏核对；本组图按原生源码还原，图标为 CDN 图片，图中用套件图标近似。部门、职位人数与职位写入需联调时用测试企业核对 `departments/page` 与 `staffs` 的返回字段。
 
 ## 十 · 待确认与规划
 
@@ -166,8 +174,9 @@ sources: [src/subpages/management/index.tsx, src/subpages/management/manage-rule
 
 | # | 事项 |
 |---|---|
-| A4 | [[待确认: 新版是否提供「设置员工职位」。建议默认：提供，并入「设置管理员」（本页第五节）]] |
-| A22 | [[待确认: 设置管理架构改为读取企业微信同步的部门（只读、可下钻）。建议默认：只读浏览，增删在企业微信后台]] |
-| C13 | [[待确认: 移除管理员的保护规则（不能移除自己、至少保留一名）。建议默认：两条都加]] |
-| A23 | [[待确认: 使用手册三项的内容地址（web-view 外链需配业务域名）。建议默认：地址确定前弹「开发中」]] |
+| A4 | [[待确认: 新版是否提供「设置员工职位」。当前做法：提供，并入「设置管理员」+ 职位成员页（本页第五节）]] |
+| A22 | [[待确认: 设置管理架构改为读取企业微信同步的部门（只读、可下钻）。当前做法：只读浏览，增删在企业微信后台]] |
+| C13 | [[待确认: 移除管理员的保护规则（不能移除自己、至少保留一名）。当前做法：两条都加]] |
+| A23 | [[待确认: 使用手册三项的内容地址（web-view 外链需配业务域名）。当前做法：地址确定前弹「开发中」]] |
+| — | [[待确认: 子页导航栏颜色。当前主屏与多数子页为主色 `#13c2c2` 黑字，设置管理架构为白底；建议统一一种]] |
 | — | [[规划: 自定义职位（`staffPosition` / `appletCustom`）在新版管理菜单不生效（C2），设置管理员只管三种内置职位]] |

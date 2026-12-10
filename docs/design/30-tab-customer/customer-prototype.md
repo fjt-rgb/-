@@ -1,33 +1,34 @@
 ---
 title: 客户 Tab 原型
-subtitle: 客户 Tab · 两套客户画像 · 客户详情 · 跟进团队 · 添加跟进 · 跟进记录 / 活动列表 · 商户详情 · 9 组 34 屏高保真原型（照源码还原当前界面）
+subtitle: 客户 Tab · 客户画像 · 客户详情 · 跟进团队 · 添加跟进 · 客户记录 · 商户详情 · 9 组 34 屏高保真原型（照新版原生源码还原）
 audience: internal
 state: 草案
-updated: 2026-12-09
-sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/customer/customer-list/components/user-list/index.tsx, taro-base/pages/customer/customer-list/components/seller-list/index.tsx, taro-base/pages/customer/user-detail/index.tsx, taro-base/pages/customer/user-detail/components/manage-list/index.tsx, src/subpages/customer/user-detail-new/index.tsx, src/subpages/customer/user-detail-new/manage-list/index.tsx, src/subpages/customer/customer-field/index.tsx, src/subpages/customer/follower-list/index.tsx, src/subpages/customer/customer-followup/index.tsx, src/subpages/customer/user-detail-event-list/index.tsx, src/subpages/customer/user-detail-activity-list/index.tsx, taro-base/pages/customer/seller-detail/index.tsx, docs/design/_legacy/30-customer/cus-prototype.md, taro-base/pages/data/components/page-corp/index.tsx, taro-base/components/InfoPage/index.tsx, docs/design/_mockups/30-tab-customer/index.html]
+updated: 2026-12-10
+sources: [miniprogram/components/tab-customer/index.js, miniprogram/components/tab-customer/seller-list/index.js, miniprogram/subpages/customer/components/customer-list/index.js, miniprogram/subpages/customer/components/customer-card/index.wxml, miniprogram/subpages/customer/components/date-range/index.wxml, miniprogram/subpages/customer/components/service-chat/index.js, miniprogram/subpages/customer/user-detail/index.js, miniprogram/subpages/customer/user-detail/index.wxml, miniprogram/subpages/customer/customer-field/index.js, miniprogram/subpages/customer/follower-list/index.js, miniprogram/subpages/customer/customer-followup/index.js, miniprogram/subpages/customer/record-list/index.js, miniprogram/subpages/customer/seller-detail/index.js, miniprogram/components/info-shell/index.wxml, miniprogram/services/customer.js, docs/design/_mockups/30-tab-customer/index.html, taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/customer/user-detail/index.tsx, src/subpages/customer/user-detail-new/index.tsx, src/subpages/customer/user-detail-event-list/index.tsx, src/subpages/customer/user-detail-activity-list/index.tsx, taro-base/pages/customer/seller-detail/index.tsx, docs/design/_legacy/30-customer/cus-prototype.md]
 ---
 
 > **一分钟读懂**
-> **① 入口** —— 底栏「客户」；管理员（且本企业不是普通商户）顶部有服务商 / 普通商户 / 企微好友三段，默认服务商；其他职位只有企微好友。点好友进旧画像，点商户进商户详情。
-> **② 主屏** —— 好友段：搜索 → 联系人总览（三格恒为 0）→ 近30日 / 近90日 / 自定义 → 联系人清单（排序、筛选、多选、僵尸粉）→ 好友行（头像、姓名、@微信 / @企业、添加渠道）。
-> **③ 关键状态** —— 加载中、暂无数据、多选「敬请期待」、僵尸粉、区间日历、排序面板、标签筛选；画像的切换客服、客户动态浮层、客户码、服务群弹窗；商户详情四个页签。
-> **④ 现状问题** —— 两套画像并存（Tab 进旧画像、管理 › 客户进新画像）；旧画像跳客户详情 / 跟进团队 / 添加跟进的链接全是未注册路由；新画像右上「…」被自己的头盖住，删除客户点不到；占位指标恒 0 或冒名。改法见「九 · 重构调整」。
-> **⑤ 现状** —— 高保真原型照源码还原当前小程序界面，示意数据，不是运行截图。原型文件：`docs/design/_mockups/30-tab-customer/index.html`。结构见 [客户 Tab 架构](customer-architecture.md)。
+> **① 入口** —— 底栏「客户」（`tab-customer` 组件）；管理员（且本企业不是普通商户）顶部有服务商 / 普通商户 / 企微好友三段，默认服务商；其他职位只有企微好友。点好友进客户画像 `user-detail`，点商户进商户详情 `seller-detail`。
+> **② 主屏** —— 好友段：搜索 → 近30日 / 近90日 / 自定义 → 联系人清单（排序、筛选、多选、僵尸粉）→ 好友卡（头像、姓名、@微信 / @企业、添加人、渠道、标签、聊天 / 写跟进）。
+> **③ 关键状态** —— 骨架、按条件的空态、多选「功能开发中」、僵尸粉、自定义时间段浮层、排序菜单、标签选择页；画像的切换客服、客户码、服务群、「···」菜单、客户不存在；商户详情三个页签。
+> **④ 与原版的差别** —— 图画的是当前原生实现：两套画像已合并为一页，占位指标隐藏或如实改名。原版 → 新版的差别见「九 · 重构调整」。
+> **⑤ 现状** —— 高保真原型照 `miniprogram/` 源码还原，示意数据，不是运行截图。原型文件：`docs/design/_mockups/30-tab-customer/index.html`。结构见 [客户 Tab 架构](customer-architecture.md)。
 
 ## 一 · 入口与位置
 
-**客户 Tab 是宿主页 `pages/page-tabBar` 里渲染的组件（`pages/customer/customer-list` → `taro-base/pages/customer/customer-list`），不是独立路由；宿主页是自定义导航，客户 Tab 自己画白色的顶部分段。**
+**客户 Tab 是宿主页 `pages/page-tabBar/index` 里渲染的组件 `tab-customer`，不是独立路由；宿主页是自定义导航，客户 Tab 自己画白色的顶部分段。**
 
 {cols: 28% 36% auto}
 
 | 入口 | 落点 | 条件 |
 |---|---|---|
 | 底栏「客户」 | 客户 Tab | 企业微信内，全员 |
-| 客户 Tab › 好友行 | 旧画像 `subpages/customer/user-detail/index?id=`（re-export `taro-base/pages/customer/user-detail`） | — |
-| 客户 Tab › 商户卡 | 商户详情 `subpages/customer/seller-detail/index?id=&role=FACILITATOR` | 仅管理员能看到商户段 |
-| 管理 › 客户 › 客户列表 | 新画像 `subpages/customer/user-detail-new/index` | 见 [管理 › 客户](../50-tab-manage/4-online/13-customer/cnet-prototype.md) |
-| 门店号详情、任务数据、客诉等 | 旧画像（`id` / `eid` / `uid`，可带 `quick=true`） | 其它节点 |
-| 企业微信聊天侧边栏 | 旧画像 `?side=1` | 当前在群聊中时 `redirectTo` 群详情 |
+| 客户 Tab › 好友卡 | 客户画像 `subpages/customer/user-detail/index?id=&externalUserId=&unionId=&userId=` | — |
+| 客户 Tab › 商户卡 | 商户详情 `subpages/customer/seller-detail/index?id=&role=FACILITATOR｜DEFAULT` | 仅管理员能看到商户段 |
+| 管理 › 客户 › 客户列表 | 同一客户画像 `user-detail/index` | 见 [管理 › 客户](../50-tab-manage/4-online/13-customer/cnet-prototype.md) |
+| 门店号详情、任务数据、客诉等 | 客户画像（`id` / `eid` / `uid` / `externalUserId` / `unionId`，可带 `quick=true`） | 其它节点 |
+| 客户码 | 客户画像 `?scene=<id>` | 扫码 |
+| 企业微信聊天侧边栏 | 客户画像 `?side=1` | 当前在群聊中时 `redirectTo` 群详情 `groupchat-detail` |
 
 ## 二 · 主屏 · 客户 Tab
 
@@ -37,30 +38,30 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 区域 | 放什么（照源码） | 数据 |
 |---|---|---|
-| **顶部分段** | 白底阴影，AtTabs 左对齐：服务商 / 普通商户 / 企微好友，13px 粗体，选中 #333 + 青色短下划线；本企业 `type=DEFAULT` 或非管理员时只剩「企微好友」；右侧是微信胶囊 | `getSellerInfo`、职位 |
-| **商户段 · 搜索** | 灰底 Filter，白色搜索框「请输入名称」（回车按 `nameLike` 查），右侧排序图标 | — |
-| **商户卡** | 通栏白卡：logo、名称 + 圆角行业标签（服务商橙 `#eda150`、普通商户青）；灰字第二行名称 / 描述；服务商：伙伴数、客户数、添加时间；普通商户：昨日新增、7日新增、现有门店、客户总数、添加时间 | `sellers?wxMiniAppFbContactInstalled=true&append=wx_cp_statistics&facilitatorId=本企业` |
-| **好友段 · 搜索** | 同一 Filter，没有排序图标（按 `realNameLike` 查） | — |
-| **联系人总览** | 青色渐变标题；好友 / 流失好友 / 客户群三格，数值与「今日 +」**恒为 0**（`baseStatis` 从未赋值） | — |
-| **时间段** | AtSegmentedControl 胶囊「近30日 / 近90日」（默认近30日）+ 描边胶囊「自定义 ⌄」，选定区间后变实心并显示「12.01-12.07」 | `createdTimeGte/Lte` |
-| **联系人清单** | 「联系人清单(总数)」；操作行：排序、筛选、多选、僵尸粉（各带小图标） | `members?pageSize=20` |
-| **好友行** | 头像（无头像时蓝灰底人形）、姓名、`@微信`（绿）/ `@企业名`（橙，`type=2`）、灰底添加渠道（`ADD_WAY` 枚举，无则「未知来源」）；行与行之间细线 | `wxCpCustomer`、`wxCpCustomerFollower.addWay` |
-| **底栏** | 宿主页自绘：首页 / 互联（仅管理员）/ 客户 / 数据 / 管理，12px 文字，选中青色 | — |
+| **顶部分段** | 白底，高度与胶囊对齐，左对齐：服务商 / 普通商户 / 企微好友，选中黑字 + 青色短下划线；本企业 `type=DEFAULT` 或非管理员时只剩「企微好友」；状态栏黑字 | `getSellerInfo`、`getStaffPosition` |
+| **商户段 · 搜索** | `seller-list`：灰底条，`search-bar`「请输入名称」（按 `nameLike` 查），右侧排序图标 | — |
+| **商户卡** | 白卡：logo、名称 + 行业胶囊（服务商橙、普通商户青）；灰字第二行名称 / 描述；服务商：伙伴数、客户数、添加时间；普通商户：昨日新增、7日新增、现有门店、客户总数、添加时间 | `sellers?wxMiniAppFbContactInstalled=true&append=wx_cp_statistics&facilitatorId=本企业` |
+| **好友段 · 搜索** | `customer-list scope=tab`：`search-bar`「请输入名称」，无排序图标（按 `realNameLike` 查） | — |
+| **时间段** | 胶囊分段「近30日 / 近90日」（默认近30日）+ 描边胶囊「自定义 ⌄」，选定区间后变实心并显示「12.01-12.07」 | `createdTimeGte/Lte` |
+| **联系人清单** | 「联系人清单(总数)」；操作行：排序、筛选（选了标签显示数量）、多选、僵尸粉（各带小图标） | `members?pageSize=20` |
+| **好友卡** | `customer-card`：头像（无头像为默认人形）、姓名、`@微信` / `@企业名`；「由我添加」或某员工「添加」+ 添加渠道（无则「未知来源」）；标签；「添加于 日期」+「聊天 / 写跟进」 | `wxCpCustomer`、`wxCpCustomerFollower` |
+| **底栏** | Tab 壳 `tab-bar`：首页 / 互联（仅管理员）/ 客户 / 数据 / 管理 | — |
 
 {cols: 30% auto}
 
 | 操作 | 结果 |
 |---|---|
-| 切换分段 | 切换服务商 / 普通商户 / 企微好友列表 |
-| 点好友行 | 旧画像 `?id=`；多选态下切换勾选 |
-| 点商户卡 | 商户详情，两段都传 `role=FACILITATOR` |
-| 商户段排序图标 | 动作面板：服务商「按添加时间 / 客户数 / 伙伴数排序」，普通商户「按添加时间 / 门店数 / 客户总数 / 昨日新增 / 7日新增排序」 |
-| 好友「排序」 | 动作面板：添加时间 / 修改时间，当前项带 ↑ / ↓，同项再点切升降 |
-| 好友「筛选」 | TagSelector 浮层，保存后按 `tagIds` 重查 |
+| 切换分段 | 切换服务商 / 普通商户 / 企微好友列表并回到顶部 |
+| 点好友卡 | 客户画像；多选态下切换勾选 |
+| 好友卡「聊天 / 写跟进」 | 打开企业微信会话 / 添加跟进 `customer-followup?type=0` |
+| 点商户卡 | 商户详情，按商户实际 `type` 传 `role` |
+| 商户段排序图标 | 原生操作菜单：服务商「按添加时间 / 客户数 / 伙伴数排序」，普通商户「按添加时间 / 门店数 / 客户总数 / 昨日新增 / 7日新增排序」；当前项带 ↑ / ↓，同项再点切升降 |
+| 好友「排序」 | 原生操作菜单：添加时间 / 修改时间，当前项带 ↑ / ↓，同项再点切升降 |
+| 好友「筛选」 | 标签选择页 `compon/tag-picker?mode=flat&categoryCode=CUSTOMER_TAG`，回传后按 `tagIds` 重查 |
 | 好友「多选」 | 进入多选态，见下节 |
-| 「僵尸粉」 | 切换 `lost=1`（并强制只查自己名下），同时把排序改成修改时间 |
+| 「僵尸粉」 | 切换 `lost=1`（并只查自己名下），同时把排序改成修改时间 |
 | 非管理员 | 列表请求带 `staffWxUserid=自己`，只看自己添加的好友 |
-| 下拉 / 触底 | 刷新 / 下一页（20 条） |
+| 下拉 / 触底 | 壳转调当前列表刷新 / 下一页（20 条） |
 
 ## 三 · 关键状态
 
@@ -70,13 +71,13 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 状态 | 表现（照源码） |
 |---|---|
-| 加载 | 每次请求 `showLoading`「加载中」，无骨架 |
-| 空 | 清单区居中 taro-base Empty：插图 +「暂无数据」（不区分原因） |
-| 多选 | 清单上方「已选择(n)」「取消选择」（青色），行尾圆形勾选；底部固定栏「删除」（描边）「转让」（实心）盖住底栏，点了都只 toast「敬请期待」 |
-| 僵尸粉 | 文字与图标变青色；无数据同样「暂无数据」 |
-| 自定义时间段 | AtFloatLayout：右上「确定」+ AtCalendar 区间选择；未选完 toast「请选择时间范围」，不足 1 天 toast「请至少选择1天」 |
-| 分页 | `total <= 已加载数` 时停止，没有「没有更多了」提示 |
-| 失败 | 无处理（loading 不关、无提示） |
+| 加载 | 首屏骨架；分段就绪前四行骨架 |
+| 空 | 按条件给文案：「近 30 日没有新增好友」「近 30 日没有流失的好友」「…没有带所选标签的好友」「没有找到「关键词」相关的客户」；商户段「还没有服务商 / 还没有普通商户」 |
+| 多选 | 清单上方「全选 / 已选择(n) / 取消选择」，卡片右侧圆形勾选；底部「删除」（描边）「转让」（实心）浮在 Tab 底栏之上，点了都 toast「功能开发中」（A14） |
+| 僵尸粉 | 文字与图标变青色；无数据「近 30 日没有流失的好友」 |
+| 自定义时间段 | `date-range` 浮层：开始日期 / 结束日期两行原生日期选择（不晚于今天）+「确定」 |
+| 分页 | 底部「加载中… / 上拉加载更多 / 没有更多了」 |
+| 失败 | toast「加载失败，下拉重试」并保留已有数据；无数据时「加载失败 · 重试」 |
 
 ![fig:ui-customer-08]
 
@@ -84,13 +85,13 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 弹层 | 表现 |
 |---|---|
-| 好友排序 | AtActionSheet：添加时间 / 修改时间 + 取消，14px 居中 |
-| 标签筛选 | TagSelector：顶部搜索「请输入名称」；按标签分类（分类名灰字）列出 AtTag，选中实心青色；底部取消 / 保存 |
-| 商户排序 | Filter 内置 AtActionSheet，文案带「按…排序」，当前项带箭头 |
+| 好友排序 | `wx.showActionSheet`：添加时间 / 修改时间 |
+| 标签筛选 | 标签选择页（标题「客户标签」）：已选区 + 按分类的标签块 +「完成 · n」 |
+| 商户排序 | `wx.showActionSheet`，文案带「按…排序」，当前项带箭头 |
 
 ## 四 · 客户画像（Tab 入口）· 旧画像 `subpages/customer/user-detail/index`
 
-**页面 re-export `taro-base/pages/customer/user-detail`，自定义导航：青色自绘头「客户画像」+ 返回；底部 AtTabBar「客户 / 管理」（taro-ui 默认选中色 #6190E8，蓝色）。src 没有传入跳转地址，客户详情 / 跟进团队 / 添加跟进三处都指向未注册的 `/pages/subpackage/customer/*`。**
+**两套画像已合并为一页（以原新画像为底）：自定义导航，`info-shell theme=brand` 青色头「客户画像」+ 返回；底部图片页签「客户 / 设置」。**
 
 ![fig:ui-customer-03]
 
@@ -98,24 +99,24 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
-| **信息头** | 青色底：头像（右下角微信 / 企微小图标）、名称 ›、「备注名：…」；右侧白色二维码图标 | `members/{id}`、SCRM `/customer/c/info` |
-| **所属客服** | 「所属客服：姓名」+ 青色「切换客服」 | `/customer/c/get_follower_list` |
-| **客户全部客服数 ›** | 大号人数 +「个」；下方「共 N 个群聊」 | 跟进客服、`/customer/c/get_group_chat_list` |
-| **客户标签** | 当前客服打的标签（青底白字），当前客服是自己时标题带 › 可编辑；无标签「该客服未设置标签」 | `/customer/c/get_tag` |
-| **客户动态** | 行为轨迹、扫码记录、成交信息、跟进记录、填表记录、参与活动、拥有卡券七行（同一个二维码小图标） | — |
-| **管理页签** | 跟进计划、跟进记录、编辑信息、前往聊天、服务群聊五张白卡 | — |
+| **信息头** | 青色底：头像（右下角微信 / 企微小图标）、「名称（备注）」›、「加入时间：日期」；右侧二维码图标与「···」 | `members/{id}`（或按 `thirdUnionId` / `externalUserId` / `new_eid` 查） |
+| **所属客服** | 「所属客服：」企微名（是自己时带「我」）+ 青色「切换客服」 | SCRM `/customer/c/get_follower_list` |
+| **客户全部客服数 ›** | 两格：「N 人 / 跟进客服」、「N 元 / 最近30天订单金额」 | 跟进客服、`tc/v1/orders`（本客户 `thirdUnionId`，近 30 天） |
+| **客户标签 ›** | 所选客服打的标签（青底）；无标签「该客服未设置标签」 | SCRM `/customer/c/get_tag` |
+| **设置页签** | 跟进计划、跟进记录、客户信息、前往聊天、服务群聊五行（图标 + 标题 + 箭头） | — |
 
 {cols: 30% auto}
 
 | 操作 | 结果 |
 |---|---|
-| 点名称 / 「客户全部客服数」 | 跳未注册路由，没有反应 |
-| 切换客服 | 底部浮层（圆角）列出跟进客服，当前项打勾；无客服「无相关绑定客服人员」 |
-| 客户标签 › | 标签选择页 `tag-select-list`（标题「客户标签」）→ `/customer/c/edit_tag` → toast 返回信息 |
-| 客户动态任一行 | 全屏浮层：返回 + 标题，内容为对应记录组件（跟进记录 / 行为轨迹为 AtTimeline；无数据「暂无数据」） |
-| 管理 › 跟进计划 / 跟进记录 / 编辑信息 | 跳未注册路由，没有反应（跟进计划传 `type=0`、跟进记录传 `type=1`，与名称相反） |
-| 管理 › 前往聊天 | `openEnterpriseChat`；无 externalUserId toast「无客户externalUserId」 |
-| 管理 › 服务群聊 | 见下节 |
+| 点名称 › / 设置 › 客户信息 | 客户详情 `customer-field?unionId=&externalUserId=` |
+| 客户全部客服数 › | 跟进团队 `follower-list?unionId=&externalUserId=` |
+| 切换客服 | `popup`「切换客服」列出跟进客服（已流失标红、当前项打勾），选中后改显示该客服的标签；无客服 toast「无相关绑定客服人员」 |
+| 客户标签 › | 当前客服是自己：标签选择页（标题「客户标签」）→ 只替换跟进人标签 `member.put` → toast「操作成功」；否则 toast「非好友不可编辑」 |
+| 设置 › 跟进计划 | 添加跟进 `type=1`，回传 `saved` 后刷新跟进记录 |
+| 设置 › 跟进记录 | 客户记录 `record-list?kind=follow` |
+| 设置 › 前往聊天 | `openEnterpriseChat`；无 externalUserId toast「无客户externalUserId」 |
+| 设置 › 服务群聊 | 见下表 |
 | 下拉刷新 | 重拉客户信息 |
 
 ![fig:ui-customer-04]
@@ -124,16 +125,16 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 状态 / 弹层 | 表现 |
 |---|---|
-| 客户码 | 全屏圆角浮层：× +「客户码」；青色卡片「客户码 / 客户名」、二维码（`ercode.feibing.tech` 生成，路径 `pages/subpackage/customer/user-detail/index?id=`，未注册）、「扫客户码·分享客户」；转发到聊天 / 分享到微信（无动作）/ 保存到相册 |
-| 服务群 · 已绑定 | 直接打开群聊；`errCode=-100` 弹「客户已退出群聊或群聊已不存在，是否需要移除群聊绑定？」，确定后 toast「已移除群聊」 |
+| 客户码 | 遮罩白卡：× +「客户码」+ 客户名、二维码（`qr-codes/unlimit`，页面 `subpages/customer/user-detail/index`，`scene=id`；生成中「生成中…」，失败「生成失败」）、「扫客户码 · 分享客户」；「转发到聊天」（`open-type=share`）/「保存到相册」 |
+| 服务群 · 已绑定 | `service-chat` 直接打开群聊；群已不存在弹「客户已退出群聊或群聊已不存在，是否需要移除群聊绑定？」，确定后 toast「已移除群聊」 |
 | 服务群 · 未绑定 | showModal「该客户还没有服务群，是否需要创建？」 |
-| 创建服务群 | AtFloatLayout：群聊名称*（预填「@企业名」，`quick=true` 时「客户回访@企业名」并选第 2 个模板）、预设类型*（有模板时，含「自定义」）；自定义时列出客服 +「增加指定客服」（虚线框）；取消 / 创建。校验 toast「客服人员不能少于两人」「请输入服务群昵称」 |
+| 创建服务群 | `popup`「创建服务群」：群聊名称*（`quick=true` 时进页即打开，「客户回访@企业名」并选第 2 个模板）、预设类型*（有模板时）；自定义时「指定客服（至少两人）」列表 +「+ 增加指定客服」；取消 / 创建。校验 toast「客服人员不能少于两人」「请输入服务群昵称」 |
 | 非好友 | showModal（无取消）「该客户还不是您的好友，不能执行当前操作」 |
-| 加载 | `showLoading`「加载中」 |
+| 加载 | 青色头 + 骨架卡片 |
 
-## 五 · 客户画像（管理入口）· 新画像 `subpages/customer/user-detail-new/index`
+## 五 · 客户画像（管理入口）· 新画像 `subpages/customer/user-detail/index`
 
-**页面自绘青色头「客户画像」（z-index 100），内容包在 InfoPage 里；InfoPage 自己的橙色头和右上「…」被盖住，所以「…」→ 删除客户点不到。底部 AtTabBar「客户 / 设置」（图片图标，选中蓝色）。**
+**管理 › 客户列表也进同一页；客户页签下滑是群聊 / 活动 / 卡券 / 跟进记录 / 客户动态，信息头「···」打开操作菜单。**
 
 ![fig:ui-customer-09]
 
@@ -141,27 +142,24 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
-| **信息头** | 头像、「名称（备注）」›、「加入时间：日期」、二维码图标 | `members/{id}` |
-| **所属客服** | 同旧画像 | — |
-| **客户全部客服数 ›** | 两格：「N 天 / 最近30天活跃」（实际是跟进客服人数）、「N 元 / 最近30天订单金额」 | `get_follower_list`、`tc/v1/orders` |
-| **客户标签 ›** | `wxCpCustomerFollower.tags`；当前客服不是自己时点了 toast「非好友不可编辑」 | — |
-| **群聊列表** | 前 3：「群名（人数）」「加群时间：」；「查看全部群聊 ›」；无「暂无群聊」 | `activities?type=GROUP_CHAT` |
-| **活动列表 / 卡券列表** | 前 3：活动图 + 名称 +「参与时间：」/ 卡券名 +「创建时间：」「卡券状态：有效期内 / 已过期」；查看全部；无「暂无活动」「暂无卡券」 | `participants`、`coupons` |
-| **跟进记录** | 标题右侧「+」；前 3：内容 + 时间；「查看全部跟进记录 ›」；无「暂无跟进记录」 | `/customer/event/c/listV2` |
-| **设置页签** | 跟进计划、跟进记录、客户信息、前往聊天、服务群聊 | — |
+| **群聊列表** | 前 3：「群名（人数）」「加群时间：」；「查看全部群聊 ›」；无「暂无群聊」 | `activities?type=GROUP_CHAT&actorId=` |
+| **活动列表 / 卡券列表** | 前 3：活动图 + 名称 +「参与时间：」/ 卡券名 +「创建时间：」「卡券状态：有效期内 / 已过期」；查看全部；无「暂无活动」「暂无卡券」 | `participants`、`coupons`（按 unionId） |
+| **跟进记录** | 标题右侧「+」；前 3：类型 + 内容、「跟进日期 / 计划跟进日期：」；「查看全部跟进记录 ›」；无「暂无跟进记录」 | SCRM `/customer/event/c/listV2` |
+| **客户动态** | 行为轨迹、扫码记录、成交信息、填表记录四行 | — |
 
 {cols: 30% auto}
 
 | 操作 / 状态 | 结果 |
 |---|---|
-| 名称 › / 设置 › 客户信息 | 客户详情页 |
-| 客户全部客服数 › | 跟进团队页 |
-| 查看全部群聊 / 活动 / 卡券 / 跟进记录 | 群聊列表 `clientele?actorId=&type=GROUP_CHAT` / 活动列表 / 原生卡券列表 / 跟进记录列表 |
+| 点群聊行 / 查看全部群聊 | 群详情 `groupchat-detail?id=` / 群聊列表 `clientele?actorId=` |
+| 查看全部活动 / 卡券 / 跟进记录 | 客户记录 `record-list?kind=activity｜coupon｜follow` |
 | 跟进记录「+」 | 添加跟进 `type=0` |
-| 设置 › 跟进计划 | 添加跟进 `type=0`（应为计划） |
-| 设置 › 跟进记录 | 跟进记录列表 |
-| 设置 › 服务群聊 | 同旧画像的服务群弹窗与浮层 |
-| 二维码 | 浮层标题「用户码」，卡片仍写「客户码」；图片地址是页面路径字符串，图位为空 |
+| 客户动态任一行 | 客户记录 `record-list?kind=track｜scan｜order｜form` |
+| 「···」 | `wx.showActionSheet`：写跟进计划 / 客户信息 / 前往聊天 / 服务群聊 / 客户码 / 删除客户 |
+| 删除客户 | showModal「确认删除此客户？」「删除后相应客户将会永久失效」、红色「确认删除」→ toast「删除成功」，回传 `saved{deleted}` 并返回 |
+| 查不到客户 | 空态「客户不存在或已被删除」+「返回」（无上一页时回客户 Tab） |
+| 加载失败 | 「加载失败 · 重试」 |
+| 右上角转发 | 标题「客户：名称」，路径本页 `?id=` |
 
 ## 六 · 客户详情与跟进团队
 
@@ -173,10 +171,10 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 项 | 说明 |
 |---|---|
-| 标题 | 「客户详情」（配置与 `setNavigationBarTitle` 一致），编辑态改为「编辑 字段名」 |
-| 展示态 | 两组 AtList：头像、名称、性别（`gender==1` 男，否则女）、来源、渠道（无则「暂无渠道」）；企业自定义字段，无值右侧留空 |
-| 填写态 | 竖向 AtTabs 隐藏页头，点字段切到第二页：顶部「取消 / 保存」行 + 单行输入；保存 `add_or_update` 后回展示并重拉 |
-| 加载 / 刷新 | `showLoading`；下拉刷新 |
+| 标题 | 「客户详情」，编辑态改为「编辑 字段名」 |
+| 展示态 | 两组白卡：头像、名称、性别（`gender==1` 男，否则女）、来源（无则「未知来源」）、渠道（无则「暂无渠道」）；「企业自定义字段」，无值「未填写」，带箭头 |
+| 编辑态 | 字段名 + 单行输入（≤100 字）；底部 `bottom-bar`「取消 / 保存」；保存 `add_or_update` → toast「保存成功」，回展示态并重拉 |
+| 加载 / 刷新 | 骨架行；下拉刷新；失败「加载失败 · 重试」 |
 
 ### 跟进团队 · `subpages/customer/follower-list/index?unionId=&externalUserId=`
 
@@ -184,9 +182,9 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 项 | 说明 |
 |---|---|
-| 行 | 头像、姓名、已加好友（青）/ 已流失（红）、灰底添加渠道；第二行添加时间、会话存档「已开启会话存档 / 未开启会话存档」 |
-| 空 | 缺 `unionId` 或无数据「暂无数据」 |
-| 刷新 | 配置开了下拉刷新，但页面没有处理函数 |
+| 行 | 头像、姓名（无名称时企微 open-data）、已加好友（青）/ 已流失（红）、灰底添加渠道；第二行添加时间、「已开启会话存档 / 未开启会话存档」 |
+| 空 | 缺 `unionId` 与 `externalUserId` 或无数据「暂无数据」 |
+| 刷新 | 骨架加载；下拉刷新；失败「加载失败 · 重试」 |
 
 ## 七 · 添加跟进与记录列表
 
@@ -198,24 +196,25 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 项 | 说明 |
 |---|---|
-| 标题 | `type=0`「添加跟进记录」，否则「添加跟进计划」 |
-| 字段 | 「本次跟进内容 / 下次跟进计划」文本框（≤1000 字）；日期行两种 type 都叫「跟进完成日期」；「附件 · 点击上传」与已选图片（缩略图、文件名、删除） |
-| 校验 | toast「内容不能为空」「日期不能为空」 |
-| 图片 | `chooseImage` 后整体替换已选列表（多次上传后选覆盖前选） |
-| 底栏 | BottomBtnGroup：取消（浅灰底青字）/ 保存（`#4ed1d1` 底），保存带按钮 loading；成功后返回，失败 toast「提交失败」 |
+| 标题 | `type=0`「添加跟进记录」，`type=1`「添加跟进计划」 |
+| 字段 | 「本次跟进内容 / 下次跟进计划」*文本框（≤1000 字，右下计数）；日期行 `type=0`「跟进完成日期」（默认今天，不晚于今天）/ `type=1`「计划跟进日期」（不早于今天）；「附件」`image-upload` 最多 9 张 |
+| 校验 | toast「缺少客户信息」「内容不能为空」「日期不能为空」 |
+| 底栏 | `bottom-bar`「取消 / 保存」，保存带 loading；成功 toast「保存成功」、回传 `saved` 后返回；失败 toast「提交失败」 |
 
-### 跟进记录 · `subpages/customer/user-detail-event-list/index`，活动列表 · `user-detail-activity-list/index`
+### 跟进记录 · 活动列表 · `subpages/customer/record-list/index?kind=`
 
 {cols: 26% auto}
 
 | 页 | 说明 |
 |---|---|
-| 跟进记录 | 标题「跟进记录」；卡片：有图片时左侧首图，内容，「跟进完成日期：」后显示的是创建时间；一次请求 500 条；无数据「暂无数据」 |
-| 活动列表 | 标题「活动列表」；卡片：活动图、活动名（名后一块空的橙色角标）、「创建时间：」；一次请求 999 条；无数据时页面空白 |
+| 一页多用 | `kind`：follow 跟进记录 · activity 活动列表 · coupon 卡券列表 · track 行为轨迹 · scan 扫码记录 · form 填表记录 · order 成交信息；标题随 kind |
+| 跟进记录 | 卡片：类型、内容、图片、跟进人、真实跟进日期 |
+| 活动列表 | 卡片：活动图、活动名、参与时间 |
+| 分页与空态 | 20 条一页；空态按 kind：「暂无跟进记录」「暂未参与活动」「暂无卡券」等 |
 
 ## 八 · 商户详情 · `subpages/customer/seller-detail/index?id=`
 
-**re-export `taro-base/pages/customer/seller-detail`，InfoPage 四个底部页签：商家 / 门店 / 数据 / 设置，默认打开「数据」（`pageCurrent=2`）。青色头只有返回，无标题。**
+**`info-shell theme=brand` 青色头「商户详情」+ 返回；底部图片页签：商家 / 门店 / 数据，默认打开「商家」；「设置」页签不做（A21）。仅管理员可进。**
 
 ![fig:ui-customer-07]
 
@@ -223,20 +222,20 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
-| **信息头**（商家 / 数据页签） | logo、「名称(状态)」（服务商优先描述）、名称 / 描述 + 行业、右侧二维码（指向 `subpages/task/task-detail/index`） | `sellers/{id}?append=wx_cp_statistics` |
-| **数据页签** | 数据 Tab 的企业看板组件（基础 / 门店 / 排行 / 运营 / 任务），见 [数据 Tab](../40-tab-data/data-prototype.md) | — |
-| **商家页签** | 商家数据 ›：客户数 / 门店数 / 员工数；商家门店数据 ›：门店总数 / 本月新增 / 活跃门店数 + 日期范围（近7天 / 近30天 / 自定义）+ 数据指标（新增门店 / 门店总数）+ 折线；商家私域数据 ›（恒「暂无数据」）；商家动态 ›：任务执行动态 / 任务提醒动态 +「暂无数据」 | `shops`、`staffs`、`vinci_seller_shop_count_stat` |
-| **门店页签** | 门店列表组件：筛选类型（城市 / 战区 / 自定义）+ 宫格、搜索、门店类型 / 标签、「现有门店N家」、门店卡（门店号 / 一店一群） | — |
-| **设置页签** | 「飞冰星图版本总开关 / 飞冰星图2.0新版本切换总开关」开关，写 `metadata.qyVersion` | — |
+| **信息头**（商家 / 数据页签） | logo、「名称(状态)」（服务商优先简称）、全称 / 简称 + 行业、右侧商户码（指向本页） | `sellers/{id}?append=wx_cp_statistics` |
+| **商家页签** | 「商家数据」：客户数 / 门店数 / 员工数；「商家门店数据」：门店总数 / 本月新增 / 活跃门店数（已发布门店数）+ 日期范围（近7天 / 近30天 / 自定义）+ 数据指标（新增门店 / 门店总数）+ 折线；「商家私域数据」空态「暂无数据」；「商家动态」空态「暂无相关动态信息」 | `corpStatisticsVo`、`shops`、`staffs` 计数、`vinci_seller_shop_count_stat` |
+| **门店页签** | 门店分包 `shop-list` 只读嵌入，限定该商户 | — |
+| **数据页签** | 数据 Tab 的企业看板组件 `data-corp`，见 [数据 Tab](../40-tab-data/data-prototype.md) | — |
 
 {cols: 30% auto}
 
 | 操作 / 状态 | 结果 |
 |---|---|
-| 非管理员进入 | `switchTab('/pages/index/index')`（不是 Tab 页）失败，停在空页 |
-| 商家数据卡 | `navigateTo` 本页自己（叠一层，无 id 以外参数） |
-| 切日期 / 指标 | 日期只改选中态，图表请求固定 `dateType: 7`；指标切换折线 |
-| 下拉 | 重拉商户信息 |
+| 非管理员进入 | 空态「仅管理员可查看商户详情」+「返回」 |
+| 商家数据卡 | 无跳转 |
+| 切日期 / 指标 | 日期区间参与请求重画折线（自定义走 `date-range` 浮层）；指标只换折线；无数据为「暂无数据」 |
+| 下拉 / 触底 | 商家页签重拉商户信息；门店 / 数据页签转调组件刷新与分页 |
+| 加载 / 失败 | 骨架卡片；「加载失败 · 重试」 |
 
 ## 九 · 重构调整
 
@@ -246,31 +245,42 @@ sources: [taro-base/pages/customer/customer-list/index.tsx, taro-base/pages/cust
 |---|---|
 | 客户 Tab 用 taro-base 旧列表、管理 › 客户列表用新列表，两套筛选、两套卡片 | 一个 `customer-list` 组件，`scope=tab`（时间段、僵尸粉、多选）/ `scope=manage`（类型网格、渠道、批量标签） |
 | 好友行只有头像、姓名、@微信 / @企业、添加渠道 | 好友卡片补充标签、添加人（由我添加 / 某某添加）、添加日期与「聊天 / 写跟进」快捷操作（设计优化） |
-| 联系人总览三格恒 0 | 隐藏（B1） |
-| 空列表一律「暂无数据」；加载只有 `showLoading` | 首屏卡片骨架；空状态按条件给文案（如「近 30 日没有流失的好友」） |
+| 联系人总览三格（好友 / 流失好友 / 客户群）与「今日 +」恒 0（`baseStatis` 从未赋值） | 隐藏（B1） |
+| 空列表一律 taro-base Empty「暂无数据」；每次请求 `showLoading`「加载中」 | 首屏卡片骨架；空状态按条件给文案（如「近 30 日没有流失的好友」「还没有服务商」） |
 | 多选底栏 `position:fixed` 盖住 Tab 底栏，删除 / 转让提示「敬请期待」 | 底栏放在 Tab 底栏之上；删除 / 转让本期提示「功能开发中」（A14） |
 | 分页到底无提示，请求失败 loading 不关、无提示 | 显示「没有更多了」；失败 toast「加载失败，下拉重试」并保留已有数据 |
 | 商户卡片两段都传 `role=FACILITATOR` | 按实际 `type` 传 |
 | 两套画像：Tab 进旧画像（客户详情 / 跟进团队 / 添加跟进跳未注册的 `/pages/subpackage/customer/*`，点击无反应），管理链进新画像 | 合并为 `subpages/customer/user-detail`，以新画像为底，入参全部兼容，链接全部指向 `subpages/customer/` 对应页 |
-| 画像底部「客户 / 管理（设置）」两页签，AtTabBar 选中色为 taro-ui 默认蓝 | 底栏写跟进 · 服务群 · 聊天，其余收进右上「更多」（写跟进计划、客户信息、前往聊天、服务群聊、删除客户）；配色统一品牌青 |
-| 新画像右上「…」（删除客户）被页面自己的头盖住，点不到 | 「更多」菜单可点，删除二次确认后返回并通知列表刷新 |
+| 画像底部「客户 / 管理（设置）」两页签，AtTabBar 选中色为 taro-ui 默认蓝 | 保留「客户 / 设置」图片页签（`info-shell`，品牌青）；信息头加「···」操作菜单（写跟进计划、客户信息、前往聊天、服务群聊、客户码、删除客户） |
+| 新画像右上「…」（删除客户）被页面自己的头盖住，点不到 | 「···」菜单可点，删除二次确认后回传 `saved{deleted}` 并返回 |
 | 「跟进计划」打开的是 `type=0`（旧画像「跟进记录」反而传 `type=1`） | 跟进计划传 `type=1`，跟进记录传 `type=0` |
 | 改标签 `member.put` 把 `realName` 写成 "murphy" | 以原 member 为底只替换跟进人标签 |
 | 30 天订单金额：全企业订单、时间窗约 43 分钟、用旧 state 计算首次恒 0 | 限定当前客户、窗口 30×24×3600×1000 ms、用本次返回值计算（客户过滤参数待后端，D6） |
 | 「最近30天活跃 N 天」显示的是跟进客服人数 | 如实显示「跟进客服 N 人」；活跃天数接口确定前不显示（B1） |
 | 旧画像客户码指向未注册路由；新画像「用户码」图片地址是页面路径，图位为空 | 统一「客户码」：`qr-codes/unlimit` 指向合并画像，`scene=id`，`onLoad` 解析 `options.scene` |
-| 旧画像「客户动态」七个入口在浮层里展示记录；新画像只显示群聊 / 活动 / 卡券 / 跟进前 3 条 | 合并画像保留群聊 / 活动 / 卡券 / 跟进记录卡片，另设「客户动态」入口（行为轨迹 / 扫码 / 成交 / 填表，C9） |
+| 旧画像「客户动态」七个入口在全屏浮层里展示记录（AtTimeline）；新画像只显示群聊 / 活动 / 卡券 / 跟进前 3 条 | 合并画像保留群聊 / 活动 / 卡券 / 跟进记录卡片，另设「客户动态」四行（行为轨迹 / 扫码 / 成交 / 填表，C9），进 `record-list` 页而非浮层 |
 | 画像下拉刷新（新画像）未开、无客户时渲染空白卡片 | 开启下拉刷新；查不到客户显示「客户不存在或已被删除」+ 返回 |
-| 商户详情非管理员 `switchTab('/pages/index/index')` 失败停在空页；二维码指向任务详情；日期区间不影响图表；「私域数据 / 商家动态」恒为空；商家数据卡跳自己 | 无权限页；二维码指向本页；区间参与请求；恒空卡片隐藏；数据卡无跳转；「设置」页签（版本总开关）不做（A21） |
+| 商户详情非管理员 `switchTab('/pages/index/index')` 失败停在空页；二维码指向任务详情；日期区间不影响图表（固定 `dateType: 7`）；「私域数据 / 商家动态」恒为空；商家数据卡跳自己 | 「仅管理员可查看商户详情 · 返回」；商户码指向本页；区间参与请求；两块保留为空态「暂无数据 / 暂无相关动态信息」；数据卡无跳转；「设置」页签（版本总开关）不做（A21） |
 | 商户详情默认打开「数据」页签 | 默认打开「商家」页签 |
 | 添加跟进：多次上传覆盖、计划的日期行也叫「跟进完成日期」 | 图片追加（最多 9 张）；计划改为「计划跟进日期」；成功经 eventChannel 通知画像 / 列表刷新 |
 | 跟进记录 / 活动列表两页，全量请求（500 / 999 条），跟进记录把创建时间标成「跟进完成日期」，活动列表无空状态、名后空角标 | 合并 `record-list?kind=`，20 条一页，显示真实跟进日期，统一空状态 |
 | 跟进团队配置了下拉但无处理函数 | 实现下拉刷新 |
-| 客户详情（customer-field）用竖向 AtTabs 隐藏页头模拟两态 | 同页展示 / 编辑两态，无值显示「未填写」 |
+| 客户详情（customer-field）用竖向 AtTabs 隐藏页头模拟两态，编辑态顶部「取消 / 保存」行；无值右侧留空 | 同页展示 / 编辑两态，编辑态底部 `bottom-bar`「取消 / 保存」；无值显示「未填写」 |
+| 客户 Tab 为 taro-base 组件，顶部 AtTabs 分段、灰底 Filter 搜索 | 原生组件 `tab-customer` + `seller-list` / `customer-list`，自绘分段、`search-bar` |
+| 好友排序 AtActionSheet；商户排序 Filter 内置 AtActionSheet | 统一 `wx.showActionSheet`，当前项带 ↑ / ↓，同项再点切升降 |
+| 标签筛选为 TagSelector 浮层（顶部搜索 + AtTag，底部取消 / 保存） | 进公共标签选择页 `compon/tag-picker?mode=flat`，回传后重查 |
+| 自定义时间段为 AtFloatLayout + AtCalendar 区间选择，未选完 toast「请选择时间范围」、不足 1 天 toast「请至少选择1天」 | `date-range` 浮层两行原生日期选择（开始 / 结束，不晚于今天）+「确定」 |
+| 旧画像青色自绘头，信息头只有「备注名：…」，「客户全部客服数」显示人数 +「共 N 个群聊」 | 合并画像 `info-shell` 头：「名称（备注）」+「加入时间」；客服数卡为「跟进客服 N 人 / 最近30天订单金额」，群聊改为下方群聊列表 |
+| 旧画像切换客服为圆角底部浮层，无客服「无相关绑定客服人员」 | `popup`「切换客服」，已流失标红、当前项打勾；无客服 toast 同文案 |
+| 旧画像客户码为全屏圆角浮层，二维码由 `ercode.feibing.tech` 生成；「分享到微信」无动作 | 遮罩白卡，`qr-codes/unlimit` 生成；「转发到聊天」走页面分享，「保存到相册」 |
+| 服务群逻辑在两套画像各写一份；创建浮层为 AtFloatLayout | 抽成 `service-chat` 组件；浮层 `popup`「创建服务群」 |
+| 改标签成功 toast 接口返回信息 | toast「操作成功」并重拉 |
+| 跟进团队无加载态、失败无处理 | 骨架加载，失败「加载失败 · 重试」；无名称时用 `ww-open-data` |
+| 商户详情青色头只有返回、无标题；四个页签 | 头部标题「商户详情」；三个页签（无「设置」） |
 
 ## 十 · 与实际运行的差距
 
-本版原型按源码（`taro-base` 与 `src/subpages/customer`）逐屏还原，尚未与开发者工具 / 真机截图核对（`_mockups/_real/` 暂无本节点截图）；`contactPlugin` 显示的员工姓名、ECharts 图表细节以真机为准。
+本版原型按新版源码（`components/tab-customer` 与 `subpages/customer`）逐屏还原，尚未与开发者工具 / 真机截图核对（`_mockups/_real/` 暂无本节点截图）；`ww-open-data` 显示的员工姓名、`line-chart` 图表细节以真机为准。
 
 ## 十一 · 待确认与规划
 

@@ -3,16 +3,16 @@ title: 管理 Tab 原型
 subtitle: Tab 壳内组件 · 新版宫格为唯一菜单 · 按职位过滤 · 旧版列表与版本切换不实现 · 3 组 9 屏高保真原型
 audience: internal
 state: 草案
-updated: 2026-12-09
-sources: [src/pages/tool/index.tsx, src/config/let.ts, src/pages/page-tabBar/index.tsx, miniprogram/components/tab-manage, docs/design/_mockups/50-tab-manage/index.html]
+updated: 2026-12-10
+sources: [miniprogram/components/tab-manage/index.wxml, miniprogram/components/tab-manage/index.js, miniprogram/components/tab-manage/menu.js, miniprogram/components/tab-manage/index.wxss, miniprogram/assets/icons/manage/*.svg, tools/gen-manage-icons.mjs, miniprogram/pages/page-tabBar/index.json, docs/design/_mockups/50-tab-manage/index.html, src/pages/tool/index.tsx, src/config/let.ts]
 ---
 
 > **一分钟读懂**
-> **① 入口** —— 底栏「管理」；Tab 壳里的组件，不是独立路由。
-> **② 主屏** —— 自绘白底黑字顶栏「管理」+ 新版四组宫格（`components/tab-manage` 已实现）。业主已定**只实现新版**：没有旧版菜单，也没有版本切换行（A19）。
-> **③ 关键状态** —— 按职位过滤：管理员四组、区域经理与店长只剩「线上客户网络」的几项。
+> **① 入口** —— 底栏「管理」；Tab 壳 `page-tabBar` 里的组件 `tab-manage`，不是独立路由。
+> **② 主屏** —— `nav-header` 白底黑字「管理」+ 四组白卡宫格，菜单常量在 `components/tab-manage/menu.js`。业主已定**只实现新版**：没有旧版菜单，也没有版本切换行（A19）。
+> **③ 关键状态** —— 按职位过滤：管理员四组、区域经理与店长只剩「线上客户网络」的几项；职位未到时骨架，没有可见项时「暂无可用功能」。
 > **④ 旧版** —— 原默认的旧版列表式菜单与版本切换只作需求存档，标「旧版，不实现」（第三节）。
-> **⑤ 现状** —— 高保真原型，示意数据，不是运行截图。原型文件：`docs/design/_mockups/50-tab-manage/index.html`。结构见 [管理 Tab 架构](manage-architecture.md)。
+> **⑤ 现状** —— 高保真原型，照原生实现 `miniprogram/components/tab-manage/` 还原，示意数据，不是运行截图；与 Taro 原版的差别见「四 · 重构调整」。原型文件：`docs/design/_mockups/50-tab-manage/index.html`。结构见 [管理 Tab 架构](manage-architecture.md)。
 
 ## 一 · 入口与位置
 
@@ -23,7 +23,7 @@ sources: [src/pages/tool/index.tsx, src/config/let.ts, src/pages/page-tabBar/ind
 | 入口 | 落点 | 条件 |
 |---|---|---|
 | 底栏「管理」 | 管理 Tab | 企业微信内 |
-| 宫格项 | 各子节点首页（菜单常量 `components/tab-manage/menu.js` 的 `url`） | 职位命中组与项的 `root` |
+| 宫格项 | 各子节点首页，`utils/nav` 的 `go(url)`（`url` 见第二节路由表） | 职位命中组与项的 `root` |
 
 ## 二 · 主屏 · 新版宫格
 
@@ -35,21 +35,31 @@ sources: [src/pages/tool/index.tsx, src/config/let.ts, src/pages/page-tabBar/ind
 
 | 区域 | 放什么 | 职位 |
 |---|---|---|
-| **顶栏** | `nav-header` 白底黑字「管理」，与胶囊对齐 | — |
+| **顶栏** | `nav-header` `theme=white`，白底黑字「管理」，与胶囊对齐 | — |
 | **管理和安全** | 企业管理、安全中心、标签中心、商务中心 | 管理员 |
 | **组织和协同** | 上下游、任务 | 管理员 |
 | **线下零售网络** | 铺位、门店、门店号、设备、商品、交易 | 管理员 |
 | **线上客户网络** | 客户（三类职位）、素材（管理员）、卡券 / 接龙（管理员、区域经理） | 管理员 / 区域经理 / 店长 |
 
-白卡圆角 12rpx，组名 26rpx `#666`；每行 4 个，图标为线上 SVG 图，文字 28rpx。不做版本切换、不做企业定制裁剪（C2）。
+白卡圆角 12rpx，组名 26rpx `#666`；每行 4 个，图标 88rpx 本地 SVG（`assets/icons/manage/*.svg`，`tools/gen-manage-icons.mjs` 生成：圆角方块渐变底、白色线性图形，按组取色 管理和安全蓝 / 组织和协同青 / 线下零售橙 / 线上客户绿），文字 26rpx `#333`。过滤后没有项的组整组不显示。不做版本切换、不做企业定制裁剪（C2）。
+
+{cols: 18% auto}
+
+| 宫格项 | 路由 |
+|---|---|
+| 企业管理 / 安全中心 / 标签中心 / 商务中心 | `/subpages/management/index`、`/pages/subpackage/safety-center/index`、`/pages/subpackage/tag/index`、`/pages/subpackage/business-center/index` |
+| 上下游 / 任务 | `/subpages/stream/index`、`/subpages/task/index` |
+| 铺位 / 门店 / 门店号 / 设备 / 商品 / 交易 | `/subpages/poi/index`、`/subpages/shop/index`、`/subpages/ip/index`、`/subpages/equipment/index`、`/subpages/product/index`、`/pages/subpackage/transaction/index` |
+| 客户 / 素材 / 卡券 / 接龙 | `/subpages/customer/index`、`/subpages/content/index`、`/pages/subpackage/coupons/index`、`/subpages/activitys/index` |
 
 {cols: 30% auto}
 
 | 操作 | 结果 |
 |---|---|
 | 点宫格项 | `go(item.url)` 进对应子节点首页 |
-| 职位未返回 | 按空职位过滤（四组都需要职位，暂无入口） |
-| 店员等其他职位 | 四组都不满足；重构目标为空状态（见第四节） |
+| 加载中 | 一张白卡、八个灰色图标骨架 |
+| 职位未返回（`getStaffPosition` 失败） | 按空职位过滤，四组都不满足，显示空状态「暂无可用功能」 |
+| 店员等其他职位 | 同上，空状态「暂无可用功能」 |
 
 ## 三 · 旧版，不实现
 
@@ -83,14 +93,14 @@ sources: [src/pages/tool/index.tsx, src/config/let.ts, src/pages/page-tabBar/ind
 |---|---|
 | `manager-version` 缺省 `oldVersion`，非白名单企业只能看到旧版列表菜单 | 只实现新版：四组宫格为唯一菜单，不读写 `manager-version`（A19 已定） |
 | 白名单企业管理员可在新旧版本间切换（2 秒等待后 `reLaunch`） | 不做版本切换，没有切换行与确认框；版本切换白名单不迁移 |
-| 宫格图标为线上 SVG、无底色 | 套件图标 + 按分组区分底色（青 / 蓝 / 橙 / 紫），分组标题加青色竖条 |
-| 职位未到时整页空白 | 骨架（标题条 + 四个图标位） |
-| 店员等职位在新版下整页只有顶栏 | 空状态「暂无可用功能」+「请联系企业管理员开通职位」 |
-| 各入口 url 指向 Taro 原路由 | 改为各子节点重构后的原生路由，菜单常量集中维护 |
+| 宫格图标为线上 SVG、无底色，文字 28rpx | 本地 SVG（`tools/gen-manage-icons.mjs` 生成），圆角方块渐变底按分组取企业微信色（蓝 / 青 / 橙 / 绿），文字 26rpx；分组标题仍为 26rpx `#666`，无竖条 |
+| 职位未到时整页空白 | 骨架（一张白卡、八个图标位） |
+| 店员等职位在新版下整页只有顶栏 | 空状态「暂无可用功能」 |
+| 各入口 url 指向 Taro 原路由 | 改为各子节点原生路由（`/subpages/*` 或保留的 `/pages/subpackage/*`），菜单常量集中在 `menu.js` |
 
 ## 五 · 与实际运行的差距
 
-尚未与企业微信中实际运行逐屏核对；本页各屏按 `src/pages/tool/index.tsx` 与共用的 `pages/index/index.module.scss`（`.pageHeader` `.panelItem` `.manageCard`）还原。
+尚未与企业微信中实际运行逐屏核对；新版宫格按 `miniprogram/components/tab-manage/` 还原，第三节旧版两组图按 `src/pages/tool/index.tsx` 与共用的 `pages/index/index.module.scss`（`.pageHeader` `.panelItem` `.manageCard`）还原，只作存档。
 
 ## 六 · 待确认与规划
 

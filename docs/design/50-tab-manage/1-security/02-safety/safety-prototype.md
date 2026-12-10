@@ -3,16 +3,16 @@ title: 安全中心 原型
 subtitle: 安全中心（安全 | 管理）· 角色管理 · 角色成员 · 角色列表 · 应用管理 · 管理权限 · 6 个原生页 · 10 屏高保真原型
 audience: internal
 state: 草案
-updated: 2026-12-09
-sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/safety-center/role-rule/index.tsx, src/pages/subpackage/safety-center/rule-list/index.tsx, src/pages/subpackage/safety-center/role-list/index.tsx, src/pages/subpackage/safety-center/app-manage/index.tsx, src/pages/subpackage/safety-center/author-manage/index.tsx, taro-base/components/InfoPage/index.tsx, docs/design/_legacy/40-enterprise/ent-prototype.md, docs/design/_mockups/02-safety/index.html]
+updated: 2026-12-10
+sources: [miniprogram/pages/subpackage/safety-center/index.wxml, miniprogram/pages/subpackage/safety-center/index.js, miniprogram/pages/subpackage/safety-center/config.js, miniprogram/pages/subpackage/safety-center/role-rule/index.js, miniprogram/pages/subpackage/safety-center/rule-list/index.js, miniprogram/pages/subpackage/safety-center/role-list/index.js, miniprogram/pages/subpackage/safety-center/app-manage/index.js, miniprogram/pages/subpackage/safety-center/author-manage/index.js, miniprogram/components/info-shell/index.js, miniprogram/components/menu-group/index.js, miniprogram/services/safety.js, miniprogram/services/ent.js, docs/design/_mockups/02-safety/index.html, src/pages/subpackage/safety-center/index.tsx, taro-base/components/InfoPage/index.tsx]
 ---
 
 > **一分钟读懂**
-> **① 入口** —— 管理 Tab ›「管理和安全」› 安全中心（仅管理员）。
-> **② 主屏** —— InfoPage：橙色（`#ff7007`）自定义头 +「安全 · 管理人员权限和数据范围」+「创建一个账户」+ 账号 / 任务数据卡；底部「安全 | 管理」页签，管理页签是「配置超级管理员 0人」+ 8 项菜单。
-> **③ 关键状态** —— 无地址菜单点击无反应；角色列表依赖内容分组接口、底部按钮会建内容分组；权限开关可拨不保存。
-> **④ 重构要改的** —— 取错接口的账号数字和恒 0 图表隐藏；「创建一个账户」去掉；超级管理员显示真实人数；拷贝遗留的写操作去掉；开关只读。见第六节。
-> **⑤ 现状** —— 高保真原型，照源码还原当前界面，示意数据，不是运行截图。原型文件：`docs/design/_mockups/02-safety/index.html`。结构见 [安全中心 架构](safety-architecture.md)。
+> **① 入口** —— 管理 Tab ›「管理和安全」› 安全中心（仅管理员；每页 `onLoad` 再用 `guardAdmin` 校验）。
+> **② 主屏** —— `info-shell`：橙色自定义头「安全中心」+ 头卡「安全 · 管理人员权限和数据范围」+「创建一个账户」+ 企业全部账号卡 + 账号数据卡；底部「安全 | 管理」页签，管理页签是超级管理员卡 + 8 项菜单。
+> **③ 关键状态** —— 无接口的账号统计显示「—」与「账号趋势数据暂未开放」；无地址菜单和角色页按钮统一弹「此功能正在开发中，敬请期待」；权限开关只读。
+> **④ 与原版的差别** —— 账号数改取在职成员数、不再取任务计数；「创建一个账户」改为提示；超级管理员显示真实人数；拷贝遗留的写操作去掉。见第六节。
+> **⑤ 现状** —— 高保真原型，照新版原生源码还原当前界面，示意数据，不是运行截图。原型文件：`docs/design/_mockups/02-safety/index.html`。结构见 [安全中心 架构](safety-architecture.md)。
 
 ## 一 · 入口与位置
 
@@ -20,11 +20,11 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 入口 | 落点 | 条件 |
 |---|---|---|
-| 管理 Tab ›「管理和安全」› 安全中心 | `pages/subpackage/safety-center/index` | `ADMIN` |
+| 管理 Tab ›「管理和安全」› 安全中心 | `pages/subpackage/safety-center/index` | `ADMIN`；非管理员弹「仅管理员可使用该功能」后返回 |
 
 ## 二 · 主屏 · 安全中心
 
-**公共组件 InfoPage：自定义头（未传 `backColor`，默认橙色 `#ff7007`）+ 两个页签的内容 + 底部 AtTabBar。默认打开「安全」页签。**
+**公共组件 `info-shell`：橙色（默认 `theme="sub"`）自定义头 + 头卡 + 页签内容插槽 + 底部图片页签。默认打开「安全」页签（C14），支持下拉刷新。**
 
 ![fig:ui-safety-01]
 
@@ -32,27 +32,28 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 区域 | 放什么 | 数据 |
 |---|---|---|
-| **头** | 橙色，高 10vh，只有白色返回箭头，没有标题 | InfoPage |
-| **页头**（安全页签） | 默认图标、「安全」、「管理人员权限和数据范围」 | 常量 |
-| **创建一个账户** | 白卡：图标 +「创建一个账户」（`functionTitle: '账户'`） | 点击写入任务类型表单并进 `compon/list/select-type-list?type=TASK_TYPE_MANAGE`，即任务创建流程 |
-| **企业全部账号** | 卡头「企业全部账号 ›」；大数字 + 「个」；「最近30天活跃账号 200 人」 | 大数字 = 任务总数 `task_v2 total`；200 写死 |
-| **任务数据** | 三格：活跃账号 / 授权账号 / 异常账号；「日期范围」近7天 · 近30天 · 自定义；「数据指标」新增账号 · 账号总数；折线 | 今日新增任务数 / 本月新增任务数 / 0；折线数据写死 7 个 0（[B1](../../../99-appendix/decisions.md)） |
-| **管理页签** | 虚线「+」方块 +「配置超级管理员 0人 ›」；8 项：图标 + 标题 + 一句说明 + 箭头 | 0 写死；菜单常量 |
-| **底部页签** | 安全 / 管理（图标 + 14px 文字，选中 `#13c2c2`） | AtTabBar |
+| **头** | 橙色自定义头，白色返回箭头 + 标题「安全中心」 | `info-shell` |
+| **头卡**（安全页签） | 默认图标、「安全」、「管理人员权限和数据范围」 | 常量 |
+| **创建一个账户** | 白卡：图标 +「创建一个账户」+ 箭头 | 点按弹提示（见下表） |
+| **企业全部账号** | 卡头「企业全部账号 ›」；大数字 +「个」；「最近30天活跃账号 — 人」 | 大数字 = 在职成员总数 `GET /sc/v1/sellers/{sellerId}/staffs?status=ON` 的 `total`；失败显示「—」 |
+| **账号数据** | 三格：活跃账号 / 授权账号 / 异常账号，数字均为「—」；`chart-options`「日期范围」近7天 · 近30天 · 自定义；「数据指标」新增账号 · 账号总数；图表位置显示「账号趋势数据暂未开放」 | 无接口（[B1](../../../99-appendix/decisions.md)）；选项只切高亮 |
+| **管理页签** | 超级管理员卡：前 3 位管理员头像 + 姓名（`ww-open-data`）+ 虚线「+」；下排「配置超级管理员 N人 ›」；下面 `menu-group`（cards）8 项：图标 + 标题 + 一句说明 + 箭头 | `staffs?position=ADMIN&status=ON&pageSize=3`；菜单取 `config.js` 的 `SAFETY_MENU` |
+| **底部页签** | 安全 / 管理（图标 + 文字，选中主色） | `info-shell` |
 
 {cols: 34% auto}
 
 | 操作 | 结果 |
 |---|---|
-| 创建一个账户 | 进入任务类型选择 → 任务创建（拷贝遗留） |
-| 企业全部账号卡头 | `navigateTo({url:''})`，无反应 |
-| 日期范围「自定义」 | 底部浮层日历（AtFloatLayout + AtCalendar），右上「确定」；未选 toast「请选择时间范围」，不足一天 toast「请至少选择1天」；选完图表数据不变 |
-| 配置超级管理员卡 | 空函数，无反应 |
+| 创建一个账户 | 弹「提示 · 成员账号由企业微信通讯录同步，请前往企业微信管理后台添加成员」，按钮「知道了」 |
+| 企业全部账号卡头 | 进组织架构 `subpages/management/manage-rule/index` |
+| 日期范围 / 数据指标 | 只切换选中项，不请求、不弹日历 |
+| 超级管理员卡（「+」或计数行） | 进设置管理员 `subpages/management/manage-role/index`；返回后重新拉管理员 |
 | 成员权限管理 | `role-rule` |
 | 角色权限管理 | `role-list` |
 | 应用管理 | `app-manage` |
-| 数据权限管理 / 管理行为日志 / 操作行为日志 / 成员使用统计 / 设置报警规则 | `navigateTo({url:''})`，无反应 |
+| 数据权限管理 / 管理行为日志 / 操作行为日志 / 成员使用统计 / 设置报警规则 | 弹「此功能正在开发中，敬请期待」 |
 | 切页签 | 安全 ↔ 管理，不重新请求 |
+| 下拉刷新 | 重新拉账号数与管理员 |
 
 ## 三 · 关键状态
 
@@ -60,9 +61,10 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 状态 | 表现 |
 |---|---|
-| 加载 | 进页（`useDidShow`）发 5 次任务 / 计划计数 + 2 次 footprints；未返回前数字显示 0 |
-| 无地址菜单 | 点击无任何反馈 |
-| 无权限 | 非管理员无入口；页面自身不校验 |
+| 加载 | `onLoad` 校验管理员后并发拉在职成员数与管理员（静默请求）；返回前账号数显示「—」 |
+| 请求失败 | 账号数、管理员人数显示「—」 |
+| 无地址菜单 | 弹「开发中」提示 |
+| 无权限 | 非管理员无入口；直接打开页面时 `guardAdmin` 弹「仅管理员可使用该功能」并返回 |
 
 ## 四 · 角色管理 · 角色成员 · 角色列表
 
@@ -70,7 +72,7 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 ### 角色管理（成员权限管理）· `role-rule`
 
-白色导航栏「角色管理」。一张卡：蓝字（`#0476be`）「定义角色规则」+「指定负责人管理指定范围内成员的客户」，下列店长、加盟商两行（各带「定义…角色成员和能力」与箭头）；点行进入 `rule-list?role=店长｜加盟商`。进页发多组统计请求（不展示）。
+白色导航栏「角色管理」。一张卡：「定义角色规则」+「指定负责人管理指定范围内成员的客户」，下列店长、加盟商两行（各带「定义…角色成员和能力」与箭头）；点行进入 `rule-list?role=店长｜加盟商`。卡下灰字「角色规则暂为说明性配置，尚未参与权限判定」。不发请求。
 
 ### 角色成员 · `rule-list?role=`
 
@@ -78,12 +80,13 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 项 | 说明 |
 |---|---|
-| 标题 | 「设置管理规则」，不读 `role` |
+| 标题 | 导航栏「设置管理规则」 |
 | 角色成员管理 | 卡内两个虚线方块「+」「−」，下方空的计数行 |
-| 配置超级管理员 | 「配置超级管理员 0人 ›」 |
-| 角色名称 | 固定「店长」 |
+| 配置超级管理员 | 「配置超级管理员 — ›」 |
+| 角色名称 | 取 `role` 参数（缺省「店长」） |
 | 删除 | 红字居中一行「删除」 |
-| 交互 | 四个点击都是空函数，无反应 |
+| 页尾 | 「角色规则暂为说明性配置，尚未参与权限判定」 |
+| 交互 | 「+」「−」、配置超级管理员、删除都弹「开发中」 |
 
 ### 角色列表（角色权限管理）· `role-list`
 
@@ -91,10 +94,10 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 项 | 说明 |
 |---|---|
-| 系统角色（不可删除） | 管理员、加盟商、店长、店员四张白卡；**只在** `catalogs?type=CONTENT_CHANNEL_MANAGE` 有数据时显示 |
-| 自定义角色 | 写死一行「管理员」（无底色、下划线） |
+| 系统角色（不可删除） | 管理员、加盟商、店长、店员四张白卡（内容分组图标 + 名称 + 箭头），始终显示 |
+| 自定义角色 | 无数据，显示「暂无自定义角色」 |
+| 页尾说明 | 「角色暂为说明性配置，尚未参与权限判定；员工可见范围由职位决定（企业管理 › 设置管理员）」 |
 | 底部三按钮 | 添加角色 / 添加数据范围 / 更多管理 |
-| 下拉刷新 / 触底 | 刷新调用 `initGroupList`（无 `pid` 不请求），触底重新拉内容分组 |
 
 ![fig:ui-safety-04]
 
@@ -102,10 +105,8 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 操作 / 状态 | 表现 |
 |---|---|
-| 内容分组为空 | 系统角色整段不显示，只剩自定义角色一行 |
-| 添加角色 | AtModal「添加分组」+ 输入框「请输入分组名称」· 取消 / 确定；空名 toast「请输入分组名称」；确定后 `POST catalogs {type:'CONTENT_CHANNEL_MANAGE'}`，toast「创建成功」 |
-| 添加数据范围 | 跳内容选择页 `subpages/content/content-select-list?mode=multi&type=CONTENT_CHANNEL_MANAGE` |
-| 更多管理 | AtActionSheet：编辑当前分组 / 移除素材 / 删除该分组 / 取消；「删除该分组」弹「提示 · 请确认是否要删除该分组」，确认后删 `catalogs/undefined` |
+| 点系统角色行 | 弹「开发中」 |
+| 添加角色 / 添加数据范围 / 更多管理 | 弹「提示 · 此功能正在开发中，敬请期待」，不发任何写请求 |
 
 ## 五 · 应用管理与管理权限
 
@@ -115,8 +116,8 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 页面 | 说明 |
 |---|---|
-| 应用管理 `app-manage` | 白色导航栏；一张卡：蓝字「定义应用功能」+「设置应用对应的功能」，下列飞冰互联、飞冰引擎（各带说明与箭头）；点击绑在整张卡上，都进 `author-manage` |
-| 管理权限 `author-manage` | 导航栏 `#15c2c0`；四组：客户模块（查看客户列表、导出用户列表、查看客户统计数据、导出成员客户统计、导出用户列表）· 客户群模块（客户群模板权限、导出客户群列表）· 活动模块（管理账户、查看员工收款记录、替员工发起退款）· 内容模块（联系我、加入群聊、配置欢迎语、配置企业客户标签）。每行右侧是灰字「已开启」或缩小 0.7 的开关；开关初始全关，可拨动，只存在页面 state，离开即丢 |
+| 应用管理 `app-manage` | 白色导航栏；一张卡：「定义应用功能」+「设置应用对应的功能」，下列飞冰互联、飞冰引擎（各带说明与箭头）；两行各自点击，进 `author-manage?app=connect｜engine` |
+| 管理权限 `author-manage?app=` | 主色导航栏，标题改为「飞冰互联 · 管理权限」或「飞冰引擎 · 管理权限」；灰底分组标题 + 通栏列表四组：客户模块权限（查看客户列表、导出用户列表、查看客户统计数据、导出成员客户统计、导出客户列表）· 客户群模块权限（客户群模板权限、导出客户群列表）· 活动模块权限（管理账户、查看员工收款记录、替员工发起退款）· 内容模块权限（联系我、加入群聊、配置欢迎语、配置企业客户标签）。每行右侧是灰字「已开启」或只读的关闭开关；页尾「以上为默认权限，手机端暂不支持修改」。两个应用内容相同 |
 
 ## 六 · 重构调整
 
@@ -124,21 +125,26 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | 原行为 | 重构后行为 |
 |---|---|
-| 「企业全部账号」等数字取任务 / 计划计数，「200」写死，图表恒 0；进页发 5 次任务计数 + 2 次 footprints | 隐藏为说明卡「账号与安全数据即将开放」，不发这些请求（B1） |
-| 「创建一个账户」写入任务类型表单后进入任务创建流程 | 去掉该按钮 |
-| InfoPage 未传 `backColor`，安全中心头部是橙色 | 用主色头（或白色导航栏），与其它管理页一致 |
-| 管理页签「配置超级管理员 0人」写死、无事件 | 读管理员列表（前 3 位头像 + 人数），点进企业管理 › 设置管理员 |
-| 5 个菜单 `navigateTo url:''` 无反应；角色成员页按钮是空函数 | 行尾标「开发中」，点击统一弹「此功能正在开发中，敬请期待」 |
-| 角色列表三按钮新建「内容分组」、跳内容选择页；删除请求 `catalogs/undefined` | 不发任何写请求，弹「开发中」 |
-| 系统角色段依赖无关接口有数据才显示；自定义角色写死「管理员」 | 系统角色始终显示并标「不可删除」；自定义角色无数据时显示「暂无自定义角色」 |
-| 角色成员页标题固定「设置管理规则」、角色名固定「店长」 | 标题「{role} · 角色成员」，角色名取 `role` 参数，加说明「角色规则暂为说明性配置，尚未参与权限判定」 |
-| 应用管理点击绑在整张卡上 | 两行各自点击，带 `app` 参数进管理权限（内容暂相同） |
-| 权限开关可拨动但不保存，离开即丢；「导出用户列表」重复两行 | 只读 + 顶部说明「以下为默认权限，手机端暂不支持修改」；第二行改为「导出客户列表」 |
-| 自定义日历浮层只校验不生效 | 随图表一起隐藏 |
+| 「企业全部账号」等数字取任务 / 计划计数，「200」写死，图表恒 0；进页发 5 次任务计数 + 2 次 footprints | 企业全部账号取在职成员总数；活跃 / 授权 / 异常账号显示「—」，趋势处显示「账号趋势数据暂未开放」；不再发任务计数和 footprints 请求（B1） |
+| 统计卡标题误为「任务数据」 | 改为「账号数据」 |
+| 「创建一个账户」写入任务类型表单后进入任务创建流程 | 保留按钮，点按提示「成员账号由企业微信通讯录同步，请前往企业微信管理后台添加成员」 |
+| 「企业全部账号」卡头 `navigateTo url:''` 无反应 | 进组织架构 `manage-rule` 浏览部门与成员 |
+| InfoPage 未传 `backColor`，安全中心头部是橙色 | 保持橙色（`info-shell` 默认 `theme="sub"`），与其它模块首页一致；头部加标题「安全中心」 |
+| 管理页签「配置超级管理员 0人」写死、无事件 | 读管理员列表（前 3 位头像 + 人数），点进企业管理 › 设置管理员，返回后刷新 |
+| 5 个菜单 `navigateTo url:''` 无反应；角色成员页按钮是空函数 | 点击统一弹「此功能正在开发中，敬请期待」（行尾仍只有箭头） |
+| 角色成员页「配置超级管理员 0人」写死 | 显示「—」 |
+| 角色列表三按钮新建「内容分组」、跳内容选择页；删除请求 `catalogs/undefined`；下拉 / 触底拉内容分组 | 不发任何请求，三按钮弹「开发中」 |
+| 系统角色段依赖无关接口有数据才显示；自定义角色写死「管理员」 | 系统角色始终显示并标「不可删除」；自定义角色无数据时显示「暂无自定义角色」，页尾加说明 |
+| 角色成员页角色名固定「店长」 | 标题仍为「设置管理规则」，角色名取 `role` 参数，加说明「角色规则暂为说明性配置，尚未参与权限判定」 |
+| 角色管理、应用管理进页发多组统计请求（不展示） | 不发请求 |
+| 应用管理点击绑在整张卡上 | 两行各自点击，带 `app` 参数进管理权限（标题带应用名，内容暂相同） |
+| 权限开关可拨动但不保存，离开即丢；「导出用户列表」重复两行 | 只读 + 页尾说明「以上为默认权限，手机端暂不支持修改」；第二行改为「导出客户列表」 |
+| 自定义日历浮层（AtFloatLayout + AtCalendar）只校验不生效 | 去掉浮层，「自定义」只切高亮 |
+| 页面自身不校验职位 | 六页 `onLoad` 均调 `guardAdmin`，非管理员提示后返回 |
 
 ## 七 · 与实际运行的差距
 
-尚未与企业微信中实际运行逐屏核对。原版数字来自任务接口，真机上会显示企业的任务数，容易被误读为账号数，这是隐藏的主要原因。
+尚未与企业微信中实际运行逐屏核对。原版数字来自任务接口，真机上显示的是企业的任务数，容易被误读为账号数；新版已改取在职成员数，需真机核对 `total` 与企业微信通讯录人数是否一致。
 
 ## 八 · 待确认与规划
 
@@ -146,7 +152,7 @@ sources: [src/pages/subpackage/safety-center/index.tsx, src/pages/subpackage/saf
 
 | # | 事项 |
 |---|---|
-| B1 | [[待确认: 安全页签的活跃 / 授权 / 异常账号与趋势接哪个接口。建议默认：接口确定前隐藏，只留说明卡]] |
+| B1 | [[待确认: 安全页签的活跃 / 授权 / 异常账号与趋势接哪个接口。建议默认：接口确定前显示「—」与「账号趋势数据暂未开放」（新版现状）]] |
 | A24 | [[待确认: 角色、角色规则、应用权限是否要做成真正生效的权限（需后端权限规则接口）。建议默认：本期保持说明页，开关只读]] |
 | C14 | [[待确认: 安全页签在统计开放前是否直接默认打开「管理」页签。建议默认：仍默认「安全」，保留两个快捷入口]] |
 | — | [[规划: 管理行为日志可基于 `footprints?type=LOG` 做只读列表，待确认字段后再开]] |
