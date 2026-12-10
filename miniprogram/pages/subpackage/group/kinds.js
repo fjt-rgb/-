@@ -10,6 +10,10 @@ const { formatDate } = require('../../../utils/util');
 
 const DEFAULT_GROUP = { id: 'default', name: '默认分组' };
 
+/** 商品类型名：系统 3 类 + 自定义类型（GOODS_TYPE_MANAGE，原 template-group-list-product / product-select-list 的 shopTypeList） */
+let productTypeNames = {};
+product.SYS_TYPES.forEach((t) => { productTypeNames[t.type] = t.name; });
+
 const KINDS = {
   product: {
     catalogType: 'PRODUCT_GROUP',
@@ -18,6 +22,13 @@ const KINDS = {
     icon: 'https://feibingassets.cdn.bcebos.com/images/connect/%E5%95%86%E5%93%81%E5%88%86%E7%BB%84.png',
     roles: ['ADMIN'],
     list: (params, opt) => product.listPlatform(params, opt),
+    /** 首页前取一次自定义类型名，卡片角标用；失败只认系统类型 */
+    prepare: () => product.customTypes({ silent: true }).then((r) => {
+      const map = {};
+      product.SYS_TYPES.forEach((t) => { map[t.type] = t.name; });
+      (r.data || []).forEach((c) => { map[c.id] = c.title; });
+      productTypeNames = map;
+    }).catch(() => {}),
     groupOf: (it) => (it.catalogs || [])[0] || null,
     /** 改分组：整对象 PUT */
     move: (it, cat) => product.update({ ...it, catalogs: [cat] }),
@@ -26,7 +37,7 @@ const KINDS = {
       id: it.id,
       img: product.coverOf(it),
       name: it.name,
-      badge: (product.SYS_TYPES.find((t) => t.type === it.type) || {}).name || '',
+      badge: productTypeNames[it.type] || '未知类型',
       lines: [
         it.description || '',
         `价格： ¥${product.toYuan(it.price)}`,

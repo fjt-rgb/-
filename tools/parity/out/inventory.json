@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T10:35:46.164Z",
+ "generatedAt": "2026-12-10T10:52:03.263Z",
  "oldSrc": "/Users/neo/git/web-wework-connect-mobile_20260826/src",
  "taroBase": "/Users/neo/git/taro-base_20260826",
  "totals": {
@@ -3048,8 +3048,8 @@
     "pages/subpackage/order/order-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/12-trade/trade-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：我的 › 我的订单 ?type=corp、支付成功页「查看订单」（无 type，redirectTo）✓；标题「订单中心」✓。type=corp → GET tc/v1/orders bizCode=803 · status=21 · sellerId · append=items,payments,fulfillment,address · sort=createdTime,desc ✓；无 type → GET tc/v1/me/orders + 写死平台 shopId / CORPID（集中到 config/whitelist.js，A1 链路）✓（扫描缺失「GET TC:/me/orders」是 purchaseOrders 只探测到 corp 分支，services/trade.js:58 已有）。卡片：复制图标 + 订单号 + 下单时间 YYYY-MM-DD HH:mm、商品行（goodsPic、名称、¥单价、X数量）、地址行（address / 收货人 电话）、总计 ✓；点卡复制订单号 ✓；下拉刷新 / 触底 20 条 ✓；空态「暂无数据」✓。老版缺陷：wx.request 包成 Promise 未 await，res.data 为 undefined → 展开报错、loading 不关、列表恒空 → 正确 await，失败显示错误态可重试；原每次 onShow 重拉 → 进入与下拉刷新。运行核：V3 我的订单（corp）有已支付采购单时卡片字段有值；V4 点卡复制、下拉刷新、触底、空态",
    "endpoints": {
     "old": [
      {
@@ -7890,8 +7890,8 @@
     "pages/subpackage/group/group-list/index"
    ],
    "mapping": "manual",
-   "status": "待核",
-   "note": "映射：商品架构「通用分组页」kind=coupon（文档写作「三个 template-group-list*」，脚本解析不了）",
+   "status": "已对齐",
+   "note": "V2 静态（group-list kind=coupon）。入口：卡券首页 卡券基础「卡券分组」/ 管理「卡券分组管理」（原两处都带 type=COUPONS_GROUP）→ group-list?kind=coupon（pages/subpackage/coupons/index.js:98）✓；页内校验 ADMIN / AREA_MANAGER（同卡券首页 root，老版页内不判权）。一级：GET SC:/catalogs type=COUPONS_GROUP 全量 ✓、分组行图标 / 名称 / › → 二级 ?pid&name ✓、标题「卡券分组」✓、底部「添加分组」→ 输入弹窗（空名「请输入分组名称」，POST name / order='' / icon='' / type → 「创建成功」）✓；二级：标题 = 分组名（GET SC:/catalogs/{} 取最新）✓、「关联卡券」✓、组内 GET SC:/coupon-molds catalogId 分页 ✓、卡片 默认图 / 名称 / 类型角标 / 有效期 / 描述 / 使用门店 / 创建时间 ✓；底部「添加卡券」→ pick-list?kind=coupon（原 coupons-select-list?mode=multi&type=COUPONS_GROUP）✓、「更多管理」动作面板 编辑当前分组（回填原名，PUT 整对象改名 →「编辑成功」）/ 移除卡券（多选 → 取消 / 移除，未选「请选择需要移除的卡券」，PUT catalogs=[默认分组] →「移除成功」）/ 删除该分组（「请确认是否要删除该分组」确认删除 → DELETE →「操作成功」返回）✓；返回 / 下拉刷新 ✓。扫描缺失归类：GET SC:/coupon-molds、PUT SC:/coupon-molds/{} 在分派表 kinds.js（KINDS.coupon.list / move，pages/subpackage/group/kinds.js:55-57）→ 扫描漏算；GET MC:/plans、PUT MC:/plans/{}、subpages/task/plan-detail、subpages/task/task-select-list → 死代码：全是 type==PLAN 分支（页面由任务分组页拷贝），现存两处入口都带 type=COUPONS_GROUP、一级进二级透传 type，唯一不带 type 的入口（卡券包基础「卡券分组」）已注释；select=true 选择模式（finishDefinedSelectList）无调用方 → 死代码。原行为 → 重构后行为：点卡券卡片跳 subpages/task/task-detail?id=券模板id（老版缺陷，打开任务详情空页）→ coupons-detail?id；组内只拉第一页、触底绑在重拉分组列表上 → 10 条分页触底加载；「移除卡券」置灰样式反了（有券时灰）、无券时点了无反应 → 提示「组内暂无卡券」；删除分组不处理组内卡券 → 先移回默认分组、全部成功才删；添加回传全部已选、逐个重写 → 选择页里即时改分组、只回传变化项；一级无分组空白 → 「暂无分组」+ 添加分组；原一级请求 sort=[desc]（无字段名）新版不带。运行核：V3 管理员 / 区域经理一级分组列表、二级组内卡券卡片字段有值；V4 进组触底、点卡进卡券详情、更多管理三项弹出、移除多选态、非授权职位无权限态；V5 添加 / 移除 / 改名 / 删除分组（仅静态核：group-list/index.js:129-196）",
    "endpoints": {
     "old": [
      {
@@ -8110,8 +8110,8 @@
     "pages/subpackage/group/pick-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（pick-list kind=coupon）。入口：卡券分组二级「添加卡券」→ pick-list?kind=coupon&catalogId + init{catalog}（group-list/index.js:101-107）✓。功能点：标题「选择卡券」✓；搜索框（原 AtSearchBar nameLike，新版同时带 nameLike 与 name）✓；GET SC:/coupon-molds 20 条分页、触底加载 ✓；卡片 默认图 / 名称 / 类型 / 有效期 / 描述 / 使用门店 / 创建时间 ✓；已在本组的显示「已添加」、否则「加卡券」✓；点「加卡券」→ PUT SC:/coupon-molds/{} catalogs=[本组] 并回传 add ✓；点「已添加」→ 动作面板「移除后，该卡券将不会展示」·「移除卡券」→ PUT catalogs=[默认分组] 并回传 remove ✓。扫描缺失归类：GET SC:/coupon-molds 在 kinds.js 分派表（KINDS.coupon.list，kinds.js:55）→ 扫描漏算；GET MC:/plans = type==PLAN 分支，唯一调用方只传 type=COUPONS_GROUP → 死代码。原行为 → 重构后行为：选择页不写库、每点一次「加卡券」把全部已选回传给分组页逐个 PUT（重复写）→ 选择页直接改该券分组、只回传变化项；「已添加」判定只认分组页第一页带过来的列表 → 按券自身 catalogs 判定；移除面板项文案「移除活动」（拷贝自接龙）→「移除卡券」；自绘导航头 → 系统导航。运行核：V3 列表卡片字段、本组券显示已添加；V4 搜索、触底；V5 加卡券 / 移除卡券后返回分组页列表刷新（仅静态核：pick-list/index.js:49-85）",
    "endpoints": {
     "old": [
      {
@@ -8208,8 +8208,8 @@
     "pages/subpackage/transaction/index"
    ],
    "mapping": "50-tab-manage/3-offline/12-trade/trade-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。仅 ADMIN（菜单 root，新版页内再判权，无权限「暂无权限，请联系管理员」）。InfoPage 两页签 交易 / 管理 → info-shell ✓，头卡标题 / 描述 / 图标同老版 ✓。企业今日订单额 › → new-list ✓；订单总数量 = tc/v1/orders（bizCode=701,501 · source=204 · sellerId）total ✓，新增「已支付 M 单」（老版 getCounting 查了 status=21 却写进无用的 newerList，新版显示出来）。交易数据：交易总数（老版显示门店数）→ 订单总数；本月新增 / 活跃交易数 / 折线（老版写死 -、0、全 0 折线）→「—」/「暂无数据」(B1)；日期范围 / 数据指标只切选中（老版「自定义」置 timeLayoutVisible 但无时间层）✓。常用工具：老版四项 订单监控 / 订单申述（跳转已注释）/ 订单数据 / 更多工具 均无动作 → 改为可用的「订单列表」「订单标签」。最新动态 footprints?type=LOG&targetType=VINCI_TC_ORDER 50 条 ✓，查看全部 → compon/trends-list?targetType=VINCI_TC_ORDER（老 compon/list/trends-list）✓。管理页签：订单分组管理 toast「功能开发中」（同老版）✓；订单标签管理 老 tag-group-list?type=TRANSACTION_TAG → tag/tag-list?type=TRANSACTION_TAG（第五轮已补订单标签类型）✓；「配置使用范围和管理规则」老版注释 → 不做(A5)。扫描缺失归类：GET SC:/shops 只供「元」位置误显示的门店数（老版缺陷）；POST common_seller_stat、GET SC:/members 结果写入 customerCount / staffCount 无渲染 → 死代码；GET SC:/me/orders 是 getDataFnMap.personal，只调用 enterprise 分支 → 死代码。原每次 onShow 重拉 → 进入与下拉刷新时拉取。运行核：V3 管理员打开订单总数 / 已支付数有值、动态有数据；V4 订单列表 / 订单标签 / 查看全部 / 管理页签两项、点动态进订单详情、非管理员无权限态",
    "endpoints": {
     "old": [
      {
@@ -8544,8 +8544,8 @@
     "pages/subpackage/transaction/transaction-detail/index"
    ],
    "mapping": "50-tab-manage/3-offline/12-trade/trade-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。老版 GET sc/v1/sellers/{id}/orders?id= 取 data[0] → 单条 GET tc/v1/orders/{id}?append=items,payments,address（D3，扫描「GET SC:/orders」即此）。InfoPage 订单 / 管理 → info-shell ✓；头卡「订单号:id」+ 状态名 + 已支付/部分支付与其它两种图标 ✓；二维码 pages/subpackage/transaction/transaction-detail/index?id ✓。商品信息 三列 商品 / 数量 / 价格 + 「共N项，合计，优惠（totalFee−realFee），应付」✓；用户信息 用户名 buyerName / 备注名、手机号（metadata.customField 姓名 / 电话，手机号脱敏）/ 用户ID ✓；订单信息 七项 ✓。交易标签卡 ✓；最新动态 + 查看全部 ✓；管理页签 交易标签管理 ✓。老版缺陷 → 新版：加载中头部「订单号:undefined」、取不到时空白 → 骨架 /「订单不存在或无权查看」/ 失败重试；门店名称取 sellerName（企业名）→ shopName；支付时间取 modifiedTime → 支付记录时间；汇付单号写死「-」→ 支付记录有则显示；价格不带 ¥ → ¥0.00；标签只显示 SHOP_TAG → 显示 TRANSACTION_TAG；「交易标签 ›」与「交易标签管理」都进 tag-select-list 且不带回调，onClickOrderTag（PUT SC:/orders/{id} 整单）从未挂到任何点击上 → 死代码，订单标签实际改不了 → 新版点卡 / 管理页签「交易标签」进 tag-picker（TRANSACTION_TAG，带已选）回传后 PUT tc/v1/orders/{id}（D27），成功 toast「修改标签成功」并重拉；交易标签管理 → tag/tag-list?type=TRANSACTION_TAG；动态按 targetType=task_v2（任务类型）查 → VINCI_TC_ORDER + 订单 id；管理页签「交易分组管理」只提示开发中 → 隐藏；原每次 onShow 重拉 → 进入与下拉刷新。已修：保存交易标签时只替换 TRANSACTION_TAG，订单上其它类型标签原样保留（同老版 onClickOrderTag 保留分级 / GROUP_TAG；原实现会把其它标签一并清掉）→ transaction-detail/index.js:93-96。运行核：V3 订单详情三张信息卡字段有值、汇付单号 / 支付时间字段名（hfSeqId|outTradeNo|tradeNo、paidTime|payTime）联调；V4 二维码浮层、查看全部、管理页签两项、不存在 id 显示「订单不存在」；V5 改交易标签保存（接口与 {id,tags} 局部更新语义待 D27 确认，测试企业验证不丢其它字段）",
    "endpoints": {
     "old": [
      {
@@ -9120,8 +9120,8 @@
     "pages/subpackage/transaction/new-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/12-trade/trade-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：交易首页、门店详情「订单管理」?shopId、商务中心「订单管理」✓。GET tc/v1/orders bizCode=701,501 · source=204 · sellerId · append=items,payments,fulfillment,address · shopId（有则带）✓；状态 Picker 七项（全部 / 待支付 10 / 已取消 11 / 超时取消 12 / 已部分支付 20 / 已支付 21 / 支付异常 99）进请求 ✓；触底分页 ✓。卡片：门店头像（固定图同老版）+ shopName + 订单号 + 状态名 ✓、商品行 名称 + ¥单价 + 数量 ✓、metadata.tagList / tags 标签 ✓、下单时间 YYYY/MM/DD HH:mm + 共计 ✓；点卡 → 订单详情 ?id ✓。老版缺陷 → 新版：Filter 搜索 / 排序与标签选择只改本地 filterConfig 不进请求 → nameLike / sort asc|desc / tagCode 都进请求；选 1 个标签时读 shopTagList 报错 → 正常显示；标签选择页标题「选择门店标签」→ 公共 tag-picker flat TRANSACTION_TAG「选择交易标签」；数量写死 x1 → quantity；商品图写死 → goodsPic 无则原图；金额不带两位小数 → ¥0.00；批量操作「编辑标签 / 回收」确认后只提示「功能开发中」（回收点取消也提示）→ 隐藏；空态只有「暂无数据」→「暂无 X 的订单」+「查看全部状态」/「暂无订单」，失败可重试；新版页内校验 ADMIN。扫描缺失 GET SC:/me/orders = getDataFnMap.personal，从不调用 → 死代码。已修：从详情返回重拉（原 useDidShow 每次重拉，详情可改交易标签）→ new-list/index.js:36,84。运行核：V3 列表卡片字段有值（shopName、商品、金额）；V4 状态切换 / 搜索订单号 / 排序升降 / 交易标签筛选（tagCode 参数名需联调，D27）、门店详情带 shopId 进入只看该店、空态「查看全部状态」、触底、详情返回刷新",
    "endpoints": {
     "old": [
      {
@@ -25912,8 +25912,8 @@
     "pages/subpackage/group/group-list/index"
    ],
    "mapping": "manual",
-   "status": "待核",
-   "note": "映射：商品架构「通用分组页」kind=activity",
+   "status": "已对齐",
+   "note": "V2 静态（group-list kind=activity）。入口：接龙首页 工具「接龙分组」/ 管理「接龙分组管理」（原两处都带 type=ACTIVITYS_GROUP）→ group-list?kind=activity（subpages/activitys/index.js:80）✓；页内校验 ADMIN / AREA_MANAGER（同接龙首页 root）。一级：GET SC:/catalogs type=ACTIVITYS_GROUP 全量 ✓、标题「接龙分组」✓、空态（原 Empty）+「添加分组」（空名「请输入分组名称」，POST →「创建成功」）✓；二级：标题 = 分组名 ✓、「关联接龙」✓、组内接龙 catalogId 分页 ✓、卡片 封面（COVER 缺省默认图）/ 名称 / 类型名（14 类）/ 浏览人数 参与人数 / 接龙时间 / 接龙创建人（ww-open-data）/ 创建时间 ✓、点卡 → activitys-detail?id ✓；「添加接龙」→ pick-list?kind=activity（原 activitys-select-list?mode=multi&type=ACTIVITYS_GROUP）✓；更多管理 编辑当前分组（「编辑成功」）/ 移除接龙（多选，「请选择需要移除的接龙」→ catalogs 与 metadata.catalogs 同写默认分组 →「移除成功」）/ 删除该分组（「请确认是否要删除该分组」→「操作成功」返回）✓；写分组同时写 catalogs 与 metadata.catalogs（JSON 串）同原 ✓（kinds.js:80）。扫描缺失归类：GET SC2:/activities、PUT SC2:/activities/{} → D3 统一 mc/v1（kinds.js:77 relay.list、:80 relay.update，同接龙列表 / 详情口径；原选择页本就用 mc/v1）；subpages/task/plan-detail、subpages/task/task-select-list → 死代码：type!=ACTIVITYS_GROUP 分支（页面由任务分组页拷贝），两处入口都带 type、一级固定查 ACTIVITYS_GROUP；select=true 选择模式无调用方 → 死代码。原行为 → 重构后行为：浏览人数写死 100 → metadata.view_num；组内列表原不带类型过滤（sc/v2）→ 带 14 类类型串（mc/v1，同接龙列表）；组内只拉第一页、触底重拉分组列表 → 10 条分页触底加载；添加回传 selectedShopList 按选择页当前页查找，组内已有但不在当前页的接龙变成 undefined 再 PUT（无 id 报错）→ 选择页即时改分组、只回传变化项；「移除接龙」置灰样式反了 → 组内为空时提示「组内暂无接龙」；删除分组不处理组内接龙 → 先移回默认分组再删。运行核：V3 一级分组、二级卡片字段有值，「接龙创建人」ww-open-data 是否渲染出姓名（新版 openid 取 owner.nickName，同原选择页；原分组页取 owner.login，若真机不出名需改 login）；V4 触底、点卡进详情、更多管理三项、非授权职位无权限态；V5 添加 / 移除 / 改名 / 删除分组（仅静态核：group-list/index.js:129-196）",
    "endpoints": {
     "old": [
      {
@@ -26083,8 +26083,8 @@
     "pages/subpackage/group/pick-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（pick-list kind=activity）。入口：接龙分组二级「添加接龙」→ pick-list?kind=activity&catalogId + init{catalog} ✓。功能点：标题（原自绘头「选择活动」→ 系统导航「选择接龙」）✓；搜索框 nameLike ✓；GET MC:/activities sellerId / type=14 类逗号串 / nameLike / 20 条分页 / 触底加载 ✓（kinds.js:77 relay.list 默认带 ALL_TYPES，同原 type 串）；卡片 封面（COVER 缺省默认图）/ 名称 / 类型名 / 浏览人数 参与人数 / 接龙时间 / 接龙创建人（ww-open-data openid=owner.nickName，同原 ContactPlugin）/ 时间 ✓；已在本组「已添加」否则「加接龙」（原「加活动」）✓；加 → PUT catalogs=[本组] + metadata.catalogs 并回传 add ✓；已添加 → 动作面板「移除后，该接龙将不会展示」·「移除接龙」→ 写默认分组并回传 remove ✓。扫描缺失归类：GET MC:/activities 在 kinds.js 分派表（KINDS.activity.list）→ 扫描漏算；GET MC:/plans = type==PLAN 分支，唯一调用方只传 ACTIVITYS_GROUP → 死代码。原行为 → 重构后行为：浏览人数写死 100 → metadata.view_num；选择页不写库、每次回传全部已选让分组页逐个重写 → 选择页即时改该接龙分组、只回传变化项；「已添加」判定只认分组页第一页 → 按接龙自身 catalogs / metadata.catalogs 判定（relay.groupOf）；动作面板文案「移除活动」→「移除接龙」。运行核：V3 列表字段、本组接龙显示已添加、创建人姓名渲染；V4 搜索、触底；V5 加 / 移除后分组页刷新（仅静态核：pick-list/index.js:49-85）",
    "endpoints": {
     "old": [
      {
@@ -26181,8 +26181,8 @@
     "pages/subpackage/group/single-select/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（single-select kind=activity&source=group）。入口：接龙详情「修改分组」→ single-select?kind=activity&source=group&checkId=当前分组（原 activitys-detail → group-select-list?choose=true&checkItemId&checkItemType=ACTIVITYS_GROUP，subpages/activitys/activitys-detail/index.js:85）✓。功能点：GET SC:/catalogs type=ACTIVITYS_GROUP ✓（新版全量；原 getList 不带分页参数只取接口默认首页）；分组行 图标 / 名称 / 当前分组打勾 ✓；点行回传 chooseOver {item} 并返回 ✓（openPage 'choose' 通道），详情页写 catalogs + metadata.catalogs 并提示「修改分组成功」✓；空态 ✓。原行为 → 重构后行为：无「默认分组」行，接龙一旦进组无法从详情改回默认 → 首行固定「默认分组」（未分组的接龙 checkId=default 打勾）；图标借用「设备巡检模版」→ 接龙分组图标；加载失败无提示 → 失败可重试。运行核：V3 列表与当前分组打勾；V4 选中后详情分组名更新；V5 详情写库（随 activitys-detail）",
    "endpoints": {
     "old": [
      {
@@ -26226,8 +26226,8 @@
     "subpages/product/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。页内校验 ADMIN（原页内不判权，入口限管理员）✓。info-shell 三页签 商品 / 菜单 / 管理（原 InfoPage tabList，图标同原）✓。商品：头卡 +「创建一个商品」→ type-list?mode=pick&type=GOODS_TYPE_MANAGE（预置「基本商品」3 类，原 select-type-list + setBackInfo BasicTypeForm）→ product-edit-new?from=index ✓；企业全部商品 › → product-list-new（原带 redirectUrl=navigator，新版不需要）✓、总数（原 products.getList total → listPlatform pageSize=1 total，失败「—」）✓；商品数据 三格 + 日期范围 / 数据指标切换，本月新增 / 活跃数「—」、图表「暂无数据」（B1，原写死 119/0/0 + 全零折线）✓；商品类型 = 系统 3 类 + GOODS_TYPE_MANAGE 自定义（图标 body.logo），行 → product-list-new?type&name ✓；查看全部 → product-list-new?view=all&grid=type ✓（见已修）；商品管理「商品标签」→ tag-list?type=PRODUCT_TAG（原 tag-group-list + infoPage）✓；最新动态 footprints VINCI_SC_PRODUCT + 查看全部 → trends-list?targetType=VINCI_SC_PRODUCT ✓，点动态带商品 id → product-info（新增）。菜单：企业全部菜单 › → product-list-new?view=menu（原 product-shop-list）✓、数量取 products total ✓；「共发布门店」原写死 2300 →「—」；菜单数据卡同商品（B1）✓；菜单管理 菜单模版 / 模板绑定原 url 为空（点了无反应）→ 提示「功能开发中」；门店菜单原链到商品标签 tag-group-list（错链）→ 选门店 → store-product/list；「创建一个菜单」原 functionPath 指 pages/subpackage/coupons/coupons-edit（创建卡券，错链）→ 同门店菜单入口；菜单动态「查看全部」原 targetType=INSPECTION（巡检，错）→ VINCI_SC_PRODUCT。管理：商品类型管理 → type-list?mode=manage&type=GOODS_TYPE_MANAGE（原 compon/list/template-list + setBackInfo OtherTypeList）✓、商品分组管理 → group-list?kind=product（原 template-group-list-product?type=PRODUCT_GROUP）✓、商品标签管理 → tag-list?type=PRODUCT_TAG ✓；配置使用范围、商品模版管理两项原已注释（A5 / 不可达）。onShow 重拉总数与动态 ✓；下拉刷新 ✓。扫描缺失归类：跳转 pages/subpackage/coupons/coupons-edit = 菜单 Tab「创建一个菜单」的老版错链（原行为：进创建卡券 → 重构后：选门店 → 门店商品）；产品管理 / 配方管理 / 物料管理三组整段注释 → 死代码。遗留核对 compon/list/catalog-list：老版首页无直接入口，入口是 管理 › 商品类型管理（template-list）顶部「新增分类」→ catalog-list?type=GOODS_TYPE_MANAGE，属活入口；新版同链路 type-list?mode=manage「新增分类」→ compon/catalog-list（compon/type-list/index.js:84）已在，不需在首页加。菜单 Tab：A6 建议隐藏，但老版「企业全部菜单」是门店商品（native navigator）的唯一活入口，新版菜单 Tab 也是 store-product 唯一入口 → 按 A42 建议默认保留菜单 Tab（A6 只作用于卡券包 Tab）。已修：商品类型「查看全部」原进旧 product-list（筛选格为「商品类型」），新版误进 product-list-new 默认分组视图 → 改进 product-list-new?view=all&grid=type → miniprogram/subpages/product/index.js:131、index.wxml:37。运行核：V3 管理员打开三页签，商品总数 / 菜单数 / 类型 / 动态有值；V4 类型行带标题与类型预选、查看全部进「商品类型」格视图、企业全部菜单进菜单视图、管理三项、创建一个商品选类型后进表单、门店菜单选门店进门店商品、onShow 刷新；非管理员显示无权限",
    "endpoints": {
     "old": [
      {
@@ -26330,8 +26330,8 @@
     "subpages/product/product-list-new/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。新版 miniprogram/subpages/product/product-list 是重定向壳：带原参数 redirectTo product-list-new?view=all&grid=type（去掉 view/grid/redirectUrl）。老入口仅商品首页 商品类型「查看全部」（现直达 grid=type 视图）。功能点：筛选类型「商品类型」宫格 = GOODS_TYPE_MANAGE 自定义类型 + 天猫 / 京东 / 抖音店铺（GOODS_TYPE_MANAGE_1/2/3），带 type 进入时预选 ✓（filter-grid gridMode=type，点选按 type 过滤并与类型下拉同步）；搜索 nameLike ✓；「选择商品标签」PRODUCT_TAG ✓；shopId ✓；listPlatform 50 条一页、下拉 / 触底 ✓；行点击 → product-info?id ✓。原行为 → 重构后行为：类型宫格选中值（gardValue）与标签（shopTagList）从不进请求 → 都进请求；下拉框是「未分类 / 堂食 / 卡券 / 外卖 / 商城商品」按门店商品标签码（dine-product 等）传 tagCode → 按 A44 建议默认不保留，合并后用统一类型下拉（全部类型 / 系统 3 类 / 自定义 / 平台店铺类型）按 type 过滤，标签筛选另走 PRODUCT_TAG（原型「类型宫格视图 其余同企业商品库」）；行只显示名称 + 首标签 → 统一商品卡（含上下架 / 编辑 / 批量，同 product-list-new）。扫描缺失归类：PUT SC:/products/{}/on、/off 在老页只被 listNote 内按钮调用，listNote 定义后未渲染（老版列表整段注释）→ 死代码；新版卡片上下架经 svc.setStatus 已有。跳转 product-edit（gotoAdd / gotoEdit）同为死代码（添加按钮注释、listNote 未用）。运行核：V3 首页类型「查看全部」与旧路由均落到「商品类型」格视图、平台店铺三格显示；V4 点格过滤（请求带 type）、再点取消、与下拉同步",
    "endpoints": {
     "old": [
      {
@@ -26448,8 +26448,8 @@
     "subpages/product/product-list-new/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。页内校验 ADMIN ✓。标题「商品列表」，带 name 时为类型名 ✓。筛选类型「分组」宫格（filter-grid，catalogs PRODUCT_GROUP 全量，默认分组在首，再点取消）→ catalogId ✓；搜索「请输入名称」→ nameLike ✓；类型 Picker（全部类型 / 系统 3 类 / GOODS_TYPE_MANAGE 自定义，带 type&name 进入时预选）✓；「不限标签」→ tag-picker PRODUCT_TAG，多选显示「首个 等N个标签」→ tagCode ✓；门店详情带 shopId → shopId ✓。业主问「商品类型」筛选：已核实真正进请求 —— onType / onTypeGrid 设 this.type，fetchPage 里 if (this.type) params.type = this.type（product-list-new/index.js:103），经 svc.listPlatform → GET sc/v1/products?sellerId&type=…（services/product.js listPlatform 原样透传），与老版 productTypeList[selectedCurrent].type 同参。列表 listPlatform 50 条一页，下拉 / 触底 ✓。卡片：商品ID + 状态（按 status 映射，原读 statusName）、封面（无则默认图）、名称 + 类型角标（找不到「未知类型」）+ ¥价格（分→元，D1；原显示原值）、描述（去富文本标签）、标签、所属门店 + 创建时间 ✓；点卡 → product-info?id ✓；下架 / 上架 PUT products/{id}/off|on ✓（原不等结果就重拉 → 成功后只改该卡）；编辑 → product-edit-new?mode=edit&id（原 ?id=）✓；「···」→ 删除 → 确认「确认删除此商品？」→ DELETE → 重拉 ✓。底栏 新增商品 → type-list pick → product-edit-new?from=list（带 shopId 时一并传，新增）✓；批量操作：勾选 / 全选 / 取消选择、编辑标签 / 回收 / 取消编辑 ✓。扫描缺失归类：PUT SC:/products/{}/on、/off 新版经 svc.setStatus 拼 URL（request 直调），扫描只认到形状 ≈ → 已覆盖。原行为 → 重构后行为：批量编辑标签按勾选数开 N 次选标签页、覆盖成同一组、确认框写「设备」→ 只开一次、按商品追加去重（C8）、文案「商品」、汇总成败；批量回收不等结果逐条提示成功、文案「设备」→ 全部完成后汇总；触底 pageNum 加两次跳页 → 每次一页；列表空只有 Empty → 区分无结果 / 暂无 / 失败重试；onDidShow 每次重拉 → 从详情 / 编辑 / 新增返回时重拉。运行核：V3 列表有值、类型角标 / 价格 / 门店不出 undefined；V4 分组格、搜索、类型下拉（确认请求带 type）、标签筛选、shopId 过滤、触底翻页、批量勾选与未勾选提示；V5（待测试环境）上下架、删除、批量编辑标签、批量回收",
    "endpoints": {
     "old": [
      {
@@ -26592,8 +26592,8 @@
     "subpages/product/product-edit-new/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。老页（旧商品表单，标题写死「编辑商品」、按钮「发布」）只做新建：入口 ① product-detail「我要上架」?id&type=copy（product-detail 本身在老版无可达入口，见该页）② product-template-list / product-template-list-new 类型格（两页不重构、新版不可达）③ product-list 的 gotoAdd / gotoEdit（死代码）。新版合并为 product-edit-new?mode=copy&id=（市场商品「我要上架」），读平台商品预填名称 / 描述 / 图片 / 价格 / 单位，门店与分组置空，按新建提交 ✓；字段与校验同 product-edit-new ✓。扫描缺失归类：GET SC:/shops 原取门店列表做关联门店 Picker（默认选第一个门店）→ 挪到 subpages/shop/picker；跳转 subpages/shop/defined-tag-list（onClickDefinedTag 管理架构选择）在 JSX 无调用（仅定义）→ 死代码。原行为 → 重构后行为：type=copy 时不读 id、内容全空 → 预填平台商品；把路由 type/name 作为 {code,name} 塞进 tags 首位（copy 时塞入 code=copy）→ 不再塞；价格 ×100 → 统一 D1；横幅缺失提示「请上传店铺封面」→「请上传商品横幅」；「商品类别 暂无类别」「商品规格 添加规格」弹层无保存逻辑、「商品排序」只读占位 → 不做（无功能）；成功后 navigateBack(2) → 退回打开前页面。运行核：V3 带平台商品 id 进入 mode=copy 预填有值（需有平台商品 id，入口不可达时以深链核）；V5（待测试环境）复制上架保存",
    "endpoints": {
     "old": [
      {
@@ -26704,8 +26704,8 @@
     "subpages/product/product-edit-new/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。页内校验 ADMIN ✓。nav-header「创建商品 / 编辑商品」（原有 id 即编辑；新版 mode=edit 或带 id 非 copy 即编辑，兼容原 ?id=）✓；页签 商品 · 设置 ✓；底栏 取消 / 保存（原 BottomBtnGroup）✓。商品基础信息：商品名称*「请填写」✓、商品分类显示所选类型名 ✓、关联门店* → subpages/shop/picker?kind=shop&mode=single（原 group-select-list?type=shop）、编辑态置灰不可点 ✓、商品分组 → group/single-select?kind=product&source=group&none=1&checkId（原 group-select-list?type=group&checkItemType=PRODUCT_GROUP，默认「默认分组」）✓、商品描述 textarea ✓。商品素材：商品图片* / 商品横幅* 各 1 张 ✓。销售信息：价格*、库存（metadata.quantity）、销售单位 Picker ✓。设置：商品标签 → tag-picker PRODUCT_TAG（原 tag-select-list），已选显示标签 / 「未设置」，写入时 metadata.code=PRODUCT_TAG、eid=id ✓。校验顺序与文案同原（名称 / 门店 / 图片 / 横幅 / 价格），新增库存数值校验 ✓。提交 POST / PUT products（media COVER + BANNER，isPackage 保留）✓；编辑 → 回传 saved 返回；新建自首页 → 退过类型页后打开 product-list-new（原 redirectTo product-list-new?redirectUrl&from）；其它 → 返回 ✓。扫描缺失归类：GET SC:/shops 原用于填 shopClass 供门店名回显 → 挪到门店选择页 subpages/shop/picker（已在门店节点）；GET CC:/contents?type=PRODUCT 原只为把类型模板的 control_list / inspectionTemplate 拷进表单再随 POST 提交（商品无此字段，对系统类型恒为空）→ 不再请求；GET SC:/catalogs?type=PRODUCT_GROUP 原填 catalogList，Picker 已注释、未渲染 → 死代码，分组改由 single-select 取。原行为 → 重构后行为：「商品分类」从门店列表里找类型 id，永远空白 → 显示类型名；编辑回显 shopId 写死 681c6b62…、catalogs 被门店名覆盖 → 保留原门店与分组；回显图片为数组、保存取 .url 总提示「请上传商品图片」→ 统一 URL 数组；门店选择拿分组 id 比对永不打勾 → 按门店 id 回显；不等返回 1 秒后跳转、失败也跳 → 成功才跳；价格按元原值提交 → 按元录入、存分（D1）；单位借用状态码、回显取 status → 存中文（C15），旧码回显转中文。运行核：V3 编辑态回显名称 / 类型名 / 门店 / 分组 / 图片 / 价格（元）/ 库存 / 单位 / 标签；V4 选门店、选分组（含「不选择分组」回默认分组）、选标签、各校验提示；V5（待测试环境）新建 / 编辑保存、从首页新建后落到商品列表",
    "endpoints": {
     "old": [
      {
@@ -26935,8 +26935,8 @@
     "subpages/product/product-detail/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。老版入口：connect-market 的 AppList gotoPage=product-detail copy=true，但 AppList 内 navigateTo 已注释（实际跳微信小店，见 subpages/connect/connect-market 结论），故老版无可达入口，仅深链 / 分享卡片可进；新版同样无站内调用方，页面保留供深链（原型「待确认：互联商城入口是否保留」）。功能点：GET sc/v1/products/{id}（products-platform.get）✓；系统导航标题设为商品名 ✓；横幅轮播（BANNER，无则用 COVER）✓、名称、简介 ✓、分享按钮 open-type=share + onShareAppMessage ✓；卡片单「详情」页签 + 图文 / 视频（DETAIL 优先，否则 INTRODUCTION）✓、无图文「暂无详情」；底栏 带 copy 时「我要上架」→ product-edit-new?mode=copy&id（原 product-edit?id&type=copy）✓、「联系客服」wx.openCustomerServiceChat ✓。原行为 → 重构后行为：价格位整段注释、显示空白 → 显示 ¥价格（分→元，D1）；客服链接与 corpId 写死 → 优先 metadata.kfUrl / kfCorpId，缺省回落原平台客服链接与 CORPID（C16）；分享 path 带 sid / inviterUserId（只供已注释的「购买」market-pay 使用）→ path 只带 id（平台商品接口不按企业取，sid 不需要）；useDidShow 每次重拉 → onLoad + 下拉刷新；「购买」按钮已注释 → 不做。运行核：V3 深链 ?id=平台商品id 打开有横幅 / 名称 / 详情 / 价格；V4 带 copy 显示「我要上架」并进表单预填、分享卡片；真机核 联系客服",
    "endpoints": {
     "old": [
      {
@@ -27097,8 +27097,8 @@
     "subpages/product/product-info/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。页内校验 ADMIN ✓；无 id「参数缺失，商品不存在」、404「商品不存在或已被删除」、失败可重试（新增）。info-shell 青色（原 InfoPage backColor #13c2c2）页签 商品 · 设置 ✓；头卡 图标 + 商品名 + 简介（空「暂无简介」）✓、小程序码 qrcode=subpages/product/product-info/index?id（原 showQrcode）✓、「···」打开动作面板（原 headerRightConfig）✓。商品：商品数据 价格（分→元，整数不补 .00，同原 price/100）+「元」+ 所属门店 ✓；商品标签卡 标签 / 「暂无标签」，点卡 → tag-picker PRODUCT_TAG → PUT products/{id} →「修改标签成功」并重拉 ✓；常用工具「更多」✓；最新动态 footprints + 查看全部 → trends-list ✓。设置：商品分组（设置商品分组更好细分管理 + 分组名）→ group/single-select?kind=product&source=group&checkId（原 group-select-list?type=group&checkItemType=PRODUCT_GROUP）→ 整对象 PUT →「修改分组成功」✓；商品标签（同上，右侧显示首个标签 等n个 / 未设置）✓。动作面板：下架 / 上架（按 status）→ PUT products/{id}/off|on →「操作成功」✓；编辑 → product-edit-new?mode=edit&id，返回刷新 ✓；删除 →「确认删除此商品？」「删除后将会永久失效」确认删除 → DELETE →「操作成功」→ 返回 ✓。扫描缺失归类：PUT SC:/products/{}/on、/off 新版经 svc.setStatus 拼 URL，扫描只认到 ≈ 形状 → 已覆盖；GET SC:/catalogs?type=PRODUCT_GROUP（getCatalogList）结果 catalogList 未被渲染 → 死代码（分组改由 single-select 取）。原行为 → 重构后行为：getproductInfo 调 products.getInfo(shopId)（shopId 通常为空，请求 products/undefined）与 getInfo(id)，结果 count / productInfo 均未使用 → 删除；InfoPage infoList（商品名 / 所属门店 / 商品分类 / 创建时间）组件不渲染 → 不做；「商品数据」卡 onClick navigateTo('') 空链 → 不可点；「更多」无动作 → 打开同一动作面板；动态按 targetType=task_v2 查（查到的是任务动态）→ VINCI_SC_PRODUCT + targetId=id，查看全部同；上下架 / 删除不等结果 1 秒后返回 → 上下架成功后原页刷新，删除成功后返回；改标签原 PUT {id,tags} 局部更新 → 整对象 PUT（与分组一致）。运行核：V3 列表点卡进入，名称 / 简介 / 价格 / 门店 / 标签 / 分组 / 动态有值；V4 页签切换、二维码浮层、查看全部动态、选标签 / 选分组页回传（取消不写）；V5（待测试环境）上下架、改标签、改分组、删除",
    "endpoints": {
     "old": [
      {
@@ -27804,8 +27804,8 @@
     "subpages/product/product-list-new/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。新版 miniprogram/subpages/product/product-shop-list 是重定向壳 → product-list-new?view=menu（去掉 view/redirectUrl，其余参数带过去）。老入口：商品首页 菜单页签「企业全部菜单」（新版直达 ?view=menu）。功能点：标题「商品列表」✓；搜索「请输入名称」→ nameLike ✓；门店类型 Picker（全部类型 / 餐饮店铺 / 社区 / 水站 / 外卖店铺 / 商城店铺 / 知识店铺 / 应用店铺 / 招聘店铺）→ type ✓；「选择门店标签」SHOP_TAG → wxTagIds ✓；「现有商品N件」= total ✓；行：名称 +「售价」（分→元，整数不补 .00，同原 price/100）、「描述：」、「商品来源：门店名」+ 箭头 ✓；GET SC:/products 20 条一页、下拉 / 触底 ✓；无批量底栏 ✓。原行为 → 重构后行为：带 shopId 时每次渲染都调 products.delete(shopId)（误删请求）→ 删除该请求，shopId 作为 shopId 过滤（原写 params.id）；点行把商品 id 放进 shopId 打开 product-info，详情空页 → product-info?id=；pageSize=0 / page=0 → 20 条一页；mount 时额外 products.getList（sort=createdTime,desc，pageSize 10）结果 productList 未渲染 → 删。扫描缺失归类：GET SC:/shops/count（shopsCount，城市 / 标签分组节点）结果写入 cityList / tagList，但页面未渲染这两个列表 → 死代码；GET BC:/tags/{}（getParentTag）无调用方 → 死代码；跳转 subpages/shop/shop-list 只在未渲染的 getNodeList 节点里 → 死代码。运行核：V3 菜单视图有数、行字段有值；V4 搜索、门店类型（确认接口是否识别 type，见原型十一节）、门店标签、点行进商品详情、触底翻页",
    "endpoints": {
     "old": [
      {
@@ -27925,9 +27925,9 @@
    "newRoutes": [
     "pages/subpackage/group/pick-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。→ pages/subpackage/group/pick-list?kind=product&catalogId=（init {catalog}）。老入口：template-group-list-product 二级「添加商品」。功能点：标题「选择商品」✓；搜索（原 AtSearchBar，按 nameLike）✓；GET sc/v1/products（listPlatform）20 条一页、触底翻页 ✓；行：封面（无则默认图）、名称 + 类型角标（系统 3 类 + GOODS_TYPE_MANAGE 自定义，找不到「未知类型」）、描述、「价格： ¥」、「所属门店：」、创建时间 ✓；「加商品」→ 已添加 ✓；点「已添加」→ 动作面板「移除后，该商品将不会展示」「移除商品」✓。扫描缺失归类：GET sc/v1:/products 新版经 kinds.product.list → product.listPlatform 调用（KIND 分派由 getKind 取，扫描未代入）→ 已覆盖；GET SC:/contents（GOODS_TYPE_MANAGE 类型名）原用于卡片角标 → 本轮补上（见已修）。原行为 → 重构后行为：每次「加商品」回传全部已选，上一页对每个已选商品重复整对象 PUT 并在 1 秒后重拉 → 选择页直接把该商品 PUT 到当前分组、只回传变化项 add / remove；「已添加」初值取上一页已加载的第一页 10 条 id → 按商品当前所属分组判断；移除项文字灰色（有商品时）→ 正常红色；价格显示原值 → 分→元（D1）。已修：商品卡类型角标原只认系统 3 类，自定义类型不显示 → kinds.product.prepare 首页前取 GOODS_TYPE_MANAGE 类型名，找不到显示「未知类型」→ miniprogram/pages/subpackage/group/kinds.js:14、:26、:40，pick-list/index.js:29。运行核：V3 列表有值、自定义类型商品角标显示类型名；V4 搜索、触底翻页、已在组内的显示「已添加」；V5（待测试环境）加商品 / 移除商品后上一页刷新",
    "endpoints": {
     "old": [
      {
@@ -28080,8 +28080,8 @@
     "pages/subpackage/group/group-list/index"
    ],
    "mapping": "manual",
-   "status": "待核",
-   "note": "映射：商品架构「通用分组页」kind=product",
+   "status": "已对齐",
+   "note": "V2 静态。映射：商品架构「通用分组页」kind=product（pages/subpackage/group/group-list?kind=product）。老入口：商品首页 管理 › 商品分组管理（?type=PRODUCT_GROUP）。页内按 kind 判权（product 仅 ADMIN）。一级（标题「商品分组」）：GET SC:/catalogs?type=PRODUCT_GROUP 分组行 图标 + 名称 + 箭头 → 二级 ?pid&name ✓；底部「添加分组」→ 输入弹层「添加分组」「请输入分组名称」（空名提示同文案）→ POST catalogs {name,order:'',icon:'',type:PRODUCT_GROUP} →「创建成功」✓。二级（标题为分组名，GET catalogs/{pid}）：「关联商品」+ 组内商品 listPlatform?catalogId 10 条一页 ✓；卡片 封面 / 名称 + 类型角标 / 描述 /「价格： ¥」/「所属门店：」/ 创建时间 ✓；点卡 → product-info?id ✓；底部 添加商品 → pick-list?kind=product&catalogId ✓、更多管理 → 编辑当前分组（PUT catalogs，「编辑成功」）· 移除商品（勾选模式，取消 / 移除，未勾选「请选择需要移除的商品」，PUT 商品 catalogs=默认分组，「移除成功」）· 删除该分组（「提示」确认删除 #ff4d4f → DELETE catalogs/{pid} →「操作成功」→ 返回）✓；下拉刷新 ✓。扫描缺失归类：GET sc/v1:/products、PUT SC:/products/{} 新版经 kinds.product.list / move（listPlatform / 整对象 update）调用，扫描未代入 getKind 分派 → 已覆盖；GET SC:/contents（类型名）→ 本轮补上（见已修）。原行为 → 重构后行为：一级触底调用 getCatalogList 重拉第一页 → 一级全量、二级触底加载组内下一页；二级 productsPlatform.getList({catalogId}) 不带分页参数 → 10 条一页；删除分组不处理组内商品 → 先把组内商品移回默认分组，全部成功才删，失败提示不删；组内有商品时「移除商品」置灰（逻辑反了：有商品才可点却显示灰）→ 正常显示，无商品时点提示「组内暂无商品」；一级无分组空白 →「暂无分组」+ 添加；select=true 多选确认模式（finishDefinedSelectList）全仓无调用方 → 死代码；创建时 level≠1 写 params.metadata.parentId 会因 metadata 未定义报错（二级无添加分组按钮，不可达）→ 不做；价格显示原值 → 分→元（D1）；自定义青色头 → 系统导航。已修：组内商品卡类型角标原只认系统 3 类 → 补自定义类型名、找不到「未知类型」→ miniprogram/pages/subpackage/group/kinds.js:14、:26、:40，group-list/index.js:89。运行核：V3 一级分组列表、二级组内商品有值（角标 / 价格 / 门店）；V4 触底翻页、点卡进详情、添加商品页回传后刷新、移除勾选模式进出；V5（待测试环境）添加 / 编辑 / 删除分组、移除商品",
    "endpoints": {
     "old": [
      {
@@ -28314,8 +28314,8 @@
     "pages/subpackage/group/single-select/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。→ pages/subpackage/group/single-select?kind=product&source=group|shop&checkId&none=1。老入口：product-edit-new 关联门店（type=shop）/ 商品分组（type=group），product-info 设置页签 商品分组（type=group）。新版：分组 → single-select?kind=product&source=group（表单带 none=1，详情不带）；关联门店改走门店节点统一选择页 subpages/shop/picker?kind=shop&mode=single（single-select 的 source=shop 分支保留、商品节点不再调用）。功能点：标题「选择列表」✓；分组 GET SC:/catalogs?type=PRODUCT_GROUP 全量（原 getAll + checkItemType）✓；行 图标 + 名称，当前项打勾（checkId）✓；点行回传 choose{item} 并返回（原 eventChannel chooseOver{item}）✓；末尾「不选择分组 / 不选择关联门店」✓；空列表 Empty ✓；门店列表 GET SC:/shops（原 shop.getList）✓。原行为 → 重构后行为：「不选择」回传空串，调用方把 \"\" 写进 catalogs → 回传 null，调用方回到「默认分组」；列表无「默认分组」项，选了别的组就回不到默认 → 首项加「默认分组」；门店模式拿分组 id（checkItemId=catalogs[0].id）比对，门店永不打勾 → 门店走 shop/picker 按门店 id 回显；商品详情改分组时选「不选择分组」原 PUT catalogs=[{id:undefined}]（数据被写坏）→ 详情页不给「不选择」，用首项「默认分组」；useDidShow 每次重拉 → onLoad + 下拉刷新。运行核：V4 表单 / 详情进入，当前分组打勾、选中回传、「不选择分组」回默认分组、取消返回不改值",
    "endpoints": {
     "old": [
      {
@@ -55459,8 +55459,8 @@
     "pages/store-product/list/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（合入 pages/store-product/list）。入口核对：老版 navigatorType=product（缺省值）唯一活入口 = 商品首页「菜单」Tab › 企业全部菜单 → product-shop-list?redirectUrl=navigator › 区域 / 架构节点 → shop/shop-list?redirectUrl › 点门店 → navigator?shopId&shopType（shop-detail「商品管理」去的是 product-list-new，不经原生页）；native/config/workspace.js 原生工作台「店铺资源 › 商品」、ucenter/catalog 的 shopManager / managementSetting 分支属原生工作台，新版本分支不可达（A19）。新版入口：商品首页菜单 Tab「门店菜单 / 创建一个菜单」→ shop/picker 单选 → store-product/list?shopId&shopType&shopName（subpages/product/index.js:143-148）✓。功能点：按门店类型过滤 PRODUCT_TYPE 六类（堂食 / 外卖 / 商城 / 应用 / 课程 / 招聘职位，卡券商品原已注释）✓（services/product.js:46 STORE_PRODUCT_TYPES 与原 config/shop.js 逐项一致：type / catalogType / tagCode / shopTypeList）；类型行 → 门店商品列表（原 navigator 列表行 → workspace/product?productTypeName&shopId&type&shopType&tagCode&catalogType）→ 新版多于一类时顶部 tabs 分段、一类时直接进列表 ✓；无可用类型「~暂无门店商品~」✓；导航标题「商品管理」→ 当前类型名。死代码：special / orderManager 分支（已注释，落空到 product 分支）、managementSetting / shopManager（引用未定义的 shopInfo，运行即报错，且只从原生工作台进）、default 分支。老版缺陷：类型列表页与商品页两跳 → 合一页分段。运行核：V3 选一家餐饮门店进入出现 堂食 / 外卖 / 商城 三段、零售门店只一段；V4 分段切换标题随类型变、非管理员无权限态",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -55499,8 +55499,8 @@
     "pages/store-product/form/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "有意不做（A43）",
+   "note": "V2 静态（pages/store-product/form）。入口：门店商品列表 编辑 / 新建商品 ✓。回显 GET SC:/products/{} append=goods_list ✓：封面 / 名称 / 横幅（1 张）/ 价格（分 → 元）/ 描述 / 分类 / 排序 / 规格（goodsList.specs → 规格名 + 价格）/ 属性 / 单位 / 状态 ✓。分类 Picker GET SC:/catalogs type=catalogType&scopeId=shopId&sort=order,desc（全量）✓（扫描「GET SC:/catalogs{}」= qs 拼接形状差，新版已调 svc.catalogs.all；原另带 scopeType=VINCI_SC_SHOP，新版与分类设置页同口径只按 scopeId）。校验顺序与文案 请上传商品封面 / 请填写商品名称 / 请上传商品横幅 / 请填写商品价格 ✓；保存 POST / PUT SC:/products（整对象，price ×100、media COVER+BANNER+INTRODUCTION、catalogs 缺省 {default,未分类}、specs / goodsList 由规格生成、attrs、unit、shopId、type、metadata 逐键字符串化）✓，成功才返回；编辑态 上下架设置（PUT on / off）、售罄设置（置满 = PUT on / 售罄 = PUT sold-out，下架时隐藏）✓、「删 除」确认「确定要删除商品？」→ DELETE ✓；取消返回 ✓。规格 / 属性 / 单位三页并为页内弹层（见各条）。扫描缺失归类：PUT SC:/products/{}/on|off|sold-out = 新版 svc.setStatus(id, action) 拼路径（≈ SC:/products/{}/{}，同一组接口）；GET SC:/tags categoryCode=004 只给「添加标签」checkbox 用，该块已注释 → 死代码；couponList?pageType=choose 跳转只在 tagCode=coupon_product 时出现，而 PRODUCT_TYPE 里卡券商品已注释 → 不可达（新版保留卡券行，走 coupon-list?pageType=choose&radio=1）；mini_app_product 的 模版Id / extJSON 两栏：PRODUCT_TYPE 无此 tagCode → 死代码；?copy 复制模式无调用方 → 死代码。老版缺陷：新建标题停在 json 的「堂食设置」（addProduct 不带 productTypeName）→「新建 / 编辑{类型名}」；规格 / 属性 / 单位经 app.globalData 回写且 onLoad 里整体覆盖 app.globalData → 页内弹层；保存后不提示 → 「保存成功」。已修：① 新建封面缺省为原默认图「商品默认.png」，不传图也能保存（新版原为空数组，必须上传）→ pages/store-product/form/index.js:14,25,75；② 分类 Picker 首项「未分类」（原 catalogList 初值，可把已分类商品改回未分类；新版原无此项且无企业分类时禁用）→ form/index.js:15,54、index.wxml:16；③ 描述文字块按原 subDescribeDataFormat 写 JSON 字符串（url 占位 logo），读时 JSON.parse 兼容未编码数据；只替换首个文字块，其余介绍块（含后续文字块）原样保留（原 keepIntro 会丢后续文字块）→ form/index.js:17,63,78,178,182。A43（待确认）：老版「商品描述」为 describe 图文编辑器（文字 / 大图 / 小图 / 视频 / 加粉块），新版只有一段文字，已有图片 / 视频 / 加粉块保存时原样保留 → 建议默认：本期只编辑文字，图文块保留不丢；入口仅在菜单 Tab 链路，低频。运行核：V3 编辑回显各项（尤其旧数据描述不带引号、规格价格为元）；V4 分类 Picker 含「未分类」、三弹层校验文案、非管理员无权限态；V5 新建（缺省封面）/ 编辑 / 删除 / 上下架 / 售罄写库（仅静态核），确认 C 端点单页描述文字显示正常",
    "endpoints": {
     "old": [
      {
@@ -55727,8 +55727,8 @@
     "pages/store-product/list/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（pages/store-product/list）。入口：navigator 类型行（见 navigator 条）。功能点：GET SC:/products shopId / type / status / sort=order,desc ✓（扫描「GET SC:/products{}」= 老版 Url_Products + qs.stringify 字符串拼接的形状差，与新版 svc.list 同一接口 sellers/{sellerId}/products，非缺口）；左分类右商品、分类按 order 倒序、点左侧分类滚到对应段 ✓；商品卡 封面（原 media[0]，新版优先 COVER）/ 名称 / 「价格：x.xx」（分 → 元）✓；按钮 编辑 → form?mode=edit&id（原 productAdd?id&shopId&shopType&catalogType&productTypeName&productType&tagCode）✓、下架（ON / SOLD_OUT 时）/ 上架（OFF）/ 售罄（ON）/ 置满（SOLD_OUT，PUT on）→ PUT SC:/products/{}/{on|off|sold-out} ✓；底栏三段：状态筛选 全部 / 上架 / 售罄 / 下架（ActionSheet，原自定义 select）✓、分类管理 → catalog?shopId&catalogType&typeName（原 catalogs_ta?shopId&shopType&type&tagCode&catalogType&productTypeName）✓、新建商品 → form?mode=create（原 productAdd?shopId&productType&catalogType&tagCode）✓；空态「商品在哪里」✓；下拉刷新 ✓；从表单 / 分类页返回刷新 ✓（原 onShow 每次全量重拉 → 跳出过才重拉）。死代码：productPackageAddOrUpdate（套餐，无绑定）、pagePath 表（只有 addProduct 用写死路径）、新建「单品 / 套餐」select（已注释）、product_b.wxml（未引用）。老版缺陷：100 条一页递归拉全 → 20 条分页、触底加载；无分类（catalogs 为空）的商品被跳过、列表看不到也无法编辑 → 归入「未分类」段；状态切换后全量重拉 → 只改该卡（筛选不符时重拉）；media 为空时 media[0].url 报错 → 缺省图；页内不判权 → 校验管理员（入口本为管理员）。运行核：V3 有商品门店列表分类 / 价格有值；V4 状态筛选四项、左侧分类定位、触底加载第 2 页、返回刷新；V5 上架 / 下架 / 售罄 / 置满（写操作，仅静态核：pages/store-product/list/index.js:110-120）",
    "endpoints": {
     "old": [
      {
@@ -55809,8 +55809,8 @@
     "pages/store-product/form/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（并入 pages/store-product/form 的「销售单位」底部弹层）。入口：表单「销售单位」行（原 navigator ../productUnit/productUnitChoice）✓。功能点：单位单选 份 / g / 件 / 斤 / 袋 / 个（原 units，显示 code）+ 底部「保存」✓；当前单位高亮回显 ✓；提交 product.unit = 单位文字（原 unit.code，同为中文 / g）✓；未选显示「未选择」✓。差异：新版单位表多「杯」（services/product.js:58 STORE_UNITS，与 C15 商品单位口径一致，属新增项）；原进入即默认选中第 1 项「份」、直接保存即写「份」→ 新版未点选保存保持未选择。死代码：「编辑」→ productUnitEdit（已注释，架构表「不重构」）、clickEdit 空函数。原行为 → 重构后行为：经 app.globalData 回写、标题空白 → 页内弹层。无接口、无跳转。运行核：V4 弹层选中高亮、保存后行显示单位；V5 随表单保存 unit 字段",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -55883,8 +55883,8 @@
     "pages/store-product/form/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（并入 pages/store-product/form 的「菜品规格」底部弹层）。入口：表单「菜品规格 · 编辑」✓（原 navigator ../productNorm/productNorm）。功能点：规格行 规格名（「请输入 如:大份」）+ 价格（元）+「删除该规格」✓；底部 新增规格 / 保存 ✓；新增临时 sid（id_随机）✓；保存校验 名称与价格必填（原「请输入完整再进行下一步操作」→「请完整填写规格名与价格」，另校验价格为非负数）✓；保存后表单显示规格列表、提交时生成 specs（catalogId / catalogName 取所选分类）与 goodsList（specIds=sid、price 元 → 分）✓；编辑态由 goodsList.specs 回显 ✓。原行为 → 重构后行为：独立页面经 app.globalData.productTmp 回写、标题空白（json 为空，显示「WeChat」）→ 页内弹层、关闭不保存草稿；原「新增规格」前先校验已有行完整 → 新增不拦、保存时统一校验。无接口、无跳转。运行核：V4 弹层新增 / 删除 / 校验 / 保存回显；随表单 V5 保存后 goodsList 价格为分",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -55924,8 +55924,8 @@
     "pages/store-product/form/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（并入 pages/store-product/form 的「菜品属性」底部弹层）。入口：表单「菜品属性 · 编辑」✓（原 navigator ../productAttr/productAttr）。功能点：属性块 属性名称（「如:辣度」）+ 取值胶囊（点 × 删除单个取值）+「输入属性」输入框（失焦 / 回车加入取值）+ 删除该属性 ✓；底部 新增属性 / 保存 ✓；新增属性 type=TASTE ✓；保存校验 名称必填且至少一个取值（原「请输入完整再进行下一步操作」→「请填写属性名称并至少添加一个取值」）✓；编辑态回显 product.attrs ✓。原行为 → 重构后行为：经 app.globalData 回写、标题空白 → 页内弹层；临时 id（id_随机）与输入框残值 input 随 attrs 一起写入商品 → 只提交 name / type / values；取值可重复 → 重复时提示「该取值已存在」；删除图标用本地 /static/images/delete.png → 胶囊「×」。无接口、无跳转。运行核：V4 弹层加取值（失焦与回车）/ 删取值 / 删属性 / 校验 / 保存回显",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -55967,8 +55967,8 @@
     "pages/store-product/catalog/index"
    ],
    "mapping": "50-tab-manage/3-offline/11-product/product-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（pages/store-product/catalog）。入口：门店商品列表底栏「分类管理」✓（原 workspace/product catalogAdministration；mallHome / takeawayHome 两处入口已注释，position/list 属原生工作台不可达）。功能点：标题「{类型名}分类设置」✓；GET SC:/catalogs type=catalogType&scopeId=shopId&sort=order,desc ✓（扫描「GET SC:/catalogs{}」= qs 拼接形状差，新版 svc.catalogs.all 同一接口；原 10 条一页触底加载 → 新版全量）；分类行 图标 / 名称 / 描述 / 箭头 ✓；空态「类目在哪里」✓；下拉刷新 ✓；底部「新建类目」✓。原行为 → 重构后行为：点行与「新建类目」都去 takeaway/catalogAdd_ta，该页在 app.config 已注释（死链，点了报页面不存在），deleteCatalog 未绑定任何按钮（删除不可达）→ 页内实现：点行动作面板 修改名称（input-modal，PUT 整对象改 name）/ 删除（确认「删除「x」？ 删除后该类目下的商品将显示为未分类」→ DELETE SC:/catalogs/{}）、新建类目弹输入名称（POST name / type=catalogType / scopeId / scopeType=VINCI_SC_SHOP / order=0）；原编辑页的图标上传、描述、排序三栏不做（编辑页本身不可达）。说明：原 catalogAdd_ta 写 scopes:{id,type:VINCI_SC_SHOP,name} 且 shopId 从未赋值（实际不写范围）；新版写 scopeId/scopeType，本页与表单都按 scopeId 查询，需运行核实后端是否按此字段落库。运行核：V3 有分类门店列表图标 / 描述有值；V4 动作面板、空名提示「请输入类目名称」、非管理员无权限态；V5 新建后本页与商品表单分类 Picker 能查到（scopeId 落库）、改名、删除后商品归未分类（仅静态核：pages/store-product/catalog/index.js:32-55）",
    "endpoints": {
     "old": [
      {

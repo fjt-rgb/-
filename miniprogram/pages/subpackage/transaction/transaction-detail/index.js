@@ -90,7 +90,10 @@ Page({
   async onTags() {
     const r = await openPage(`/compon/tag-picker/index?mode=flat&categoryCode=TRANSACTION_TAG&title=${encodeURIComponent('选择交易标签')}`, { selected: this.tags || [] }).catch(() => null);
     if (!r) return;
-    const tags = (r.list || []).map((t) => ({ ...t, eid: t.eid || t.id, metadata: { ...(t.metadata || {}), code: 'TRANSACTION_TAG' } }));
+    const picked = (r.list || []).map((t) => ({ ...t, eid: t.eid || t.id, metadata: { ...(t.metadata || {}), code: 'TRANSACTION_TAG' } }));
+    // 订单上其它类型的标签原样保留（同老版 onClickOrderTag 保留分级 / GROUP_TAG），只替换交易标签
+    const others = ((this.raw && this.raw.tags) || []).filter((t) => !this.tags.includes(t));
+    const tags = [...others, ...picked];
     try {
       await svc.saveTags(this.raw, tags); // D3：保存接口待确认
       toast('修改标签成功', 'success');

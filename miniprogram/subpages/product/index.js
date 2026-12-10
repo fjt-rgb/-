@@ -127,6 +127,8 @@ Page({
     }).catch(() => {});
   },
   onAll() { go('/subpages/product/product-list-new/index'); },
+  /** 商品类型「查看全部」：原进旧 product-list（筛选格为「商品类型」），即 grid=type 视图 */
+  onAllTypes() { go('/subpages/product/product-list-new/index?view=all&grid=type'); },
   onAllMenu() { go('/subpages/product/product-list-new/index?view=menu'); },
   onType(e) {
     const t = this.data.types[e.currentTarget.dataset.i];

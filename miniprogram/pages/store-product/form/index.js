@@ -10,6 +10,11 @@ const { toast, confirm } = require('../../../utils/util');
 const { getStaffPosition } = require('../../../utils/seller');
 
 const sid = () => `id_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+/** 原 productAdd：封面缺省图（不上传也可保存）、分类首项「未分类」 */
+const DEFAULT_PRODUCT_COVER = 'https://feibingassets.cdn.bcebos.com/icon/商品默认.png';
+const UNCATALOG = { id: 'default', name: '未分类' };
+/** 原 subDescribeDataFormat：文字块 text 存 JSON 字符串；读时兼容未编码的旧数据 */
+const decodeText = (t) => { try { const v = JSON.parse(t); return typeof v === 'string' ? v : String(t); } catch (e) { return String(t || ''); } };
 
 Page({
   data: {
@@ -17,7 +22,7 @@ Page({
     state: 'loading',
     isEdit: false,
     tagCode: '',
-    f: { name: '', cover: [], banner: [], price: '', description: '', catalog: null, order: '', status: 'ON', coupon: null },
+    f: { name: '', cover: [DEFAULT_PRODUCT_COVER], banner: [], price: '', description: '', catalog: null, order: '', status: 'ON', coupon: null },
     catalogs: [],
     catalogIdx: -1,
     norms: [],
@@ -46,7 +51,7 @@ Page({
     this.setData({ state: 'loading' });
     try {
       const cats = await svc.catalogs.all({ type: this.q.catalogType, scopeId: this.q.shopId, sort: 'order,desc' }, { silent: true }).then((r) => r.data || []).catch(() => []);
-      const catalogs = cats.map((c) => ({ id: c.id, name: c.name }));
+      const catalogs = [UNCATALOG].concat(cats.filter((c) => c.id !== UNCATALOG.id).map((c) => ({ id: c.id, name: c.name })));
       if (!this.data.isEdit) { this.setData({ catalogs, state: 'ready' }); return; }
       const res = await svc.get(this.q.id, { silent: true });
       const p = res.data;
@@ -55,6 +60,7 @@ Page({
       const media = p.media || [];
       const intro = media.filter((m) => m.layout === 'INTRODUCTION');
       const doc = intro.find((m) => m.type === 'DOCUMENT');
+      this.introDoc = doc;
       const norms = [];
       (p.goodsList || []).forEach((g) => (g.specs || []).forEach((s) => norms.push({ sid: s.sid, name: s.name, price: svc.toYuan(g.price) })));
       const meta = p.metadata || {};
@@ -66,10 +72,10 @@ Page({
         catalogIdx: catalog ? catalogs.findIndex((c) => c.id === catalog.id) : -1,
         f: {
           name: p.name || '',
-          cover: svc.mediaOf(p, 'COVER').slice(0, 1),
+          cover: svc.mediaOf(p, 'COVER').length ? svc.mediaOf(p, 'COVER').slice(0, 1) : [DEFAULT_PRODUCT_COVER],
           banner: svc.mediaOf(p, 'BANNER').slice(0, 1),
           price: svc.toYuan(p.price),
-          description: doc ? String(doc.text || '').split('-DOCUMENT')[0] : (p.description || ''),
+          description: doc ? decodeText(String(doc.text || '').split('-DOCUMENT')[0]) : (p.description || ''),
           catalog,
           order: p.order != null ? String(p.order) : '',
           status: p.status || 'ON',
@@ -169,11 +175,11 @@ Page({
     if (tagCode === 'coupon_product' && !f.coupon) { toast('请选择卡券'); return; }
     const base = this.raw || {};
     const catalog = f.catalog || { id: 'default', name: '未分类' };
-    const keepIntro = (base.media || []).filter((m) => m.layout === 'INTRODUCTION' && m.type !== 'DOCUMENT');
+    const keepIntro = (base.media || []).filter((m) => m.layout === 'INTRODUCTION' && m !== this.introDoc);
     const media = [
       { type: 'IMAGE', url: f.cover[0], layout: 'COVER' },
       { type: 'IMAGE', url: f.banner[0], layout: 'BANNER' },
-    ].concat(f.description.trim() ? [{ type: 'DOCUMENT', title: 'DOCUMENT', layout: 'INTRODUCTION', text: f.description, order: 0 }] : [], keepIntro);
+    ].concat(f.description.trim() ? [{ type: 'DOCUMENT', title: 'DOCUMENT', layout: 'INTRODUCTION', text: JSON.stringify(f.description), url: 'https://feibingassets.oss-cn-beijing.aliyuncs.com/fbscrm/logo-fb.svg', order: 0 }] : [], keepIntro);
     const metadata = {};
     Object.keys(base.metadata || {}).forEach((k) => {
       const v = base.metadata[k];

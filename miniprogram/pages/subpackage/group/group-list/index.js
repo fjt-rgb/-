@@ -86,6 +86,7 @@ Page({
     } catch (e) { /* 用路由里的名字 */ }
   },
   async fetchPage({ pageNum, pageSize }) {
+    if (pageNum === 1 && this.k.prepare) await this.k.prepare();
     const res = await this.k.list({ pageNum, pageSize, catalogId: this.data.pid }, { silent: true });
     const rows = res.data || [];
     if (pageNum === 1 || !this.raws) this.raws = {};

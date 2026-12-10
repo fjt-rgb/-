@@ -7,6 +7,7 @@
 - ui-ip-02「渠道码检查」源码是跳 secondMenu，不是弹层；ui-ip-05「切换客服」源码进 `employee-list?type=radio`。
 - ui-comp-07/08 组件板上的组件名在 `miniprogram/components/` 不存在。
 - ui-stream-08 排序源码 5 项（图注 7 项）；商品首页「查看全部」去向；铺位卡无分组显示「未分组」；设备「创建一个设备」先进类型选择页；二级菜单图注「无调用方」已过时。
+  - ✅ 第六轮（商品「查看全部」）：老版商品类型「查看全部」进旧 product-list（「商品类型」筛选格视图），新版原误进 product-list-new 默认分组视图 → 改进 product-list-new?view=all&grid=type（subpages/product/index.js:131、index.wxml:37）；「企业全部商品 ›」仍进默认视图，同老版。
 
 ## 疑似功能缺口 / 死链
 - 成功页「返回商城」目标页未在 app.json 注册；`template/index.js` 指向的 `task-edit` 未注册。

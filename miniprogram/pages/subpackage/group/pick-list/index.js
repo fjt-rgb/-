@@ -26,6 +26,7 @@ Page({
   onReachBottom() { this.loadMore(); },
 
   async fetchPage({ pageNum, pageSize }) {
+    if (pageNum === 1 && this.k.prepare) await this.k.prepare();
     const params = { pageNum, pageSize };
     if (this.data.nameLike) {
       params.nameLike = this.data.nameLike;

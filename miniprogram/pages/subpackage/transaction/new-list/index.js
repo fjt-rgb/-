@@ -32,6 +32,8 @@ Page({
     if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
     this.reload();
   },
+  /** 从详情返回重拉（原 useDidShow 每次重拉；详情里可改交易标签） */
+  onShow() { if (this.backFromDetail) { this.backFromDetail = false; this.reload(); } },
   onPullDownRefresh() { if (this.data.allowed) this.reload(); else wx.stopPullDownRefresh(); },
   onReachBottom() { if (this.data.allowed) this.loadMore(); },
 
@@ -79,5 +81,5 @@ Page({
     this.setData({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
     this.reload();
   },
-  onOpen(e) { go(`/pages/subpackage/transaction/transaction-detail/index?id=${e.currentTarget.dataset.id}`); },
+  onOpen(e) { this.backFromDetail = true; go(`/pages/subpackage/transaction/transaction-detail/index?id=${e.currentTarget.dataset.id}`); },
 });

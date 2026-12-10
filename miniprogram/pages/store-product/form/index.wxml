@@ -12,8 +12,8 @@
     <fitem label="商品横幅" required vertical><image-upload value="{{f.banner}}" max="1" bind:change="onBanner" /></fitem>
     <fitem label="商品价格（元）" required><input class="ipt" type="digit" value="{{f.price}}" placeholder="必填" data-key="price" bindinput="onInput" /></fitem>
     <fitem label="商品描述" vertical><textarea class="ta" value="{{f.description}}" placeholder="商品描述" maxlength="-1" data-key="description" bindinput="onInput" /></fitem>
-    <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx < 0 ? 0 : catalogIdx}}" bindchange="onCatalog" disabled="{{!catalogs.length}}">
-      <fitem label="选择分类" arrow value="{{f.catalog ? f.catalog.name : (catalogs.length ? '未选择' : '暂无分类，请先在分类管理中新建')}}" />
+    <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx < 0 ? 0 : catalogIdx}}" bindchange="onCatalog">
+      <fitem label="选择分类" arrow value="{{f.catalog ? f.catalog.name : (catalogs.length > 1 ? '未选择' : '暂无分类，请先在分类管理中新建')}}" />
     </picker>
     <fitem label="排序"><input class="ipt" type="number" value="{{f.order}}" placeholder="排序" data-key="order" bindinput="onInput" /></fitem>
     <fitem wx:if="{{tagCode === 'coupon_product'}}" label="卡券" required arrow value="{{f.coupon ? f.coupon.name : '请选择卡券'}}" bind:tap="onCoupon" />

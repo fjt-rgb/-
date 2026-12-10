@@ -12,7 +12,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 > **② 怎么用** —— 每条看"建议默认"，同意就打 ✅，不同意在"业主决定"栏写结论；拍板后回写到「节点」栏链接的文档。
 > **③ 不在此列** —— 死链、字段写错、回传失效等技术缺陷：已在各节点写成"原行为 → 重构后行为"。
 > **④ 分类** —— A 范围 · B 占位数据 · C 写死的业务口径 · D 需后端给出 · E 环境与联调。
-> **⑤ 现状** —— 共 93 条（A41 · B2 · C18 · D30 · E2），A19 已定，其余待定。
+> **⑤ 现状** —— 共 96 条（A44 · B2 · C18 · D30 · E2），A19 已定，其余待定。
 
 ## A · 范围（做不做）
 
@@ -61,6 +61,9 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | A39 | 商户详情「门店」页签内嵌的只读门店列表，是否显示门店卡操作行（门店号 / 一店一群）—— 老版门店号无点击、一店一群拨打 `metadata.custom.eid`（见 C4），且他企群无法打开 | 只读模式隐藏整行操作，仅保留点卡进门店详情（带 fixSellerId） | [门店](../50-tab-manage/3-offline/08-shop/shop-prototype.md) · [客户 Tab](../30-tab-customer/customer-prototype.md) | |
 | A40 | 达人任务存量「等级阶梯 / 粉丝阶梯佣金」（`commission_model` 1/2）与自报价（`offer=1`）：老版新建入口早已不可达，只有存量数据会出现；新版表单只做常规佣金 | 编辑此类存量任务时按常规佣金保存（阶梯数组原样保留不删）；后端确认有存量后再定只读展示或禁止编辑 | [任务](../50-tab-manage/2-collab/06-task/task-prototype.md) | |
 | A41 | 苏涤五类清洁任务（日常清洁 / 专业消杀 / 油烟清洗 / 设备清洁 / 环境卫生，`task-sudiAddAndEdit` 及其「执行配置」派发选人）是否恢复：老版入口在 `src/constants/typeList.ts` 整段注释，不可达 | 不恢复；`compon/staff-picker` 的 `variant=dispatch` 分支保留不接线，确认后删除 | [任务](../50-tab-manage/2-collab/06-task/task-architecture.md) · [公共组件](../60-common/comp-architecture.md) | |
+| A42 | 商品「菜单」Tab 是否保留（A6 建议隐藏）：老版菜单 Tab「企业全部菜单」→ 选门店 → 原生门店商品是该功能的唯一活入口，新版菜单 Tab「门店菜单 / 创建一个菜单」也是 `store-product` 的唯一入口 | 保留菜单 Tab（企业全部菜单、门店菜单入口；菜单模版 / 模板绑定提示开发中、统计按 B1）；A6 只作用于卡券「卡券包」Tab | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
+| A43 | 门店商品表单「商品描述」：老版是图文编辑器（文字 / 大图 / 小图 / 视频 / 加粉块），新版只编辑一段文字 | 本期只编辑文字；已有图片 / 视频 / 加粉块保存时原样保留，不丢 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
+| A44 | 旧商品列表（商品类型「查看全部」）下拉「未分类 / 堂食 / 卡券 / 外卖 / 商城商品」按门店商品标签码（`dine-product` 等）传 `tagCode`，合并后是否保留 | 不保留：按合并后的商品类型下拉（`type`）+ 商品标签 `PRODUCT_TAG` 筛选 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 
 ## B · 占位数据（原为写死或恒为 0）
 
