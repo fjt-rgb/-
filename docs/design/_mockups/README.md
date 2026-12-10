@@ -58,6 +58,7 @@
 <script src="../_kit/mp.js"></script>
 ```
 
+- 微信系统界面（showModal / showActionSheet / showToast / showLoading / picker / switch）与原生导航色（`data-head="brand" data-fg="white|black"`，照页面 json）一律用套件里的那一份（`_kit/mp.css` 末段的 `wx-*`），mock 里不要再自带副本。
 - 旧套件类名（只用于还没重画的屏）见 `_kit/mp.css` 文件头与各段：`cells/cell link`、`card/card-h`、`grid`、`stats/stat`、`list/li`、`search`、`seg`、`chips/chip`、`filter`、`tag`、`btn`、`footer-bar`、`sheet/as`、`modal`、`toast`、`empty`、`skel`、`switch/check/radio`、`upload`、`kv`、`rank`、`chart[data-line]`。图标 `<i data-i="shop"></i>`（名称见 `_kit/mp.js` 的 ICONS）。
 - **照源码还原当前界面**（最重要）：每一屏都对照该页的 `index.tsx` 与 `*.module.scss` / taro-ui 组件画——区块顺序、卡片、文案（含「(开发中)」「￥0」这类原样文案）、字段、按钮、Tab、导航栏（默认白底黑字；自定义头照 scss 的颜色与高度）、底栏、图片 / 图标位置、颜色与字号都按代码来，示意数据只替换动态值。**不许增删区块、不许改文案、不许「顺手优化」**。
 - 有真机 / 开发者工具截图（`_mockups/_real/`）时以截图为准核对版式。

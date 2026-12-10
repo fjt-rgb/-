@@ -63,22 +63,6 @@
 .tl .ti:where(:not(.rpage *)){width:20px;height:20px;margin-right:4px;color:#acacac;display:grid;place-items:center}
 .tl .ti svg:where(:not(.rpage *)){width:20px;height:20px}
 .tl .chev:where(:not(.rpage *)){margin-left:auto}
-/* 微信原生弹层 */
-.wx-modal:where(:not(.rpage *)){position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
-.wx-modal .c:where(:not(.rpage *)){font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
-.wx-modal .b:where(:not(.rpage *)){display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span:where(:not(.rpage *)){flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span:where(:not(.rpage *)){border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
-.wx-loading:where(:not(.rpage *)){position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(17,17,17,.7);border-radius:8px;color:#fff;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px}
-.wx-loading:where(:not(.rpage *)):before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff}
-.wx-picker:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:12px 12px 0 0;padding-bottom:34px}
-.wx-picker .ph:where(:not(.rpage *)){display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;font-size:17px}
-.wx-picker .ph span:first-child:where(:not(.rpage *)){color:#000;opacity:.6}
-.wx-picker .ph span:last-child:where(:not(.rpage *)){background:#07c160;color:#fff;border-radius:6px;padding:6px 18px;font-size:15px;font-weight:600}
-.wx-picker .wh:where(:not(.rpage *)){position:relative;height:238px;overflow:hidden;padding-top:102px}
-.wx-picker .wh div:where(:not(.rpage *)){height:34px;line-height:34px;text-align:center;font-size:17px;color:#000}
-.wx-picker .wh div.f1:where(:not(.rpage *)){opacity:.55}.wx-picker .wh div.f2:where(:not(.rpage *)){opacity:.3}
-.wx-picker .wh:where(:not(.rpage *)):before{content:"";position:absolute;left:0;right:0;top:102px;height:34px;border-top:.5px solid #e5e5e5;border-bottom:.5px solid #e5e5e5;background:rgba(0,0,0,.02)}
 .ptr:where(:not(.rpage *)){height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#f7f7f7}
 .ptr i:where(:not(.rpage *)){width:6px;height:6px;border-radius:50%;background:#bbb;display:block}
 .ptr i:nth-child(2):where(:not(.rpage *)){background:#888}
@@ -130,9 +114,6 @@
 .splash .lg:where(:not(.rpage *)){width:50%;display:flex;flex-direction:column;align-items:center;gap:10px}
 .splash .mk:where(:not(.rpage *)){width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#4ed1d1,#13c2c2);display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700}
 .splash .tx:where(:not(.rpage *)){font-size:20px;font-weight:600;color:#13c2c2;letter-spacing:2px}
-.wx-toast:where(:not(.rpage *)){position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:rgba(17,17,17,.7);color:#fff;border-radius:8px;padding:12px 18px;font-size:15px;z-index:7;max-width:240px;text-align:center}
-.wx-modal .t:where(:not(.rpage *)){font-size:17px;font-weight:600;color:#000;padding:32px 24px 0}
-.wx-modal .t+.c:where(:not(.rpage *)){padding-top:12px;color:rgba(0,0,0,.6)}
 /* ===== 添加附件 / 批量下载桌台码（AtInput、AtListItem、AtButton） ===== */
 .pg:where(:not(.rpage *)){padding:10px 10px 20px}
 .ac:where(:not(.rpage *)){margin-top:10px;padding:0 12.5px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
@@ -227,7 +208,7 @@
 .at-modal .c:where(:not(.rpage *)){padding:8px 20px 16px}
 .at-modal .c .in:where(:not(.rpage *)){border-bottom:.5px solid #e5e5e5;padding:10px 0;font-size:15px;color:#ccc}
 .at-modal .f:where(:not(.rpage *)){border-top:.5px solid #e5e5e5;text-align:center;height:46px;line-height:46px;color:#13c2c2;font-size:16px}
-</style><style>.phone>.mask:where(:not(.rpage *)){z-index:60} .phone>.modal:where(:not(.rpage *)),.phone>.sheet:where(:not(.rpage *)),.phone>.toast:where(:not(.rpage *)){z-index:61}/*rpage-switch*/.wx-switch:not(:where(:not(.rpage *))){display:inline-block;position:relative;width:52px;height:32px;border-radius:16px;background:#fff;border:1px solid #dfdfdf;flex:none;box-sizing:border-box}.wx-switch:not(:where(:not(.rpage *))):after{content:"";position:absolute;top:1px;left:1px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}.wx-switch.checked:not(:where(:not(.rpage *))){background:var(--sw,#04be02);border-color:var(--sw,#04be02)}.wx-switch.checked:not(:where(:not(.rpage *))):after{left:21px}</style>
+</style><style>.phone>.mask:where(:not(.rpage *)){z-index:60} .phone>.modal:where(:not(.rpage *)),.phone>.sheet:where(:not(.rpage *)),.phone>.toast:where(:not(.rpage *)){z-index:61}</style>
 </head>
 <body>
 <div id="stage">
@@ -279,7 +260,7 @@
   <div class="screen" data-cap="旧版，不实现 · 版本切换确认|白名单企业管理员；原生确认框「确定要进行版本切换吗?」">
     <div class="phone wh" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h" style="background:#fff;color:#000"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-mtpl="ADMIN" data-ver="old"></div></div>
       <div class="mask" style="top:0"></div>
-      <div class="wx-modal"><div class="c">确定要进行版本切换吗?</div><div class="b"><span>取消</span><span>确定</span></div></div>
+      <div class="wx-modal"><div class="c">确定要进行版本切换吗?</div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
     </div>
   </div>
   <div class="screen" data-cap="旧版，不实现 · 切换中|showLoading「切换中...」固定等 2 秒">
@@ -308,13 +289,13 @@
 <!-- 6 模板 -->
 <div class="board" data-s="template">
   <div class="screen" data-cap="模板选择 template?mode=pick · 创建团队|原生青底白字导航，标题取 title 参数（缺省「添加模板」）；平台模板按分组三列宫格（TEAM_TEMPLATE：门店团队 / 管理团队，已去掉原重复分组）；点格进调用方编辑页">
-    <div class="phone" data-head="brand" data-title="创建团队" data-back><div class="body rpage pg-pages-subpackage-template-index"><div class="page"><div class="card"><div class="card-h">门店团队</div><div class="grid"><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">主门店</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">POS门店</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">小程序门店</div></div></div></div><div class="card"><div class="card-h">管理团队</div><div class="grid"><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">京津冀战区</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">陕甘战区</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">珠港澳战区</div></div></div></div></div></div></div>
+    <div class="phone" data-head="brand" data-fg="white" data-title="创建团队" data-back><div class="body rpage pg-pages-subpackage-template-index"><div class="page"><div class="card"><div class="card-h">门店团队</div><div class="grid"><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">主门店</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">POS门店</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">小程序门店</div></div></div></div><div class="card"><div class="card-h">管理团队</div><div class="grid"><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">京津冀战区</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">陕甘战区</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="gn ellipsis">珠港澳战区</div></div></div></div></div></div></div>
   </div>
   <div class="screen" data-cap="模板管理 template?mode=manage|标题「模板管理」；「添加模板」卡 + 企业模板按分类分组（无分类归「未分类」）；触底分页，下拉刷新，编辑页回传后刷新">
-    <div class="phone" data-head="brand" data-title="模板管理" data-back><div class="body rpage pg-pages-subpackage-template-index"><div class="page"><div class="card add"><div class="plus">+</div>添加模板</div><div class="card"><div class="card-h">门店团队</div><div class="rows"><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">南山片区门店团队</div><div class="chev"></div></div><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">福田片区门店团队</div><div class="chev"></div></div></div></div><div class="card"><div class="card-h">管理团队</div><div class="rows"><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">华南战区管理团队</div><div class="chev"></div></div><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">华东战区管理团队</div><div class="chev"></div></div><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">城市合伙人团队</div><div class="chev"></div></div></div></div></div></div></div>
+    <div class="phone" data-head="brand" data-fg="white" data-title="模板管理" data-back><div class="body rpage pg-pages-subpackage-template-index"><div class="page"><div class="card add"><div class="plus">+</div>添加模板</div><div class="card"><div class="card-h">门店团队</div><div class="rows"><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">南山片区门店团队</div><div class="chev"></div></div><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">福田片区门店团队</div><div class="chev"></div></div></div></div><div class="card"><div class="card-h">管理团队</div><div class="rows"><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">华南战区管理团队</div><div class="chev"></div></div><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">华东战区管理团队</div><div class="chev"></div></div><div class="row"><img class="ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit"><div class="nm ellipsis">城市合伙人团队</div><div class="chev"></div></div></div></div></div></div></div>
   </div>
   <div class="screen" data-cap="模板选择 · 无平台模板|常量表里没有平台模板的 type（如 PRODUCT_TEMPLATE、TASK_TEMPLATE）显示空态「暂无可用模板」，标题缺省「添加模板」">
-    <div class="phone" data-head="brand" data-title="添加模板" data-back><div class="body rpage pg-pages-subpackage-template-index"><div class="page"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无可用模板</div></div></div></div></div></div>
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加模板" data-back><div class="body rpage pg-pages-subpackage-template-index"><div class="page"><div class="r-empty"><div class="empty"><img class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix"><div class="text">暂无可用模板</div></div></div></div></div></div>
   </div>
 </div>
 

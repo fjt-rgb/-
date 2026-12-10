@@ -205,8 +205,13 @@ const head = `/* 真组件层 · 由 _kit/gen-real.mjs 从 miniprogram/**.wxss �
 :where(${HOSTS_ALL}) { display: inline; }
 `;
 
+// app.wxss 里纯标签选择器的规则（view, text, image… { box-sizing: border-box }）：真机上对所有自定义组件内部同样生效
+// （截图实测 form-item 行高 50 而不是 70），所以不设组件边界，整页生效；类选择器规则仍只到 addGlobalClass 组件为止。
+const isTagOnly = (n) => n.sel && n.sel !== 'page' && n.sel.split(',').every((s) => /^\s*[a-zA-Z][\w-]*\s*$/.test(s) && s.trim() !== 'page');
 let css = head;
-css += scoped('.rpage, .rpage .slot', ISO_END, emit(appNodes.filter((n) => n.sel !== 'page'), {}, 'app.wxss'), 'app.wxss（页面与 addGlobalClass 组件可见）');
+const appTag = emit(appNodes.filter(isTagOnly), {}, 'app.wxss');
+if (appTag.length) css += `/* app.wxss 标签选择器（整页生效，含全部自定义组件内部） */\n@scope (.rpage) {\n${appTag.join('\n')}\n}\n`;
+css += scoped('.rpage, .rpage .slot', ISO_END, emit(appNodes.filter((n) => n.sel !== 'page' && !isTagOnly(n)), {}, 'app.wxss'), 'app.wxss（页面与 addGlobalClass 组件可见）');
 for (const u of comps.sort((a, b) => a.base.localeCompare(b.base))) {
   const nodes = parse(inline(u.file));
   css += scoped(`.${u.ns}`, ALL_END, emit(nodes, aliasMap(u), u.base), `${u.base} → .${u.ns}${u.global ? '（addGlobalClass：页面 / app 样式可进入）' : ''}`);

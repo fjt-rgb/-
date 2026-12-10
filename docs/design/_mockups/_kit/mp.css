@@ -51,14 +51,20 @@ svg.ic:where(:not(.rpage *)){width:1.2em;height:1.2em;flex:none;vertical-align:-
 .capsule b.cd:where(:not(.rpage *)){left:9.5px;top:11.5px;width:23px;height:8px;background:radial-gradient(circle at 3px 4px,currentColor 2.3px,transparent 2.6px),radial-gradient(circle at 11.5px 4px,currentColor 3.8px,transparent 4.1px),radial-gradient(circle at 20px 4px,currentColor 2.3px,transparent 2.6px)}
 .capsule b.cs:where(:not(.rpage *)){left:42.75px;top:6.5px;width:.5px;height:18px;background:rgba(0,0,0,.12)}
 .capsule b.cr:where(:not(.rpage *)){left:55px;top:6.5px;width:17px;height:17px;border-radius:50%;box-sizing:border-box;border:2.2px solid currentColor;background:radial-gradient(circle,currentColor 3px,transparent 3.3px)}
-.capsule.dark:where(:not(.rpage *)){background:rgba(0,0,0,.15);border-color:rgba(255,255,255,.25);color:#fff}
-.capsule.dark b.cs:where(:not(.rpage *)){background:rgba(255,255,255,.3)}
 /* 自定义导航（navigationStyle: custom）：状态栏与胶囊浮在页面上，页面从 0 开始 */
 .chrome-over:where(:not(.rpage *)){position:absolute;left:0;right:0;top:0;height:0;z-index:60;pointer-events:none}
 .chrome-over .sb:where(:not(.rpage *)){background:none}
 .chrome-over .capsule:where(:not(.rpage *)){top:calc(var(--status-h) + 4px)}
-.head-brand:where(:not(.rpage *)){background:var(--c-primary);color:#fff}
-.head-white:where(:not(.rpage *)){background:#fff;color:#000}
+/* 原生导航栏颜色（= 页面 json 的 navigationBarBackgroundColor / navigationBarTextStyle），mp.js 按 data-head / data-fg 加类：
+ *   data-head="white"（默认，#fff 黑字）· data-head="brand"（#13c2c2，data-fg 默认 white）· data-fg="black|white" 覆盖字色 · data-head="none" 不画导航行
+ *   字色 white：状态栏白字、标题 / 返回白色、胶囊深色（截图实测 rgba(0,0,0,.27) 底、白图标）、回首页圆钮浅灰底白图标；字色 black：与白底导航相同 */
+.head-brand:where(:not(.rpage *)){background:#13c2c2}
+.head-white:where(:not(.rpage *)){background:#fff}
+.fg-black:where(:not(.rpage *)){color:#000}
+.fg-white:where(:not(.rpage *)){color:#fff}
+.fg-white .capsule:where(:not(.rpage *)),.capsule.dark:where(:not(.rpage *)){background:rgba(0,0,0,.27);border-color:rgba(255,255,255,.3);color:#fff}
+.fg-white .capsule b.cs:where(:not(.rpage *)),.fg-white .nav .home:where(:not(.rpage *)){background:#c3c3c3}
+.fg-white .nav .home:where(:not(.rpage *)):before{background:#fff}
 .body:where(:not(.rpage *)){flex:1;overflow:hidden;position:relative}
 .body.pad:where(:not(.rpage *)){padding:12px}
 .home-ind:where(:not(.rpage *)){position:absolute;bottom:8px;left:50%;width:112px;height:5px;margin-left:-56px;border-radius:3px;background:#111;z-index:70}
@@ -197,3 +203,59 @@ svg.ic:where(:not(.rpage *)){width:1.2em;height:1.2em;flex:none;vertical-align:-
 .flex1:where(:not(.rpage *)){flex:1}
 .pri:where(:not(.rpage *)){color:var(--c-primary)}
 .hl:where(:not(.rpage *)){outline:2px dashed var(--c-sub);outline-offset:3px;border-radius:8px}
+
+/* ===== 微信系统界面（wx.showModal / showActionSheet / showToast / showLoading / picker / switch）=====
+ * 一份规范实现，各 mock 不再自带。尺寸照 WeUI 2 / 微信 iOS：对话框宽 80%（375 机身 300px）、圆角 12、标题 17 粗、正文 17 灰、按钮行 56 高；
+ * 操作菜单行 56 高、取消块上留 8px 灰缝 + 底部安全区；toast 图标型 136 方块；picker 头部 56（取消 / 绿色确定），滚轮 240 高、行 48、选中条 56。
+ * 放在 .phone 里、.body 之外（遮罩盖整台手机）；wx-switch 放在页面里（= 内置 <switch>）。不带 :where(:not(.rpage *))，页面内外都生效。
+ *   <div class="wx-mask"></div><div class="wx-modal"><div class="t">标题</div><div class="c">正文</div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
+ *     无标题：只写 .c（黑字粗体）；editable：<div class="e">已填内容</div> 或 <div class="e ph">占位</div>（旧写法 .ipt 同样式）
+ *   <div class="wx-as"><div class="tt">alertText</div><span class="i">选项</span>…<span class="i cancel">取消</span></div>
+ *   <div class="wx-toast">文字</div> · <div class="wx-toast ic"><b></b>已保存</div> · <div class="wx-toast ic load"><b></b>加载中</div> · <div class="wx-loading"><span>切换中...</span></div>
+ *   <div class="wx-picker"><div class="hd"><span class="x">取消</span><span class="ok">确定</span></div><div class="col"><div></div><div></div><div></div><div class="on">选中项</div><div>下一项</div>…</div></div>
+ *     第 4 行是选中行（前面用空行补齐）；多列：<div class="cols"><div class="col">…</div><div class="col">…</div></div>
+ *   <div class="wx-switch checked" style="--sw:#13c2c2"></div>（color 属性 → --sw，默认 #04be02；disabled 加 .disabled）
+ */
+.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
+.wx-modal{position:absolute;left:50%;top:50%;width:80%;max-width:320px;transform:translate(-50%,-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font);box-sizing:border-box}
+.wx-modal .t{padding:32px 24px 0;font-size:17px;font-weight:700;line-height:1.4;color:rgba(0,0,0,.9);word-break:break-all}
+.wx-modal .c{padding:16px 24px 32px;font-size:17px;line-height:1.4;color:rgba(0,0,0,.5);word-break:break-all}
+.wx-modal .c:first-child{min-height:40px;padding-top:32px;font-weight:700;color:rgba(0,0,0,.9)}
+.wx-modal .e,.wx-modal .ipt{margin:16px 24px 32px;min-height:44px;padding:11px 12px;border-radius:8px;background:#f7f7f7;text-align:left;font-size:17px;line-height:22px;color:rgba(0,0,0,.9);box-sizing:border-box;word-break:break-all}
+.wx-modal .e.ph,.wx-modal .ipt{color:rgba(0,0,0,.3)}
+.wx-modal .c+.e{margin-top:-16px}
+.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .t+.b{margin-top:32px}
+.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:700;color:rgba(0,0,0,.9)}
+.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b .ok{color:#576b95}
+.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
+.wx-as .tt{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 24px;box-sizing:border-box;background:#fff;text-align:center;font-size:12px;line-height:1.4;color:rgba(0,0,0,.5);border-bottom:.5px solid rgba(0,0,0,.1)}
+.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:rgba(0,0,0,.9);border-top:.5px solid rgba(0,0,0,.1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 16px}
+.wx-as .i:first-child,.wx-as .tt+.i{border-top:0}
+.wx-as .i.cancel{margin-top:8px;border-top:0;height:calc(56px + var(--safe-bottom,34px));padding-bottom:var(--safe-bottom,34px)}
+.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);min-width:96px;max-width:240px;padding:12px 16px;box-sizing:border-box;background:rgba(76,76,76,.92);color:#fff;border-radius:12px;font-size:15px;line-height:1.4;z-index:72;text-align:center;font-family:var(--font);word-break:break-all}
+.wx-toast.ic,.wx-loading{width:136px;min-height:136px;padding:24px 8px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.wx-toast.ic b{display:block;flex:none;width:40px;height:20px;margin:6px 0 30px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
+.wx-toast.load b,.wx-loading:before{content:"";display:block;flex:none;width:36px;height:36px;margin:2px 0 22px;box-sizing:border-box;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none}
+.wx-loading{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);box-sizing:border-box;background:rgba(76,76,76,.92);color:#fff;border-radius:12px;font-size:15px;line-height:1.4;z-index:72;text-align:center;font-family:var(--font)}
+.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:var(--safe-bottom,34px);font-family:var(--font)}
+.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px;color:rgba(0,0,0,.9)}
+.wx-picker .hd .x{padding:6px 8px;margin-left:-8px}
+.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 20px;font-size:15px;font-weight:700;line-height:20px}
+.wx-picker .cols{display:flex}
+.wx-picker .cols .col{flex:1;min-width:0}
+.wx-picker .col{position:relative;height:240px;overflow:hidden;text-align:center;font-size:17px;color:rgba(0,0,0,.9);-webkit-mask-image:linear-gradient(rgba(0,0,0,.35),#000 38%,#000 62%,rgba(0,0,0,.35));mask-image:linear-gradient(rgba(0,0,0,.35),#000 38%,#000 62%,rgba(0,0,0,.35))}
+.wx-picker .col>div{position:relative;height:48px;line-height:48px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.6}
+.wx-picker .col>div:first-child{margin-top:-48px}
+.wx-picker .col>div.on{opacity:1}
+.wx-picker .col:before{content:"";position:absolute;left:8px;right:8px;top:92px;height:56px;border-radius:8px;background:rgba(0,0,0,.05)}
+.wx-picker .cols .col:not(:first-child):before{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.wx-picker .cols .col:not(:last-child):before{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.wx-switch{display:inline-block;vertical-align:middle;position:relative;flex:none;width:52px;height:32px;box-sizing:border-box;border:1px solid #dfdfdf;border-radius:16px;background:#dfdfdf;transition:none}
+.wx-switch:before{content:"";position:absolute;left:0;top:0;width:50px;height:30px;border-radius:15px;background:#fdfdfd}
+.wx-switch:after{content:"";position:absolute;left:0;top:0;width:30px;height:30px;border-radius:15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.wx-switch.checked{border-color:var(--sw,#04be02);background:var(--sw,#04be02)}
+.wx-switch.checked:before{transform:scale(0)}
+.wx-switch.checked:after{transform:translateX(20px)}
+.wx-switch.disabled{opacity:.7}

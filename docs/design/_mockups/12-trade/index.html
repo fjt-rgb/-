@@ -9,36 +9,6 @@
 <link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-order-order-list-index.css">
 <style>
 /* 高保真：照抄 miniprogram 源码 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md */
-/* 系统弹层（wx.showModal / showActionSheet / showToast / picker / 原生导航色），在 .phone 里、.body 之外；与真组件层无关 */
-.head-teal{background:#13c2c2;color:#000}
-/* 系统弹层（wx.showModal / showActionSheet / showToast / picker / 原生导航色），在 .phone 里、.body 之外；与真组件层无关 */
-.head-teal{background:#13c2c2;color:#000}
-.head-orange{background:#ff7007;color:#fff}
-.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
-.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
-.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
-.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
-.wx-modal .t+.c{padding-top:12px}
-.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
-.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b .ok{color:#576b95}
-.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
-.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-as .i:first-child{border-top:0}
-.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
-.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
-.wx-toast.ic{width:136px;padding:22px 8px 16px}
-.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
-.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
-.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
-.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
-.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
-.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
-.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
-.wx-picker .col div.on{opacity:1}
-.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
 
 /* 原页面「退款」两屏（新版不可达）沿用旧套件画法：旧 <style> 原样保留并隔离出真组件层 */
 @scope (.board[data-s="refund"] .body, .board[data-s="refund"] .atb) {
@@ -254,8 +224,7 @@
 
 
 }
-/* app.wxss 的标签选择器（view, text, image… box-sizing）在真机里也作用到自定义组件内部；kit 只给 addGlobalClass 组件加了，这里补上 */
-.rpage div, .rpage span, .rpage img, .rpage input {box-sizing:border-box}
+
 </style></head>
 <body>
 <div id="stage">

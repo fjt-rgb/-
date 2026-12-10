@@ -11,23 +11,6 @@
 <link rel="stylesheet" href="../_kit/real-pages/compon-trends-list-index.css">
 <style>
 /* 高保真：第 1–6 组照抄 miniprogram/compon/** 的 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md；第 7–8 组为重构后组件板（旧套件） */
-/* 系统弹层（wx.showModal / showActionSheet / showToast），在 .phone 里、.body 之外 */
-.wx-mask:where(:not(.rpage *)){position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
-.wx-modal:where(:not(.rpage *)){position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
-.wx-modal .t:where(:not(.rpage *)){font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
-.wx-modal .c:where(:not(.rpage *)){font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
-.wx-modal .t+.c:where(:not(.rpage *)){padding-top:12px}
-.wx-modal .c:first-child:where(:not(.rpage *)){color:#000;padding-top:40px;padding-bottom:36px}
-.wx-modal .ipt:where(:not(.rpage *)){margin:16px 24px 28px;height:44px;line-height:44px;padding:0 12px;border-radius:6px;background:#f7f7f7;text-align:left;font-size:17px;color:rgba(0,0,0,.3)}
-.wx-modal .b:where(:not(.rpage *)){display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span:where(:not(.rpage *)){flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span:where(:not(.rpage *)){border-left:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b .ok:where(:not(.rpage *)){color:#576b95}
-.wx-as:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
-.wx-as .i:where(:not(.rpage *)){display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-as .i:first-child:where(:not(.rpage *)){border-top:0}
-.wx-as .i.cancel:where(:not(.rpage *)){margin-top:8px;border-top:0;height:90px}
-.wx-toast:where(:not(.rpage *)){position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
 /* 底部按钮栏 bottom-btn-group */
 .footer-bar.bbg:where(:not(.rpage *)){justify-content:flex-end;align-items:center}
 .footer-bar.bbg .btn:where(:not(.rpage *)){flex:none;width:100px;height:38px;font-size:14.5px}
@@ -370,7 +353,7 @@
 <!-- 1 选择员工 compon/staff-picker（variant=exec） -->
 <div class="board" data-s="staff">
   <div class="screen" data-cap="选择员工 · 人员执行方式|compon/staff-picker?variant=exec；青底白字导航；任务执行方式卡 + 人员执行配置（通讯录 / 战区标签 / 分组标签 / 全部人员，按调用方 range 显示）+ 最终执行人员（标题右侧「预计 N 人」，前 5 人，超出显示「查看更多」）；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
       <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>人员执行方式</span><div class="chev"></div></div></div></div>
       <div class="card">
         <div class="card-title">人员执行配置</div>
@@ -394,7 +377,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="点「任务执行方式」· ActionSheet|wx.showActionSheet：人员执行方式 ✓ / 门店执行方式（调用方 range 含 shop 时才有）；已有选择时切换先确认「切换后将清空已选」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
       <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>人员执行方式</span><div class="chev"></div></div></div></div>
       <div class="card">
         <div class="card-title">人员执行配置</div>
@@ -421,7 +404,7 @@
     </div>
   </div>
   <div class="screen" data-cap="选择员工 · 门店执行方式|门店执行配置一行「配置的门店列表」（多选门店）；未选门店时最终执行门店为空状态「暂未选择执行门店」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
       <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>门店执行方式</span><div class="chev"></div></div></div></div>
       <div class="card">
         <div class="card-title">门店执行配置</div>
@@ -439,7 +422,7 @@
 <!-- 2 查看更多 · 删除确认 · 派发版 -->
 <div class="board" data-s="staff2">
   <div class="screen" data-cap="查看更多 · 整屏抽屉|盖住整页的白色抽屉：每行红色减号 + 头像 + 姓名；点减号先确认再移除；底部通栏「关闭」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page"></div>
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page"></div>
       <div class="drawer">
         <div wx="scroll-view" class="drawer-body">
           <div class="drawer-row"><div class="minus-hit"><div class="minus"></div></div><img class="avatar" src="https://fbbc.cdn.bcebos.com/20240407/93c59d2c92b5449e9d138c9c0d259ecd.png" mode="aspectFill"><div class="name flex-1 ellipsis"><span>林晓</span></div></div>
@@ -456,7 +439,7 @@
     </div></div>
   </div>
   <div class="screen" data-cap="点头像 / 减号 · 删除确认|wx.showModal 无标题「确定要删除员工周宁吗？」，确定后从已选移除（抽屉同步刷新）；门店为「确定要删除门店…吗？」">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
       <div class="card"><div class="row last"><div class="t">任务执行方式<span class="req">*</span></div><div class="n"><span>人员执行方式</span><div class="chev"></div></div></div></div>
       <div class="card">
         <div class="card-title">人员执行配置</div>
@@ -483,7 +466,7 @@
     </div>
   </div>
   <div class="screen" data-cap="选择员工 · 门店派发版（variant=dispatch）|执行配置：门店*（单选门店）、是否企业内派发*（picker 是 / 否）；选「否」出现报名配置：门店大小*、价格方式*（体验价 / 优惠价 / 团购价 / 常规价）、价格* 元；选「是」改为人员执行配置">
-    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择员工" data-back><div class="body rpage pg-compon-staff-picker-index"><div class="page">
       <div class="card">
         <div class="card-title">执行配置</div>
         <div class="row"><div class="t">门店<span class="req">*</span></div><div class="n wide"><span class="ellipsis">鲜果时光·滨江店</span><div class="chev"></div></div></div>
@@ -503,7 +486,7 @@
 <!-- 3 选择标签 compon/tag-picker -->
 <div class="board" data-s="tag">
   <div class="screen" data-cap="选择标签 · 树形第一层（mode=tree）|灰底搜索框「请输入名称」+ 排序按钮；行：勾选圈 · 浅青标签图标 · 名称 · 箭头（战区标签可下钻）；底部灰条：已选横滑 +「确定 · N」">
-    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
       <div class="filter">
         <div class="r-search-bar flex-1"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div>
         <div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div>
@@ -520,7 +503,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="选择标签 · 页内下钻|点战区行在同一页下钻一层，搜索条下出现面包屑「全部 › 华东战区」，点「全部」回到上层；已选跨层保留，确定时一次回传">
-    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
       <div class="filter">
         <div class="r-search-bar flex-1"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div>
         <div class="sort"><div class="sort-ic"><div></div><div></div><div></div></div></div>
@@ -537,7 +520,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="选择标签 · 平铺（mode=flat）|标题可由 ?title= 指定，默认「选择标签」；「已选」卡（空时「暂无已选择标签」）+ 按分类分组的标签块，选中为青底白字；底部已选横滑 +「完成 · N」">
-    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择标签" data-back><div class="body rpage pg-compon-tag-picker-index"><div class="page">
       <div class="sel-card"><div class="sel-h">已选</div><div class="chips"><div class="chip on">新店</div><div class="chip on">社区店</div></div></div>
       <div class="grp"><div class="grp-h">门店规模</div><div class="chips"><div class="chip">旗舰店</div><div class="chip">标准店</div><div class="chip on">社区店</div><div class="chip">快闪店</div></div></div>
       <div class="grp"><div class="grp-h">经营阶段</div><div class="chips"><div class="chip on">新店</div><div class="chip">成熟店</div><div class="chip">待整改</div></div></div>
@@ -573,7 +556,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="选择类型（mode=pick）|青底白字导航，标题取调用方 headTitle（缺省「选择类型」）；分组白卡 + 三列宫格（图标 + 名称）；系统预置分组的格子右上角「系统」；点格子跳调用方创建页并交出类型详情">
-    <div class="phone" data-head="brand" data-title="选择类型" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择类型" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
       <div class="card"><div class="card-h">零售</div><div class="grid">
         <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png" mode="aspectFit"><div class="gn ellipsis">实体店铺</div><div class="sys">系统</div></div>
         <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png" mode="aspectFit"><div class="gn ellipsis">商城店铺</div><div class="sys">系统</div></div>
@@ -593,7 +576,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="选择类型 · 待开放 / 未配置路径|点 disabled 的类型 toast「该类型待开放」（格子置灰）；类型与调用方都没给跳转路径时 toast「未配置路径信息」">
-    <div class="phone" data-head="brand" data-title="选择商品类型" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择商品类型" data-back><div class="body rpage pg-compon-type-list-index"><div class="page">
       <div class="card"><div class="card-h">基本商品</div><div class="grid">
         <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86.svg" mode="aspectFit"><div class="gn ellipsis">堂食商品</div><div class="sys">系统</div></div>
         <div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E7%94%B5%E5%95%86.svg" mode="aspectFit"><div class="gn ellipsis">外卖商品</div><div class="sys">系统</div></div>
@@ -612,7 +595,7 @@
 <!-- 5 类型详情 / 添加类型 compon/type-form -->
 <div class="board" data-s="typeform">
   <div class="screen" data-cap="类型详情（mode=view）|青底白字导航「类型详情」；头部图标 + 名称 +「已启用 / 已停用」，自建且未禁用的类型右侧「···」（ActionSheet 红字「删除」，再确认）；类型 / 规则两个页签，控件按只读样式渲染；底部「取消 / 编辑」，预置类型「编辑」置灰">
-    <div class="phone" data-head="brand" data-title="类型详情" data-back><div class="body rpage pg-compon-type-form-index"><div class="view">
+    <div class="phone" data-head="brand" data-fg="white" data-title="类型详情" data-back><div class="body rpage pg-compon-type-form-index"><div class="view">
       <div class="head"><img class="logo" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"><div class="flex-1"><div class="h-name ellipsis">社区团购店</div><div class="h-note">已启用</div></div><div class="more">···</div></div>
       <div class="r-tabs"><div wx="scroll-view" class="tabs"><div class="row"><div class="tab on">类型</div><div class="tab">规则</div></div></div></div>
       <div class="pane">
@@ -626,7 +609,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="添加类型（mode=edit）|标题「添加类型」（编辑已有为「编辑类型」）；基本信息：类型名称*（≤6 字）、类型图标*（弹层宫格）、类型分类（picker，缺省「未分类」），设备类型多「巡检模板*」；控件配置：每个控件一张卡（标题输入 + 说明、⊖ 属性、上 / 下移、灰色「设置」）；虚线「新增控件」；底部「取消 / 创建」">
-    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
       <div class="card"><div class="card-title">基本信息</div>
         <div class="frow"><div class="fl">类型名称<span class="req">*</span></div><div class="fi"><span>社区团购店</span></div></div>
         <div class="frow"><div class="fl">类型图标<span class="req">*</span></div><div class="fv"><img class="pick-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"></div><div class="chev"></div></div>
@@ -646,7 +629,7 @@
     </div></div></div>
   </div>
   <div class="screen" data-cap="新增控件 · 控件库弹层|popup「控件库」20 种控件宫格，只开放文本、图片（其余置灰，点了 toast「功能待开放」）；有未命名控件时先 toast「请输入控件标题」，不开弹层">
-    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加类型" data-back><div class="body rpage pg-compon-type-form-index"><div class="edit">
       <div class="card"><div class="card-title">基本信息</div>
         <div class="frow"><div class="fl">类型名称<span class="req">*</span></div><div class="fi"><span>社区团购店</span></div></div>
         <div class="frow"><div class="fl">类型图标<span class="req">*</span></div><div class="fv"><img class="pick-ic" src="https://dldir1.qq.com/foxmail/icon/oa/10040_100000005_in.svg" mode="aspectFit"></div><div class="chev"></div></div>
@@ -717,7 +700,7 @@
     </div>
   </div>
   <div class="screen" data-cap="所有动态 compon/trends-list|青底白字导航；年 → 月（青字）→ 日（日期 + 今天 / 周几）；灰底条目：对勾图标 + 对象名称、操作人 + 动作、时间；只有计划 / 任务条目带箭头可点（分别进计划详情 / 任务详情）；空时「暂无相关动态信息」">
-    <div class="phone" data-head="brand" data-title="所有动态" data-back><div class="body rpage pg-compon-trends-list-index"><div class="trends">
+    <div class="phone" data-head="brand" data-fg="white" data-title="所有动态" data-back><div class="body rpage pg-compon-trends-list-index"><div class="trends">
       <div>
         <div class="year">2026年</div>
         <div>

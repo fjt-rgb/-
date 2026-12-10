@@ -13,47 +13,16 @@
 <link rel="stylesheet" href="../_kit/real-pages/subpages-management-usenode-index.css">
 <style>
 /* 高保真：照抄 miniprogram 源码 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md */
-/* 系统弹层（wx.showModal / showActionSheet / showToast / picker / 原生导航色），在 .phone 里、.body 之外；与真组件层无关 */
-.head-teal{background:#13c2c2;color:#000}
-/* 系统弹层（wx.showModal / showActionSheet / showToast / picker / 原生导航色），在 .phone 里、.body 之外；与真组件层无关 */
-.head-teal{background:#13c2c2;color:#000}
-.head-orange{background:#ff7007;color:#fff}
-.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
-.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
-.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
-.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
-.wx-modal .t+.c{padding-top:12px}
-.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
-.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b .ok{color:#576b95}
-.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
-.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-as .i:first-child{border-top:0}
-.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
-.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
-.wx-toast.ic{width:136px;padding:22px 8px 16px}
-.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
-.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
-.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
-.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
-.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
-.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
-.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
-.wx-picker .col div.on{opacity:1}
-.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
 
 
-/* app.wxss 的标签选择器（view, text, image… box-sizing）在真机里也作用到自定义组件内部；kit 只给 addGlobalClass 组件加了，这里补上 */
-.rpage div, .rpage span, .rpage img, .rpage input {box-sizing:border-box}
+
 </style></head>
 <body>
 <div id="stage">
 <!-- 1 企业管理首页 subpages/management/index -->
 <div class="board" data-s="ent">
   <div class="screen" data-cap="企业管理 · 整页|主色导航栏（#13c2c2、黑字）；版本卡取真实企业名、版本与到期日，点进商务中心；七组 menu-group 通栏卡，行尾只有箭头；可下拉刷新">
-    <div class="phone long" data-head="teal" data-sb="dark" data-title="企业管理" data-back>
+    <div class="phone long" data-head="brand" data-fg="black" data-title="企业管理" data-back>
       <div class="body rpage pg-subpages-management-index">
         <div class="page">
           <div class="card top"><img class="top-icon" src="https://fdev.cdn.bcebos.com/20210609/3f2a3395fb624fd6a32cf3b7c87ee293.png" mode="aspectFit"><div class="top-name ellipsis">鲜果时光</div><div class="top-date">VIP服务商：2026.12.17</div><div class="chev"></div></div>
@@ -65,7 +34,7 @@
     </div>
   </div>
   <div class="screen" data-cap="无地址项 · 开发中|成员使用分析、我的客服、专属服务、打开服务商助手：showModal「提示 / 此功能正在开发中，敬请期待」+ 知道了">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="企业管理" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="企业管理" data-back>
       <div class="body rpage pg-subpages-management-index">
         <div class="page">
           <div class="card top"><img class="top-icon" src="https://fdev.cdn.bcebos.com/20210609/3f2a3395fb624fd6a32cf3b7c87ee293.png" mode="aspectFit"><div class="top-name ellipsis">鲜果时光</div><div class="top-date">VIP服务商：2026.12.17</div><div class="chev"></div></div>
@@ -77,7 +46,7 @@
     </div>
   </div>
   <div class="screen" data-cap="企业设置五项 · 去企业微信后台|同一种提示弹窗：企业设置五项「请前往企业微信管理后台进行配置」；「开通企微互通账户」弹「请前往PC端开通互通账户」，「登录web管理后台」弹「请前往PC端进入后台」">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="企业管理" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="企业管理" data-back>
       <div class="body rpage pg-subpages-management-index">
         <div class="page">
           <div class="card top"><img class="top-icon" src="https://fdev.cdn.bcebos.com/20210609/3f2a3395fb624fd6a32cf3b7c87ee293.png" mode="aspectFit"><div class="top-name ellipsis">鲜果时光</div><div class="top-date">VIP服务商：2026.12.17</div><div class="chev"></div></div>
@@ -119,7 +88,7 @@
 <!-- 3 设置管理员 subpages/management/manage-role/index -->
 <div class="board" data-s="ent-role">
   <div class="screen" data-cap="设置管理员|主色导航栏；管理员 / 区域经理 / 店长三张卡，各显示前 9 位成员头像 + 虚线「+」与「配置X N人 ›」，点进职位成员；「更多管理权限设置」进安全中心 › 角色列表；页尾说明未设职位即店员">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="设置管理员" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="设置管理员" data-back>
       <div class="body rpage pg-subpages-management-manage-role-index">
         <div class="page"><div class="mitem"><div class="staffs"><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"></div><div class="st-nm">林晓</div></div><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"></div><div class="st-nm">周明</div></div><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"></div><div class="st-nm">陈静</div></div><div class="add"><div class="plus"></div></div></div><div class="count"><div class="c-name">配置管理员</div><span class="c-num">3人</span><div class="chev"></div></div></div><div class="mitem"><div class="staffs"><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/MANAGER.png" mode="aspectFill"></div><div class="st-nm">王磊</div></div><div class="add"><div class="plus"></div></div></div><div class="count"><div class="c-name">配置区域经理</div><span class="c-num">1人</span><div class="chev"></div></div></div><div class="mitem"><div class="staffs"><div class="add"><div class="plus"></div></div></div><div class="count"><div class="c-name">配置店长</div><span class="c-num">0人</span><div class="chev"></div></div></div><div class="mitem link" data-go="ent-role-new"><div class="c-name">更多管理权限设置</div><div class="chev dark"></div></div><div class="foot-note">未设置职位的员工默认为店员，只看到首页、客户、数据和自己的任务。</div></div>
       </div>
@@ -130,7 +99,7 @@
 <!-- 4 通讯录同步 · 安全管理 -->
 <div class="board" data-s="ent-sync">
   <div class="screen" data-cap="通讯录同步|主色导航栏，标题「通讯录同步」；顶卡虚线「+」方块 +「通讯录同步」，下行同步说明；两组通栏菜单。任一处点按提示「请前往企业微信管理后台进行配置」">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="通讯录同步" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="通讯录同步" data-back>
       <div class="body rpage pg-subpages-management-addressbook-index">
         <div class="top"><div class="top-row"><div class="add"><div class="plus"></div></div><div class="top-name">通讯录同步</div></div><div class="top-desc">员工与部门从企业微信自动同步</div></div>
 <div class="group"><div class="row"><div class="row-name">同步方式</div><div class="chev"></div></div><div class="row"><div class="row-name">权限</div><div class="chev"></div></div></div><div class="group"><div class="row"><div class="row-name">接收事件服务器URL</div><div class="chev"></div></div><div class="row"><div class="row-name">企业可信IP</div><div class="chev"></div></div></div>
@@ -139,7 +108,7 @@
     </div>
   </div>
   <div class="screen" data-cap="安全管理 · 进入|分组标题 + 白卡行（无图标、行尾箭头）；任一项点按提示去企业微信管理后台；进页不再拉标签">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="安全管理" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="安全管理" data-back>
       <div class="body rpage pg-subpages-management-safty-list-index">
         <div class="page"><div class="tt">账号</div><div class="group"><div class="row"><div class="row-name">成员加入</div><div class="chev"></div></div><div class="row"><div class="row-name">登录管理</div><div class="chev"></div></div></div><div class="tt">通讯</div><div class="group"><div class="row"><div class="row-name">外部沟通管理</div><div class="chev"></div></div></div><div class="tt">信息防泄露</div><div class="group"><div class="row"><div class="row-name">文件防泄露</div><div class="chev"></div></div><div class="row"><div class="row-name">通讯录信息防泄露</div><div class="chev"></div></div><div class="row"><div class="row-name">水印设置</div><div class="chev"></div></div><div class="row"><div class="row-name">截屏/录屏管理</div><div class="chev"></div></div><div class="row"><div class="row-name">分享到外部管理</div><div class="chev"></div></div></div><div class="tt">设备与网络</div><div class="group"><div class="row"><div class="row-name">设备管理</div><div class="chev"></div></div><div class="row"><div class="row-name">IP访问限制</div><div class="chev"></div></div></div><div class="tt">预警</div><div class="group"><div class="row"><div class="row-name">文件敏感行为预警</div><div class="chev"></div></div></div><div class="tt">自主加密</div><div class="group"><div class="row"><div class="row-name">企业自主加密</div><div class="chev"></div></div></div><div class="tt">数据资产</div><div class="group"><div class="row"><div class="row-name">数据资产交换</div><div class="chev"></div></div></div></div>
       </div>
@@ -147,7 +116,7 @@
     </div>
   </div>
   <div class="screen" data-cap="安全管理 · 下滑|下半部：设备与网络、预警、自主加密、数据资产">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="安全管理" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="安全管理" data-back>
       <div class="body rpage pg-subpages-management-safty-list-index">
         <div class="page" style="margin-top:-330px"><div class="tt">账号</div><div class="group"><div class="row"><div class="row-name">成员加入</div><div class="chev"></div></div><div class="row"><div class="row-name">登录管理</div><div class="chev"></div></div></div><div class="tt">通讯</div><div class="group"><div class="row"><div class="row-name">外部沟通管理</div><div class="chev"></div></div></div><div class="tt">信息防泄露</div><div class="group"><div class="row"><div class="row-name">文件防泄露</div><div class="chev"></div></div><div class="row"><div class="row-name">通讯录信息防泄露</div><div class="chev"></div></div><div class="row"><div class="row-name">水印设置</div><div class="chev"></div></div><div class="row"><div class="row-name">截屏/录屏管理</div><div class="chev"></div></div><div class="row"><div class="row-name">分享到外部管理</div><div class="chev"></div></div></div><div class="tt">设备与网络</div><div class="group"><div class="row"><div class="row-name">设备管理</div><div class="chev"></div></div><div class="row"><div class="row-name">IP访问限制</div><div class="chev"></div></div></div><div class="tt">预警</div><div class="group"><div class="row"><div class="row-name">文件敏感行为预警</div><div class="chev"></div></div></div><div class="tt">自主加密</div><div class="group"><div class="row"><div class="row-name">企业自主加密</div><div class="chev"></div></div></div><div class="tt">数据资产</div><div class="group"><div class="row"><div class="row-name">数据资产交换</div><div class="chev"></div></div></div></div>
       </div>
@@ -158,7 +127,7 @@
 <!-- 5 飞冰应用管理 · 使用手册 -->
 <div class="board" data-s="ent-app">
   <div class="screen" data-cap="飞冰应用管理|主色导航栏，标题「飞冰应用管理」；一张通栏卡四行（图标 + 名称 + 箭头）">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="飞冰应用管理" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="飞冰应用管理" data-back>
       <div class="body rpage pg-subpages-management-manageapp-index">
         <div class="page"><div class="r-menu-group"><div class="group"><div class="g-body"><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/0937e89f8a09450bb63372db4415ad3c.png" mode="aspectFit"><div class="main"><div class="name">飞冰互联</div></div><div class="chev"></div></div><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/71a20b6f86c84df0a4bff786b253e3cc.png" mode="aspectFit"><div class="main"><div class="name">飞冰星图</div></div><div class="chev"></div></div><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/4957004ed1fa432b9c2330303423b943.png" mode="aspectFit"><div class="main"><div class="name">飞冰接龙</div></div><div class="chev"></div></div><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/9b55990b22254c7ba13f5dc1c03f0937.png" mode="aspectFit"><div class="main"><div class="name">飞冰小店</div></div><div class="chev"></div></div></div></div></div></div>
       </div>
@@ -166,7 +135,7 @@
     </div>
   </div>
   <div class="screen" data-cap="点应用|showModal「提示 / 请前往企业微信管理后台配置小程序」+ 知道了">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="飞冰应用管理" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="飞冰应用管理" data-back>
       <div class="body rpage pg-subpages-management-manageapp-index">
         <div class="page"><div class="r-menu-group"><div class="group"><div class="g-body"><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/0937e89f8a09450bb63372db4415ad3c.png" mode="aspectFit"><div class="main"><div class="name">飞冰互联</div></div><div class="chev"></div></div><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/71a20b6f86c84df0a4bff786b253e3cc.png" mode="aspectFit"><div class="main"><div class="name">飞冰星图</div></div><div class="chev"></div></div><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/4957004ed1fa432b9c2330303423b943.png" mode="aspectFit"><div class="main"><div class="name">飞冰接龙</div></div><div class="chev"></div></div><div class="row"><img class="icon" src="https://fbbc.cdn.bcebos.com/20241106/9b55990b22254c7ba13f5dc1c03f0937.png" mode="aspectFit"><div class="main"><div class="name">飞冰小店</div></div><div class="chev"></div></div></div></div></div></div>
       </div>
@@ -174,7 +143,7 @@
     </div>
   </div>
   <div class="screen" data-cap="使用手册|menu-group 卡片式三项：二维码图标 + 标题 + 灰色说明；内容地址未定，点按弹「此功能正在开发中，敬请期待」">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="使用手册" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="使用手册" data-back>
       <div class="body rpage pg-subpages-management-usenode-index">
         <div class="page"><div class="r-menu-group"><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="c-main"><div class="c-name">飞冰帮助中心</div><div class="c-desc">飞冰常见问题</div></div><div class="chev"></div></div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="c-main"><div class="c-name">企业微信常见问题讲解</div><div class="c-desc">企业微信常见问题</div></div><div class="chev"></div></div><div class="card-row"><img class="c-icon" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%8C%E7%BB%B4%E7%A0%81.svg" mode="aspectFit"><div class="c-main"><div class="c-name">飞冰SCRM常见问题讲解</div><div class="c-desc">常见问题在线解答</div></div><div class="chev"></div></div></div></div>
       </div>
@@ -185,7 +154,7 @@
 <!-- 6 职位成员 subpages/management/role-staff/index（A4，由设置管理员进入） -->
 <div class="board" data-s="ent-role-new">
   <div class="screen" data-cap="设置管理员|三种职位与人数，职位决定可见的 Tab 与管理入口；点「配置X」或虚线「+」进职位成员">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="设置管理员" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="设置管理员" data-back>
       <div class="body rpage pg-subpages-management-manage-role-index">
         <div class="page"><div class="mitem"><div class="staffs"><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"></div><div class="st-nm">林晓</div></div><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"></div><div class="st-nm">周明</div></div><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill"></div><div class="st-nm">陈静</div></div><div class="add"><div class="plus"></div></div></div><div class="count"><div class="c-name">配置管理员</div><span class="c-num">3人</span><div class="chev"></div></div></div><div class="mitem"><div class="staffs"><div class="st"><div class="st-av"><img src="https://feibingassets.cdn.bcebos.com/icon/MANAGER.png" mode="aspectFill"></div><div class="st-nm">王磊</div></div><div class="add"><div class="plus"></div></div></div><div class="count"><div class="c-name">配置区域经理</div><span class="c-num">1人</span><div class="chev"></div></div></div><div class="mitem"><div class="staffs"><div class="add"><div class="plus"></div></div></div><div class="count"><div class="c-name">配置店长</div><span class="c-num">0人</span><div class="chev"></div></div></div><div class="mitem link" data-go="ent-role-new"><div class="c-name">更多管理权限设置</div><div class="chev dark"></div></div><div class="foot-note">未设置职位的员工默认为店员，只看到首页、客户、数据和自己的任务。</div></div>
       </div>
@@ -193,7 +162,7 @@
     </div>
   </div>
   <div class="screen" data-cap="职位成员（导航标题 = 职位名）|企业微信姓名（ww-open-data），当前用户标「我」；每页 20 触底续拉，末尾「共 N 人」；底部「添加管理员」调企业微信通讯录多选，写入职位">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="管理员" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="管理员" data-back>
       <div class="body rpage pg-subpages-management-role-staff-index">
         <div class="sec">左滑可移除，移除后职位改为店员</div>
         <div class="list"><div class="r-swipe-action"><div class="sa"><div class="act" style="width:80px">移除</div><div class="main"><div class="slot"><div class="li"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFit"><div class="m"><span>林晓</span><span class="me">我</span></div></div></div></div></div></div><div class="r-swipe-action"><div class="sa"><div class="act" style="width:80px">移除</div><div class="main"><div class="slot"><div class="li"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFit"><div class="m"><span>周明</span></div></div></div></div></div></div><div class="r-swipe-action"><div class="sa"><div class="act" style="width:80px">移除</div><div class="main"><div class="slot"><div class="li"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFit"><div class="m"><span>陈静</span></div></div></div></div></div></div></div>
@@ -204,7 +173,7 @@
     </div>
   </div>
   <div class="screen" data-cap="左滑移除 · 确认|左滑露出「移除」；不能移除自己、管理员至少保留一名；确认弹窗「移除管理员？/ 该成员的职位将改为店员，看不到管理和安全等入口。」">
-    <div class="phone" data-head="teal" data-sb="dark" data-title="管理员" data-back>
+    <div class="phone" data-head="brand" data-fg="black" data-title="管理员" data-back>
       <div class="body rpage pg-subpages-management-role-staff-index">
         <div class="sec">左滑可移除，移除后职位改为店员</div>
         <div class="list"><div class="r-swipe-action"><div class="sa"><div class="act" style="width:80px">移除</div><div class="main"><div class="slot"><div class="li"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFit"><div class="m"><span>林晓</span><span class="me">我</span></div></div></div></div></div></div><div class="r-swipe-action"><div class="sa"><div class="act" style="width:80px">移除</div><div class="main" style="transform:translateX(-80px)"><div class="slot"><div class="li"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFit"><div class="m"><span>周明</span></div></div></div></div></div></div><div class="r-swipe-action"><div class="sa"><div class="act" style="width:80px">移除</div><div class="main"><div class="slot"><div class="li"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFit"><div class="m"><span>陈静</span></div></div></div></div></div></div></div>

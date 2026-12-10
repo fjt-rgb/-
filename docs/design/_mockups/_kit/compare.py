@@ -2,9 +2,10 @@
 """
 原型 vs 真机截图 并排对照（高保真验收，见 _mockups/FIDELITY.md）。
 
-  python3 docs/design/_mockups/_kit/compare.py <mock.html> <屏组 id> <第几台手机，从 1 起> <真机截图.png> [输出.png] [--device=393]
-  例：python3 docs/design/_mockups/_kit/compare.py docs/design/_mockups/08-shop/index.html home 1 \
-        /path/to/new4/subpages__shop__index.png /tmp/cmp-shop-home.png
+  python3 docs/design/_mockups/_kit/compare.py <mock.html> <屏组 id> <第几台手机，从 1 起> <真机截图.png | 路由> [输出.png] [--device=393] [--shots=<目录>]
+  例：python3 docs/design/_mockups/_kit/compare.py docs/design/_mockups/08-shop/index.html list 1 subpages/shop/shop-list/index /tmp/cmp-shop-list.png
+  真机截图可直接写路由（subpages/shop/shop-list/index），到 --shots 目录（默认 <仓库>/.shots/new5）找 <路由，/ 换成 __>.png。
+  截图含真实企业数据：只在本机对照，不要拷进 docs/、不要提交。
 
 做法：Chrome 无头打开 mock#s=<id>，只留第 N 台 .phone，按截图机型（默认 393×852，--device=）渲染：
 真组件层用 gen-real.mjs --width=<机型宽> 临时重生成（rpx 取整规则随宽度变），机身改成同尺寸，再缩到 375 宽；
@@ -19,10 +20,21 @@ CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacO
 W, H, SCALE = 375, 812, 2
 
 
-# 参考截图的模拟器机型（开发者工具 iPhone 14 Pro：393×852，状态栏 54）。rpx 按机型宽度取整换算，
+# 参考截图的模拟器机型（开发者工具 iPhone 14 Pro：393×852，状态栏 54）。.shots/new5 是 574×1244 = 393×852 × 1.46（2 倍屏 × 73% 缩放），
+# 带开发者工具画的机身圆角（四角深灰），对照时两边都按 CORNER 圆角遮掉。rpx 按机型宽度取整换算，
 # 所以对照时把原型也按该机型渲染：用 gen-real.mjs --width 生成该宽度的真组件层，机身改成同尺寸，再一起缩到 375 宽并排。
 DEVICES = {393: (852, 54), 390: (844, 47), 375: (812, 50), 414: (896, 48)}
 KIT = pathlib.Path(__file__).resolve().parent
+REPO = KIT.parents[3]
+SHOTS = REPO / '.shots' / 'new5'
+CORNER = 44  # 机身圆角（375 宽 px），截图四角是开发者工具的机壳
+
+
+def round_corners(im):
+    """四角圆角外涂白（截图带机壳圆角，原型没有；不算差异）。"""
+    m = Image.new('L', im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=CORNER * SCALE, fill=255)
+    return Image.composite(im, Image.new('RGB', im.size, 'white'), m)
 
 
 def render_mock(src, board, idx, dev_w=375):
@@ -90,10 +102,13 @@ def main():
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
     opts = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--') and '=' in x)
     src, board, idx, real = args[0], args[1], int(args[2]), args[3]
+    if not real.endswith('.png'):
+        real = str(pathlib.Path(opts.get('shots', SHOTS)) / (real.strip('/').replace('/', '__') + '.png'))
     out = args[4] if len(args) > 4 else f'cmp-{board}-{idx}.png'
     # --device=393（默认，参考截图的机型）：原型按该机型宽度渲染后再缩到 375；--device=375 直接按原型机身渲染
     a = render_mock(src, board, idx, int(opts.get('device', '393')))
     b = load_real(real)
+    a, b = round_corners(a), round_corners(b)
     diff = ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 40 else 0)
     red = Image.new('RGB', a.size, (230, 40, 40))
     d = Image.blend(a, b, 0.5).convert('L').convert('RGB')

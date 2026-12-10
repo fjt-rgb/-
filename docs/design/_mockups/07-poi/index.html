@@ -11,42 +11,6 @@
 <link rel="stylesheet" href="../_kit/real-pages/subpages-shop-classify.css">
 <link rel="stylesheet" href="../_kit/real-pages/subpages-shop-picker.css">
 <style>
-/* 绕过 kit 缺口：app.wxss 的标签选择器 view,text,image… { box-sizing: border-box } 在真机里也作用到自定义组件内部（截图实测 location-field 行高 50），real.css 只给页面层；这里补到组件内 */
-:where(.rpage) :where(div,span,img,input,textarea,button,[wx=scroll-view]){box-sizing:border-box}
-
-/* 内置 <switch>（weui-switch：52×32，选中填充 color 属性色，白色圆钮 28） */
-.wxsw{display:inline-block;vertical-align:middle;position:relative;width:52px;height:32px;border-radius:16px;background:#e9e9ea;box-sizing:border-box;flex:none}
-.wxsw:after{content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.wxsw.on{background:var(--sw,#04be02)}
-.wxsw.on:after{left:22px}
-.wxsw.dis{opacity:.5}
-.pg-subpages-shop-shop-staff-list-index .wxsw{transform:scale(.8)}
-/* 系统弹层（wx.showModal / showActionSheet / showToast / showLoading / picker），在 .phone 里、.body 之外；与真组件层无关（同 02-safety） */
-.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
-.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
-.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
-.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
-.wx-modal .t+.c{padding-top:12px}
-.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
-.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b .ok{color:#576b95}
-.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
-.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-as .i:first-child{border-top:0}
-.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
-.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
-.wx-toast.ic{width:136px;padding:22px 8px 16px}
-.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
-.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
-.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
-.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
-.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
-.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
-.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
-.wx-picker .col div.on{opacity:1}
-.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
 
 
 /* ===== 微信原生弹层（wx.showModal / showActionSheet / showToast / showLoading / picker，按 iOS 企业微信 weui 样式）；放在 .body 外、钉在 .phone 上 ===== */
@@ -126,7 +90,7 @@
     </div>
   </div>
   <div class="screen" data-cap="创建一个点位 · 选择类型|公共页 compon/type-list?mode=pick（标题「选择类型」）：内置四组点位类型（右上「系统」角标）+ 企业自定义类型分组，三列宫格；点类型进 form?kind=poi">
-    <div class="phone" data-title="选择类型" data-back data-head="brand">
+    <div class="phone" data-head="brand" data-fg="white" data-title="选择类型" data-back>
       <div class="body rpage pg-compon-type-list-index">
 <div class="page"><div class="card"><div class="card-h">主点位</div><div class="grid"><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BC%81%E5%BE%AE%E7%A7%81%E8%81%8A%E7%BE%A4%E5%8F%91.svg" mode="aspectFit"><div class="gn ellipsis">POI点位</div><div class="sys">系统</div></div></div></div><div class="card"><div class="card-h">DTC点位</div><div class="grid"><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E6%89%93%E5%8D%A1.svg" mode="aspectFit"><div class="gn ellipsis">小程序点位</div><div class="sys">系统</div></div><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BB%BB%E5%8A%A1.svg" mode="aspectFit"><div class="gn ellipsis">POS点位</div><div class="sys">系统</div></div><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BC%81%E5%BE%AE%E7%BE%A4%E8%81%8A%E7%BE%A4%E5%8F%91.svg" mode="aspectFit"><div class="gn ellipsis">电商点位</div><div class="sys">系统</div></div></div></div><div class="card"><div class="card-h">O2O点位</div><div class="grid"><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%91%E6%8E%A2.svg" mode="aspectFit"><div class="gn ellipsis">美团外卖点位</div><div class="sys">系统</div></div><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E5%AE%9E%E6%8E%A2.svg" mode="aspectFit"><div class="gn ellipsis">小红书点位</div><div class="sys">系统</div></div></div></div><div class="card"><div class="card-h">电商点位</div><div class="grid"><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E7%94%B5%E5%95%86.svg" mode="aspectFit"><div class="gn ellipsis">京东点位</div><div class="sys">系统</div></div><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E7%B4%A0%E6%9D%90%E6%8B%8D%E6%91%84.svg" mode="aspectFit"><div class="gn ellipsis">抖音点位</div><div class="sys">系统</div></div><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%91%E6%8E%A2.svg" mode="aspectFit"><div class="gn ellipsis">快手点位</div><div class="sys">系统</div></div><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/icon/%E4%BA%91%E6%8E%A2.svg" mode="aspectFit"><div class="gn ellipsis">淘宝点位</div><div class="sys">系统</div></div></div></div><div class="card"><div class="card-h">社区团购</div><div class="grid"><div class="cell" data-go="form"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png" mode="aspectFit"><div class="gn ellipsis">团长自提点</div></div></div></div></div>
       </div>

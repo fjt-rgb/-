@@ -39,14 +39,6 @@
 .mc .it .ig:where(:not(.rpage *)){width:35px;height:35px;color:#13c2c2;display:grid;place-items:center}
 .mc .it .ig svg:where(:not(.rpage *)){width:32px;height:32px}
 .mc .it span:where(:not(.rpage *)){color:#333;font-size:14px;max-width:80%;margin-top:2px}
-/* 微信原生弹层 */
-.wx-modal:where(:not(.rpage *)){position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
-.wx-modal .c:where(:not(.rpage *)){font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
-.wx-modal .b:where(:not(.rpage *)){display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span:where(:not(.rpage *)){flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span:where(:not(.rpage *)){border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
-.wx-loading:where(:not(.rpage *)){position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(17,17,17,.7);border-radius:8px;color:#fff;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px}
-.wx-loading:where(:not(.rpage *)):before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff}
 .lst:where(:not(.rpage *)){display:flex;flex-direction:column;gap:3px;width:15px}
 .lst i:where(:not(.rpage *)){display:block;height:2px;border-radius:1px;background:currentColor}
 </style></head>
@@ -87,7 +79,7 @@
   <div class="screen" data-cap="旧版，不实现 · 点「版本切换」· showModal|无标题，正文「确定要进行版本切换吗?」，按钮「取消 / 确定」">
     <div class="phone" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="ADMIN" data-ver="old"></div></div>
       <div class="mask" style="top:0"></div>
-      <div class="wx-modal"><div class="c">确定要进行版本切换吗?</div><div class="b"><span>取消</span><span>确定</span></div></div>
+      <div class="wx-modal"><div class="c">确定要进行版本切换吗?</div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
     </div>
   </div>
   <div class="screen" data-cap="旧版，不实现 · 确定后 · showLoading「切换中...」|等 2 秒后 reLaunch Tab 壳（回到首页 Tab），之后才写 manager-version">

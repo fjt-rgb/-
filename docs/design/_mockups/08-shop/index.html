@@ -17,42 +17,6 @@
 <link rel="stylesheet" href="../_kit/real-pages/subpages-shop-shop-staff-list-index.css">
 <link rel="stylesheet" href="../_kit/real-pages/subpages-shop-shop-tag-info-index.css">
 <style>
-/* 绕过 kit 缺口：app.wxss 的标签选择器 view,text,image… { box-sizing: border-box } 在真机里也作用到自定义组件内部（截图实测 location-field 行高 50），real.css 只给页面层；这里补到组件内 */
-:where(.rpage) :where(div,span,img,input,textarea,button,[wx=scroll-view]){box-sizing:border-box}
-
-/* 内置 <switch>（weui-switch：52×32，选中填充 color 属性色，白色圆钮 28） */
-.wxsw{display:inline-block;vertical-align:middle;position:relative;width:52px;height:32px;border-radius:16px;background:#e9e9ea;box-sizing:border-box;flex:none}
-.wxsw:after{content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.wxsw.on{background:var(--sw,#04be02)}
-.wxsw.on:after{left:22px}
-.wxsw.dis{opacity:.5}
-.pg-subpages-shop-shop-staff-list-index .wxsw{transform:scale(.8)}
-/* 系统弹层（wx.showModal / showActionSheet / showToast / showLoading / picker），在 .phone 里、.body 之外；与真组件层无关（同 02-safety） */
-.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
-.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
-.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
-.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
-.wx-modal .t+.c{padding-top:12px}
-.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
-.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b .ok{color:#576b95}
-.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
-.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-as .i:first-child{border-top:0}
-.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
-.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
-.wx-toast.ic{width:136px;padding:22px 8px 16px}
-.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
-.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
-.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
-.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
-.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
-.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
-.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
-.wx-picker .col div.on{opacity:1}
-.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
 
 
 /* ===== 微信原生弹层（wx.showModal / showActionSheet / showToast / showLoading / picker，按 iOS 企业微信 weui 样式）；放在 .body 外、钉在 .phone 上 ===== */
@@ -89,11 +53,6 @@
 <style>
 /* 照源码还原：subpages/shop/**、taro-base/components（InfoPage / Table / Filter / CustomGrid / Trends / EchartsOptions / Empty / DocHeader）。rpx ÷ 2 = px */
 /* 自定义导航（navigationStyle: custom，10vh 色块头） */
-.head-orange:where(:not(.rpage *)){background:#ff7007;color:#fff}
-.head-teal:where(:not(.rpage *)){background:#13c2c2;color:#fff}
-.head-orange .nav:where(:not(.rpage *)),.head-teal .nav:where(:not(.rpage *)){font-size:16px}
-.head-orange .capsule:where(:not(.rpage *)),.head-teal .capsule:where(:not(.rpage *)){background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
-.head-orange .capsule i:where(:not(.rpage *)),.head-teal .capsule i:where(:not(.rpage *)){background:rgba(255,255,255,.35)}
 .hdr-more:where(:not(.rpage *)){position:absolute;top:50px;right:104px;z-index:4;color:#fff;font-size:24px;font-weight:700;letter-spacing:1px;line-height:24px}
 .body:where(:not(.rpage *)){background:#f5f6f7}
 .body.white:where(:not(.rpage *)){background:#fff}
@@ -232,13 +191,6 @@
 .tfoot .bar:where(:not(.rpage *)){display:flex;height:76px;padding:8px 0 22px}
 .tfoot .bar a:where(:not(.rpage *)){flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#999;font-size:12px}
 .tfoot .bar a svg:where(:not(.rpage *)){width:22px;height:22px}
-/* showModal（微信原生） */
-.wxm:where(:not(.rpage *)){position:absolute;left:38px;right:38px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
-.wxm .mt:where(:not(.rpage *)){font-size:17px;font-weight:600;padding:28px 22px 8px}
-.wxm .mc:where(:not(.rpage *)){font-size:15px;color:#666;padding:0 22px 26px;line-height:1.5}
-.wxm .mb:where(:not(.rpage *)){display:flex;border-top:.5px solid #e5e5e5}
-.wxm .mb a:where(:not(.rpage *)){flex:1;height:54px;line-height:54px;font-size:17px;color:#000;font-weight:500}
-.wxm .mb a+a:where(:not(.rpage *)){border-left:.5px solid #e5e5e5;color:#576b95}
 /* AtActionSheet */
 .ash:where(:not(.rpage *)){position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:10px 10px 0 0;z-index:6;overflow:hidden}
 .ash .ah:where(:not(.rpage *)){text-align:center;font-size:14px;color:#999;padding:14px 12px;border-bottom:.5px solid #e5e5e5}
@@ -256,10 +208,6 @@
 .atm .mb a:where(:not(.rpage *)){flex:1;height:44px;line-height:44px;text-align:center;font-size:14px;color:#333}
 .atm .mb a+a:where(:not(.rpage *)){border-left:.5px solid #e5e5e5;color:#13c2c2}
 /* wx.showLoading / showToast */
-.wxl:where(:not(.rpage *)){position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);border-radius:10px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:14px}
-.wxl i.sp2:where(:not(.rpage *)){width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%}
-.wxl i.ok:where(:not(.rpage *)){width:36px;height:20px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg);margin-top:-8px}
-.wxt:where(:not(.rpage *)){position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:rgba(17,17,17,.75);color:#fff;border-radius:6px;padding:10px 16px;font-size:14px;z-index:7;white-space:nowrap}
 /* Empty */
 .emp:where(:not(.rpage *)){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#999;font-size:12px}
 .emp .ei:where(:not(.rpage *)){width:112px;height:80px;border-radius:8px;background:linear-gradient(180deg,#f1f4f6,#fff);border:1px dashed #d9dee2;display:grid;place-items:center;color:#c9ced3}
@@ -369,9 +317,6 @@
 .sfl .snm:where(:not(.rpage *)){flex:1;padding:12px 0;border-bottom:.5px solid #f5f6f7;display:flex;align-items:center;font-size:14px}
 .sfl .snm .ty2:where(:not(.rpage *)){margin-left:10px;font-size:11px;flex:1}
 .sfl .snm .sm:where(:not(.rpage *)){font-size:10px;margin-right:6px;color:#424141}
-.swt:where(:not(.rpage *)){width:52px;height:32px;border-radius:16px;background:#e5e5e5;position:relative;flex:none}
-.swt:where(:not(.rpage *)):after{content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.swt.on:where(:not(.rpage *)){background:#13c2c2}.swt.on:where(:not(.rpage *)):after{left:22px}
 .sff:where(:not(.rpage *)){flex:none;background:#f5f6f7;border-top:.5px solid #e3e3e3;display:flex;padding-bottom:25px}
 .sff a:where(:not(.rpage *)){margin:12px auto 0;border-radius:4px;width:45%;padding:9px 0;text-align:center;font-size:16px;color:#13c2c2;background:#e9ebec}
 /* 三方平台 */
@@ -601,7 +546,7 @@
   <div class="screen" data-cap="门店列表 · 第 1 级|筛选类型（城市 / 战区 / 自定义）+ 3 列格子（名称 / 门店数两行，超过 3 行折叠「展开」）；白卡内搜索、类型、标签、现有门店 N 家；门店卡；底部 ⊕ 新增门店 / 批量操作">
     <div class="phone" data-title="门店列表" data-back>
       <div class="body rpage pg-subpages-shop-shop-list-index">
-        <div class="page">
+        <div class="r-shop-list"><div class="page">
           <div class="grid-wrap">
             <div class="r-filter-grid"><div class="card">
               <div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">城市</div><div class="tag">战区</div><div class="tag">自定义</div></div></div></div></div>
@@ -644,14 +589,14 @@
             <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
             <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
           </div></div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
   <div class="screen" data-cap="下钻到第 3 级|面包屑「全部 › 广东省 › 深圳市」可回跳，标题为当前节点名；下级为 23% 灰块（名称 + 门店数），第 3 级点选即按区过滤（主色底白字），再点取消">
     <div class="phone" data-title="深圳市" data-back>
       <div class="body rpage pg-subpages-shop-shop-list-index">
-        <div class="page">
+        <div class="r-shop-list"><div class="page">
           <div class="area">
             <div class="crumbs"><span class="crumb">全部</span><span class="crumb-sep">›</span><span class="crumb">广东省</span><span class="crumb-sep">›</span><span class="crumb cur">深圳市</span></div>
             <div class="child-area">
@@ -696,14 +641,14 @@
             <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
             <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
           </div></div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
   <div class="screen" data-cap="批量操作 · 回收|「批量操作」后卡片前出圆形勾选、去掉底部按钮，计数行右侧「已选 N」；底栏换成编辑标签 / 回收 / 取消编辑；回收前 showModal「回收提示」确认">
     <div class="phone" data-title="门店列表" data-back>
       <div class="body rpage pg-subpages-shop-shop-list-index">
-        <div class="page">
+        <div class="r-shop-list"><div class="page">
           <div class="grid-wrap">
             <div class="r-filter-grid"><div class="card">
               <div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">城市</div><div class="tag">战区</div><div class="tag">自定义</div></div></div></div></div>
@@ -757,7 +702,7 @@
             <div class="slot"><div class="tool-t"><img class="tool-icon" src="../../../../miniprogram/subpages/shop/assets/trash.svg" mode="aspectFit"><span>回收</span></div></div>
             <div class="slot"><div class="tool-t"><img class="tool-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>取消编辑</span></div></div>
           </div></div>
-        </div>
+        </div></div>
       </div>
       <div class="wx-mask"></div>
       <div class="wx-modal"><div class="t">回收提示</div><div class="c">确定要回收2家门店吗?</div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
@@ -766,7 +711,7 @@
   <div class="screen" data-cap="卡片「...」|wx.showActionSheet：一店一群（门店有群时才出现，打开门店群）、上架 / 下架（确认后提交）、删除（确认「删除后门店将会永久失效」）">
     <div class="phone" data-title="门店列表" data-back>
       <div class="body rpage pg-subpages-shop-shop-list-index">
-        <div class="page">
+        <div class="r-shop-list"><div class="page">
           <div class="grid-wrap">
             <div class="r-filter-grid"><div class="card">
               <div class="head"><div class="r-chart-options"><div class="opts"><div class="name">筛选类型</div><div wx="scroll-view" class="tags"><div class="tag on">城市</div><div class="tag">战区</div><div class="tag">自定义</div></div></div></div></div>
@@ -809,7 +754,7 @@
             <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
             <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
           </div></div>
-        </div>
+        </div></div>
       </div>
       <div class="wx-mask"></div>
       <div class="wx-as"><span class="i">一店一群</span><span class="i">下架</span><span class="i">删除</span><span class="i cancel">取消</span></div>
@@ -822,7 +767,7 @@
   <div class="screen" data-cap="加载中|首屏骨架：筛选类型格子与第一张卡是灰色闪烁占位，计数「现有门店0家」；下拉刷新 / 触底分页「加载中…」">
     <div class="phone" data-title="门店列表" data-back>
       <div class="body rpage pg-subpages-shop-shop-list-index">
-        <div class="page">
+        <div class="r-shop-list"><div class="page">
           <div class="area"><div class="sk sk-grid"></div></div>
           <div class="shop-box">
             <div class="search"><div class="r-search-bar"><div class="wrap"><div class="box"><div class="ic"></div><div class="input"><span class="ph">请输入名称</span></div></div></div></div></div>
@@ -838,14 +783,14 @@
             <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
             <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
           </div></div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
   <div class="screen" data-cap="搜索无结果|下钻到浙江省后回车搜索，列表为空：Empty「没有符合条件的门店」+「清除筛选」（清空名称 / 类型 / 标签 / 下钻）；企业无门店时为「还没有门店」+「创建门店」">
     <div class="phone" data-title="浙江省" data-back>
       <div class="body rpage pg-subpages-shop-shop-list-index">
-        <div class="page">
+        <div class="r-shop-list"><div class="page">
           <div class="area">
             <div class="crumbs"><span class="crumb">全部</span><span class="crumb-sep">›</span><span class="crumb cur">浙江省</span></div>
             <div class="child-area">
@@ -870,7 +815,7 @@
             <div class="t" data-go="edit"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增门店</span></div>
             <div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div>
           </div></div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
@@ -1131,7 +1076,7 @@
 <!-- ============ 6 创建 / 编辑门店 ============ -->
 <div class="board" data-s="edit">
   <div class="screen" data-cap="选择类型（公共页 compon/type-list?mode=pick）|青色原生导航「选择类型」；零售、电商两组内置类型（右上「系统」角标）+ 企业自定义类型分组，图标宫格；点类型进 shop-edit?type=">
-    <div class="phone" data-title="选择类型" data-back data-head="teal">
+    <div class="phone" data-head="brand" data-fg="black" data-title="选择类型" data-back>
       <div class="body rpage pg-compon-type-list-index">
 <div class="page"><div class="card"><div class="card-h">零售</div><div class="grid"><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%A4%90%E9%A5%AE.png" mode="aspectFit"><div class="gn ellipsis">实体店铺</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%94%B5%E5%95%86.png" mode="aspectFit"><div class="gn ellipsis">商城店铺</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E7%9F%A5%E8%AF%86%E5%BA%93.png" mode="aspectFit"><div class="gn ellipsis">知识店铺</div><div class="sys">系统</div></div></div></div><div class="card"><div class="card-h">电商</div><div class="grid"><div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/8b530aaf5d784aab865bd6681ae3e8b2.png" mode="aspectFit"><div class="gn ellipsis">微信小店</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/6420fa4dd77c4c72b7c0cfd87c4c2e7f.png" mode="aspectFit"><div class="gn ellipsis">京东店铺</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/66d42b2f91a04944ad7dbfd1cc612053.png" mode="aspectFit"><div class="gn ellipsis">淘宝店铺</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/f0aaad19a7bb47b1a6df8f8394756121.png" mode="aspectFit"><div class="gn ellipsis">天猫店铺</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/ce5f7b88eb3548839845786690821959.png" mode="aspectFit"><div class="gn ellipsis">拼多多店铺</div><div class="sys">系统</div></div><div class="cell"><img class="gi" src="https://fbbc.cdn.bcebos.com/20250616/826676962e8f4a3ca20eab5756842eee.png" mode="aspectFit"><div class="gn ellipsis">抖音店铺</div><div class="sys">系统</div></div></div></div><div class="card"><div class="card-h">社区门店</div><div class="grid"><div class="cell"><img class="gi" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86%E6%9E%B6%E6%9E%84.png" mode="aspectFit"><div class="gn ellipsis">社区团购点</div></div></div></div></div>
       </div>
@@ -1203,7 +1148,7 @@
   <div class="screen" data-cap="门店成员 shop-staff-list|nav-header 青色自定义头；「共 N 人」+「···」（showActionSheet：新增成员 / 删除成员）；成员行：头像、姓名、@管理员（绿）/ @店员（橙）+「设为管理」开关，切换即保存">
     <div class="phone" data-nav="custom">
       <div class="body rpage pg-subpages-shop-shop-staff-list-index">
-<div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">门店成员</div></div></div></div><div class="page"><div class="toolbar"><span class="t-3 fs-26">共5人</span><div class="more">···</div></div><div class="list"><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>林晓</span></div><span class="role" style="color:#67C23A">@管理员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wxsw on" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>周雨</span></div><span class="role" style="color:#E6A23C">@店员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wxsw" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>陈可</span></div><span class="role" style="color:#67C23A">@管理员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wxsw on" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>王蕾</span></div><span class="role" style="color:#E6A23C">@店员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wxsw" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>赵磊</span></div><span class="role" style="color:#E6A23C">@店员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wxsw" style="--sw:#13c2c2"></div></div></div></div></div>
+<div class="r-nav-header"><div class="placeholder" style="height:calc(var(--status-h) + var(--cnav-h))"></div><div class="nav brand" style="padding-top:var(--status-h)"><div class="bar" style="height:var(--cnav-h)"><div class="back"><div class="arrow"></div></div><div class="left with-back"></div><div class="title ellipsis">门店成员</div></div></div></div><div class="page"><div class="toolbar"><span class="t-3 fs-26">共5人</span><div class="more">···</div></div><div class="list"><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>林晓</span></div><span class="role" style="color:#67C23A">@管理员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wx-switch checked" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>周雨</span></div><span class="role" style="color:#E6A23C">@店员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wx-switch" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>陈可</span></div><span class="role" style="color:#67C23A">@管理员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wx-switch checked" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>王蕾</span></div><span class="role" style="color:#E6A23C">@店员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wx-switch" style="--sw:#13c2c2"></div></div></div><div class="item"><img class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill"><div class="flex-1"><div class="name ellipsis"><span>赵磊</span></div><span class="role" style="color:#E6A23C">@店员</span></div><div class="switch-box"><span class="fs-24 t-3">设为管理</span><div wx="switch" class="wx-switch" style="--sw:#13c2c2"></div></div></div></div></div>
       </div>
     </div>
   </div>

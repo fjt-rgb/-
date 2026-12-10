@@ -2,7 +2,7 @@
  * 写法：
  *   <div class="board" data-s="home">                     一组屏（一张配图）；#s=home 只显示它
  *     <div class="screen" data-cap="标题|说明">            一台手机 + 下方说明
- *       <div class="phone" data-head="brand|white|gray" data-title="首页" data-back data-tab="home|connect|customer|data|manage" data-tabs="home,customer,data,manage">
+ *       <div class="phone" data-head="white|brand|none" data-fg="black|white" data-title="首页" data-back data-tab="home|connect|customer|data|manage" data-tabs="home,customer,data,manage">
  *         <div class="body">…</div>
  *   <i data-i="shop"></i>                                   图标
  *   <div class="chart" data-line="1,3,2;2,4,3" data-x="12/1,12/2,12/3"></div>   折线图
@@ -10,6 +10,8 @@
  * 高保真（见 _mockups/FIDELITY.md）：
  *   <div class="phone" data-nav="custom" data-sb="light|dark">   自定义导航页（info-shell / nav-header 自己画头），状态栏 + 胶囊浮在上面
  *   <div class="phone" data-title="门店列表" data-home>           原生导航，左侧「回首页」圆钮（直接打开的页）；data-back 为返回箭头
+ *   <div class="phone" data-head="brand" data-fg="black">         原生导航色 = json navigationBarBackgroundColor #13c2c2 / navigationBarTextStyle（默认 white）
+ *   <div class="wx-modal">… / wx-as / wx-toast / wx-loading / wx-picker / wx-switch   微信系统界面，样式在 mp.css「微信系统界面」段
  *   <div class="r-line-chart" data-x="…" data-series='[…]' data-height="400">   components/line-chart 原样绘制
  *   机身变量：--status-h 50px · --nav-h 44px · --cnav-h 40px（自定义头的导航行高）· --head-h 90px（info-shell 头高）· --safe-bottom 34px · --vh
  */
@@ -79,11 +81,16 @@
       over.innerHTML = SB(light) + `<span class="capsule${ph.dataset.capsule === 'dark' ? ' dark' : ''}">${CAPSULE}</span>`;
       ph.prepend(over);
     } else {
+      // 原生导航：底色 data-head（white | brand | none），字色 data-fg（black | white）= json 的 navigationBarTextStyle
+      // 旧写法兼容：teal = brand + 黑字，tealw = brand + 白字
+      const LEGACY = { teal: ['brand', 'black'], tealw: ['brand', 'white'] };
+      const [bg, fg0] = LEGACY[head] || [head, ''];
+      const fg = ph.dataset.fg || fg0 || (bg === 'brand' ? 'white' : 'black');
       const top = document.createElement('div');
-      top.className = `head-${head}`;
-      const light = ph.dataset.sb ? ph.dataset.sb === 'light' : ['brand', 'orange', 'teal'].includes(head);
+      top.className = `head-${bg} fg-${fg}`;
+      const light = ph.dataset.sb ? ph.dataset.sb === 'light' : fg === 'white';
       const lead = ph.hasAttribute('data-home') ? '<span class="home"></span>' : ph.hasAttribute('data-back') ? '<span class="back"></span>' : '';
-      top.innerHTML = SB(light) + `<div class="nav"${head === 'none' ? ' style="display:none"' : ''}>${lead}<span>${ph.dataset.title || ''}</span><span class="capsule${ph.dataset.capsule === 'dark' ? ' dark' : ''}">${CAPSULE}</span></div>`;
+      top.innerHTML = SB(light) + `<div class="nav"${bg === 'none' ? ' style="display:none"' : ''}>${lead}<span>${ph.dataset.title || ''}</span><span class="capsule${ph.dataset.capsule === 'dark' ? ' dark' : ''}">${CAPSULE}</span></div>`;
       ph.prepend(top);
     }
     if (ph.dataset.tab) {

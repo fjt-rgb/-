@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>创建素材 · 内容块型、设置页签、选品素材</title>
+<title>创建素材 · 内容块型、设置页签、选品素材（material-form）</title>
 <style>
   :root{
     --bg:#FBFBF9;--bg-subtle:#F5F5F4;--surface:#FFFFFF;
@@ -52,9 +52,9 @@
 .s10{align-items:center;box-sizing:border-box;display:flex;flex-shrink:0;font-size:13px;justify-content:center;line-height:18.85px;position:relative;row-rule-color:rgb(255, 255, 255)}
 .s11{align-items:center;box-sizing:border-box;display:flex;justify-content:center;left:0px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(255, 255, 255);top:0px}
 .s12{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
-.s13{background-color:rgba(0, 0, 0, 0.15);border-bottom-color:rgba(255, 255, 255, 0.25);border-bottom-left-radius:16px;border-bottom-right-radius:16px;border-bottom-style:solid;border-bottom-width:1px;border-left-color:rgba(255, 255, 255, 0.25);border-left-style:solid;border-left-width:1px;border-right-color:rgba(255, 255, 255, 0.25);border-right-style:solid;border-right-width:1px;border-top-color:rgba(255, 255, 255, 0.25);border-top-left-radius:16px;border-top-right-radius:16px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:block;min-height:0px;min-width:0px;position:absolute;right:7px;row-rule-color:rgb(255, 255, 255);top:4px;z-index:40}
+.s13{background-color:rgba(0, 0, 0, 0.27);border-bottom-color:rgba(255, 255, 255, 0.3);border-bottom-left-radius:16px;border-bottom-right-radius:16px;border-bottom-style:solid;border-bottom-width:1px;border-left-color:rgba(255, 255, 255, 0.3);border-left-style:solid;border-left-width:1px;border-right-color:rgba(255, 255, 255, 0.3);border-right-style:solid;border-right-width:1px;border-top-color:rgba(255, 255, 255, 0.3);border-top-left-radius:16px;border-top-right-radius:16px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:block;min-height:0px;min-width:0px;position:absolute;right:7px;row-rule-color:rgb(255, 255, 255);top:4px;z-index:40}
 .s14{background-attachment:scroll, scroll, scroll;background-blend-mode:normal, normal, normal;background-clip:border-box, border-box, border-box;background-image:radial-gradient(circle at 3px 4px, rgb(255, 255, 255) 2.3px, rgba(0, 0, 0, 0) 2.6px), radial-gradient(circle at 11.5px 4px, rgb(255, 255, 255) 3.8px, rgba(0, 0, 0, 0) 4.1px), radial-gradient(circle at 20px 4px, rgb(255, 255, 255) 2.3px, rgba(0, 0, 0, 0) 2.6px);background-origin:padding-box, padding-box, padding-box;background-position:0% 0%, 0% 0%, 0% 0%;background-repeat:repeat, repeat, repeat;background-size:auto, auto, auto;box-sizing:border-box;display:block;font-weight:700;left:9.5px;position:absolute;row-rule-color:rgb(255, 255, 255);top:11.5px}
-.s15{align-items:center;background-color:rgba(255, 255, 255, 0.3);box-sizing:border-box;display:block;flex-direction:column;font-weight:700;left:42.75px;padding-bottom:17px;padding-left:12px;padding-right:12px;padding-top:6px;position:absolute;row-rule-color:rgb(255, 255, 255);top:6.5px}
+.s15{align-items:center;background-color:rgb(195, 195, 195);box-sizing:border-box;display:block;flex-direction:column;font-weight:700;left:42.75px;padding-bottom:17px;padding-left:12px;padding-right:12px;padding-top:6px;position:absolute;row-rule-color:rgb(255, 255, 255);top:6.5px}
 .s16{background-image:radial-gradient(circle, rgb(255, 255, 255) 3px, rgba(0, 0, 0, 0) 3.3px);border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;border-right-style:solid;border-right-width:2px;border-top-left-radius:50%;border-top-right-radius:50%;border-top-style:solid;border-top-width:2px;box-sizing:border-box;display:block;font-weight:700;left:55px;position:absolute;row-rule-color:rgb(255, 255, 255);top:6.5px}
 .s17{background-color:rgb(245, 246, 247);box-sizing:border-box;flex-basis:0%;flex-grow:1;line-height:21px;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
 .s18{box-sizing:border-box;display:inline;position:relative;row-rule-color:rgb(51, 51, 51);z-index:10}
@@ -128,8 +128,8 @@
 .p9::after{content:"";background-color:rgb(255, 255, 255);border-bottom-right-radius:1px;border-top-right-radius:1px;bottom:2px;content:"";display:block;left:21.5px;position:absolute;right:-3px;row-rule-color:rgb(255, 255, 255);top:3px;height:3px;width:1.5px}
 .p10::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:10px;width:10px}
 </style></head><body><div class="page">
-<h1>创建素材 · 内容块型、设置页签、选品素材</h1>
-<p class="sub">source-create 内容块；设置页签只有素材标签；source-product-update 绑定商品</p>
+<h1>创建素材 · 内容块型、设置页签、选品素材（material-form）</h1>
+<p class="sub">form=block 内容块编辑；设置页签只有素材标签；form=product 绑定商品</p>
 <figure class="mp-stage" data-w="1225"><div style="width:1225px" class="s0 mp-root">
   <div class="s1">
     <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:50px" class="s4"><span class="s5">9:41</span><i style="height:33px;width:94px" class="s6"></i><span class="s7"><i style="height:8px;width:11px" class="s8"></i><i style="height:10px;width:22px" class="s9 p0 p1"></i></span></div><div style="height:44px" class="s10"><span style="height:44px;width:44px" class="s11 p2"></span><span class="s12">创建素材</span><span style="height:32px;width:87px" class="s13"><b style="height:8px;width:23px" class="s14"></b><b style="height:18px;width:0.5px" class="s15"></b><b style="height:17px;width:17px" class="s16"></b></span></div></div>
@@ -147,6 +147,6 @@
     <div style="height:5px;width:112px" class="s66"></div></div>
   <div class="s67"><b class="s68">选品素材 · material-form（form=product）编辑</b>无页签；标题、简介、封面、绑定商品（进选品页）；底栏多一个「预览」（保存后打开预览）</div></div>
 </div></figure>
-<p class="note">左：source-create 下滑后的内容块（文字 / 大图 / 视频 / 更多）与「新增内容块」；中：设置页签「素材标签」；右：选品素材编辑页，无页签。示意数据，不是运行截图。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/14-material/index.html #s=create-more · .board:not([hidden])。</p>
+<p class="note">左：内容块型下滑后的内容块（文字 / 大图 / 视频 / 更多，可上移 / 下移 / 删除）与「新增内容块」；中：设置页签「素材标签」；右：选品素材编辑页，无页签，底栏多「预览」。示意数据，不是运行截图。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/14-material/index.html #s=create-more · .board:not([hidden])。</p>
 </div><script>(function(){function fit(){document.querySelectorAll('.mp-stage').forEach(function(st){var r=st.querySelector('.mp-root');if(!r)return;var w=+st.getAttribute('data-w')||r.scrollWidth;var z=Math.min(1,st.clientWidth/w);r.style.zoom='';r.style.transformOrigin='0 0';r.style.transform=z<1?'scale('+z+')':'';st.style.height=Math.ceil(r.offsetHeight*z)+'px';st.querySelectorAll('[data-mp-scroll]').forEach(function(e){var v=e.getAttribute('data-mp-scroll').split(',');e.scrollTop=+v[0];e.scrollLeft=+v[1];});});}
 if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);})();</script></body></html>

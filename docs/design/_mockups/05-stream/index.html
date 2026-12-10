@@ -14,32 +14,6 @@
 <link rel="stylesheet" href="../_kit/real-pages/subpages-stream-pos-add-index.css">
 <style>
 /* 高保真：照抄 miniprogram/subpages/stream/** 的 wxml，样式取真组件层（real.css / real-pages）。见 _mockups/FIDELITY.md */
-/* 系统弹层（wx.showModal / showActionSheet / showToast / picker），在 .phone 里、.body 之外；与真组件层无关 */
-.wx-mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70}
-.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:71;text-align:center;overflow:hidden;font-family:var(--font)}
-.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0;line-height:1.4}
-.wx-modal .c{font-size:17px;color:rgba(0,0,0,.5);padding:16px 24px 32px;line-height:1.4;word-break:break-all}
-.wx-modal .t+.c{padding-top:12px}
-.wx-modal .c:first-child{color:#000;padding-top:40px;padding-bottom:36px}
-.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
-.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1)}
-.wx-modal .b .ok{color:#576b95}
-.wx-as{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;border-radius:12px 12px 0 0;z-index:71;overflow:hidden;font-family:var(--font)}
-.wx-as .i{display:block;background:#fff;height:56px;line-height:56px;text-align:center;font-size:17px;color:#000;border-top:.5px solid rgba(0,0,0,.1)}
-.wx-as .i:first-child{border-top:0}
-.wx-as .i.cancel{margin-top:8px;border-top:0;height:90px}
-.wx-toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(76,76,76,.92);color:#fff;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.4;z-index:72;max-width:240px;text-align:center;font-family:var(--font)}
-.wx-toast.ic{width:136px;padding:22px 8px 16px}
-.wx-toast.ic b{display:block;width:40px;height:20px;margin:0 auto 16px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(3px,-4px)}
-.wx-toast.load b{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;transform:none;margin-bottom:14px}
-.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:71;padding-bottom:34px;font-family:var(--font)}
-.wx-picker .hd{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:17px}
-.wx-picker .hd .x{color:#000}.wx-picker .hd .ok{color:#fff;background:#07c160;border-radius:4px;padding:6px 18px;font-size:15px;font-weight:600}
-.wx-picker .col{position:relative;height:238px;overflow:hidden;text-align:center;font-size:17px;color:#000}
-.wx-picker .col div{height:34px;line-height:34px;opacity:.4}
-.wx-picker .col div.on{opacity:1}
-.wx-picker .col:before{content:"";position:absolute;left:16px;right:16px;top:102px;height:34px;border-radius:6px;background:rgba(0,0,0,.05)}
 /* 套件缺口绕行：组件传给嵌套组件 <slot> 的内容（seller-chart → popup 的 .range / .foot），gen-real 只按页面样式算，这里照 seller-chart/index.wxss 换算补上 */
 .fx-sc .range{display:flex;align-items:center;justify-content:center;padding:20px 12px}
 .fx-sc .d{padding:8px 16px;border:.5px solid var(--color-border);border-radius:4px;font-size:14px}
@@ -499,7 +473,7 @@
           </div></div></div><div class="r-bottom-bar"><div class="placeholder tool"></div><div class="bar tool"><div class="t"><img class="t-icon" src="../../../../miniprogram/assets/icons/add-circle.svg" mode="aspectFit"><span>新增上下游</span></div><div class="t"><img class="t-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit"><span>批量操作</span></div></div></div>
       </div>
       <div class="wx-mask"></div>
-      <div class="wx-modal"><div class="t">确认解散此上下游？</div><div class="c">解散后相应上下游将会永久失效</div><div class="b"><span>取消</span><span style="color:#ff3c32">确认解散</span></div></div>
+      <div class="wx-modal"><div class="t">确认解散此上下游？</div><div class="c">解散后相应上下游将会永久失效</div><div class="b"><span>取消</span><span class="ok" style="color:#ff3c32">确认解散</span></div></div>
     </div>
   </div>
   <div class="screen" data-cap="无数据|分组格照常；卡片内「现有上下游0个」，下方公共空状态「暂无上下游」；加载失败时为「加载失败，请稍后重试 · 重新加载」；底栏照常">
@@ -596,7 +570,7 @@
 <!-- 5 上下游表单 subpages/stream/space-form（原生青色导航「添加上下游 / 编辑上下游」） -->
 <div class="board" data-s="form">
   <div class="screen" data-cap="添加上下游 · 基本信息|原生青色头「添加上下游」；页签「基本信息 / 设置」（吸顶）；上下游名称*、所属分组（缺省「未分组」，进选择分组页）、期望参与人数*、简介*（文本框）、封面*；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加上下游" data-back>
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加上下游" data-back>
       <div class="body rpage pg-subpages-stream-space-form-index">
         <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
 <div class="row"><div class="label">上下游名称<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
@@ -609,7 +583,7 @@
     </div>
   </div>
   <div class="screen" data-cap="添加上下游 · 设置|管理员*：右上「选择」打开企微选人，已选成员成 chips，「×」移除；上下游标签未选时写「未设置」，进公共标签选择页">
-    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加上下游" data-back>
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加上下游" data-back>
       <div class="body rpage pg-subpages-stream-space-form-index">
         <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
 <div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>林晓</span><span class="x">×</span></div></div></div>
@@ -619,7 +593,7 @@
     </div>
   </div>
   <div class="screen" data-cap="编辑上下游 · 设置|从列表「编辑」或详情「···›编辑」进入，标题「编辑上下游」，回填原值；设置页底部多一个红色「解散此上下游」，先弹「确认解散此上下游？」再删除">
-    <div class="phone" data-head="brand" data-capsule="dark" data-title="编辑上下游" data-back>
+    <div class="phone" data-head="brand" data-fg="white" data-title="编辑上下游" data-back>
       <div class="body rpage pg-subpages-stream-space-form-index">
         <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">基本信息</div><div class="tab on">设置</div></div></div></div><div class="card">
 <div class="row col"><div class="label-row"><div class="label">管理员<span class="req">*</span></div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><div class="staff"><span>林晓</span><span class="x">×</span></div><div class="staff"><span>周敏</span><span class="x">×</span></div></div></div>
@@ -629,7 +603,7 @@
     </div>
   </div>
   <div class="screen" data-cap="提交校验|按 名称 → 期望人数（正整数）→ 简介 → 封面 → 管理员 的顺序 toast，并自动切到出错字段所在页签；保存成功 toast「保存成功」，从中枢创建时转到上下游列表，其它来源返回上一页">
-    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加上下游" data-back>
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加上下游" data-back>
       <div class="body rpage pg-subpages-stream-space-form-index">
         <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">基本信息</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
 <div class="row"><div class="label">上下游名称<span class="req">*</span></div><div class="input val">鲜果时光华东加盟</div></div>
@@ -682,7 +656,7 @@
         <div class="groups"><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">华东区域</span><span class="cnt">3</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">华南区域</span><span class="cnt">2</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">重点客户</span><span class="cnt">4</span><div class="chev"></div></div><div class="g-row"><img class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit"><span class="g-name ellipsis">经销商</span><span class="cnt">1</span><div class="chev"></div></div></div><div class="ph"></div><div class="foot"><div class="fb">添加分组</div></div>
       </div>
       <div class="wx-mask"></div>
-      <div class="wx-modal"><div class="t">添加分组</div><div class="c" style="padding:16px 24px 28px"><div style="text-align:left;background:#f7f7f7;border-radius:4px;padding:10px 12px;font-size:17px;color:rgba(0,0,0,.3)">请输入分组名称</div></div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
+      <div class="wx-modal"><div class="t">添加分组</div><div class="e ph">请输入分组名称</div><div class="b"><span>取消</span><span class="ok">确定</span></div></div>
     </div>
   </div>
   <div class="screen" data-cap="上下游分组 · 二级|标题换成分组名；说明行「关联上下游（N）」+ 右侧「更多管理」；上下游卡：封面、名称 + 类型徽标、简介、创建人、时间；底栏「添加上下游」（多选页回传）；组内为空「暂无数据」">
@@ -756,7 +730,7 @@
     </div>
   </div>
   <div class="screen" data-cap="添加商家 · 商家（pos-add）|上下游详情「下游管理 +›新增商家」进入；原生青色头「添加商家」；页签「商家 / 设置」；商家名称*、上游（只读）、商家简介*、logo*、商家分组（系统选择器，缺省「默认分组」）；底部「取消 / 保存」">
-    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加商家" data-back>
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加商家" data-back>
       <div class="body rpage pg-subpages-stream-pos-add-index">
         <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab on">商家</div><div class="tab">设置</div></div></div></div><div class="card"><div class="card-title">基本信息</div>
 <div class="row"><div class="label">商家名称<span class="req">*</span></div><div class="input val"><span class="ph">请填写</span></div></div>
@@ -769,7 +743,7 @@
     </div>
   </div>
   <div class="screen" data-cap="添加商家 · 设置 / 提交|管理员（企微选人，非必填）+ 商家标签（未设置）；校验依次 toast「请输入商家名称 / 请输入商家简介 / 请上传logo」并切回「商家」页签；成功 toast「添加成功」后返回">
-    <div class="phone" data-head="brand" data-capsule="dark" data-title="添加商家" data-back>
+    <div class="phone" data-head="brand" data-fg="white" data-title="添加商家" data-back>
       <div class="body rpage pg-subpages-stream-pos-add-index">
         <div class="r-tabs"><div wx="scroll-view" class="tabs sticky" style="top:0px"><div class="row"><div class="tab">商家</div><div class="tab on">设置</div></div></div></div><div class="card">
 <div class="row col"><div class="label-row"><div class="label">管理员</div><div class="pick">选择<div class="chev"></div></div></div><div class="staffs"><span class="ph">未选择</span></div></div>
