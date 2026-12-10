@@ -1,0 +1,22 @@
+{
+  "pages/subpackage/coupons/template-group-list/index": {
+    "newRoute": "pages/subpackage/group/group-list/index",
+    "note": "映射：商品架构「通用分组页」kind=coupon（文档写作「三个 template-group-list*」，脚本解析不了）"
+  },
+  "subpages/activitys/template-group-list/index": {
+    "newRoute": "pages/subpackage/group/group-list/index",
+    "note": "映射：商品架构「通用分组页」kind=activity"
+  },
+  "subpages/product/template-group-list-product/index": {
+    "newRoute": "pages/subpackage/group/group-list/index",
+    "note": "映射：商品架构「通用分组页」kind=product"
+  },
+  "subpages/content/content-select-listsc/index": {
+    "newRoute": "subpages/content/picker",
+    "note": "映射：素材架构原生路由表「-listsc」缩写"
+  },
+  "subpages/source/source-content-select/index": {
+    "newRoute": "compon/tag-picker/index",
+    "note": "映射：素材架构「公共标签选择页（内容库标签分类）」"
+  }
+}
