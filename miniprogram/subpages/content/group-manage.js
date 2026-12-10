@@ -152,7 +152,7 @@ Page({
     wx.showLoading({ title: '请稍后', mask: true });
     try {
       if (this.data.kind === 'material') {
-        await Promise.all(added.map((it) => svc.updateContent({ ...strip(it), catalogs: (it.catalogs || []).filter((c) => c && c.id !== g.id && c.type !== g.type).concat(ref) })));
+        await Promise.all(added.map((it) => svc.updateContent({ ...strip(it), catalogs: (it.catalogs || []).filter((c) => c && c.id !== g.id).concat(ref) })));
         await Promise.all(removed.map((it) => svc.updateContent({ ...it, catalogs: (it.catalogs || []).filter((c) => c && c.id !== g.id) })));
       } else if (this.data.kind === 'space') {
         await Promise.all(added.map((it) => svc.updateSpace({ ...strip(it), catalogs: [{ id: g.id, name: g.name }] })));

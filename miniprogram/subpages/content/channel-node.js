@@ -15,7 +15,7 @@ Page({
   behaviors: [pagedList],
   data: {
     loading0: true, error0: '', root: null, system: false, product: false,
-    path: [], children: [], childrenLoading: false, removing: false, checked: {}, icon: C.CHANNEL_ICON, sellerId: '', customTypes: [],
+    path: [], children: [], childrenLoading: false, removing: false, sheet: { show: false, edit: false, name: '', cover: [] }, checked: {}, icon: C.CHANNEL_ICON, sellerId: '', customTypes: [],
   },
 
   async onLoad(query) {
@@ -82,27 +82,41 @@ Page({
     this.refresh();
   },
 
-  /* —— 子频道 —— */
+  /* —— 子频道（名称 + 封面，原 AtModal「添加 / 编辑」带 ImageUpload）—— */
   onAddChild() {
+    this.setData({ sheet: { show: true, edit: false, name: '', cover: [] } });
+  },
+  onSheetName(e) { this.setData({ 'sheet.name': e.detail.value }); },
+  onSheetCover(e) { this.setData({ 'sheet.cover': e.detail.value }); },
+  onSheetClose() { this.setData({ 'sheet.show': false }); },
+  async onSheetOk() {
+    const { edit, name: raw, cover } = this.data.sheet;
+    const name = (raw || '').trim();
+    if (!name) { toast('请输入名称'); return; }
+    if (this._sheetBusy) return;
+    this._sheetBusy = true;
     const cur = this.current();
-    wx.showModal({
-      title: '新增子频道', editable: true, placeholderText: '请输入子频道名称',
-      success: async (r) => {
-        const name = (r.content || '').trim();
-        if (!r.confirm) return;
-        if (!name) { toast('请输入子频道名称'); return; }
-        await svc.createCatalog({ name, type: 'FILE_TYPE_MANAGE', parentId: cur.id, level: cur.level + 1, metadata: { cover: '' } });
+    try {
+      if (edit) {
+        const { data } = await svc.getCatalog(cur.id);
+        await svc.updateCatalog({ ...data, name, metadata: { ...(data.metadata || {}), cover: cover[0] || '' } });
+        this.setData({ [`path[${this.data.path.length - 1}].name`]: name, 'sheet.show': false });
+        wx.showToast({ title: '编辑成功' });
+      } else {
+        await svc.createCatalog({ name, type: 'FILE_TYPE_MANAGE', parentId: cur.id, level: cur.level + 1, metadata: { cover: cover[0] || '' } });
+        this.setData({ 'sheet.show': false });
         wx.showToast({ title: '创建成功' });
         this.loadChildren();
-      },
-    });
+      }
+    } catch (e) { /* 请求层已提示 */ }
+    this._sheetBusy = false;
   },
 
   /* —— 更多管理：编辑当前频道 · 移除内容 · 删除该频道 —— */
   onMore() {
     const atRoot = this.data.path.length === 1;
     const locked = atRoot && this.data.system;
-    const items = [atRoot ? '编辑当前频道' : '重命名当前频道', '移除内容', '删除该频道'];
+    const items = [atRoot ? '编辑当前频道' : '编辑当前子频道', '移除内容', '删除该频道'];
     wx.showActionSheet({
       itemList: items,
       success: ({ tapIndex }) => {
@@ -114,19 +128,11 @@ Page({
       },
     });
   },
-  onRename() {
+  async onRename() {
     const cur = this.current();
-    wx.showModal({
-      title: '重命名', editable: true, content: cur.name, placeholderText: '请输入子频道名称',
-      success: async (r) => {
-        const name = (r.content || '').trim();
-        if (!r.confirm || !name) return;
-        const { data } = await svc.getCatalog(cur.id);
-        await svc.updateCatalog({ ...data, name });
-        this.setData({ [`path[${this.data.path.length - 1}].name`]: name });
-        wx.showToast({ title: '修改成功' });
-      },
-    });
+    const res = await svc.getCatalog(cur.id).catch(() => null);
+    const cover = res && res.data && res.data.metadata && res.data.metadata.cover;
+    this.setData({ sheet: { show: true, edit: true, name: cur.name, cover: cover ? [cover] : [] } });
   },
   async onDelete() {
     const atRoot = this.data.path.length === 1;

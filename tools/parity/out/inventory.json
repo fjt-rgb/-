@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T10:19:32.571Z",
+ "generatedAt": "2026-12-10T10:35:46.164Z",
  "oldSrc": "/Users/neo/git/web-wework-connect-mobile_20260826/src",
  "taroBase": "/Users/neo/git/taro-base_20260826",
  "totals": {
@@ -18,8 +18,8 @@
   },
   "nav": {
    "old": 649,
-   "covered": 511,
-   "missing": 138
+   "covered": 512,
+   "missing": 137
   }
  },
  "pages": [
@@ -3122,8 +3122,8 @@
     "pages/subpackage/coupon/coupon-list/index"
    ],
    "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：我的 → 我的兑换券 ✓。标题「兑换券中心」✓；页签 未使用 / 已使用 → GET SC:/coupons status=NORMAL|CONSUMED、moldId=-、sort=createdTime,desc、20 / 页 ✓；非管理员带 userId（只看自己的券）✓；卡片 权益说明（metadata.permissionDetail，缺省取券名）/ 券码 / 状态（未使用绿、已使用红）/ 复制券码 ✓；下拉刷新、触底加载、空态 ✓（新增错误态、有效期 / 使用时间）。老版 onShow 每次重拉 → 新版 onLoad + 下拉刷新（本页无可改数据的子页）。老版缺陷：并发保护 isRequest 失败不复位（请求失败后再也不加载）→ 统一分页层。已修：非管理员 userId 原取 staff.userId || staff.id（员工 id，与老版 account.user.id 不同）→ 取登录用户 id，非企微同老版取本地 user.id（pages/subpackage/coupon/coupon-list/index.js:9、:22）。运行核：V3 管理员 / 非管理员分别打开，非管理员只看到自己的券；V4 切页签、复制券码、触底加载",
    "endpoints": {
     "old": [
      {
@@ -3988,8 +3988,8 @@
     "pages/subpackage/groupchat/groupchat-list/index"
    ],
    "mapping": "50-tab-manage/4-online/13-customer/cnet-architecture.md 原生路由；50-tab-manage/4-online/13-customer/cnet-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。调用方：门店详情设置页签「裂变群配置」→ ?id&name&type=GROUP_CHAT_JOIN_WAY + eventChannel openChatList{shopInfo, selectedList, metadata} ✓；门店详情数据格「群人数」无参数进入 ✓（同原）。门店群配置：门店裂变群链接回显 metadata.groupLink.config_id ↔ configs GROUP_CHAT_JOIN_WAY 的 configRes.join_way ✓；点行进选择页 subpages/shop/picker?kind=joinWay&mode=single（原 shop-select-configuration?isBack：nameLike 搜索、二维码预览、正常/关闭、种子群名、底部「新建裂变群」→ shop-group-setup）→ 写 shop.metadata.groupLink（join_way JSON 串）PUT /shops/{id}{id,name,metadata}，「操作成功」✓；无 id 时经 eventChannel finishChatSelectList 回传、不写接口 ✓。门店关联社群：列表点行 → subpages/customer/groupchat-detail?id ✓、空态 ✓；底栏 返回 / 关联社群 → clientele?mode=pick（预选当前群）→ PUT shops wxGroupChatIds / wxGroupChats ✓；空选择提示「请选择需要添加的群聊」✓；下拉刷新 ✓。扫描缺失跳转 shop-select-configuration：本轮接回（见已修），映射页 subpages/shop/picker。老版缺陷：无门店 id 时「关联社群」showLoading 后直接 return（转圈不消失）→ 本地更新并回传；原 GROUP_CHAT_INNER 调用方（铺位 / 商业体详情、poi-edit、海报、团队）期望回传群列表但本页从不回传，且都在注释块或随 A3 下线 → 不接；原 type 参数缺省 GROUP_CHAT（只影响无参进入时的名称回显）→ 固定 GROUP_CHAT_JOIN_WAY。已修：① 裂变群链接改走选择页（原页内 picker 只能选当前已加载项、没有搜索 / 预览 / 新建入口）pages/subpackage/groupchat/groupchat-list/index.js:54-63、index.wxml:2-8，新建后回来按 id 重拉 ways；② 标题按原调用方：带门店 id（门店详情进入）设「群聊设置」，无参进入保留「团队内部群」index.js:17（backlog「客户群配置页标题」）；③ 「关联社群」空选择提示 index.js:79；④ 门店详情传来的 selectedList 是 id 数组，过去会渲染成「未命名群聊」→ 只认对象、否则取 shop.wxGroupChats index.js:21-23。运行核：V3 门店详情 › 设置 › 裂变群配置 打开，标题「群聊设置」、链接名与已关联群回显；V4 点链接进选择页（搜索 / 二维码预览 / 返回不改）、群行进群详情、下拉刷新；V5 选链接与关联社群写入（待测试环境）",
    "endpoints": {
     "old": [
      {
@@ -4028,16 +4028,10 @@
     ],
     "covered": [
      "subpages/customer/clientele-select-list/index",
-     "subpages/customer/groupchat-detail/index"
+     "subpages/customer/groupchat-detail/index",
+     "subpages/shop/shop-select-configuration/index"
     ],
-    "missing": [
-     {
-      "target": "subpages/shop/shop-select-configuration/index",
-      "expect": [
-       "subpages/shop/picker"
-      ]
-     }
-    ],
+    "missing": [],
     "outOfScope": []
    },
    "labels": {
@@ -4223,8 +4217,8 @@
     "pages/subpackage/groupchat/groupchat-template-list/index"
    ],
    "mapping": "50-tab-manage/4-online/13-customer/cnet-architecture.md 原生路由；50-tab-manage/4-online/13-customer/cnet-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：客户节点「客户群模板管理」卡与工具宫格「客户群模板」✓（原 subpages/customer/index 两处）。标题「客户群模板」✓；GET SC:/configs type=GROUP_CHAT_TEMPLATE 分页 20、触底加载、下拉刷新、onShow 刷新 ✓；行显示 key ✓；删除：确认「确认要删除「X」模板？」→ DELETE configs/{id}，「删除成功」后刷新 ✓；编辑 → template-edit?id、新增模板 → template-edit ✓；空态 / 错误重试 ✓（新增）。扫描 2/2、1/1。已修：无。运行核：V3 列表有值；V4 触底、下拉、编辑 / 新增跳转、删除弹窗取消；V5 删除（待测试环境）",
    "endpoints": {
     "old": [
      {
@@ -4285,8 +4279,8 @@
     "pages/subpackage/groupchat/groupchat-template-edit/index"
    ],
    "mapping": "50-tab-manage/4-online/13-customer/cnet-architecture.md 原生路由；50-tab-manage/4-online/13-customer/cnet-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。?id 编辑（GET configs/{id}，value → 指定客服、metadata.ownerList → 模板所属人回显）/ 无 id 新增 ✓；模板名称必填「模板名称不能为空」、指定客服至少一人「客服人员不能为空」✓；增加指定客服 / 指定模板所属人：企微 selectEnterpriseContact 多选（预选 nickName，checkSession 过期重登）→ staffs wxUserids 换员工并按 nickName 去重 ✓；行内 × 移除 ✓；ww-open-data 显示姓名 ✓；保存：type GROUP_CHAT_TEMPLATE、value=JSON(staffList)、metadata.ownerList / ownerIds（nickName 逗号串）→ PUT / POST configs，「编辑成功 / 新建成功」后返回 ✓。扫描缺失 POST SC:/configs：cnet.saveTemplate 按 data.id 分派 put / post，扫描只走到 put 分支（假阴性，见文末误差）。老版缺陷：所属人清空后不写 metadata（沿用旧 ownerList，删不掉）→ 总是写；企微选人取消选择（空）时 staffs.getList({wxUserids:''}) 拉回全员 → 空即清空；请求体夹带 staffList / ownerList / sellerId 临时字段 → 不带；标题恒「编辑模板」→ 新增时「新增模板」。已修：无。运行核：V3 编辑态回显名称 / 客服 / 所属人（真机核 ww-open-data）；V4 必填提示、移除；企微选人真机核；V5 保存（待测试环境）",
    "endpoints": {
     "old": [
      {
@@ -5397,7 +5391,7 @@
    ],
    "mapping": "00-app/app-architecture.md 原生路由；00-app/app-architecture.md 原页面去向",
    "status": "已对齐",
-   "note": "V2 静态。type=pay：支付完成 + 返回商城 / 查看订单 ✓（老版 switchTab 到非 Tab 页无效 → redirectTo）。缺失跳转 product-list 与「返回主页/继续添加/管理商品」属 type=product/connect/peoplePackage 分支，全仓无调用方（老版死代码）→ 不做。唯一调用方 market-pay 属 A1",
+   "note": "V2 静态。type=pay：支付完成 + 返回商城 / 查看订单 ✓（老版 switchTab 到非 Tab 页无效 → redirectTo）。缺失跳转 product-list 与「返回主页/继续添加/管理商品」属 type=product/connect/peoplePackage 分支，全仓无调用方（老版死代码）→ 不做。唯一调用方 market-pay 属 A1。已修（第五轮 backlog）：「返回商城」目标 market-list 随 A1 未注册，redirectTo 失败时 reLaunch 回应用首页 pages/page-tabBar pages/subpackage/success/index.js:8。运行核：直接打开 ?type=pay，返回商城回首页、查看订单进订单中心",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -5656,8 +5650,8 @@
     "pages/subpackage/employee/employee-list/index"
    ],
    "mapping": "50-tab-manage/4-online/13-customer/cnet-architecture.md 原生路由；50-tab-manage/4-online/13-customer/cnet-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。调用方：门店号详情「切换客服」?type=radio&searchValue=owners[0]（eventChannel 回传 staffList / picked）✓；原 roles-list（type=checked）随 A4 并入设置管理员、铺位 / 商业体详情「全渠道客服」在注释块（死代码）。标题「企业员工列表」✓；GET SC:/staffs status=ON wxCpStatus=1 sort=createdTime,desc 分页 20、触底 ✓；搜索：企微通讯录 /xc/v1/cps/token/contact/search → 逐个 wxUserids 换员工、去重 ✓；「当前员工」段（调用方传入，默认勾选）✓；radio 单选 / checked 多选 +「全选」开关（只 checked）✓；确定校验「请勾选一条数据哦」/「请勾选员工」✓；取消返回 ✓；ww-open-data 姓名 + 职位 ✓；空态 ✓。老版缺陷：搜索结果逐条 setState 且不结束 isRequest（搜索后无法再触底 / 再搜）→ 一次合并；搜不到时转圈不消失 → 空态。已修：searchValue 只在 search=true 时预填搜索（同原；之前一律预填，门店号「切换客服」进来只剩当前客服一人）pages/subpackage/employee/employee-list/index.js:18。运行核：V3 门店号详情 › 切换客服 打开为全员列表、当前员工段有勾选；V4 搜索姓名、触底、单选切换、确定回传写回客服（真机核 ww-open-data 姓名）",
    "endpoints": {
     "old": [
      {
@@ -7149,8 +7143,8 @@
     "pages/subpackage/coupons/index"
    ],
    "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：管理 Tab 卡券（root ADMIN / AREA_MANAGER）✓，页内同样校验管理员 / 区域经理、无权限态（老版页内不校验，仅靠菜单 root）。页签 卡券 / 管理 ✓；卡券包 Tab（企业全部卡券包数 → coupons-list、卡券包类型、卡券包基础 → template-manage-list、卡券包动态、「创建卡券包」）按 A6 隐藏。卡券 Tab：「创建卡券」→ coupon-edit（原 native createCoupon）✓；企业全部卡券数 › → coupon-list（原 native couponList）✓、总数 = GET SC:/coupon-molds total ✓；「共有卡券客户 1000 人」、本月新增 / 活跃商品数写死 0、折线写死 [1,2,4,7,1,0,9] → 「—」/「暂无数据」（B1）；日期范围 近7天/近30天/自定义、数据指标 新增卡券/卡券总数 可切换 ✓（老版「自定义」开的时间浮层已注释，点了无反应）；卡券类型 现金券 / 折扣券 → coupon-list?type=CASH|DISCOUNT ✓（新增各类型数量）；卡券基础 卡券标签 → tag-list?type=COUPON_TAG（原 tag-group-list，已并入 tag-list）、卡券分组 → group-list?kind=coupon（原 coupons/template-group-list?type=COUPONS_GROUP）✓；最新动态 + 查看全部 ✓。管理 Tab：卡券类型管理 / 卡券分组管理 / 卡券标签管理 ✓；卡券包模版管理随 A6 隐藏。onShow 返回刷新数量、下拉刷新 ✓。扫描缺失归类：pages/subpackage/secondMenu = 死代码（menuList 各项 children:[] 长度 0 走 url；MenuList 项无 children 字段，`item.children ?` 为假也走 url，secondList 永不调用）；pages/subpackage/template/template-manage-list = 卡券包 Tab functionPath、卡券包基础「卡券包模板」、管理「卡券包模版管理」三处，全部随 A6 隐藏（有意不做 A6）。老版缺陷：动态先拉 sellerCouponMold(pageSize 1) 再拉 sellerMember 覆盖、查看全部也是 sellerMember（企业成员动态）→ 统一 sellerCouponMold；类型格传中文 type=现金券，couponList 的选项是「代金券」，indexOf 为 -1 → 实际不筛类型 → 传 CASH / DISCOUNT；setBackInfo(OtherTypeList) 预置分组子项 type 抄成 RESTAURANT / VILLAGE → CASH / DISCOUNT。已修：卡券类型管理原 setBackInfo(\"OtherTypeList\", couponTypeList) 交出预置分组「卡券」（现金券 / 折扣券只读），新版传了空 extraGroups → 补 SYS_GROUPS（pages/subpackage/coupons/index.js:17 常量、:99 传入）。运行核：V3 管理员打开两页签、总数与类型数有值、非管理员无权限态；V4 类型 › 列表已按类型筛、卡券基础 / 管理三项跳转、类型管理页出现「卡券」预置分组、查看全部动态、下拉刷新",
    "endpoints": {
     "old": [
      {
@@ -7293,9 +7287,9 @@
    "newRoutes": [
     "pages/subpackage/coupons/coupon-list/index"
    ],
-   "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。老版唯一入口为卡券首页卡券包 Tab「企业全部卡券包数」（A6 隐藏）；功能并入 coupon-list：GET SC:/coupon-molds 分页（老版 10 / 页 → 20）✓、按名称搜索（Filter searchFiledName=name）✓、排序 createdTime,desc ✓（老版排序项只有「创建时间」一项）、卡片 名称 / 类型 / 创建时间 → coupons-detail?id ✓、下拉刷新、触底加载、空态 ✓。老版缺陷：显示 item.reduceFree（拼错，恒不显示面额）→ coupon-card 显示面额；onShow 每次重置第 1 页 → 新建返回时刷新。已修：无。运行核：随 coupon-list",
    "endpoints": {
     "old": [
      {
@@ -7349,8 +7343,8 @@
     "pages/subpackage/coupons/coupons-detail/index"
    ],
    "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET SC:/coupon-molds/{} ✓、PUT SC:/coupon-molds/{}（标签）✓、footprints ✓；页签 卡券 / 设置 ✓；头卡 名称 + 「类型 创建时间」+ 卡券码（qrcode 同老版路径）✓；卡券数据 › → coupon-edit?id（原 createCoupon?id，修改库存）✓；卡券标签卡与设置「卡券标签」→ 标签选择 COUPON_TAG、选完 PUT metadata.tagList 并重拉 ✓；最新动态 + 查看全部 ✓；返回刷新、下拉刷新、加载 / 不存在 / 错 / 无权限态（新增）。新增：「…」修改库存、设置页签卡券分组（single-select kind=coupon）。死代码：infoList（卡劵名 / 类型 / 优惠 / 创建时间，taro-base InfoPage 不读 infoList）、onClickAddStaff 与卡券成员区（注释）。老版缺陷：三格「已核销」= quantity-usedQuantity、「未核销」= usedQuantity，取值颠倒且无核销口径 → 卡券总数 / 已领用 / 剩余（D2）；标签回写 metadata.code=ACTIVITY_TAG → 保留 COUPON_TAG 标签对象；动态按 task_v2 + id → sellerCouponMold + id。已修：无（本轮核对无功能缺口）。运行核：V3 带 id 打开、三格有值、标签回显；V4 查看全部、卡券码；V5 改标签、改分组、修改库存后返回刷新",
    "endpoints": {
     "old": [
      {
@@ -7729,9 +7723,9 @@
    "newRoutes": [
     "pages/subpackage/coupons/coupon-edit/index"
    ],
-   "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "有意不做（A6、A31）",
+   "note": "V2 静态。老版唯一活入口是商品首页「菜单」Tab 的 functionPath（另一入口 coupons-template-list 属 A5 不可达），菜单 Tab 按 A6 隐藏 → 本页不可达。页面实为门店编辑页拷贝（标题「创建卡券」，表单含门店标签、管理架构、客户群等门店字段）；提交：无 id 时以空券码调 GET sc/v1:/coupons?code= 与 PUT sc/v1:/coupons/{}/activate/sellers/{sellerId}，随后 `if (id)` 为假、什么都不保存 = 老版缺陷（假提交）。其多余字段（封面、可转赠、上架开关、每人每日核销上限）按 A31 不并入券模板表单。扫描缺失归类：GET sc/v1:/coupons、PUT …/activate、GET CC:/contents/{}（templateId 模板回填，入口 coupons-template-list 属 A5）、跳转 compon/tag/tag-select-list（门店标签）、groupchat-list、defined-tag-list（管理架构）全部是门店编辑拷贝字段 = 随 A6 / A31 不做；需要建券走 coupon-edit。运行核：无（不可达）",
    "endpoints": {
     "old": [
      {
@@ -19409,7 +19403,7 @@
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
    "status": "已对齐",
-   "note": "V2 静态。picker?kind=joinWay：GET SC:/configs type=GROUP_CHAT_JOIN_WAY 分页 + nameLike 服务端搜索（原新版只筛本页，已修 picker.js:60-63）✓；卡：二维码（点击预览，已补 picker.js:232 / wxml catchtap）、「群名（群链接）」、正常/关闭、群链接 ✓、种子群名称（扫描缺失 GET SC2:/activities：原 type=GROUP_CHAT 全量匹配 → 按 chatId 补查 svc.getActivity，picker.js:90-105）✓；底部「新建裂变群」→ shop-group-setup ✓（跳转 1/1）；空态带新建入口 ✓。调用方核对：老唯一调用方 groupchat-list（isBack）在新版改为页内原生 picker 选链接（pages/subpackage/groupchat/groupchat-list，客户模块），当前无页面打开 kind=joinWay，保留供后续接入；预选按 id（原按 config_id=key）。老版缺陷：非 isBack 「已添加 → 移除群链接」无调用方 → 不做。运行核：直接打开 picker?kind=joinWay 列表、种子群名、搜索、二维码预览（V4）",
+   "note": "V2 静态。picker?kind=joinWay：GET SC:/configs type=GROUP_CHAT_JOIN_WAY 分页 + nameLike 服务端搜索（原新版只筛本页，已修 picker.js:60-63）✓；卡：二维码（点击预览，已补 picker.js:232 / wxml catchtap）、「群名（群链接）」、正常/关闭、群链接 ✓、种子群名称（扫描缺失 GET SC2:/activities：原 type=GROUP_CHAT 全量匹配 → 按 chatId 补查 svc.getActivity，picker.js:90-105）✓；底部「新建裂变群」→ shop-group-setup ✓（跳转 1/1）；空态带新建入口 ✓。调用方核对：老唯一调用方 groupchat-list（isBack）在新版改为页内原生 picker 选链接（pages/subpackage/groupchat/groupchat-list，客户模块），第五轮已把 groupchat-list「门店裂变群链接」接回本页（picker?kind=joinWay&mode=single，回传后按 id 取 join_way）；预选按 id（原按 config_id=key）。老版缺陷：非 isBack 「已添加 → 移除群链接」无调用方 → 不做。运行核：直接打开 picker?kind=joinWay 列表、种子群名、搜索、二维码预览（V4）",
    "endpoints": {
     "old": [
      {
@@ -24171,8 +24165,8 @@
     "subpages/activitys/index"
    ],
    "mapping": "50-tab-manage/4-online/16-relay/relay-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：管理 Tab 接龙（root ADMIN / AREA_MANAGER）✓，页内同样校验、无权限态。页签 接龙 / 管理 ✓；无「创建接龙」（老版 functionPath 已注释，接龙在 C 端创建）✓。企业全部接龙活动数：标题 › → activitys-list-two、数字 → 原 activitys-list（已合并，同去 list-two）✓；总数 = 14 类接龙 total（D3 改 GET MC:/activities，原 SC2）✓；「涉及活动参与人员 100 万」写死 → 「—」（B1）。接龙数据：接龙总数 ✓；「本月新增」原取的是门店总数（GET SC:/shops status=PUBLISHED）→ 「—」（B1，老版缺陷）；「接龙活动数」写死 0 → 进行中（status=PUBLISHED，可点进列表）；日期范围 / 数据指标（新增营销 / 营销总数）可切换，折线原为全 0 假数据 → 「暂无数据」（B1）；「自定义」日期浮层（AtCalendar，至少 1 天）只服务假折线 → 随 B1 不做。接龙活动类型 14 项（原 15 项，答题奖励重复）→ activitys-list-two?type ✓；接龙活动工具 活动标签 → tag-list?type=ACTIVITY_TAG（原 tag-group-list）、接龙分组 → group-list?kind=activity（原 activitys/template-group-list?type=ACTIVITYS_GROUP）✓；最新动态 VINCI_SC_ACTIVITY + 查看全部 ✓。管理：接龙类型管理 / 接龙分组管理 / 接龙标签管理 ✓。onShow 返回刷新数量、下拉刷新 ✓。扫描缺失归类：GET SC2:/activities → D3 改 mc/v1（已在本页 svc.count）；GET SC:/shops → 「本月新增」误取门店数，B1 不做；pages/subpackage/secondMenu = 死代码（menuList 三项 children:[]，长度 0 走 url）。已修：接龙类型管理原经 setBackInfo(\"OtherTypeList\", activitysDefault) 交出预置分组「接龙」（id m6k990mjrwuuh876ghq9iby0），类型页会按该 id 再拉企业自建类型；新版分组不带 id、名称「接龙类型」→ 补 id、名称改回「接龙」，自建类型重新可见（subpages/activitys/index.js:15）。预置子项沿用全站 14 类（原 activitysDefault 只列 10 类、无抽奖 / 领券 / 邀请有礼 / 群打卡），只读。运行核：V3 管理员打开、总数 / 进行中有值、非管理员无权限态；V4 类型 › 列表按类型筛、进行中 › 列表带状态 chip、工具与管理三项跳转、类型管理页「接龙」分组下出现自建类型",
    "endpoints": {
     "old": [
      {
@@ -24322,9 +24316,9 @@
    "newRoutes": [
     "subpages/activitys/activitys-list-two/index"
    ],
-   "mapping": "50-tab-manage/4-online/16-relay/relay-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。旧路由保留为重定向壳（原参数原样带到 activitys-list-two）✓。功能并入 list-two：GET SC2:/activities → D3 统一 GET MC:/activities（已在 list-two）；?shopId、?type（初始化类型 Picker）✓；搜索 / 类型 / 标签筛选、卡片、参与人前 5 位「序号 昵称 参与活动」（list-two 卡片 actorTop）✓、点卡片 → 详情 ✓、下拉刷新、触底加载 ✓。死代码：页脚「编辑标签 / 回收」无 click、「新增接龙」clickFn undefined、Table 不传 data（批量态无可选项）。老版缺陷：浏览人数写死 100 → view_num。调用方：接龙首页数字 / 类型格（活）→ 新版直接进 list-two；铺位 poi-detail / pob-detail「活动」（shopOperationList 只在注释 JSX 中，死代码）、shop-grid-detail「活动管理」（该页未在 app.config 注册、无调用方，不可达）。已修：无。运行核：V4 旧路由带 ?type / ?shopId 打开后重定向并带上筛选",
    "endpoints": {
     "old": [
      {
@@ -24394,8 +24388,8 @@
     "subpages/activitys/activitys-list-two/index"
    ],
    "mapping": "50-tab-manage/4-online/16-relay/relay-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET MC:/activities sellerId / type（默认 14 类逗号串）/ pageNum / pageSize=20 / nameLike / shopId / tagCode / catalogId ✓；PUT MC:/activities/{}（标签）、DELETE MC:/activities/{}（回收）✓；GET SC:/catalogs type=ACTIVITYS_GROUP ✓。?type、?shopId（门店详情「活动管理」）✓，新增 ?status=PUBLISHED（首页进行中）、?catalogId。标题「活动列表」✓；筛选类型 · 分组格子（默认分组 + 企业分组，再点取消 = 全部）✓；搜索、类型 Picker（全部类型 + 14 类）、标签（ACTIVITY_TAG，「X 等N个标签」）✓；卡片 封面（缺省默认图）/ 名称 / 类型 / 已发布｜未发布 / 标签 / 浏览人数 参与人数 / 接龙时间 / 创建人 / 时间 ✓、点卡片 → activitys-detail?id ✓；页脚 批量操作 → 编辑标签 / 回收 / 取消编辑，未勾选「请勾选要批量操作的数据」、确认文案「确定要编辑N条接龙标签吗?」「确定要回收N条接龙活动吗?」✓；下拉刷新、触底加载、空 / 错 / 无权限态 ✓；详情返回刷新 ✓。死代码：「新增接龙」FooterOption（已注释，接龙在 C 端创建）。老版缺陷：浏览人数写死 100 → metadata.view_num；批量编辑标签对每条各开一次选择页、以第一条标签回显并整体覆盖 → 只开一次、按 C8 追加；回收逐条 DELETE 不等结果 500ms 后刷新 → 全部完成后汇总成败；有搜索词时 setChatList([数组]) 嵌套（搜索结果首屏渲染错）→ 同一分支；带 ?type 进入时类型 Picker 改了也不生效 → 可改。已修：列表请求补 sort=createdTime,desc（原 Filter defaultSort 随 filterConfig 下发，subpages/activitys/activitys-list-two/index.js:64）；分组格子按原版只取 status=PUBLISHED 的分组（:58）。运行核：V3 列表有值、分组格子（确认新建分组仍出现）；V4 分组 / 搜索 / 类型 / 标签筛选、带 shopId 只看本店、触底加载、批量态全选；V5 批量编辑标签（追加）、回收",
    "endpoints": {
     "old": [
      {
@@ -24516,8 +24510,8 @@
     "subpages/activitys/activitys-detail/index"
    ],
    "mapping": "50-tab-manage/4-online/16-relay/relay-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET MC:/activities/{}/info ✓、PUT MC:/activities/{}（标签 metadata.tagList；分组 catalogs + metadata.catalogs JSON 串）✓、footprints ✓；页签 接龙 / 设置（「数据」页签原已注释）✓；头卡 名称 + 「分组 类型 日期」+ 接龙码（qrcode 同老版路径）✓；接龙数据 浏览人数（metadata.view_num）/ 参与人数（actors.length）、整卡 → activitys-info ✓（老版不带 id，新版带 ?id，A32）；活动标签卡 → 标签选择 ACTIVITY_TAG，回写 metadata.code=ACTIVITY_TAG ✓；最新动态 + 查看全部 ✓；设置：接龙分组 → 单选页（原 group-select-list?choose&checkItemId&checkItemType=ACTIVITYS_GROUP，chooseOver 回传）→ PUT「修改分组成功」✓、接龙标签 ✓；下拉刷新、加载 / 不存在 / 错 / 无权限态（新增）。扫描缺失归类：GET MC:/activities/{} 原只用于改标签后刷新 → 统一 /info（已在本页 svc.info）；GET SC:/catalogs 原 getCatalogList 只供已注释的分组 Picker = 死代码（分组单选页自行拉取）；pages/subpackage/secondMenu = 死代码（MenuList 渲染改为按标题分支，secondList 无调用）。死代码：infoList（活动类型 / 状态 / 责任人，taro-base InfoPage 不读 infoList）、配置使用范围和管理规则 / 接龙模版管理（注释，A5）、门店数据块（注释）。老版缺陷：动态按 task_v2 → VINCI_SC_ACTIVITY + id；改标签后用 GET /activities/{} 刷新、metadata.catalogs 未 parse 导致设置页分组名丢失 → 统一 /info 后解析。已修：无（本轮核对无功能缺口）。运行核：V3 带 id 打开、浏览 / 参与人数有值；V4 接龙数据 › 带 id、查看全部、接龙码；V5 改标签、改分组（含回默认分组）",
    "endpoints": {
     "old": [
      {
@@ -25614,8 +25608,8 @@
     "subpages/activitys/activitys-info/index"
    ],
    "mapping": "50-tab-manage/4-online/16-relay/relay-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。按 A32 重构为接龙维度：GET MC:/activities/{}/info 取浏览人数 / 参与人数 + 参与人列表（序号 / 头像 / 昵称 / 参与时间，本地 20 条一页触底加载）✓；保留原页签「客户数据 / 渠道数据 / 群数据」与客户数据十格（值「—」）✓；下拉刷新、无 id / 不存在 / 错 / 无权限态（新增）。扫描缺失（7 条）归类：老版本页是门店数据页拷贝，入口（详情「接龙数据」）不带 id → getShopInfo 整段跳过，POST SC:/vinci_shop_level4_rpt_fb_customer_stat、rpt_daily_shop_data_stat、rpt_shop_contact_data_stat 永不调用；「社区数据」页签只在 SERVICE_STATION 门店出现 → vinci_shop_rpt_fb_customer_stat 不可达；rpt_shop_group_relate_stat 只在服务站分支 → 不可达；「群数据」页签以 shopId=undefined 调 GET SC2:/activities?type=GROUP_CHAT（列出全企业群活动，与本接龙无关）、点项跳 `undefined?id=` 打不开 → 老版缺陷：原行为「数据恒 0 / 无关列表」→ 重构后「接龙维度浏览 / 参与 + 参与人」，其余统计按 A32 不做。已修：无。运行核：V3 从详情进入带 id、人数与参与人列表有值；V4 触底加载参与人、切页签",
    "endpoints": {
     "old": [
      {
@@ -38285,8 +38279,8 @@
     "subpages/content/space-form"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容库表单 → space-form?id=&typeId=&typeTitle=。导航「创建内容库 / 编辑内容库」、页签 内容库 / 设置 ✓；标题 *「请输入内容库标题」+ 内容库图标（icon-popup「内容库图标」，默认飞机）✓；简介「内容库简介：描述内容库的场景等信息」、封面 ✓；分组 → picker?kind=group&catalogType=CONTENT_GROUP_MANAGE（原 group-select-list?type=create），未选写 {id:'default', name:'未分类'} ✓；设置页签：成员宫格（前 8 个 + 管理员 / 店员）、(+)、(−)、门店成员 N人 › → staff-list?local=1 本页编辑（原 content-staff-list?staffList&employeesList，onBack 回传）✓；内容库标签 CONTENT_TAG ✓；metadata.type = JSON{id,title,type}（类型从选类型页 query 传入，原 getBackInfo typeDetail）、viewNumber 默认 1、wxEmployees / wxStaffs stringify ✓；新建带 creator（员工信息）✓；校验「请输入内容库标题」✓；保存：门户入口进 space-list（原 from=index redirect content-depot-list）、其余回传 saved 返回 ✓。扫描缺失归类：GET catalogs?type=CONTENT_GROUP_MANAGE 只用来按 formData.type（类型 id）在分组里找 metadata.typeName，恒 undefined → 老版缺陷：不请求、不写 typeName；content-depot-list → 已在门户 onCreate。老版缺陷：编辑也用当前员工覆盖 creator → 只在新建写；(+)(−) 覆盖重选并清空管理员（已在原型重构表）→ 预选保留交集 / 勾选移除。运行核：V3 编辑回显（图标、分组、成员、标签）；V4 图标浮层、门店成员本页编辑后回填；V5 新建 / 编辑保存、企微选人（真机核）",
    "endpoints": {
     "old": [
      {
@@ -38907,8 +38901,8 @@
     "subpages/content/group-manage"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容库分组管理（type=CONTENT_GROUP_MANAGE）→ group-manage?kind=space。一级：导航「内容库分组」、分组行、添加分组 POST type=CONTENT_GROUP_MANAGE ✓。二级：GET catalogs/{id} + GET spaces?catalogId 内容库行（封面 / 标题 / 类型角标 / 简介）✓；添加内容库 → picker?kind=space&mode=multi（原 content-select-listnrk，取消即移除）→ PUT spaces catalogs=[本分组] ✓；移除 → DELETE spaces/{id}/catalogs/{gid} ✓；更多管理 编辑 / 移除内容库 / 删除该分组 ✓。扫描缺失归类：DELETE spaces/{id} 与 content-select-list 只在 type=FILE_GROUP_MANAGE 分支（本页恒以 CONTENT_GROUP_MANAGE 打开）→ 死代码。老版缺陷（已在原型重构表）：二级卡片点击跳 equipment-info（设备详情）→ space-detail；「移除」有内容时置灰 → 无内容时提示。运行核：V3 二级内容库行；V4 点卡进内容库详情；V5 添加 / 移除内容库、删分组",
    "endpoints": {
     "old": [
      {
@@ -39071,8 +39065,8 @@
     "subpages/content/group-manage"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。素材分组管理（门户管理页签，原传 type=CONTENT_GROUPB_MANAGE 拼写错误，落到 FILE_GROUP_MANAGE 分支）→ group-manage?kind=material。一级：导航「素材分组」、GET catalogs?type=FILE_GROUP_MANAGE 分组行、空态、添加分组（输入弹窗「请输入分组名称」，空提示）→ POST ✓；点分组 → 二级 group-manage?kind=material&id（原同页 pid&level=2）✓。二级：导航 = 分组名、GET catalogs/{id}、「关联内容」GET contents?catalogId 素材卡 + 类型角标 ✓；点卡 → material-detail（原 yxdt / two）✓；添加素材 → picker?kind=material&mode=multi 预选组内（原 content-select-listsc，取消即移除）→ PUT contents 追加 / 摘除本分组 ✓；更多管理 编辑当前分组（改名 PUT）· 移除素材 · 删除该分组（「请确认是否要删除该分组」→ DELETE「操作成功」返回）✓；移除态 取消 / 移除（未选「请选择需要移除的内容」）只解除关联 ✓；下拉刷新、onShow 返回刷新 ✓。扫描 7/7、4/4。死代码：select=true 选择模式、CONTENT_GROUP_MANAGE 分支（content-select-list）无调用方。老版缺陷：二级只拉第 1 页 10 条（触底调的是分组列表）→ 一次取 500；「移除素材」有内容时反而置灰（已在原型重构表）→ 无内容时提示「该分组暂无素材」；卡片无编辑 → 新增按类型编辑。已修：添加素材时原样追加本分组（原 catalogs.concat(catalogInfo)），去掉新版额外摘除同类型其它分组的过滤，素材可同属多个分组 → group-manage.js:155。运行核：V3 两级数据；V4 分组顺序与原（sort=desc）对照、移除态；V5 增删分组、添加 / 移除素材（确认不影响素材所在其它分组）",
    "endpoints": {
     "old": [
      {
@@ -39197,8 +39191,8 @@
     "subpages/content/picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。映射 picker。本节点内调用方全部是死代码分支（channel-two-list pid 分支、content-groupnrk FILE_GROUP 分支、content-groupsc CONTENT_GROUP 分支、channel-new-list level≠1 分支）；节点外调用方 task-risk-list（Task_Risk_MANAGE / Task_PROIO_MANAGE）、safety-center/role-list（CONTENT_CHANNEL_MANAGE）由各自节点改调 picker 并登记（素材架构「跨模块调用方」）。原页只在 type=FILE_TYPE_MANAGE 时请求 contents（nameLike），上述活调用方都不是该类型 → 列表恒空，「确认」回传空数组；底部「去创建」→ select-type-list → source-create 把用户带进素材创建 → 老版缺陷：恒空的选择页 → 不提供该页，选择走 picker?kind=，「去创建」不保留（创建走门户 / 素材列表「新增素材」）。扫描缺失 compon/list/select-type-list、subpages/source/source-create 即「去创建」两跳 → 同上不保留。运行核：无（本节点无活入口）",
    "endpoints": {
     "old": [
      {
@@ -39264,8 +39258,8 @@
     "subpages/content/picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。频道节点「添加内容」选择 → picker?kind=material&mode=multi（原标题「选择内容」→「选择素材」）。GET contents?type=FILE_TYPE_MANAGE + titleLike 分页 ✓；加素材 / 已添加；取消已有确认（原「移除后，该内容将不会展示」→ 素材文案）✓；完成后频道节点一次增删 catalogs ✓（原每次点击即时回传 finishShopSelectList / onHandleRemove）。扫描 1/1。运行核：V4 从频道节点进入预选已挂内容；V5 完成后增删生效",
    "endpoints": {
     "old": [
      {
@@ -39316,8 +39310,8 @@
     "subpages/content/picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容库分组「添加内容库」选择 → picker?kind=space&mode=multi。导航「选择内容库」、搜索 titleLike、GET spaces 分页 20 ✓；按钮「加内容库 / 已添加」✓；取消原有内容库确认「移除内容库 / 移除后，该内容库将不会展示」✓；完成一次回传 ✓。扫描 1/1。已修：按钮文案「加入」→「加内容库」、补取消已有项的二次确认（原 ActionSheet「移除内容库」）→ picker.js:14,84-86。运行核：V4 预选、取消已有确认；V5 完成后分组内容库变化",
    "endpoints": {
     "old": [
      {
@@ -39350,9 +39344,7 @@
      "移除内容库"
     ],
     "missingInNew": [
-     "已添加",
-     "加内容库",
-     "移除内容库"
+     "已添加"
     ]
    },
    "files": [
@@ -39369,8 +39361,8 @@
     "subpages/content/picker"
    ],
    "mapping": "manual",
-   "status": "待核",
-   "note": "映射：素材架构原生路由表「-listsc」缩写",
+   "status": "已对齐",
+   "note": "V2 静态。素材分组「添加素材」选择 → picker?kind=material&mode=multi。同 source-select-list：「选择素材」、搜索、加素材 / 已添加、取消已有确认「移除内素材」✓；完成一次回传 ✓。设备分组（equipment-group-list）也调此页，属设备节点、不在本页范围。扫描 1/1。运行核：V4 从素材分组二级进入预选组内素材",
    "endpoints": {
     "old": [
      {
@@ -39613,8 +39605,8 @@
     "subpages/content/product-picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。商品频道「添加商品」→ product-picker?mode=channel&catalogId&catalogName。页签 推广选品（planType 2）/ 联盟选品（planType 1）/ 小店选品（指定企业，SHOP_PRODUCT_SELLERS）✓；POST league/{appid}/promotion/get_promote_product_list（appid 按企业映射，whitelist）pageSize 8 + nextKey 分页 + keyword 搜索 ✓；小店 GET ec/wx80ff0324af4db82e/product/list（扫描 ≈ 即同一路径，appid 走 whitelist）✓；行 图 / 标题 / 库存 / 店铺 / 赚 ¥ / 售价 / 佣金率（小店无佣金）✓；已添加 = 频道下素材 product.productId（原 contents?catalogId 50 条 → 500 条）✓；添加：已有同 productId 的 SHOP_WX_TYPE 素材则更新 product / cover 并挂频道，否则 POST 新素材（isWxProduct=1, typee=SHOP_WX_TYPE）再挂频道 ✓；已添加再点 → 确认后只摘除本频道 ✓；失败提示 ✓。死代码：onSubmit（finishShopSelectList 批量）无按钮调用。新增底栏「完成」返回。原 shopRating 写死 4.8「高」→ 不显示。运行核：V3 三页签商品有值；V4 搜索、触底 nextKey；V5 添加 / 移除商品（真实频道）",
    "endpoints": {
     "old": [
      {
@@ -39815,8 +39807,8 @@
     "subpages/content/staff-list"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。门店成员 → staff-list（?id 直接读写内容库；?local=1 表单内编辑，「完成」回传）。导航「门店成员」✓；每行 头像 + 昵称（ww-open-data）+ @管理员 / @店员 +「设为管理」开关（内容库模式即时 PUT wxStaffs）✓；新增成员（企业微信多选，预选已有）✓；删除成员 → 勾选 → 确认移除（PUT wxEmployees / wxStaffs）✓；无成员空态 ✓；GET / PUT spaces/{id} ✓。扫描 2/2。老版缺陷（已在原型重构表）：「确认移除」读 shopInfo.wxStaffs（应为 metadata.wxStaffs）直接抛错 → 读 metadata，成员与管理员一并移除；新增成员清空全部管理员 → 保留交集；头部「...」里「新增成员 / 删除成员」→ 底栏两按钮；表单模式靠自定义返回键 onBack 回传（系统返回丢失修改）→「完成」回传。运行核：V3 列表与身份标签；V4 表单模式「完成」回填；V5 设为管理、增删成员（企微真机核）",
    "endpoints": {
     "old": [
      {
@@ -39881,8 +39873,8 @@
     "subpages/content/picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。分组单选（素材表单 checkItemType=FILE_GROUP_MANAGE、内容库表单 / 详情 CONTENT_GROUP_MANAGE）→ picker?kind=group&catalogType=&mode=single。GET catalogs?type=checkItemType 全量 ✓；当前分组打勾回显（原 checkItemId）✓；点选即回传并返回（原 chooseOver{item}）✓；空态 ✓。扫描 1/1。运行核：V4 三处入口回显当前分组、点选回填",
    "endpoints": {
     "old": [
      {
@@ -39930,8 +39922,8 @@
     "subpages/content/product-picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。素材绑定商品（附件表单指定企业、选品表单）→ product-picker?mode=bind。推广 / 联盟两页签 league 接口 + keyword + nextKey ✓；已绑定商品显示「已添加」✓；点「添加」单选回传并返回（原 finishShopSelectList{selectedShopList:[item]}）✓；点「已添加」→ 确认「确定取消绑定该商品吗？」→ 回传 removed（原 ActionSheet「移除内容」→ handleRemove）✓。老版缺陷：指定企业出现「小店选品」页签但该页签不请求、恒空 → 新版小店页签可选（转成推广商品结构回传）。扫描 1/1。运行核：V4 回显已绑定、取消绑定；V5 表单保存后详情商品正确",
    "endpoints": {
     "old": [
      {
@@ -40486,8 +40478,8 @@
     "subpages/content/group-manage"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。频道分组管理一级（门户「频道分组管理」，原 type=CHANNEL_GROUPING_MANAGE）→ group-manage?kind=channel；频道列表底栏「频道分组」也可进。导航「频道分组」、GET catalogs?type=CHANNEL_GROUPING_MANAGE 分组行、空态 ✓；添加分组 POST {name, type CHANNEL_GROUPING_MANAGE, metadata{}} ✓；点分组 → 二级（原 channel-grouping-list?pid&level=2）✓。扫描缺失归类：DELETE contents/{id}、GET / PUT contents、content-select-list、source-detail 全在 level≠1 分支，本页只以 level=1 打开（二级走 channel-grouping-list）→ 死代码；「绑定成员」段 staffList 恒空 → 死代码。运行核：V3 分组行；V5 添加分组",
    "endpoints": {
     "old": [
      {
@@ -40635,8 +40627,8 @@
     "subpages/content/channel-node"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。频道一级节点（从频道列表进，level=2 路由参数）→ channel-node?id 根层。频道详情 GET catalogs/{id} 设标题 ✓；子频道 GET catalogs?type=FILE_TYPE_MANAGE&parentId ✓，点子频道页内面包屑下钻（原开 channel-chi-list）✓；关联内容 GET contents?catalogId 分页 ✓（原不传 pageNum，触底恒取第 1 页重复追加 → 正常分页）；卡片预览 → material-detail（原 source-detail-two）✓、编辑按类型分流（原一律 source-product-update，已在原型重构表）✓；添加内容：商品频道（28 个 pdId）→ product-picker?mode=channel（原 content-select-listsp-two）、其余 → picker?kind=material&mode=multi（原 content-select-list-two，含取消已选即移除 onHandleRemove）✓，写回 PUT contents/{id} 追加 / 摘除本频道 catalog ✓；更多管理 编辑当前频道 → channel-form?id（原 channel-update?zt=edit）· 移除内容（无内容原置灰 → 提示「暂无可移除的内容」）· 删除该频道（系统频道提示，确认后先从所在频道分组 metadata 摘除再 DELETE，返回）✓；移除态 取消 / 移除（未选提示）✓；添加子频道：名称 + 封面（原 AtModal「请上传封面」ImageUpload）→ POST catalogs {type FILE_TYPE_MANAGE, parentId, level 2, metadata.cover} ✓；下拉刷新 ✓；空态 ✓。扫描 7/7、6/6；content-group-list 为死代码（topLevelTags 只在 level=1 渲染，本页恒 level≥2）。「绑定成员」段：staffList 只有 useState([]) 从未赋值（setStaffList 无调用），恒不渲染 → 死代码，不实现。编辑模态框 editMode 分支（checkEditPermission 无调用方）死代码。原系统频道名单 8 个 → 新名单 11 个 + 初始化 13 个 + metadata.system（已在原型重构表）。已修：添加子频道补封面上传（原只有名称）→ channel-node.js:85-112、channel-node.wxml:48-54。运行核：V3 进普通 / 商品 / 系统频道，标题、子频道、内容卡、类型角标有值；V4 下钻面包屑、触底分页、视频频道提示返回；V5 添加子频道带封面、添加 / 移除内容、编辑、删除（从分组摘除）",
    "endpoints": {
     "old": [
      {
@@ -40746,7 +40738,8 @@
      "删除该频道"
     ],
     "missingInNew": [
-     "确认"
+     "确认",
+     "添加子频道"
     ]
    },
    "files": [
@@ -40763,8 +40756,8 @@
     "subpages/content/channel-form"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：门户「创建一个频道」（from=index，保存后 redirect 频道列表）、频道列表「添加频道」（from=list，返回）→ channel-form（门户保存后进 channel-list、列表保存后回传 saved 刷新）✓。字段 标题 *「请输入频道标题」、频道简介「频道简介：描述频道的场景概要」、设置封面（1 张）、设置频道ID（metadata.pdId）✓；POST catalogs {name, description, type CONTENT_CHANNEL_MANAGE, metadata{cover, pdId, creator=JSON(员工信息)}} ✓；校验只有标题 ✓。扫描缺失归类：GET CC:/spaces?type=CONTENT_TYPE_MANAGE 只为写 metadata.typeName（按未传入的路由 type 查，恒 undefined）与 spacesList（对数组取 .id，恒「[{}]」），界面「绑定内容库」已注释 → 老版缺陷：原请求并写入无效字段 → 不请求、不写；compon/tag/tag-select-list 只被已注释的「内容库标签」行调用 → 死代码；channel-two-list → 已在 channel-list（门户 openPage saved 后进列表）。老版缺陷：POST 体把表单临时字段（name2 / des / range / member / cover 数组 / administrators / tags）一并提交 → 只提交频道字段；按钮「保存」→ 新建「创建」；成功后等 2 秒 → 0.8 秒。运行核：V4 门户与列表两入口、空标题提示；V5 创建后频道列表出现、pdId 与封面写入",
    "endpoints": {
     "old": [
      {
@@ -40860,8 +40853,8 @@
     "subpages/content/channel-list"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。频道列表（门户「企业全部频道数 ›」、channel-create?from=index 保存后进入）。GET catalogs?type=CHANNEL_GROUPING_MANAGE 分组 + CONTENT_CHANNEL_MANAGE（pageSize 999，level==1）✓；分组下列出 metadata 里的频道（原按快照 JSON 显示，已删频道也显示 → 只显示仍存在的频道）、未分组 = 未出现在任何分组里的一级频道 ✓；「系统」角标 ✓；视频频道（wxVideoList / wxVideoShowSwiper / wxVideoTopSwiper）提示「视频频道暂不支持查看分组内容」✓（原只在分组内判断；新版在 channel-node 加载后判断并返回，未分组也生效）；点频道 → channel-node?id（原 channel-group-list + setBackInfo itm / group）✓；两份都为空时初始化「飞冰星图」分组 + 13 个频道 ✓（本地锁 + 写前复查，D8）；添加频道 → channel-form（原 channel-create?from=list 返回后 useDidShow 重拉）✓；onShow 返回刷新、下拉刷新 ✓。新增底栏「频道分组」→ group-manage?kind=channel（原入口在门户管理页签，两处都在）。扫描缺失归类：GET / PUT / DELETE catalogs/{id}、GET / PUT / DELETE CC:/contents、content-select-list 跳转全部在 pid / level≠1 分支（getGroupList 要求 pid、底栏「添加子频道 / 更多管理」要求 level≠1），本页只以 level=1 无 pid 打开 → 死代码；select=true 选择模式无调用方 → 死代码；source-detail 不在范围（死代码分支）。运行核：V3 列表分组 / 未分组 / 角标有值、总数；V4 折叠、点视频频道提示、下拉刷新；V5 空企业首次初始化只建一套",
    "endpoints": {
     "old": [
      {
@@ -41150,8 +41143,8 @@
     "subpages/content/channel-node"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。二级子频道（level=2 节点）→ channel-node 面包屑第二层（原独立页 channel-chi-list）。子频道列表（原段名「分组」）GET catalogs?type=FILE_TYPE_MANAGE&parentId ✓，点进下一层（原 channel-chitwo-list）✓；关联内容 GET contents?catalogId + 类型角标（系统表 + FILE_TYPETWO_MANAGE 自定义类型，兜底「未知类型」）✓；预览 → material-detail ✓；编辑按类型分流（原一律 source-product-update）✓；添加内容：商品频道（原读路由 pdIdItem）→ product-picker，否则 picker multi（含取消即移除）✓；移除内容只解除本频道关联 PUT contents ✓；更多管理 编辑当前子频道（名称 + 封面，原 AtModal 预填 name / cover）· 移除内容 · 删除该子频道（原「请确认是否要删除该子频道」，删后返回上一层）✓；添加子频道（原「添加分组」，名称 + 封面，POST level 3）✓；下拉刷新 ✓。扫描 7/7、5/5；content-group-list 为死代码（level==1 分支）；GET catalogs?type=FILE_TYPE_MANAGE 全量（getCatalogList）只供 level==1 / select 分支，死代码。「绑定成员」段 staffList 恒空 → 死代码。老版缺陷：编辑子频道成功后 navigateBack 离开本页 → 留在本层并更新面包屑名称。已修：子频道编辑由「只改名」补封面（原 put metadata.cover）、更多管理文案「编辑当前子频道」→ channel-node.js:119,131-136。运行核：V4 二层下钻、角标、触底；V5 添加子频道带封面、编辑名称封面、删除子频道回上一层",
    "endpoints": {
     "old": [
      {
@@ -41262,8 +41255,6 @@
      "确认"
     ],
     "missingInNew": [
-     "确定",
-     "编辑当前子频道",
      "删除该子频道",
      "添加分组",
      "确认"
@@ -41283,8 +41274,8 @@
     "subpages/content/channel-node"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。三级（level=3 节点）→ channel-node 面包屑第三层。子频道列表 + 点进（原 channel-chi-list）✓；关联内容 + 类型角标 ✓；预览 → material-detail（原 source-detail-two）✓；编辑按类型分流（原 source-create）✓；添加内容（原恒 content-select-list-two 多选 + 取消即移除）✓；更多管理 编辑当前分组（原只改名，新版同弹层可改封面）· 移除内容 · 删除该分组（确认后删除返回）✓；原底栏无「添加分组 / 添加子频道」（代码已注释）→ 新版 level≥3 隐藏「添加子频道」，层级与原一致最多三层 ✓。扫描 7/7、6/6；content-group-list（level==1 分支）、notice-detail（gotoDetail 无调用方）死代码；「绑定成员」段 staffList 恒空 → 死代码。老版缺陷：商品频道第三层「添加内容」不判 pdId、走普通素材选择 → 各层一致按频道走选品；编辑后 navigateBack 离开 → 留在本层。已修：level≥3 隐藏添加子频道（原第三层无此按钮，新版原可无限下钻）→ channel-node.wxml:45。运行核：V4 三层下钻后底栏只剩「更多管理 / 添加内容」；V5 三层编辑 / 删除",
    "endpoints": {
     "old": [
      {
@@ -41396,7 +41387,6 @@
     ],
     "missingInNew": [
      "e.sto",
-     "确定",
      "编辑当前分组",
      "删除该分组",
      "确认"
@@ -41416,8 +41406,8 @@
     "subpages/content/group-manage"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。频道分组二级 → group-manage?kind=channel&id。导航 = 分组名；「关联频道」= 分组 metadata 里的频道 JSON（原 GET catalogs?id= 取 [0] → GET catalogs/{id}）✓；添加频道 → picker?kind=channel&mode=multi 预选（原 channelgrouping-select-list，取消即移除）→ 以最新分组 metadata 增删 {频道id: JSON} 后 PUT ✓（原以选择结果整体覆盖 metadata，等价）；更多管理 编辑当前分组 · 移除频道 · 删除该分组（确认后返回）✓；移除态 ✓；空态 ✓。新版点频道行进 channel-node（原只在移除态可勾选，无跳转）。扫描 5/5、1/1；content-group-list 在 level==1 分支（本页恒 level=2）→ 死代码。老版缺陷：编辑分组名后 navigateBack 离开 → 留在本页刷新；添加后 1 秒定时刷新、未等 PUT 完成 → 写完再刷新。运行核：V3 关联频道；V5 添加 / 移除频道、改名、删除（频道列表分组同步变化）",
    "endpoints": {
     "old": [
      {
@@ -41520,8 +41510,8 @@
     "subpages/content/picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。频道分组「添加频道」选择 → picker?kind=channel&mode=multi。导航「选择频道」、GET catalogs?type=CONTENT_CHANNEL_MANAGE（只列一级频道）✓；搜索按名称 nameLike ✓；「加频道 / 已添加」✓；取消已有确认「移除频道 / 移除后，该频道将不会展示」✓；完成一次回传 ✓。原分页 20 → 一次取 999。扫描 1/1。已修：补频道名称搜索（原 AtSearchBar → nameLike）、按钮「加频道」、取消已有项二次确认 → picker.js:15,59,84-86。运行核：V4 搜索频道名、取消已有确认；V5 完成后分组频道变化",
    "endpoints": {
     "old": [
      {
@@ -41554,9 +41544,7 @@
      "移除频道"
     ],
     "missingInNew": [
-     "已添加",
-     "加频道",
-     "移除频道"
+     "已添加"
     ]
    },
    "files": [
@@ -41573,8 +41561,8 @@
     "subpages/content/channel-form"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：频道一级节点「更多管理 › 编辑当前频道」→ channel-form?id ✓。回显 名称 / 简介 / 封面 / 频道ID ✓（原 GET catalogs?id= 列表取 [0] → GET catalogs/{id}，扫描「GET SC:/catalogs」即此，已改单条接口）；保存 PUT catalogs/{id} ✓；系统频道（pdId 在名单内）不可保存 ✓（原点保存才提示「该频道为系统频道，不可被删除」→ 进入即提示「系统频道不可修改」并返回，已在原型重构表）；空标题提示（原文案「请输入内容库标题」→「请输入频道标题」）✓。「设置」页签内容全部注释（空页签）→ 不做页签。扫描缺失归类：GET CC:/spaces 同 channel-create（只写无效 typeName / spacesList）→ 老版缺陷，不请求；compon/tag/tag-select-list 只被注释代码调用 → 死代码。老版缺陷：PUT 用表单整体覆盖 metadata（丢 creator 以外的原字段、写入 wxStaffs / spacesList 占位）→ 保留原 metadata 只改 cover / pdId；保存后 navigateBack 两级（跳回频道列表）→ 回传 saved 返回频道节点并刷新头部。运行核：V3 编辑回显四项；V4 系统频道进入即返回；V5 保存后节点标题 / 封面更新",
    "endpoints": {
     "old": [
      {
@@ -41739,8 +41727,8 @@
     "subpages/content/index"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。仅 ADMIN（菜单 root，页内不判权）✓。四页签 内容库 / 素材 / 频道 / 管理（portal-head + portal-tabbar，原 InfoPage + AtTabBar）✓。内容库：企业全部内容库 › → space-list、数量（原 spaces.getAll 长度 → 列表 total）✓；「共有内容素材N个」原取 contents?type=SHOUTING 的 total → 全部素材 total（已在原型重构表）；内容库类型 = 系统图片库 / 知识库 + CONTENT_TYPE_MANAGE 自定义（原按各类型目录 + default 逐个 getAll 后合并 → 一次 contents?type=CONTENT_TYPE_MANAGE&status=PUBLISHED 全量），默认 3 行 + 展开更多 / 收起、空态、行 → space-list?type&title ✓；内容库数据 总数 + 本月新增「—」、日期 / 指标 / 折线不显示（B1，原折线为写死 0 的门店图）✓；最新动态 footprints?type=LOG&targetType=VINCI_CC_SPACE（20 条）+ 查看全部 → trends-list?targetType=VINCI_CC_SPACE ✓。素材：企业全部素材数 › → material-list（原 getAll 长度 → total）✓；常用素材类型六段（名称截两字）+ 行 → material-list?type&name ✓；素材数据 总数 + 本月新增「—」（B1）✓。频道：企业全部频道数 › → channel-list、频道数据 总数 / 本月新增「—」/ 活跃客户数「—」（B1）✓。创建一个：内容库 → 选类型（type-list pick，CONTENT_TYPE_MANAGE，原 select-type-list + BasicTypeForm）→ space-form，保存后进 space-list（原 content-create?from=index 保存后 redirect content-depot-list）✓；素材 → 选类型（FILE_TYPETWO_MANAGE）→ material-form（附件型 / 内容块型），保存后进 material-list（原 qw2 / source-create from=index redirect source-list）✓，视频号不进表单（A12）；频道 → channel-form，保存后进 channel-list（原 channel-create?from=index）✓。管理七项：内容库类型管理 / 素材类型管理 → type-list?mode=manage（原 template-list + OtherTypeList 系统类型）、内容库 / 素材分组管理 → group-manage?kind=space|material（原 content-groupnrk-list / content-groupsc-list）、内容库 / 素材标签管理 → tag-list?type=CONTENT_TAG|MATERIALG_TAG（原 tag-group-list，已并入）、频道分组管理 → group-manage?kind=channel（原 channel-new-list）✓。onShow 重拉总数与动态 ✓；下拉刷新 ✓。扫描缺失归类：GET SC:/files?type=IMAGE|VIDEO 只填 contentsTotal.imageTotal / videoTotal，渲染处（图片数 / 视频数卡）已整段注释 → 死代码；footprints?targetType=sellerContent（sourceInfo）赋值后无渲染 → 死代码；channel-two-list「频道」页签第二个入口注释。运行核：V3 管理员打开四页签总数 / 类型 / 动态有值；V4 类型展开收起、各行跳转带类型名标题、管理七项、三个「创建一个」选类型后进表单、返回刷新",
    "endpoints": {
     "old": [
      {
@@ -42695,8 +42683,8 @@
     "subpages/content/material-list"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：门户「企业全部素材数」、类型行（type&name，标题改类型名）、门店详情「素材管理」（shopId → metadataKey=shopId）✓。分组宫格 FILE_GROUP_MANAGE（原首项「默认分组」id 空 = 全部）→ catalogId ✓；搜索「请输入名称」→ titleLike ✓；类型 picker 全部类型 + 系统 25 类 + FILE_TYPETWO_MANAGE 自定义，路由 type 预选 ✓（原前端过滤 + 递归翻页 → 类型进请求，D8，已在原型重构表）；标签「不限标签」→ tag-picker MATERIALG_TAG，多选显示「X等N个标签」→ tagCode ✓；「现有内容素材N个」✓；卡片 封面（cover → 首张图片附件 → 默认图）/ 标题 + 类型角标（catalogs[].metadata.type 优先，兜底「未知类型」）/ 标签 / 描述「暂无描述」/ 创建人 ww-open-data / 时间 ✓；点卡片 / 预览 → material-detail（view 由 routeForContent，原 yxdt / two / wxVideo 三页）✓；编辑 → material-form（form 由 routeForContent，原 qw2 / product-update / wxVideo / source-create）✓；「···」→ 回收「确认回收此素材？ / 删除后素材将会删除」「确认回收」→ DELETE contents/{id}「操作成功」✓；新增素材 → 选类型 → 表单，保存后刷新 ✓；批量操作 编辑标签（「编辑标签提示 / 确定要编辑N条素材标签吗?」→ 标签页预选第一条 → PUT 每条 tags{eid}「编辑标签成功」）/ 回收（「回收提示 / 确定要回收N条素材吗?」→「回收成功」）/ 取消编辑、未勾选「请勾选要批量操作的数据」✓；分页 50 → 20、触底、下拉刷新、空态 ✓。扫描 4/4、8/8。老版缺陷：门店号码 / 渠道码 / 文件 / 模板 / 选品以外的附件型由 qw2 附件表单创建，编辑却进 source-create 内容块表单（正文不显示）→ 按 routeForContent 进附件表单；useDidShow 每次回到页面都重置列表 → 编辑保存（saved）后刷新。运行核：V3 列表卡片字段、类型角标；V4 分组 / 搜索 / 类型 / 标签筛选、门店入口只显示该门店素材、触底分页、批量态；V5 回收、批量编辑标签",
    "endpoints": {
     "old": [
      {
@@ -43033,8 +43021,8 @@
     "subpages/content/material-detail"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容块型详情 → material-detail?view=blocks。GET contents/{id} ✓；封面横幅（无封面默认图）、标题、简介、创建人 ww-open-data、修改时间 YYYY.MM.DD HH:mm:ss ✓；内容块名做横向锚点（无名「无标题」），点击滚动定位、滚动时高亮当前块 ✓；每块 block-preview 渲染，blocks 为空时从 metadata[块名] 媒体格式还原（原 getMedialist）✓；分享标题 / 封面 ✓。扫描 1/1。老版缺陷（已在原型重构表）：标题 / 简介 / 创建人 / 时间取上一页 getBackInfo('itm')，带 id 直开为空 → 用接口数据；透明 AtNavBar 压在封面上 → 原生白色导航，标题 = 素材名。运行核：V3 带 id 直开；V4 锚点点击与滚动高亮、转发",
    "endpoints": {
     "old": [
      {
@@ -43084,8 +43072,8 @@
     "subpages/content/material-detail"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。附件型详情 → material-detail?view=moments。头像（creator.avatar，否则默认头像；原无头像时显示昵称前两字）+ 创建人 ww-open-data + 创建时间 ✓；正文文本、九宫格图片（点开 previewImage 全部图片）、视频、网页卡（图 + 标题）✓；小程序附件也显示（原该视图只分 text / image / video / link 四类，小程序不显示）；全空「暂无内容」✓；可转发 ✓。扫描 0/0。老版缺陷（已在原型重构表）：不请求接口、全靠上一页 setBackInfo('itm') 内存对象，createdTimeString 恒空 → 只收 id 页内 GET contents/{id}；导航标题依赖上一页 setNavigationBarTitle → 页内设为素材名。运行核：V3 带 id 直开有内容与时间；V4 图片预览、网页卡点击复制链接",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -43287,8 +43275,8 @@
     "subpages/content/material-form"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容块型表单（专题 / 知识 / 公告 / 话术 / 点评码 / 自定义类型）→ material-form?form=block。导航「创建素材 / 编辑素材」、页签 素材 / 设置 ✓；标题 *「请输入素材标题」+ 素材图标（icon-popup「素材图标」，metadata.logo，默认飞机图标）✓；简介「素材简介：描述素材库的场景等信息」、封面 ✓；关联门店（原 shop-select-list → 门店 picker）✓；分组（原页内 Picker 拉 GET catalogs?type=FILE_GROUP_MANAGE，首项「默认分组」→ picker?kind=group&catalogType=FILE_GROUP_MANAGE，扫描「GET SC:/catalogs」已在 picker）✓；内容块：名称弹窗「请输入内容块名称」、describe 编辑（隐藏 ADD_FANS）、新增内容块 ✓（新增「删除内容块」）；写 metadata[块名]=addMediaList 媒体 JSON + blockList + logo + cover，编辑保留原 metadata 并清理空键 ✓；新建写 metadata.typee=类型码 ✓；设置页签 素材标签 ✓；校验「请输入素材名称」✓；保存后门户入口进 material-list / 其它回传 saved ✓。扫描缺失：source-list → 已在门户 onCreate。原「内容信息 › AI助手」死链 → 不保留。老版缺陷（已在原型重构表）：新建门店写在顶层 shopId/shopName 而非 metadata → 写 metadata；分组 Picker value 绑 id 回显错 → 按 id 回显；失败提示用 success 图标「失败」→ 请求层提示原因。运行核：V3 编辑回显内容块与块名；V4 图标浮层、块名弹窗、增删块；V5 新建 / 编辑保存后详情 blocks 视图正确",
    "endpoints": {
     "old": [
      {
@@ -43448,8 +43436,8 @@
     "subpages/content/space-list"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。入口：门户「企业全部内容库 ›」、内容库类型行（type&title，导航标题改类型名、类型预选）、门户创建保存后 ✓。分组宫格 CONTENT_GROUP_MANAGE → catalogId（原先显示写死 6 个分组再替换 → 只用接口结果 + 骨架，已在原型重构表）✓；搜索 titleLike、类型 picker（全部类型 + 图片库 / 知识库 + CONTENT_TYPE_MANAGE 自定义，原按类型目录 + default 逐个 getAll → 一次全量）→ type、标签 CONTENT_TAG → tagCode ✓；「现有内容库N个」✓；卡片 通栏封面（默认 banner）/ 标题 + 类型角标（metadata.type JSON 的 name / title）/ 简介 / 修改日期 YYYY.MM.DD + 首个分组 / 标签 / 浏览数 viewNumber ✓；点卡 → space-detail?id（原 setBackInfo row + source-detailXin）✓；编辑 → space-form?id（原 content-create?id），保存后刷新 ✓；「···」删除「确认删除此内容库？ / 删除后此内容库将会永久失效」→ DELETE spaces/{id}「操作成功」✓；新增内容库 → 选类型（CONTENT_TYPE_MANAGE）→ space-form ✓；批量 编辑标签（确认「确定要编辑N条内容库标签吗?」→ 标签页一次、预选第一条 → PUT 每条 tags{eid}）/ 回收（「回收提示 / 确定要回收N条内容吗?」→ DELETE spaces_batch_delete?ids=）/ 取消编辑、未勾选提示 ✓；分页 10 → 20、触底、下拉刷新、空态 ✓。扫描缺失归类：GET MC:/plans/{id}（getCatalogList 的 planGroup 分支）无调用方传 planGroup → 死代码，else 分支写死 shopTypeList 分组后被接口覆盖；GET contents?type=CONTENT_TYPE_MANAGE（RangeList）赋值后不用 → 死代码。老版缺陷：批量编辑标签对每条勾选项各开一次标签页（已在原型重构表）→ 只开一次；回收成功不提示 → 「回收成功」；useDidShow 每次回到页面重置列表 → 编辑保存后刷新、详情返回不重置。运行核：V3 卡片字段（类型角标、分组、浏览数）；V4 分组 / 搜索 / 类型 / 标签筛选、类型行带标题；V5 删除、批量标签、批量回收",
    "endpoints": {
     "old": [
      {
@@ -43577,8 +43565,8 @@
     "subpages/content/space-detail"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容库详情 → space-detail?id。头部 portal-head（原 InfoPage）：标题 = 内容库名、类型角标、简介、「···」动作面板 编辑（→ space-form?id，原 content-create?id）/ 删除（确认「确认删除此内容库？」→ DELETE「操作成功」1 秒后返回）✓；内容库码 qrcode-popup，path=subpages/connect/connect-detail/index?id（与原一致）✓。内容库页签：内容库看板 素材数（metadata.contents 条数）· 成员数（wxEmployees）✓；内容库标签卡（无「暂无标签」，点进标签选择 CONTENT_TAG，原 source-content-select → tag-picker）→ PUT tags「标签修改成功」✓；内容库数据日期 / 指标 / 折线隐藏（B1，原写死假数据）；最新动态 footprints VINCI_SC_SPACE + 查看全部 → trends-list?targetType=VINCI_SC_SPACE ✓。素材页签：分组宫格 CONTENT_GROUP_MANAGE（原首项「默认分组」）按 catalogs 本地过滤 ✓；素材取 metadata.contents 双层 JSON ✓；卡片点开按 routeForContent 进 material-detail（原 yxdt / two）✓；右下「+」→ picker?kind=material&mode=multi 预选已有（原 source-select-list，取消即移除 onHandleRemove）→ 写回 contents「保存成功」✓。设置页签：成员宫格（管理员 / 店员）、(+) 企业微信选人（预选）、(−)、门店成员 N人 › → staff-list?id ✓；内容库分组 → picker?kind=group&catalogType=CONTENT_GROUP_MANAGE（原 group-select-list）→「修改分组成功」✓；内容库标签（「设置内容库标签更好细分内容库」）✓；写回时 wxEmployees / wxStaffs 再 stringify ✓；onShow 返回刷新、下拉刷新、分享 ✓。扫描 6/6、9/9。GET contents?parentId（getSourceList）只推进分页不落数据 → 死代码。老版缺陷（已在原型重构表）：(+)(−) 都覆盖重选并清空管理员 → (+) 预选保留管理员交集、(−) 进 staff-list 勾选移除；素材卡角标写死「类型字段」→ 类型名；标签修改把新选择追加在旧标签后（重复）→ 以选择结果覆盖。运行核：V3 三页签数据、二维码弹层；V4 分组过滤、动态查看全部；V5 加素材、改分组、改标签、加 / 减成员、编辑 / 删除（企微真机核选人）",
    "endpoints": {
     "old": [
      {
@@ -43750,8 +43738,8 @@
     "subpages/content/material-form"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。附件型素材表单（文案 8 · AI 4 · 门店号码 · 渠道码 · 文件 4 · 模板 4）→ material-form?form=attach。导航「创建素材 / 编辑素材」、页签 素材 / 设置 ✓；标题 *「请输入文案标题」、简介「素材简介：描述素材的场景等信息」、封面 1 张 ✓；关联门店（原 shop-select-list → 门店节点 picker?kind=shop&mode=single，写 metadata.shopId/shopName）、分组（原 group-select-list?checkItemType=FILE_GROUP_MANAGE → picker?kind=group，catalogs=[类型目录, 分组]）✓；提示词 AI_TSC 隐藏门店与分组（新建按路由类型、编辑按 scType）✓；指定企业（C3，whitelist）多出 绑定商品（原 content-select-list-source → product-picker?mode=bind，含取消即清空）/ 商品分类 9 项 picker / 创建人昵称 ✓；内容信息 附件编辑：首条文本 + 图片 / 视频 / 网页 / 小程序（原跳 star-maps/pages/task/addItem → attachment-editor 浮层内录入）✓；视频保存前去 mediaid ✓；设置页签 素材标签 MATERIALG_TAG（未设置）✓；校验「请输入文案标题」✓；新建写 metadata.scType=类型码 ✓；POST / PUT contents ✓；保存后：门户入口进 material-list（原 from=index redirect source-list）、列表入口回传 saved 返回 ✓。扫描 3/3；source-list 跳转 → 已在门户 onCreate（saved 后进 material-list）。原「内容信息 › AI助手」→ pages/subpackage/ai-tags 在原 app.config 未注册（死链）→ 不保留（已在原型重构表）；「任务拓展」control_list 只在记录自带 control_list 时渲染，素材记录不产生该字段 → 死代码；TASK_TYPE_WX_GROUPINVITE 链接校验（formData.type 恒 FILE_TYPE_MANAGE）→ 死代码。老版缺陷：编辑时改分组用 getBackInfo('typeDetail').item 拼类型目录（列表传入的是 catalogs[0]，无 .item）→ 类型目录被写成空 id → 保留原类型目录与其它目录（频道等）只替换分组；非指定企业也写 metadata.product='\"\"' → 只对指定企业写；提交体带任务表单默认字段（media / remind / staffPosition …）→ 只提交素材字段。运行核：V3 编辑回显（门店 / 分组 / 附件 / 标签）；V4 AI_TSC 隐藏两行、添加四类附件、指定企业三字段；V5 新建 / 编辑保存、视频附件上传",
    "endpoints": {
     "old": [
      {
@@ -43855,8 +43843,8 @@
     "subpages/content/material-form"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。选品素材编辑（仅编辑）→ material-form?form=product。无页签；标题 *「请输入文案标题」、简介、封面、绑定商品（product-picker?mode=bind，原 content-select-list-source，回显 product.productInfo.title，取消即清空）✓；PUT contents 写 metadata.product=JSON、cover ✓；底栏 预览 / 保存：保存「保存成功」返回并回传 saved ✓，预览保存后转详情（原 navigateTo source-detail-yxdt + setBackInfo itm → redirectTo material-detail?view=moments 并先回传 saved）✓。扫描 2/2、2/2。运行核：V3 回显商品名；V4 换绑 / 取消绑定；V5 保存与预览",
    "endpoints": {
     "old": [
      {
@@ -43917,8 +43905,8 @@
     "subpages/content/picker"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。内容库详情「+」选择素材 → picker?kind=material&mode=multi。导航「选择素材」、搜索 titleLike、GET contents?type=FILE_TYPE_MANAGE 分页 20 ✓；行 封面 / 标题 + 类型角标（含自定义类型，兜底「未知类型」）/ 描述 ✓；「加素材 / 已添加」✓；取消原有素材二次确认「移除内素材 / 移除后，该素材将不会展示」✓；预选已有 ✓。行为差异（已在原型重构表）：原每点一次即 emit 给内容库详情立即 PUT → 新版勾选后底栏「完成（n）」一次回传 picked{added, removed, items}，详情一次写回。原行内创建人 / 时间不显示。扫描 1/1。运行核：V4 搜索、触底、预选回显、取消已有确认；V5 完成后内容库素材数变化",
    "endpoints": {
     "old": [
      {
@@ -43969,8 +43957,8 @@
     "subpages/content/material-detail"
    ],
    "mapping": "50-tab-manage/4-online/14-material/material-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。视频号素材（只读，A12）→ material-detail?view=video。导航「视频号素材」；视频号ID *（title）、视频号链接（description）两项禁用输入框 ✓；GET contents/{id} ✓；无底栏 ✓。扫描 1/1。入口：素材列表 / 频道 / 分组卡片的预览与编辑（typee=VIDEO_WX_TYPE 无表单，编辑也进详情）✓。运行核：V3 带视频号素材 id 打开两项有值",
    "endpoints": {
     "old": [
      {
@@ -56272,9 +56260,9 @@
    "newRoutes": [
     "pages/subpackage/coupons/coupon-list/index"
    ],
-   "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。合并为 coupon-list（旧 native 路由未在新 app.json 注册；所有调用方已改指新路由，见下）。GET SC:/coupon-molds pageNum/pageSize=20/type/name/shopId ✓（新增 sort=createdTime,desc、tagCode）；?type、?shopId、?pageType=choose(&radio) ✓；搜索框「请输入卡券名称」确认搜索 ✓；类型 Picker 所有类型/现金券/折扣券/兑换券/商品券/三方券 ✓（老版叫「代金券」→ 统一「现金券」）；标签 Picker（老版写死「标签1/2/3」，选了不参与查询）→ 接 COUPON_TAG 标签选择、按 tagCode 筛；卡片 面额 / 门槛（满X元可用｜无门槛）/ 名称 / 有效期三种文案 / 库存 / 适用业务 ✓；点卡片 → coupons-detail?id ✓；「新建优惠券」→ coupon-edit(?shopId) ✓；选择模式「确定」回传选中券 ✓；下拉刷新、触底加载 ✓；空 / 错 / 无权限态（新增）。调用方：卡券首页（全部 / 类型格）、门店详情 卡券管理 ?shopId、商品表单（原 productAdd）选择 ?pageType=choose&radio=1 ✓；老 native activityAdd 选择入口所在页在 app.config 注释 = 死代码；客户详情带 thirdUnionId 的入口见 A34 / 客户详情条。职位：新版页内校验 ADMIN / AREA_MANAGER（老版不校验）；现存调用方门店详情、商品表单都仅 ADMIN 可进，不收窄。老版缺陷：触底分页 netCoupons.push(数组) 嵌套，第 2 页起点卡片按下标取 id 错位 → 按 id 跳详情；选择回传把非现金券 discount×10 → 原样回传；onShow 不刷新、新建后列表不变 → 新建返回刷新；?type=现金券 匹配不到选项 → 首页改传枚举。已修：无（本轮核对无功能缺口）。运行核：V3 列表有值；V4 搜索 / 类型 / 标签筛选、触底加载、从门店详情带 shopId 进入只看本店券、商品表单选择回传、新建返回刷新",
    "endpoints": {
     "old": [
      {
@@ -56328,9 +56316,9 @@
    "newRoutes": [
     "pages/subpackage/coupons/coupon-edit/index"
    ],
-   "mapping": "50-tab-manage/4-online/15-coupon/coupon-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。合并为 coupon-edit。POST SC:/coupon-molds（每档一条）、GET SC:/coupon-molds/{}、PUT SC:/coupon-molds/{}、GET SC:/shops/{}（?shopId）✓；标题 新建优惠券 / 修改优惠券 ✓。字段：名称（必填）、描述、类型 现金券/折扣券（说明「用0-100表示折扣百分比，30表示打3折」）、使用门槛 满额可用（默认）/无门槛、满 100 优惠 10 默认值、➕ 附加档（主档 + 附加 ≤ 5，「最多创建5张」）、折扣券最高优惠金额（必填）、库存量/每张（必填）、有效期 固定时间范围（日期 picker，起始不早于今天）/指定天数（领取后N天生效默认 0、有效天数默认 7）、使用条件 可用门店（带 shopId 时隐藏并固定该店）、适用业务 买单 + 点餐/外卖（按门店配置）、使用规则 不同享/同享 ✓；取消返回 ✓。校验按老版文案：发放总量需大于0 / 请输入优惠券名称 / 优惠金额需大于0 / 满减金额需大于0 / 满减额度与优惠金额均需大于0 / 优惠金额要小于满减额度 / 有效天数需大于0 / 请选择门店 / 请输入最高优惠金额! ✓（新增：折扣需在 0-100、有效时间必选且结束不早于开始、发放总量不能小于已领用）。固定值 getLimit=1、dailyLimit=-1、金额存分 ✓；maxReduceFee 改存分（D2）。修改态「(仅可以修改发放总量哦)」其余控件禁用 ✓。死代码：deleteCoupon（status=99，按钮已注释）、每人限领张数输入（已注释，固定 1）。老版缺陷：修改态按表单重算 reduceFee=Math.round(元)×100 丢分 → 原对象 PUT 只改库存 / 描述；多档并发 POST 任一失败也可能已返回 → 串行并汇总成败、失败档保留可重发；适用业务读本地缓存 index_dineConfig/index_takeOutConfig → 读所选门店配置；无门槛附加档的旧 noneArr 输入框没有删除按钮 → 附加档可删。已修：修改态描述框原未禁用、随 PUT 保存 → 恢复可改并随库存一起提交（C18，架构「编辑锁：只能改 quantity」待同步；pages/subpackage/coupons/coupon-edit/index.wxml:9、index.js:170）。运行核：V4 新建页各控件默认值 / 切换、带 shopId 进入隐藏门店、选门店后点餐 / 外卖出现、各校验提示；V5 新建单档 / 多档、修改库存与描述",
    "endpoints": {
     "old": [
      {
@@ -57608,6 +57596,7 @@
    "endpoints": [],
    "unresolved": [],
    "nav": [
+    "pages/page-tabBar/index",
     "pages/subpackage/order/order-list/index"
    ],
    "labels": [
@@ -64314,9 +64303,12 @@
    "unresolved": [],
    "nav": [
     "subpages/customer/clientele/index",
-    "subpages/customer/groupchat-detail/index"
+    "subpages/customer/groupchat-detail/index",
+    "subpages/shop/picker"
    ],
-   "labels": [],
+   "labels": [
+    "门店裂变群链接"
+   ],
    "files": [
     "pages/subpackage/groupchat/groupchat-list/index.js",
     "components/empty/index.js",
@@ -65008,17 +65000,17 @@
      "infra": false
     },
     {
-     "endpoint": "POST SC:/catalogs",
+     "endpoint": "PUT SC:/catalogs/{}",
      "via": [
-      "content.createCatalog"
+      "content.updateCatalog"
      ],
      "file": "subpages/content/channel-node.js",
      "infra": false
     },
     {
-     "endpoint": "PUT SC:/catalogs/{}",
+     "endpoint": "POST SC:/catalogs",
      "via": [
-      "content.updateCatalog"
+      "content.createCatalog"
      ],
      "file": "subpages/content/channel-node.js",
      "infra": false
@@ -65056,14 +65048,18 @@
    "labels": [
     "移除内容",
     "更多管理",
+    "确定",
     "预览",
-    "编辑"
+    "编辑",
+    "上传中"
    ],
    "files": [
     "subpages/content/channel-node.js",
     "subpages/content/components/material-card/index.js",
     "components/bottom-bar/index.js",
-    "components/empty/index.js"
+    "components/empty/index.js",
+    "components/popup/index.js",
+    "components/image-upload/index.js"
    ],
    "hostsOld": [
     "subpages/channel/channel-group-list/index",

@@ -55,12 +55,13 @@ Page({
   onReachBottom() { if (this.data.allowed) this.loadMore(); },
 
   async loadCatalogs() {
-    const cats = await product.catalogs.all({ type: 'ACTIVITYS_GROUP' }, { silent: true }).then((r) => r.data || []).catch(() => []);
+    const cats = await product.catalogs.all({ type: 'ACTIVITYS_GROUP', status: 'PUBLISHED' }, { silent: true }).then((r) => r.data || []).catch(() => []);
     this.setData({ catalogItems: [{ label: svc.DEFAULT_GROUP.name, value: svc.DEFAULT_GROUP.id }].concat(cats.filter((c) => c.id !== 'default').map((c) => ({ label: c.name || '未命名分组', value: c.id }))) });
   },
   async fetchPage({ pageNum, pageSize }) {
     const { nameLike, catalogId, typeIdx } = this.data;
-    const params = { pageNum, pageSize };
+    // 原 Filter defaultSort="createdTime,desc" 随 filterConfig 下发
+    const params = { pageNum, pageSize, sort: 'createdTime,desc' };
     const type = TYPE_LIST[typeIdx].type;
     if (type) params.type = type;
     if (nameLike) params.nameLike = nameLike;

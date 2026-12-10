@@ -10,8 +10,9 @@ const { getStaffPosition } = require('../../utils/seller');
 
 const A = 'https://feibingassets.cdn.bcebos.com';
 const IMG = `${A}/images/connect`;
+// 原 activitysDefault 预置分组「接龙」（id 固定）；带 id 才能列出企业在该分组下自建的类型
 const SYS_GROUPS = [{
-  name: '接龙类型', sys: true, disabled: true,
+  id: 'm6k990mjrwuuh876ghq9iby0', name: '接龙', sys: true, disabled: true,
   data_list: svc.TYPES.map((t) => ({ id: t.type, title: t.name, status: 'PUBLISHED', body: JSON.stringify({ logo: t.icon }) })),
 }];
 
@@ -77,7 +78,7 @@ Page({
     const { key } = e.currentTarget.dataset;
     if (key === 'tag') go('/pages/subpackage/tag/tag-list/index?type=ACTIVITY_TAG');
     else if (key === 'group') go('/pages/subpackage/group/group-list/index?kind=activity');
-    // 原 setBackInfo("OtherTypeList") → init.extraGroups；系统 14 类只读（不带分组 id，类型页不再按它拉内容）
+    // 原 setBackInfo("OtherTypeList") → init.extraGroups；系统 14 类只读，另列该预置分组下的自建类型
     else openPage('/compon/type-list/index?mode=manage&type=ACTIVITYS_TYPE_MANAGE', { extraGroups: SYS_GROUPS }).catch(() => {});
   },
   onAllTrends() { go('/compon/trends-list/index?targetType=VINCI_SC_ACTIVITY'); },

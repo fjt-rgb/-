@@ -5,7 +5,8 @@
  */
 const pagedList = require('../../../../behaviors/paged-list');
 const svc = require('../../../../services/coupon');
-const { getStaffPosition, getStaffInfo } = require('../../../../utils/seller');
+const { getStaffPosition } = require('../../../../utils/seller');
+const { login } = require('../../../../utils/login');
 
 const TABS = [{ name: '未使用', status: 'NORMAL' }, { name: '已使用', status: 'CONSUMED' }];
 
@@ -17,8 +18,9 @@ Page({
     this.pageSize = 20;
     const pos = await getStaffPosition().catch(() => '');
     if (pos !== 'ADMIN') {
-      const staff = await getStaffInfo().catch(() => null);
-      this.userId = (staff && (staff.userId || staff.id)) || '-';
+      // 原版：企微取 account.user.id，非企微取本地 user.id（都是登录用户 id，不是员工 id）
+      const sess = await login().catch(() => null);
+      this.userId = (sess && sess.user && sess.user.id) || '-';
     }
     this.reload();
   },

@@ -42,7 +42,14 @@
     <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
   </view>
   <bottom-bar wx:if="{{removing}}" cancel-text="取消" confirm-text="移除" bind:cancel="onCancelRemove" bind:confirm="onConfirmRemove" />
-  <bottom-bar wx:else cancel-text="添加子频道" confirm-text="{{product ? '添加商品' : '添加内容'}}" bind:cancel="onAddChild" bind:confirm="onAddContent">
+  <bottom-bar wx:else cancel-text="{{path[path.length - 1].level < 3 ? '添加子频道' : ''}}" confirm-text="{{product ? '添加商品' : '添加内容'}}" bind:cancel="onAddChild" bind:confirm="onAddContent">
     <view class="more-btn" bindtap="onMore">更多管理</view>
   </bottom-bar>
+  <popup show="{{sheet.show}}" title="{{sheet.edit ? '编辑' : '添加子频道'}}" bind:close="onSheetClose">
+    <view class="entry">
+      <view class="row"><view class="lb">名称</view><input class="ipt" value="{{sheet.name}}" maxlength="30" placeholder="请输入名称" bindinput="onSheetName" /></view>
+      <view class="row"><view class="lb">封面</view><image-upload value="{{sheet.cover}}" max="{{1}}" bind:change="onSheetCover" /></view>
+    </view>
+    <view slot="footer" class="okbar"><view class="ok" bindtap="onSheetOk">确定</view></view>
+  </popup>
 </block>

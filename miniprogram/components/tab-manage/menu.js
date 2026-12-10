@@ -13,7 +13,7 @@ module.exports = [
   {
     title: '组织和协同', root: ['ADMIN'], children: [
       { title: '上下游', url: '/subpages/stream/index', icon: `${I}/stream.svg` },
-      { title: '任务', url: '/subpages/task/index', icon: `${I}/task.svg` },
+      { title: '任务', url: '/subpages/task/index/index', icon: `${I}/task.svg` },
     ],
   },
   {
@@ -28,7 +28,7 @@ module.exports = [
   },
   {
     title: '线上客户网络', root: ['ADMIN', 'AREA_MANAGER', 'MANAGER'], children: [
-      { title: '客户', url: '/subpages/customer/index', icon: `${I}/customer.svg` },
+      { title: '客户', url: '/subpages/customer/index/index', icon: `${I}/customer.svg` },
       { title: '素材', url: '/subpages/content/index', icon: `${I}/material.svg`, root: ['ADMIN'] },
       { title: '卡券', url: '/pages/subpackage/coupons/index', icon: `${I}/coupon.svg`, root: ['ADMIN', 'AREA_MANAGER'] },
       { title: '接龙', url: '/subpages/activitys/index', icon: `${I}/relay.svg`, root: ['ADMIN', 'AREA_MANAGER'] },

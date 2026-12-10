@@ -1,6 +1,6 @@
 /**
  * 企业员工列表（原 src/pages/subpackage/employee/employee-list）
- * 入参：type=radio|checked、searchValue（有值即预填搜索，不再要求 search=true）
+ * 入参：type=radio|checked、search=true&searchValue（同原：只有 search=true 才预填搜索；门店号「切换客服」只带 searchValue，进来是全员列表）
  * eventChannel 收 staffList（调用方传入的「当前员工」，默认勾选）；确定时发 staffList(arr) 与 picked(arr)
  * 搜索：企微通讯录 /xc/v1/cps/token/contact/search → wxUserids 换员工；否则 staffs nameLike 分页
  */
@@ -15,7 +15,7 @@ Page({
   async onLoad(q) {
     this.pageSize = 20;
     this.pool = {};
-    const nameLike = q.searchValue ? decodeURIComponent(q.searchValue) : '';
+    const nameLike = q.search === 'true' && q.searchValue ? decodeURIComponent(q.searchValue) : '';
     this.setData({ type: q.type === 'checked' ? 'checked' : 'radio', nameLike, sellerId: await getSellerId().catch(() => '') });
     onInit(this, (list) => {
       const init = Array.isArray(list) ? list : [];

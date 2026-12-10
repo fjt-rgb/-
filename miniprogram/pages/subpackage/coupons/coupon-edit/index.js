@@ -166,7 +166,8 @@ Page({
     this.setData({ saving: true });
     if (this.data.isEdit) {
       try {
-        await svc.molds.update({ ...this.raw, quantity: num(this.data.f.quantity) });
+        // 原版修改态描述框未禁用、随表单一并 PUT：发放总量 + 描述可改
+        await svc.molds.update({ ...this.raw, quantity: num(this.data.f.quantity), description: this.data.f.description });
         toast('保存成功', 'success');
         setTimeout(() => emitBack(this, true, 'saved'), 600);
       } catch (e) { this.setData({ saving: false }); }

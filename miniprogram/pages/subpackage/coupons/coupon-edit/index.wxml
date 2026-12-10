@@ -6,7 +6,7 @@
   <view class="lb">基础信息{{isEdit ? '(仅可以修改发放总量哦)' : ''}}</view>
   <view class="fi"><input class="ipt" value="{{f.name}}" placeholder="请输入优惠券名称" disabled="{{isEdit}}" data-key="name" bindinput="onInput" /><text wx:if="{{!isEdit}}" class="must">必填</text></view>
   <view class="lb">优惠券描述</view>
-  <view class="fi"><textarea class="ta" value="{{f.description}}" placeholder="优惠券描述" maxlength="-1" disabled="{{isEdit}}" data-key="description" bindinput="onInput" /></view>
+  <view class="fi"><textarea class="ta" value="{{f.description}}" placeholder="优惠券描述" maxlength="-1" data-key="description" bindinput="onInput" /></view>
 
   <view class="lb">优惠券类型<text class="explain"> 用0-100表示折扣百分比，30表示打3折</text></view>
   <view class="fi">

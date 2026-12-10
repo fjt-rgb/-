@@ -10,14 +10,21 @@
 
 ## 疑似功能缺口 / 死链
 - 成功页「返回商城」目标页未在 app.json 注册；`template/index.js` 指向的 `task-edit` 未注册。
+  - ✅ 第五轮：market-list 属 A1 未注册 → redirectTo 失败时 reLaunch 回壳页（success/index.js:8）；`task-edit` 分支只在 type=TASK_TEMPLATE 时走，全仓无调用方传该 type（老版同为死分支），不改。
 - 交易「订单标签」跳 `TRANSACTION_TAG`，标签类型常量里没有，打开显示的是客户标签。
+  - ✅ 第五轮：老版 tag-group-list 接受任意 type；tag-types.js 增 EXTRA_TYPES（订单标签，不进标签中心页签），tag-list 带 type=TRANSACTION_TAG 时固定该类型、标题「订单标签」。
 - 素材频道节点缺「绑定成员」段。
+  - ✅ 第五轮：老版四个频道页的成员列表初值为空且从不赋值，该段从不显示（死代码）→ 不做。
 - 卡券、接龙、任务的跨节点入口（网格、铺位等）在新源码里找不到。
+  - ✅ 第五轮（卡券 / 接龙）：活入口新版都在（门店详情 活动管理 / 卡券管理带 shopId、商品表单选券、我的 › 兑换券中心、管理菜单、客户详情卡券）；铺位 poi / pob-detail 只在注释 JSX、网格 shop-grid-detail 未注册且无入口、customer-moment 无入口、native 菜单与首页已注释 → 死代码；商品「菜单」Tab 新建券随 A6。任务部分第四轮已核。
 - 互联 `member-list` 客户模式也用 `partnerRoles` 传客户角色。
+  - ✅ 第五轮：老版 connect-customer-list 同样以 `partnerRoles: customerRoles` 查 partners（接口过滤参数名就是 partnerRoles），已对齐，不改。
 - `shop-tag-info`、`picker?kind=joinWay`、`staff-picker?variant=dispatch` 无调用方。
+  - ◐ 第五轮：`picker?kind=joinWay` 已由 groupchat-list「门店裂变群链接」接回（同老版 shop-select-configuration?isBack）；其余两项未处理（dispatch 见 A41）。
 
 ## 待业主定的口径
 - 商务中心「审核中」按 `UNPUBLISHED` 筛（源码注释：待联调确认）。
 - 席位「已使用」按 `CONSUMED` 筛，与 D15 建议默认不完全一致。
 - 门店 / 铺位表单逆地址解析的后端路径未定。
 - 客户群配置页标题：注释说「门店群配置」，页面仍是「团队内部群」。
+  - ✅ 第五轮：老版标题由调用方设置——门店详情进入为「群聊设置」，无参进入为默认「团队内部群」；新版按此（带门店 id 时设「群聊设置」，groupchat-list/index.js:17），无需业主定。

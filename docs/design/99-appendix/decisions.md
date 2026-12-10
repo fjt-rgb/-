@@ -12,7 +12,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 > **② 怎么用** —— 每条看"建议默认"，同意就打 ✅，不同意在"业主决定"栏写结论；拍板后回写到「节点」栏链接的文档。
 > **③ 不在此列** —— 死链、字段写错、回传失效等技术缺陷：已在各节点写成"原行为 → 重构后行为"。
 > **④ 分类** —— A 范围 · B 占位数据 · C 写死的业务口径 · D 需后端给出 · E 环境与联调。
-> **⑤ 现状** —— 共 92 条（A41 · B2 · C17 · D30 · E2），A19 已定，其余待定。
+> **⑤ 现状** —— 共 93 条（A41 · B2 · C18 · D30 · E2），A19 已定，其余待定。
 
 ## A · 范围（做不做）
 
@@ -94,6 +94,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | C15 | 商品销售单位可选值与存值（原借用状态码 STASH=斤…） | 斤/个/颗/头/包/杯，存中文 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 | C16 | 市场商品详情"联系客服"的客服归属 | 由后端按平台配置下发，企业不可改 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 | C17 | 上下游商家标签用哪个标签分类：老版商家详情 `CUSTOME_SELLER`、商家列表批量 `TEAM_TAG`、新增商家与中枢「商家标签管理」`MERCHANT_TAG`，三处不一致 | 统一 `MERCHANT_TAG`（与中枢管理入口一致）；老数据 `metadata.tags` 照常显示名称，重新选择时以 `MERCHANT_TAG` 列表为准 | [上下游](../50-tab-manage/2-collab/05-stream/stream-prototype.md) | |
+| C18 | 卡券修改态除库存外能否改「描述」：老版修改态描述框未禁用、随 PUT 一起保存；卡券架构写「编辑锁：只能改 quantity」 | 按老版：修改态可改描述与库存，其余字段锁定（已实现）；架构文档的编辑锁说明同步为「quantity + 描述」 | [卡券](../50-tab-manage/4-online/15-coupon/coupon-prototype.md) | |
 
 ## D · 需后端给出
 

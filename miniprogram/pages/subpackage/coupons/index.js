@@ -12,6 +12,15 @@ const { getStaffPosition } = require('../../../utils/seller');
 const IMG = 'https://feibingassets.cdn.bcebos.com/images/connect';
 const A = 'https://feibingassets.cdn.bcebos.com';
 const DASH = '—';
+// 原 couponTypeList（constants/typeList）经 setBackInfo("OtherTypeList") 交给类型管理页：预置分组「卡券」含现金券 / 折扣券（只读）
+// 原子项 type 误抄为 RESTAURANT / VILLAGE，这里用真实券类型 CASH / DISCOUNT
+const SYS_GROUPS = [{
+  id: 'm9yhq39orwuuhq9zi5q9ib00', name: '卡券', sys: true, disabled: true,
+  data_list: [
+    { id: 'CASH', title: '现金券', status: 'PUBLISHED', disabled: true, body: JSON.stringify({ logo: `${A}/icon/%E4%BC%81%E5%BE%AE%E6%9C%8B%E5%8F%8B%E5%9C%88.svg` }) },
+    { id: 'DISCOUNT', title: '折扣券', status: 'PUBLISHED', disabled: true, body: JSON.stringify({ logo: `${A}/icon/%E4%BC%81%E5%BE%AE%E7%A7%81%E8%81%8A%E7%BE%A4%E5%8F%91.svg` }) },
+  ],
+}];
 
 Page({
   data: {
@@ -87,7 +96,7 @@ Page({
     const { key } = e.currentTarget.dataset;
     if (key === 'tag') go('/pages/subpackage/tag/tag-list/index?type=COUPON_TAG');
     else if (key === 'group') go('/pages/subpackage/group/group-list/index?kind=coupon');
-    else openPage('/compon/type-list/index?mode=manage&type=COUPONS_TYPE_MANAGE', { extraGroups: [] }).catch(() => {});
+    else openPage('/compon/type-list/index?mode=manage&type=COUPONS_TYPE_MANAGE', { extraGroups: SYS_GROUPS }).catch(() => {});
   },
   onAllTrends() { go('/compon/trends-list/index?targetType=sellerCouponMold'); },
   onTrend(e) {

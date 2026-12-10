@@ -23,6 +23,11 @@ const TAG_TYPES = [
   { type: 'POI_TAG', name: '铺位标签', icon: `${I}/%E5%BE%85%E5%8A%9E.svg` },
 ];
 
-const typeName = (type) => (TAG_TYPES.find((t) => t.type === type) || {}).name || '';
+/** 不进标签中心页签、只由业务页带 type 直达 tag-list 的类型（原 tag-group-list 接受任意 type）：交易「订单标签管理」 */
+const EXTRA_TYPES = [
+  { type: 'TRANSACTION_TAG', name: '订单标签' },
+];
 
-module.exports = { TAG_TYPES, typeName };
+const typeName = (type) => (TAG_TYPES.concat(EXTRA_TYPES).find((t) => t.type === type) || {}).name || '';
+
+module.exports = { TAG_TYPES, EXTRA_TYPES, typeName };
