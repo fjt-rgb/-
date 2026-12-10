@@ -1,0 +1,39 @@
+/* subpages/customer/index/index.wxss → .pg-subpages-customer-index-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-customer-index-index.css">，手机 .body 加 class="rpage pg-subpages-customer-index-index" */
+/* subpages/customer/index/index */
+@scope (.pg-subpages-customer-index-index, .pg-subpages-customer-index-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .hover { background: #f7f7f7; }
+  .hover-t { opacity: .6; }
+  .chev { width: 7px; height: 7px; margin-left: 6px; border-top: 1px solid #c7c7cc; border-right: 1px solid #c7c7cc; transform: rotate(45deg); flex: none; }
+  .chev.sm { width: 6px; height: 6px; border-color: #999; }
+  .side-num { margin: 0 3px; }
+  .sk { background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 3px; }
+  .sk-num { width: 80px; height: 35px; margin-bottom: 4px; }
+  .sk-v { width: 40px; height: 22px; margin-top: 2px; }
+  .sk-line { height: 14px; margin-bottom: 8px; }
+  .tiles { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 12px 4px; }
+  .tile { width: 48.5%; margin-bottom: 8px; padding: 10px 12px; box-sizing: border-box; background: #f7f7f7; border-radius: 4px; }
+  .tile-k { font-size: 12px; color: #999; }
+  .tile-v { margin-top: 2px; font-size: 18px; color: #333; }
+  .type { display: flex; align-items: center; min-height: 48px; padding: 0 12px; box-sizing: border-box; border-top: 0.5px solid rgba(0,0,0,.07); }
+  .type-ic { width: 18px; height: 18px; margin-right: 12px; flex: none; }
+  .type-t { flex: 1; min-width: 0; font-size: 15px; color: #333; }
+  .look { display: flex; align-items: center; justify-content: center; height: 44px; border-top: 0.5px solid rgba(0,0,0,.07); font-size: 14px; color: #999; }
+  .ops { display: flex; flex-wrap: wrap; border-top: 0.5px solid rgba(0,0,0,.07); }
+  .op { display: flex; align-items: center; width: 50%; min-height: 48px; padding: 0 12px; box-sizing: border-box; border-bottom: 0.5px solid rgba(0,0,0,.07); font-size: 14px; color: #333; }
+  .op:nth-child(odd) { border-right: 0.5px solid rgba(0,0,0,.07); }
+  .op-ic { width: 16px; height: 16px; margin: 0 10px 0 4px; flex: none; }
+  .statis-list { display: flex; align-items: center; margin: 0 12px 12px; padding: 12px 0; background: #f7f7f7; border-radius: 4px; }
+  .statis-cell { flex: 1; text-align: center; border-right: 0.5px solid #e0e0e0; }
+  .statis-cell:last-child { border-right: 0; }
+  .statis-data { font-size: 16px; font-weight: 500; color: #333; }
+  .statis-name { margin-top: 2px; font-size: 12px; color: #999; }
+  .chart-ph { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #999; }
+  .manage { padding: 12px; }
+  .manage-item { display: flex; align-items: flex-start; margin-bottom: 12px; padding: 12px; background: #fff; border-radius: 6px; }
+  .manage-icon { width: 20px; height: 20px; margin: 2px 12px 0 0; flex: none; }
+  .manage-text { flex: 1; min-width: 0; }
+  .manage-title { font-size: 15px; color: #333; }
+  .manage-desc { margin-top: 3px; font-size: 12px; line-height: 1.5; color: #999; }
+  .manage-item .chev { margin-top: 7px; }
+}
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

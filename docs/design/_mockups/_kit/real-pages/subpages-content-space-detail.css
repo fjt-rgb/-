@@ -1,0 +1,32 @@
+/* subpages/content/space-detail.wxss → .pg-subpages-content-space-detail（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-content-space-detail.css">，手机 .body 加 class="rpage pg-subpages-content-space-detail" */
+/* subpages/content/space-detail */
+@scope (.pg-subpages-content-space-detail, .pg-subpages-content-space-detail .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  :scope:not(.slot) { background: #eeeeee; }
+  .gap { height: 10px; }
+  .card { margin-top: 10px; background: #fff; border-radius: 4px; box-shadow: 0 0 1px 1px #ededed; }
+  .card.hover { opacity: .92; }
+  .ct { display: flex; justify-content: space-between; align-items: center; padding: 12px; font-weight: 600; font-size: 15px; }
+  .link { display: flex; align-items: center; font-size: 13px; color: #999; font-weight: normal; }
+  .chev { width: 7px; height: 7px; border-top: 1px solid #999; border-right: 1px solid #999; transform: rotate(45deg); margin-left: 4px; flex: none; }
+  .board { display: flex; padding: 0 12px 17px; }
+  .bi { flex: 1; text-align: center; }
+  .bn { font-size: 27px; font-weight: 700; }
+  .bl { font-size: 12px; color: #333; }
+  .tags { display: flex; flex-wrap: wrap; padding: 0 12px 12px; }
+  .tag { margin: 0 6px 6px 0; padding: 0 8px; font-size: 12px; line-height: 22px; color: #13c2c2; background: #e7f9f9; border-radius: 3px; }
+  .none { font-size: 13px; color: #999; }
+  .list { background: #fff; border-radius: 6px; overflow: hidden; }
+  .total { padding: 10px 12px; font-size: 12px; color: #999; border-bottom: 0.5px solid #f2f2f2; }
+  .fab { position: absolute; right: 20px; bottom: calc(75px + var(--safe-bottom, 34px)); width: 50px; height: 50px; z-index: 25; }
+  .fab img { width: 100%; height: 100%; }
+  .menu { margin-top: 10px; background: #fff; border-radius: 6px; overflow: hidden; }
+  .mi { display: flex; align-items: center; padding: 15px 12px; border-bottom: 0.5px solid #f2f2f2; }
+  .mi.hover { background: #fafafa; }
+  .mic { width: 30px; height: 30px; margin-right: 10px; flex: none; }
+  .mt { flex: 1; min-width: 0; }
+  .mn { font-size: 15px; font-weight: 600; }
+  .md { font-size: 12px; color: #999; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .link-hover { opacity: .6; }
+  .fab-hover { opacity: .8; }
+  .feed { padding: 0 12px 12px; }
+}

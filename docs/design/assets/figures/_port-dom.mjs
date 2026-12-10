@@ -107,12 +107,14 @@ export const portInPage = async ([selector, slug]) => {
   };
   const splitSel = (t) => { const out = []; let d = 0, cur = ''; for (const ch of t) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && !d) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map((x) => x.trim()).filter(Boolean); };
   const RULES = []; let sheetsOk = true;
-  const collect = (list, container = false) => { for (const r of list) {
-    if (r.type === 1) RULES.push({ sels: splitSel(r.selectorText).map((x) => ({ x, sp: specificity(x) })), style: r.style, order: RULES.length, container });
-    else if (r.media && r.cssRules) { if (matchMedia(r.media.mediaText).matches) collect(r.cssRules, container); }
+  // @scope（_mockups/_kit/real.css 的组件样式隔离）：记下 start / end，匹配时按作用域判断，不然 .bar 会匹配到别的组件里的 .bar
+  const collect = (list, container = false, scope = null) => { for (const r of list) {
+    if (r.type === 1) RULES.push({ sels: splitSel(r.selectorText).map((x) => ({ x, sp: specificity(x) })), style: r.style, order: RULES.length, container, scope });
+    else if (r.constructor?.name === 'CSSScopeRule') collect(r.cssRules, container, { start: r.start, end: r.end });
+    else if (r.media && r.cssRules) { if (matchMedia(r.media.mediaText).matches) collect(r.cssRules, container, scope); }
     // @import 进来的表(mock 常直接 @import 生产组件 CSS)没有 cssRules,规则在 r.styleSheet 里;漏掉它,声明的高度/外边距会被当成「作者没写」丢掉
     else if (r.type === 3 && r.styleSheet) { if (!r.media?.mediaText || matchMedia(r.media.mediaText).matches) { try { collect(r.styleSheet.cssRules, container); } catch { sheetsOk = false; } } }
-    else if (r.cssRules) collect(r.cssRules, container || r.constructor?.name === 'CSSContainerRule');
+    else if (r.cssRules) collect(r.cssRules, container || r.constructor?.name === 'CSSContainerRule', scope);
   } };
   for (const sh of document.styleSheets) { try { collect(sh.cssRules); } catch { sheetsOk = false; } }
   // 简写里带 var()(如 margin: calc(-1*var(--x)) 0 var(--y) var(--z))时,浏览器在替换前不给出各边的长手值;
@@ -122,11 +124,25 @@ export const portInPage = async ([selector, slug]) => {
     const v = m ? style.getPropertyValue(m[1]) : '';
     return v && v.includes('var(') ? v : '';
   };
+  // @scope 匹配：从自身往上找命中 start 的根 R；选择器无 :scope 时相当于「R 的后代」；R 与 el 之间（含 el）不能命中 end
+  const scopedMatch = (el, sel, sc) => {
+    for (let R = el; R; R = R.parentElement) {
+      if (!R.matches(sc.start)) continue;
+      R.setAttribute('data-mp-scope', '');
+      try {
+        const s = sel.includes(':scope') ? sel.replace(/:scope/g, '[data-mp-scope]') : `[data-mp-scope] ${sel}`;
+        if (!el.matches(s)) continue;
+        if (sc.end) { const end = sc.end.replace(/:scope/g, '[data-mp-scope]'); let cut = false; for (let e = el; e && e !== R; e = e.parentElement) if (e.matches(end)) { cut = true; break; } if (cut) continue; }
+        return true;
+      } finally { R.removeAttribute('data-mp-scope'); }
+    }
+    return false;
+  };
   const matchCache = new WeakMap();
   const declared = (el, prop) => {
     if (!sheetsOk || !el.matches) return undefined; // 读不到样式表时退回布局测试
     let m = matchCache.get(el);
-    if (!m) { m = []; for (const r of RULES) { let best = -1; for (const s of r.sels) { try { if (el.matches(s.x) && s.sp > best) best = s.sp; } catch {} } if (best >= 0) m.push({ r, sp: best }); } matchCache.set(el, m); }
+    if (!m) { m = []; for (const r of RULES) { let best = -1; for (const s of r.sels) { try { if ((r.scope ? scopedMatch(el, s.x, r.scope) : el.matches(s.x)) && s.sp > best) best = s.sp; } catch {} } if (best >= 0) m.push({ r, sp: best }); } matchCache.set(el, m); }
     let win = null, key = -1;
     for (const { r, sp } of m) { const v = r.style.getPropertyValue(prop) || viaVarShorthand(r.style, prop); if (!v) continue; const k = (r.style.getPropertyPriority(prop) ? 2e12 : 0) + sp * 1e3 + r.order / 1e6; if (k > key) { key = k; win = v; } }
     const iv = el.style && el.style.getPropertyValue(prop);
@@ -335,6 +351,25 @@ ${r.css}
 `;
 }
 
+// 页面里 fetch 跨域图片会被 CORS 拦下（真实小程序用的 CDN 图标），留着外链图离线就不显示：在 Node 里补抓成 data URI
+const remoteCache = new Map();
+async function inlineRemote(html) {
+  const urls = [...new Set([...html.matchAll(/src="(https?:\/\/[^"]+)"/g)].map((m) => m[1]))];
+  for (const u of urls) {
+    if (!remoteCache.has(u)) {
+      try {
+        const res = await fetch(u.replace(/&amp;/g, '&'));
+        if (!res.ok) throw new Error(String(res.status));
+        let type = (res.headers.get('content-type') || '').split(';')[0];
+        if (!type.startsWith('image/')) type = /\.svg(\?|$)/i.test(u) ? 'image/svg+xml' : /\.jpe?g(\?|$)/i.test(u) ? 'image/jpeg' : 'image/png';
+        remoteCache.set(u, `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`);
+      } catch { remoteCache.set(u, u); }
+    }
+    html = html.split(`src="${u}"`).join(`src="${remoteCache.get(u)}"`);
+  }
+  return html;
+}
+
 function writeAtomic(file, text) { const tmp = `${file}.tmp-${process.pid}`; fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); }
 
 async function runSpecs(specs) {
@@ -344,6 +379,7 @@ async function runSpecs(specs) {
     for (const s of specs) {
       if (!s.slug || !s.title || !s.src || !s.selector) throw new Error('每条需要 src / slug / title / selector');
       const r = await port(browser, s);
+      r.html = await inlineRemote(r.html);
       const html = figureHtml(s, r);
       writeAtomic(path.join(HERE, `${s.slug}.html`), html);
       out.push({ slug: s.slug, kb: Math.round(html.length / 1024), w: r.width, h: r.height, nodes: r.nodes, classes: r.css.split('\n').length, fonts: r.fonts });

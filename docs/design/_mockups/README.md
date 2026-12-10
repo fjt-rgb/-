@@ -30,6 +30,19 @@
 
 一个节点一份 `_mockups/<节点目录名>/index.html`（管理下的节点用叶子目录名，如 `_mockups/08-shop/index.html`），引用 `../_kit/mp.css` 与 `../_kit/mp.js`。
 
+**高保真（新写或重画的屏一律这样做，步骤见 [FIDELITY.md](FIDELITY.md)）**：再引用由真实 wxss 生成的真组件层，照抄 wxml 结构、类名不改，图标用源码里同一个地址，最后用 `_kit/compare.py` 与真机截图并排验收。
+
+```html
+<link rel="stylesheet" href="../_kit/real.css">                                   <!-- app.wxss + 全部自定义组件 -->
+<link rel="stylesheet" href="../_kit/real-pages/subpages-shop-shop-list-index.css"> <!-- 页面私有 wxss -->
+…
+<div class="phone" data-title="门店列表" data-back>                 <!-- 自定义导航页用 data-nav="custom" -->
+  <div class="body rpage pg-subpages-shop-shop-list-index">        <!-- = 小程序 page -->
+    <div class="page"> … <div class="r-search-bar"><div class="wrap">…</div></div> … </div>
+```
+
+示例：`08-shop/index.html` 的 `#s=home` 与 `#s=list` 第 1 台。
+
 ```html
 <div id="stage">
   <div class="board" data-s="list">                 <!-- 一组屏 = 一张配图，#s=list 只显示它 -->
@@ -45,7 +58,7 @@
 <script src="../_kit/mp.js"></script>
 ```
 
-- 套件类名见 `_kit/mp.css` 文件头与各段：`cells/cell link`、`card/card-h`、`grid`、`stats/stat`、`list/li`、`search`、`seg`、`chips/chip`、`filter`、`tag`、`btn`、`footer-bar`、`sheet/as`、`modal`、`toast`、`empty`、`skel`、`switch/check/radio`、`upload`、`kv`、`rank`、`chart[data-line]`。图标 `<i data-i="shop"></i>`（名称见 `_kit/mp.js` 的 ICONS）。
+- 旧套件类名（只用于还没重画的屏）见 `_kit/mp.css` 文件头与各段：`cells/cell link`、`card/card-h`、`grid`、`stats/stat`、`list/li`、`search`、`seg`、`chips/chip`、`filter`、`tag`、`btn`、`footer-bar`、`sheet/as`、`modal`、`toast`、`empty`、`skel`、`switch/check/radio`、`upload`、`kv`、`rank`、`chart[data-line]`。图标 `<i data-i="shop"></i>`（名称见 `_kit/mp.js` 的 ICONS）。
 - **照源码还原当前界面**（最重要）：每一屏都对照该页的 `index.tsx` 与 `*.module.scss` / taro-ui 组件画——区块顺序、卡片、文案（含「(开发中)」「￥0」这类原样文案）、字段、按钮、Tab、导航栏（默认白底黑字；自定义头照 scss 的颜色与高度）、底栏、图片 / 图标位置、颜色与字号都按代码来，示意数据只替换动态值。**不许增删区块、不许改文案、不许「顺手优化」**。
 - 有真机 / 开发者工具截图（`_mockups/_real/`）时以截图为准核对版式。
 - 重构调整不画进主屏：在图说或节点「重构调整」表里写「原行为 → 重构后行为」；确实需要画重构后样子的，单独一组屏，标题写「重构后」。
@@ -68,4 +81,4 @@ cd docs/design/assets/figures && node _port-dom.mjs --batch _ui-ports-<节点目
 
 - slug 规则：`ui-<文档前缀>-NN`，全站唯一。文档里写 `![fig:ui-shop-01]`，图下紧跟区域表 / 交互表。
 - 移植后用浏览器打开 `assets/figures/ui-*.html` 自查（Chrome 无头截图即可），文字不溢出、手机不被裁切。
-- 构建检查：`node /Users/neo/git/feibing-neo-rust_20260708/docs/feibing-neo-design/_site/operating-site/build.mjs --site=$PWD/docs/design/_site --out=<草稿目录>`；不要改 `_site/` 与 `_kit/`（需要新组件写在自己 mock 的 `<style>` 里）。
+- 构建检查：`node /Users/neo/git/feibing-neo-rust_20260708/docs/feibing-neo-design/_site/operating-site/build.mjs --site=$PWD/docs/design/_site --out=<草稿目录>`；不要改 `_site/`；`_kit/real.css` 与 `_kit/real-pages/` 是生成物，改小程序 wxss 后跑 `node docs/design/_mockups/_kit/gen-real.mjs`，不要手改；`mp.css / mp.js` 的机身已按截图校准，改动要用 compare.py 复核。页面私有样式写在 mock 的 `<style>` 里，有真组件层的 mock 跑一次 `node _kit/isolate-legacy.mjs <节点>/index.html`。

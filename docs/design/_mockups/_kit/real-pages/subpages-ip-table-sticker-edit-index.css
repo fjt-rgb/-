@@ -1,0 +1,30 @@
+/* subpages/ip/table-sticker-edit/index.wxss → .pg-subpages-ip-table-sticker-edit-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-ip-table-sticker-edit-index.css">，手机 .body 加 class="rpage pg-subpages-ip-table-sticker-edit-index" */
+/* subpages/ip/table-sticker-edit/index */
+@scope (.pg-subpages-ip-table-sticker-edit-index, .pg-subpages-ip-table-sticker-edit-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  :scope:not(.slot) { padding-bottom: calc(70px + var(--safe-bottom, 34px)); }
+  .load { padding: 60px 0; text-align: center; color: #999; font-size: 13px; }
+  .page { padding: 0 12px 12px; }
+  .box { margin-top: 10px; padding: 0 12px 12px; background: #fff; border-radius: 6px; }
+  .box-t { padding: 12px 0 4px; font-size: 15px; font-weight: 700; color: #333; }
+  .f { display: flex; align-items: center; min-height: 50px; border-bottom: 0.5px solid #f2f2f2; font-size: 14px; }
+  .lb { width: 90px; flex-shrink: 0; color: #333; }
+  .req { color: #ff4d4f; margin-left: 2px; }
+  .ip { flex: 1; min-width: 0; display: flex; justify-content: flex-end; text-align: right; font-size: 14px; color: #333; }
+  .ph { color: #bbb; }
+  .icon { width: 28px; height: 28px; }
+  .chev { width: 7px; height: 7px; border-top: 1px solid #bbb; border-right: 1px solid #bbb; transform: rotate(45deg); margin-left: 6px; flex-shrink: 0; }
+  .step { padding: 12px 0 6px; font-size: 14px; color: #333; font-weight: 600; }
+  .no { margin-right: 4px; color: #13c2c2; }
+  .cv { position: relative; }
+  .bg-x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; line-height: 20px; text-align: center; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 16px; }
+  .up { width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed #ccc; border-radius: 4px; font-size: 12px; color: #999; }
+  .plus { font-size: 30px; line-height: 1; }
+  .grp.dim { opacity: .4; }
+  .sl { padding: 4px 0; border-bottom: 0.5px solid #f2f2f2; }
+  .sl-l { font-size: 13px; color: #666; }
+  .icons { display: flex; flex-wrap: wrap; padding: 8px 12px calc(12px + var(--safe-bottom, 34px)); max-height: calc(60 * var(--vh, 8.12px)); overflow-y: auto; }
+  .ic { width: 16.66%; height: 55px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+  .ic.on { background: #e6fffb; box-shadow: inset 0 0 0 1px #13c2c2; }
+  .ic img { width: 32px; height: 32px; }
+  .hv-op { opacity: .6; }
+}

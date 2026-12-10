@@ -1,0 +1,13 @@
+/* subpages/task/task-select-list/index.wxss → .pg-subpages-task-task-select-list-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-task-task-select-list-index.css">，手机 .body 加 class="rpage pg-subpages-task-task-select-list-index" */
+/* subpages/task/task-select-list/index */
+@scope (.pg-subpages-task-task-select-list-index, .pg-subpages-task-task-select-list-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .act { flex-shrink: 0; margin-left: 8px; padding: 0 10px; line-height: 24px; border-radius: 12px; font-size: 12px; color: #fff; background: var(--color-primary); }
+  .act.added { color: var(--color-text-3); background: var(--color-bg-block); }
+  .sb { padding: 8px 12px; background: #fff; }
+  .sb-box { position: relative; display: flex; align-items: center; height: 32px; padding: 0 10px; background: #f2f2f2; border-radius: 16px; }
+  .sb-in { flex: 1; height: 32px; font-size: 14px; }
+  .sb-ph { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #bbb; pointer-events: none; }
+  .sb-ic { position: relative; flex: none; width: 11px; height: 11px; margin-right: 6px; border: 1px solid #999; border-radius: 50%; }
+  .sb-ic::after { content: ''; position: absolute; width: 1px; height: 5px; background: #999; right: -2px; bottom: -4px; transform: rotate(-45deg); }
+  .sb-clear { flex: none; width: 18px; height: 18px; line-height: 17px; text-align: center; border-radius: 50%; background: #c8c8c8; color: #fff; font-size: 14px; }
+}

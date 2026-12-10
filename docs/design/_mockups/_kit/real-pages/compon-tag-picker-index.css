@@ -1,0 +1,43 @@
+/* compon/tag-picker/index.wxss → .pg-compon-tag-picker-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/compon-tag-picker-index.css">，手机 .body 加 class="rpage pg-compon-tag-picker-index" */
+/* compon/tag-picker/index */
+@scope (.pg-compon-tag-picker-index, .pg-compon-tag-picker-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .filter { display: flex; align-items: center; padding-right: 12px; background: #f6f6f6; }
+  .filter .r-search-bar { flex: 1; }
+  .sort { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 16px; background: #fff; }
+  .sort-ic div { height: 1px; margin: 3px auto; border-radius: 1px; background: #666; }
+  .sort-ic div:nth-child(1) { width: 15px; }
+  .sort-ic div:nth-child(2) { width: 11px; }
+  .sort-ic div:nth-child(3) { width: 6px; }
+  .op-hover { opacity: .6; }
+  .crumb { display: flex; flex-wrap: wrap; align-items: center; padding: 10px 12px; background: #fff; border-top: 0.5px solid rgba(0,0,0,.07); font-size: 13px; color: #999; }
+  .crumb .pri { color: #13c2c2; }
+  .crumb .cur { color: #333; }
+  .crumb .sep { margin: 0 5px; }
+  .list { background: #fff; }
+  .row { position: relative; display: flex; align-items: center; min-height: 50px; padding: 6px 12px 6px 0; }
+  .row + .row::before { content: ''; position: absolute; left: 12px; right: 0; top: 0; border-top: 0.5px solid rgba(0,0,0,.07); }
+  .hover { background: #f7f7f7; }
+  .ck-hit { flex: none; display: flex; align-items: center; align-self: stretch; padding: 0 12px; }
+  .ck { position: relative; width: 19px; height: 19px; border: 0.5px solid #999; border-radius: 50%; }
+  .ck.on { background: #13c2c2; border-color: #13c2c2; }
+  .ck.on::after { content: ''; position: absolute; left: 6px; top: 3px; width: 4px; height: 8px; border-right: 1px solid #fff; border-bottom: 1px solid #fff; transform: rotate(45deg); }
+  .ti { flex: none; display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; margin-right: 12px; border-radius: 6px; background: rgba(19,194,194,.2); }
+  .ti img { width: 17px; }
+  .nm { flex: 1; font-size: 15px; color: #333; }
+  .chev { flex: none; width: 8px; height: 8px; margin-right: 3px; border-top: 1px solid #c7c7cc; border-right: 1px solid #c7c7cc; transform: rotate(45deg); }
+  .sel-card { margin: 12px; padding: 12px; border-radius: 6px; background: #fff; }
+  .sel-h { font-size: 13px; color: #999; }
+  .none { padding-top: 12px; font-size: 13px; color: #999; }
+  .grp-h { padding: 12px; font-size: 13px; color: #999; background: #f5f6f7; }
+  .grp .chips { padding: 0 12px 12px; background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; }
+  .chip { margin: 12px 12px 0 0; padding: 4px 12px; border-radius: 3px; background: #f5f6f7; font-size: 14px; color: #666; }
+  .chip.on { background: #13c2c2; color: #fff; }
+  .foot-ph { height: calc(70px + var(--safe-bottom, 34px)); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; padding: 12px 12px calc(12px + var(--safe-bottom, 34px)); background: #f1f1f1; }
+  .picked { flex: 1; width: 0; margin-right: 12px; white-space: nowrap; }
+  .picked-row { display: inline-flex; }
+  .pk { display: inline-flex; align-items: center; height: 25px; margin-right: 12px; padding: 0 6px; border-radius: 3px; background: #bdbdbd; font-size: 12px; color: #fff; white-space: nowrap; }
+  .pk .x { margin-left: 4px; font-size: 13px; }
+  .ok { flex: none; height: 32px; line-height: 32px; padding: 0 14px; border-radius: 6px; background: #13c2c2; font-size: 14px; color: #fff; white-space: nowrap; }
+}

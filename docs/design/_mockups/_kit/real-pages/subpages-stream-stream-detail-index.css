@@ -1,0 +1,40 @@
+/* subpages/stream/stream-detail/index.wxss → .pg-subpages-stream-stream-detail-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-stream-detail-index.css">，手机 .body 加 class="rpage pg-subpages-stream-stream-detail-index" */
+/* subpages/stream/stream-detail/index */
+@scope (.pg-subpages-stream-stream-detail-index, .pg-subpages-stream-stream-detail-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .hover { background: #f7f7f7; }
+  .flex-1 { flex: 1; min-width: 0; }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ocard.first { margin-top: 0; }
+  .pane { padding: 0 12px 12px; }
+  .chev { width: 7px; height: 7px; margin-left: 4px; flex-shrink: 0; border-top: 1px solid #c7c7cc; border-right: 1px solid #c7c7cc; transform: rotate(45deg); }
+  .chev.up { transform: rotate(-45deg); }
+  .plus { width: 28px; height: 28px; margin: -6px -6px -6px 0; line-height: 26px; text-align: center; font-size: 22px; font-weight: normal; color: #999; border-radius: 4px; }
+  .t-3 { color: #999; font-size: 13px; }
+  .none { font-size: 13px; color: #999; }
+  .none.center { padding: 0 12px 12px; text-align: center; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; max-height: 72px; overflow: hidden; padding: 0 12px 12px; }
+  .tag { max-width: 90px; margin: 6px 6px 0 0; padding: 1px 6px; border-radius: 3px; background: var(--color-primary); color: #fff; font-size: 11px; }
+  .avatars { display: flex; flex-wrap: wrap; margin: 0 -2%; min-height: 50px; align-items: center; }
+  .avatars .none { flex: 1; text-align: center; }
+  .av { width: 16%; margin: 0 2% 8px; }
+  .av-img { display: block; width: 100%; height: 50px; border-radius: 6px; background: #f1f1f1; }
+  .av-name { margin-top: 2px; font-size: 12px; color: #999; text-align: center; }
+  .row-link { display: flex; align-items: center; min-height: 44px; border-top: 0.5px solid #f5f6f7; font-size: 15px; color: #333; }
+  .row-link .t-3 { margin-right: 2px; }
+  .all-members { border-top: 0.5px solid rgba(0, 0, 0, .07); }
+  .m-row { padding: 10px 0; font-size: 14px; border-bottom: 0.5px solid rgba(0, 0, 0, .07); }
+  .actor { display: flex; align-items: center; min-height: 48px; padding: 10px 12px; border-top: 0.5px solid rgba(0, 0, 0, .07); box-sizing: border-box; }
+  .a-logo { width: 40px; height: 40px; margin-right: 12px; border-radius: 4px; flex-shrink: 0; }
+  .a-logo.ph { background: #f1f1f1; }
+  .a-name { font-size: 15px; color: #333; }
+  .a-time { margin-top: 2px; font-size: 12px; color: #999; }
+  .more-link { display: flex; align-items: center; justify-content: center; height: 44px; border-top: 0.5px solid rgba(0, 0, 0, .07); font-size: 14px; color: #999; }
+  .chips { display: flex; flex-wrap: wrap; padding: 0 12px 8px; }
+  .chip { display: flex; align-items: center; margin: 0 8px 8px 0; padding: 4px 10px; border-radius: 15px; background: rgba(19, 194, 194, .1); color: var(--color-primary); font-size: 13px; }
+  .x { margin-left: 6px; padding: 0 2px; font-size: 15px; }
+  .set-row { display: flex; align-items: center; min-height: 48px; padding: 0 12px; border-bottom: 0.5px solid rgba(0, 0, 0, .07); font-size: 15px; color: #333; }
+  .set-row:last-child { border-bottom: none; }
+  .set-row .t-3 { margin-left: 8px; }
+  .val { max-width: 180px; }
+  .danger { margin: 20px 0; min-height: 48px; line-height: 48px; text-align: center; background: #fff; border-radius: 6px; color: #ff3c32; font-size: 15px; }
+}

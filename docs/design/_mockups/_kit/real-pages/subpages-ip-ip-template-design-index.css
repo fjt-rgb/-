@@ -1,0 +1,39 @@
+/* subpages/ip/ip-template-design/index.wxss → .pg-subpages-ip-ip-template-design-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-ip-ip-template-design-index.css">，手机 .body 加 class="rpage pg-subpages-ip-ip-template-design-index" */
+/* subpages/ip/ip-template-design/index */
+@scope (.pg-subpages-ip-ip-template-design-index, .pg-subpages-ip-ip-template-design-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  :scope:not(.slot) { background: #000; height: 100%; overflow: hidden; }
+  .wrap { display: flex; flex-direction: column; align-items: center; height: calc(100 * var(--vh, 8.12px)); background: #000; color: #fff; }
+  .top { position: relative; width: 100%; height: 38px; box-sizing: content-box; display: flex; align-items: center; justify-content: space-between; padding-left: 0; }
+  .x { padding: 0 16px; font-size: 24px; line-height: 38px; }
+  .cur { margin-right: 110px; padding: 4px 0; font-size: 12px; color: #ccc; }
+  .canvas { position: relative; margin-top: 15px; overflow: hidden; }
+  .bg { position: absolute; left: 0; }
+  .nobg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #666; }
+  .area { position: absolute; box-sizing: border-box; border: 1px dashed #13c2c2; background: #13c2c240; }
+  .area.on { border: 1px solid #13c2c2; background: #ff700740; }
+  .fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 3px; font-size: 10px; color: #fff; background: rgba(0,0,0,.4); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .h { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 1px solid #13c2c2; }
+  .h.tl { left: -7px; top: -7px; }
+  .h.tr { right: -7px; top: -7px; }
+  .h.bl { left: -7px; bottom: -7px; }
+  .h.br { right: -7px; bottom: -7px; }
+  .del { position: absolute; left: -10px; top: -25px; width: 18px; height: 18px; line-height: 16px; text-align: center; border-radius: 50%; background: #ff4d4f; color: #fff; font-size: 14px; }
+  .tools, .ops { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 43px; padding-bottom: var(--safe-bottom, 34px); background: #000; border-top: 0.5px solid #222; }
+  .tool, .op { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; }
+  .tool { flex-direction: column; font-size: 10px; line-height: 1.2; }
+  .tool-i { width: 21px; height: 21px; margin-bottom: 2px; }
+  .op { font-size: 11px; }
+  .op.red { color: #ff7875; }
+  .pf { padding: 0 16px; color: #333; min-height: calc(30 * var(--vh, 8.12px)); }
+  .f { display: flex; align-items: center; min-height: 50px; border-bottom: 0.5px solid #f2f2f2; font-size: 14px; }
+  .lb { width: 80px; flex-shrink: 0; }
+  .ip { flex: 1; min-width: 0; text-align: right; font-size: 14px; }
+  .chev { width: 7px; height: 7px; border-top: 1px solid #bbb; border-right: 1px solid #bbb; transform: rotate(45deg); margin-left: 6px; }
+  .tn { display: flex; align-items: center; height: 50px; font-size: 14px; }
+  .tl-l { width: 40px; }
+  .tn-i { width: 55px; height: 28px; padding: 0 6px; border: 0.5px solid #ddd; border-radius: 4px; font-size: 13px; }
+  .tn-s { flex: 1; margin: 0 0 0 12px; }
+  .ok { margin: 12px 16px calc(12px + var(--safe-bottom, 34px)); height: 42px; line-height: 42px; text-align: center; border-radius: 6px; background: #13c2c2; color: #fff; font-size: 15px; }
+  .hv-op { opacity: .6; }
+}

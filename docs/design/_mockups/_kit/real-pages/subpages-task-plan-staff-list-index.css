@@ -1,0 +1,17 @@
+/* subpages/task/plan-staff-list/index.wxss → .pg-subpages-task-plan-staff-list-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-task-plan-staff-list-index.css">，手机 .body 加 class="rpage pg-subpages-task-plan-staff-list-index" */
+/* subpages/task/plan-staff-list/index */
+@scope (.pg-subpages-task-plan-staff-list-index, .pg-subpages-task-plan-staff-list-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 0; font-size: 13px; }
+  .more { padding: 0 4px; font-size: 18px; font-weight: 600; color: var(--color-text-2); }
+  .list { margin: 10px 12px; background: #fff; border-radius: var(--radius); }
+  .row { display: flex; align-items: center; padding: 12px; border-bottom: 0.5px solid var(--color-border-light); font-size: 14px; }
+  .ck { width: 18px; height: 18px; margin-right: 10px; border-radius: 50%; border: 1px solid #ccc; }
+  .ck.on { background: var(--color-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 3px #fff; }
+  .av { width: 36px; height: 36px; border-radius: 50%; margin-right: 10px; }
+  .ph { height: calc(70px + var(--safe-bottom, 34px)); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 10px; padding: 12px 12px calc(12px + var(--safe-bottom, 34px)); background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.08); }
+  .fb { flex: 1; height: 42px; line-height: 42px; text-align: center; border-radius: var(--radius); font-size: 15px; color: #fff; background: var(--color-primary); }
+  .fb.plain { background: #fafafa; color: var(--color-primary); }
+  .fb.grey { background: #999; }
+  .hover { background: #f7f7f7; }
+}

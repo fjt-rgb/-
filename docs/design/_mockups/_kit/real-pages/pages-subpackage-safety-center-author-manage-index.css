@@ -1,0 +1,12 @@
+/* pages/subpackage/safety-center/author-manage/index.wxss → .pg-pages-subpackage-safety-center-author-manage-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-safety-center-author-manage-index.css">，手机 .body 加 class="rpage pg-pages-subpackage-safety-center-author-manage-index" */
+/* pages/subpackage/safety-center/author-manage/index */
+@scope (.pg-pages-subpackage-safety-center-author-manage-index, .pg-pages-subpackage-safety-center-author-manage-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .label { padding: 12px; font-size: 14px; color: #333; }
+  .box { padding-left: 12px; background: #fff; }
+  .row { display: flex; align-items: center; min-height: 48px; padding-right: 12px; border-bottom: 0.5px solid rgba(0, 0, 0, 0.07); font-size: 15px; color: #333; }
+  .row:last-child { border-bottom: none; }
+  .on { font-size: 14px; color: #ccc; }
+  .sw-off { position: relative; flex: none; width: 41px; height: 24px; border-radius: 12px; background: #e5e5e5; border: 0.5px solid #d9d9d9; box-sizing: border-box; }
+  .sw-knob { position: absolute; left: 1px; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+  .note { padding: 12px 12px 30px; font-size: 12px; color: #999; }
+}

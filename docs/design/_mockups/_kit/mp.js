@@ -7,6 +7,11 @@
  *   <i data-i="shop"></i>                                   图标
  *   <div class="chart" data-line="1,3,2;2,4,3" data-x="12/1,12/2,12/3"></div>   折线图
  *   data-go="另一屏组 id"                                    交互浏览时点击跳转
+ * 高保真（见 _mockups/FIDELITY.md）：
+ *   <div class="phone" data-nav="custom" data-sb="light|dark">   自定义导航页（info-shell / nav-header 自己画头），状态栏 + 胶囊浮在上面
+ *   <div class="phone" data-title="门店列表" data-home>           原生导航，左侧「回首页」圆钮（直接打开的页）；data-back 为返回箭头
+ *   <div class="r-line-chart" data-x="…" data-series='[…]' data-height="400">   components/line-chart 原样绘制
+ *   机身变量：--status-h 50px · --nav-h 44px · --cnav-h 40px（自定义头的导航行高）· --head-h 90px（info-shell 头高）· --safe-bottom 34px · --vh
  */
 (function () {
   const ICONS = {
@@ -58,24 +63,83 @@
   const svg = (k, sw = 1.7, attrs = '') => `<svg class="ic" ${attrs} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ICONS.more}</svg>`;
   const TABS = { home: '首页', connect: '互联', customer: '客户', data: '数据', manage: '管理' };
 
+  const CAPSULE = '<b class="cd"></b><b class="cs"></b><b class="cr"></b>';
+  const SB = (light) => `<div class="sb${light ? ' light' : ''}"><span class="tm">9:41</span><i class="island"></i><span class="sig"><i class="w"></i><i class="b"></i></span></div>`;
+  // 底栏 Tab：与 components/tab-bar + utils/tabs.js 一致（图标为 CDN 原图的本地副本，字节相同）
+  const TAB_IMG = { home: 'tab-home', connect: 'tab-space', customer: 'tab-customer', data: 'tab-data', manage: 'tab-manager' };
+
   function chrome(ph) {
     const head = ph.dataset.head || 'white';
-    const top = document.createElement('div');
-    top.className = `head-${head}`;
-    top.innerHTML = `<div class="sb"><span>9:41</span><span class="sig"><i class="w"></i><i class="b"></i></span></div>`
-      + `<div class="nav">${ph.hasAttribute('data-back') ? '<span class="back"></span>' : ''}<span>${ph.dataset.title || ''}</span><span class="capsule"><i></i><u></u></span></div>`;
-    if (head === 'none') top.innerHTML = top.innerHTML.replace('<div class="nav">', '<div class="nav" style="display:none">');
-    ph.prepend(top);
+    const custom = ph.dataset.nav === 'custom';
+    if (custom) {
+      // navigationStyle: custom —— 页面自己画头（info-shell / nav-header），这里只浮一层状态栏 + 胶囊
+      const over = document.createElement('div');
+      over.className = 'chrome-over';
+      const light = ph.dataset.sb ? ph.dataset.sb === 'light' : true;
+      over.innerHTML = SB(light) + `<span class="capsule${ph.dataset.capsule === 'dark' ? ' dark' : ''}">${CAPSULE}</span>`;
+      ph.prepend(over);
+    } else {
+      const top = document.createElement('div');
+      top.className = `head-${head}`;
+      const light = ph.dataset.sb ? ph.dataset.sb === 'light' : ['brand', 'orange', 'teal'].includes(head);
+      const lead = ph.hasAttribute('data-home') ? '<span class="home"></span>' : ph.hasAttribute('data-back') ? '<span class="back"></span>' : '';
+      top.innerHTML = SB(light) + `<div class="nav"${head === 'none' ? ' style="display:none"' : ''}>${lead}<span>${ph.dataset.title || ''}</span><span class="capsule${ph.dataset.capsule === 'dark' ? ' dark' : ''}">${CAPSULE}</span></div>`;
+      ph.prepend(top);
+    }
     if (ph.dataset.tab) {
       const list = (ph.dataset.tabs || 'home,connect,customer,data,manage').split(',');
       const bar = document.createElement('div');
       bar.className = 'tabbar';
-      const IMG = { home: 'tab-home', connect: 'tab-space', customer: 'tab-customer', data: 'tab-data', manage: 'tab-manager' };
       const base = (document.currentScript && document.currentScript.src || [...document.scripts].map((x) => x.src).find((x) => /_kit\/mp\.js/.test(x)) || '').replace(/mp\.js.*$/, 'img/');
-      bar.innerHTML = list.map((k) => { const on = k === ph.dataset.tab; return `<a class="${on ? 'on' : ''}"><img src="${base}${IMG[k]}${on ? '-on' : ''}.png" alt=""><span>${TABS[k]}</span></a>`; }).join('');
+      bar.innerHTML = list.map((k) => { const on = k === ph.dataset.tab; return `<a class="${on ? 'on' : ''}"><img src="${base}${TAB_IMG[k]}${on ? '-on' : ''}.png" alt=""><span>${TABS[k]}</span></a>`; }).join('');
       ph.append(bar);
     }
     const ind = document.createElement('div'); ind.className = 'home-ind'; ph.append(ind);
+  }
+
+  // components/line-chart 的 paint() 原样移植：<div class="r-line-chart" data-x="12/03,12/04" data-series='[{"name":"新增门店","data":[1,2]}]' data-height="400" data-legend="false"></div>
+  const PALETTE = ['121,176,144', '106,188,246', '243,158,77', '130,134,233', '206,79,72'];
+  const rgbOf = (s, i) => (typeof s.color === 'string' ? s.color : PALETTE[(s.color != null ? s.color : i) % PALETTE.length]);
+  function niceMax(v) { if (v <= 4) return 4; const p = 10 ** Math.floor(Math.log10(v)); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+  function realLineChart(el) {
+    const x = (el.dataset.x || '').split(',').filter(Boolean);
+    const series = JSON.parse(el.dataset.series || '[]');
+    const pw0 = (el.closest('.phone') || {}).offsetWidth || 375;
+    const H = Math.floor((Number(el.dataset.height) || 400) * pw0 / 750 + 0.0001); // height 是 rpx，与 transformRPX 同样取整
+    const legend = el.dataset.legend !== 'false';
+    const isEmpty = !x.length || !series.some((s) => (s.data || []).some((v) => v != null && v !== ''));
+    el.innerHTML = '<div class="chart"></div>';
+    const box = el.firstChild;
+    if (isEmpty) { box.innerHTML = `<div class="img empty" style="height:${H}px">${el.dataset.empty || '暂无数据'}</div>`; return; }
+    const W = box.getBoundingClientRect().width || 327;
+    const dpr = 3; const cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    const L = 36; const R = 12; const T = 12; const B = 24;
+    const all = series.flatMap((s) => s.data || []).map(Number).filter((n) => !Number.isNaN(n));
+    const max = niceMax(Math.max(0, ...all) * 1.1);
+    const pw = W - L - R; const ph = H - T - B;
+    ctx.font = '10px sans-serif'; ctx.fillStyle = '#999'; ctx.strokeStyle = '#eee'; ctx.lineWidth = 1; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i += 1) { const y = T + ph - (ph * i) / 4; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke(); ctx.fillText(String(Math.round((max * i) / 4)), L - 6, y); }
+    const n = Math.max(x.length, ...series.map((s) => (s.data || []).length), 1);
+    const hasBar = series.some((s) => s.type === 'bar');
+    const step = hasBar ? pw / n : (n > 1 ? pw / (n - 1) : 0);
+    const px = (i) => (hasBar ? L + step * (i + 0.5) : L + step * i);
+    const py = (v) => T + ph - (ph * (Number(v) || 0)) / max;
+    ctx.textBaseline = 'top';
+    const every = Math.ceil(n / 6);
+    x.forEach((raw, i) => { if (i % every !== 0 && i !== n - 1) return; ctx.textAlign = i === 0 && !hasBar ? 'left' : i === n - 1 && !hasBar ? 'right' : 'center'; ctx.fillText(String(raw), px(i), T + ph + 6); });
+    series.forEach((s, si) => {
+      const rgb = rgbOf(s, si); const data = (s.data || []).map(Number);
+      if (s.type === 'bar') { const bw = Math.min(16, (step * 0.6) / series.length); ctx.fillStyle = `rgb(${rgb})`; data.forEach((v, i) => { const h = T + ph - py(v); ctx.fillRect(px(i) - (bw * series.length) / 2 + bw * si, py(v), bw - 1, h); }); return; }
+      if (!data.length) return;
+      const pts = data.map((v, i) => [px(i), py(v)]);
+      const path = () => { ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i += 1) { const [x0, y0] = pts[i - 1]; const [x1, y1] = pts[i]; const cx = (x0 + x1) / 2; ctx.bezierCurveTo(cx, y0, cx, y1, x1, y1); } };
+      const g = ctx.createLinearGradient(0, T, 0, T + ph); g.addColorStop(0, `rgba(${rgb},0.15)`); g.addColorStop(1, `rgba(${rgb},0.05)`);
+      ctx.beginPath(); path(); ctx.lineTo(pts[pts.length - 1][0], T + ph); ctx.lineTo(pts[0][0], T + ph); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath(); path(); ctx.strokeStyle = `rgb(${rgb})`; ctx.lineWidth = 2; ctx.stroke();
+    });
+    box.innerHTML = `<img class="img" mode="scaleToFill" style="height:${H}px" src="${cv.toDataURL('image/png')}">`
+      + (legend && series.length ? `<div class="legend">${series.map((s, i) => `<div class="lg"><div class="dot" style="background:rgb(${rgbOf(s, i)})"></div><span>${s.name}</span></div>`).join('')}</div>` : '');
   }
 
   function chart(el) {
@@ -110,6 +174,9 @@
 
   function init() {
     document.querySelectorAll('.phone').forEach(chrome);
+    // 手写的胶囊（<span class="capsule"><i></i><u></u></span>）统一换成真实画法
+    document.querySelectorAll('.capsule').forEach((c) => { if (!c.querySelector('b.cd')) c.insertAdjacentHTML('beforeend', CAPSULE); });
+    document.querySelectorAll('.r-line-chart[data-series]').forEach(realLineChart);
     document.querySelectorAll('i[data-i]').forEach((i) => { i.outerHTML = svg(i.dataset.i, i.dataset.w || 1.7, i.getAttribute('style') ? `style="${i.getAttribute('style')}"` : ''); });
     document.querySelectorAll('.chart[data-line]').forEach(chart);
     document.querySelectorAll('.screen[data-cap]').forEach((s) => {

@@ -1,0 +1,25 @@
+/* subpages/stream/stream-list/index.wxss → .pg-subpages-stream-stream-list-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-stream-stream-list-index.css">，手机 .body 加 class="rpage pg-subpages-stream-stream-list-index" */
+/* subpages/stream/stream-list/index */
+@scope (.pg-subpages-stream-stream-list-index, .pg-subpages-stream-stream-list-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .page { padding: 10px 12px 0; }
+  .hover { opacity: .7; }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .head-card { padding: 12px; background: #fff; border-radius: 6px; }
+  .search { margin: -12px -12px 0; border-radius: 6px 6px 0 0; overflow: hidden; }
+  .sort { display: flex; align-items: center; justify-content: center; width: 36px; height: 32px; margin-right: -6px; }
+  .sort-ic div { width: 15px; height: 1px; margin: 3px 0; background: #999; border-radius: 1px; }
+  .sort-ic div:nth-child(2) { width: 11px; }
+  .sort-ic div:nth-child(3) { width: 7px; }
+  .pickers { position: relative; display: flex; padding: 12px 0; border-bottom: 0.5px solid rgba(0, 0, 0, .07); }
+  .pickers::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.5px; height: 16px; margin-top: -8px; background: #e3e3e3; }
+  .pk { flex: 1; min-width: 0; }
+  .pk-in { display: flex; align-items: center; justify-content: center; padding: 0 6px; min-height: 24px; font-size: 14px; color: #999; }
+  .down { flex: none; width: 6px; height: 6px; margin: -3px 0 0 7px; border-right: 1px solid #999; border-bottom: 1px solid #999; transform: rotate(45deg); }
+  .count { padding: 12px 0 0; font-size: 17px; color: #333; }
+  .batch-head { display: flex; align-items: center; justify-content: space-between; margin: 10px 12px 0; font-size: 13px; color: #333; }
+  .b-link { padding: 4px 0; color: var(--color-primary); }
+  .t { flex: 1; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; color: #333; }
+  .t-hover { background: #f7f7f7; }
+  .t-icon { width: 26px; height: 26px; margin-bottom: 4px; }
+  .list { padding: 0 12px; }
+}

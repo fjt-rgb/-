@@ -1,0 +1,42 @@
+/* subpages/connect/connect-edit/index.wxss → .pg-subpages-connect-connect-edit-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-edit-index.css">，手机 .body 加 class="rpage pg-subpages-connect-connect-edit-index" */
+/* subpages/connect/connect-edit/index */
+@scope (.pg-subpages-connect-connect-edit-index, .pg-subpages-connect-connect-edit-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .page { padding: 0 12px 24px; }
+  .card { margin-top: 10px; padding: 0 12px; background: #fff; border-radius: 6px; box-shadow: 0 0 1px 1px #ededed; }
+  .row { display: flex; align-items: center; min-height: 48px; border-bottom: 0.5px solid rgba(0, 0, 0, .07); font-size: 14px; color: #333; }
+  .row-hover { background: #f7f8f9; }
+  .row.col { flex-direction: column; align-items: flex-start; padding: 12px 0; border-bottom: none; }
+  .row.col .label { margin-bottom: 8px; }
+  .label { width: 90px; flex-shrink: 0; }
+  .req { margin-left: 2px; color: #ff3c32; }
+  .val { flex: 1; min-width: 0; text-align: right; font-size: 14px; }
+  .ph { color: #c0c7d1; }
+  .chev { width: 7px; height: 7px; flex-shrink: 0; margin-left: 6px; border-top: 1px solid #ccc; border-right: 1px solid #ccc; transform: rotate(45deg); }
+  .tags-inline { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  .mini-tag { margin: 3px 0 3px 5px; padding: 0 7px; line-height: 18px; font-size: 11px; border-radius: 3px; border: 0.5px solid var(--color-primary); color: var(--color-primary); }
+  .role-row { display: flex; align-items: center; min-height: 48px; border-bottom: 0.5px solid rgba(0, 0, 0, .07); font-size: 14px; color: #333; }
+  .role-row:last-child { border-bottom: none; }
+  .role-title { width: 90px; flex-shrink: 0; }
+  .role-list { flex: 1; min-width: 0; color: #666; }
+  .role-list.ph { color: #c0c7d1; }
+  .role-edit { display: flex; align-items: center; flex-shrink: 0; margin-left: 8px; padding: 0 7px; height: 24px; border-radius: 4px; background: var(--color-primary); color: #fff; font-size: 13px; }
+  .role-edit-hover { opacity: .8; }
+  .role-ic { width: 14px; height: 14px; margin-right: 2px; }
+  .b { height: 42px; line-height: 42px; padding: 0 20px; border-radius: 6px; text-align: center; font-size: 15px; }
+  .b.ok { background: var(--color-primary); color: #fff; }
+  .b.full { width: 100%; box-sizing: border-box; }
+  .b.small { height: 32px; line-height: 32px; padding: 0 14px; font-size: 14px; }
+  .b-hover { opacity: .8; }
+  .tag-wrap { display: flex; flex-wrap: wrap; padding: 12px; }
+  .opt-tag { margin: 0 8px 8px 0; padding: 4px 12px; border: 0.5px solid #e3e3e3; border-radius: 3px; font-size: 13px; color: #666; }
+  .opt-tag.on { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-bg); }
+  .opt-tag.round { border-radius: 20px; }
+  .opt-hover { opacity: .8; }
+  .x { margin-left: 6px; padding: 0 2px; font-size: 15px; }
+  .role-input { display: flex; align-items: center; padding: 0 12px 12px; }
+  .role-ipt { flex: 1; height: 36px; margin-right: 8px; padding: 0 8px; background: #f7f7f7; border-radius: 4px; font-size: 14px; }
+  .pop-foot { padding: 10px 12px; }
+  .sk { height: 280px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+  .sk.short { height: 100px; }
+}
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

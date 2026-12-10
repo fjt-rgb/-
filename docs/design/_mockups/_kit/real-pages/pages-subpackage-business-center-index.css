@@ -1,0 +1,41 @@
+/* pages/subpackage/business-center/index.wxss → .pg-pages-subpackage-business-center-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/pages-subpackage-business-center-index.css">，手机 .body 加 class="rpage pg-pages-subpackage-business-center-index" */
+/* pages/subpackage/business-center/index */
+@scope (.pg-pages-subpackage-business-center-index, .pg-pages-subpackage-business-center-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .card { margin-top: 10px; background: #fff; border-radius: 4px; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
+  .card-title { display: flex; align-items: center; justify-content: space-between; padding: 12px; font-size: 15px; font-weight: bold; color: #333; }
+  .hover { background: #f7f7f7; }
+  .chev { width: 7px; height: 7px; border-top: 1px solid #999; border-right: 1px solid #999; transform: rotate(45deg); margin: 0 3px 0 5px; flex: none; }
+  .chev.s { width: 5px; height: 5px; margin-left: 3px; }
+  .chev.red { border-color: #cc4a49; }
+  .grid4 { display: flex; }
+  .g { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 0 17px; }
+  .g-n { font-size: 27px; font-weight: bold; color: #333; line-height: 1.3; }
+  .g-l { display: flex; align-items: center; margin-top: 3px; font-size: 12px; color: #333; }
+  .due { display: flex; align-items: center; padding: 20px 12px 12px; font-size: 12px; }
+  .due-link { color: #cc4a49; }
+  .gold { margin-top: 10px; padding: 7px; border-radius: 9px; background: linear-gradient(to bottom right, #fcebae, #ffeca9, #fdebb2, #faebba, #f9e7a9); box-shadow: 0 0 1px 1px #ededed; }
+  .g-top { display: flex; align-items: center; }
+  .badge { width: 37px; height: 37px; margin: 0 5px; }
+  .g-title { flex: 1; margin: 9px 0; font-size: 16px; color: #2c2e18; font-weight: bold; }
+  .g-date { margin-right: 16px; font-size: 12px; color: #705c27; }
+  .g-bottom { display: flex; align-items: center; margin-top: 5px; padding: 10px; background: #fff; border-radius: 7px; }
+  .g-note { flex: 1; min-width: 0; }
+  .g-name { color: #292929; font-weight: bold; }
+  .g-id { color: #949494; font-size: 13px; margin-top: 2px; }
+  .gold-hover { opacity: 0.9; }
+  .renew-hover { opacity: 0.8; }
+  .chart-empty { display: flex; align-items: center; justify-content: center; height: 180px; font-size: 13px; color: #999; }
+  .renew { flex: none; width: 75px; height: 30px; line-height: 30px; text-align: center; margin-left: 10px; border-radius: 7px; background: linear-gradient(to bottom right, #f7d480, #f8d381, #f8d480); color: #896125; font-size: 14px; }
+  .pad { padding: 0 12px 12px; }
+  .statis { display: flex; padding: 12px 0; margin-bottom: 12px; border-radius: 4px; background: #f7f7f7; text-align: center; }
+  .s-item { flex: 1; min-width: 0; padding: 0 6px; border-right: 0.5px solid #e0e0e0; }
+  .s-item:last-child { border-right: none; }
+  .s-n { font-size: 16px; font-weight: 500; color: #333; line-height: 1.4; }
+  .s-l { font-size: 14px; color: var(--color-text-3); }
+  .manage { padding: 0 12px 12px; }
+  .sk-card { padding: 12px; }
+  .sk { height: 16px; margin: 8px 0; border-radius: 3px; background: rgba(0,0,0,.06); }
+  .w40 { width: 40%; }
+  .w60 { width: 60%; }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}

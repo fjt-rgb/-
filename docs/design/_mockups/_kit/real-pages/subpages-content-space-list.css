@@ -1,0 +1,36 @@
+/* subpages/content/space-list.wxss → .pg-subpages-content-space-list（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-content-space-list.css">，手机 .body 加 class="rpage pg-subpages-content-space-list" */
+/* subpages/content/space-list */
+@scope (.pg-subpages-content-space-list, .pg-subpages-content-space-list .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .page { padding: 10px 12px 0; }
+  .filter { background: #fff; border-radius: 6px; padding-bottom: 4px; margin-bottom: 10px; }
+  .pickers { display: flex; padding: 0 12px; }
+  .pk { flex: 1; min-width: 0; }
+  .pv { display: flex; align-items: center; justify-content: center; height: 32px; font-size: 13px; color: #333; }
+  .dn { width: 6px; height: 6px; border-right: 1px solid #999; border-bottom: 1px solid #999; transform: rotate(45deg); margin: -3px 0 0 5px; flex: none; }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 130px; }
+  .ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .total { padding: 6px 12px; font-size: 12px; color: #999; }
+  .space { position: relative; background: #fff; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+  .space.hover { opacity: .92; }
+  .ck { position: absolute; left: 10px; top: 10px; z-index: 2; width: 20px; height: 20px; border-radius: 50%; border: 1px solid #fff; background: rgba(0,0,0,.2); box-sizing: border-box; }
+  .ck.on { background: #13c2c2; border-color: #13c2c2; box-shadow: inset 0 0 0 3px #fff; }
+  .cover { width: 100%; height: 140px; display: block; background: #f2f2f2; }
+  .body { padding: 10px 12px; }
+  .title { display: flex; align-items: center; }
+  .tt { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .type { flex: none; margin-left: 6px; padding: 0 5px; font-size: 10px; line-height: 17px; color: #ff7007; border: 0.5px solid #ff7007; border-radius: 3px; }
+  .des { margin-top: 4px; font-size: 12px; color: #999; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; }
+  .left { flex: 1; min-width: 0; }
+  .time { font-size: 12px; color: #999; }
+  .grp { margin-left: 8px; }
+  .tags { display: flex; flex-wrap: wrap; margin-top: 4px; }
+  .tag { margin: 0 5px 3px 0; padding: 0 5px; font-size: 10px; line-height: 17px; color: #13c2c2; background: #e7f9f9; border-radius: 3px; }
+  .views { text-align: center; flex: none; margin-left: 10px; }
+  .vn { font-size: 11px; color: #999; }
+  .vv { font-size: 15px; font-weight: 600; color: #333; }
+  .footer { display: flex; align-items: center; justify-content: flex-end; margin-top: 8px; padding-top: 8px; border-top: 0.5px solid #f5f6f7; }
+  .more { margin-right: auto; padding: 0 6px; font-size: 18px; font-weight: 700; color: #666; line-height: 20px; }
+  .op-hover { opacity: .6; }
+  .op-btn { padding: 0 14px; background: #fff; height: 26px; line-height: 26px; font-size: 12px; color: #13c2c2; border: 0.5px solid #13c2c2; border-radius: 13px; }
+}

@@ -1,0 +1,21 @@
+/* subpages/content/product-picker.wxss → .pg-subpages-content-product-picker（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-content-product-picker.css">，手机 .body 加 class="rpage pg-subpages-content-product-picker" */
+/* subpages/content/product-picker */
+@scope (.pg-subpages-content-product-picker, .pg-subpages-content-product-picker .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  :scope:not(.slot) { background: #f5f6f7; }
+  .list { padding: 0 12px 10px; }
+  .item { display: flex; margin-top: 10px; padding: 10px; background: #fff; border-radius: 6px; }
+  .img { width: 100px; height: 100px; border-radius: 4px; flex: none; background: #f2f2f2; }
+  .info { flex: 1; min-width: 0; margin-left: 10px; display: flex; flex-direction: column; }
+  .tt { font-size: 14px; color: #333; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .sub { margin-top: 4px; font-size: 11px; color: #999; }
+  .shop { margin-left: 8px; }
+  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
+  .money { min-width: 0; }
+  .earn { font-size: 12px; color: #ff4d4f; }
+  .ev { font-size: 16px; font-weight: 600; margin-left: 2px; }
+  .price { font-size: 11px; color: #999; margin-top: 2px; }
+  .rate { margin-left: 6px; color: #ff7007; }
+  .btn { flex: none; padding: 0 12px; height: 26px; line-height: 26px; font-size: 12px; color: #fff; background: #13c2c2; border-radius: 13px; }
+  .btn.on { color: #13c2c2; background: #e7f9f9; }
+  .btn.dis { opacity: .6; }
+}

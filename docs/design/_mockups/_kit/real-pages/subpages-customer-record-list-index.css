@@ -1,0 +1,32 @@
+/* subpages/customer/record-list/index.wxss → .pg-subpages-customer-record-list-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-customer-record-list-index.css">，手机 .body 加 class="rpage pg-subpages-customer-record-list-index" */
+/* subpages/customer/record-list/index */
+@scope (.pg-subpages-customer-record-list-index, .pg-subpages-customer-record-list-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .sk { height: 80px; margin: 10px 12px; background: #fff; border-radius: 6px; }
+  .tl { padding: 12px 12px 0 24px; }
+  .tl-item { position: relative; padding: 0 0 16px 12px; border-left: 1px solid #d9f3f3; }
+  .dot { position: absolute; left: -5px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #13c2c2; }
+  .tl-head { display: flex; align-items: center; font-size: 12px; color: #999; }
+  .chip { margin-left: 6px; padding: 0 6px; font-size: 11px; line-height: 18px; color: #fff; background: #13c2c2; border-radius: 3px; }
+  .tl-card { margin-top: 6px; padding: 10px; background: #fff; border-radius: 6px; font-size: 14px; }
+  .who { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 3px; }
+  .txt { margin-top: 4px; word-break: break-all; }
+  .imgs { display: flex; flex-wrap: wrap; margin-top: 6px; }
+  .img { width: 80px; height: 80px; margin: 0 6px 6px 0; border-radius: 4px; background: #f0f0f0; }
+  .box { margin: 10px 12px 0; padding: 0 12px; background: #fff; border-radius: 6px; }
+  .box.row { display: flex; align-items: center; padding: 12px; }
+  .box-head { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin: 0 -12px; padding: 0 12px; font-size: 15px; color: #333; border-radius: 6px; }
+  .hover { background: #f7f7f7; }
+  .hd-l { flex: 1; min-width: 0; }
+  .hd-r { display: flex; align-items: center; flex: none; margin-left: 8px; font-size: 12px; color: #999; }
+  .arr { width: 6px; height: 6px; margin: -3px 0 0 6px; border-right: 1px solid #c7c7cc; border-bottom: 1px solid #c7c7cc; transform: rotate(45deg); }
+  .arr.up { margin-top: 3px; transform: rotate(-135deg); }
+  .min0 { min-width: 0; }
+  .r-nm { font-size: 15px; color: #333; }
+  .r-sub { margin-top: 3px; font-size: 12px; color: #999; }
+  .box-body { padding: 4px 0 10px; border-top: 0.5px solid rgba(0,0,0,.07); }
+  .line { padding: 4px 0; font-size: 13px; color: #666; }
+  .kv { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; }
+  .kv span:last-child { max-width: 65%; text-align: right; word-break: break-all; }
+  .fee { margin-left: 8px; font-size: 15px; color: #ff7007; font-weight: 600; flex: none; }
+  .act-img { width: 56px; height: 56px; border-radius: 4px; margin-right: 10px; background: #f0f0f0; flex: none; }
+}

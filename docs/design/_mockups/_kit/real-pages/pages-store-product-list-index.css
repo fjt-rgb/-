@@ -1,0 +1,38 @@
+/* pages/store-product/list/index.wxss → .pg-pages-store-product-list-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/pages-store-product-list-index.css">，手机 .body 加 class="rpage pg-pages-store-product-list-index" */
+/* pages/store-product/list/index */
+@scope (.pg-pages-store-product-list-index, .pg-pages-store-product-list-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .hover { background: #f7f8f9; }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .flex-1 { flex: 1; min-width: 0; }
+  .chev { width: 7px; height: 7px; border-top: 1px solid #bbb; border-right: 1px solid #bbb; transform: rotate(45deg); margin-left: 4px; flex-shrink: 0; }
+  .ph { height: calc(70px + var(--safe-bottom, 34px)); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; padding: 12px 12px calc(12px + var(--safe-bottom, 34px)); background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.08); }
+  .fb { flex: 1; margin-left: 10px; height: 42px; line-height: 42px; text-align: center; border-radius: var(--radius); font-size: 15px; color: #fff; background: var(--color-primary); }
+  .fb:first-child { margin-left: 0; }
+  .fb.plain { background: #fafafa; color: var(--color-primary); }
+  .fb-hover { opacity: .8; }
+  .blank { padding-top: 80px; display: flex; flex-direction: column; align-items: center; color: #999; font-size: 14px; }
+  .blank-img { width: 130px; height: 130px; margin-bottom: 8px; }
+  .seg-ph { height: calc(50px + var(--safe-bottom, 34px)); }
+  .seg-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; padding-bottom: var(--safe-bottom, 34px); background: #fff; }
+  .seg { flex: 1; height: 50px; line-height: 50px; text-align: center; font-size: 15px; color: #fff; background: var(--color-primary); box-sizing: border-box; }
+  .seg.plain { color: var(--color-primary); background: #fff; border-top: 1px solid var(--color-primary); border-left: 1px solid var(--color-primary); }
+  .seg.plain:first-child { border-left: 0; }
+  .seg-hover { opacity: .8; }
+  .hover-op { opacity: .7; }
+  .body { display: flex; height: calc(calc(100 * var(--vh, 8.12px)) - 50px - var(--safe-bottom, 34px)); background: #fff; }
+  .body.with-tabs { height: calc(calc(100 * var(--vh, 8.12px)) - 94px - var(--safe-bottom, 34px)); }
+  .cats { width: 90px; flex: none; height: 100%; background: #f8f8f8; }
+  .cat { min-height: 45px; padding: 10px 8px; font-size: 14px; line-height: 25px; text-align: center; color: #333; border-left: 3px solid transparent; box-sizing: border-box; }
+  .cat.on { background: #fff; color: var(--color-primary); border-left-color: var(--color-primary); }
+  .cat-hover { background: #f0f0f0; }
+  .prods { flex: 1; height: 100%; }
+  .cat-name { padding: 15px 12px 4px; font-size: 13px; color: #999; }
+  .prod { display: flex; padding: 12px; border-bottom: 0.5px solid rgba(0,0,0,.07); }
+  .p-img { width: 73px; height: 73px; margin-right: 10px; border-radius: 4px; flex: none; background: #f2f2f2; }
+  .p-name { font-size: 14px; font-weight: 600; color: #333; }
+  .p-price { margin-top: 3px; font-size: 12px; color: #999; }
+  .ops { display: flex; flex-wrap: wrap; margin-top: 6px; }
+  .op { margin: 0 6px 4px 0; padding: 0 10px; height: 26px; line-height: 26px; border-radius: 3px; font-size: 12px; color: #fff; background: var(--color-primary); }
+  .op-hover { opacity: .8; }
+}

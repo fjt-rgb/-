@@ -1,0 +1,33 @@
+/* subpages/ip/table-sticker-preview/index.wxss → .pg-subpages-ip-table-sticker-preview-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-ip-table-sticker-preview-index.css">，手机 .body 加 class="rpage pg-subpages-ip-table-sticker-preview-index" */
+/* subpages/ip/table-sticker-preview/index */
+@scope (.pg-subpages-ip-table-sticker-preview-index, .pg-subpages-ip-table-sticker-preview-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  :scope:not(.slot) { padding-bottom: calc(70px + var(--safe-bottom, 34px)); }
+  .load { padding: 60px 0; text-align: center; color: #999; font-size: 13px; }
+  .info { display: flex; align-items: center; padding: 16px; background: #fff; }
+  .ic { width: 44px; height: 44px; margin-right: 12px; flex-shrink: 0; }
+  .t { font-size: 17px; font-weight: 700; color: #333; }
+  .d { display: flex; align-items: center; margin-top: 4px; font-size: 12px; color: #999; }
+  .d .on { color: #13c2c2; }
+  .d .off { color: #999; }
+  .sep { margin: 0 6px; color: #ddd; }
+  .dots { padding: 0 4px 0 12px; font-size: 18px; font-weight: 700; color: #666; }
+  .tabs { display: flex; background: #fff; border-top: 0.5px solid #f2f2f2; }
+  .tab { flex: 1; height: 42px; line-height: 42px; text-align: center; font-size: 14px; color: #666; }
+  .tab.on { color: #13c2c2; font-weight: 600; box-shadow: inset 0 -2px 0 #13c2c2; }
+  .box { margin: 12px; padding: 12px; background: #fff; border-radius: 6px; }
+  .box-t { margin-bottom: 10px; font-size: 14px; font-weight: 700; color: #333; }
+  .demo { display: flex; justify-content: space-between; }
+  .col { text-align: center; }
+  .pv { position: relative; overflow: hidden; border-radius: 4px; background: #f5f5f5; }
+  .pv-img { display: block; }
+  .pv-qr { position: absolute; }
+  .cap { margin-top: 6px; font-size: 12px; color: #666; }
+  .r { display: flex; align-items: center; height: 48px; border-bottom: 0.5px solid #f2f2f2; font-size: 14px; color: #333; }
+  .r:last-child { border-bottom: none; }
+  .r-ic { width: 28px; height: 28px; }
+  .r-v { color: #999; }
+  .flex-1 { flex: 1; min-width: 0; }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cap { text-align: center; margin-top: 8px; }
+  .hv-op { opacity: .6; }
+}

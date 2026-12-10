@@ -1,0 +1,13 @@
+/* subpages/connect/connect-plan/index.wxss → .pg-subpages-connect-connect-plan-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-connect-connect-plan-index.css">，手机 .body 加 class="rpage pg-subpages-connect-connect-plan-index" */
+/* subpages/connect/connect-plan/index */
+@scope (.pg-subpages-connect-connect-plan-index, .pg-subpages-connect-connect-plan-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .card { margin: 12px 0; padding: 20px 24px 12px; background: #fff; border-radius: 8px; }
+  .q-main { font-size: 16px; color: #333; }
+  .head { margin-top: 16px; font-size: 13px; color: #999; }
+  .q { padding-top: 12px; font-size: 15px; color: #333; }
+  .ipt { height: 48px; font-size: 15px; color: #333; border-bottom: 0.5px solid rgba(0, 0, 0, .07); }
+  .ph { color: #c0c7d1; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 12px; background: #fff; border-top: 0.5px solid rgba(0, 0, 0, .07); border-bottom: 0.5px solid rgba(0, 0, 0, .07); font-size: 15px; color: #333; }
+  .del { margin: 12px; height: 44px; line-height: 44px; text-align: center; border-radius: 6px; background: #fff; color: #ff3c32; font-size: 15px; }
+  .del-hover { background: #f7f8f9; }
+}

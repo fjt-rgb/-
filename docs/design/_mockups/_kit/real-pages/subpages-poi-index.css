@@ -1,0 +1,40 @@
+/* subpages/poi/index.wxss → .pg-subpages-poi-index（gen-real.mjs 生成，勿手改）。用法：<link rel="stylesheet" href="../_kit/real-pages/subpages-poi-index.css">，手机 .body 加 class="rpage pg-subpages-poi-index" */
+/* subpages/poi/index */
+@scope (.pg-subpages-poi-index, .pg-subpages-poi-index .slot) to (:scope :is(.r-bottom-bar,.r-card,.r-cell,.r-chart-options,.r-empty,.r-filter-grid,.r-form-item,.r-home-activity-card,.r-home-staff-card,.r-image-upload,.r-info-shell,.r-input-modal,.r-line-chart,.r-location-card,.r-location-field,.r-menu-group,.r-nav-header,.r-offline-group,.r-offline-member-picker,.r-offline-pick-list,.r-popup,.r-search-bar,.r-swipe-action,.r-tab-bar,.r-tab-data,.r-brand-card,.r-chart-block,.r-tab-manage,.r-tabs,.r-trends-feed,.r-seller-list-view,.r-coupon-card,.r-code-input,.r-media-editor,.r-media-view,.r-steps,.r-content-attachment-editor,.r-batch-bar,.r-block-editor,.r-block-preview,.r-catalog-grid,.r-icon-popup,.r-material-card,.r-portal-head,.r-portal-tabbar,.r-qrcode-popup,.r-staff-grid,.r-date-range,.r-grid-radio,.r-service-chat,.r-sticker-canvas,.r-welcome-form,.r-welcome-preview,.r-poi-card,.r-shop-card,.r-seller-card,.r-seller-chart,.r-stream-card,.r-task-attachment-editor,.r-attachment-view,.r-deadline-field,.r-plan-card,.r-task-card,.r-task-chart) > *) {
+  .card { margin-top: 10px; background: #fff; border-radius: 4px; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
+  .card-title { padding: 12px; font-size: 15px; font-weight: bold; color: var(--color-text); }
+  .card-extra { font-size: 13px; font-weight: normal; color: var(--color-text-3); }
+  .hover { background: #f7f7f7; }
+  .chev { width: 8px; height: 8px; border-top: 1px solid #c7c7cc; border-right: 1px solid #c7c7cc; transform: rotate(45deg); flex: none; margin-left: 6px; }
+  .statis-list { display: flex; align-items: center; margin: 0 12px 12px; padding: 12px 0; background: #f7f7f7; border-radius: 4px; }
+  .statis-cell { flex: 1; text-align: center; border-right: 0.5px solid #e0e0e0; }
+  .statis-cell:last-child { border-right: 0; }
+  .statis-data { font-size: 16px; font-weight: 500; color: #333; }
+  .statis-name { font-size: 14px; color: #999; margin-top: 2px; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { padding: 2px 8px; border-radius: 3px; font-size: 11px; color: var(--color-primary); background: var(--color-primary-bg); }
+  .badge { flex: none; padding: 1px 6px; border-radius: 3px; font-size: 11px; color: #fff; background: var(--color-sub); margin-left: 6px; }
+  .sk { background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 3px; }
+  .denied { padding-top: 100px; }
+  .side-num { margin: 0 3px; }
+  .sk-num { width: 80px; height: 35px; margin-bottom: 4px; }
+  .t-hover { opacity: .6; }
+  .seg { display: flex; margin: 0 12px 15px; padding: 3px; background: #efefef; border-radius: 6px; }
+  .seg-item { flex: 1; text-align: center; padding: 6px 0; font-size: 13px; color: #333; border-radius: 4px; }
+  .seg-item.on { background: #fff; font-weight: bold; }
+  .type-row { display: flex; align-items: center; min-height: 48px; padding: 0 12px; font-size: 14px; color: #333; border-top: 0.5px solid rgba(0,0,0,.07); }
+  .type-icon { width: 20px; height: 20px; margin-right: 12px; flex: none; }
+  .type-none { padding: 12px; text-align: center; font-size: 13px; color: #999; }
+  .more { text-align: center; line-height: 44px; font-size: 13px; color: var(--color-primary); border-top: 0.5px solid rgba(0,0,0,.07); }
+  .ops { display: flex; flex-wrap: wrap; border-top: 0.5px solid #f2f2f2; }
+  .op { box-sizing: border-box; width: 50%; display: flex; align-items: center; min-height: 50px; padding: 0 12px; font-size: 14px; color: #333; border-bottom: 0.5px solid #f2f2f2; }
+  .op:nth-child(odd) { border-right: 0.5px solid #f2f2f2; }
+  .op-icon { width: 18px; height: 18px; margin: 0 12px 0 6px; flex: none; }
+  .manage { padding: 12px; }
+  .manage-item { display: flex; align-items: flex-start; padding: 12px; margin-bottom: 12px; background: #fff; border-radius: 6px; }
+  .manage-icon { width: 20px; height: 20px; margin: 2px 12px 0 0; flex: none; }
+  .manage-title { font-size: 15px; color: #333; }
+  .manage-desc { font-size: 12px; color: #999; margin-top: 3px; line-height: 1.5; }
+  .manage-item .chev { margin-top: 7px; }
+}
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
