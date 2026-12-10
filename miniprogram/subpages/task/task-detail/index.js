@@ -351,7 +351,7 @@ Page({
   onMore() {
     const open = this.data.task && this.data.task.open;
     // 原 task-detail-b：开启/关闭、导出、编辑、删除（原 task-detail 无开启/关闭）。导出页提交按 B1 如实提示未开放
-    const acts = [open ? '关闭' : '开启', '导出', '编辑', '删除'];
+    const acts = [open ? '关闭' : '开启', '编辑', '删除']; // 导出按 B1 隐藏（业主 2026-12-10 确认）
     wx.showActionSheet({
       itemList: acts,
       success: async ({ tapIndex }) => {

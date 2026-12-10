@@ -30,10 +30,9 @@
     <text class="time">{{item.createdText}}</text>
     <slot name="action"></slot>
   </view>
-  <!-- 原卡片底部操作行：左「…」更多，右「导出」「编辑」（导出页提交按 B1 如实提示未开放） -->
+  <!-- 原卡片底部操作行：左「…」更多，右「导出」「编辑」；导出按 B1 隐藏（业主 2026-12-10 确认），接口确定后恢复 -->
   <view wx:if="{{mode === 'list' && !checkable}}" class="acts">
     <view class="act-more" hover-class="act-hover" hover-stop-propagation catchtap="onMore">···</view>
-    <view class="act act-gap" hover-class="act-hover" hover-stop-propagation catchtap="onExport">导出</view>
     <view class="act" hover-class="act-hover" hover-stop-propagation catchtap="onEdit">编辑</view>
   </view>
 </view>

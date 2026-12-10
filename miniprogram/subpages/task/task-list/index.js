@@ -98,7 +98,7 @@ Page({
   },
 
   onOpen(e) { go(`/subpages/task/task-detail/index?id=${e.detail.id}`); },
-  /** 原卡片「导出」→ task-export?id（导出接口未定，提交按 B1 提示未开放） */
+  /** 原卡片「导出」→ task-export?id。按 B1 隐藏入口（业主 2026-12-10 确认），保留处理函数待接口确定后恢复 */
   onExport(e) { go(`/subpages/task/task-export/index?id=${e.detail.id}`); },
   onEdit(e) {
     const item = this.data.list.find((i) => i.id === e.detail.id);
