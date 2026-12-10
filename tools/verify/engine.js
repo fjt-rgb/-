@@ -163,7 +163,10 @@ class Ctx {
     try { await fn(); } catch (e) { err = e; }
     await sleep(opt.wait || 2500);
     const p = await this.cur();
-    const ok = !err && re.test(p.path + (opt.withQuery ? `?${new URLSearchParams(p.query)}` : ''));
+    const hit = re.test(p.path + (opt.withQuery ? `?${new URLSearchParams(p.query)}` : ''));
+    // 打开选择页的方法（openPage）要等选择页关闭才返回：调用超时但已落到目标页 = 正常
+    if (err && hit && /timeout/i.test(err.message)) err = null;
+    const ok = !err && hit;
     const exc = this.exc();
     await L.waitIdle(this.mp, { max: 8000 });
     let extra = '';

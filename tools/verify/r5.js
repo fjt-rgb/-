@@ -67,7 +67,7 @@ const matId = (t, key, type, pick) => pickId(t, key, async () => {
 });
 const ATTACH = ['QW_PYQWA', 'QW_SQQFWA', 'QW_SLQFWA', 'XMT_XHSBJ', 'XMT_DZDPPJ', 'XMT_GZHWZ', 'XMT_DSPJB', 'XMT_DRTDWA'];
 const blockMat = (t) => matId(t, 'r5:mat:block', null, (x) => !ATTACH.includes(x.md.scType) && !/^(AI_|WJSC|YXCJ)/.test(x.md.scType || '') && !['VIDEO_WX_TYPE', 'SHOP_WX_TYPE'].includes(x.md.typee) && x.md.blockList && x.md.blockList.length > 5);
-const attachMat = (t) => matId(t, 'r5:mat:attach', null, (x) => ATTACH.includes(x.md.scType) && x.md.attachments);
+const attachMat = (t) => matId(t, 'r5:mat:attach', null, (x) => ATTACH.includes(x.md.scType) && /"(content|imgUrl|url|title)":"[^"]+"/.test(String(x.md.attachments)));
 const videoMat = (t) => matId(t, 'r5:mat:video', ['typee', 'VIDEO_WX_TYPE']);
 const productMat = (t) => matId(t, 'r5:mat:product', ['typee', 'SHOP_WX_TYPE']);
 const spaceId = (t) => pickId(t, 'r5:space', async () => { const r = await rows(t, '/cc/v1/spaces', { pageNum: 1, pageSize: 20 }, ['contents', 'wxEmployees']); const h = r.find((x) => x.md.contents && x.md.contents.length > 4) || r[0]; return h && h.id; });
@@ -216,7 +216,7 @@ async function couponList(t, label) {
   await t.open('/pages/subpackage/coupons/coupon-list/index', { label });
   const d = await t.data();
   t.check('列表有值', d.allowed && d.list.length > 0, `${d.list.length}/${d.total}`);
-  await t.act('搜索', () => t.call('onSearch', t.ev({}, { value: '券' })), { ok: async ({ reqs }) => reqs.some((r) => /name=/.test(`${r.url}${r.data}`)) });
+  await t.act('搜索', () => t.call('onSearch', t.ev({}, { value: '券' })), { ok: async ({ reqs }) => reqs.some((r) => /"name"|name=/.test(`${r.url}${r.data}`)) });
   await t.act('清空搜索', () => t.call('onSearch', t.ev({}, { value: '' })));
   await t.act('类型筛选（折扣券）', () => t.call('onType', t.ev({}, { value: 2 })), { ok: async ({ reqs }) => reqs.some((r) => /DISCOUNT/.test(`${r.url}${r.data}`)) });
   await t.act('类型筛选回全部', () => t.call('onType', t.ev({}, { value: 0 })));
@@ -279,13 +279,13 @@ S.push({ id: 'activitys-list-old', keys: ['subpages/activitys/activitys-list/ind
   const sid = await shopId(t);
   await t.open('/pages/page-tabBar/index?key=manager', { label: '起点', shot: false });
   await t.reqs();
-  await t.mp.evaluate((s) => { wx.navigateTo({ url: `/subpages/activitys/activitys-list/index?type=SIGN_UP&shopId=${s}` }); }, sid);
+  await t.mp.evaluate((s) => { wx.navigateTo({ url: `/subpages/activitys/activitys-list/index?type=SELLER_LUCKY_DRAW&shopId=${s}` }); }, sid);
   await sleep(3500); await t.idle();
   const p = await t.cur();
-  t.check('旧路由带 ?type / ?shopId 重定向到 activitys-list-two 并带参', p.path === 'subpages/activitys/activitys-list-two/index' && p.query.shopId === sid && p.query.type === 'SIGN_UP', `${p.path}?${Object.keys(p.query).join(',')}`);
+  t.check('旧路由带 ?type / ?shopId 重定向到 activitys-list-two 并带参', p.path === 'subpages/activitys/activitys-list-two/index' && p.query.shopId === sid && p.query.type === 'SELLER_LUCKY_DRAW', `${p.path}?${Object.keys(p.query).join(',')}`);
   await t.v3('重定向后列表');
   const reqs = t.lastReqs || [];
-  t.check('请求带 shopId 与 type', reqs.some((r) => /shopId=/.test(`${r.url}${r.data}`) && /SIGN_UP/.test(`${r.url}${r.data}`)), t.brief(reqs).slice(0, 4).join('; '));
+  t.check('请求带 shopId 与 type', reqs.some((r) => /shopId/.test(`${r.url}${r.data}`) && /SELLER_LUCKY_DRAW/.test(`${r.url}${r.data}`)), t.brief(reqs).slice(0, 4).join('; '));
   t.level('V4');
 } });
 
@@ -293,11 +293,11 @@ S.push({ id: 'activitys-list-two', keys: ['subpages/activitys/activitys-list-two
   await t.open('/subpages/activitys/activitys-list-two/index');
   const d = await t.data();
   t.check('列表有值、分组格子', d.allowed && d.list.length > 0 && d.catalogItems.length >= 1, `${d.list.length}/${d.total}；分组 ${d.catalogItems.length}`);
-  await t.act('分组筛选（默认分组）', () => t.call('onCatalog', t.ev({}, { value: d.catalogItems[0].value })), { ok: async ({ reqs }) => reqs.some((r) => /catalogId=/.test(`${r.url}${r.data}`)) });
+  await t.act('分组筛选（默认分组）', () => t.call('onCatalog', t.ev({}, { value: d.catalogItems[0].value })), { ok: async ({ reqs }) => reqs.some((r) => /catalogId/.test(`${r.url}${r.data}`)) });
   await t.act('分组取消', () => t.call('onCatalog', t.ev({}, { value: '' })));
   await t.act('搜索', () => t.call('onSearch', t.ev({}, { value: '接龙' })), { ok: async ({ reqs }) => reqs.some((r) => /nameLike/.test(`${r.url}${r.data}`)) });
   await t.act('清空搜索', () => t.call('onSearch', t.ev({}, { value: '' })));
-  await t.act('类型筛选', () => t.call('onType', t.ev({}, { value: 1 })), { ok: async ({ reqs }) => reqs.some((r) => /type=/.test(`${r.url}${r.data}`)) });
+  await t.act('类型筛选', () => t.call('onType', t.ev({}, { value: 1 })), { ok: async ({ reqs }) => reqs.some((r) => /"type"|type=/.test(`${r.url}${r.data}`)) });
   await t.act('类型回全部', () => t.call('onType', t.ev({}, { value: 0 })));
   await t.nav('标签筛选进标签选择页', () => t.call('onTags'), /tag-picker/);
   await t.bottom();
@@ -647,7 +647,11 @@ S.push({ id: 'channel-node-grandchild', keys: ['subpages/channel/channel-chitwo-
   d = await t.data();
   t.check('三层下钻', d.path.length === 3, `path=${d.path.length}`);
   const txt = await t.text();
-  t.check('三层底栏只剩「更多管理 / 添加内容」', !/添加子频道/.test(txt) && /更多管理/.test(txt) && /添加内容/.test(txt), txt.slice(-60));
+  // 页面文字含隐藏弹层标题「添加子频道」，按底栏取消钮的显示条件（第 3 层起为空）判定
+  const last = d.path[d.path.length - 1] || {};
+  const bar = await t.comp('bottom-bar');
+  const bd = bar ? await bar.data() : {};
+  t.check('三层底栏只剩「更多管理 / 添加内容」', last.level >= 3 && !bd.cancelText && /更多管理/.test(txt) && /添加内容/.test(txt), `level=${last.level} cancelText=${bd.cancelText || '空'}`);
   t.level('V4');
 } });
 

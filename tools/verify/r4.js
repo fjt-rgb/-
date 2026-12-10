@@ -426,7 +426,8 @@ sc('stream-detail', 'subpages/stream/stream-detail/index', '上下游详情', as
   const d = await t.data();
   for (let i = 1; i < (d.sections || [0, 1, 2]).length; i += 1) await t.act(`页签 ${i}`, () => t.call('onSection', { detail: { index: i } }));
   t.note('动态 / 员工数', `动态 ${(d.trends || []).length}；成员 ${(d.members || []).length}`);
-  await t.nav('选择已有商家', () => fire(t, 'onAddSeller'), /stream\/picker/);
+  await t.answerSheet(1);
+  await t.nav('选择已有商家（动作面板第 2 项）', () => fire(t, 'onAddSeller'), /stream\/picker/, { check: async () => `预选 ${(await t.data()).count}` });
   await t.nav('分组选择', () => fire(t, 'onGroup'), /stream\/picker/);
   await t.act('「…」菜单（取消）', () => t.call('onMore'));
   t.note('加 / 移商家、分组 / 标签回写、解散', 'V5');
@@ -515,7 +516,7 @@ sc('pos-add', 'subpages/stream/pos-add/index', '添加下游商家', async (t) =
   const id = await anyStream(t);
   await t.open(`/subpages/stream/pos-add/index?parentId=${id || ''}`);
   await t.act('页签', () => t.call('onTab', { detail: { index: 1 } }));
-  await t.nav('分组选择', () => fire(t, 'onGroup'), /stream\/picker/);
+  await t.act('分组 picker 选择', () => t.call('onGroup', { detail: { value: 0 } }), { ok: async () => (await t.data()).groupIdx === 0 });
   await t.act('空提交校验（不写）', () => t.call('onSubmit'), { ok: async ({ reqs }) => !reqs.some((r) => r.blocked) });
   t.note('add/company 写库', 'V5');
   t.level('V4');

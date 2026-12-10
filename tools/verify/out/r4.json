@@ -1091,5 +1091,1933 @@
    "subpages/task/plan-list/index"
   ],
   "done": true
+ },
+ {
+  "page": "plan-detail",
+  "title": "计划详情",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/plan-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "subpages/task/plan-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 94 字；GET /mc/v1/plans/692054aad9176d05e22d9c0d 200; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0; GET /mc/v2/tasks 200 total=6 n=6; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "页签 2",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "全部成员",
+    "ok": true,
+    "evidence": "→ subpages/task/plan-staff-list/index?planId=692054aad9176d05e22d9c0d&type=PLAN"
+   },
+   {
+    "name": "动态",
+    "ok": true,
+    "evidence": "→ compon/trends-list/index?targetType=plan&id=692054aad9176d05e22d9c0d"
+   },
+   {
+    "name": "修改分组 → group-select-list",
+    "ok": true,
+    "evidence": "→ subpages/task/group-select-list/index?type=PLAN&checkId=695cfb9f2a830006b5605921"
+   },
+   {
+    "name": "新增动作",
+    "ok": true,
+    "evidence": "→ subpages/task/action-edit/index?planId=692054aad9176d05e22d9c0d&planName=%E6%B5%8B%E8%AF%95%E8%AE"
+   },
+   {
+    "name": "进组",
+    "ok": true,
+    "evidence": "→ subpages/task/plan-group/index?id=692054aad9176d05e22d9c0d&name=%E6%B5%8B%E8%AF%95%E4%BB"
+   },
+   {
+    "name": "「…」菜单（取消）",
+    "ok": true,
+    "evidence": "UI sheet:[编辑|删除]"
+   },
+   {
+    "name": "[记] 添加任务组 / 加减成员 / 改分组 / 删除计划",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:57:20.467Z",
+  "keys": [
+   "subpages/task/plan-detail/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "plan-task-list",
+  "title": "计划任务",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/plan-task-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-task-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/task/plan-task-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-task-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 4 字；GET /sc/v1/sellers/{sid}/contents 200 total=11 n=11; GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823 200"
+   },
+   {
+    "name": "[记] 计划数",
+    "ok": true,
+    "evidence": "0"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /mc/v2/tasks/6ad875f7117c06fc7f6a0823 200"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:58:18.064Z",
+  "keys": [
+   "subpages/task/plan-task-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "plan-group",
+  "title": "计划内分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "取组：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "取组：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "取组：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "取组：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 94 字；GET /mc/v1/plans/692054aad9176d05e22d9c0d 200; GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0; GET /mc/v2/tasks 200 total=6 n=6; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "subpages/task/plan-group/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-group/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/task/plan-group/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/plan-group/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 557 字；GET /sc/v1/sellers/{sid}/contents 200 total=6 n=6; GET /mc/v2/tasks 200 total=6 n=6"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "添加 → 任务选择页",
+    "ok": true,
+    "evidence": "→ subpages/task/task-select-list/index?type=TASK"
+   },
+   {
+    "name": "[记] 添加 / 移除 / 删除分组",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:58:30.667Z",
+  "keys": [
+   "subpages/task/plan-group/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-form",
+  "title": "达人任务表单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "编辑回显：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "编辑回显：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 265 字；GET /pc/v1/categories/regions 200 n=34; GET /mc/v2/tasks/696cadaaa637c611b0b65bdc 200"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "分享浮层取消不写回",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "预付明细展开",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "省市区列联动",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "报名项设置",
+    "ok": true,
+    "evidence": "→ subpages/task/form-field-setting/index?scene=talent"
+   },
+   {
+    "name": "门店地址",
+    "ok": true,
+    "evidence": "→ subpages/task/shop-address/index?"
+   },
+   {
+    "name": "新建空表单：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建空表单：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "新建空表单：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建空表单：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 257 字；GET /pc/v1/categories/regions 200 n=34"
+   },
+   {
+    "name": "空提交 → 页签校验（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入任务名称"
+   },
+   {
+    "name": "[记] 新建（预付余额不足 C7）/ 编辑保存",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:58:57.147Z",
+  "keys": [
+   "subpages/task/task-form/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "field-talent",
+  "title": "达人报名信息",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "达人报名项起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "达人报名项起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "达人报名项起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "达人报名项起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 257 字；GET /pc/v1/categories/regions 200 n=34"
+   },
+   {
+    "name": "达人报名项：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "达人报名项：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "达人报名项：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "达人报名项：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 200 字；"
+   },
+   {
+    "name": "[记] 池 / 已选",
+    "ok": true,
+    "evidence": "池 14 已选 2"
+   },
+   {
+    "name": "池选择 / 取消",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "必填切换",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "上下移",
+    "ok": true,
+    "evidence": "UI sheet:[上移|下移]"
+   },
+   {
+    "name": "自定义项弹层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "达人报名项：确定回传回到表单",
+    "ok": true,
+    "evidence": "subpages/task/task-form/index"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:59:37.299Z",
+  "keys": [
+   "subpages/task/task-form/registration-form-setting/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "field-inspection",
+  "title": "巡检任务项",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "巡检项起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "巡检项起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "巡检项起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "巡检项起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 133 字；"
+   },
+   {
+    "name": "巡检项：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "巡检项：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "巡检项：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "巡检项：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 117 字；"
+   },
+   {
+    "name": "[记] 池 / 已选",
+    "ok": true,
+    "evidence": "池 2 已选 0"
+   },
+   {
+    "name": "池选择 / 取消",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "自定义项弹层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "巡检项：确定回传回到表单",
+    "ok": true,
+    "evidence": "subpages/task/inspection/index"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T13:59:57.400Z",
+  "keys": [
+   "subpages/task/inspection/registration-form-setting/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "shop-address",
+  "title": "门店地址",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 257 字；GET /pc/v1/categories/regions 200 n=34"
+   },
+   {
+    "name": "门店地址：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "门店地址：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "门店地址：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "门店地址：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 69 字；"
+   },
+   {
+    "name": "新增弹层并关闭",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "保存回到表单（本地，不落库）",
+    "ok": true,
+    "evidence": "subpages/task/task-form/index"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:00:15.275Z",
+  "keys": [
+   "subpages/task/task-form/shop-address/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "task-risk-list",
+  "title": "风险级 / 优先级",
+  "level": "V3",
+  "checks": [
+   {
+    "name": "Task_Risk_MANAGE：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Task_Risk_MANAGE：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "Task_Risk_MANAGE：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Task_Risk_MANAGE：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 139 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
+   },
+   {
+    "name": "Task_PROIO_MANAGE：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Task_PROIO_MANAGE：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "Task_PROIO_MANAGE：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Task_PROIO_MANAGE：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 130 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=5 n=5"
+   },
+   {
+    "name": "新增弹层关闭（不写）",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 添加 / 编辑 / 删除分级",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:00:30.880Z",
+  "keys": [
+   "subpages/task/task-risk-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "inspection",
+  "title": "巡检任务表单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "编辑回显：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "编辑回显：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 142 字；GET /mc/v2/tasks/697b4db80a187005ecc7a54f 200; GET /sc/v1/sellers/{sid}/count_expect_send 200"
+   },
+   {
+    "name": "[记] 回显",
+    "ok": true,
+    "evidence": "负责人 ?；巡检项 0"
+   },
+   {
+    "name": "巡检项池选择",
+    "ok": true,
+    "evidence": "→ subpages/task/form-field-setting/index?scene=inspection"
+   },
+   {
+    "name": "[记] 选人四种范围与人数预估",
+    "ok": true,
+    "evidence": "企微真机核；新建 / 编辑 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:00:49.781Z",
+  "keys": [
+   "subpages/task/inspection/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "group-select-list",
+  "title": "分组单选",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "TASK 分组单选：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "TASK 分组单选：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "TASK 分组单选：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "TASK 分组单选：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 39 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
+   },
+   {
+    "name": "TASK 选组回传",
+    "ok": true,
+    "evidence": "[\"groupChoose\"]"
+   },
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "PLAN 分组单选：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "PLAN 分组单选：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "PLAN 分组单选：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "PLAN 分组单选：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 51 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
+   },
+   {
+    "name": "PLAN 选组回传",
+    "ok": true,
+    "evidence": "[\"groupChoose\"]"
+   },
+   {
+    "name": "[记] toast「修改分组成功」",
+    "ok": true,
+    "evidence": "回写为写操作 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:01:15.443Z",
+  "keys": [
+   "subpages/task/group-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "attachment-item",
+  "title": "任务内容附件",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "附件 link：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "附件 link：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "附件 link：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "附件 link：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 36 字；"
+   },
+   {
+    "name": "link 空保存校验",
+    "ok": true,
+    "evidence": "UI toast:请上传图片"
+   },
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "附件 miniprogram：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "附件 miniprogram：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "附件 miniprogram：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "附件 miniprogram：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 45 字；"
+   },
+   {
+    "name": "miniprogram 空保存校验",
+    "ok": true,
+    "evidence": "UI toast:请上传图片"
+   },
+   {
+    "name": "[记] 修改回显 / 回传后缩略图",
+    "ok": true,
+    "evidence": "随 attachment-editor 调用方核"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:01:43.609Z",
+  "keys": [
+   "star-maps/pages/task/addItem/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "add-time",
+  "title": "时间设置",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "8 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 366 字；GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=1180 n=1; GET /mc/v2/tasks 200 total=0 n=0; GET /mc/v2/tasks 200 total=0 n=0"
+   },
+   {
+    "name": "时间设置：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "时间设置：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "时间设置：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "时间设置：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 208 字；"
+   },
+   {
+    "name": "翻月",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "选日",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "重复弹层取消还原",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "确定回填",
+    "ok": true,
+    "evidence": "{\"endTime\":1796997779000,\"startTime\":0,\"remind\":0,\"repeat\":0}"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:02:11.240Z",
+  "keys": [
+   "subpages/task/addTime/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "action-edit",
+  "title": "新增动作",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/task/action-edit/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/action-edit/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/task/action-edit/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/task/action-edit/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 79 字；POST /sc/v1/sellers/{sid}/fb/data 200"
+   },
+   {
+    "name": "[记] 人群列表",
+    "ok": true,
+    "evidence": "43 项"
+   },
+   {
+    "name": "重复配置联动",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "空提交 → 校验（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入动作名称"
+   },
+   {
+    "name": "[记] 附件增改移删 / 发布",
+    "ok": true,
+    "evidence": "发布 V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:02:31.266Z",
+  "keys": [
+   "pages/subpackage/calendar/action-edit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-index",
+  "title": "上下游中枢",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "10 个请求"
+   },
+   {
+    "name": "subpages/stream/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200"
+   },
+   {
+    "name": "页签 2",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "上下游列表",
+    "ok": true,
+    "evidence": "→ subpages/stream/stream-list/index?"
+   },
+   {
+    "name": "商家列表",
+    "ok": true,
+    "evidence": "→ subpages/stream/stream-seller-list/index?"
+   },
+   {
+    "name": "工具 group",
+    "ok": true,
+    "evidence": "→ subpages/stream/group-list/index?kind=stream&level=1"
+   },
+   {
+    "name": "工具 tag",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=STREAM_TAG"
+   },
+   {
+    "name": "工具 sellerGroup",
+    "ok": true,
+    "evidence": "→ subpages/stream/group-list/index?kind=merchant&level=1"
+   },
+   {
+    "name": "工具 sellerTag",
+    "ok": true,
+    "evidence": "→ pages/subpackage/tag/tag-list/index?type=MERCHANT_TAG"
+   },
+   {
+    "name": "工具 type",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=manage&type=STREAM_TYPE_MANAGE"
+   },
+   {
+    "name": "创建 → 选类型",
+    "ok": true,
+    "evidence": "→ compon/type-list/index?mode=pick&type=STREAM_TYPE_MANAGE&headTitle=选择上下游类型"
+   },
+   {
+    "name": "[记] 类型管理保存后回中枢刷新 / 自定义日期不足 1 天提示",
+    "ok": true,
+    "evidence": "保存 V5；日期提示在 date-range 组件"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers 200 total=67 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:02:44.838Z",
+  "keys": [
+   "subpages/stream/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-invite",
+  "title": "邀请成员（D5 有意不做）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "中枢：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "中枢：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "中枢：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "中枢：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 314 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics ?; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+   },
+   {
+    "name": "共享内容频道 → 提示弹窗",
+    "ok": true,
+    "evidence": "UI modal:共享内容频道/该功能的接口待后端确认后开放（D5）"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:04:16.477Z",
+  "keys": [
+   "subpages/team/team-invite-member/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-list",
+  "title": "上下游列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 343 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=8"
+   },
+   {
+    "name": "[记] 列表",
+    "ok": true,
+    "evidence": "5 条 total=8"
+   },
+   {
+    "name": "分组筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "类型",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "批量模式全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡 → 详情",
+    "ok": true,
+    "evidence": "→ subpages/stream/stream-detail/index?id=694c9b5ac3242c04b5e6be9e"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 批量编辑标签 / 回收 / 删除",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:04:42.534Z",
+  "keys": [
+   "subpages/stream/stream-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-staff",
+  "title": "团队成员（并入上下游详情）",
+  "level": "V3",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 168 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200"
+   },
+   {
+    "name": "[记] 管理员增删",
+    "ok": true,
+    "evidence": "V5；企微选人真机核"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:05:43.281Z",
+  "keys": [
+   "subpages/team/team-staff-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-seller-list",
+  "title": "商家列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-seller-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-seller-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1449 字；GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "[记] 列表",
+    "ok": true,
+    "evidence": "20 条 total=7576"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=753 n=20"
+   },
+   {
+    "name": "排序",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=753 n=20 · UI sheet:[按添加时间排序 ↓|按门店数排序|按客户总数排序|按昨日新增排序|按7日新增排序]"
+   },
+   {
+    "name": "批量全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点行 → 商户详情",
+    "ok": true,
+    "evidence": "→ subpages/customer/seller-detail/index?id=wpV3cNDAAA7uJTT1veiV3iOB&role=DEFAULT"
+   },
+   {
+    "name": "parentId 入口：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "parentId 入口：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "parentId 入口：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "parentId 入口：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 19 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:05:56.808Z",
+  "keys": [
+   "subpages/stream/stream-seller-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-seller-detail",
+  "title": "商家详情",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-seller-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-seller-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 206 字；GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/opportunity 200 total=0 n=0; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0; GET /sc/v1/sellers/{sid}/clues 200 total=0 n=0; GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "页签 2",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "关联子页",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "二维码",
+    "ok": true,
+    "evidence": "UI toast:暂未查询到商户二维码"
+   },
+   {
+    "name": "[记] 切换管理员 / 阶段 / 标签写库",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:06:50.245Z",
+  "keys": [
+   "subpages/stream/stream-seller-detail/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "space-form-stream",
+  "title": "上下游表单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "编辑回显：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "编辑回显：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "编辑回显：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 55 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200"
+   },
+   {
+    "name": "新建：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "新建：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 71 字；"
+   },
+   {
+    "name": "缺项提交 → 切 Tab 提示（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入上下游名称"
+   },
+   {
+    "name": "[记] 新建 / 编辑保存 / 解散",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:07:12.266Z",
+  "keys": [
+   "subpages/stream/stream-add/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "space-form-union",
+  "title": "联盟表单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "新建联盟：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建联盟：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "0 个请求"
+   },
+   {
+    "name": "新建联盟：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "新建联盟：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 48 字；"
+   },
+   {
+    "name": "页签切换",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "缺项提交 → 切 Tab 提示（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入联盟名称"
+   },
+   {
+    "name": "[记] 五种联盟各新建一次",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:07:31.847Z",
+  "keys": [
+   "subpages/union/union-add/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-picker",
+  "title": "上下游 / 商家选择",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+   },
+   {
+    "name": "stream 选择：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "stream 选择：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "stream 选择：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "stream 选择：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 246 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=8"
+   },
+   {
+    "name": "[记] stream",
+    "ok": true,
+    "evidence": "5 条"
+   },
+   {
+    "name": "stream 回传 added",
+    "ok": true,
+    "evidence": "{\"items\":1,\"added\":1}"
+   },
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+   },
+   {
+    "name": "seller 选择：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "seller 选择：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "seller 选择：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "seller 选择：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1433 字；GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "[记] seller",
+    "ok": true,
+    "evidence": "20 条"
+   },
+   {
+    "name": "seller 回传 added",
+    "ok": true,
+    "evidence": "{\"items\":1,\"added\":1}"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:07:45.381Z",
+  "keys": [
+   "subpages/stream/template-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-group-picker",
+  "title": "上下游分组单选",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+   },
+   {
+    "name": "分组单选：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分组单选：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "分组单选：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分组单选：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 39 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
+   },
+   {
+    "name": "不选择分组回传",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:08:25.761Z",
+  "keys": [
+   "subpages/stream/group-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-group-list",
+  "title": "上下游分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/group-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "7 个请求"
+   },
+   {
+    "name": "subpages/stream/group-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=2 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=2 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "[记] stream 一级",
+    "ok": true,
+    "evidence": "6 组"
+   },
+   {
+    "name": "进二级",
+    "ok": true,
+    "evidence": "→ subpages/stream/group-list/index?kind=stream&level=2&pid=694c9df31fb74206ab92efa5&name=%E6%B5%8B%E8%AF%952"
+   },
+   {
+    "name": "二级：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "二级：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 62 字；GET /sc/v1/sellers/{sid}/catalogs/694c9df31fb74206ab92efa5 200; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡进详情",
+    "ok": true,
+    "evidence": "→ subpages/stream/stream-detail/index?id=694bd98bc3242c04b5e6a19c"
+   },
+   {
+    "name": "添加 → 选择页",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=stream&mode=multi"
+   },
+   {
+    "name": "[记] 添加 / 移除 / 改名 / 删组",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:09:10.284Z",
+  "keys": [
+   "subpages/stream/stream-group-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "merchant-group-list",
+  "title": "商家分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/group-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "subpages/stream/group-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 26 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3; GET /sc/v1/sellers 200 total=11 n=1; GET /sc/v1/sellers 200 total=0 n=0; GET /sc/v1/sellers 200 total=0 n=0"
+   },
+   {
+    "name": "[记] merchant 一级",
+    "ok": true,
+    "evidence": "3 组"
+   },
+   {
+    "name": "进二级",
+    "ok": true,
+    "evidence": "→ subpages/stream/group-list/index?kind=merchant&level=2&pid=68300b8eb9fa2b79bf1a3c52&name=%E6%B5%8B%E8%AF%95%E5%88"
+   },
+   {
+    "name": "二级：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "二级：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 823 字；GET /sc/v1/sellers/{sid}/catalogs/68300b8eb9fa2b79bf1a3c52 200; GET /sc/v1/sellers 200 total=11 n=11"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡进详情",
+    "ok": true,
+    "evidence": "→ subpages/customer/seller-detail/index?id=wpV3cNDAAAeJ-vsx5Mef-Fox"
+   },
+   {
+    "name": "添加 → 选择页",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=seller&mode=multi"
+   },
+   {
+    "name": "[记] 添加 / 移除 / 改名 / 删组",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:09:47.980Z",
+  "keys": [
+   "subpages/stream/template-group-list-merchant/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-detail",
+  "title": "上下游详情",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 168 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 动态 / 员工数",
+    "ok": true,
+    "evidence": "动态 0；成员 1"
+   },
+   {
+    "name": "选择已有商家（动作面板第 2 项）",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=seller&mode=multi 预选 0"
+   },
+   {
+    "name": "分组选择",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=streamGroup&mode=single"
+   },
+   {
+    "name": "「…」菜单（取消）",
+    "ok": true,
+    "evidence": "UI sheet:[编辑|删除]"
+   },
+   {
+    "name": "[记] 加 / 移商家、分组 / 标签回写、解散",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:38:14.236Z",
+  "keys": [
+   "subpages/stream/stream-detail/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "pos-add",
+  "title": "添加下游商家",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/pos-add/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/pos-add/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/stream/pos-add/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/pos-add/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 67 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3"
+   },
+   {
+    "name": "页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "分组 picker 选择",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "空提交校验（不写）",
+    "ok": true,
+    "evidence": "UI toast:请输入商家名称"
+   },
+   {
+    "name": "[记] add/company 写库",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T14:38:45.427Z",
+  "keys": [
+   "subpages/stream/pos-add/index"
+  ],
+  "done": true
  }
 ]

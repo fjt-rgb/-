@@ -161,7 +161,7 @@ async function sellerId(mp) {
 }
 
 /** 取并清空请求日志 / 界面反馈日志 */
-const takeReq = (mp) => mp.evaluate(() => { const a = getApp(); const r = a.__req || []; a.__req = []; return r.map((x) => ({ ...x, data: x.data && JSON.stringify(x.data).slice(0, 300) })); });
+const takeReq = (mp) => mp.evaluate(() => { const a = getApp(); const r = a.__req || []; a.__req = []; return r.map((x) => ({ ...x, data: x.data && JSON.stringify(x.data).slice(0, 2000) })); });
 const takeUi = (mp) => mp.evaluate(() => { const a = getApp(); const r = a.__ui || []; a.__ui = []; return r; });
 const answerModal = (mp, yes) => mp.evaluate((y) => { getApp().__modalYes = y; }, yes);
 const answerSheet = (mp, idx) => mp.evaluate((i) => { getApp().__sheetIdx = i; }, idx);
