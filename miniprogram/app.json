@@ -269,7 +269,8 @@
       "pages": [
         "groupchat-template-list/index",
         "groupchat-template-edit/index",
-        "groupchat-list/index"
+        "groupchat-list/index",
+        "groupchat-detail/index"
       ]
     },
     {

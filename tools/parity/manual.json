@@ -21,7 +21,7 @@
   },
   "pages/subpackage/groupchat/groupchat-detail/index": {
     "status": "已对齐",
-    "note": "V2 静态。群画像（taro-base groupchat/groupchat-detail）并入 subpages/customer/groupchat-detail：GET SC2:/activities/{}（fixSellerId 跨企业）✓；全部成员 / 今日入群 / 今日退群，按 actors.metadata.joinTime/exitTime 算当天（本轮补，放在成员弹层信息头）✓；群标签 tags[].tagName，无则「未设置标签」（本轮补）✓；成员列表 @企业微信 / @微信 / 流失 / 入退群时间 ✓；@微信 成员 GET SC:/members?externalUserId= → 客户画像，查不到提示（老版跳未注册路由 /pages/subpackage/customer/user-detail，老版缺陷）✓；跨企业只读不跳 ✓。「群主」角标靠 masterId，老调用方都不传（只在注释里有）→ 不做；TagSelector 弹层的 setGroupTags 是空函数（死代码）。老调用方门店号详情 ip-detail、门店信息 shop-info 归各自节点轮次改路由；旧路由过渡 redirect 未注册（新版内部无调用方）。运行核：真实群 id 打开 → 「查看全部群成员」弹层的三项统计和群标签有值；点 @微信 成员进画像 / 未建档提示；带 fixSellerId 时无「…」、成员不可点"
+    "note": "V2 静态。群画像（taro-base groupchat/groupchat-detail）并入 subpages/customer/groupchat-detail：GET SC2:/activities/{}（fixSellerId 跨企业）✓；全部成员 / 今日入群 / 今日退群，按 actors.metadata.joinTime/exitTime 算当天（本轮补，放在成员弹层信息头）✓；群标签 tags[].tagName，无则「未设置标签」（本轮补）✓；成员列表 @企业微信 / @微信 / 流失 / 入退群时间 ✓；@微信 成员 GET SC:/members?externalUserId= → 客户画像，查不到提示（老版跳未注册路由 /pages/subpackage/customer/user-detail，老版缺陷）✓；跨企业只读不跳 ✓。「群主」角标靠 masterId，老调用方都不传（只在注释里有）→ 不做；TagSelector 弹层的 setGroupTags 是空函数（死代码）。老调用方门店号详情 ip-detail、门店信息 shop-info 归各自节点轮次改路由；旧路由保留重定向壳页 pages/subpackage/groupchat/groupchat-detail → subpages/customer/groupchat-detail（带原参数，供外部老链接；业主 2026-12-10 确认）。运行核：真实群 id 打开 → 「查看全部群成员」弹层的三项统计和群标签有值；点 @微信 成员进画像 / 未建档提示；带 fixSellerId 时无「…」、成员不可点"
   },
   "pages/subpackage/success/index": {
     "status": "已对齐",
