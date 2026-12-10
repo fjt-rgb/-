@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计令牌</title>
+<style>
+  :root{
+    --bg:#FBFBF9;--bg-subtle:#F5F5F4;--surface:#FFFFFF;
+    --fg:#141413;--fg-muted:#5C5B57;--fg-faint:#8C897F;
+    --line:rgba(20,20,19,.09);--line-2:rgba(20,20,19,.15);
+    --accent:#8a1c2b;--accent-deep:#6f1622;--accent-tint:#f8ecee;
+    --ok:#14304d;--ok-tint:#e8eef5;--warn:#8a5a1c;--warn-bg:#f7f0e6;--warn-line:#e6d5b8;
+    --serif:'Noto Serif SC','Songti SC',ui-serif,Georgia,serif;
+    --sans:-apple-system,'PingFang SC','Segoe UI',ui-sans-serif,system-ui,sans-serif;
+    --mono:'SF Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0E0D0B;--bg-subtle:#1A1714;--surface:#17140F;
+    --fg:#EDECE5;--fg-muted:#A09E96;--fg-faint:#79746A;
+    --line:rgba(237,236,229,.11);--line-2:rgba(237,236,229,.19);
+    --accent:#c4667a;--accent-deep:#d6889a;--accent-tint:#2b1a1e;
+    --ok:#8fb0cf;--ok-tint:#16202b;--warn:#d6a94e;--warn-bg:#241E12;--warn-line:#4A3D1E;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.65;padding:34px 26px 60px}
+  .page{max-width:1200px;margin:0 auto}
+  h1{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--fg-muted);font-size:14px;margin:0 0 20px;font-family:var(--serif)}
+  .fig-stage{border:1px solid var(--line-2);border-radius:0;background:var(--surface);padding:16px 14px 12px;overflow:visible}
+  figcaption{margin-top:12px;font-size:12.5px;color:var(--fg-faint);font-family:var(--serif);font-style:italic}
+  svg{display:block;width:100%;height:auto;max-width:100%}
+  .legend{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--fg-muted)}
+  .legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line-2);background:var(--surface)}
+  .legend .l-acc{background:var(--accent-tint);border-color:var(--accent)}
+  .legend .l-ok{background:var(--ok-tint);border-color:transparent}
+  .legend .l-sub{background:var(--bg-subtle)}
+  .note{font-size:12.5px;color:var(--fg-muted);margin:10px 0 0;overflow-wrap:anywhere}
+
+  .mp-stage{border:1px solid var(--line-2);background:#fff;padding:0;margin:0;overflow:hidden;color-scheme:light}
+  /* 复位:优先级压到与 .sN 同级(:where 不计分),写在它们前面,于是类规则胜出;svg 子元素不复位(会抹掉 d/stroke 等表现属性) */
+  .mp-stage :where(.mp-root){all:revert}
+  .mp-stage :where(.mp-root *:not(svg *)){all:revert}
+  .mp-root{width:1188px;pointer-events:none;color-scheme:light}
+  .mp-root svg{max-width:none}
+.s0{accent-color:auto;align-items:flex-start;border-collapse:separate;box-sizing:border-box;caption-side:top;color:rgb(51, 51, 51);color-scheme:normal;column-gap:36px;direction:ltr;display:flex;dominant-baseline:auto;empty-cells:show;fill:rgb(0, 0, 0);fill-opacity:1;fill-rule:nonzero;font-family:-apple-system, "system-ui", "PingFang SC", "Helvetica Neue", sans-serif;font-feature-settings:normal;font-kerning:auto;font-optical-sizing:auto;font-palette:normal;font-size:16px;font-size-adjust:none;font-stretch:100%;font-style:normal;font-synthesis-style:auto;font-synthesis-weight:auto;font-variant:normal;font-variation-settings:normal;font-weight:400;hyphens:manual;letter-spacing:normal;line-break:auto;line-height:normal;list-style-image:none;list-style-position:outside;list-style-type:disc;math-depth:0;math-style:normal;min-height:auto;min-width:auto;orphans:2;overflow-wrap:normal;padding-bottom:14px;padding-left:14px;padding-right:14px;padding-top:14px;paint-order:normal;quotes:auto;row-gap:36px;row-rule-color:rgb(51, 51, 51);ruby-position:over;stroke:none;stroke-dasharray:none;stroke-dashoffset:0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-width:1px;tab-size:8;text-align:start;text-anchor:start;text-decoration-skip-ink:auto;text-indent:0px;text-rendering:auto;text-shadow:none;text-size-adjust:auto;text-transform:none;text-underline-position:auto;text-wrap-mode:wrap;text-wrap-style:auto;visibility:visible;white-space-collapse:collapse;widows:2;word-break:normal;word-spacing:0px;writing-mode:horizontal-tb}
+.s1{background-color:rgb(255, 255, 255);border-bottom-left-radius:14px;border-bottom-right-radius:14px;border-top-left-radius:14px;border-top-right-radius:14px;box-shadow:rgba(0, 0, 0, 0.08) 0px 1px 3px 0px;box-sizing:border-box;font-size:13px;min-height:auto;min-width:auto;padding-bottom:24px;padding-left:28px;padding-right:28px;padding-top:24px;row-rule-color:rgb(51, 51, 51)}
+.s2{box-sizing:border-box;font-size:20px;font-weight:700;margin-bottom:4px;margin-left:0px;margin-right:0px;margin-top:0px;row-rule-color:rgb(51, 51, 51)}
+.s3{box-sizing:border-box;color:rgb(119, 119, 119);margin-bottom:18px;margin-left:0px;margin-right:0px;margin-top:0px;row-rule-color:rgb(119, 119, 119)}
+.s4{box-sizing:border-box;column-gap:22px;display:grid;grid-template-columns:259.5px 259.5px 259.5px 259.5px;grid-template-rows:347px;row-gap:22px;row-rule-color:rgb(51, 51, 51)}
+.s5{box-sizing:border-box;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s6{box-sizing:border-box;font-size:14px;font-weight:700;margin-bottom:10px;margin-left:0px;margin-right:0px;margin-top:0px;row-rule-color:rgb(51, 51, 51)}
+.s7{align-items:center;box-sizing:border-box;column-gap:10px;display:flex;margin-bottom:7px;margin-left:0px;margin-right:0px;margin-top:7px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s8{background-color:rgb(19, 194, 194);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s9{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:10.8333px;row-rule-color:rgb(153, 153, 153)}
+.s10{background-color:rgb(235, 237, 240);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s11{background-color:rgb(26, 26, 26);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s12{background-color:rgb(115, 115, 115);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s13{background-color:rgb(153, 153, 153);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s14{background-color:rgb(192, 199, 209);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s15{background-color:rgba(0, 0, 0, 0.07);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s16{background-color:rgb(255, 60, 50);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgba(0, 0, 0, 0.12) 0px 0px 0px 0.5px inset;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s17{align-items:baseline;box-sizing:border-box;column-gap:10px;display:flex;margin-bottom:7px;margin-left:0px;margin-right:0px;margin-top:7px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s18{box-sizing:border-box;display:block;font-size:17px;font-weight:600;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s19{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:12px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s20{box-sizing:border-box;display:block;font-size:20px;font-weight:600;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s21{box-sizing:border-box;display:block;font-size:26px;font-weight:600;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s22{box-sizing:border-box;display:block;font-size:16px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s23{box-sizing:border-box;display:block;font-size:15px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s24{box-sizing:border-box;color:rgb(153, 153, 153);display:block;font-size:14px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s25{box-sizing:border-box;color:rgb(153, 153, 153);display:block;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s26{box-sizing:border-box;line-height:20.15px;margin-bottom:6px;margin-left:0px;margin-right:0px;margin-top:6px;row-rule-color:rgb(51, 51, 51)}
+.s27{box-sizing:border-box;color:rgb(17, 17, 17);font-weight:700;row-rule-color:rgb(17, 17, 17)}
+</style></head><body><div class="page">
+<h1>设计令牌</h1>
+<p class="sub">对标企业微信原生：颜色 · 字号 · 尺寸 · 页面类型</p>
+<figure class="mp-stage" data-w="1188"><div style="width:1188px" class="s0 mp-root">
+  <div style="width:1160px" class="s1">
+    <h2 class="s2">界面规范 · 设计令牌（对标企业微信原生）</h2>
+    <p class="s3">品牌主色保留青色 #13C2C2；背景、文字、分割线、功能色取企业微信官方色板（开发文档 94600）与 WeUI for Work。1px（设计稿 375 宽）= 2rpx。</p>
+    <div class="s4">
+      <div class="s5">
+        <h4 class="s6">颜色</h4>
+        <div class="s7"><i style="height:30px;width:30px" class="s8"></i><div class="s5">主色 #13C2C2<small class="s9">按钮、选中、链接；按压 #0F9B9B</small></div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s10"></i><div class="s5">页面背景 #EBEDF0<small class="s9">企微官方页面底色</small></div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s11"></i><div class="s5">主文 #1A1A1A<small class="s9">标题、列表主文、表单值</small></div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s12"></i><div class="s5">正文次级 #737373</div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s13"></i><div class="s5">辅助 #999<small class="s9">组标题、说明、时间</small></div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s14"></i><div class="s5">占位 #C0C7D1</div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s15"></i><div class="s5">分割线 黑 7%<small class="s9">0.5px，左缩进 16px</small></div></div>
+        <div class="s7"><i style="height:30px;width:30px" class="s16"></i><div class="s5">危险 #FF3C32 · 成功 #26BF4C · 提醒 #FA8F25</div></div>
+      </div>
+      <div class="s5">
+        <h4 class="s6">字号（px / rpx）</h4>
+        <div class="s17"><span class="s18">导航标题</span><span class="s19">17 / 34 中粗</span></div>
+        <div class="s17"><span class="s20">详情名称</span><span class="s19">20 / 40 中粗</span></div>
+        <div class="s17"><span class="s21">1,286</span><span class="s19">概览大数字 26 / 52</span></div>
+        <div class="s17"><span class="s22">列表主文 · 表单</span><span class="s19">16 / 32</span></div>
+        <div class="s17"><span class="s23">单元格右值</span><span class="s19">15 / 30</span></div>
+        <div class="s17"><span class="s24">组标题</span><span class="s19">14 / 28 #999</span></div>
+        <div class="s17"><span class="s25">列表副文 · 说明</span><span class="s19">13 / 26</span></div>
+        <div class="s17"><span class="s19">数字说明 · 角标</span><span class="s19">12 / 24</span></div>
+      </div>
+      <div class="s5">
+        <h4 class="s6">尺寸与间距</h4>
+        <div class="s26"><b class="s27">页边</b> 16px（32rpx）</div>
+        <div class="s26"><b class="s27">分组</b> 通栏白底，组间 8px；组标题在组外上方</div>
+        <div class="s26"><b class="s27">单元格</b> 单行 56px，双行 ≥ 72px；左右 16px</div>
+        <div class="s26"><b class="s27">按钮</b> 44px 高，圆角 6px，17px 字；主＝主色白字，次＝黑 5% 灰底黑字</div>
+        <div class="s26"><b class="s27">缩略图</b> 列表 48px 圆角 6px；详情头像 56px 圆角 8px</div>
+        <div class="s26"><b class="s27">可点区域</b> ≥ 44px；按压态底色黑 4%</div>
+        <div class="s26"><b class="s27">圆角</b> 只有 6 / 8 / 12px 三档，通栏分组无圆角</div>
+      </div>
+      <div class="s5">
+        <h4 class="s6">页面类型</h4>
+        <div class="s26"><b class="s27">模块主页</b> 白导航 → 概览（大数字）→ 快捷入口 4 列 → 分类单元格 → 最新动态</div>
+        <div class="s26"><b class="s27">列表页</b> 搜索 → 筛选条（下拉）→ 分组横滑标签 → 计数 → 双行列表 → 底栏「批量 / 新增」</div>
+        <div class="s26"><b class="s27">详情页</b> 资料头（56 头像 + 名称 + 副信息 + 圆形操作）→ 顶部页签 → 分组信息 / 数据 / 动态</div>
+        <div class="s26"><b class="s27">编辑页</b> 分组表单（标签左、值右、星号在标签后）→ 多行文本整行 → 组下说明 → 底栏「取消 / 保存」</div>
+        <div class="s26"><b class="s27">状态</b> 加载骨架、空态（图 + 一句话 + 可选按钮，区域垂直居中）、错误态（一句话 + 重试），不弹后端原话</div>
+      </div>
+    </div>
+  </div>
+</div></figure>
+<p class="note">品牌主色保留青色；其余取企业微信官方色板与 WeUI for Work。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/_spec/index.html #s=tokens · .board:not([hidden])。</p>
+</div><script>(function(){function fit(){document.querySelectorAll('.mp-stage').forEach(function(st){var r=st.querySelector('.mp-root');if(!r)return;var w=+st.getAttribute('data-w')||r.scrollWidth;var z=Math.min(1,st.clientWidth/w);r.style.zoom='';r.style.transformOrigin='0 0';r.style.transform=z<1?'scale('+z+')':'';st.style.height=Math.ceil(r.offsetHeight*z)+'px';st.querySelectorAll('[data-mp-scroll]').forEach(function(e){var v=e.getAttribute('data-mp-scroll').split(',');e.scrollTop=+v[0];e.scrollLeft=+v[1];});});}
+if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);})();</script></body></html>

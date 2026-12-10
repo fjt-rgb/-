@@ -1,0 +1,7 @@
+[
+ {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-01","hash":"#s=tokens","selector":".board:not([hidden])","width":1440,"title":"设计令牌","sub":"对标企业微信原生：颜色 · 字号 · 尺寸 · 页面类型","caption":"品牌主色保留青色；其余取企业微信官方色板与 WeUI for Work。"},
+ {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-02","hash":"#s=home","selector":".board:not([hidden])","width":1440,"title":"模块主页（门店试点）","sub":"当前 → 规范稿","caption":"左：当前运行截图；右：规范稿。示意数据。"},
+ {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-03","hash":"#s=list","selector":".board:not([hidden])","width":1440,"title":"列表页（门店试点）","sub":"当前 → 规范稿","caption":"左：当前运行截图；右：规范稿。示意数据。"},
+ {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-04","hash":"#s=detail","selector":".board:not([hidden])","width":1440,"title":"详情页（门店试点）","sub":"当前 → 规范稿","caption":"左：当前运行截图；右：规范稿。示意数据。"},
+ {"src":"docs/design/_mockups/_spec/index.html","slug":"ui-spec-05","hash":"#s=edit","selector":".board:not([hidden])","width":1440,"title":"编辑页（门店试点）","sub":"当前 → 规范稿","caption":"左：当前运行截图；右：规范稿。示意数据。"}
+]
