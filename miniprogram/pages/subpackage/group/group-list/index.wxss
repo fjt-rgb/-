@@ -1,0 +1,6 @@
+@import "../common.wxss";
+/* 原 template-group-list*：每个分组一张白卡（12rpx 圆角、24rpx 间距），名称 30rpx */
+.groups { padding: 24rpx 24rpx 0; }
+.g-row { display: flex; align-items: center; min-height: 96rpx; margin-bottom: 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; font-size: 30rpx; color: #333; box-sizing: border-box; }
+.g-icon { width: 36rpx; height: 36rpx; margin-right: 24rpx; flex: none; }
+.sub { padding: 24rpx 24rpx 0; font-size: 26rpx; color: #999; }

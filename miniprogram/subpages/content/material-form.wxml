@@ -1,0 +1,77 @@
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<block wx:else>
+  <tabs wx:if="{{form !== 'product'}}" items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+
+  <view hidden="{{tab !== 0}}" class="content">
+    <view class="card">
+      <view class="ct">基本信息</view>
+      <view class="row">
+        <view class="lb">标题
+          <text class="req">*</text><image wx:if="{{form === 'block'}}" class="logo" src="{{logo || 'https://feibingassets.cdn.bcebos.com/images/connect/%E9%A3%9E%E6%9C%BA.svg'}}" bindtap="openIcon" />
+        </view>
+        <input class="ipt" value="{{title}}" data-k="title" placeholder="{{form === 'block' ? '请输入素材标题' : '请输入文案标题'}}" placeholder-class="ph" bindinput="onInput" />
+      </view>
+      <textarea class="desc" value="{{description}}" data-k="description" maxlength="-1" placeholder="{{form === 'block' ? '素材简介：描述素材库的场景等信息' : '素材简介：描述素材的场景等信息'}}" placeholder-class="ph" bindinput="onInput" />
+      <view class="row up">
+        <view class="lb">封面</view>
+        <image-upload value="{{cover}}" max="{{1}}" bind:change="onCover" />
+      </view>
+      <block wx:if="{{form !== 'product' && !hideShopGroup}}">
+        <form-item label="关联门店" arrow value="{{shopName}}" placeholder="请选择" bind:tap="onShop" />
+        <form-item label="分组" arrow value="{{groupName}}" placeholder="请选择" bind:tap="onGroup" />
+      </block>
+      <!-- C3：指定企业多出绑定商品 / 商品分类 / 创建人昵称 -->
+      <block wx:if="{{special || form === 'product'}}">
+        <form-item label="绑定商品" arrow value="{{goodsTitle}}" placeholder="请选择" bind:tap="onGoods" />
+      </block>
+      <block wx:if="{{special}}">
+        <picker range="{{classify}}" range-key="name" value="{{classifyPick}}" bindchange="onClassify">
+          <form-item label="商品分类" arrow value="{{classifyName}}" placeholder="请选择" />
+        </picker>
+        <view class="row">
+          <view class="lb">创建人昵称</view>
+          <input class="ipt" value="{{createName}}" data-k="createName" placeholder="请输入备用创建人昵称" placeholder-class="ph" bindinput="onInput" />
+        </view>
+      </block>
+    </view>
+
+    <!-- 内容信息：原「AI助手 ›」指向的 pages/subpackage/ai-tags 在原工程未注册，入口不保留 -->
+    <view wx:if="{{form === 'attach'}}" class="card">
+      <view class="ct">内容信息</view>
+      <view class="pad"><attachment-editor value="{{attachInit}}" bind:change="onAttach" /></view>
+    </view>
+
+    <block wx:if="{{form === 'block'}}">
+      <view class="card"><view class="ct">内容信息</view></view>
+      <view wx:for="{{blockList}}" wx:key="index" class="card">
+        <view class="ct">
+          <text>内容块</text>
+          <view class="bt" data-i="{{index}}" bindtap="onBlockTitle"><text class="{{item.title ? '' : 'ph'}}">{{item.title || '请编辑内容块名称'}}</text><view class="chev"></view></view>
+        </view>
+        <view class="pad"><block-editor value="{{item.blocks}}" data-i="{{index}}" bind:change="onBlocks" /></view>
+        <view wx:if="{{blockList.length > 1}}" class="del" data-i="{{index}}" bindtap="onDelBlock">删除内容块</view>
+      </view>
+      <view class="add-block" bindtap="onAddBlock">新增内容块</view>
+    </block>
+  </view>
+
+  <view hidden="{{tab !== 1}}" class="content">
+    <view class="card">
+      <view class="mi" bindtap="onTags">
+        <image class="mic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png" />
+        <view class="mt">
+          <view class="mn">素材标签</view>
+          <view wx:if="{{tags.length}}" class="tags"><text wx:for="{{tags}}" wx:key="id" class="tag">{{item.name}}</text></view>
+          <view wx:else class="md">未设置</view>
+        </view>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </view>
+
+  <bottom-bar cancel-text="取消" confirm-text="{{id ? '保存' : '创建'}}" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel">
+    <view wx:if="{{form === 'product'}}" class="pv-btn" data-preview="1" bindtap="onSubmit">预览</view>
+  </bottom-bar>
+  <icon-popup show="{{iconShow}}" title="素材图标" value="{{logo}}" bind:select="onIcon" bind:close="closeIcon" />
+</block>

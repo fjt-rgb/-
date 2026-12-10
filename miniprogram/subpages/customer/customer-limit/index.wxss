@@ -1,0 +1,10 @@
+/* 原 customer-limit：DocHeader「上限好友」+ 白底员工行 */
+.title { padding: 32rpx 36rpx 16rpx; font-size: 28rpx; color: #999; }
+.list { background: #fff; }
+.row { display: flex; align-items: center; min-height: 128rpx; padding: 24rpx 36rpx; box-sizing: border-box; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.row:last-child { border-bottom: none; }
+.av { width: 80rpx; height: 80rpx; border-radius: 8rpx; margin-right: 24rpx; flex: none; }
+.main { flex: 1; min-width: 0; }
+.nm { font-size: 30rpx; color: #333; }
+.shop { margin-top: 6rpx; font-size: 26rpx; color: #999; }
+.sk { height: 128rpx; margin-bottom: 2rpx; background: #fff; }

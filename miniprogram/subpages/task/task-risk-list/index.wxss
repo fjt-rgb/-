@@ -1,0 +1,16 @@
+.row { display: flex; align-items: center; margin: 20rpx 24rpx 0; padding: 28rpx 24rpx; background: #fff; border-radius: var(--radius); }
+.icon { width: 72rpx; height: 72rpx; margin-right: 20rpx; flex-shrink: 0; }
+.main { flex: 1; min-width: 0; }
+.name { font-size: 30rpx; font-weight: 600; }
+.desc { font-size: 24rpx; color: var(--color-text-3); }
+.more { font-size: 32rpx; font-weight: 600; color: var(--color-text-2); }
+.ph { height: calc(140rpx + env(safe-area-inset-bottom)); }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.08); }
+.fb { height: 84rpx; line-height: 84rpx; text-align: center; border-radius: var(--radius); font-size: 30rpx; color: #fff; background: var(--color-primary); }
+.pf { padding: 24rpx 32rpx; }
+.pf-label { margin: 16rpx 0 12rpx; font-size: 28rpx; font-weight: 600; }
+.pf-in { height: 72rpx; padding: 0 20rpx; border-radius: 8rpx; background: var(--color-bg-page); font-size: 28rpx; }
+.pf-ta { width: 100%; height: 160rpx; padding: 16rpx 20rpx; border-radius: 8rpx; background: var(--color-bg-page); font-size: 28rpx; }
+.pop-foot { display: flex; gap: 24rpx; padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom)); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

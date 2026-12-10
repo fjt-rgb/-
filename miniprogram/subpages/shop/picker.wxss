@@ -1,0 +1,14 @@
+@import "./common.wxss";
+.top { background: #fff; }
+.chips { white-space: nowrap; padding: 0 24rpx 16rpx; }
+.chip { display: inline-block; margin-right: 12rpx; padding: 6rpx 20rpx; border-radius: 40rpx; font-size: 24rpx; color: var(--color-primary); background: var(--color-primary-bg); }
+.list { padding: 12rpx 24rpx 0; }
+.item { display: flex; align-items: center; min-height: 96rpx; box-sizing: border-box; margin-top: 16rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; border: 2rpx solid transparent; }
+.item.on { border-color: var(--color-primary); }
+.radio { flex: none; width: 36rpx; height: 36rpx; margin-right: 20rpx; border-radius: 50%; border: 2rpx solid #c7c7cc; }
+.radio.on { border: 10rpx solid var(--color-primary); }
+.name { font-size: 30rpx; color: #333; }
+.sub { font-size: 24rpx; color: var(--color-text-3); margin-top: 4rpx; }
+.note { font-size: 22rpx; color: var(--color-warn); margin-top: 4rpx; }
+.ok { color: var(--color-ok); }
+.qr { width: 96rpx; height: 96rpx; margin-right: 16rpx; flex: none; }

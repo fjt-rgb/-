@@ -1,0 +1,9 @@
+.mask { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
+.box { width: 600rpx; background: #fff; border-radius: 16rpx; overflow: hidden; }
+.title { padding: 36rpx 32rpx 8rpx; text-align: center; font-size: 32rpx; font-weight: 600; color: #333; }
+.body { padding: 24rpx 32rpx 36rpx; }
+.input { height: 80rpx; padding: 0 20rpx; border: 1rpx solid #e3e3e3; border-radius: 8rpx; font-size: 28rpx; }
+.btns { display: flex; border-top: 1rpx solid #ededed; }
+.btn { flex: 1; height: 96rpx; line-height: 96rpx; text-align: center; font-size: 30rpx; color: #666; }
+.btn.ok { color: var(--color-primary, #13c2c2); border-left: 1rpx solid #ededed; font-weight: 600; }
+.btn.dis { opacity: .5; }

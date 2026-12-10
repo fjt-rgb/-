@@ -1,0 +1,37 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<block wx:else>
+  <!-- 原 Filter：搜索 + 排序，下方状态 / 标签两栏 -->
+  <view class="panel">
+    <search-bar placeholder="请输入订单号 / 商品名" value="{{nameLike}}" bind:search="onSearch">
+      <view class="sort" hover-class="hover-op" bindtap="onSort">{{sortAsc ? '最早' : '最新'}}<view class="down"></view></view>
+    </search-bar>
+    <view class="drops">
+      <picker class="drop-wrap" range="{{statusNames}}" value="{{statusIdx}}" bindchange="onStatus">
+        <view class="drop"><text class="ellipsis">{{statusNames[statusIdx]}}</text><view class="down"></view></view>
+      </picker>
+      <view class="drop-wrap" hover-class="hover-op" bindtap="onTags"><view class="drop"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
+    </view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="oc" hover-class="hover" data-id="{{item.id}}" bindtap="onOpen">
+    <view class="oc-head">
+      <image class="avatar" src="{{shopImg}}" mode="aspectFill" />
+      <view class="flex-1">
+        <view class="shop ellipsis">{{item.shopName}}</view>
+        <view class="no ellipsis">订单号：{{item.id}}</view>
+      </view>
+      <text class="status">{{item.statusName}}</text>
+    </view>
+    <view wx:for="{{item.items}}" wx:for-item="g" wx:key="k" class="goods">
+      <image class="g-img" src="{{g.img}}" mode="aspectFill" lazy-load />
+      <text class="flex-1 ellipsis">{{g.name}}</text>
+      <view class="g-r"><view>¥{{g.price}}</view><view class="g-q">x{{g.quantity}}</view></view>
+    </view>
+    <view wx:if="{{item.tags.length}}" class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag">{{t}}</text></view>
+    <view class="oc-foot"><text>{{item.time}}</text><text class="sum-l">共计：<text class="sum">¥{{item.total}}</text></text></view>
+  </view>
+  <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty && statusIdx}}" text="暂无{{statusNames[statusIdx]}}的订单" action="查看全部状态" bind:action="onAllStatus" />
+  <empty wx:elif="{{empty}}" text="暂无订单" />
+  <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+</block>

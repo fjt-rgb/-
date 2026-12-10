@@ -1,0 +1,9 @@
+<view class="cell {{border ? 'bd' : ''}}" hover-class="{{arrow ? 'hover' : 'none'}}">
+  <image wx:if="{{icon}}" class="icon" src="{{icon}}" mode="aspectFit" />
+  <view class="main">
+    <view class="title">{{title}}<text wx:if="{{required}}" class="req">*</text><slot name="title"></slot></view>
+    <view wx:if="{{note}}" class="note">{{note}}</view>
+  </view>
+  <view class="extra"><text>{{extra}}</text><slot></slot></view>
+  <view wx:if="{{arrow}}" class="chev"></view>
+</view>

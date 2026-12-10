@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "城市架构", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "search-bar": "/components/search-bar/index" } }

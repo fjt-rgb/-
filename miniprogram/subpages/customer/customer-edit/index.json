@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "设置群发", "navigationBarBackgroundColor": "#13c2c2", "navigationBarTextStyle": "white", "usingComponents": { "form-item": "/components/form-item/index", "bottom-bar": "/components/bottom-bar/index" } }

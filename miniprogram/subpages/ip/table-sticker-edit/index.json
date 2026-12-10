@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "编辑模板", "usingComponents": { "bottom-bar": "/components/bottom-bar/index", "empty": "/components/empty/index", "popup": "/components/popup/index", "sticker-canvas": "../components/sticker-canvas/index" } }

@@ -1,0 +1,40 @@
+<!-- 原版：白底条目；首行「申请成为：角色」+ 同意 / 拒绝小按钮；申请企业；有邀请方时分隔线下显示邀请方 -->
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="item">
+    <view class="top">
+      <view class="role-line ellipsis">申请成为：<text class="t-primary">{{item.metadata.role || '-'}}</text></view>
+      <view class="ops">
+        <view class="mini ok {{busy === item.id ? 'dis' : ''}}" hover-class="mini-hover" data-id="{{item.id}}" bindtap="onAgree">同意</view>
+        <view class="mini plain {{busy === item.id ? 'dis' : ''}}" hover-class="mini-hover" data-id="{{item.id}}" bindtap="onReject">拒绝</view>
+      </view>
+    </view>
+    <view class="seller {{item.inviterSeller ? 'bb' : ''}}">
+      <image wx:if="{{item.seller.metadata.logo}}" class="avatar" src="{{item.seller.metadata.logo}}" mode="aspectFill" lazy-load />
+      <view wx:else class="avatar ph"></view>
+      <view class="info">
+        <view class="s-name ellipsis">{{item.seller.name || '未知企业'}}</view>
+        <view wx:if="{{item.seller.metadata.description}}" class="second ellipsis-2">{{item.seller.metadata.description}}</view>
+        <view class="contact second">
+          <text class="flex-1 ellipsis">联系人：{{item.metadata.contactName || '-'}}</text>
+          <text wx:if="{{item.metadata.contactPhone}}" class="call" hover-class="call-hover" data-phone="{{item.metadata.contactPhone}}" bindtap="onCall">拨打电话</text>
+        </view>
+      </view>
+    </view>
+    <block wx:if="{{item.inviterSeller}}">
+      <view class="inv-label">邀请方：</view>
+      <view class="seller">
+        <image wx:if="{{item.inviterSeller.metadata.logo}}" class="avatar" src="{{item.inviterSeller.metadata.logo}}" mode="aspectFill" lazy-load />
+        <view wx:else class="avatar ph"></view>
+        <view class="info">
+          <view class="s-name ellipsis">{{item.inviterSeller.name || '未知'}}</view>
+          <view wx:if="{{item.inviterSeller.metadata.description}}" class="second ellipsis-2">{{item.inviterSeller.metadata.description}}</view>
+          <view class="second">邀请人：{{item.inviter.nickName || '未知'}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+<view wx:if="{{loading && !list.length}}"><view class="sk"></view><view class="sk"></view></view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="暂无申请" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

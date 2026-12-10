@@ -1,0 +1,30 @@
+@import "../common.wxss";
+.cover-box { padding: 24rpx; background: #fff; display: flex; align-items: center; }
+.cover-tip { margin-left: 24rpx; font-size: 24rpx; color: var(--color-text-3); }
+.sec { margin: 20rpx 24rpx 0; padding: 0 24rpx; background: #fff; border-radius: var(--radius); }
+.ipt { width: 100%; text-align: right; font-size: 28rpx; }
+.ta { width: 100%; height: 160rpx; font-size: 28rpx; }
+.blk { padding: 24rpx 0; border-bottom: 1rpx solid var(--color-border-light); }
+.blk-h { display: flex; justify-content: space-between; font-size: 28rpx; }
+.edit { color: var(--color-primary); }
+.blk-row { display: flex; margin-top: 12rpx; font-size: 26rpx; color: var(--color-text-2); }
+.vals { max-width: 50%; }
+.unset { margin-top: 12rpx; font-size: 26rpx; color: var(--color-text-3); }
+.rg { display: flex; justify-content: flex-end; }
+.rd { margin-left: 24rpx; font-size: 28rpx; }
+.del { margin: 32rpx 24rpx 0; height: 84rpx; line-height: 84rpx; text-align: center; border-radius: var(--radius); background: #fff; color: #ff3c32; font-size: 30rpx; }
+.sheet { padding: 0 32rpx 24rpx; }
+.norm { padding: 20rpx 0; border-bottom: 1rpx solid #f2f2f2; }
+.s-ipt { height: 72rpx; padding: 0 16rpx; margin-bottom: 12rpx; border: 1rpx solid #e3e3e3; border-radius: 8rpx; font-size: 28rpx; flex: 1; }
+.s-del { font-size: 24rpx; color: #ff3c32; }
+.attr { padding: 20rpx 0; border-bottom: 1rpx solid #f2f2f2; }
+.attr-h { display: flex; align-items: center; }
+.attr-h .s-ipt { margin: 0 16rpx 0 0; }
+.vals-row { display: flex; flex-wrap: wrap; align-items: center; margin-top: 12rpx; }
+.chip { margin: 0 12rpx 12rpx 0; padding: 0 16rpx; line-height: 48rpx; border-radius: 24rpx; font-size: 24rpx; color: var(--color-primary); background: var(--color-primary-bg); }
+.chip-ipt { width: 200rpx; height: 48rpx; margin-bottom: 12rpx; padding: 0 12rpx; border: 1rpx dashed #ccc; border-radius: 24rpx; font-size: 24rpx; }
+.sheet-foot { display: flex; padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom)); }
+.units { display: flex; flex-wrap: wrap; }
+.unit { width: calc((100% - 48rpx) / 4); margin: 0 16rpx 16rpx 0; height: 72rpx; line-height: 72rpx; text-align: center; border-radius: 8rpx; background: #f5f6f7; font-size: 28rpx; }
+.unit:nth-child(4n) { margin-right: 0; }
+.unit.on { background: var(--color-primary); color: #fff; }

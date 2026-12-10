@@ -1,0 +1,10 @@
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
+.nav.brand { background: #13c2c2; color: #fff; }
+.nav.white { background: #fff; color: #000; }
+.nav.sub { background: #ff7007; color: #fff; }
+.left { position: absolute; left: 24rpx; top: 0; bottom: 0; display: flex; align-items: center; }
+.left.with-back { left: 88rpx; }
+.bar { position: relative; display: flex; align-items: center; justify-content: center; }
+.title { max-width: 50%; font-size: 32rpx; font-weight: 500; }
+.back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; }
+.arrow { width: 20rpx; height: 20rpx; border-left: 4rpx solid currentColor; border-bottom: 4rpx solid currentColor; transform: rotate(45deg); }

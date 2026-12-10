@@ -1,0 +1,14 @@
+@import "./common.wxss";
+/* 原 countStatis：居中大数字 + 「共 N 位店员」 */
+.side-num { margin: 0 6rpx; }
+.sk-num { width: 160rpx; height: 70rpx; margin-bottom: 8rpx; }
+.t-hover { opacity: .6; }
+.chart-box { padding: 0 24rpx 24rpx; }
+.chart-ph { height: 400rpx; display: flex; align-items: center; justify-content: center; color: #999; font-size: 26rpx; }
+/* 管理：原 managerItem 独立白卡 */
+.manage { padding: 24rpx; }
+.manage-item { display: flex; align-items: flex-start; padding: 24rpx; margin-bottom: 24rpx; background: #fff; border-radius: 12rpx; }
+.manage-icon { width: 40rpx; height: 40rpx; margin: 4rpx 24rpx 0 0; flex: none; }
+.manage-title { font-size: 30rpx; color: #333; }
+.manage-desc { font-size: 24rpx; color: #999; margin-top: 6rpx; line-height: 1.5; }
+.manage-item .chev { margin-top: 14rpx; }

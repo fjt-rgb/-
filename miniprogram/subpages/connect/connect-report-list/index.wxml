@@ -1,0 +1,14 @@
+<!-- 原版：白底条目，企业名 + 报备状态 / 更新时间 / 申请企业三行 -->
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="item" hover-class="hover" data-id="{{item.id}}" bindtap="onTap">
+    <view class="name ellipsis">{{item.reportName}}</view>
+    <view class="note"><text class="k">报备状态：</text><text class="st {{item.status}}">{{item.statusText}}</text></view>
+    <view class="note"><text class="k">更新时间：</text>{{item.time || '-'}}</view>
+    <view class="note"><text class="k">申请企业：</text><text class="ellipsis">{{item.applyName}}</text></view>
+  </view>
+</view>
+<view wx:if="{{loading && !list.length}}"><view class="sk"></view><view class="sk"></view><view class="sk"></view></view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="暂无报备" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+<bottom-bar confirm-text="新增报备" bind:confirm="onAdd" />

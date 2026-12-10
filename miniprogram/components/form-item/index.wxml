@@ -1,0 +1,10 @@
+<view class="item {{vertical ? 'v' : ''}}">
+  <view class="label">{{label}}<text wx:if="{{required}}" class="req">*</text><slot name="label"></slot></view>
+  <view class="ctrl">
+    <text wx:if="{{value}}" class="val">{{value}}</text>
+    <text wx:elif="{{placeholder}}" class="ph">{{placeholder}}</text>
+    <slot></slot>
+    <view wx:if="{{arrow}}" class="chev"></view>
+  </view>
+</view>
+<view wx:if="{{tip}}" class="tip">{{tip}}</view>

@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "商户详情",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "empty": "/components/empty/index",
+    "line-chart": "/components/line-chart/index",
+    "chart-options": "/components/chart-options/index",
+    "date-range": "../components/date-range/index",
+    "shop-board": "/components/tab-data/shop-board/index",
+    "data-corp": "/components/tab-data/data-corp/index"
+  }
+}

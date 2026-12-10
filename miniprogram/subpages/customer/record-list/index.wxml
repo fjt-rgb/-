@@ -1,0 +1,59 @@
+<view wx:if="{{loading && !list.length}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"></view></view>
+
+<!-- 跟进记录 / 行为轨迹：时间线 -->
+<view wx:elif="{{kind === 'follow' || kind === 'track'}}" class="tl">
+  <view wx:for="{{list}}" wx:key="id" class="tl-item">
+    <view class="dot"></view>
+    <view class="tl-head"><text>{{item.time}}</text><text wx:if="{{item.tag}}" class="chip">{{item.tag}}</text></view>
+    <view class="tl-card">
+      <view wx:if="{{item.follower}}" class="who">【<ww-open-data type="userName" openid="{{item.follower}}" corpid="{{sellerId}}" />】{{item.title}}</view>
+      <view wx:if="{{item.date}}" class="t-3 fs-24">{{item.plan ? '计划跟进日期' : '跟进日期'}}：{{item.date}}</view>
+      <view wx:if="{{item.text}}" class="txt">{{item.text}}</view>
+      <view wx:if="{{item.imgs.length}}" class="imgs">
+        <image wx:for="{{item.imgs}}" wx:for-item="u" wx:key="*this" class="img" src="{{u}}" mode="aspectFill" data-urls="{{item.imgs}}" data-current="{{u}}" bindtap="onPreview" />
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 扫码记录：按天 -->
+<view wx:elif="{{kind === 'scan'}}">
+  <view wx:for="{{list}}" wx:key="id" class="box">
+    <view class="box-head" hover-class="hover" data-i="{{index}}" bindtap="onDay"><text>{{item.date}}</text><view class="hd-r"><text>扫描了 {{item.count}} 次</text><view class="arr {{open[item.id] ? 'up' : ''}}"></view></view></view>
+    <view wx:if="{{open[item.id]}}" class="box-body">
+      <view wx:if="{{!item.detail}}" class="line t-3">加载中…</view>
+      <view wx:elif="{{!item.detail.length}}" class="line t-3">暂无明细</view>
+      <view wx:for="{{item.detail}}" wx:for-item="d" wx:key="t" class="line">{{d.t}} 扫描了「{{d.name}}」</view>
+    </view>
+  </view>
+</view>
+
+<!-- 填表记录 -->
+<view wx:elif="{{kind === 'form'}}">
+  <view wx:for="{{list}}" wx:key="id" class="box">
+    <view class="box-head" hover-class="hover" data-id="{{item.id}}" bindtap="onFormToggle"><text class="ellipsis hd-l">{{item.name}}</text><view class="hd-r"><text>{{item.time}}</text><view class="arr {{open[item.id] ? 'up' : ''}}"></view></view></view>
+    <view wx:if="{{open[item.id]}}" class="box-body">
+      <view wx:for="{{item.items}}" wx:for-item="f" wx:key="label" class="kv"><text class="t-3">{{f.label}}</text><text>{{f.value}}</text></view>
+    </view>
+  </view>
+</view>
+
+<!-- 成交信息 -->
+<view wx:elif="{{kind === 'order'}}">
+  <view wx:for="{{list}}" wx:key="id" class="box row">
+    <view class="flex-1 min0"><view class="ellipsis r-nm">{{item.name}}</view><view class="r-sub">{{item.time}}<text wx:if="{{item.status}}">　{{item.status}}</text></view></view>
+    <text class="fee">¥{{item.fee}}</text>
+  </view>
+</view>
+
+<!-- 活动 -->
+<view wx:else>
+  <view wx:for="{{list}}" wx:key="id" class="box row">
+    <image class="act-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+    <view class="flex-1 min0"><view class="ellipsis r-nm">{{item.name}}</view><view class="r-sub">参与时间：{{item.time || '—'}}</view></view>
+  </view>
+</view>
+
+<empty wx:if="{{empty}}" text="{{emptyText}}" />
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+<view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>

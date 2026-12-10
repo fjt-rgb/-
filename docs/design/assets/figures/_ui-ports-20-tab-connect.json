@@ -1,0 +1,112 @@
+[
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-01",
+  "hash": "#s=space",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "互联 Tab · 合作广场、联盟与企业主页",
+  "sub": "新版互联 Tab：自定义白头三子页；五个联盟入口块 + 类型 Tab + 联盟卡；我发起的 / 我参与的；企业介绍",
+  "caption": "左：合作广场，换量 / 城市两块嵌在星图大块里，下方类型 Tab 与联盟卡（企业数取 actors，新建通常为 0）；中：联盟子页灰底分段；右：企业主页 · 企业介绍，五行资料是代码写死的另一家企业（图中换成示意值）。状态栏前景被设成白色，白头上看不见。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-02",
+  "hash": "#s=space-states",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "互联 Tab · 空状态与企业主页另两页",
+  "sub": "我参与的为空；合作品牌；联系方式",
+  "caption": "左：联盟列表为空显示公共空状态「暂无数据」；中：合作品牌两行写死，点行 toast「暂未开发」；右：联系方式写死网址、公众号、地址与联系人卡片（图中换成示意值）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-03",
+  "hash": "#s=union-form",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "添加联盟",
+  "sub": "青色自定义头；联盟 / 设置两个 Tab；底部「取消 / 创建」",
+  "caption": "左：联盟 Tab 填名称、招募要求（文本框无标题）与封面；中：设置 Tab 管理员块无标题，「+」「−」都重新选人，联盟标签走公共标签页；右：缺管理员时 toast「请选择管理员」，不切 Tab、无 loading。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-04",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "合作计划详情 · 三种身份",
+  "sub": "发起方、伙伴、意向方看到的列表与底部按钮不同",
+  "caption": "左：发起方（长屏），状态胶囊可点选，十一项功能全显示（含数据雷达、计划设置）；中：伙伴，底部「已加入」禁用；右：扫邀请码进入的意向方，填加入角色、联系人与联系电话后「申请加入」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-05",
+  "hash": "#s=detail-pop",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "合作计划详情 · 浮层与状态",
+  "sub": "邀请二维码角色浮层、计划设置浮层、删除确认、申请中",
+  "caption": "从左到右：无标题浮层列出全部角色，点选后生成小程序码并图片预览；计划设置浮层「删除计划 / 编辑计划」；删除确认 showModal「确认要删除该计划?」；申请成功 toast 后按钮变「申请中」并禁用。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-06",
+  "hash": "#s=edit",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "新建 / 编辑合作计划",
+  "sub": "三张卡 + 图文介绍；所属分类与编辑角色浮层；首次进入",
+  "caption": "从左到右：完整表单（长屏），底部「取消 / 保存合作计划」；所属分类标签浮层；编辑角色浮层（× 删除、+新增、关闭）；首页首次进入（init=true）同一页只有「保存合作计划」，toast「名称不能为空」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-07",
+  "hash": "#s=members",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "合作计划（基本信息）· 伙伴 / 客户管理 · 数据雷达",
+  "sub": "灰底介绍页；伙伴卡片列表；客户空状态；写死数据的数据雷达",
+  "caption": "从左到右：「合作计划」介绍页（灰底、头像恒空）；伙伴管理卡片列表；客户管理空状态「暂无数据」；数据雷达总览，昨日数据恒 0、「新增桌台数」出现两次、对比图全 0。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-08",
+  "hash": "#s=apply",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "申请列表",
+  "sub": "发起方审核加入申请",
+  "caption": "左：申请卡片（同意 / 拒绝、联系人与电话明文、邀请方与邀请人）；中：点同意或拒绝直接生效，toast「操作成功」后整表重拉；右：空状态「暂无数据」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-09",
+  "hash": "#s=school",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "伙伴学院 · 商品采购",
+  "sub": "内容目录与采购商品",
+  "caption": "从左到右：伙伴学院（公共搜索栏 + 卡片行）；排序操作菜单；商品采购（左侧分类竖排 Tab，价格位固定「暂不出售」，点商品打开微信小店首页）；学院无结果「暂无数据」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-10",
+  "hash": "#s=report",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "活跃补贴报备",
+  "sub": "报备列表、新增报备、发起方裁决、选择报备企业",
+  "caption": "从左到右：报备列表（底部「新增报备」）；新增报备，6 格服务码不满 6 位「报备」禁用；发起方在「结果」步选报备驳回并填原因后「提交结果」；「请选择报备企业」浮层（本企业置顶，已报备灰底）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/20-tab-connect/index.html",
+  "slug": "ui-connect-11",
+  "hash": "#s=invest",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "招商计划",
+  "sub": "计划列表与年度 / 季度 / 月度三步编辑",
+  "caption": "左：招商计划列表（年度计划 / 已完成 + 计划行，底部「制定计划」）；中：制定计划年度步；右：从列表编辑直接停在月度、多出红色「删除」，缺项只提示「存在空值」。示意数据，不是运行截图。"
+ }
+]

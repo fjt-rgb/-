@@ -1,0 +1,13 @@
+{
+  "component": true,
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "popup": "/components/popup/index",
+    "empty": "/components/empty/index",
+    "data-platform": "./data-platform/index",
+    "data-corp": "./data-corp/index",
+    "data-area": "./data-area/index",
+    "data-owner": "./data-owner/index",
+    "data-shop": "./data-shop/index"
+  }
+}

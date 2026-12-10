@@ -1,0 +1,6 @@
+.sec { padding: 24rpx 24rpx 12rpx; font-size: 24rpx; color: var(--color-text-3); }
+.list { background: #fff; }
+.li { display: flex; align-items: center; min-height: 64rpx; padding: 24rpx; border-bottom: 1rpx solid rgba(0, 0, 0, 0.07); }
+.avatar { width: 64rpx; height: 64rpx; border-radius: 50%; flex: none; }
+.m { flex: 1; min-width: 0; margin-left: 20rpx; display: flex; align-items: center; font-size: 30rpx; }
+.me { margin-left: 12rpx; font-size: 22rpx; color: var(--color-primary-dark); background: var(--color-primary-bg); border-radius: 6rpx; padding: 2rpx 10rpx; }

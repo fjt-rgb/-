@@ -1,0 +1,178 @@
+<!-- 客户画像：客户 / 设置（复刻原 user-detail-new：InfoPage 主色头 + 白卡 + 底部图片 Tab） -->
+<info-shell theme="brand" title="客户画像" tabs="{{tabs}}" current="{{current}}" bind:tab="onTab">
+  <view wx:if="{{state === 'loading'}}">
+    <view class="hero sk-hero"></view>
+    <view class="cards"><view class="ocard sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view><view class="ocard sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view></view>
+  </view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
+  <empty wx:elif="{{state === 'none'}}" text="客户不存在或已被删除" action="返回" bind:action="onBack" />
+
+  <block wx:else>
+    <!-- ===== 客户 ===== -->
+    <block wx:if="{{current === 0}}">
+      <view class="hero">
+        <view class="avatar-box">
+          <image class="avatar {{head.avatar ? '' : 'no-av'}}" src="{{head.avatar || AVATAR_NONE}}" mode="aspectFill" />
+          <image class="badge" src="{{head.isCorp ? ICON.qywechat : ICON.wechat}}" />
+        </view>
+        <view class="h-main">
+          <view class="h-name" hover-class="hover-t" bindtap="onField">
+            <text class="ellipsis">{{head.name}}<text wx:if="{{head.remark}}">（{{head.remark}}）</text></text>
+            <view class="chev-w"></view>
+          </view>
+          <view class="h-sub">加入时间：{{head.joined || '—'}}</view>
+        </view>
+        <image class="h-qr" src="{{ICON.qrcode}}" bindtap="onQr" />
+        <view class="h-more" hover-class="hover-t" bindtap="onMore">···</view>
+      </view>
+
+      <view class="cards">
+        <!-- 所属客服 -->
+        <view class="ocard">
+          <view class="staff-row">
+            <text>所属客服：</text>
+            <view class="staff-nm">
+              <ww-open-data wx:if="{{staff}}" type="userName" openid="{{staff}}" corpid="{{sellerId}}" />
+              <text wx:else class="t-3">—</text>
+              <text wx:if="{{staff && staff === me}}" class="me-tag">我</text>
+            </view>
+            <view class="switch" hover-class="hover-t" bindtap="onStaff">切换客服</view>
+          </view>
+        </view>
+
+        <!-- 客户全部客服数 -->
+        <view class="ocard" hover-class="hover" bindtap="onFollowers">
+          <view class="ocard-title"><text>客户全部客服数</text><view class="chev"></view></view>
+          <view class="statis-lg">
+            <view class="statis-lg-item">
+              <view class="statis-lg-num">{{followers.length}}<text class="statis-lg-unit">人</text></view>
+              <view class="statis-lg-name">跟进客服</view>
+            </view>
+            <view class="statis-lg-item">
+              <view class="statis-lg-num">{{orderAmount}}<text class="statis-lg-unit">元</text></view>
+              <view class="statis-lg-name">最近30天订单金额</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 客户标签 -->
+        <view class="ocard" hover-class="hover" bindtap="onTags">
+          <view class="ocard-title"><text>客户标签</text><view class="chev"></view></view>
+          <view class="tags">
+            <text wx:for="{{tags}}" wx:key="*this" class="tag">{{item}}</text>
+            <text wx:if="{{!tags.length}}" class="tag-empty">该客服未设置标签</text>
+          </view>
+        </view>
+
+        <!-- 群聊列表 -->
+        <view class="ocard">
+          <view class="ocard-title"><text>群聊列表</text></view>
+          <view class="list">
+            <view wx:for="{{groups}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onGroup">
+              <view class="row-main"><view class="row-t ellipsis">{{item.name}}（{{item.num}}）</view><view class="row-sub">加群时间：{{item.time || '—'}}</view></view>
+              <view class="chev"></view>
+            </view>
+            <view wx:if="{{!groups.length}}" class="none">暂无群聊</view>
+            <view wx:else class="all" hover-class="hover" bindtap="onAllGroups">查看全部群聊<view class="chev sm"></view></view>
+          </view>
+        </view>
+
+        <!-- 活动列表 -->
+        <view class="ocard">
+          <view class="ocard-title"><text>活动列表</text></view>
+          <view class="list">
+            <view wx:for="{{acts}}" wx:key="id" class="row">
+              <image class="row-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+              <view class="row-main"><view class="row-t ellipsis">{{item.name}}</view><view class="row-sub">参与时间：{{item.time || '—'}}</view></view>
+            </view>
+            <view wx:if="{{!acts.length}}" class="none">暂无活动</view>
+            <view wx:else class="all" hover-class="hover" bindtap="onAllActs">查看全部活动<view class="chev sm"></view></view>
+          </view>
+        </view>
+
+        <!-- 卡券列表 -->
+        <view class="ocard">
+          <view class="ocard-title"><text>卡券列表</text></view>
+          <view class="list">
+            <view wx:for="{{coupons}}" wx:key="id" class="row">
+              <view class="row-main">
+                <view class="row-t ellipsis">{{item.name}}</view>
+                <view class="row-sub">创建时间：{{item.time || '—'}}</view>
+                <view class="row-sub">卡券状态：<text class="{{item.valid ? 'ok' : 'bad'}}">{{item.valid ? '有效期内' : '已过期'}}</text></view>
+              </view>
+            </view>
+            <view wx:if="{{!coupons.length}}" class="none">暂无卡券</view>
+            <view wx:else class="all" hover-class="hover" bindtap="onAllCoupons">查看全部卡券<view class="chev sm"></view></view>
+          </view>
+        </view>
+
+        <!-- 跟进记录 -->
+        <view class="ocard">
+          <view class="ocard-title">
+            <text>跟进记录</text>
+            <view class="add" hover-class="hover-t" data-type="0" bindtap="onFollow">+</view>
+          </view>
+          <view class="list">
+            <view wx:for="{{events}}" wx:key="id" class="row">
+              <view class="row-main">
+                <view class="row-t ellipsis-2"><text class="ev-type">{{item.type}}</text>{{item.text}}</view>
+                <view class="row-sub">{{item.type === '计划' ? '计划跟进日期' : '跟进日期'}}：{{item.date || '—'}}</view>
+              </view>
+            </view>
+            <view wx:if="{{!events.length}}" class="none">暂无跟进记录</view>
+            <view wx:else class="all" hover-class="hover" bindtap="onAllEvents">查看全部跟进记录<view class="chev sm"></view></view>
+          </view>
+        </view>
+
+        <!-- 客户动态（原旧画像，C9） -->
+        <view class="ocard">
+          <view class="ocard-title"><text>客户动态</text></view>
+          <view class="recs">
+            <view wx:for="{{RECORDS}}" wx:key="kind" class="rec" hover-class="hover" data-kind="{{item.kind}}" bindtap="onRecord">
+              <image class="rec-icon" src="{{MENU_ICON}}" />
+              <text class="rec-t">{{item.name}}</text>
+              <view class="chev"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- ===== 设置（原 ManageList） ===== -->
+    <view wx:else class="menus">
+      <view wx:for="{{MENUS}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onMenu">
+        <image class="menu-icon" src="{{MENU_ICON}}" />
+        <text class="menu-t">{{item.title}}</text>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </block>
+</info-shell>
+
+<popup show="{{showStaff}}" title="切换客服" bind:close="onStaffClose">
+  <view wx:for="{{followers}}" wx:key="id" class="pick" hover-class="hover" data-i="{{index}}" bindtap="onStaffPick">
+    <image class="pick-av" src="{{item.avatar || AVATAR_NONE}}" />
+    <text class="pick-nm ellipsis">{{item.name || item.id}}</text>
+    <text wx:if="{{item.lost}}" class="pick-lost">已流失</text>
+    <text wx:if="{{index === staffIndex}}" class="pick-on">✓</text>
+  </view>
+</popup>
+
+<service-chat id="serviceChat" external-user-id="{{eid}}" union-id="{{unionId}}" is-friend="{{staff === me && !!me}}" quick="{{quick}}" />
+
+<view wx:if="{{qrShow}}" class="qr-mask" catchtouchmove="noop" bindtap="onQrClose">
+  <view class="qr-card" catchtap="noop">
+    <view class="qr-x" bindtap="onQrClose">×</view>
+    <view class="qr-t">客户码</view>
+    <view class="qr-n ellipsis">{{head.name}}</view>
+    <view class="qr-img-box">
+      <image wx:if="{{qrUrl}}" class="qr-img" src="{{qrUrl}}" show-menu-by-longpress bindtap="onQrPreview" />
+      <text wx:else class="t-3 fs-26">{{qrLoading ? '生成中…' : '生成失败'}}</text>
+    </view>
+    <view class="qr-tip">扫客户码 · 分享客户</view>
+    <view class="qr-ops">
+      <button class="qr-op" open-type="share" hover-class="hover-t">转发到聊天</button>
+      <button class="qr-op" hover-class="hover-t" bindtap="onQrSave">保存到相册</button>
+    </view>
+  </view>
+</view>

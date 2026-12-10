@@ -1,0 +1,11 @@
+/* 复刻原巡检模板列表：每个模板一张白卡（图标 + 粗体名称），卡间距 20rpx */
+.list { padding: 8rpx 24rpx 24rpx; }
+.row { display: flex; align-items: center; min-height: 128rpx; padding: 0 32rpx; margin-bottom: 20rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #f0f0f0; font-size: 30rpx; font-weight: bold; color: #333; }
+.row.hover { background: #f7f7f7; }
+.row.none { color: #999; font-weight: normal; justify-content: center; }
+.ic { width: 48rpx; height: 48rpx; margin-right: 24rpx; flex-shrink: 0; }
+.ck { width: 36rpx; height: 36rpx; flex-shrink: 0; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); flex-shrink: 0; }
+.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 24rpx; color: #999; }
+.flex-1 { flex: 1; min-width: 0; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

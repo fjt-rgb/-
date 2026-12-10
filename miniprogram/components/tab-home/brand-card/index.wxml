@@ -1,0 +1,10 @@
+<card title="品牌数据">
+  <view class="statis">
+    <view class="item"><view class="num {{stats[0] === '—' ? 'na' : ''}}">{{stats[0]}}</view><view class="name">门店数</view></view>
+    <view class="item"><view class="num {{stats[1] === '—' ? 'na' : ''}}">{{stats[1]}}</view><view class="name">客户数</view></view>
+    <view class="item"><view class="num {{stats[2] === '—' ? 'na' : ''}}">{{stats[2]}}</view><view class="name">客户群数</view></view>
+    <view class="item"><view class="num {{stats[3] === '—' ? 'na' : ''}}">{{stats[3]}}</view><view class="name">群客户数</view></view>
+  </view>
+  <chart-block names="{{newNames}}" date="{{newDate}}" na bind:date="onNewDate" />
+  <chart-block names="{{allNames}}" date="{{allDate}}" na last bind:date="onAllDate" />
+</card>

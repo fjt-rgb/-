@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门店号 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* 照源码还原：subpages/ip/**、taro-base/components（InfoPage / Table / Filter / CustomGridChecked / Trends / EchartsOptions / Empty / DocHeader）。rpx ÷ 2 = px */
+/* 自定义导航（navigationStyle: custom，10vh 色块头） */
+.head-orange{background:#ff7007;color:#fff}
+.head-teal{background:#13c2c2;color:#fff}
+.head-orange .nav,.head-teal .nav{font-size:16px}
+.head-orange .capsule,.head-teal .capsule{background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.head-orange .capsule i,.head-teal .capsule i{background:rgba(255,255,255,.35)}
+.hdr-more{position:absolute;top:50px;right:104px;z-index:4;color:#fff;font-size:24px;font-weight:700;letter-spacing:1px;line-height:24px}
+.body{background:#f5f6f7}
+.body.white{background:#fff}
+/* InfoPage */
+.ihd{display:flex;align-items:center;padding:20px 25px 42px;color:#fff;background:#ff7007;gap:12px}
+.ihd.teal{background:#13c2c2}
+.ihd .ii{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+.ihd .ii svg{width:20px;height:20px}
+.ihd .inf{flex:1;min-width:0}
+.ihd .inf b{display:block;font-size:15px;font-weight:700}
+.ihd .inf span{display:block;font-size:12px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.ihd .qr{width:22px;height:22px;flex:none;color:#fff}
+.ihd .qr svg{width:22px;height:22px}
+.icont{padding:0 12px 12px;margin-top:-25px}
+.mainfn{display:flex;align-items:center;gap:6px;background:#fff;border-radius:4px;padding:14px}
+.mainfn .fi{width:21px;height:21px;color:#ff7007;flex:none}
+.mainfn .fi svg{width:21px;height:21px}
+.mainfn span{font-size:15px;font-weight:700}
+.ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.ct{display:flex;align-items:center;justify-content:space-between;padding:12px;font-weight:700;font-size:14px}
+.ct em{font-style:normal;font-weight:400;font-size:13px;color:#999}
+.cnt{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cnt .n{display:flex;align-items:baseline}
+.cnt .n b{font-size:27px}
+.cnt .n span{font-size:12px;margin-left:6px}
+.cnt .s{display:flex;align-items:baseline;font-size:12px;gap:2px;margin-top:3px}
+.cc{padding:12px}
+.sl{display:flex;align-items:center;background:#f7f7f7;padding:12px 0;margin-bottom:12px;border-radius:4px;text-align:center}
+.sl div{flex:1;border-right:.5px solid #e0e0e0}
+.sl div:last-child{border-right:none}
+.sl b{display:block;font-size:16px;font-weight:500;color:#333}
+.sl span{display:block;font-size:14px;color:#999}
+.eo{display:flex;align-items:center}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;flex:none}
+.eo .tl{display:flex;flex:1;overflow:hidden}
+.att{height:24px;line-height:22px;padding:0 10px;border-radius:12px;font-size:12px;background:#f7f7f7;border:1px solid #f7f7f7;color:#333;margin:8px 6px 8px 0;white-space:nowrap}
+.att.on{background:#fff;border-color:#13c2c2;color:#13c2c2}
+/* Trends */
+.trd{padding:12px;background:#fff}
+.trd .y{font-size:16px}
+.trd .m{color:#13c2c2;padding:12px 0;font-size:14px}
+.trd .d{display:flex;margin-bottom:12px}
+.trd .tt{width:15%;padding-top:12px}
+.trd .tt b{display:block;font-size:20px;font-weight:400}
+.trd .tt span{display:block;font-size:12px;color:#333}
+.trd .il{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
+.trd .it{padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.trd .it:last-child{border-bottom:none}
+.trd .it .a{display:flex;align-items:center;gap:4px;font-size:14px;color:#999}
+.trd .it .a i.ok{width:14px;height:14px;border-radius:50%;background:#52c41a;flex:none}
+.trd .it .b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.trd .it .c{font-size:14px;color:#333;margin-top:3px}
+/* InfoPage 底部 AtTabBar（10vh，图片图标） */
+.itab{height:81px;flex:none;background:#fff;display:flex;padding-top:8px;border-top:.5px solid #eee}
+.itab a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
+.itab a svg{width:24px;height:24px}
+.itab a.on{color:#13c2c2}
+/* 管理菜单（managerList） */
+.ml{padding:12px}
+.mgi{display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:6px;padding:12px;margin-bottom:12px}
+.mgi .ic2{width:18px;height:18px;margin-top:3px;color:#13c2c2;flex:none}
+.mgi .ic2 svg{width:18px;height:18px}
+.mgi .tx{flex:1;min-width:0}
+.mgi .tx .r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mgi .tx .r1 b{font-size:15px;font-weight:400;flex:none}
+.mgi .tx .r1 span{font-size:12px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgi .tx .nd{font-size:12px;color:#999;margin-top:3px}
+.mgi .gt{color:#999;font-size:16px;margin-top:2px}
+/* 成员头像卡 */
+.stc{flex:1}
+.stl{display:flex;flex-wrap:wrap;margin:0 -2%;width:104%}
+.sti{width:16%;margin:0 2%;position:relative}
+.sti .av{width:100%;aspect-ratio:1;border-radius:6px;background:#f1f1f1;display:grid;place-items:center;color:#c8c8c8}
+.sti .av svg{width:60%;height:60%}
+.sti .st{position:absolute;top:0;right:0;font-size:8px;padding:0 2px;border-radius:0 4px 0 4px;background:rgba(0,0,0,.32)}
+.sti .nm{margin:2px 0 12px;font-size:13px;color:#999;text-align:center;white-space:nowrap;overflow:hidden}
+.adds{width:16%;margin:0 2%;aspect-ratio:1;border-radius:6px;border:1px dashed #666;display:grid;place-items:center;color:#666;font-size:24px;font-weight:300}
+.stcnt{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:.5px solid #f5f6f7}
+.stcnt b{font-size:15px;font-weight:400}
+.stcnt span{font-size:13px;color:#999}
+/* 门店列表 */
+.cp{padding:12px}
+.area{background:#fff;border-radius:6px;margin-bottom:12px}
+.area .af{padding:0 12px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr)}
+.cg div{height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:.5px solid #d6e4ef;border-bottom:.5px solid #d6e4ef}
+.cg div:nth-child(3n){border-right:none}
+.cg div:nth-last-child(-n+3){border-bottom:none}
+.cg div b{font-weight:400;color:#13c2c2;font-size:14px}
+.cg div span{font-size:12px;color:#999}
+.ca{display:flex;flex-wrap:wrap;padding:6px}
+.ca div{width:23%;margin:1%;padding:6px 0;background:#f0f0f0;border-radius:6px;text-align:center}
+.ca div b{display:block;font-weight:400;color:#13c2c2;font-size:14px}
+.ca div span{display:block;font-size:12px;color:#999}
+.ca div.on{background:#13c2c2}
+.ca div.on b,.ca div.on span{color:#fff}
+.sk{background:#fff;border-radius:6px;padding:6px}
+.flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.flt .fs2{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px}
+.flt .fs2 .ph{color:#999}
+.flt .fs2 .val{color:#333}
+.flt .fo{color:#b4b4b4;margin-left:12px;font-size:16px}
+.mg{width:12px;height:12px;border:1.6px solid #9b9b9b;border-radius:50%;flex:none}
+.pk{display:flex;padding:12px 0;border-bottom:.5px solid #e3e3e3;position:relative}
+.pk:after{content:"";position:absolute;left:50%;top:35%;height:30%;width:.5px;background:#e3e3e3}
+.pk div{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#999}
+.pk div i{border:4px solid transparent;border-top-color:#999;margin-top:4px}
+.shh{padding:12px 12px 0;font-size:17px}
+.tbl{margin-top:12px;padding-bottom:6px}
+.tn{display:flex;align-items:center;margin-bottom:12px}
+.tck{width:22px;height:20px;border-radius:50%;background:#fff;margin-right:12px;flex:none}
+.tck.on{background:#13c2c2;display:grid;place-items:center}
+.tck.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.tcd{flex:1;min-width:0;background:#fff;border-radius:6px;padding:12px;box-shadow:0 0 .5px .5px #ededed;border-top:.5px solid #f1f1f1}
+.si .t1{display:flex;align-items:center;justify-content:space-between}
+.si .t1 .nm{display:flex;align-items:center;min-width:0;font-size:16px;font-weight:700}
+.si .t1 .nm span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.tb{padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;margin-left:6px;white-space:nowrap}
+.si .t1 .ss{color:#eda150;font-size:12px;flex:none}
+.si .tg{display:flex;flex-wrap:wrap}
+.tgt{font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff;white-space:nowrap}
+.si .bd{background:#f6f6f6;padding:6px 0;border-radius:4px;margin:6px 0;font-size:12px;color:#999}
+.si .bd div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si .t2{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#333}
+.si .t2 .tm{font-size:12px;color:#999}
+.si .ft{display:flex;align-items:center;margin-top:5px}
+.si .ft .mo{width:25px;height:25px;border-radius:4px;background:#f2f2f2;font-size:13.5px;font-weight:500;text-align:center;line-height:17px;color:#000}
+.si .ft .sp1{flex:1}
+.si .ft .bt{background:#f2f2f2;padding:5px 20px;border-radius:4px;font-size:13.5px;margin-left:10px}
+/* Table 底部 AtTabBar */
+.tfoot{flex:none;background:#fff;position:relative;box-shadow:0 -.5px 0 #eee}
+.tfoot .cd{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999;display:flex;justify-content:center;gap:0}
+.tfoot .cd span.a{color:#13c2c2;margin-right:12px}
+.tfoot .cd span.n{color:#000;padding:0 6px}
+.tfoot .cd span.x{color:#13c2c2;margin-left:12px}
+.tfoot .bar{display:flex;height:76px;padding:8px 0 22px}
+.tfoot .bar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#999;font-size:12px}
+.tfoot .bar a svg{width:22px;height:22px}
+/* showModal（微信原生） */
+.wxm{position:absolute;left:38px;right:38px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wxm .mt{font-size:17px;font-weight:600;padding:28px 22px 8px}
+.wxm .mc{font-size:15px;color:#666;padding:0 22px 26px;line-height:1.5}
+.wxm .mb{display:flex;border-top:.5px solid #e5e5e5}
+.wxm .mb a{flex:1;height:54px;line-height:54px;font-size:17px;color:#000;font-weight:500}
+.wxm .mb a+a{border-left:.5px solid #e5e5e5;color:#576b95}
+/* AtActionSheet */
+.ash{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:10px 10px 0 0;z-index:6;overflow:hidden}
+.ash .ah{text-align:center;font-size:14px;color:#999;padding:14px 12px;border-bottom:.5px solid #e5e5e5}
+.ash a{display:block;text-align:center;height:56px;line-height:56px;font-size:16px;color:#333;border-bottom:.5px solid #e5e5e5}
+.ash a.red{color:red}
+.ash a.gray{color:#999}
+.ash a.cc2{border-top:6px solid #f7f7f7;border-bottom:none;font-size:16px;padding-bottom:20px;height:76px}
+/* AtModal 输入框 */
+.atm{position:absolute;left:46px;right:46px;top:42%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.atm .mc2{padding:20px}
+.atm .mc2 b{display:block;text-align:center;font-size:15px}
+.atm .mc2 .ipt{margin-top:25px;background:#f5f6f7;padding:7px 6px;font-size:15px;border-radius:4px;color:#999}
+.atm .mc2 .ipt.v{color:#333}
+.atm .mb{display:flex;border-top:.5px solid #e5e5e5}
+.atm .mb a{flex:1;height:44px;line-height:44px;text-align:center;font-size:14px;color:#333}
+.atm .mb a+a{border-left:.5px solid #e5e5e5;color:#13c2c2}
+/* wx.showLoading / showToast */
+.wxl{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);border-radius:10px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:14px}
+.wxl i.sp2{width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%}
+.wxl i.ok{width:36px;height:20px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg);margin-top:-8px}
+.wxt{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:rgba(17,17,17,.75);color:#fff;border-radius:6px;padding:10px 16px;font-size:14px;z-index:7;white-space:nowrap}
+/* Empty */
+.emp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#999;font-size:12px}
+.emp .ei{width:112px;height:80px;border-radius:8px;background:linear-gradient(180deg,#f1f4f6,#fff);border:1px dashed #d9dee2;display:grid;place-items:center;color:#c9ced3}
+.emp .ei svg{width:34px;height:34px}
+/* 详情 */
+.chn{position:relative;height:235px;padding:0 12px}
+.cch{border-radius:9px;margin-top:12px;overflow:hidden}
+.cch .tp{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.cch .lf{display:flex;align-items:center;gap:12px}
+.cch .pav{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:700;font-size:14px}
+.cch .lf b{color:#fff;font-size:14px}
+.cch .rt{text-align:right;color:rgba(255,255,255,.8);font-size:14px}
+.cch .rt b{display:block;color:#fff;font-weight:700}
+.cch .rt span{display:block;font-size:12px;margin-top:4px}
+.cch .ub{padding:6px 12px;text-align:right;color:#fff;font-size:12px;background:rgba(255,255,255,.3)}
+.cch.lt{background:#f1f5fe}
+.cch.lt .lf b{color:#000}
+.cch .bind{background:#fff;border-radius:4px;font-size:12px;width:70px;height:25px;line-height:25px;text-align:center}
+.dtl{display:flex;flex-wrap:wrap;padding:0 12px;margin-bottom:12px}
+.dtl .notag{font-size:13px;color:#999}
+.sl3{display:flex}
+.sl3 div{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.sl3 b{font-size:27px}
+.sl3 span{font-size:12px;margin-top:3px}
+.tyl .ty{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.tyl .ty:last-child{border-bottom:none}
+.tyl .ty .pi{width:18px;height:18px;color:#13c2c2;flex:none}
+.tyl .ty .pi svg{width:18px;height:18px}
+.tyl .ty span{flex:1}
+.tyl .ty em{font-style:normal;color:#999;font-size:16px}
+.opt{display:flex;padding:12px;background:#fff;gap:0}
+.opt a{flex:1;text-align:center;padding:6px 0;font-size:13px;background:#fff;color:#333;border-radius:4px}
+.opt a.on{background:#4ed1d1;color:#fff}
+.ctb{padding:12px;margin-top:12px;background:#fff;font-size:0}
+.ctb .si2{display:inline-block;width:46%;margin:2%;background:#f0f0f0;padding:10px 12px;border-radius:4px;vertical-align:top}
+.ctb .si2 span{display:block;color:#999;font-size:12px}
+.ctb .si2 b{display:block;font-size:18px;font-weight:400;color:#333}
+.ctb .ec{margin:2%;border-top:.5px solid #f0f0f0;font-size:14px}
+.ctb .ec .cn{font-weight:700;margin:12px 0}
+.cl{padding:0 12px}
+.cit{margin:12px 0;background:#f0f0f0;padding:10px 12px;border-radius:4px}
+.cit .cn2{display:flex;align-items:baseline;font-size:14px}
+.cit .cn2 span{font-size:12px;margin-left:8px;color:#333}
+.cit .rw{display:flex}
+.cit .rw div{flex:1}
+.cit .rw span{display:block;color:#999;font-size:12px}
+.cit .rw b{display:block;font-size:18px;font-weight:400}
+/* 门店码浮层（AtFloatLayout 100vh） */
+.qrl{position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;border-radius:12px;z-index:6;overflow:hidden}
+.qrl .lh{height:81px;display:flex;align-items:flex-end;padding-bottom:12px;position:relative}
+.qrl .lh .x{position:absolute;left:12px;bottom:10px;font-size:26px;font-weight:700;line-height:26px}
+.qrl .lh b{flex:1;text-align:center;font-size:16px;font-weight:400}
+.qrl .lb{padding:36px 27px}
+.qrl .qc{border-radius:12px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 0 6px rgba(0,0,0,.04)}
+.qrl .qh{padding:27px 19px;background:#13c3c3;color:#fff}
+.qrl .qh span{display:block;font-weight:700;font-size:14px}
+.qrl .qh b{display:block;font-size:23px;margin-top:18px}
+.qrl .qb{padding:43px 0 22px;text-align:center}
+.qrl .qq{margin:auto;width:60%;padding:6px;border:.5px solid #f5f6f7;border-radius:2px}
+.qrl .qb .nt{margin-top:18px;color:#999;font-size:14px}
+.qrl .sv{width:90%;margin:38px auto 0;text-align:center;font-size:16px;color:#fff;background:#13c2c2;border-radius:6px;padding:12px 0}
+.qrsvg{width:100%;display:block}
+/* 编辑页 */
+.ats{display:flex;background:#fff;height:44px;border-bottom:.5px solid #eee}
+.ats a{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:#333;position:relative}
+.ats a.on{color:#13c2c2}
+.ats a.on:after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:2px;background:#13c2c2}
+.fc{margin:12px;padding:0 12px;background:#fff;border-radius:6px;overflow:hidden}
+.fc .fh{padding:12px;margin:0 -12px;font-weight:700;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.fi2{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.fi2 .lb2{display:flex;align-items:center;margin-right:6px;flex:none}
+.fi2 .lb2 i{font-style:normal;color:#f00}
+.fi2 .iv{flex:1;text-align:right;color:#999}
+.fi2 .iv.v{color:#333}
+.fi2 .ex{margin-left:12px;padding-left:12px;border-left:.5px solid #f0f0f0;color:#13c2c2;display:grid;place-items:center}
+.fi2 .ex svg{width:20px;height:20px}
+.fi2 .ar2{color:#999;margin-left:6px}
+.fi2.sel .lb2{width:100px}
+.fta{padding:12px 0 12px;border-bottom:.5px solid #f0f0f0;min-height:174px;color:#999;font-size:14px}
+.sub{font-size:13px;color:#999;padding-top:12px}
+.sub.red{color:red}
+.upi{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.upi .lb2 i{font-style:normal;color:#f00}
+.upb{width:64px;height:64px;border-radius:4px;background:#f7f7f7;display:grid;place-items:center;color:#ccc;font-size:28px;font-weight:200}
+.bbg{flex:none;background:#fff;padding:14px 5px 30px;box-shadow:0 -1px 10px rgba(0,0,0,.1);display:flex}
+.bbg .l{flex:1}
+.bbg .r{flex:1;display:flex}
+.bbg a{min-width:100px;margin-right:9px;border-radius:6px;padding:9px 10px;text-align:center;font-size:15px;font-weight:700}
+.bbg a.c{background:#fafafa;color:#4ed1d1}
+.bbg a.s{background:#4ed1d1;color:#fff}
+/* 选择类型 */
+.stp{padding:12px}
+.stp .tt2{background:#fff;margin-bottom:12px;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.stp .tt2 .tth{padding:8px;border-bottom:.5px solid #e5e6e7;color:#999;font-size:14px}
+.stp .tl3{display:flex;flex-wrap:wrap}
+.stp .tl3 div{width:33.33%;height:100px;padding:12px;text-align:center}
+.stp .tl3 .tic{width:42px;height:42px;margin:6px auto 4px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.stp .tl3 .tic svg{width:24px;height:24px}
+.stp .tl3 span{font-size:13px;color:#000}
+/* 成员页 */
+.sfl .sfi{padding:0 12px;display:flex;align-items:center}
+.sfl .sck{width:20px;height:20px;border-radius:50%;border:.5px solid #e3e3e3;margin-right:12px;flex:none}
+.sfl .sck.on{background:#13c2c2;border-color:#13c2c2;display:grid;place-items:center}
+.sfl .sck.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.sfl .sav{width:30px;height:30px;margin-right:12px;background:#f1f1f1;border-radius:6px;display:grid;place-items:center;color:#c8c8c8;flex:none}
+.sfl .sav svg{width:20px;height:20px}
+.sfl .snm{flex:1;padding:12px 0;border-bottom:.5px solid #f5f6f7;display:flex;align-items:center;font-size:14px}
+.sfl .snm .ty2{margin-left:10px;font-size:11px;flex:1}
+.sfl .snm .sm{font-size:10px;margin-right:6px;color:#424141}
+.swt{width:52px;height:32px;border-radius:16px;background:#e5e5e5;position:relative;flex:none}
+.swt:after{content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.swt.on{background:#13c2c2}.swt.on:after{left:22px}
+.sff{flex:none;background:#f5f6f7;border-top:.5px solid #e3e3e3;display:flex;padding-bottom:25px}
+.sff a{margin:12px auto 0;border-radius:4px;width:45%;padding:9px 0;text-align:center;font-size:16px;color:#13c2c2;background:#e9ebec}
+/* 三方平台 */
+.mcd{margin:12px;padding:12px;background:#fff;border-radius:9px}
+.mcd .mh{display:flex;justify-content:space-between;font-size:12px}
+.mcd .mh b{color:#000;font-weight:800}
+.mcd .mh span{color:#999}
+/* 架构 / 网格 / 分组 */
+.dtp{padding:0 6px 86px}
+.dh2{padding:0 30px}
+.dh2 span{display:block;padding:6px 0;font-size:14px;color:#999;margin-top:12px}
+.tgi{display:flex;align-items:center;padding:12px;border-radius:6px;background:#fff;margin-bottom:12px}
+.tgi .tic2{width:18px;height:18px;color:#13c2c2;flex:none}
+.tgi .tic2 svg{width:18px;height:18px}
+.tgi b{flex:1;font-size:15px;font-weight:400;margin-left:12px;color:#333}
+.tgi em{font-style:normal;color:#999;font-size:16px}
+.tgi .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #ccc;margin-right:12px;flex:none}
+.tgi .rd.on{border:6px solid #13c2c2}
+.tgi .mav{width:28px;height:28px;border-radius:4px;background:#e8f4f4;color:#13c2c2;display:grid;place-items:center;flex:none}
+.tgi .mav svg{width:18px;height:18px}
+.tgi .mnm{margin-left:8px;font-size:14px}
+.lit{background:#fff;border-radius:6px;padding:12px 8px;margin:6px}
+.lit .tp2{display:flex;padding-bottom:5px}
+.lit .pic{width:90px;height:70px;border-radius:6px;margin-right:12px;background:linear-gradient(135deg,#dfeef0,#b9dde0);flex:none;display:grid;place-items:center;color:#7fbcbc}
+.lit .pic svg{width:24px;height:24px}
+.lit .rt2{flex:1;min-width:0}
+.lit .h2{display:flex;align-items:center;font-weight:700;font-size:16px}
+.lit .h2 span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;margin-right:5px}
+.lit .nt2{color:#999;font-size:12px;margin-top:7px;display:flex;align-items:center;justify-content:space-between}
+.lit .nt2 .cb{width:19px;height:19px;border-radius:4px;border:1.5px solid #ccc;flex:none}
+.lit .nt2 .cb.on{background:#13c2c2;border-color:#13c2c2}
+.lit .bt2{display:flex;align-items:center;justify-content:space-between;color:#999;font-size:12px}
+.lit .bt2 .ab{width:60px;padding:5px 0;text-align:center;background:#ededed;color:#212121;border-radius:4px;font-size:12px;font-weight:700}
+.lit .bt2 .ab.done{background:none;color:#aba9a9}
+.b1{flex:none;display:flex;background:#fff}
+.b1 a{flex:1;font-weight:700;padding:18px 0 42px;text-align:center;color:#13c2c2;font-size:14px}
+.b1.g{background:#f5f6f7;border-top:.5px solid #e3e3e3}
+.b1.g a{font-weight:400;padding:14px 0 42px}
+.b2{flex:none;border-top:.5px solid #e3e3e3;padding:11px 32px 26px;display:flex;gap:9px;background:#fff}
+.b2 a{flex:1;height:41px;line-height:41px;font-size:15px;font-weight:700;text-align:center;border-radius:4px}
+.b2 a.d{color:#13c2c2;background:#f0f0f0}
+.b2 a.p{color:#fff;background:#13c2c2}
+.sti2{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.sti2 .ic3{width:25px;height:25px;border-radius:4px;background:linear-gradient(135deg,#dfeef0,#b9dde0);flex:none}
+.sti2 b{flex:1;font-size:15px;font-weight:400;margin-left:12px;color:#333}
+.sti2 em{font-style:normal;color:#999}
+.sti2 .cb{width:19px;height:19px;border-radius:4px;border:1.5px solid #ccc;margin-left:12px}
+.sti2 .cb.on{background:#13c2c2;border-color:#13c2c2}
+/* 城市架构 AtIndexes */
+.idx{position:relative;background:#fff}
+.idx .ih{background:#f7f7f7;color:#333;font-size:14px;padding:4px 16px}
+.idx .ir{padding:12px 16px;font-size:15px;border-bottom:.5px solid #eee;margin-right:22px}
+.idx .bar3{position:absolute;right:2px;top:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#13c2c2}
+/* 选择页 */
+.asb{display:flex;align-items:center;gap:6px;background:#f7f7f7;padding:6px 8px}
+.asb .in{flex:1;height:30px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;color:#999;font-size:14px}
+.gsi{display:flex;align-items:center;padding:20px;margin:0 12px 12px;background:#fff;border-radius:5px}
+.gsi .gi{width:20px;height:20px;margin-right:15px;color:#13c2c2;flex:none}
+.gsi .gi svg{width:20px;height:20px}
+.gsi b{flex:1;font-size:14px;color:#333}
+.gsi .ok3{width:20px;height:20px;border-radius:50%;background:#13c2c2;display:grid;place-items:center;flex:none}
+.gsi .ok3:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.sck2 .lb3{padding:12px;font-size:14px}
+.sck2 .card3{background:#fff;border-radius:6px;margin:0 12px;display:flex;flex-wrap:wrap;padding:0 0 6px 6px}
+.sck2 .card3 span{background:#f6f6f6;font-size:10px;border-radius:12px;padding:6px 12px;margin:6px 6px 0 0}
+.sck2 .opt3{margin:0 12px;padding-left:16px;background:#fff;border-bottom:.5px solid #f6f6f6}
+.sck2 .opt3 div{display:flex;align-items:center;padding:12px 16px 12px 0;font-size:14px}
+.sck2 .ci3{width:20px;height:20px;border-radius:50%;border:1px solid rgba(19,194,194,.2);margin-right:12px;flex:none}
+.sck2 .ci3.on{background:#13c2c2;border:none;display:grid;place-items:center}
+.sck2 .ci3.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.sck2 .bb3{display:flex;gap:12px;padding:10px 12px 28px;background:#fff}
+.sck2 .bb3 a{flex:1;text-align:center;padding:10px 0;border-radius:6px;font-size:15px}
+/* 裂变群 */
+.gl .tp3{display:flex;margin-top:6px}
+.gl .qrp{width:70px;height:70px;border-radius:6px;margin-right:12px;flex:none;border:.5px solid #eee;padding:4px}
+.gl .rt3{flex:1;min-width:0}
+.gl .h3{display:flex;align-items:center;font-weight:700;font-size:16px}
+.gl .h3 span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.gl .h3 span.hint{font-size:11px;font-weight:400}
+.gl .h3 i.cp2{width:15px;height:15px;color:#999;flex:none}
+.gl .h3 i.cp2 svg{width:15px;height:15px}
+.gl .nt3{color:#999;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl .nt3.wrap{white-space:normal;word-break:break-all}
+.gl .nt3 span.ok{color:green}
+.gl .r4{display:flex;justify-content:space-between;margin-top:10px;color:#999;font-size:12px}
+.gl .r4 span.s{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gl .ft4{display:flex;align-items:center;margin-top:5px}
+.gl .ft4 .mo{width:25px;height:25px;border-radius:4px;background:#f2f2f2;font-size:13.5px;font-weight:500;text-align:center;line-height:17px}
+.gl .ft4 .sp1{flex:1}
+.gl .ft4 .bt{background:#f2f2f2;padding:5px 20px;border-radius:4px;font-size:13.5px}
+.rmk{padding:12px 0;color:#999;font-size:14px;min-height:90px}
+/* ===== 门店号专用 ===== */
+.qrsvg{width:100%;height:100%;display:block}
+/* 渠道码 常用工具（两列） */
+.opg{display:flex;flex-wrap:wrap;border-top:.5px solid #f2f2f2}
+.opg div{width:50%;padding:15px 12px;display:flex;align-items:center;gap:12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.opg div:nth-child(odd){border-right:.5px solid #f2f2f2}
+.opg div i{width:18px;height:18px;color:#13c2c2;flex:none}
+.opg div i svg{width:18px;height:18px}
+/* 列表卡片（getNode） */
+.ic .row{display:flex;align-items:center}
+.ic .qa{width:66px;height:66px;border-radius:50%;background:#9ac3e5;overflow:hidden;flex:none;padding:9px}
+.ic .qa .qi{width:100%;height:100%;background:#fff;padding:2px}
+.ic .ih{margin-left:12px;flex:1;min-width:0}
+.ic .t{display:flex;align-items:center;justify-content:space-between}
+.ic .t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic .t span{color:#a8dda2;font-size:12px;min-width:20%;text-align:right;margin-left:6px;flex:none}
+.ic .ex{font-size:12px;color:#999;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic .icn{display:flex;flex-wrap:wrap;align-items:center;color:#999;font-size:13px;margin-top:2px}
+.ic .icn.icb{justify-content:space-between;flex-wrap:nowrap;margin-top:8px}
+.ic .icn .cpy:before{content:"|";margin:0 9px;color:#999}
+.ic .icn .tm{font-size:12px}
+.ic .ft{display:flex;align-items:center;margin-top:5px}
+.ic .ft .mo{width:25px;height:25px;border-radius:4px;background:#f2f2f2;font-size:13.5px;font-weight:500;text-align:center;line-height:17px;color:#000}
+.ic .ft .sp1{flex:1}
+.ic .ft .bt{background:#f2f2f2;padding:5px 17px;border-radius:4px;font-size:13.5px;margin-left:10px}
+.ash a.or{color:#e2a50c}
+.pk.one div{justify-content:center}
+/* 门店号详情头卡 */
+.dhd{background:#13c2c2;color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.dhd .qa{width:66px;height:66px;border-radius:50%;background:#9ac3e5;overflow:hidden;flex:none;padding:9px}
+.dhd .qa .qi{width:100%;height:100%;background:#fff;padding:2px}
+.dhd .inf{margin-left:12px;flex:1;min-width:0}
+.dhd .inf b{display:block;font-size:15px}
+.dhd .inf span{display:block;font-size:12px;margin-top:2px}
+.dhd .qic{width:22px;height:22px;color:#fff;flex:none}
+.dhd .qic svg{width:22px;height:22px}
+.dnt{padding:0 12px 12px;margin-top:-25px;position:relative}
+.dnt .ci{margin-top:10px;border-radius:4px}
+.cs{display:flex;align-items:center;padding:12px;font-size:14px}
+.cs .nm{flex:1}
+.cs a{background:#13c2c2;color:#fff;font-size:12px;padding:2px 10px;border-radius:6px}
+.dtg{display:flex;flex-wrap:wrap;padding:0 12px 12px}
+.dtg .tgt{margin:0 6px 0 0}
+.dtg .notag{font-size:13px;color:#999}
+/* 卡片内 AtTabs */
+.cts{display:flex;border-bottom:.5px solid #eee}
+.cts a{flex:1;text-align:center;font-size:14px;padding:11px 0;color:#333;position:relative}
+.cts a.on{color:#13c2c2}
+.cts a.on:after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:2px;background:#13c2c2}
+/* 扫码演示预览 */
+.pv{background:#fff;padding:24px 16px;position:relative}
+.pv .pi{position:absolute;top:18px;right:12px;transform:rotate(45deg);font-size:12px;color:#fff;background:#d4d7d8;padding:2px 8px;border-radius:2px;font-weight:700;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pv .ph{border-radius:6px;overflow:hidden;background:#fdfdfd;box-shadow:0 1px 6px rgba(0,0,0,.1)}
+.pv .hh{padding:16px;text-align:center;font-size:15px;font-weight:700;background:#fff}
+.pv .br{height:20px;background:#f5f6f7;margin-bottom:20px}
+.pv .hb{padding:0 10px 60px;position:relative}
+.pv .r2{display:flex;gap:5px}
+.pv .bgi{flex:1;aspect-ratio:9/16;border-radius:3px;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffe9c7,#ffb86b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#a5541c;font-size:11px;font-weight:700}
+.pv .bgi.f{background:linear-gradient(180deg,#d8f3ee,#7fd3c6);color:#1d6e66}
+.pv .bgi .qb2{width:46%;aspect-ratio:1;background:#fff;padding:3px;border-radius:3px}
+.pv .bgi .bn{width:60%;height:14px;border-radius:7px;background:rgba(255,255,255,.75)}
+.pv .bgi.one{flex:none;width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#2c3e50,#4a6274);color:#fff}
+.pv .lbls{display:flex}
+.pv .lbls div{flex:1;text-align:center;font-size:14.5px;font-weight:700;padding-top:16px}
+/* 欢迎语演示 */
+.wel{margin:12px auto;width:325px;height:520px;border-radius:24px;border:6px solid #222;background:#f4f4f4;padding:22px 6px 10px;overflow:hidden}
+.wb{display:flex;gap:6px;margin:8px 4px}
+.wb .a{width:25px;height:25px;border-radius:50%;background:#add8e6;flex:none}
+.wb .c{background:#fff;border-radius:5px;padding:10px;font-size:13px;max-width:78%;line-height:1.45}
+.wb .lk b{display:block;font-size:13px;font-weight:400}
+.wb .lk .dd{display:flex;gap:8px;margin-top:6px;font-size:11px;color:#999}
+.wb .lk .dd span{flex:1}
+.wb .lk .dd i{width:25px;height:25px;border-radius:3px;background:linear-gradient(135deg,#ffd29a,#ff8a3d);flex:none}
+.wb .mp{width:62%;padding:8px 10px}
+.wb .mp b{display:block;font-size:12px;font-weight:400;margin-bottom:6px}
+.wb .mp i{display:block;width:100%;aspect-ratio:5/4;border-radius:3px;background:linear-gradient(135deg,#bfe9e9,#13c2c2)}
+/* 门店码浮层按钮 */
+.qbt{display:flex;margin-top:38px}
+.qbt div{flex:1;text-align:center;font-size:12px;color:#999;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qbt div i{width:20px;height:20px;color:#555}
+.qbt div svg{width:20px!important;height:20px!important}
+.qrl .lh .cl2{position:absolute;left:12px;bottom:12px;font-size:15px}
+/* 浮层（AtFloatLayout） */
+.afl{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;z-index:6;max-height:60%;overflow:hidden}
+.afl .stf{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:.5px solid #ededed;font-size:14px}
+.afl .stf .l{display:flex;align-items:center;gap:6px}
+.afl .stf .l i{width:25px;height:25px;border-radius:4px;background:#e8f4f4;flex:none}
+.afl .stf .ck{color:#13c2c2;font-size:15px}
+.cal .chd{display:flex;align-items:center;justify-content:center;padding:14px;font-size:15px;position:relative}
+.cal .chd .ok2{position:absolute;right:12px;top:14px;color:#13c2c2;font-size:15px}
+.cal .wk,.cal .dg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px}
+.cal .wk{color:#999;padding:6px 0}
+.cal .dg span{height:38px;line-height:38px}
+.cal .dg span.g{color:#ccc}
+.cal .dg span.s{background:#13c2c2;color:#fff;border-radius:50%}
+.cal .dg span.m{background:#e6f9f9}
+/* 编辑页附加 */
+.sdesc{font-size:13px;color:red;padding:12px 0}
+.ins{text-align:right;padding:6px 0 10px;color:#13c2c2;font-size:13px;border-bottom:.5px solid #f0f0f0}
+.addat{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 0;color:#36cfc9;background:#f9fafb;border-radius:5px;margin:10px 0;font-size:14px}
+.addat i{width:20px;height:20px}
+.addat svg{width:20px!important;height:20px!important}
+.atti{padding-bottom:10px}
+.atti .ah2{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 0}
+.atti .ah2 span.tl2{display:flex;gap:12px;color:#999;font-size:14px}
+.atti .im{height:120px;border-radius:4px;background:linear-gradient(135deg,#ffe2c2,#ff9f5a)}
+.fi2 .sw{margin-left:auto}
+/* 模板列表 */
+.tpl{padding:0 12px 80px}
+.tpc{margin-top:10px;background:#fff;border-radius:4px}
+.tpc .h{font-size:13px;color:#999;padding:8px 12px;border-bottom:.5px solid #f0f0f0}
+.tpc .r{display:flex;align-items:center;padding:12px 0;margin:0 12px;border-bottom:.5px solid #f0f0f0;font-size:15px}
+.tpc .r:last-child{border-bottom:none}
+.tpc .r .ti{width:15px;height:15px;margin-right:12px;color:#13c2c2;flex:none}
+.tpc .r .ti svg{width:15px;height:15px}
+.tpc .r .th{width:15px;height:15px;margin-right:12px;border-radius:2px;flex:none;background:linear-gradient(135deg,#ffd29a,#ff8a3d)}
+.tpc .r span{flex:1}
+.tpc .r em{font-style:normal;color:#999}
+.tpc .r .ck{color:#4ed1d1;font-size:15px}
+.fsrt{color:#b4b4b4;margin-left:12px;font-size:13px}
+/* 模板预览 / 编辑 */
+.tpi{padding:14px;display:flex;align-items:center;border-bottom:.5px solid #e3e3e3;margin:0 14px;padding-left:0;padding-right:0}
+.tpi .ic4{width:60px;height:60px;border-radius:6px;margin-right:12px;background:#e6f9f9;color:#13c2c2;display:grid;place-items:center;flex:none}
+.tpi .ic4 svg{width:30px;height:30px}
+.tpi b{display:block;font-size:16px}
+.tpi span{display:block;font-size:12px;color:#999;margin-top:4px}
+.tcard{margin:12px;background:#fff;border-radius:6px;padding:0 12px}
+.tcard .tn2{padding:12px 0;font-size:15px;font-weight:700;border-bottom:.5px solid #f0f0f0}
+.tcard .tn2.ph2{color:#999;font-weight:700}
+.cfg .ct2{padding:12px 0;font-size:15px;font-weight:700}
+.cfg .stp2{padding-left:31px;position:relative;padding-bottom:14px}
+.cfg .stp2:before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:1px;background:#e3e3e3}
+.cfg .stp2:last-child:before{display:none}
+.cfg .sh{display:flex;align-items:center;gap:8px;font-size:13px;margin-left:-31px}
+.cfg .sh i{width:21px;height:21px;border-radius:50%;background:#999;color:#fff;display:grid;place-items:center;flex:none}
+.cfg .sh i svg{width:12px;height:12px}
+.cfg .upg{width:70px;height:70px;border-radius:4px;background:#f7f7f7;margin-top:8px;display:grid;place-items:center;color:#ccc;font-size:28px;font-weight:200}
+.cfg .upg.img{background:linear-gradient(180deg,#ffe9c7,#ffb86b)}
+.cfg .upg.img.f{background:linear-gradient(180deg,#d8f3ee,#7fd3c6)}
+.cfg .gs{width:70%;margin-top:8px;padding:8px 0;text-align:center;background:#13c2c2;color:#fff;border-radius:6px;font-size:14px}
+.cfg .gs.dis{background:#13c2c240}
+/* 热区设计器 */
+.dz{background:#000;color:#fff}
+.dz .dzh{height:44px;display:flex;align-items:center;padding:0 12px;position:relative}
+.dz .dzh .x{font-size:16px}
+.dz .dzh .cur{position:absolute;right:15px;top:6px;font-size:10px}
+.dz .cv{margin:0 0 0;height:560px;position:relative;background:linear-gradient(180deg,#ffe9c7,#ffb86b);overflow:hidden}
+.dz .cv .bgt{position:absolute;left:0;right:0;top:40px;text-align:center;color:#a5541c;font-size:22px;font-weight:800;letter-spacing:2px}
+.dz .cv .bgs{position:absolute;left:0;right:0;top:76px;text-align:center;color:#a5541c;font-size:12px}
+.hz{position:absolute;border:1px dashed #999;background:#13c2c240}
+.hz.on{border-color:#13c2c2;background:#ff700740}
+.hz .qi{position:absolute;inset:0;background:#fff;padding:4px}
+.hz .hd2{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #13c2c2;margin:-5px 0 0 -5px}
+.hz .hd2.del{background:red;border-color:red}
+.hz .lb4{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#fff;font-weight:700}
+.dzt{flex:none;background:#000;display:flex;justify-content:space-around;padding:10px 0 15px}
+.dzt div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#fff}
+.dzt div i{width:21px;height:21px}
+.dzt div svg{width:21px!important;height:21px!important}
+.dzo{position:absolute;left:0;right:0;bottom:0;background:#000;display:flex;justify-content:space-around;padding:10px 0 15px;z-index:4;border-top:.5px solid #333}
+.dzo div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#fff}
+.dzo div i{width:21px;height:21px}
+.dzo div svg{width:21px!important;height:21px!important}
+.dzo div.dn{justify-content:center;font-size:16px}
+.hsp{position:absolute;left:0;right:0;bottom:0;height:60%;background:#fff;border-radius:24px 24px 0 0;z-index:6;color:#333;padding:24px 16px 0}
+.hsp .hn{font-size:15px;font-weight:700;padding:10px 0;border-bottom:.5px solid #f0f0f0;color:#999}
+.hsp .hn.v{color:#333}
+.hsp .fi2 .lb2{width:auto}
+.szr{padding:6px 0;border-bottom:.5px solid #f0f0f0}
+.szr .tp4{display:flex;align-items:center;font-size:14px;padding:6px 0}
+.szr .tp4 b{width:70px;font-weight:400}
+.szr .tp4 span{color:#333}
+.sld{height:28px;position:relative;margin:0 4px}
+.sld:before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:#e9e9e9}
+.sld i{position:absolute;left:0;top:13px;height:2px;background:#13c2c2}
+.sld b{position:absolute;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);margin-left:-9px}
+/* 桌贴 */
+.stk{position:relative;margin-top:8px;border-radius:3px;overflow:hidden;aspect-ratio:3/2;background:linear-gradient(135deg,#2c3e50,#4a6274)}
+.stk .sq{position:absolute;background:#fff;padding:3px}
+.stk .stx{position:absolute;color:#fff;font-weight:700}
+.stk .cx{position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:12px;line-height:18px;text-align:center}
+.stk .brand{position:absolute;left:12px;top:12px;color:#ffd29a;font-size:14px;font-weight:800}
+.sinp{padding:6px 0}
+.sinp .sn{font-size:13px}
+.sinp .sn i{font-style:normal;color:red;margin-left:10px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ 1 门店号首页 subpages/ip/index（InfoPage，橙色自定义头） ============ -->
+<div class="board" data-s="home">
+  <div class="screen" data-cap="门店号 Tab|橙色 10vh 头只有返回；头卡 +「创建一个门店号」+ 企业全部门店号 / 门店号数据 / 最新动态；扫码次数写死 0">
+    <div class="phone" data-head="orange" data-back>
+      <div class="body">
+        <div class="ihd"><div class="ii"><i data-i="ip"></i></div><div class="inf"><b>门店号</b><span>门店号是商家为区分不同分店、柜台或销售点而设置的唯一标识符，可以用于内部管理、库存跟踪、财务核算或顾客服务</span></div></div>
+        <div class="icont">
+          <div class="mainfn" data-go="edit"><span class="fi"><i data-i="ip"></i></span><span>创建一个门店号</span></div>
+          <div class="ci" data-go="list"><div class="ct"><span>企业全部门店号</span><em>›</em></div>
+            <div class="cnt"><div class="n"><b>86</b><span>个</span></div><div class="s"><span>累计引流客户</span><span>12,408</span></div></div></div>
+          <div class="ci"><div class="ct"><span>门店号数据</span></div>
+            <div class="cc">
+              <div class="sl"><div><b>86</b><span>门店号总数</span></div><div><b>12408</b><span>添加人数</span></div><div><b>0</b><span>扫码次数</span></div></div>
+              <div class="eo"><span class="on2">日期范围</span><div class="tl"><span class="att on">近7天</span><span class="att">近30天</span><span class="att">自定义</span></div></div>
+              <div class="eo"><span class="on2">选择指标</span><div class="tl"><span class="att on">新增门店</span><span class="att">门店总数</span></div></div>
+              <div class="chart" data-line="3,5,2,6,4,8,5" data-x="12/02,12/03,12/04,12/05,12/06,12/07,12/08" data-c="3"></div>
+            </div></div>
+          <div class="ci"><div class="ct"><span>最新动态</span><em>查看全部 ›</em></div>
+            <div class="trd"><div class="y">2026年</div><div class="m">12月</div>
+              <div class="d"><div class="tt"><b>09</b><span>今天</span></div><div class="il">
+                <div class="it"><div class="a"><i class="ok"></i><span>万象城店 A08</span></div><div class="b"><span>张伟</span><span>门店号</span></div><div class="c">10:32</div></div>
+              </div></div></div></div>
+        </div>
+      </div>
+      <div class="itab"><a class="on"><i data-i="ip"></i><span>门店号</span></a><a><i data-i="qr"></i><span>渠道码</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="渠道码 Tab|无「创建一个」；企业全部渠道码 + 常用工具（渠道码标签、更多工具无动作）+ 最新动态（与门店号 Tab 同一个 taskEvent）">
+    <div class="phone" data-head="orange" data-back>
+      <div class="body">
+        <div class="ihd"><div class="ii"><i data-i="qr"></i></div><div class="inf"><b>渠道码</b><span>渠道码​​指在商业、营销或技术场景中用于标识或区分不同来源、渠道的特定编码。</span></div></div>
+        <div class="icont">
+          <div class="ci" data-go="list-state"><div class="ct"><span>企业全部渠道码</span><em>›</em></div>
+            <div class="cnt"><div class="n"><b>24</b><span>个</span></div><div class="s"><span>累计引流客户</span><span>12,408</span></div></div></div>
+          <div class="ci"><div class="ct"><span>常用工具</span></div>
+            <div class="opg"><div><i data-i="tag"></i><span>渠道码标签</span></div><div data-go="home-state"><i data-i="tag"></i><span>渠道码检查</span></div><div><i data-i="tag"></i><span>更多工具</span></div></div></div>
+          <div class="ci"><div class="ct"><span>最新动态</span><em>查看全部 ›</em></div>
+            <div class="trd"><div class="y">2026年</div><div class="m">12月</div>
+              <div class="d"><div class="tt"><b>09</b><span>今天</span></div><div class="il">
+                <div class="it"><div class="a"><i class="ok"></i><span>万象城店 A08</span></div><div class="b"><span>张伟</span><span>门店号</span></div><div class="c">10:32</div></div>
+              </div></div></div></div>
+        </div>
+      </div>
+      <div class="itab"><a><i data-i="ip"></i><span>门店号</span></a><a class="on"><i data-i="qr"></i><span>渠道码</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="管理 Tab|不显示头卡；门店号总开关 + 七项菜单（名称与说明照 menuList），后三项无地址">
+    <div class="phone" data-head="orange" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mgi"><div class="tx"><div class="r1"><b>门店号总开关</b></div><div class="nd">关闭本企业所有门店号加好友开关</div></div><span class="swt on"></span></div>
+          <div class="mgi" data-go="catalog"><span class="ic2"><i data-i="group"></i></span><div class="tx"><div class="r1"><b>门店号分组管理</b></div><div class="nd">通过定义不同的场景分组，我们可以结合门店号的场景对门店号进行分组管理</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="tag"></i></span><div class="tx"><div class="r1"><b>门店号标签管理</b></div><div class="nd">通过定义门店号标签，我们可以更细分的管理门店号。</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="tpl"><span class="ic2"><i data-i="layers"></i></span><div class="tx"><div class="r1"><b>门店号模板管理</b></div><div class="nd">通过定义门店号模板，我们可以更好的管理门店号。</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="sticker"><span class="ic2"><i data-i="layers"></i></span><div class="tx"><div class="r1"><b>桌贴模板管理</b></div><div class="nd">通过定义桌贴模板，我们可以更好的管理门店号。</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="shield"></i></span><div class="tx"><div class="r1"><b>门店号异常扫描</b></div><div class="nd">设置门店号问题扫码和提醒规则</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="scan"></i></span><div class="tx"><div class="r1"><b>门店号扫码查询</b></div><div class="nd">查询门店号扫码日志记录</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="stream"></i></span><div class="tx"><div class="r1"><b>门店号管理日志</b></div><div class="nd">门店号管理操作日志查询和追踪</div></div><span class="gt">›</span></div>
+        </div>
+      </div>
+      <div class="itab"><a><i data-i="ip"></i><span>门店号</span></a><a><i data-i="qr"></i><span>渠道码</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2 首页状态 ============ -->
+<div class="board" data-s="home-state">
+  <div class="screen" data-cap="自定义日期|点「自定义」弹 AtFloatLayout 日历，右上「确定」；未选提示「请选择时间范围」，不足 1 天提示「请至少选择1天」">
+    <div class="phone" data-head="orange" data-back>
+      <div class="body">
+        <div class="ihd"><div class="ii"><i data-i="ip"></i></div><div class="inf"><b>门店号</b><span>门店号是商家为区分不同分店、柜台或销售点而设置的唯一标识符，可以用于内部管理、库存跟踪、财务核算或顾客服务</span></div></div>
+        <div class="icont">
+          <div class="mainfn"><span class="fi"><i data-i="ip"></i></span><span>创建一个门店号</span></div>
+          <div class="ci"><div class="ct"><span>企业全部门店号</span><em>›</em></div>
+            <div class="cnt"><div class="n"><b>86</b><span>个</span></div><div class="s"><span>累计引流客户</span><span>12,408</span></div></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="afl cal" style="max-height:none">
+          <div class="chd"><span>2026年12月</span><span class="ok2">确定</span></div>
+          <div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+          <div class="dg"><span class="g">29</span><span class="g">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="g">1</span><span class="g">2</span></div>
+          <div style="height:30px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="管理 Tab · 未实现入口|异常扫描 / 扫码查询 / 管理日志没有地址，点击 toast「开发者」；总开关切换直接提交，无确认">
+    <div class="phone" data-head="orange" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mgi"><div class="tx"><div class="r1"><b>门店号总开关</b></div><div class="nd">关闭本企业所有门店号加好友开关</div></div><span class="swt"></span></div>
+          <div class="mgi"><span class="ic2"><i data-i="group"></i></span><div class="tx"><div class="r1"><b>门店号分组管理</b></div><div class="nd">通过定义不同的场景分组，我们可以结合门店号的场景对门店号进行分组管理</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="tag"></i></span><div class="tx"><div class="r1"><b>门店号标签管理</b></div><div class="nd">通过定义门店号标签，我们可以更细分的管理门店号。</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="layers"></i></span><div class="tx"><div class="r1"><b>门店号模板管理</b></div><div class="nd">通过定义门店号模板，我们可以更好的管理门店号。</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="layers"></i></span><div class="tx"><div class="r1"><b>桌贴模板管理</b></div><div class="nd">通过定义桌贴模板，我们可以更好的管理门店号。</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="shield"></i></span><div class="tx"><div class="r1"><b>门店号异常扫描</b></div><div class="nd">设置门店号问题扫码和提醒规则</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="scan"></i></span><div class="tx"><div class="r1"><b>门店号扫码查询</b></div><div class="nd">查询门店号扫码日志记录</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="stream"></i></span><div class="tx"><div class="r1"><b>门店号管理日志</b></div><div class="nd">门店号管理操作日志查询和追踪</div></div><span class="gt">›</span></div>
+        </div>
+        <div class="wxt">开发者</div>
+      </div>
+      <div class="itab"><a><i data-i="ip"></i><span>门店号</span></a><a><i data-i="qr"></i><span>渠道码</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="渠道码检查 → 公共二级菜单|标题取 subMenuList「门店号检查」；两项：检查员工接口付费 → 账号列表，检查员工好友扩容 → 客户上限">
+    <div class="phone" data-title="门店号检查" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mgi"><span class="ic2"><i data-i="switch"></i></span><div class="tx"><div class="r1"><b>检查员工接口付费</b></div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="users"></i></span><div class="tx"><div class="r1"><b>检查员工好友扩容</b></div></div><span class="gt">›</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3 门店号列表 ip-all-list ============ -->
+<div class="board" data-s="list">
+  <div class="screen" data-cap="门店号列表（code=preQrCode）|筛选类型只有「分组」+ 分组宫格；搜索 + 排序；不限门店；Table 卡片；底部新增门店号 / 批量操作">
+    <div class="phone" data-title="门店号列表" data-back>
+      <div class="body"><div class="cp">
+        <div class="area">
+          <div class="af"><div class="eo"><span class="on2">筛选类型</span><div class="tl"><span class="att on">分组</span></div></div></div>
+          <div class="cg"><div><b>大堂</b></div><div><b>包间</b></div><div><b>外摆区</b></div></div>
+        </div>
+        <div class="sk">
+          <div class="flt"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+          <div class="pk one"><div><span>不限门店</span><i></i></div></div>
+          <div class="shh" style="font-size:14px"><span>现有门店号 86个</span></div>
+        </div>
+        <div class="tbl">
+          <div class="tn"><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>万象城店 A08（f3a9c2e1）</b><span>正常</span></div>
+              <div class="ex">门店：鲜果时光·万象城店</div><div class="ex">客服：张伟</div></div></div>
+            <div class="icn"><span class="tgt">大堂</span><span class="tgt">扫码点单</span></div>
+            <div class="icn icb"><span><span>code：f3a9c2e1</span><span class="cpy">复制</span></span><span class="tm">2026/12/08</span></div>
+            <div class="ft"><span class="sp1"><span class="mo">...</span></span><span class="bt">关闭加好友</span><span class="bt">编辑</span></div>
+          </div></div>
+          <div class="tn"><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>科技园店 B02（7d10e4b9）</b><span>关闭</span></div>
+              <div class="ex">门店：未绑定门店</div><div class="ex">客服：-</div></div></div>
+            <div class="icn"></div>
+            <div class="icn icb"><span><span>code：7d10e4b9</span><span class="cpy">复制</span></span><span class="tm">2026/12/05</span></div>
+            <div class="ft"><span class="sp1"><span class="mo">...</span></span><span class="bt">开启加好友</span><span class="bt">编辑</span></div>
+          </div></div>
+        </div>
+      </div></div>
+      <div class="tfoot"><div class="bar"><a data-go="edit"><i data-i="plus"></i><span>新增门店号</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="批量操作 · 回收|卡片前出勾选；底栏编辑标签 / 批量模板 / 回收 / 取消编辑；回收确认「确定要回收N条门店号吗?」">
+    <div class="phone" data-title="门店号列表" data-back>
+      <div class="body"><div class="cp">
+        <div class="sk">
+          <div class="flt"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+          <div class="pk one"><div><span>不限门店</span><i></i></div></div>
+          <div class="shh" style="font-size:14px"><span>现有门店号 86个</span></div>
+        </div>
+        <div class="tbl">
+          <div class="tn"><span class="tck on"></span><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>万象城店 A08（f3a9c2e1）</b><span>正常</span></div>
+              <div class="ex">门店：鲜果时光·万象城店</div><div class="ex">客服：张伟</div></div></div>
+            <div class="icn icb"><span><span>code：f3a9c2e1</span><span class="cpy">复制</span></span><span class="tm">2026/12/08</span></div>
+          </div></div>
+          <div class="tn"><span class="tck on"></span><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>科技园店 B02（7d10e4b9）</b><span>关闭</span></div>
+              <div class="ex">门店：未绑定门店</div><div class="ex">客服：-</div></div></div>
+            <div class="icn icb"><span><span>code：7d10e4b9</span><span class="cpy">复制</span></span><span class="tm">2026/12/05</span></div>
+          </div></div>
+        </div>
+      </div></div>
+      <div class="tfoot"><div class="cd"><span class="a">全选</span><span>已选择</span><span class="n">2</span><span>条数据</span><span class="x">取消选择</span></div>
+        <div class="bar"><a><i data-i="tag"></i><span>编辑标签</span></a><a><i data-i="layers"></i><span>批量模板</span></a><a><i data-i="more"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div></div>
+      <div class="mask"></div>
+      <div class="wxm"><div class="mt">回收提示</div><div class="mc">确定要回收2条门店号吗?</div><div class="mb"><a>取消</a><a>确定</a></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="卡片「...」动作单|下载桌台码（预览 preQrCode）、下载桌贴码（服务端合成后预览）为橙色字；删除为红字，确认「删除提示 / 确定要删除这条门店号吗?」">
+    <div class="phone" data-title="门店号列表" data-back>
+      <div class="body"><div class="cp">
+        <div class="tbl" style="margin-top:0">
+          <div class="tn"><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>万象城店 A08（f3a9c2e1）</b><span>正常</span></div>
+              <div class="ex">门店：鲜果时光·万象城店</div><div class="ex">客服：张伟</div></div></div>
+            <div class="icn"><span class="tgt">大堂</span><span class="tgt">扫码点单</span></div>
+            <div class="icn icb"><span><span>code：f3a9c2e1</span><span class="cpy">复制</span></span><span class="tm">2026/12/08</span></div>
+            <div class="ft"><span class="sp1"><span class="mo">...</span></span><span class="bt">关闭加好友</span><span class="bt">编辑</span></div>
+          </div></div>
+        </div>
+      </div></div>
+      <div class="mask"></div>
+      <div class="ash"><a class="or">下载桌台码</a><a class="or">下载桌贴码</a><a class="red">删除</a><a class="cc2">取消</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4 列表状态 ============ -->
+<div class="board" data-s="list-state">
+  <div class="screen" data-cap="开启 / 关闭加好友|确认原文「确定要关闭这条门店号好友功能么吗?」；确认后 showLoading「修改中」→ PUT → 刷新整页">
+    <div class="phone" data-title="门店号列表" data-back>
+      <div class="body"><div class="cp">
+        <div class="tbl" style="margin-top:0">
+          <div class="tn"><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>万象城店 A08（f3a9c2e1）</b><span>正常</span></div>
+              <div class="ex">门店：鲜果时光·万象城店</div><div class="ex">客服：张伟</div></div></div>
+            <div class="icn icb"><span><span>code：f3a9c2e1</span><span class="cpy">复制</span></span><span class="tm">2026/12/08</span></div>
+            <div class="ft"><span class="sp1"><span class="mo">...</span></span><span class="bt">关闭加好友</span><span class="bt">编辑</span></div>
+          </div></div>
+        </div>
+      </div></div>
+      <div class="mask"></div>
+      <div class="wxm"><div class="mt">操作提示</div><div class="mc">确定要关闭这条门店号好友功能么吗?</div><div class="mb"><a>取消</a><a>确定</a></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="渠道码列表（code=qrCode）|同一页：无分组宫格、卡片无「编辑」、Table 无底栏；码图仍取 preQrCode">
+    <div class="phone" data-title="门店号列表" data-back>
+      <div class="body"><div class="cp">
+        <div class="sk">
+          <div class="flt"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+          <div class="pk one"><div><span>不限门店</span><i></i></div></div>
+          <div class="shh" style="font-size:14px"><span>现有渠道码 24个</span></div>
+        </div>
+        <div class="tbl">
+          <div class="tn"><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>门店海报码（a51c0d77）</b><span>正常</span></div>
+              <div class="ex">门店：鲜果时光·万象城店</div><div class="ex">客服：李娜</div></div></div>
+            <div class="icn icb"><span><span>code：a51c0d77</span><span class="cpy">复制</span></span><span class="tm">2026/11/28</span></div>
+            <div class="ft"><span class="sp1"><span class="mo">...</span></span><span class="bt">关闭加好友</span></div>
+          </div></div>
+          <div class="tn"><div class="tcd ic">
+            <div class="row"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="ih">
+              <div class="t"><b>外卖袋码（3be82f10）</b><span>正常</span></div>
+              <div class="ex">门店：鲜果时光·科技园店</div><div class="ex">客服：王芳</div></div></div>
+            <div class="icn icb"><span><span>code：3be82f10</span><span class="cpy">复制</span></span><span class="tm">2026/11/20</span></div>
+            <div class="ft"><span class="sp1"><span class="mo">...</span></span><span class="bt">关闭加好友</span></div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="筛选无结果|分组宫格选中项青底白字；列表为空时搜索卡内 Empty「暂无数据」，与企业无门店号同一表现">
+    <div class="phone" data-title="门店号列表" data-back>
+      <div class="body"><div class="cp">
+        <div class="area">
+          <div class="af"><div class="eo"><span class="on2">筛选类型</span><div class="tl"><span class="att on">分组</span></div></div></div>
+          <div class="cg"><div><b>大堂</b></div><div style="background:#13c2c2"><b style="color:#fff">包间</b></div><div><b>外摆区</b></div></div>
+        </div>
+        <div class="sk">
+          <div class="flt"><div class="fs2"><span class="mg"></span><span class="val">C 区</span></div><span class="fsrt">排序</span></div>
+          <div class="pk one"><div><span>鲜果时光·万象城店</span><i></i></div></div>
+          <div class="shh" style="font-size:14px"><span>现有门店号 0个</span></div>
+          <div class="emp" style="height:240px"><span class="ei"><i data-i="image"></i></span><span>暂无数据</span></div>
+        </div>
+              </div></div>
+      <div class="tfoot"><div class="bar"><a><i data-i="plus"></i><span>新增门店号</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 5 门店号详情 ip-detail ============ -->
+<div class="board" data-s="detail">
+  <div class="screen" data-cap="门店号 Tab · 上半|青色 10vh 头「门店号详情」；头卡码图 + 所属门店 + 创建时间 + 白色二维码；所属客服 + 切换客服；门店号数据恒为 0；备用员工开启时显示">
+    <div class="phone" data-head="teal" data-title="门店号详情" data-back>
+      <div class="body">
+        <div class="dhd"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="inf"><b>万象城店 A08</b><span>所属门店：鲜果时光·万象城店</span><span>创建时间：2026-12-08</span></div><span class="qic" data-go="detail-state"><i data-i="qr"></i></span></div>
+        <div class="dnt">
+          <div class="ci"><div class="cs"><span>所属客服：</span><span class="nm">张伟</span><a data-go="detail-state">切换客服</a></div></div>
+          <div class="ci"><div class="ct"><span>门店号数据</span></div>
+            <div class="sl3"><div><b>0</b><span>扫码人数</span></div><div><b>0</b><span>加好友人数</span></div><div><b>0</b><span>进群人数</span></div></div></div>
+          <div class="ci"><div class="ct"><span>备用员工</span></div>
+            <div style="padding:0 12px 16px"><div class="stl">
+              <div class="sti"><div class="av"><i data-i="user"></i></div><div class="nm">李娜</div></div>
+              <div class="sti"><div class="av"><i data-i="user"></i></div><div class="nm">王芳</div></div>
+            </div></div></div>
+          <div class="ci"><div class="ct"><span>门店号内容</span></div>
+            <div class="cts"><a class="on">扫码演示</a><a>欢迎语演示</a></div>
+            <div class="pv"><span class="pi">预览</span><div class="ph"><div class="hh">门店号模板</div><div class="br"></div>
+              <div class="hb"><div class="r2"><div class="bgi"><span>扫码加好友</span><span class="qb2"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span><span class="bn"></span></div><div class="bgi f"><span>欢迎光临</span><span class="bn"></span><span class="bn"></span></div></div>
+                <div class="lbls"><div>非好友展示页</div><div>好友展示页</div></div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="itab"><a class="on"><i data-i="ip"></i><span>门店号</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="门店号 Tab · 下半|标签卡标题写作「门店标签」，只列 IP_TAG；最新动态查看全部用 targetType=task_v2">
+    <div class="phone" data-head="teal" data-title="门店号详情" data-back>
+      <div class="body">
+        <div class="dnt" style="margin-top:0;padding-top:2px">
+          <div class="ci"><div class="ct"><span>门店标签</span><em>›</em></div>
+            <div class="dtg"><span class="tgt">大堂</span><span class="tgt">扫码点单</span></div></div>
+          <div class="ci"><div class="ct"><span>最新动态</span><em>查看全部 ›</em></div>
+            <div class="trd"><div class="y">2026年</div><div class="m">12月</div>
+              <div class="d"><div class="tt"><b>08</b><span>昨天</span></div><div class="il">
+                <div class="it"><div class="a"><i class="ok"></i><span>万象城店 A08</span></div><div class="b"><span>张伟</span><span>门店号</span></div><div class="c">16:05</div></div>
+                <div class="it"><div class="a"><i class="ok"></i><span>万象城店 A08</span></div><div class="b"><span>李娜</span><span>门店号</span></div><div class="c">11:20</div></div>
+              </div></div>
+              <div class="d"><div class="tt"><b>06</b><span>周日</span></div><div class="il">
+                <div class="it"><div class="a"><i class="ok"></i><span>万象城店 A08</span></div><div class="b"><span>张伟</span><span>门店号</span></div><div class="c">09:48</div></div>
+              </div></div></div></div>
+        </div>
+      </div>
+      <div class="itab"><a class="on"><i data-i="ip"></i><span>门店号</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="管理 Tab|三个开关 + 备用员工开关（开启后头像 ⊕ ⊖）；门店号标签、小程序卡片推送、所属分组、门店号模板 / 海报模板 / 桌贴模板；每项改动立即整对象 PUT 并 toast「修改成功」">
+    <div class="phone" data-head="teal" data-title="门店号详情" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mgi"><span class="ic2"><i data-i="ip"></i></span><div class="tx"><div class="r1"><b>微信门店号开关</b></div><div class="nd">微信门店号开关是否生效</div></div><span class="swt on"></span></div>
+          <div class="mgi"><span class="ic2"><i data-i="users"></i></span><div class="tx"><div class="r1"><b>必须加好友</b></div><div class="nd">门店号非好友页必须加好友</div></div><span class="swt"></span></div>
+          <div class="mgi"><span class="ic2"><i data-i="right"></i></span><div class="tx"><div class="r1"><b>是否展示跳过</b></div><div class="nd">门店号非好友页默认加上"直接点单"链接</div></div><span class="swt on"></span></div>
+          <div class="mgi" style="margin-bottom:0;border-radius:6px 6px 0 0"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>备用员工</b></div><div class="nd">设置门店号关联客服</div></div><span class="swt on"></span></div>
+          <div style="background:#fff;padding:0 12px 12px;margin-bottom:12px;border-radius:0 0 6px 6px"><div class="stl">
+            <div class="sti"><div class="av"><i data-i="user"></i></div><div class="nm">李娜</div></div>
+            <div class="sti"><div class="av"><i data-i="user"></i></div><div class="nm">王芳</div></div>
+            <div class="adds">+</div><div class="adds">−</div></div></div>
+          <div class="mgi"><span class="ic2"><i data-i="tag"></i></span><div class="tx"><div class="r1"><b>门店号标签</b><span>大堂、扫码点单</span></div><div class="nd">设置门店号标签更好细分门店号</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="picker"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>小程序卡片推送</b><span>推送链接</span></div><div class="nd">小程序卡片推送设置</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="picker"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>所属分组</b><span>大堂</span></div><div class="nd">设置门店号分组</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="tpl"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>门店号模板</b><span>扫码点单模板</span></div><div class="nd">门店号样式设置</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="tpl"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>门店号海报模板</b><span>未设置</span></div><div class="nd">设置门店号海报模板</div></div><span class="gt">›</span></div>
+          <div class="mgi" data-go="tpl"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>门店号桌贴模板</b><span>未设置</span></div><div class="nd">设置门店号桌贴模板</div></div><span class="gt">›</span></div>
+        </div>
+      </div>
+      <div class="itab"><a><i data-i="ip"></i><span>门店号</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 6 详情状态 ============ -->
+<div class="board" data-s="detail-state">
+  <div class="screen" data-cap="欢迎语演示|手机框背景 + 气泡：文字原样显示（#用户昵称# 不替换）、链接卡片、小程序卡片">
+    <div class="phone" data-head="teal" data-title="门店号详情" data-back>
+      <div class="body">
+        <div class="dnt" style="margin-top:0;padding-top:2px">
+          <div class="ci"><div class="ct"><span>门店号内容</span></div>
+            <div class="cts"><a>扫码演示</a><a class="on">欢迎语演示</a></div>
+            <div class="wel">
+              <div class="wb"><span class="a"></span><div class="c"><span>#用户昵称#，🔥欢迎光临本店🔥</span></div></div>
+              <div class="wb"><span class="a"></span><div class="c lk"><b>万象城店 A08 扫码点单</b><div class="dd"><span>当前桌台：A08</span><i></i></div></div></div>
+              <div class="wb"><span class="a"></span><div class="c mp"><b>鲜果时光会员中心</b><i></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="itab"><a class="on"><i data-i="ip"></i><span>门店号</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="门店码浮层|左上「关闭」、标题「门店号」；卡片显示海报码；转发到聊天 / 分享到微信（无动作）/ 保存到相册（保存的是页面路径字符串）">
+    <div class="phone" data-head="teal" data-title="门店号详情" data-back>
+      <div class="body">
+        <div class="dhd"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="inf"><b>万象城店 A08</b><span>所属门店：鲜果时光·万象城店</span><span>创建时间：2026-12-08</span></div><span class="qic"><i data-i="qr"></i></span></div>
+      </div>
+      <div class="qrl">
+        <div class="lh"><span class="cl2">关闭</span><b>门店号</b></div>
+        <div class="lb">
+          <div class="qc"><div class="qh"><span>门店号</span><b>万象城店 A08</b></div>
+            <div class="qb"><div class="qq"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></div><div class="nt">扫门店码·分享门店</div></div></div>
+          <div class="qbt"><div><i data-i="relay"></i><span>转发到聊天</span></div><div><i data-i="chat"></i><span>分享到微信</span></div><div><i data-i="image"></i><span>保存到相册</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="切换客服|底部 AtFloatLayout 列出可选员工，当前客服打勾；无人时「无相关绑定客服人员」">
+    <div class="phone" data-head="teal" data-title="门店号详情" data-back>
+      <div class="body">
+        <div class="dhd"><span class="qa"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="inf"><b>万象城店 A08</b><span>所属门店：鲜果时光·万象城店</span><span>创建时间：2026-12-08</span></div><span class="qic"><i data-i="qr"></i></span></div>
+        <div class="dnt">
+          <div class="ci"><div class="cs"><span>所属客服：</span><span class="nm">张伟</span><a>切换客服</a></div></div>
+          <div class="ci"><div class="ct"><span>门店号数据</span></div>
+            <div class="sl3"><div><b>0</b><span>扫码人数</span></div><div><b>0</b><span>加好友人数</span></div><div><b>0</b><span>进群人数</span></div></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="afl">
+          <div class="stf"><span class="l"><i></i><span>张伟</span></span><span class="ck">✓</span></div>
+          <div class="stf"><span class="l"><i></i><span>李娜</span></span></div>
+          <div class="stf"><span class="l"><i></i><span>王芳</span></span></div>
+          <div class="stf"><span class="l"><i></i><span>陈静</span></span></div>
+          <div style="height:30px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 7 创建 / 编辑门店号 ip-edit ============ -->
+<div class="board" data-s="edit">
+  <div class="screen" data-cap="门店号 Tab · 基本信息|青色自定义头「创建门店号」；门店号名称*、门店号模板、关联门店*、员工*、红字提示、备选员工*（开关）">
+    <div class="phone" data-head="teal" data-title="创建门店号" data-back>
+      <div class="body">
+        <div class="ats"><a class="on">门店号</a><a>设置</a></div>
+        <div class="fc"><div class="fh">基本信息</div>
+          <div class="fi2"><span class="lb2"><span>门店号名称</span><i>*</i></span><span class="iv v">万象城店 A08</span></div>
+          <div class="fi2 sel"><span class="lb2"><span>门店号模板</span></span><span class="iv v">扫码点单模板</span><span class="ar2">›</span></div>
+          <div class="fi2 sel"><span class="lb2"><span>关联门店</span><i>*</i></span><span class="iv v">鲜果时光·万象城店</span><span class="ar2">›</span></div>
+          <div class="fi2 sel"><span class="lb2"><span>员工</span><i>*</i></span><span class="iv v">张伟</span><span class="ar2">›</span></div>
+          <div class="sdesc">门店客服注意实名、互通账号激活及有效期内，否则会不推送欢迎语</div>
+          <div class="fi2"><span class="lb2"><span>备选员工</span><i>*</i></span><span class="swt on sw"></span></div>
+          <div style="padding:12px 0 0"><div class="stl"><div class="sti"><div class="av"><i data-i="user"></i></div><div class="nm">李娜</div></div><div class="adds">+</div><div class="adds">−</div></div></div>
+        </div>
+        <div class="fc"><div class="fh">设置欢迎语</div>
+          <div class="fta" style="min-height:110px;color:#333">#用户昵称#，🔥欢迎光临本店🔥</div>
+          <div class="ins">[插入用户昵称]</div>
+          <div class="fi2 sel"><span class="lb2"><span>门店号类型</span></span><span class="iv v">链接</span><span class="ar2">›</span></div>
+        </div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="门店号 Tab · 欢迎语与附件|链接地址*、欢迎语标题*、描述（默认「当前桌台：#桌台#」）、有效期 15、欢迎语图片、发送欢迎语、支付宝跳转；设置附件">
+    <div class="phone" data-head="teal" data-title="创建门店号" data-back>
+      <div class="body">
+        <div class="ats"><a class="on">门店号</a><a>设置</a></div>
+        <div class="fc">
+          <div class="fi2"><span class="lb2"><span>链接地址</span><i>*</i></span><span class="iv v">https://m.xianguo.example/order</span></div>
+          <div class="fi2"><span class="lb2"><span>欢迎语标题</span><i>*</i></span><span class="iv v">万象城店 A08 扫码点单</span></div>
+          <div class="fi2"><span class="lb2"><span>欢迎语描述</span></span><span class="iv v">当前桌台：#桌台#</span></div>
+          <div class="fi2"><span class="lb2"><span>欢迎语有效期</span></span><span class="iv v">15</span></div>
+          <div class="upi"><span class="lb2"><span>欢迎语图片</span></span><span class="upb">+</span></div>
+          <div class="fi2"><span class="lb2"><span>发送欢迎语</span></span><span class="swt on sw"></span></div>
+          <div class="fi2"><span class="lb2"><span>支付宝跳转</span></span><span class="iv">请输入支付宝链接</span></div>
+        </div>
+        <div class="fc"><div class="fh">设置附件</div>
+          <div class="addat"><i data-i="plus"></i><span>新增欢迎语附件</span></div>
+          <div class="atti"><div class="ah2"><span>链接</span><span class="tl2"><span>✎</span><span>×</span><span>˄</span><span>˅</span></span></div><div class="im"></div></div>
+        </div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置 Tab|微信门店号开关、必须加好友、是否展示跳过；门店号小程序卡片、所属分组、海报模板、桌贴模板、门店号标签">
+    <div class="phone" data-head="teal" data-title="创建门店号" data-back>
+      <div class="body">
+        <div class="ats"><a>门店号</a><a class="on">设置</a></div>
+        <div class="ml">
+          <div class="mgi"><span class="ic2"><i data-i="ip"></i></span><div class="tx"><div class="r1"><b>微信门店号开关</b></div><div class="nd">微信门店号开关是否生效</div></div><span class="swt on"></span></div>
+          <div class="mgi"><span class="ic2"><i data-i="users"></i></span><div class="tx"><div class="r1"><b>必须加好友</b></div><div class="nd">门店号非好友页必须加好友</div></div><span class="swt"></span></div>
+          <div class="mgi"><span class="ic2"><i data-i="right"></i></span><div class="tx"><div class="r1"><b>是否展示跳过</b></div><div class="nd">门店号非好友页默认加上"直接点单"链接</div></div><span class="swt on"></span></div>
+          <div class="mgi"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>门店号小程序卡片</b><span>推送链接</span></div><div class="nd">设置门店号小程序卡片</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>所属分组</b><span>大堂</span></div><div class="nd">设置门店号分组</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>海报模板</b><span>未设置</span></div><div class="nd">设置门店号海报模板</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="set"></i></span><div class="tx"><div class="r1"><b>桌贴模板</b><span>未设置</span></div><div class="nd">设置门店号桌贴模板</div></div><span class="gt">›</span></div>
+          <div class="mgi"><span class="ic2"><i data-i="tag"></i></span><div class="tx"><div class="r1"><b>门店号标签</b><span>未设置</span></div><div class="nd">设置门店号标签</div></div><span class="gt">›</span></div>
+        </div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="保存校验|toast 依次：请输入门店号名称 → 请选择关联门店 → 请选择员工客服 → 请输入欢迎语标题 → 请输入链接地址；成功 toast「创建成功 / 修改成功」">
+    <div class="phone" data-head="teal" data-title="创建门店号" data-back>
+      <div class="body">
+        <div class="ats"><a class="on">门店号</a><a>设置</a></div>
+        <div class="fc"><div class="fh">基本信息</div>
+          <div class="fi2"><span class="lb2"><span>门店号名称</span><i>*</i></span><span class="iv">请输入门店号名称</span></div>
+          <div class="fi2 sel"><span class="lb2"><span>门店号模板</span></span><span class="iv">请选择</span><span class="ar2">›</span></div>
+          <div class="fi2 sel"><span class="lb2"><span>关联门店</span><i>*</i></span><span class="iv">请选择</span><span class="ar2">›</span></div>
+          <div class="fi2 sel"><span class="lb2"><span>员工</span><i>*</i></span><span class="iv"></span><span class="ar2">›</span></div>
+          <div class="sdesc">门店客服注意实名、互通账号激活及有效期内，否则会不推送欢迎语</div>
+          <div class="fi2"><span class="lb2"><span>备选员工</span><i>*</i></span><span class="swt sw"></span></div>
+        </div>
+        <div class="fc"><div class="fh">设置欢迎语</div>
+          <div class="fta" style="min-height:110px;color:#333">#用户昵称#，🔥欢迎光临本店🔥</div>
+          <div class="ins">[插入用户昵称]</div>
+        </div>
+        <div class="wxt">请输入门店号名称</div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">保存</a></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 8 门店号分组 ip-group-list ============ -->
+<div class="board" data-s="catalog">
+  <div class="screen" data-cap="第 1 级|标题被改成「门店号分组」；白色分组行；底部只有「添加分组」；无分组时不显示空态">
+    <div class="phone" data-title="门店号分组" data-back>
+      <div class="body"><div class="dtp" style="padding-top:12px">
+        <div class="tgi"><span class="tic2"><i data-i="group"></i></span><b>大堂</b><em>›</em></div>
+        <div class="tgi"><span class="tic2"><i data-i="group"></i></span><b>包间</b><em>›</em></div>
+        <div class="tgi"><span class="tic2"><i data-i="group"></i></span><b>外摆区</b><em>›</em></div>
+      </div></div>
+      <div class="b1"><a>添加分组</a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="分组内（第 2 级）|标题为分组名；DocHeader「关联内容」+ 门店号卡（码图、名称（code）、正常 / 关闭、门店、code、客服、日期）；底部添加门店号 · 更多管理">
+    <div class="phone" data-title="大堂" data-back>
+      <div class="body"><div class="dtp">
+        <div class="dh2"><span>关联内容</span></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#fff;border:.5px solid #eee;padding:6px"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span><div class="rt2">
+          <div class="h2"><span class="n">万象城店 A08（f3a9c2e1）</span><span class="ss" style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">正常</span></div>
+          <div class="nt2"><span>门店：鲜果时光·万象城店</span></div><div class="nt2"><span>code：f3a9c2e1</span></div></div></div>
+          <div class="bt2"><span>客服：张伟</span><span>2026-12-08</span></div></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#fff;border:.5px solid #eee;padding:6px"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span><div class="rt2">
+          <div class="h2"><span class="n">万象城店 A09（c20b7e45）</span><span class="ss" style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">正常</span></div>
+          <div class="nt2"><span>门店：鲜果时光·万象城店</span></div><div class="nt2"><span>code：c20b7e45</span></div></div></div>
+          <div class="bt2"><span>客服：李娜</span><span>2026-12-06</span></div></div>
+      </div></div>
+      <div class="b1"><a>添加门店号</a><a>更多管理</a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="更多管理|编辑当前分组 · 移除门店号（有门店号时反而置灰）· 删除该分组（确认「请确认是否要删除该分组」）">
+    <div class="phone" data-title="大堂" data-back>
+      <div class="body"><div class="dtp">
+        <div class="dh2"><span>关联内容</span></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#fff;border:.5px solid #eee;padding:6px"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span><div class="rt2">
+          <div class="h2"><span class="n">万象城店 A08（f3a9c2e1）</span><span class="ss" style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">正常</span></div>
+          <div class="nt2"><span>门店：鲜果时光·万象城店</span></div><div class="nt2"><span>code：f3a9c2e1</span></div></div></div>
+          <div class="bt2"><span>客服：张伟</span><span>2026-12-08</span></div></div>
+      </div></div>
+      <div class="b1"><a>添加门店号</a><a>更多管理</a></div>
+      <div class="mask"></div>
+      <div class="ash"><a>编辑当前分组</a><a class="gray">移除门店号</a><a>删除该分组</a><a class="cc2">取消</a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="添加分组|AtModal：标题「添加分组 / 编辑分组」+ 自动聚焦输入框「请输入分组名称」；空名 toast「请输入分组名称」">
+    <div class="phone" data-title="门店号分组" data-back>
+      <div class="body"><div class="dtp" style="padding-top:12px">
+        <div class="tgi"><span class="tic2"><i data-i="group"></i></span><b>大堂</b><em>›</em></div>
+        <div class="tgi"><span class="tic2"><i data-i="group"></i></span><b>包间</b><em>›</em></div>
+        <div class="tgi"><span class="tic2"><i data-i="group"></i></span><b>外摆区</b><em>›</em></div>
+      </div></div>
+      <div class="b1"><a>添加分组</a></div>
+      <div class="mask"></div>
+      <div class="atm"><div class="mc2"><b>添加分组</b><div class="ipt v">露台</div></div><div class="mb"><a>取消</a><a>确定</a></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 9 选择页 ============ -->
+<div class="board" data-s="picker">
+  <div class="screen" data-cap="选择门店号 ip-group-select-list|青色自定义头「选择门店号」；AtSearchBar；卡片右下「加门店号」/ 灰字「已添加」，每点一次立即回传">
+    <div class="phone" data-head="teal" data-title="选择门店号" data-back>
+      <div class="body" style="background:#fff">
+        <div class="asb"><div class="in"><span class="mg"></span><span>搜索</span></div></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#9ac3e5;border-radius:50%;width:66px;height:66px;padding:9px"><span style="display:block;background:#fff;padding:2px;height:100%"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="rt2">
+          <div class="h2"><span class="n">万象城店 A10（e81d03aa）</span><span style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">正常</span></div>
+          <div class="nt2"><span>门店：鲜果时光·万象城店</span></div><div class="nt2"><span>code：e81d03aa</span></div><div class="nt2"><span>客服：张伟</span></div></div></div>
+          <div class="bt2"><span>2026-12-07</span><span class="ab">加门店号</span></div></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#9ac3e5;border-radius:50%;width:66px;height:66px;padding:9px"><span style="display:block;background:#fff;padding:2px;height:100%"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="rt2">
+          <div class="h2"><span class="n">万象城店 A08（f3a9c2e1）</span><span style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">正常</span></div>
+          <div class="nt2"><span>门店：鲜果时光·万象城店</span></div><div class="nt2"><span>code：f3a9c2e1</span></div><div class="nt2"><span>客服：张伟</span></div></div></div>
+          <div class="bt2"><span>2026-12-08</span><span class="ab done">已添加</span></div></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#9ac3e5;border-radius:50%;width:66px;height:66px;padding:9px"><span style="display:block;background:#fff;padding:2px;height:100%"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="rt2">
+          <div class="h2"><span class="n">科技园店 B02（7d10e4b9）</span><span style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">关闭</span></div>
+          <div class="nt2"><span>门店：未绑定门店</span></div><div class="nt2"><span>code：7d10e4b9</span></div><div class="nt2"><span>客服：-</span></div></div></div>
+          <div class="bt2"><span>2026-12-05</span><span class="ab">加门店号</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点「已添加」|动作单标题「移除后，该门店号将不会展示」；「移除门店号」在列表有数据时显示为灰字但仍可点">
+    <div class="phone" data-head="teal" data-title="选择门店号" data-back>
+      <div class="body" style="background:#fff">
+        <div class="asb"><div class="in"><span class="mg"></span><span>搜索</span></div></div>
+        <div class="lit"><div class="tp2"><span class="pic" style="background:#9ac3e5;border-radius:50%;width:66px;height:66px;padding:9px"><span style="display:block;background:#fff;padding:2px;height:100%"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></span><div class="rt2">
+          <div class="h2"><span class="n">万象城店 A08（f3a9c2e1）</span><span style="color:#a8dda2;font-size:12px;font-weight:400;margin-left:auto">正常</span></div>
+          <div class="nt2"><span>门店：鲜果时光·万象城店</span></div><div class="nt2"><span>code：f3a9c2e1</span></div><div class="nt2"><span>客服：张伟</span></div></div></div>
+          <div class="bt2"><span>2026-12-08</span><span class="ab done">已添加</span></div></div>
+        <div class="mask"></div>
+        <div class="ash"><div class="ah">移除后，该门店号将不会展示</div><a class="gray">移除门店号</a><a class="cc2">取消</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选择列表 · 小程序卡片推送|ip-select-list?checkItemType=pushApp：推送链接 / 推送小程序 / 不推送，当前项打勾；末行「不选择」">
+    <div class="phone" data-title="选择列表" data-back>
+      <div class="body" style="padding-top:20px">
+        <div class="gsi"><span class="gi"><i data-i="layers"></i></span><b>推送链接</b><span class="ok3"></span></div>
+        <div class="gsi"><span class="gi"><i data-i="layers"></i></span><b>推送小程序</b></div>
+        <div class="gsi"><span class="gi"><i data-i="layers"></i></span><b>不推送</b></div>
+        <div class="gsi"><b>不选择</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选择列表 · 所属分组|checkItemType=group：门店号分组（TABLE 目录），末行「不选择」；无分组时只显示 Empty">
+    <div class="phone" data-title="选择列表" data-back>
+      <div class="body" style="padding-top:20px">
+        <div class="gsi"><span class="gi"><i data-i="layers"></i></span><b>大堂</b><span class="ok3"></span></div>
+        <div class="gsi"><span class="gi"><i data-i="layers"></i></span><b>包间</b></div>
+        <div class="gsi"><span class="gi"><i data-i="layers"></i></span><b>外摆区</b></div>
+        <div class="gsi"><b>不选择</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 10 模板列表 ============ -->
+<div class="board" data-s="tpl">
+  <div class="screen" data-cap="门店号模板列表 · 管理|青色系统导航；Filter「请输入名称」+ 排序；按模板第一个分组分段；点行进预览；底部取消 / 新增模板">
+    <div class="phone" data-head="teal" data-title="门店号模板列表" data-back>
+      <div class="body"><div class="tpl">
+        <div class="flt" style="padding:12px 0 0;background:none"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+        <div class="tpc" style="height:0"></div>
+        <div class="tpc"><div class="h">餐饮</div>
+          <div class="r"><span class="ti"><i data-i="layers"></i></span><span>扫码点单模板</span><em>›</em></div>
+          <div class="r"><span class="ti"><i data-i="layers"></i></span><span>会员入会模板</span><em>›</em></div></div>
+        <div class="tpc"><div class="h">其他</div>
+          <div class="r"><span class="ti"><i data-i="layers"></i></span><span>节日活动模板</span><em>›</em></div></div>
+      </div></div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">新增模板</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="门店号模板列表 · 选择|isSelectIp=true 只列 PUBLISHED；点行打勾（#4ed1d1），底部「选择」；未选 toast「请选择模板」">
+    <div class="phone" data-head="teal" data-title="门店号模板列表" data-back>
+      <div class="body"><div class="tpl">
+        <div class="flt" style="padding:12px 0 0;background:none"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+        <div class="tpc" style="height:0"></div>
+        <div class="tpc"><div class="h">餐饮</div>
+          <div class="r"><span class="ti"><i data-i="layers"></i></span><span>扫码点单模板</span><span class="ck">✓</span></div>
+          <div class="r"><span class="ti"><i data-i="layers"></i></span><span>会员入会模板</span></div></div>
+        <div class="tpc"><div class="h">其他</div>
+          <div class="r"><span class="ti"><i data-i="layers"></i></span><span>节日活动模板</span></div></div>
+      </div></div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">选择</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="海报模板列表|同一结构，行图标取 iconUrl；管理模式点行无动作；「新增模板」进的是桌贴编辑页">
+    <div class="phone" data-head="teal" data-title="海报模板列表" data-back>
+      <div class="body"><div class="tpl">
+        <div class="flt" style="padding:12px 0 0;background:none"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+        <div class="tpc"><div class="h">海报</div>
+          <div class="r"><span class="th"></span><span>门店开业海报</span><em>›</em></div>
+          <div class="r"><span class="th"></span><span>会员日海报</span><em>›</em></div></div>
+      </div></div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">新增模板</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="桌贴模板列表|同一结构；点行进桌贴预览；「新增模板」进桌贴编辑；无数据时 Empty">
+    <div class="phone" data-head="teal" data-title="桌贴模板列表" data-back>
+      <div class="body"><div class="tpl">
+        <div class="flt" style="padding:12px 0 0;background:none"><div class="fs2"><span class="mg"></span><span class="ph">请输入名称</span></div><span class="fsrt">排序</span></div>
+        <div class="tpc"><div class="h">桌贴</div>
+          <div class="r" data-go="sticker"><span class="th" style="background:linear-gradient(135deg,#2c3e50,#4a6274)"></span><span>深色横版桌贴</span><em>›</em></div>
+          <div class="r"><span class="th" style="background:linear-gradient(135deg,#fff3e0,#ffcc80)"></span><span>暖色横版桌贴</span><em>›</em></div></div>
+      </div></div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">新增模板</a></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 11 模板预览与编辑 ============ -->
+<div class="board" data-s="tpl-edit">
+  <div class="screen" data-cap="门店号模板预览 · 模板|青色自定义头只有返回与「...」；图标 + 名称 +「已启用 | 创建人」；两张展示页并排（二维码叠层尺寸取空的 configList，为 0）；底部编辑">
+    <div class="phone" data-head="teal" data-back>
+      <span class="hdr-more">...</span>
+      <div class="body white">
+        <div class="tpi"><span class="ic4"><i data-i="layers"></i></span><div><b>扫码点单模板</b><span>已启用 | 创建人：张伟</span></div></div>
+        <div class="cts"><a class="on">模板</a><a>规则</a></div>
+        <div class="pv"><span class="pi">预览</span><div class="ph"><div class="hh">扫码点单模板</div><div class="br"></div>
+          <div class="hb"><div class="r2"><div class="bgi"><span>扫码加好友</span><span class="bn"></span><span class="bn"></span></div><div class="bgi f"><span>欢迎光临</span><span class="bn"></span><span class="bn"></span></div></div>
+            <div class="lbls"><div>非好友展示页</div><div>好友展示页</div></div></div></div></div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">编辑</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="「...」启用 / 停用|动作单一项「停用」；确认「停用后，将隐藏模板申请入口，但会保留历史记录，请确认是否停用？」，确认色 #ff7875；成功后返回列表">
+    <div class="phone" data-head="teal" data-back>
+      <span class="hdr-more">...</span>
+      <div class="body white">
+        <div class="tpi"><span class="ic4"><i data-i="layers"></i></span><div><b>扫码点单模板</b><span>已启用 | 创建人：张伟</span></div></div>
+        <div class="cts"><a>模板</a><a class="on">规则</a></div>
+        <div class="ml">
+          <div class="mgi" style="border-bottom:.5px solid #f0f0f0;border-radius:0;margin:0"><span class="ic2"><i data-i="layers"></i></span><div class="tx"><div class="r1"><b>模板图标</b></div><div class="nd">请选择</div></div><span class="gt">›</span></div>
+          <div class="mgi" style="border-radius:0;margin:0"><span class="ic2"><i data-i="layers"></i></span><div class="tx"><div class="r1"><b>模板分组</b></div><div class="nd">请选择</div></div><span class="gt">›</span></div>
+        </div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">编辑</a></span></div>
+      <div class="mask"></div>
+      <div class="wxm"><div class="mt">提示</div><div class="mc">停用后，将隐藏模板申请入口，但会保留历史记录，请确认是否停用？</div><div class="mb"><a>取消</a><a style="color:#ff7875">停用</a></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="模板编辑 · 门店号模板 Tab|标题固定「编辑模板」；名称、模板图标、模板分组；非好友 / 好友展示页各 ① 上传背景图 ② 设置参数「前往设置」（无背景时淡色）">
+    <div class="phone" data-head="teal" data-title="编辑模板" data-back>
+      <span class="hdr-more">...</span>
+      <div class="body">
+        <div class="ats"><a class="on">门店号模板</a><a>欢迎语</a></div>
+        <div class="tcard"><div class="tn2">扫码点单模板</div>
+          <div class="fi2 sel" style="border-bottom:.5px solid #f0f0f0"><span class="lb2"><span>模板图标</span></span><span class="iv"><span class="ti" style="display:inline-block;width:18px;height:18px;color:#13c2c2"><i data-i="layers"></i></span></span><span class="ar2">›</span></div>
+          <div class="fi2 sel" style="border-bottom:none"><span class="lb2"><span>模板分组</span></span><span class="iv v">餐饮</span><span class="ar2">›</span></div></div>
+        <div class="tcard cfg">
+          <div class="ct2">非好友展示页</div>
+          <div class="stp2"><div class="sh"><i><i data-i="relay"></i></i><span>上传背景图</span></div><div class="upg img"></div></div>
+          <div class="stp2"><div class="sh"><i><i data-i="set"></i></i><span>设置参数</span></div><div class="gs" data-go="design">前往设置</div></div>
+          <div class="ct2">好友展示页</div>
+          <div class="stp2"><div class="sh"><i><i data-i="relay"></i></i><span>上传背景图</span></div><div class="upg">+</div></div>
+          <div class="stp2"><div class="sh"><i><i data-i="set"></i></i><span>设置参数</span></div><div class="gs dis">前往设置</div></div>
+        </div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">发布</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="模板编辑 · 欢迎语 Tab|welcomeModel：设置欢迎语、设置跳转参数、设置附件；发布校验依次：好友背景 → 非好友背景 → 模板名称 → 欢迎语模版 → 欢迎语标题 → 链接地址">
+    <div class="phone" data-head="teal" data-title="编辑模板" data-back>
+      <span class="hdr-more">...</span>
+      <div class="body">
+        <div class="ats"><a>门店号模板</a><a class="on">欢迎语</a></div>
+        <div class="fc"><div class="fh">设置欢迎语</div>
+          <div class="fta" style="min-height:90px;color:#333">#用户昵称#，欢迎来到鲜果时光</div>
+          <div class="fi2"><span class="lb2"><span>欢迎语标题</span><i>*</i></span><span class="iv">请输入标题</span></div>
+          <div class="fi2"><span class="lb2"><span>欢迎语描述</span></span><span class="iv">请输入摘要</span></div>
+          <div class="fi2" style="border-bottom:none"><span class="lb2"><span>欢迎语有效期</span></span><span class="iv">请输入有效期(分钟)</span></div>
+        </div>
+        <div class="fc"><div class="fh">设置跳转参数</div>
+          <div class="fi2 sel"><span class="lb2"><span>门店号类型</span></span><span class="iv v">链接</span><span class="ar2">›</span></div>
+          <div class="fi2" style="border-bottom:none"><span class="lb2"><span>链接地址</span><i>*</i></span><span class="iv">请输入地址</span></div>
+        </div>
+        <div class="fc"><div class="fh">设置附件</div><div class="addat"><i data-i="plus"></i><span>新增欢迎语附件</span></div></div>
+        <div class="wxt">请先上传好友背景图</div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">发布</a></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 12 热区设计器 ip-template-design ============ -->
+<div class="board" data-s="design">
+  <div class="screen" data-cap="画布|黑底；左上 ×（保存并返回）、右上小字「当前展示页: 非好友」点击切换；二维码热区显示示例码；底部增加热区 / 设置背景图 / 设置二维码">
+    <div class="phone dz" data-head="none">
+      <div class="body" style="background:#000">
+        <div class="dzh"><span class="x">×</span><span class="cur">当前展示页: 非好友</span></div>
+        <div class="cv"><div class="bgt">鲜果时光</div><div class="bgs">扫码添加门店客服 · 领取新人券</div>
+          <div class="hz" style="left:112px;top:180px;width:150px;height:150px"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></div>
+          <div class="hz" style="left:62px;top:400px;width:250px;height:54px"><span class="lb4">直接点单</span></div>
+        </div>
+      </div>
+      <div class="dzt"><div><i data-i="plus"></i><span>增加热区</span></div><div><i data-i="image"></i><span>设置背景图</span></div><div><i data-i="qr"></i><span>设置二维码</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选中热区 · 设置|选中热区橙色底、8 个手柄（左上红点删除）；操作条：收起 / 设置 / 替换图片 / 微调 / 左右居中 / 上下居中 / 删除；设置面板：热区名称、跳转方式（不设置 / 加好友 / 快捷点餐 / 小程序 / 链接 / 欢迎语 / 微信小店）">
+    <div class="phone dz" data-head="none">
+      <div class="body" style="background:#000">
+        <div class="dzh"><span class="x">×</span><span class="cur">当前展示页: 非好友</span></div>
+        <div class="cv"><div class="bgt">鲜果时光</div><div class="bgs">扫码添加门店客服 · 领取新人券</div>
+          <div class="hz" style="left:112px;top:180px;width:150px;height:150px"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span></div>
+          <div class="hz on" style="left:62px;top:400px;width:250px;height:54px"><span class="lb4">直接点单</span>
+            <span class="hd2 del" style="left:0;top:0"></span><span class="hd2" style="left:50%;top:0"></span><span class="hd2" style="left:100%;top:0"></span><span class="hd2" style="left:0;top:50%"></span><span class="hd2" style="left:100%;top:50%"></span><span class="hd2" style="left:0;top:100%"></span><span class="hd2" style="left:50%;top:100%"></span><span class="hd2" style="left:100%;top:100%"></span></div>
+        </div>
+        <div class="mask" style="background:rgba(0,0,0,.2)"></div>
+        <div class="hsp">
+          <div class="hn v">直接点单</div>
+          <div class="fi2 sel"><span class="lb2"><span>跳转方式</span></span><span class="iv v">链接</span><span class="ar2">›</span></div>
+          <div class="fi2"><span class="lb2"><span>链接地址</span></span><span class="iv">请填写，包括http://等协议头</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选中热区 · 微调|操作条在底部；微调面板：宽度 / 高度 / X轴 / Y轴各一个输入框 + 滑杆（0–375 / 0–667 / 0–500 / 0–900），输入失焦生效">
+    <div class="phone dz" data-head="none">
+      <div class="body" style="background:#000">
+        <div class="dzh"><span class="x">×</span><span class="cur">当前展示页: 非好友</span></div>
+        <div class="cv"><div class="bgt">鲜果时光</div><div class="bgs">扫码添加门店客服 · 领取新人券</div>
+          <div class="hz on" style="left:112px;top:180px;width:150px;height:150px"><span class="qi"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span>
+            <span class="hd2 del" style="left:0;top:0"></span><span class="hd2" style="left:50%;top:0"></span><span class="hd2" style="left:100%;top:0"></span><span class="hd2" style="left:0;top:50%"></span><span class="hd2" style="left:100%;top:50%"></span><span class="hd2" style="left:0;top:100%"></span><span class="hd2" style="left:50%;top:100%"></span><span class="hd2" style="left:100%;top:100%"></span></div>
+        </div>
+        <div class="mask" style="background:rgba(0,0,0,.2)"></div>
+        <div class="hsp" style="height:52%">
+          <div class="szr"><div class="tp4"><b>宽度</b><span>150</span></div><div class="sld"><i style="width:40%"></i><b style="left:40%"></b></div></div>
+          <div class="szr"><div class="tp4"><b>高度</b><span>150</span></div><div class="sld"><i style="width:22%"></i><b style="left:22%"></b></div></div>
+          <div class="szr"><div class="tp4"><b>X轴</b><span>112</span></div><div class="sld"><i style="width:22%"></i><b style="left:22%"></b></div></div>
+          <div class="szr"><div class="tp4"><b>Y轴</b><span>180</span></div><div class="sld"><i style="width:20%"></i><b style="left:20%"></b></div></div>
+        </div>
+      </div>
+      <div class="dzo" style="z-index:7"><div class="dn"><span>⌄</span></div><div><i data-i="set"></i><span>设置</span></div><div><i data-i="image"></i><span>替换图片</span></div><div><i data-i="filter"></i><span>微调</span></div><div><i data-i="location"></i><span>左右居中</span></div><div><i data-i="location"></i><span>上下居中</span></div><div><i data-i="more"></i><span>删除</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 13 桌贴模板 ============ -->
+<div class="board" data-s="sticker">
+  <div class="screen" data-cap="桌贴模板预览|青色自定义头「深色横版桌贴模板」+「...」（删除，确认「请确认是否删除」）；图标 + 名称 + 创建人；背景按比例叠二维码与「桌台码」；标签「桌贴模版展示」；底部编辑">
+    <div class="phone" data-head="teal" data-title="深色横版桌贴模板" data-back>
+      <span class="hdr-more">...</span>
+      <div class="body white">
+        <div class="tpi"><span class="ic4" style="background:linear-gradient(135deg,#2c3e50,#4a6274)"></span><div><b>深色横版桌贴</b><span>创建人：张伟</span></div></div>
+        <div class="cts"><a class="on">模板</a><a>规则</a></div>
+        <div class="pv"><span class="pi">预览</span><div class="ph"><div class="hh">深色横版桌贴</div><div class="br"></div>
+          <div class="hb"><div class="stk"><span class="brand">鲜果时光</span><span class="sq" style="left:62%;top:22%;width:30%;aspect-ratio:1"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span><span class="stx" style="left:12px;top:62%;font-size:22px">桌台码</span></div>
+            <div class="lbls"><div>桌贴模版展示</div></div></div></div></div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">编辑</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="桌贴模板编辑|标题「编辑模板」；名称、模板图标；桌贴展示页 ① 背景图（右上 × 删除）② 设置二维码：宽度/高度、左边距、上边距 ③ 设置桌台号：字体大小、上边距、左边距、定位方式、字体颜色">
+    <div class="phone long" data-head="teal" data-title="编辑模板" data-back>
+      <span class="hdr-more">...</span>
+      <div class="body">
+        <div class="tcard"><div class="tn2">深色横版桌贴</div>
+          <div class="fi2 sel" style="border-bottom:none"><span class="lb2"><span>模板图标</span></span><span class="iv"><span style="display:inline-block;width:18px;height:18px;border-radius:3px;background:linear-gradient(135deg,#2c3e50,#4a6274)"></span></span><span class="ar2">›</span></div></div>
+        <div class="tcard cfg">
+          <div class="ct2">桌贴展示页</div>
+          <div class="stp2"><div class="sh"><i><i data-i="relay"></i></i><span>背景图</span></div>
+            <div class="stk"><span class="brand">鲜果时光</span><span class="cx">×</span><span class="sq" style="left:62%;top:22%;width:30%;aspect-ratio:1"><svg class="qrsvg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z"/></svg></span><span class="stx" style="left:12px;top:62%;font-size:22px">桌台码</span></div></div>
+          <div class="stp2"><div class="sh"><i><i data-i="more"></i></i><span>设置二维码</span></div>
+            <div class="sinp"><div class="sn"><span>宽度/高度（360）</span><i>*</i></div><div class="sld"><i style="width:30%"></i><b style="left:30%"></b></div></div>
+            <div class="sinp"><div class="sn"><span>左边距（740）</span><i>*</i></div><div class="sld"><i style="width:62%"></i><b style="left:62%"></b></div></div>
+            <div class="sinp"><div class="sn"><span>上边距（176）</span><i>*</i></div><div class="sld"><i style="width:22%"></i><b style="left:22%"></b></div></div></div>
+          <div class="stp2"><div class="sh"><i><i data-i="more"></i></i><span>设置桌台号</span></div>
+            <div class="sinp"><div class="sn"><span>字体大小（96）</span><i>*</i></div><div class="sld"><i style="width:8%"></i><b style="left:8%"></b></div></div>
+            <div class="sinp"><div class="sn"><span>上边距（500）</span><i>*</i></div><div class="sld"><i style="width:62%"></i><b style="left:62%"></b></div></div>
+            <div class="sinp"><div class="sn"><span>左边距（48）</span><i>*</i></div><div class="sld"><i style="width:4%"></i><b style="left:4%"></b></div></div>
+            <div class="fi2 sel"><span class="lb2"><span>定位方式</span></span><span class="iv v">绝对定位</span><span class="ar2">›</span></div>
+            <div class="fi2 sel" style="border-bottom:none"><span class="lb2"><span>字体颜色</span></span><span class="iv v">白色</span><span class="ar2">›</span></div></div>
+        </div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">发布</a></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="新增桌贴 · 未传背景|① 显示「上传背景图」上传格；②③ 照常显示，数值为空「（）」，定位方式默认绝对定位；上传后二维码默认 150×150；发布校验：请输入模板名称 → 请上传背景图片">
+    <div class="phone" data-head="teal" data-title="编辑模板" data-back>
+      <div class="body">
+        <div class="tcard"><div class="tn2 ph2">填写模板名称</div>
+          <div class="fi2 sel" style="border-bottom:none"><span class="lb2"><span>模板图标</span></span><span class="iv"></span><span class="ar2">›</span></div></div>
+        <div class="tcard cfg">
+          <div class="ct2">桌贴展示页</div>
+          <div class="stp2"><div class="sh"><i><i data-i="relay"></i></i><span>上传背景图</span></div><div class="upg">+</div></div>
+          <div class="stp2"><div class="sh"><i><i data-i="more"></i></i><span>设置二维码</span></div>
+            <div class="sinp"><div class="sn"><span>宽度/高度（）</span><i>*</i></div><div class="sld"><b style="left:0"></b></div></div>
+            <div class="sinp"><div class="sn"><span>左边距（）</span><i>*</i></div><div class="sld"><b style="left:0"></b></div></div>
+            <div class="sinp"><div class="sn"><span>上边距（）</span><i>*</i></div><div class="sld"><b style="left:0"></b></div></div></div>
+          <div class="stp2"><div class="sh"><i><i data-i="more"></i></i><span>设置桌台号</span></div>
+            <div class="sinp"><div class="sn"><span>字体大小（）</span><i>*</i></div><div class="sld"><b style="left:0"></b></div></div>
+            <div class="sinp"><div class="sn"><span>上边距（）</span><i>*</i></div><div class="sld"><b style="left:0"></b></div></div>
+            <div class="sinp"><div class="sn"><span>左边距（）</span><i>*</i></div><div class="sld"><b style="left:0"></b></div></div>
+            <div class="fi2 sel"><span class="lb2"><span>定位方式</span></span><span class="iv v">绝对定位</span><span class="ar2">›</span></div></div>
+        </div>
+        <div class="wxt">请输入模板名称</div>
+      </div>
+      <div class="bbg"><span class="l"></span><span class="r"><a class="c">取消</a><a class="s">发布</a></span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

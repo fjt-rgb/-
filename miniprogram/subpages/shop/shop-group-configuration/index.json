@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "裂变群链接列表", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "search-bar": "/components/search-bar/index", "bottom-bar": "/components/bottom-bar/index" } }

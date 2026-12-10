@@ -1,0 +1,26 @@
+<view class="placeholder" style="height:{{statusH + navH}}px"></view>
+<view class="nav" style="padding-top:{{statusH}}px;background:{{color}}">
+  <view class="bar" style="height:{{navH}}px">
+    <view class="back" bindtap="onBack"><view class="arrow"></view></view>
+    <view class="nav-title ellipsis">{{navTitle}}</view>
+    <view wx:if="{{more}}" class="more" bindtap="onMore">···</view>
+  </view>
+</view>
+<view wx:if="{{showInfo}}" class="info" style="background:{{color}}">
+  <view class="icon"><image wx:if="{{icon}}" src="{{icon}}" mode="aspectFill" /></view>
+  <view class="main">
+    <view class="name">
+      <text class="ellipsis">{{title}}</text>
+      <text wx:if="{{badge}}" class="badge">{{badge}}</text>
+    </view>
+    <view wx:if="{{desc}}" class="desc ellipsis-2">{{desc}}</view>
+  </view>
+  <image wx:if="{{qrcode}}" class="qr" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png" bindtap="onQrcode" />
+</view>
+<view class="{{showInfo ? 'pull' : 'plain'}}">
+  <view wx:if="{{showInfo && createText}}" class="create" hover-class="hover" bindtap="onCreate">
+    <image wx:if="{{createIcon}}" class="create-icon" src="{{createIcon}}" />
+    <text class="create-name ellipsis">{{createText}}</text>
+  </view>
+  <slot></slot>
+</view>

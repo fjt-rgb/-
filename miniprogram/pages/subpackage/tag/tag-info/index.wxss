@@ -1,0 +1,13 @@
+/* 原 tag-info/index.module.scss：.cardItem / .countStatis（全局 .ocard / .statis-lg）+ .transactionShop 两列表 */
+.tbl { padding: 0 24rpx 16rpx; }
+.tr { display: flex; align-items: flex-start; padding: 10rpx 0; font-size: 26rpx; line-height: 40rpx; }
+.th { width: 160rpx; flex: none; color: #999; }
+.td { flex: 1; min-width: 0; color: #333; word-break: break-all; }
+.kv { display: flex; justify-content: space-between; padding: 16rpx 24rpx; font-size: 28rpx; }
+.k { color: var(--color-text-3); }
+.v { color: var(--color-text); max-width: 70%; text-align: right; word-break: break-all; }
+.sk-wrap { padding: 24rpx; }
+.sk { height: 40rpx; margin-bottom: 24rpx; border-radius: 8rpx; background: #f0f0f0; }
+.sk.short { width: 50%; }
+.props { padding: 24rpx 8rpx 40rpx; }
+.p-name { padding: 0 24rpx 16rpx; font-size: 34rpx; font-weight: bold; }

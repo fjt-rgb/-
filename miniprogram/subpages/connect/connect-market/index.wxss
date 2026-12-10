@@ -1,0 +1,19 @@
+/* 互联商城（原 connect-market：AtTabs vertical 左分类 + AppList） */
+.wrap { display: flex; height: 100vh; }
+.left { width: 200rpx; height: 100vh; flex-shrink: 0; background: #f7f7f7; }
+.tab { position: relative; padding: 32rpx 20rpx; font-size: 28rpx; color: #666; text-align: center; }
+.tab-hover { background: #efefef; }
+.tab.on { background: #fff; color: var(--color-primary); font-weight: 600; }
+.tab.on::before { content: ''; position: absolute; left: 0; top: 30%; width: 6rpx; height: 40%; background: var(--color-primary); }
+.right { flex: 1; height: 100vh; padding: 0 24rpx; box-sizing: border-box; background: #fff; }
+.prod { display: flex; padding: 24rpx 0; border-bottom: 1rpx solid rgba(0, 0, 0, .07); }
+.hover { background: #f7f8f9; }
+.img { width: 140rpx; height: 140rpx; flex-shrink: 0; border-radius: 8rpx; background: #f2f2f2; }
+.info { flex: 1; min-width: 0; margin-left: 20rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.name { font-size: 28rpx; line-height: 40rpx; color: #333; }
+.desc { font-size: 24rpx; color: #999; }
+.price { font-size: 26rpx; font-weight: 600; color: var(--color-primary); }
+.sk-tab, .sk-prod { background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+.sk-tab { height: 40rpx; margin: 32rpx 20rpx; border-radius: 6rpx; }
+.sk-prod { height: 140rpx; margin: 24rpx 0; border-radius: 8rpx; }
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

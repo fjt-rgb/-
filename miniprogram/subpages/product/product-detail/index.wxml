@@ -1,0 +1,36 @@
+<view wx:if="{{state === 'loading'}}"><view class="sk big"></view><view class="sk"></view></view>
+<empty wx:elif="{{state === 'missing'}}" text="商品不存在或已下架" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<block wx:else>
+  <swiper wx:if="{{d.banner.length}}" class="swiper" autoplay circular indicator-dots="{{d.banner.length > 1}}">
+    <swiper-item wx:for="{{d.banner}}" wx:key="*this"><image class="banner" src="{{item}}" mode="aspectFill" /></swiper-item>
+  </swiper>
+  <view class="head">
+    <view class="flex-1">
+      <view class="name">{{d.name}}</view>
+      <view wx:if="{{d.description}}" class="desc">{{d.description}}</view>
+    </view>
+    <button class="share" open-type="share" hover-class="hover-op"><image class="share-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%88%86%E4%BA%AB.svg" mode="aspectFit" /></button>
+  </view>
+  <view class="wrap">
+    <view class="d-card">
+      <view class="d-tab"><text class="d-tab-on">详情</text></view>
+      <view class="detail">
+        <block wx:for="{{d.detail}}" wx:key="k">
+          <text wx:if="{{item.kind === 'text'}}" class="txt">{{item.text}}</text>
+          <video wx:elif="{{item.kind === 'video'}}" class="video" src="{{item.url}}" />
+          <view wx:else class="imgs">
+            <image wx:for="{{item.urls}}" wx:for-item="u" wx:key="*this" class="img" src="{{u}}" mode="widthFix" lazy-load data-urls="{{item.urls}}" data-cur="{{u}}" bindtap="onPreview" />
+          </view>
+        </block>
+        <view wx:if="{{!d.detail.length}}" class="none">暂无详情</view>
+      </view>
+    </view>
+  </view>
+  <view class="ph"></view>
+  <view class="foot">
+    <view class="price">¥{{d.price}}</view>
+    <view wx:if="{{copy}}" class="btn2" hover-class="hover-op" bindtap="onCopy">我要上架</view>
+    <view class="btn1" hover-class="hover-op" bindtap="onService">联系客服</view>
+  </view>
+</block>

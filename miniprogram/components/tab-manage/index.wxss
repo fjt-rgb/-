@@ -1,0 +1,10 @@
+.content { padding-bottom: 24rpx; }
+.card { border-radius: 12rpx; background: #fff; margin: 24rpx 24rpx 0; padding: 24rpx 0; }
+.card-title { color: #666; font-size: 26rpx; padding: 0 24rpx; }
+.grid { display: flex; flex-wrap: wrap; }
+.item { width: 25%; margin-top: 40rpx; display: flex; flex-direction: column; align-items: center; }
+.item-hover { opacity: .7; }
+.icon { width: 88rpx; height: 88rpx; }
+.name { color: #333; max-width: 90%; font-size: 26rpx; margin-top: 14rpx; }
+.sk { height: 88rpx; background: #f0f0f0; border-radius: 24rpx; }
+.sk-t { width: 96rpx; height: 24rpx; margin-top: 12rpx; background: #f0f0f0; border-radius: 4rpx; }

@@ -1,0 +1,15 @@
+<!-- plain：嵌在白底块里的分节（企业 · 基础）；否则 Card（运营 › 总览、飞冰数据） -->
+<view wx:if="{{plain}}" class="dsec">
+  <view class="dsec-name">实时访问数据</view>
+  <template is="rt-body" data="{{kind, state, x, series}}" />
+</view>
+<card wx:else title="实时访问数据">
+  <template is="rt-body" data="{{kind, state, x, series}}" />
+</card>
+
+<template name="rt-body">
+  <chart-options title="数据类型" items="{{['扫码次数', '扫码人数']}}" current="{{kind}}" bind:change="onKind" />
+  <view wx:if="{{state === 'loading'}}" class="dph">加载中…</view>
+  <view wx:elif="{{state === 'error'}}" class="dph" hover-class="dph-hover" bindtap="refresh">加载失败，点击重试</view>
+  <line-chart wx:else x="{{x}}" series="{{series}}" height="{{420}}" />
+</template>

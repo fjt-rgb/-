@@ -1,0 +1,26 @@
+<popup show="{{show}}" title="创建服务群" bind:close="onClose">
+  <view class="body">
+    <view class="fi "><view class="fi-l">群聊名称<text class="fi-req">*</text></view><view class="fi-c">
+      <input class="ipt" value="{{groupName}}" placeholder="请输入服务群昵称" maxlength="30" bindinput="onName" />
+    </view></view>
+    <picker wx:if="{{tplNames.length > 1}}" range="{{tplNames}}" value="{{tplIndex}}" bindchange="onTpl">
+      <form-item label="预设类型" required arrow value="{{tplNames[tplIndex]}}" />
+    </picker>
+    <block wx:if="{{!templates[tplIndex] || templates[tplIndex].id === 'custom'}}">
+      <view class="sub">指定客服（至少两人）</view>
+      <view class="staffs">
+        <view wx:for="{{custom}}" wx:key="nickName" class="staff">
+          <image class="av" src="{{item.avatar || 'https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%88%91%E7%9A%84%283%29.svg'}}" />
+          <text class="nm ellipsis">{{item.name || item.nickName}}</text>
+          <text class="x" data-i="{{index}}" bindtap="onDelStaff">×</text>
+        </view>
+        <view class="add" bindtap="onAddStaff">+ 增加指定客服</view>
+      </view>
+    </block>
+    <view wx:else class="sub">模板客服：<text wx:for="{{templates[tplIndex].staffs}}" wx:key="nickName">{{item.name || item.nickName}} </text></view>
+  </view>
+  <view slot="footer" class="foot">
+    <view class="b cancel" bindtap="onClose">取消</view>
+    <view class="b ok {{creating ? 'dis' : ''}}" bindtap="onCreate">{{creating ? '创建中…' : '创建'}}</view>
+  </view>
+</popup>

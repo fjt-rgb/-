@@ -1,0 +1,30 @@
+<view wx:if="{{state === 'loading'}}" class="sk-wrap"><view class="sk"></view><view class="sk"></view></view>
+<empty wx:elif="{{state === 'missing'}}" text="设备不存在或已被删除" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="{{err}}" action="重新加载" bind:action="load" />
+<block wx:else>
+  <view class="page">
+    <view class="name">{{d.name}}</view>
+    <view class="card">
+      <view class="card-t">检查项目</view>
+      <view wx:for="{{items}}" wx:key="name" class="item">
+        <text class="flex-1">{{index + 1}}. {{item.name}}</text>
+        <view class="ic {{item.status === true ? 'ok' : ''}}" data-i="{{index}}" data-v="1" hover-class="hv-op" bindtap="onItem">✓</view>
+        <view class="ic {{item.status === false ? 'no' : ''}}" data-i="{{index}}" data-v="0" hover-class="hv-op" bindtap="onItem">✕</view>
+      </view>
+      <view wx:if="{{!items.length}}" class="none">该设备未配置巡检项</view>
+    </view>
+    <view class="card">
+      <view class="card-t">上报设备状态为</view>
+      <view class="sts">
+        <view class="st {{status === 'normal' ? 'ok' : ''}}" data-s="normal" hover-class="hv-op" bindtap="onStatus">正常</view>
+        <view class="st {{status === 'abnormity' ? 'no' : ''}}" data-s="abnormity" hover-class="hv-op" bindtap="onStatus">异常</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-t">备注</view>
+      <textarea class="ta" value="{{remark}}" placeholder="请填写巡检备注" placeholder-class="ph" maxlength="200" auto-height bindinput="onRemark" />
+    </view>
+    <!-- 原版提交按钮紧随表单 -->
+    <view class="submit {{ready && !saving ? '' : 'dis'}}" hover-class="hv-op" bindtap="onSubmit">{{saving ? '提交中…' : '提交'}}</view>
+  </view>
+</block>

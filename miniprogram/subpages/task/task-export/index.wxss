@@ -1,0 +1,9 @@
+.wrap { padding: 20rpx 24rpx; }
+card { display: block; margin-bottom: 20rpx; }
+/* 本地表单行（同 form-item 外观），标签不换行 */
+.fi { display: flex; align-items: center; min-height: 100rpx; padding: 20rpx 24rpx; background: #fff; border-bottom: 1rpx solid #ededed; font-size: 28rpx; }
+.fi.last { border-bottom: none; }
+.fi-l { flex: none; white-space: nowrap; color: #333; }
+.fi-opt { color: #999; }
+.fi-v { flex: 1; min-width: 0; margin-left: 24rpx; text-align: right; color: #333; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fi-chev { flex: none; width: 16rpx; height: 16rpx; margin-left: 12rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); }

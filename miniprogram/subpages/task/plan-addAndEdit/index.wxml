@@ -1,0 +1,35 @@
+<tabs items="{{tabs}}" current="{{current}}" sticky bind:change="onTab" />
+<view class="wrap">
+  <view hidden="{{current !== 0}}">
+    <card title="基本信息">
+      <view class="field">
+        <view class="label">名称<text class="req">*</text></view>
+        <input class="input" placeholder="请输入计划名称" value="{{form.name}}" data-k="name" bindinput="onInput" maxlength="50" />
+        <image class="icon" src="{{form.icon}}" mode="aspectFit" bindtap="openIcons" />
+      </view>
+      <textarea class="ta" placeholder="计划简介：描述计划的场景等信息" value="{{form.description}}" data-k="description" bindinput="onInput" maxlength="-1" />
+      <view class="field col"><view class="label">封面<text class="req">*</text></view><image-upload value="{{form.cover}}" max="{{1}}" bind:change="onCover" /></view>
+      <picker wx:if="{{!typeFixed}}" range="{{planTypes}}" range-key="name" value="{{typeIdx}}" bindchange="onType">
+        <form-item label="计划类型" value="{{planTypes[typeIdx].name}}" placeholder="请选择" arrow />
+      </picker>
+      <form-item wx:else label="计划类型" value="{{planTypes[typeIdx].name || '企微T35计划'}}" bind:tap="onTypeFixed" />
+      <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx}}" bindchange="onCatalog">
+        <form-item label="所属分组" required value="{{catalogs[catalogIdx].name}}" arrow />
+      </picker>
+      <form-item label="计划负责人" required value="{{staffCount ? staffCount + '人' : ''}}" placeholder="请选择" arrow bind:tap="onStaff" />
+      <picker mode="date" value="{{form.startDate}}" data-k="startDate" bindchange="onInput"><form-item label="开始日期" required value="{{form.startDate}}" placeholder="请选择" arrow /></picker>
+      <picker mode="time" value="{{form.startTime}}" data-k="startTime" bindchange="onInput"><form-item label="开始时间" required value="{{form.startTime}}" placeholder="请选择" arrow /></picker>
+      <picker mode="date" value="{{form.endDate}}" data-k="endDate" bindchange="onInput"><form-item label="结束日期" required value="{{form.endDate}}" placeholder="请选择" arrow /></picker>
+      <picker mode="time" value="{{form.endTime}}" data-k="endTime" bindchange="onInput"><form-item label="结束时间" required value="{{form.endTime}}" placeholder="请选择" arrow /></picker>
+    </card>
+  </view>
+  <view hidden="{{current !== 1}}">
+    <card><form-item label="计划标签" value="{{tagsText}}" placeholder="未设置" arrow bind:tap="onTags" /></card>
+  </view>
+</view>
+<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="{{isEdit ? '保存' : '创建'}}" loading="{{saving}}" bind:confirm="onSubmit" />
+<popup show="{{iconShow}}" title="模板图标" round bind:close="closeIcons">
+  <view class="icons">
+    <view hover-class="hover" wx:for="{{icons}}" wx:key="url" class="ic {{form.icon === item.url ? 'on' : ''}}" data-url="{{item.url}}" bindtap="onIcon"><image src="{{item.url}}" mode="aspectFit" lazy-load /></view>
+  </view>
+</popup>

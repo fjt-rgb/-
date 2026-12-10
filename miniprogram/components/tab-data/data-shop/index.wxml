@@ -1,0 +1,45 @@
+<!-- 门店头（原 AtListItem：门店图、名称、联系电话、店铺地址） -->
+<view class="head">
+  <image class="img" src="{{shop.img || 'https://feibingassets.cdn.bcebos.com/icon/ADMIN.png'}}" mode="aspectFill" lazy-load />
+  <view class="flex-1">
+    <view class="nm ellipsis">{{shop ? shop.name : (st.head === 'error' ? '门店信息加载失败' : '加载中…')}}</view>
+    <view class="sub ellipsis">联系电话：{{shop ? shop.phone : '—'}}</view>
+    <view class="sub ellipsis">店铺地址：{{shop ? shop.addr : '—'}}</view>
+  </view>
+</view>
+<tabs items="{{tabs}}" current="{{tab}}" bind:change="onTab" />
+<view class="pad">
+  <!-- 客户数据：十个指标块 -->
+  <view wx:if="{{tab === 0}}" class="dbox">
+    <view wx:if="{{st.c === 'error'}}" class="dph small" hover-class="dph-hover" bindtap="loadCustomer">加载失败，点击重试</view>
+    <view wx:else class="dtiles">
+      <view wx:for="{{tiles}}" wx:key="name" class="dtile"><view class="dtile-k">{{item.name}}</view><view class="dtile-v">{{item.value}}</view></view>
+      <block wx:if="{{st.c === 'loading' && !tiles.length}}"><view wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this" class="dtile sk"></view></block>
+    </view>
+  </view>
+  <!-- 渠道数据：每个渠道一张灰卡 -->
+  <view wx:elif="{{tab === 1}}" class="dbox dbox-pad">
+    <view wx:for="{{contacts}}" wx:key="id" class="ditem">
+      <view class="ditem-nm">{{item.name}}<text class="ditem-sub">（客户总数：{{item.all}}）</text></view>
+      <view class="ditem-row"><view class="ditem-col"><view class="ditem-k">昨日扫码</view><view class="ditem-v">{{item.v[0]}}</view></view><view class="ditem-col"><view class="ditem-k">7日扫码</view><view class="ditem-v">{{item.v[1]}}</view></view><view class="ditem-col"><view class="ditem-k">30日扫码</view><view class="ditem-v">{{item.v[2]}}</view></view></view>
+      <view class="ditem-row"><view class="ditem-col"><view class="ditem-k">昨日新增</view><view class="ditem-v">{{item.a[0]}}</view></view><view class="ditem-col"><view class="ditem-k">7日新增</view><view class="ditem-v">{{item.a[1]}}</view></view><view class="ditem-col"><view class="ditem-k">30日新增</view><view class="ditem-v">{{item.a[2]}}</view></view></view>
+    </view>
+    <block wx:if="{{st.ct === 'loading' && !contacts.length}}"><view wx:for="{{[1,2]}}" wx:key="*this" class="ditem sk"></view></block>
+    <empty wx:elif="{{st.ct === 'error'}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="loadContact" />
+    <empty wx:elif="{{!contacts.length}}" text="暂无渠道数据" />
+  </view>
+  <!-- 群数据：点卡进群详情 -->
+  <view wx:elif="{{tab === 2}}" class="dbox dbox-pad">
+    <view wx:for="{{groups}}" wx:key="id" class="ditem" hover-class="ditem-hover" data-id="{{item.id}}" bindtap="onGroup">
+      <view class="ditem-nm">{{item.name}}</view>
+      <view class="ditem-row"><view class="ditem-col"><view class="ditem-k">昨日入群</view><view class="ditem-v">{{item.j[0]}}</view></view><view class="ditem-col"><view class="ditem-k">7日入群</view><view class="ditem-v">{{item.j[1]}}</view></view><view class="ditem-col"><view class="ditem-k">30日入群</view><view class="ditem-v">{{item.j[2]}}</view></view></view>
+      <view class="ditem-row"><view class="ditem-col"><view class="ditem-k">昨日流失</view><view class="ditem-v">{{item.l[0]}}</view></view><view class="ditem-col"><view class="ditem-k">7日流失</view><view class="ditem-v">{{item.l[1]}}</view></view><view class="ditem-col"><view class="ditem-k">30日流失</view><view class="ditem-v">{{item.l[2]}}</view></view></view>
+    </view>
+    <block wx:if="{{st.g === 'loading' && !groups.length}}"><view wx:for="{{[1,2]}}" wx:key="*this" class="ditem sk"></view></block>
+    <empty wx:elif="{{st.g === 'error' && !groups.length}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="reloadGroups" />
+    <empty wx:elif="{{!groups.length}}" text="暂无群数据" />
+    <view wx:elif="{{st.g === 'loading'}}" class="load-more">加载中…</view>
+  </view>
+  <!-- 社区数据（水站门店）：原列表恒空，接口确定前显示空状态（B1） -->
+  <view wx:else class="dbox"><empty text="暂无社区数据" /></view>
+</view>

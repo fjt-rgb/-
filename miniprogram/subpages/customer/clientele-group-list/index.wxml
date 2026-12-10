@@ -1,0 +1,35 @@
+<!-- 客户群分组：复刻原 clientele-group-list（分组白卡行 + 页脚文字按钮） -->
+<block wx:if="{{level === 1}}">
+  <view class="page">
+    <view wx:if="{{cState === 'loading'}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"></view></view>
+    <empty wx:elif="{{cState === 'error'}}" type="error" text="加载失败" action="重试" bind:action="loadCatalogs" />
+    <empty wx:elif="{{!catalogs.length}}" text="还没有客户群分组" action="添加分组" bind:action="onAdd" />
+    <block wx:else>
+      <view wx:for="{{catalogs}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onCatalog">
+        <image class="ic" src="{{ICON.groupIcon}}" />
+        <text class="row-nm ellipsis">{{item.name}}</text>
+        <view class="chev"></view>
+      </view>
+    </block>
+  </view>
+  <view class="foot-ph"></view>
+  <view class="foot"><view class="fb" hover-class="fb-hover" bindtap="onAdd">添加分组</view></view>
+</block>
+<block wx:else>
+  <view class="page">
+    <view class="sub">关联客户群<text wx:if="{{total}}">（{{total}}）</text></view>
+    <view wx:if="{{loading && !list.length}}"><view wx:for="{{[1,2]}}" wx:key="*this" class="sk tall"></view></view>
+    <group-card wx:for="{{list}}" wx:key="id" item="{{item}}" seller-id="{{sellerId}}" checkable="{{removing}}" checked="{{!!checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+    <empty wx:if="{{empty}}" text="该分组还没有客户群" />
+    <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+    <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
+  </view>
+  <bottom-bar wx:if="{{removing}}" confirm-text="移除{{checkedCount ? '(' + checkedCount + ')' : ''}}" cancel-text="取消" bind:confirm="onRemoveOk" bind:cancel="onRemoveCancel" />
+  <block wx:else>
+    <view class="foot-ph"></view>
+    <view class="foot">
+      <view class="fb {{busy ? 'dis' : ''}}" hover-class="fb-hover" bindtap="{{busy ? '' : 'onAddChats'}}">{{busy ? '保存中…' : '添加客户群'}}</view>
+      <view class="fb" hover-class="fb-hover" bindtap="onMore">更多管理</view>
+    </view>
+  </block>
+</block>

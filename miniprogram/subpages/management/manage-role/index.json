@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "设置管理员",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}

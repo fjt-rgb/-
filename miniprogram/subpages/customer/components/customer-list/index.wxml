@@ -1,0 +1,92 @@
+<!-- manage：复刻原 customer-list（筛选类型宫格卡 + 搜索 / 渠道 / 标签卡 + 白卡列表 + 页脚「批量操作」） -->
+<view wx:if="{{scope === 'manage'}}" class="m-page">
+  <filter-grid tabs="{{gridTabs}}" current="{{gridTab}}" items="{{gridTab === 0 ? typeItems : ADD_WAY_GRID}}"
+    value="{{gridTab === 0 ? memberType : addWay}}" bind:tab="onGridTab" bind:change="onGrid" />
+  <view class="m-card">
+    <!-- 原 taro-base Filter：灰底搜索条 + 排序 -->
+    <view class="m-search">
+      <view class="m-box">
+        <view class="m-ic"></view>
+        <input class="m-input" value="{{nameLike}}" placeholder="请输入名称" placeholder-class="m-ph" confirm-type="search" bindinput="onKwInput" bindconfirm="onKwConfirm" />
+        <view wx:if="{{nameLike}}" class="m-clear" hover-class="op-hover" catchtap="onKwClear">×</view>
+      </view>
+      <image class="m-sort" src="{{ICON.sort}}" hover-class="op-hover" bindtap="onSort" />
+    </view>
+    <view class="m-drops">
+      <picker class="m-drop-w" range="{{channels}}" range-key="name" value="{{channelIndex}}" bindchange="onChannel">
+        <view class="m-drop {{channelIndex ? 'on' : ''}}"><text class="ellipsis">{{channels[channelIndex].name}}</text><view class="down"></view></view>
+      </picker>
+      <view class="m-split"></view>
+      <view class="m-drop-w" hover-class="op-hover" bindtap="onTagFilter">
+        <view class="m-drop {{tags.length ? 'on' : ''}}"><text class="ellipsis">{{tags.length ? (tags[0].name + (tags.length > 1 ? '等' + tags.length + '个标签' : '')) : '不限标签'}}</text><view class="down"></view></view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!loading || list.length}}" class="m-count">共 {{total}} 位客户</view>
+</view>
+
+<view wx:else class="filter">
+  <view class="search-row">
+    <view class="flex-1"><search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" /></view>
+  </view>
+  <view class="range">
+    <view class="seg">
+      <view class="seg-i {{range === 0 ? 'on' : ''}}" data-i="0" bindtap="onRange">近30日</view>
+      <view class="seg-i {{range === 1 ? 'on' : ''}}" data-i="1" bindtap="onRange">近90日</view>
+    </view>
+    <view class="custom {{range === 2 ? 'on' : ''}}" data-i="2" bindtap="onRange">{{rangeLabel}}<view class="down"></view></view>
+  </view>
+  <view class="list-head">
+    <view class="lh-title">联系人清单<text class="t-3">({{total}})</text></view>
+    <view class="acts">
+      <view class="act" bindtap="onSort"><image src="{{ICON.sort}}" />排序</view>
+      <view class="act {{tags.length ? 'on' : ''}}" bindtap="onTagFilter"><image src="{{ICON.filter}}" />筛选<text wx:if="{{tags.length}}">({{tags.length}})</text></view>
+      <view class="act {{selecting ? 'on' : ''}}" bindtap="onSelectMode"><image src="{{ICON.multi}}" />多选</view>
+      <view class="act {{lost ? 'on' : ''}}" bindtap="onLost"><image src="{{lost ? ICON.lostOn : ICON.lost}}" />僵尸粉</view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{selecting && scope !== 'manage'}}" class="sel-bar">
+  <text class="t-primary" bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</text>
+  <text>已选择({{checkedCount}})</text>
+  <text class="t-primary" bindtap="onSelectMode">取消选择</text>
+</view>
+
+<view class="{{scope === 'manage' ? 'm-list' : ''}} {{scope === 'manage' && selecting ? 'm-selecting' : ''}}">
+<!-- 首屏骨架 -->
+<view wx:if="{{loading && !list.length}}">
+  <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="sk">
+    <view class="sk-av"></view>
+    <view class="flex-1"><view class="sk-l w60"></view><view class="sk-l w40"></view></view>
+  </view>
+</view>
+<block wx:else>
+  <customer-card wx:for="{{list}}" wx:key="id" item="{{item}}" me="{{me}}" seller-id="{{sellerId}}" scope="{{scope}}"
+    selectable="{{selecting}}" checked="{{!!checkedMap[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+  <empty wx:if="{{empty}}" text="{{emptyText}}" />
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="refresh" />
+  <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
+</block>
+</view>
+
+<!-- 底栏：tab 多选（A14）放在 Tab 底栏之上；manage 批量操作 -->
+<block wx:if="{{scope === 'tab' && selecting}}">
+  <view class="foot-ph"></view>
+  <view class="foot above-tab">
+    <view class="fb plain" bindtap="onTodo">删除</view>
+    <view class="fb" bindtap="onTodo">转让</view>
+  </view>
+</block>
+<!-- manage：原 Table 页脚 AtTabBar「批量操作」→ 多选态「编辑标签 / 取消编辑」，上方「全选 已选择 N 条数据 取消选择」 -->
+<block wx:if="{{scope === 'manage'}}">
+  <view wx:if="{{selecting}}" class="m-selbar">
+    <text class="t-primary" hover-class="op-hover" bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</text>
+    <text class="m-sel-n">已选择<text class="t-primary">{{checkedCount}}</text>条数据</text>
+    <text class="t-primary" hover-class="op-hover" bindtap="onSelectMode">取消选择</text>
+  </view>
+  <bottom-bar wx:if="{{!selecting}}" variant="tool" confirm-text="批量操作" confirm-icon="{{BATCH_ICON}}" bind:confirm="onSelectMode" />
+  <bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="{{ICON.filter}}" cancel-text="取消编辑" loading="{{saving}}" bind:confirm="onBatchTags" bind:cancel="onSelectMode" />
+</block>
+
+<date-range show="{{showRange}}" start="{{customStart}}" end="{{customEnd}}" bind:close="onRangeClose" bind:confirm="onRangeOk" />

@@ -1,0 +1,12 @@
+<view class="ph"></view>
+<view class="bar">
+  <block wx:if="{{!editing}}">
+    <view class="b" bindtap="onAdd"><text class="plus">+</text>{{addText}}</view>
+    <view class="b" bindtap="onBatch">批量操作</view>
+  </block>
+  <block wx:else>
+    <view class="b" bindtap="onTags">编辑标签{{count ? '(' + count + ')' : ''}}</view>
+    <view class="b danger" bindtap="onRecycle">回收</view>
+    <view class="b" bindtap="onCancel">取消编辑</view>
+  </block>
+</view>

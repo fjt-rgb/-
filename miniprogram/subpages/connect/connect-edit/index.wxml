@@ -1,0 +1,66 @@
+<view wx:if="{{state === 'loading'}}" class="page"><view class="sk"></view><view class="sk short"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="onRetry" />
+<view wx:else class="page">
+  <view class="card">
+    <view class="row"><view class="label">计划名称<text class="req">*</text></view>
+      <input class="val" placeholder="请输入名称" placeholder-class="ph" value="{{form.name}}" bindinput="onName" />
+    </view>
+    <picker mode="selector" range="{{shops}}" range-key="name" bindchange="onShop">
+      <view class="row" hover-class="row-hover"><view class="label">关联门店</view><view class="val {{shopName ? '' : 'ph'}}">{{shopName || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <view class="row" hover-class="row-hover" bindtap="openCatalog"><view class="label">所属分类</view>
+      <view class="val tags-inline">
+        <text wx:for="{{activeCatalogs}}" wx:key="id" class="mini-tag">{{item.name}}</text>
+        <text wx:if="{{!activeCatalogs.length}}" class="ph">请选择</text>
+      </view>
+      <view class="chev"></view>
+    </view>
+    <picker mode="selector" range="{{contentCatalogs}}" range-key="name" bindchange="onGuide">
+      <view class="row" hover-class="row-hover"><view class="label">伙伴学堂</view><view class="val {{guideName ? '' : 'ph'}}">{{guideName || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <view class="row col"><view class="label">计划封面<text class="req">*</text></view>
+      <image-upload value="{{form.cover}}" max="{{1}}" bind:change="onCover" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="role-row">
+      <view class="role-title">伙伴角色<text class="req">*</text></view>
+      <view class="role-list ellipsis {{form.partnerRoles.length ? '' : 'ph'}}">{{form.partnerRoles.length ? form.partnerRoles : '未设置'}}</view>
+      <view class="role-edit" hover-class="role-edit-hover" data-type="partner" bindtap="openRole"><image class="role-ic" src="../assets/edit.svg" />编辑</view>
+    </view>
+    <view class="role-row">
+      <view class="role-title">客户角色<text class="req">*</text></view>
+      <view class="role-list ellipsis {{form.customerRoles.length ? '' : 'ph'}}">{{form.customerRoles.length ? form.customerRoles : '未设置'}}</view>
+      <view class="role-edit" hover-class="role-edit-hover" data-type="customer" bindtap="openRole"><image class="role-ic" src="../assets/edit.svg" />编辑</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <media-editor value="{{form.introduction}}" bind:change="onIntro" />
+  </view>
+
+</view>
+<!-- 原版底栏：左「取消」右「保存」；首次进入（init）不显示取消 -->
+<bottom-bar wx:if="{{state === 'ready'}}" cancel-text="{{init ? '' : '取消'}}" confirm-text="保存互联活动" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSave" />
+
+<popup show="{{catalogShow}}" title="所属分类" bind:close="closeCatalog">
+  <view class="tag-wrap">
+    <view wx:for="{{catalogOption}}" wx:key="id" class="opt-tag {{item.active ? 'on' : ''}}" hover-class="opt-hover" data-i="{{index}}" bindtap="toggleCatalog">{{item.name}}</view>
+  </view>
+  <view slot="footer" class="pop-foot safe-bottom"><view class="b ok full" hover-class="b-hover" bindtap="closeCatalog">确定</view></view>
+</popup>
+
+<popup show="{{roleShow}}" title="编辑角色" bind:close="closeRole">
+  <view class="tag-wrap">
+    <view wx:for="{{roleType === 'partner' ? form.partnerRoles : form.customerRoles}}" wx:key="*this" class="opt-tag on round">
+      {{item}}<text class="x" data-i="{{index}}" catchtap="removeRole">×</text>
+    </view>
+    <view wx:if="{{!roleAdding}}" class="opt-tag round" hover-class="opt-hover" bindtap="startAddRole">+新增</view>
+  </view>
+  <view wx:if="{{roleAdding}}" class="role-input">
+    <input class="role-ipt" focus placeholder="请输入角色名称" value="{{roleInput}}" bindinput="onRoleInput" bindconfirm="saveRole" />
+    <view class="b ok small" hover-class="b-hover" bindtap="saveRole">保存</view>
+  </view>
+  <view slot="footer" class="pop-foot safe-bottom"><view class="b ok full" hover-class="b-hover" bindtap="closeRole">关闭</view></view>
+</popup>

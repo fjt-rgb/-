@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标签中心 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* taro-base InfoPage：navigationStyle custom；头 10vh（含状态栏），backColor 未传 → #ff7007；底部 AtTabBar 10vh */
+.head-none{background:#ff7007;color:#fff}
+.phone.teal .head-none{background:#13c2c2}
+.ip-hd{height:37px;flex:none;background:#ff7007;position:relative;color:#fff}
+.phone.teal .ip-hd,.phone.teal .ip-head{background:#13c2c2}
+.ip-hd .bk{position:absolute;left:10px;bottom:9px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.ip-hd .capsule{top:4px;background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.ip-hd .capsule i{background:rgba(255,255,255,.35)}
+.ip-head{background:#ff7007;color:#fff;display:flex;align-items:center;padding:20px 25px 42px}
+.ip-head .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+.ip-head .ic svg{width:20px;height:20px}
+.ip-head .inf{margin-left:12px;flex:1}
+.ip-head .nm{font-size:15px;font-weight:bold;display:flex;align-items:center;gap:4px}
+.ip-head .nm .cw{width:6px;height:6px;border-top:1.5px solid #fff;border-right:1.5px solid #fff;transform:rotate(45deg)}
+.ip-head .ex{font-size:12px;line-height:1.4}
+.ip-head .qr{width:22.5px;height:22.5px;color:#fff;flex:none}
+.ip-head .qr svg{width:22.5px;height:22.5px}
+.ip-ct{padding:0 12px 12px;margin-top:-25px}
+.ip-foot{height:81px;flex:none;background:#fff;border-top:.5px solid #e5e5e5;display:flex;align-items:flex-start;padding:6px 0 3px}
+.ip-foot a{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;color:#333;font-size:14px;text-decoration:none}
+.ip-foot a svg{width:25px;height:25px;color:#999}
+.ip-foot a span{padding:3px 0;line-height:1.4}
+.ip-foot a.on{color:#13c2c2}
+.ip-foot a.on svg{color:#13c2c2}
+.chev{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin:0 4px 0 6px;flex:none}
+.chev.dk{border-color:#333}
+/* tag/index.module.scss */
+.sc-card{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.sc-card .ct{display:flex;align-items:center;justify-content:space-between;padding:12px;font-weight:bold;font-size:14px}
+.cnt-st{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cnt-st .big{display:flex;font-size:27px;font-weight:bold;align-items:baseline}
+.cnt-st .big span+span{font-size:12px;font-weight:normal;margin-left:6px}
+.cnt-st .sm{margin-top:3px;display:flex;align-items:baseline;font-size:12px}
+.cnt-st .sm span:nth-child(2){margin:0 2px}
+.ty{display:flex;align-items:center;padding:12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.ty:last-child{border-bottom:0}
+.ty .ii{width:17.5px;height:17.5px;margin-right:12px;color:#13c2c2;display:grid;place-items:center;flex:none}
+.ty .ii svg{width:17.5px;height:17.5px}
+.ty .tx{flex:1;margin-right:12px}
+.ml{padding:12px}
+.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.mi .ii{width:18px;height:18px;margin-right:12px;margin-top:3px;color:#13c2c2;flex:none;display:grid;place-items:center}
+.mi .ii svg{width:18px;height:18px}
+.mi .it{flex:1;margin-right:12px}
+.mi .it .n{font-size:15px}
+.mi .it .d{font-size:12px;color:#999;margin-top:3px}
+.mi>.chev{align-self:center}
+/* tag-list / tag-group-list */
+.tl{padding:12px;overflow:hidden}
+.tl.g{padding:0 12px}
+.tl .wrap{background:#fff;border-radius:6px;padding:6px}
+.flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.flt .sr{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px;gap:12px}
+.flt .sr .mg{width:11px;height:11px;border:1.6px solid #9b9b9b;border-radius:50%;position:relative;flex:none}.flt .sr .mg:after{content:"";position:absolute;width:5px;height:1.6px;background:#9b9b9b;right:-5px;bottom:-2px;transform:rotate(45deg)}
+.tabs-s{display:flex;align-items:baseline;padding:0 12px;border-bottom:.5px solid #e3e3e3;overflow:hidden;white-space:nowrap}
+.tabs-s span{font-size:13px;margin-right:18px;padding:7px 0;white-space:nowrap}
+.tabs-s span.on{font-weight:bold;border-bottom:2px solid #13c2c2}
+.ci{margin-top:10px;background:#fff;border-radius:4px}
+.ci .addt{display:flex;align-items:center;font-weight:bold;color:#13c2c2;padding:12px;font-size:14px}
+.ci .addt .pc{width:22px;height:22px;border-radius:50%;border:1.8px solid #13c2c2;display:grid;place-items:center;margin-right:6px;font-size:17px;line-height:1;font-weight:400}
+.ci .addt.g .pc{width:18px;height:18px;font-size:14px}
+.ci .tt2{display:flex;justify-content:space-between;align-items:center;color:#999;padding:8px 12px;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.ci .cc{padding:0 12px}
+.ci .row{padding:12px 0;display:flex;align-items:center;border-bottom:.5px solid #f0f0f0}
+.ci .row .ic2{width:15px;height:15px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+.ci .row .ic2 svg{width:15px;height:15px}
+.ci .row .tx{font-size:15px;flex:1}
+.emp{display:flex;flex-direction:column;align-items:center;gap:6px;color:#999;font-size:12px}
+.emp .ei{width:112px;height:84px;border-radius:8px;background:linear-gradient(180deg,#eef3f6,#fff);border:1px dashed #d0dbe3}
+/* tag-group-edit：自定义头，页底色 #f5f6f7 */
+.phone.gray .head-none{background:#f5f6f7;color:#000}
+.ge-hd{height:37px;flex:none;background:#f5f6f7;position:relative}
+.ge-hd .bk{position:absolute;left:10px;bottom:10px;width:10px;height:10px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
+.ge-hd .tt{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:16px;font-weight:bold;color:#000}
+.ge-hd .ok{position:absolute;right:12px;bottom:9px;background:#13c2c2;padding:6px 12px;border-radius:6px;color:#fff;font-size:14px}
+.ge-hd .capsule{top:4px;z-index:2}
+.ge .ci2{padding:12px 12px 0}
+.ge .lbl{font-size:12px;color:#999;margin-bottom:9px}
+.ge .gn{background:#fff;padding:12px;border-radius:6px;font-size:14px}
+.ge .gn.ph{color:#999}
+.ge .tbx{background:#fff;border-radius:6px;padding-left:12px;overflow:hidden}
+.ge .tr{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px;background:#fff}
+.ge .tr .mn,.ge .tr .pl{width:18px;height:18px;border-radius:50%;color:#fff;background:#FF4949;display:grid;place-items:center;margin-right:12px;font-size:15px;line-height:1;flex:none}
+.ge .tr .pl{background:#13c2c2}
+.ge .tr .tx{flex:1;margin-right:12px}
+.ge .tr .tx.ph,.ge .tr.add .tx{color:#999}
+.ge .tr.add{border-bottom:0}
+.ge .tr.add .tx{color:#666}
+.ge .del{width:90%;border-radius:6px;margin:24px auto;background:#FF4949;color:#fff;text-align:center;padding:12px;font-size:14px}
+.swp{position:relative;overflow:hidden}
+.swp .tr{transform:translateX(-70px)}
+.swp .dl{position:absolute;right:0;top:0;bottom:0;width:70px;background:#FF4949;color:#fff;display:grid;place-items:center;font-size:14px}
+/* tag-info 内容未渲染；浮层 */
+.fl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:0}
+.fl .en{padding:12px;font-size:20px;font-weight:bold}
+.fl .al{padding:0 12px 39px}
+.fl .ai{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f5f6f7}
+.fl .ai .k{font-size:15px;color:#333;width:30%}
+.fl .ai .v{font-size:15px;color:#666;flex:1}
+.qrl{position:absolute;left:0;right:0;bottom:0;top:0;background:#fff;z-index:6;display:flex;flex-direction:column;border-radius:12px 12px 0 0}
+.qrl .lh{height:40px;flex:none;position:relative}
+.qrl .lh .x{position:absolute;left:12px;bottom:12px;font-size:24px;font-weight:700;line-height:1}
+.qrl .lh .t{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:16px}
+.qrl .lb{padding:24px 27px}
+.qrl .qc{border-radius:12px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 0 6px rgba(0,0,0,.04)}
+.qrl .qh{padding:27px 19px;background:#13c3c3;color:#fff}
+.qrl .qh .a{font-weight:bold;font-size:14px}
+.qrl .qh .b{font-size:23px;font-weight:bold;margin-top:18px;display:flex;align-items:center;gap:6px}
+.qrl .qh .b .cw{width:9px;height:9px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.qrl .qb{padding:43px 0 22px;text-align:center}
+.qrl .qr2{margin:auto;width:60%;aspect-ratio:1;padding:6px;border:.5px solid #f5f6f7;border-radius:2px;background:repeating-linear-gradient(90deg,#222 0 6px,#fff 6px 11px),#fff;background-blend-mode:normal;opacity:.85}
+.qrl .qn{margin-top:18px;color:#999;font-size:14px}
+.qrl .sv{width:90%;margin:38px auto 0;text-align:center;font-size:16px;color:#fff;background:#13c2c2;border-radius:6px;padding:12px 0}
+/* tag-rule */
+.sr2{padding:12px}
+.sr2 .card3{margin-top:12px;padding:12px;background:#fff;border-radius:6px}
+.sr2 .st{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.sr2 .sw-row{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #e3e3e3;font-size:16px}
+.sr2 .sw-row .tx{flex:1;color:#333}
+.sr2 .sel{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.sr2 .sel .nm{margin-right:6px;display:flex;align-items:center}
+.sr2 .sel .nm .st2{margin-left:6px;color:red}
+.sr2 .sel .vl{flex:1;text-align:right}
+.sr2 .sel .vl.ph{color:#999}
+.sr2 .sel.last{border-bottom:0;padding-bottom:0}
+.sw2{width:52px;height:32px;border-radius:16px;background:#13c2c2;position:relative;flex:none;opacity:.5}
+.sw2:after{content:"";position:absolute;right:1px;top:1px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.subbar{flex:none;display:flex}
+.subbar span{flex:1;padding:12px 0 34px;color:#fff;text-align:center;font-size:14px}
+.subbar .c{background:#343545}
+.subbar .s{background:#13c2c2}
+.pk{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6}
+.pk .ph2{display:flex;justify-content:space-between;padding:0 16px;height:50px;align-items:center;font-size:17px;border-bottom:.5px solid #e5e5e5}
+.pk .ph2 span:first-child{color:#666}
+.pk .ph2 span:last-child{color:#07c160}
+.pk .pl2{padding:20px 0 50px;text-align:center;font-size:17px;color:#999}
+.pk .pl2 div{height:36px;line-height:36px}
+.pk .pl2 .on{color:#000;border-top:.5px solid #e5e5e5;border-bottom:.5px solid #e5e5e5}
+/* tag-statis */
+.ts{padding:10px 12px 0;background:#fff}
+.eo{display:flex;align-items:center}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
+.eo .tl2{flex:1;display:flex;white-space:nowrap;overflow:hidden}
+.eo .op{color:#666;font-size:12px;padding:14px 0;display:flex;align-items:center;gap:4px}
+.eo .op .dn{width:6px;height:6px;border-right:1.5px solid #666;border-bottom:1.5px solid #666;transform:rotate(45deg);margin-left:4px;margin-top:-3px}
+.at-tag{display:inline-flex;align-items:center;font-size:12px;height:24px;padding:0 12px;margin:8px 6px 8px 0;border-radius:12px;background:#f7f7f7;border:.5px solid #f7f7f7;color:#666;white-space:nowrap}
+.at-tag.on{background:#fff;border-color:#4ed1d1;color:#4ed1d1}
+.zc svg{display:block}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 标签中心 pages/subpackage/tag/index（InfoPage） -->
+<div class="board" data-s="tag">
+  <div class="screen" data-cap="标签中心 · 标签页签（默认）|橙色自定义头；「标签」+ 两行说明，无主按钮；「企业全部标签数 ›」+ 总数 +「共有标签类型 15 个」；标签类型 15 行，点行进该类型的标签组列表">
+    <div class="phone long" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ip-head"><span class="ic"><i data-i="user"></i></span><div class="inf"><div class="nm"><span>标签</span></div><div class="ex">所有的标签可以统一来管理了，无论是门店还是客户等不同类型的标签。</div></div></div>
+        <div class="ip-ct">
+          <div class="sc-card">
+            <div class="ct" data-go="tag-list"><span>企业全部标签数</span><span class="chev dk"></span></div>
+            <div class="cnt-st"><div class="big"><span>286</span><span>个</span></div><div class="sm"><span>共有标签类型</span><span>15</span><span>个</span></div></div>
+          </div>
+          <div class="sc-card">
+            <div class="ct"><span>标签类型</span></div>
+            <div>
+              <div class="ty" data-go="tag-list"><span class="ii"><i data-i="customer"></i></span><span class="tx">客户标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="group"></i></span><span class="tx">客户群标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="shop"></i></span><span class="tx">门店标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="users"></i></span><span class="tx">团队标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="product"></i></span><span class="tx">商品标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="task"></i></span><span class="tx">任务标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="customer"></i></span><span class="tx">计划标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="calendar"></i></span><span class="tx">设备标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="material"></i></span><span class="tx">内容标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="layers"></i></span><span class="tx">活动标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="task"></i></span><span class="tx">员工标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="task"></i></span><span class="tx">卡券标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="task"></i></span><span class="tx">动态人群标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="task"></i></span><span class="tx">上下游标签</span><span class="chev"></span></div>
+              <div class="ty"><span class="ii"><i data-i="calendar"></i></span><span class="tx">点位标签</span><span class="chev"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ip-foot"><a class="on"><i data-i="tag"></i><span>标签</span></a><a data-go="tag"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="标签中心 · 管理页签|无页头；一项「配置标签使用规则 · 配置标签使用规则，招商加盟、团餐」">
+    <div class="phone" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ml">
+          <div class="mi" data-go="tag-rule"><span class="ii"><i data-i="filter"></i></span><div class="it"><div class="n">配置标签使用规则</div><div class="d">配置标签使用规则，招商加盟、团餐</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="ip-foot"><a data-go="tag"><i data-i="tag"></i><span>标签</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 标签列表 tag-list · 标签组列表 tag-group-list -->
+<div class="board" data-s="tag-list">
+  <div class="screen" data-cap="标签列表（tag-list）|从「企业全部标签数」进入：搜索「请输入标签组名称」+ 横滑 13 个类型页签；添加标签组；分组卡，标签行可点进详情">
+    <div class="phone" data-head="white" data-title="标签列表" data-back>
+      <div class="body">
+        <div class="tl">
+          <div class="wrap">
+            <div class="flt"><div class="sr"><span class="mg"></span><span>请输入标签组名称</span></div></div>
+            <div class="tabs-s"><span class="on">客户标签</span><span>客户群标签</span><span>门店标签</span><span>门店号标签</span><span>团队标签</span><span>任务标签</span></div>
+          </div>
+          <div class="ci" data-go="tag-edit"><div class="addt"><span class="pc">+</span><span>添加标签组</span></div></div>
+          <div class="ci">
+            <div class="tt2" data-go="tag-edit"><span>客户等级</span><span class="chev"></span></div>
+            <div class="cc">
+              <div class="row" data-go="tag-info"><span class="ic2"><i data-i="tag"></i></span><span class="tx">VIP</span><span class="chev"></span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">高意向</span><span class="chev"></span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">普通</span><span class="chev"></span></div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="tt2"><span>消费偏好</span><span class="chev"></span></div>
+            <div class="cc">
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">鲜切果盘</span><span class="chev"></span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">进口水果</span><span class="chev"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="按类型进入（tag-group-list）|标题由上一页跳转成功后设为类型名；无搜索与页签；标签行无图标外的箭头、不可点；组标签超过 100 时才出现「查看更多」">
+    <div class="phone" data-head="white" data-title="客户标签" data-back>
+      <div class="body">
+        <div class="tl g">
+          <div class="ci"><div class="addt g"><span class="pc">+</span><span>添加标签组</span></div></div>
+          <div class="ci">
+            <div class="tt2"><span>客户等级</span><span class="chev"></span></div>
+            <div class="cc">
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">VIP</span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">高意向</span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">普通</span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">沉睡</span></div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="tt2"><span>消费偏好</span><span class="chev"></span></div>
+            <div class="cc">
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">鲜切果盘</span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">进口水果</span></div>
+              <div class="row"><span class="ic2"><i data-i="tag"></i></span><span class="tx">节日礼盒</span></div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="tt2"><span>生命周期</span><span class="chev"></span></div>
+            <div class="cc"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="空状态|该类型没有标签组：添加标签组卡 + 公共 Empty（插图 +「暂无数据」）；进页 showLoading「加载中」">
+    <div class="phone" data-head="white" data-title="设备标签" data-back>
+      <div class="body">
+        <div class="tl g">
+          <div class="ci"><div class="addt g"><span class="pc">+</span><span>添加标签组</span></div></div>
+        </div>
+        <div class="emp" style="position:absolute;left:0;right:0;top:46%"><span class="ei"></span><span>暂无数据</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 新建 / 编辑标签组 tag-group-edit（自定义头） -->
+<div class="board" data-s="tag-edit">
+  <div class="screen" data-cap="新建标签组|自定义灰底头：返回 +「新建标签组」+ 右侧「完成」（与右上胶囊重叠）；组名输入框自动聚焦；标签行左侧红色 ⊖">
+    <div class="phone gray" data-head="none">
+      <div class="ge-hd"><span class="bk"></span><span class="tt">新建标签组</span><span class="ok">完成</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body ge">
+        <div class="ci2"><div class="lbl">标签组名称</div><div class="gn"><span>门店规模</span></div></div>
+        <div class="ci2"><div class="lbl">标签</div>
+          <div class="tbx">
+            <div class="tr"><span class="mn">−</span><span class="tx">旗舰店</span></div>
+            <div class="tr"><span class="mn">−</span><span class="tx">标准店</span></div>
+            <div class="tr"><span class="mn">−</span><span class="tx ph">输入标签内容</span></div>
+            <div class="tr add"><span class="pl">+</span><span class="tx">添加标签</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="编辑标签组 · 左滑删除|带 catalogId 为编辑：标题「编辑标签组」，底部红色「删除标签组」；点 ⊖ 或左滑露出「删除」，只删表单行">
+    <div class="phone gray" data-head="none">
+      <div class="ge-hd"><span class="bk"></span><span class="tt">编辑标签组</span><span class="ok">完成</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body ge">
+        <div class="ci2"><div class="lbl">标签组名称</div><div class="gn"><span>客户等级</span></div></div>
+        <div class="ci2"><div class="lbl">标签</div>
+          <div class="tbx">
+            <div class="tr"><span class="mn">−</span><span class="tx">VIP</span></div>
+            <div class="swp"><div class="tr"><span class="mn">−</span><span class="tx">高意向</span></div><span class="dl">删除</span></div>
+            <div class="tr"><span class="mn">−</span><span class="tx">普通</span></div>
+            <div class="tr"><span class="mn">−</span><span class="tx">沉睡</span></div>
+            <div class="tr add"><span class="pl">+</span><span class="tx">添加标签</span></div>
+          </div>
+        </div>
+        <div class="del">删除标签组</div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="删除确认|showModal「确认要删除该标签组？」+ 说明；「确认删除」红字。确认后逐个删标签（不等待）再删组，toast「操作成功」后返回">
+    <div class="phone gray" data-head="none">
+      <div class="ge-hd"><span class="bk"></span><span class="tt">编辑标签组</span><span class="ok">完成</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body ge">
+        <div class="ci2"><div class="lbl">标签组名称</div><div class="gn"><span>客户等级</span></div></div>
+        <div class="ci2"><div class="lbl">标签</div>
+          <div class="tbx">
+            <div class="tr"><span class="mn">−</span><span class="tx">VIP</span></div>
+            <div class="tr"><span class="mn">−</span><span class="tx">普通</span></div>
+            <div class="tr add"><span class="pl">+</span><span class="tx">添加标签</span></div>
+          </div>
+        </div>
+        <div class="del">删除标签组</div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">确认要删除该标签组？</div><div class="mc">删除标签组后，会删除组内的全部标签，请谨慎操作</div><div class="mb"><a>取消</a><a style="color:#FF4949">确认删除</a></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 标签详情 tag-info（InfoPage，backColor #13c2c2） -->
+<div class="board" data-s="tag-info">
+  <div class="screen" data-cap="标签详情|青色头：标签名 ›、「标签类型：客户标签」、右侧白色码图标。InfoPage 取 children[current]，本页只传一个子节点，内容区（覆盖数卡、基本信息、使用信息）不渲染">
+    <div class="phone teal" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ip-head"><span class="ic"><i data-i="tag"></i></span><div class="inf"><div class="nm"><span>VIP</span><span class="cw"></span></div><div class="ex">标签类型：客户标签</div></div><span class="qr"><i data-i="qr"></i></span></div>
+      </div>
+      <div class="ip-foot"><a class="on"><i data-i="tag"></i><span>标签</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点标签名 · 属性浮层|AtFloatLayout：标签名 + 标签类型、标签分组（无则「未分组」）、创建时间">
+    <div class="phone teal" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ip-head"><span class="ic"><i data-i="tag"></i></span><div class="inf"><div class="nm"><span>VIP</span><span class="cw"></span></div><div class="ex">标签类型：客户标签</div></div><span class="qr"><i data-i="qr"></i></span></div>
+      </div>
+      <div class="ip-foot"><a class="on"><i data-i="tag"></i><span>标签</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+      <div class="mask"></div>
+        <div class="fl"><div class="en">VIP</div>
+          <div class="al">
+            <div class="ai"><span class="k">标签类型</span><span class="v">客户标签</span></div>
+            <div class="ai"><span class="k">标签分组</span><span class="v">客户等级</span></div>
+            <div class="ai"><span class="k">创建时间</span><span class="v">2026-10-12 14:20:05</span></div>
+          </div>
+        </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点码图标 · 标签码|全屏浮层：关闭 ×、「标签码」；青色卡头「标签码 / VIP ›」+ 小程序码 +「扫标签码·分享标签码」；「保存到相册」。生成时 showLoading「生成中」">
+    <div class="phone teal" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="mask"></div>
+        <div class="qrl">
+          <div class="lh"><span class="x">×</span><span class="t">标签码</span></div>
+          <div class="lb">
+            <div class="qc">
+              <div class="qh"><div class="a">标签码</div><div class="b"><span>VIP</span><span class="cw"></span></div></div>
+              <div class="qb"><div class="qr2"></div><div class="qn">扫标签码·分享标签码</div></div>
+            </div>
+            <div class="sv">保存到相册</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 配置标签规则 tag-rule -->
+<div class="board" data-s="tag-rule">
+  <div class="screen" data-cap="配置标签规则|「基础配置 ›」；线索跟进开关（禁用、开启）；线索类型 * 默认「企微标签」；选择标签 * 「请选择」；底部「取消 / 创建规则」（已有规则时「保存规则」）">
+    <div class="phone" data-head="white" data-title="配置标签规则" data-back>
+      <div class="body">
+        <div class="sr2">
+          <div class="card3">
+            <div class="st"><span>基础配置</span><span class="chev"></span></div>
+            <div class="sw-row"><span class="tx">线索跟进</span><span class="sw2"></span></div>
+            <div class="sel"><span class="nm"><span>线索类型</span><span class="st2">*</span></span><span class="vl">企微标签</span><span class="chev"></span></div>
+            <div class="sel last"><span class="nm"><span>选择标签</span><span class="st2">*</span></span><span class="vl ph">请选择</span><span class="chev"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="subbar"><span class="c">取消</span><span class="s">创建规则</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点线索类型 · 原生选择器|企微标签 / 团餐 / 招商加盟；切换时代码清空的是拼错的 tabList，已选标签不清空">
+    <div class="phone" data-head="white" data-title="配置标签规则" data-back>
+      <div class="body">
+        <div class="sr2">
+          <div class="card3">
+            <div class="st"><span>基础配置</span><span class="chev"></span></div>
+            <div class="sw-row"><span class="tx">线索跟进</span><span class="sw2"></span></div>
+            <div class="sel"><span class="nm"><span>线索类型</span><span class="st2">*</span></span><span class="vl">招商加盟</span><span class="chev"></span></div>
+            <div class="sel last"><span class="nm"><span>选择标签</span><span class="st2">*</span></span><span class="vl">已选择3个标签</span><span class="chev"></span></div>
+          </div>
+        </div>
+        <div class="mask"></div>
+        <div class="pk"><div class="ph2"><span>取消</span><span>确定</span></div><div class="pl2"><div>企微标签</div><div>团餐</div><div class="on">招商加盟</div></div></div>
+      </div>
+      <div class="subbar"><span class="c">取消</span><span class="s">保存规则</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="未选标签提交|toast「请选择标签」；保存成功 toast「成功」、失败 toast「失败」，两种都返回上一页">
+    <div class="phone" data-head="white" data-title="配置标签规则" data-back>
+      <div class="body">
+        <div class="sr2">
+          <div class="card3">
+            <div class="st"><span>基础配置</span><span class="chev"></span></div>
+            <div class="sw-row"><span class="tx">线索跟进</span><span class="sw2"></span></div>
+            <div class="sel"><span class="nm"><span>线索类型</span><span class="st2">*</span></span><span class="vl">团餐</span><span class="chev"></span></div>
+            <div class="sel last"><span class="nm"><span>选择标签</span><span class="st2">*</span></span><span class="vl ph">请选择</span><span class="chev"></span></div>
+          </div>
+        </div>
+        <div class="toast"><span>请选择标签</span></div>
+      </div>
+      <div class="subbar"><span class="c">取消</span><span class="s">创建规则</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 标签数据 tag-statis -->
+<div class="board" data-s="tag-statis">
+  <div class="screen" data-cap="标签数据|由标签详情「标签覆盖数 ›」进入（该卡现不渲染，实际到不了）；日期范围近7天 / 近30天，数据指标下拉「覆盖人数」，折线写死 7 个 0">
+    <div class="phone" data-head="white" data-title="标签数据" data-back>
+      <div class="body">
+        <div class="ts">
+          <div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="at-tag on">近7天</span><span class="at-tag">近30天</span></div></div>
+          <div class="eo"><span class="on2">数据指标</span><span class="op"><span>覆盖人数</span><span class="dn"></span></span></div>
+          <div class="zc"><svg viewBox="0 0 351 170" width="100%" height="170"><line x1="26" x2="347" y1="6.0" y2="6.0" stroke="#eee"/><text x="21" y="9.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="26" x2="347" y1="35.2" y2="35.2" stroke="#eee"/><text x="21" y="38.7" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="26" x2="347" y1="64.4" y2="64.4" stroke="#eee"/><text x="21" y="67.9" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="26" x2="347" y1="93.6" y2="93.6" stroke="#eee"/><text x="21" y="97.1" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="26" x2="347" y1="122.8" y2="122.8" stroke="#eee"/><text x="21" y="126.3" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="26" x2="347" y1="152.0" y2="152.0" stroke="#eee"/><text x="21" y="155.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="26.0" y="166" font-size="9" fill="#999" text-anchor="start">2026-12-02</text><text x="133.0" y="166" font-size="9" fill="#999" text-anchor="middle">2026-12-04</text><text x="240.0" y="166" font-size="9" fill="#999" text-anchor="middle">2026-12-06</text><text x="347.0" y="166" font-size="9" fill="#999" text-anchor="end">2026-12-08</text><path d="M26.0 152 L79.5 152 L133.0 152 L186.5 152 L240.0 152 L293.5 152 L347.0 152" fill="none" stroke="rgb(106,188,246)" stroke-width="1"/><circle cx="26.0" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/><circle cx="79.5" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/><circle cx="133.0" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/><circle cx="186.5" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/><circle cx="240.0" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/><circle cx="293.5" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/><circle cx="347.0" cy="152" r="2.2" fill="#fff" stroke="rgb(106,188,246)" stroke-width="1.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

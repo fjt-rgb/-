@@ -1,0 +1,12 @@
+.body { padding: 40rpx 54rpx 60rpx; }
+.card { border-radius: 24rpx; overflow: hidden; box-shadow: 0 0 1px 1px #ededed; }
+.ch { padding: 28rpx; background: #13c2c2; color: #fff; }
+.ct { font-size: 32rpx; font-weight: 600; }
+.cn { font-size: 26rpx; margin-top: 6rpx; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.qr { padding: 40rpx 80rpx 12rpx; }
+.qr image { width: 100%; }
+.ld { height: 400rpx; line-height: 400rpx; text-align: center; color: #999; }
+.note { text-align: center; font-size: 24rpx; color: #999; padding-bottom: 32rpx; }
+.save { margin-top: 40rpx; height: 84rpx; line-height: 84rpx; text-align: center; color: #fff; background: #13c2c2; border-radius: 12rpx; font-size: 30rpx; }
+.save.dis { opacity: .5; }

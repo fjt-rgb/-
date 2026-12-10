@@ -1,0 +1,18 @@
+<!-- 分组 / 选择页共用卡片：数据见 kinds.js card() -->
+<template name="member-card">
+  <view class="mc">
+    <image wx:if="{{c.image}}" class="mc-img {{c.round ? 'round' : ''}}" src="{{c.image}}" mode="aspectFill" lazy-load />
+    <view class="mc-main">
+      <view class="mc-head">
+        <text class="mc-title ellipsis">{{c.title}}</text>
+        <text wx:if="{{c.tag}}" class="mc-tag">{{c.tag}}</text>
+        <text class="mc-badge" style="color:{{c.badge.color}}">{{c.badge.text}}</text>
+      </view>
+      <view wx:for="{{c.lines}}" wx:key="*this" wx:for-item="ln" class="mc-line ellipsis">{{ln}}</view>
+      <view class="mc-line flex justify-between">
+        <view class="flex items-center">{{c.userLabel}}<ww-open-data wx:if="{{qy && c.openid}}" type="userName" openid="{{c.openid}}" corpid="{{corpid}}" /><text wx:elif="{{c.openid}}">{{c.openid}}</text><text wx:else>-</text></view>
+        <text>{{c.date}}</text>
+      </view>
+    </view>
+  </view>
+</template>

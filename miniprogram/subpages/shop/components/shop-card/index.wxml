@@ -1,0 +1,29 @@
+<!-- 门店卡：复刻原 shop-list getNode（名称 + 类型角标 + 上架状态 / 标签 / 灰底地址块 / 管理员 + 时间 / 灰底操作钮） -->
+<view class="card" hover-class="hover">
+  <view wx:if="{{selectable}}" class="check {{checked ? 'on' : ''}}"></view>
+  <view class="body">
+    <view class="head">
+      <text class="name ellipsis">{{item.name || '未命名门店'}}</text>
+      <text wx:if="{{item._typeName}}" class="badge">{{item._typeName}}</text>
+      <text class="status {{item._on ? '' : 'off'}}">{{item._on ? '已上架' : '未上架'}}</text>
+    </view>
+    <view wx:if="{{note}}" class="note">{{note}}</view>
+    <view wx:if="{{!compact && item._tags.length}}" class="tags"><text wx:for="{{item._tags}}" wx:key="*this" wx:for-item="t" class="tag">{{t}}</text></view>
+    <view class="box">
+      <view class="line ellipsis">地址：{{item._addr || '-'}}</view>
+      <block wx:if="{{!compact}}">
+        <view class="line ellipsis">城市架构：{{item._city || '-'}}</view>
+        <view class="line ellipsis">管理架构：{{item._org || '-'}}</view>
+      </block>
+    </view>
+    <view wx:if="{{!compact}}" class="between">
+      <view class="admins ellipsis">门店管理员：<block wx:if="{{item._admins.length}}"><block wx:for="{{item._admins}}" wx:key="*this" wx:for-item="a"><ww-open-data wx:if="{{qy}}" type="userName" openid="{{a}}" corpid="{{item._corp}}" /><text wx:else>{{a}}</text><text class="sep">{{index < item._admins.length - 1 ? '、' : ''}}</text></block></block><text wx:else>-</text></view>
+      <text class="time">{{item._time}}</text>
+    </view>
+    <view wx:if="{{actions}}" class="foot">
+      <view class="act more" hover-class="act-hover" catchtap="onMore">···</view>
+      <view class="act" hover-class="act-hover" catchtap="onIp">门店号</view>
+      <view class="act" hover-class="act-hover" catchtap="onEdit">编辑</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+/* 复刻 taro-base compon/tag-select：灰底搜索 + 排序、白底行（圆形勾选 38rpx + 浅主色图标块 70rpx）、灰色底栏（已选横滑 + 确定） */
+.filter { display: flex; align-items: center; padding-right: 24rpx; background: #f6f6f6; }
+.filter search-bar { flex: 1; }
+.sort { flex: none; display: flex; align-items: center; justify-content: center; width: 64rpx; height: 64rpx; border-radius: 32rpx; background: #fff; }
+.sort-ic view { height: 3rpx; margin: 6rpx auto; border-radius: 2rpx; background: #666; }
+.sort-ic view:nth-child(1) { width: 30rpx; }
+.sort-ic view:nth-child(2) { width: 22rpx; }
+.sort-ic view:nth-child(3) { width: 12rpx; }
+.op-hover { opacity: .6; }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; padding: 20rpx 24rpx; background: #fff; border-top: 1rpx solid rgba(0,0,0,.07); font-size: 26rpx; color: #999; }
+.crumb .pri { color: #13c2c2; }
+.crumb .cur { color: #333; }
+.crumb .sep { margin: 0 10rpx; }
+.list { background: #fff; }
+.row { position: relative; display: flex; align-items: center; min-height: 100rpx; padding: 12rpx 24rpx 12rpx 0; }
+.row + .row::before { content: ''; position: absolute; left: 24rpx; right: 0; top: 0; border-top: 1rpx solid rgba(0,0,0,.07); }
+.hover { background: #f7f7f7; }
+.ck-hit { flex: none; display: flex; align-items: center; align-self: stretch; padding: 0 24rpx; }
+.ck { position: relative; width: 38rpx; height: 38rpx; border: 1rpx solid #999; border-radius: 50%; }
+.ck.on { background: #13c2c2; border-color: #13c2c2; }
+.ck.on::after { content: ''; position: absolute; left: 12rpx; top: 6rpx; width: 9rpx; height: 17rpx; border-right: 3rpx solid #fff; border-bottom: 3rpx solid #fff; transform: rotate(45deg); }
+.ti { flex: none; display: flex; align-items: center; justify-content: center; width: 70rpx; height: 70rpx; margin-right: 24rpx; border-radius: 12rpx; background: rgba(19,194,194,.2); }
+.ti image { width: 35rpx; }
+.nm { flex: 1; font-size: 30rpx; color: #333; }
+.chev { flex: none; width: 16rpx; height: 16rpx; margin-right: 6rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); }
+/* flat：已选卡 + 分组标签格 */
+.sel-card { margin: 24rpx; padding: 24rpx; border-radius: 12rpx; background: #fff; }
+.sel-h { font-size: 26rpx; color: #999; }
+.none { padding-top: 24rpx; font-size: 26rpx; color: #999; }
+.grp-h { padding: 24rpx; font-size: 26rpx; color: #999; background: #f5f6f7; }
+.grp .chips { padding: 0 24rpx 24rpx; background: #fff; }
+.chips { display: flex; flex-wrap: wrap; }
+.chip { margin: 24rpx 24rpx 0 0; padding: 8rpx 24rpx; border-radius: 6rpx; background: #f5f6f7; font-size: 28rpx; color: #666; }
+.chip.on { background: #13c2c2; color: #fff; }
+/* 底栏 */
+.foot-ph { height: calc(140rpx + env(safe-area-inset-bottom)); }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); background: #f1f1f1; }
+.picked { flex: 1; width: 0; margin-right: 24rpx; white-space: nowrap; }
+.picked-row { display: inline-flex; }
+.pk { display: inline-flex; align-items: center; height: 50rpx; margin-right: 24rpx; padding: 0 12rpx; border-radius: 6rpx; background: #bdbdbd; font-size: 24rpx; color: #fff; white-space: nowrap; }
+.pk .x { margin-left: 8rpx; font-size: 26rpx; }
+.ok { flex: none; height: 64rpx; line-height: 64rpx; padding: 0 28rpx; border-radius: 12rpx; background: #13c2c2; font-size: 28rpx; color: #fff; white-space: nowrap; }

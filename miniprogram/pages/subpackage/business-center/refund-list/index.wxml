@@ -1,0 +1,24 @@
+<wxs module="fmt" src="../fmt.wxs"></wxs>
+<view class="search-card">
+  <search-bar placeholder="请输入名称" bind:search="onSearch" />
+  <view class="pad"><chart-options title="退款状态" items="{{filterItems}}" current="{{filter}}" bind:change="onFilter" /></view>
+  <view class="count">现有退款{{total}}个</view>
+</view>
+<view wx:for="{{list}}" wx:key="id" class="card" hover-class="hover" bindtap="onItem">
+  <view class="c-head">
+    <text class="c-name ellipsis">{{item.title}}</text>
+    <text class="st {{item.status === 'PUBLISHED' ? 'ok' : item.status === 'TRASHED' ? 'no' : 'wait'}}">{{item.status === 'PUBLISHED' ? '同意退款' : item.status === 'TRASHED' ? '拒绝退款' : '审核中'}}</text>
+  </view>
+  <view class="c-body">
+    <view class="c-notes">
+      <view class="c-note">退款申请：{{item.title || '—'}}</view>
+      <view class="c-note">买家名称：{{item.creator.nickName || '—'}}</view>
+      <view class="c-note">申请时间：{{fmt.time(item.modifiedTime, 'min')}}</view>
+    </view>
+    <view class="c-time">{{fmt.time(item.modifiedTime, 'min')}}</view>
+  </view>
+</view>
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="{{keyword ? '没有匹配的退款申请' : '暂无退款申请'}}" />
+<view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>

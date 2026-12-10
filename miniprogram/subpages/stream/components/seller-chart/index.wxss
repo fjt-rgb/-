@@ -1,0 +1,8 @@
+.err { height: 300rpx; display: flex; align-items: center; justify-content: center; color: var(--color-text-3); font-size: 26rpx; }
+.range { display: flex; align-items: center; justify-content: center; padding: 40rpx 24rpx; }
+.d { padding: 16rpx 32rpx; border: 1rpx solid var(--color-border); border-radius: 8rpx; font-size: 28rpx; }
+.sep { margin: 0 20rpx; color: var(--color-text-3); }
+.foot { padding: 20rpx 24rpx; }
+.ok { height: 84rpx; line-height: 84rpx; text-align: center; border-radius: var(--radius); background: var(--color-primary); color: #fff; }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "客户群模板", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index" } }

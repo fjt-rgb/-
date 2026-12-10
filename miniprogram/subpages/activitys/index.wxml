@@ -1,0 +1,60 @@
+<block wx:if="{{!allowed}}">
+  <nav-header title="接龙" back theme="brand" />
+  <empty text="暂无权限，请联系管理员" />
+</block>
+<!-- 原 InfoPage 默认橙色头（info-shell 默认主题） -->
+<info-shell wx:else tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="接龙"
+  hero-desc="一站式管理接龙活动" bind:tab="onTab">
+  <view wx:if="{{tab === 0}}">
+    <view class="ocard">
+      <view class="ocard-title" hover-class="hover" bindtap="onAll">企业全部接龙活动数<view class="chev"></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item" hover-class="hover" bindtap="onAll">
+          <view class="statis-lg-num">{{total}}<text class="statis-lg-unit">个</text></view>
+          <!-- B1：原写死「100 万」，接口确定前显示「—」 -->
+          <view class="statis-lg-name">涉及活动参与人员 —</view>
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">接龙数据</view>
+      <view class="ocard-body">
+        <view class="stat">
+          <view class="cell" hover-class="cell-hover" bindtap="onAll"><view class="num">{{total}}</view><view class="lbl">接龙总数</view></view>
+          <view class="cell"><view class="num">—</view><view class="lbl">本月新增</view></view>
+          <view class="cell" hover-class="cell-hover" bindtap="onPublished"><view class="num">{{published}}</view><view class="lbl">进行中</view></view>
+        </view>
+        <chart-options title="日期范围" items="{{ranges}}" current="{{range}}" bind:change="onRange" />
+        <chart-options title="数据指标" type="options" items="{{targets}}" current="{{target}}" bind:change="onTarget" />
+        <view class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">接龙活动类型</view>
+      <view wx:for="{{types}}" wx:key="type" class="type-row" hover-class="hover" data-type="{{item.type}}" bindtap="onType">
+        <image class="type-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="flex-1 ellipsis">{{item.name}}</text>
+        <view class="chev"></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">接龙活动工具</view>
+      <view class="tools">
+        <view wx:for="{{tools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" />{{item.title}}
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="more-hover" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+  <view wx:else class="manage">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">{{item.title}}</view><view class="menu-desc">{{item.desc}}</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

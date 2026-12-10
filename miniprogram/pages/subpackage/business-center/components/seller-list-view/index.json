@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

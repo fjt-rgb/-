@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "line-chart": "/components/line-chart/index", "chart-options": "/components/chart-options/index" } }

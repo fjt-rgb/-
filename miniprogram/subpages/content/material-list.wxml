@@ -1,0 +1,23 @@
+<view class="page">
+  <catalog-grid items="{{groups}}" value="{{catalogId}}" loading="{{groupsLoading}}" bind:change="onGroup" />
+  <view class="filter">
+    <search-bar placeholder="请输入名称" bind:search="onSearch" />
+    <view class="pickers">
+      <picker class="pk" range="{{typeOptions}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
+        <view class="pv"><text class="ellipsis">{{typeOptions[typeIndex].name}}</text><view class="dn"></view></view>
+      </picker>
+      <view class="pk" bindtap="onTags"><view class="pv"><text class="ellipsis">{{tagText}}</text><view class="dn"></view></view></view>
+    </view>
+    <view class="total">现有内容素材{{total || 0}}个</view>
+  </view>
+  <view class="list">
+    <material-card wx:for="{{list}}" wx:key="id" item="{{item}}" type-name="{{item._type}}" seller-id="{{sellerId}}" footer
+      checkable="{{editing}}" checked="{{checked[item.id]}}"
+      bind:open="onOpen" bind:edit="onEdit" bind:more="onMore" bind:check="onCheck" />
+  </view>
+  <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" />
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+</view>
+<batch-bar editing="{{editing}}" add-text="新增素材" count="{{checkedCount}}" bind:add="onAdd" bind:batch="onBatch" bind:tags="onBatchTags" bind:recycle="onBatchRecycle" bind:cancel="onCancelBatch" />

@@ -1,0 +1,30 @@
+<card title="{{activity.name || '未命名活动'}}" extra="已签约" link bind:extra="toDetail">
+  <view class="statis">
+    <view class="item"><view class="num {{partners === '—' ? 'na' : ''}}">{{partners}}</view><view class="name">伙伴数</view></view>
+    <view class="item"><view class="num {{customers === '—' ? 'na' : ''}}">{{customers}}</view><view class="name">商户数</view></view>
+    <view class="item"><view class="num na">—</view><view class="name">门店数</view></view>
+    <view class="item"><view class="num na">—</view><view class="name">采购业绩</view></view>
+  </view>
+  <chart-block names="{{newNames}}" date="{{newDate}}" na bind:date="onNewDate" />
+  <chart-block names="{{allNames}}" date="{{allDate}}" na bind:date="onAllDate" last="{{!guide.length && !activity.metadata.marketShopId}}" />
+  <view wx:if="{{guide.length}}" class="sec">
+    <view class="sec-title">
+      <text>服务指引</text>
+      <view wx:if="{{guideMore}}" class="sec-extra" hover-class="hover-text" bindtap="toGuideAll">查看全部<view class="chev"></view></view>
+    </view>
+    <view wx:for="{{guide}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="toGuide">
+      <text class="guide-name ellipsis">{{item.title || '未命名指引'}}</text><view class="chev"></view>
+    </view>
+  </view>
+  <view wx:if="{{activity.metadata.marketShopId}}" class="sec">
+    <view class="sec-title"><text>常用工具</text></view>
+    <view class="row" hover-class="hover" bindtap="toMarket">
+      <image class="tool-icon" src="{{toolIcon}}" mode="aspectFit" />
+      <text class="tool-name">商品采购</text><view class="chev"></view>
+    </view>
+    <view wx:if="{{showReport}}" class="row" hover-class="hover" bindtap="toReport">
+      <image class="tool-icon" src="{{toolIcon}}" mode="aspectFit" />
+      <text class="tool-name">活跃补贴报备</text><view class="chev"></view>
+    </view>
+  </view>
+</card>

@@ -1,0 +1,15 @@
+/* 原 clientele .listItem（Table 卡：白底 12rpx 圆角、细描边、卡间距 24rpx） */
+.gc { margin-bottom: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; }
+.hover { background: #fafafa; }
+.top { display: flex; align-items: center; }
+.nm { flex: 1; font-size: 32rpx; font-weight: bold; color: #333; }
+.ck { width: 44rpx; height: 44rpx; margin-left: 16rpx; flex: none; }
+.info { margin-top: 12rpx; padding: 12rpx 16rpx; background: #f6f6f6; border-radius: 8rpx; font-size: 26rpx; color: #333; }
+.brief { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: break-all; }
+.shops { margin-top: 8rpx; }
+.note { display: flex; align-items: center; justify-content: space-between; margin-top: 12rpx; font-size: 26rpx; color: #333; }
+.owner { display: flex; align-items: center; min-width: 0; flex: 1; overflow: hidden; }
+.time { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
+.foot { display: flex; justify-content: flex-end; margin-top: 12rpx; }
+.act { padding: 0 32rpx; line-height: 56rpx; background: #f2f2f2; border-radius: 8rpx; font-size: 26rpx; color: #333; }
+.act-hover { opacity: .7; }

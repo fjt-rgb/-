@@ -1,0 +1,28 @@
+@import "../common.wxss";
+.subtabs { margin-top: 20rpx; border-radius: 8rpx; overflow: hidden; }
+/* 行为 / 来源 / 留存 / 拉新：等分描边按钮（原 at-row AtTag） */
+.btns { display: flex; margin: 32rpx -8rpx 0; }
+.btn-u { flex: 1; margin: 0 8rpx; text-align: center; line-height: 60rpx; font-size: 26rpx; border: 1rpx solid #13c2c2; border-radius: 8rpx; background: #fff; color: #13c2c2; }
+.btn-u.on { background: #13c2c2; color: #fff; }
+.btn-u-hover { opacity: .8; }
+.ph { height: 400rpx; display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #999; }
+.ph.small { height: 120rpx; }
+.tbl-wrap { width: 100%; white-space: nowrap; }
+.tbl { display: inline-block; min-width: 100%; padding-bottom: 16rpx; }
+.tr { display: flex; border-bottom: 1rpx solid #f2f2f2; }
+.th { color: #999; background: #fafafa; }
+.td { flex: none; width: 130rpx; padding: 16rpx 8rpx; font-size: 24rpx; text-align: center; }
+.td.date { width: 180rpx; }
+.td2 { flex: 1; padding: 16rpx 8rpx; font-size: 26rpx; text-align: center; display: flex; align-items: center; justify-content: center; }
+.g-bar { display: flex; height: 28rpx; margin: 24rpx 0; border-radius: 14rpx; overflow: hidden; background: #f0f0f0; }
+.g-seg { height: 28rpx; }
+.c0 { background: #bbb; }
+.c1 { background: #6abcf6; }
+.c2 { background: #f39e4d; }
+.dot { display: inline-block; width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 8rpx; }
+.lx-std { padding: 16rpx 0; font-size: 24rpx; color: #999; }
+.lx { padding: 12rpx 0 16rpx; border-bottom: 1rpx solid #f2f2f2; }
+.lx-t { font-size: 28rpx; font-weight: 600; margin-bottom: 8rpx; }
+.lx-g { display: flex; padding: 6rpx 0; font-size: 24rpx; }
+.lx-gn { flex: none; width: 170rpx; color: #13c2c2; }
+.lx-s { flex: 1; color: #666; word-break: break-all; }

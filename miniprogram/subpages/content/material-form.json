@@ -1,0 +1,15 @@
+{
+  "navigationBarTitleText": "创建素材",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "tabs": "/components/tabs/index",
+    "form-item": "/components/form-item/index",
+    "image-upload": "/components/image-upload/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index",
+    "attachment-editor": "./components/attachment-editor/index",
+    "block-editor": "./components/block-editor/index",
+    "icon-popup": "./components/icon-popup/index"
+  }
+}

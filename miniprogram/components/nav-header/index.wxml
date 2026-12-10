@@ -1,0 +1,8 @@
+<view class="placeholder" style="height:{{statusH + navH}}px"></view>
+<view class="nav {{theme}}" style="padding-top:{{statusH}}px;{{bg ? 'background:' + bg + ';' : ''}}{{color ? 'color:' + color + ';' : ''}}">
+  <view class="bar" style="height:{{navH}}px">
+    <view wx:if="{{back}}" class="back" bindtap="onBack"><view class="arrow"></view></view>
+    <view class="left {{back ? 'with-back' : ''}}"><slot name="left"></slot></view>
+    <view class="title ellipsis">{{title}}<slot name="title"></slot></view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+.load { padding: 120rpx 0; text-align: center; color: #999; font-size: 26rpx; }
+.page { padding: 0 24rpx 24rpx; }
+.box { margin-top: 20rpx; padding: 0 24rpx 24rpx; background: #fff; border-radius: 12rpx; }
+.box-t { padding: 24rpx 0 8rpx; font-size: 30rpx; font-weight: 700; color: #333; }
+.f { display: flex; align-items: center; min-height: 100rpx; border-bottom: 1rpx solid #f2f2f2; font-size: 28rpx; }
+.lb { width: 180rpx; flex-shrink: 0; color: #333; }
+.req { color: #ff4d4f; margin-left: 4rpx; }
+.ip { flex: 1; min-width: 0; display: flex; justify-content: flex-end; text-align: right; font-size: 28rpx; color: #333; }
+.ph { color: #bbb; }
+.icon { width: 56rpx; height: 56rpx; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin-left: 12rpx; flex-shrink: 0; }
+.step { padding: 24rpx 0 12rpx; font-size: 28rpx; color: #333; font-weight: 600; }
+.no { margin-right: 8rpx; color: #13c2c2; }
+.cv { position: relative; }
+.bg-x { position: absolute; top: 12rpx; right: 12rpx; width: 44rpx; height: 44rpx; line-height: 40rpx; text-align: center; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 32rpx; }
+.up { width: 240rpx; height: 240rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2rpx dashed #ccc; border-radius: 8rpx; font-size: 24rpx; color: #999; }
+.plus { font-size: 60rpx; line-height: 1; }
+.grp.dim { opacity: .4; }
+.sl { padding: 8rpx 0; border-bottom: 1rpx solid #f2f2f2; }
+.sl-l { font-size: 26rpx; color: #666; }
+.icons { display: flex; flex-wrap: wrap; padding: 16rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); max-height: 60vh; overflow-y: auto; }
+.ic { width: 16.66%; height: 110rpx; display: flex; align-items: center; justify-content: center; border-radius: 12rpx; }
+.ic.on { background: #e6fffb; box-shadow: inset 0 0 0 2rpx #13c2c2; }
+.ic image { width: 64rpx; height: 64rpx; }
+.hv-op { opacity: .6; }

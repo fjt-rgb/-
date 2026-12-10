@@ -1,0 +1,11 @@
+<popup show="{{show}}" title="{{title}}" bind:close="onClose">
+  <view class="rows">
+    <picker mode="date" value="{{s}}" end="{{e || today}}" bindchange="onStart">
+      <view class="row"><text class="lb">开始日期</text><text class="{{s ? 'v' : 'ph'}}">{{s || '请选择'}}</text></view>
+    </picker>
+    <picker mode="date" value="{{e}}" start="{{s}}" end="{{today}}" bindchange="onEnd">
+      <view class="row"><text class="lb">结束日期</text><text class="{{e ? 'v' : 'ph'}}">{{e || '请选择'}}</text></view>
+    </picker>
+  </view>
+  <view slot="footer" class="foot"><view class="ok" bindtap="onOk">确定</view></view>
+</popup>

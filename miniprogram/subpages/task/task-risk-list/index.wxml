@@ -1,0 +1,21 @@
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error}}" type="error" text="加载失败，请稍后重试" bind:action="load" />
+<block wx:else>
+  <view hover-class="hover" wx:for="{{list}}" wx:key="id" class="row" data-i="{{index}}" bindtap="onRow">
+    <image class="icon" src="{{icon}}" mode="aspectFit" />
+    <view class="main"><view class="name">{{item.name}}</view><view class="desc">{{item.description || '-'}}</view></view>
+    <view class="more">···</view>
+  </view>
+  <empty wx:if="{{!list.length}}" />
+</block>
+<view class="ph"></view>
+<view class="foot"><view hover-class="hover" class="fb" bindtap="onAdd">添加{{label}}</view></view>
+<popup show="{{show}}" title="{{editId ? '编辑' : '添加'}}" round bind:close="close">
+  <view class="pf">
+    <view class="pf-label">名称</view>
+    <input class="pf-in" placeholder="请输入名称" value="{{name}}" data-k="name" bindinput="onInput" />
+    <view class="pf-label">简介</view>
+    <textarea class="pf-ta" placeholder="请输入简介" value="{{desc}}" data-k="desc" bindinput="onInput" />
+  </view>
+  <view slot="footer" class="pop-foot"><view hover-class="hover" class="btn plain flex-1" bindtap="close">取消</view><view hover-class="hover" class="btn flex-1" bindtap="onSave">{{saving ? '提交中…' : '确定'}}</view></view>
+</popup>

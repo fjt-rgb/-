@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "创建内容库",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "tabs": "/components/tabs/index",
+    "form-item": "/components/form-item/index",
+    "image-upload": "/components/image-upload/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index",
+    "icon-popup": "./components/icon-popup/index",
+    "staff-grid": "./components/staff-grid/index"
+  }
+}

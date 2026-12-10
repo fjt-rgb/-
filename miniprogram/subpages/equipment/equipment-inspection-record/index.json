@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "设备检查记录",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/index"
+  },
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white"
+}

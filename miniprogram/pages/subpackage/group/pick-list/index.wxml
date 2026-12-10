@@ -1,0 +1,19 @@
+<search-bar placeholder="搜索" value="{{nameLike}}" bind:search="onSearch" />
+<view wx:for="{{list}}" wx:key="id" class="item">
+  <image class="item-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+  <view class="item-main">
+    <view class="item-name"><text class="ellipsis">{{item.name}}</text><text wx:if="{{item.badge}}" class="badge">{{item.badge}}</text></view>
+    <view wx:for="{{item.lines}}" wx:for-item="l" wx:key="*this" class="item-line ellipsis">{{l}}</view>
+    <view class="item-foot">
+      <view wx:if="{{kind === 'activity'}}" class="flex-1 ellipsis">接龙创建人：<ww-open-data wx:if="{{item.owner}}" type="userName" openid="{{item.owner}}" corpid="{{item.sellerId}}" /><text wx:else>-</text></view>
+      <view wx:else class="flex-1"></view>
+      <text>{{item.time}}</text>
+    </view>
+  </view>
+  <view wx:if="{{added[item.id]}}" class="op done" hover-class="op-hover" data-id="{{item.id}}" bindtap="onAdded">已添加</view>
+  <view wx:else class="op {{busy === item.id ? 'dis' : ''}}" hover-class="op-hover" data-id="{{item.id}}" bindtap="onAdd">加{{noun}}</view>
+</view>
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="暂无数据" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

@@ -1,0 +1,13 @@
+<chart-options title="日期范围" items="{{dateItems}}" current="{{dateIdx}}" bind:change="onDate" />
+<chart-options title="数据指标" items="{{metricItems}}" current="{{metricIdx}}" bind:change="onMetric" />
+<view wx:if="{{state === 'error'}}" class="ph err" hover-class="ph-hover" bindtap="load">图表加载失败，点击重试</view>
+<view wx:elif="{{state === 'loading'}}" class="ph">加载中…</view>
+<line-chart wx:else x="{{x}}" series="{{series}}" height="400" />
+<popup show="{{show}}" title="自定义日期" bind:close="onClose">
+  <view class="range">
+    <picker mode="date" end="{{today}}" value="{{start}}" bindchange="onStart"><view class="d" hover-class="d-hover">{{start || '开始日期'}}</view></picker>
+    <text class="sep">~</text>
+    <picker mode="date" end="{{today}}" value="{{end}}" bindchange="onEnd"><view class="d" hover-class="d-hover">{{end || '结束日期'}}</view></picker>
+  </view>
+  <view slot="footer" class="foot safe-bottom"><view class="ok" hover-class="ok-hover" bindtap="onConfirm">确定</view></view>
+</popup>

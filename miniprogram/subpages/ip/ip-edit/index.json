@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "创建门店号",
+  "usingComponents": {
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index",
+    "welcome-form": "../components/welcome-form/index",
+    "nav-header": "/components/nav-header/index"
+  },
+  "navigationStyle": "custom"
+}

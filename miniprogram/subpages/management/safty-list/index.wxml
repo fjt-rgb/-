@@ -1,0 +1,12 @@
+<!-- 原 safty-list：分组标题 + 白卡行（无图标，行尾箭头） -->
+<view class="page">
+  <block wx:for="{{groups}}" wx:key="title">
+    <view class="tt">{{item.title}}</view>
+    <view class="group">
+      <view wx:for="{{item.items}}" wx:for-item="row" wx:key="*this" class="row" hover-class="hover" bindtap="onTip">
+        <view class="row-name">{{row}}</view>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </block>
+</view>

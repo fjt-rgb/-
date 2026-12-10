@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "menu-group": "/components/menu-group/index",
+    "chart-options": "/components/chart-options/index",
+    "line-chart": "/components/line-chart/index",
+    "empty": "/components/empty/index"
+  }
+}

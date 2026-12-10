@@ -1,0 +1,14 @@
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<block wx:else>
+  <view class="content">
+    <view class="card">
+      <view class="ct">基本信息</view>
+      <view class="row"><view class="lb">标题<text class="req">*</text></view><input class="ipt" value="{{name}}" data-k="name" maxlength="30" placeholder="请输入频道标题" placeholder-class="ph" bindinput="onInput" /></view>
+      <textarea class="desc" value="{{description}}" data-k="description" maxlength="200" placeholder="频道简介：描述频道的场景概要" placeholder-class="ph" bindinput="onInput" />
+      <view class="row up"><view class="lb">设置封面</view><image-upload value="{{cover}}" max="{{1}}" bind:change="onCover" /></view>
+      <view class="row"><view class="lb">设置频道ID</view><input class="ipt" value="{{pdId}}" data-k="pdId" placeholder="请输入频道ID" placeholder-class="ph" bindinput="onInput" /></view>
+    </view>
+  </view>
+  <bottom-bar cancel-text="取消" confirm-text="{{id ? '保存' : '创建'}}" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel" />
+</block>

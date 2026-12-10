@@ -1,0 +1,18 @@
+<view wx:if="{{state === 'loading'}}" class="sk-wrap"><view class="sk"></view><view class="sk"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="load" />
+<block wx:else>
+  <view class="card n"><input class="name" value="{{title}}" placeholder="巡检模板名称" placeholder-class="ph" maxlength="30" bindinput="onTitle" /></view>
+  <view class="card">
+    <view class="card-t">巡检项</view>
+    <view wx:for="{{items}}" wx:key="k" class="it">
+      <view class="del" hover-class="hv-op" data-i="{{index}}" data-op="del" bindtap="onOp"><view class="del-i"></view></view>
+      <text class="no">{{index + 1}}.</text>
+      <input class="ipt" value="{{item.name}}" placeholder="请输入巡检项名称" placeholder-class="ph" data-i="{{index}}" bindinput="onItem" />
+      <!-- 原版顺序：下移 ⌄ 在前、上移 ⌃ 在后 -->
+      <view class="mv" hover-class="hv-op" data-i="{{index}}" data-op="down" bindtap="onOp"><view class="arr dn"></view></view>
+      <view class="mv" hover-class="hv-op" data-i="{{index}}" data-op="up" bindtap="onOp"><view class="arr up"></view></view>
+    </view>
+    <view class="add" hover-class="hv-op" bindtap="onAdd">新增巡检项</view>
+  </view>
+  <bottom-bar confirm-text="保存" cancel-text="取消" loading="{{saving}}" bind:confirm="onSave" bind:cancel="onCancel" />
+</block>

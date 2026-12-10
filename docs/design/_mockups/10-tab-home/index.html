@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页 Tab · 高保真原型（照源码还原当前界面）</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* Tab 壳：navigationStyle custom，自绘顶栏；底栏 pages/page-tabBar（白底、阴影、12px 字、选中 #13c2c2、无安全区） */
+.phone .head-none{background:#13c2c2;color:#fff}
+.phone.wh .head-none{background:#fff;color:#000}
+.phone .tabbar{height:58px;padding:8px 0;border-top:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 3px rgba(0,0,0,.04);position:relative;z-index:3}
+.phone .tabbar a{gap:1px;font-size:12px;color:#999}
+.phone .tabbar a.on{color:#13c2c2}
+.phone .tabbar a svg{width:25px;height:25px}
+.body.col{display:flex;flex-direction:column;background:#f5f6f7}
+.ph-h{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:14px;position:relative;z-index:2}
+.ph-h .capsule{top:6px}
+.scroll{flex:1;overflow:hidden;position:relative}
+/* pages/index/index.module.scss */
+.u-head{background:#13c2c2;color:#fff;padding:10px 25px 42px}
+.u-info{display:flex;align-items:center;position:relative}
+.u-ava{width:45px;height:45px;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,#f3d1b5,#c98b62);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:600}
+.u-name{margin-left:12px;font-size:16px;line-height:45px}
+.u-go{position:absolute;right:0;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:rotate(45deg)}
+.content{margin-top:-32px;padding:0 10px 92px}
+/* taro-base/components/Card */
+.tc{margin-top:10px;padding:0 12px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.tc-t{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ededed;font-size:14px;line-height:40px;font-weight:bold;color:#6a6a77}
+.tc-t .ex{display:flex;align-items:center;gap:2px}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 0 2px}
+.corp{display:flex;align-items:center;padding:14px 0}
+.corp .nm{flex:1;font-weight:bold;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.corp .go{display:flex;align-items:center;color:#999;font-size:14px}
+.corp .go .chev{color:#c7c7c7;width:9px;height:9px}
+/* 统计条 .statis */
+.statis{background:#f7f7f7;padding:12px 0;text-align:center;margin:24px 0 12px;border-radius:4px;display:flex;align-items:center}
+.statis>div{flex:1;padding:0 4px;border-right:1px solid #e0e0e0}
+.statis>div:last-child{border-right:none}
+.statis b{display:block;font-size:16px;color:#333;font-weight:500;line-height:1.4}
+.statis span{display:block;font-size:14px;color:#999;line-height:1.4}
+/* taro-base/components/EchartsOptions + CustomEcharts */
+.eb{border-bottom:1px solid #ededed;margin-bottom:12px}
+.eo{display:flex;align-items:center}
+.eo .on{font-size:12px;color:#999;margin-right:12px}
+.eo .tags{display:flex;flex:1;white-space:nowrap}
+.at-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;margin:8px 6px 8px 0;border-radius:12px;font-size:12px;background:#f7f7f7;border:1px solid #f7f7f7;color:#333}
+.at-tag.act{background:#fff;border-color:#4ed1d1;color:#4ed1d1}
+.eo .pk{display:flex;align-items:center;color:#666;font-size:12px;padding:14px 0}
+.eo .pk:after{content:"";width:6px;height:6px;border-right:1.3px solid #666;border-bottom:1.3px solid #666;transform:rotate(45deg);margin:-3px 0 0 6px}
+.ec{height:250px}
+.ec svg{display:block;width:100%;height:100%}
+/* 服务指引 / 常用工具 */
+.sec2{display:flex;justify-content:space-between;color:#333;margin-top:12px;font-size:14px}
+.sec2 .x{color:#999;display:flex;align-items:center}
+.gl{border-bottom:1px solid #ededed;padding:12px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.gl .n{color:#4690ff}
+.gl .chev,.tl .chev{color:#ababab;width:8px;height:8px}
+.tl{border-bottom:1px solid #ededed;padding:12px 0;display:flex;align-items:center;font-size:14px;color:#333}
+.tl .ti{width:20px;height:20px;margin-right:4px;color:#acacac;display:grid;place-items:center}
+.tl .ti svg{width:20px;height:20px}
+.tl .chev{margin-left:auto}
+/* 微信原生弹层 */
+.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wx-modal .c{font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
+.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
+.wx-loading{position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(17,17,17,.7);border-radius:8px;color:#fff;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px}
+.wx-loading:before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff}
+.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:12px 12px 0 0;padding-bottom:34px}
+.wx-picker .ph{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;font-size:17px}
+.wx-picker .ph span:first-child{color:#000;opacity:.6}
+.wx-picker .ph span:last-child{background:#07c160;color:#fff;border-radius:6px;padding:6px 18px;font-size:15px;font-weight:600}
+.wx-picker .wh{position:relative;height:238px;overflow:hidden;padding-top:102px}
+.wx-picker .wh div{height:34px;line-height:34px;text-align:center;font-size:17px;color:#000}
+.wx-picker .wh div.f1{opacity:.55}.wx-picker .wh div.f2{opacity:.3}
+.wx-picker .wh:before{content:"";position:absolute;left:0;right:0;top:102px;height:34px;border-top:.5px solid #e5e5e5;border-bottom:.5px solid #e5e5e5;background:rgba(0,0,0,.02)}
+.ptr{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#f7f7f7}
+.ptr i{width:6px;height:6px;border-radius:50%;background:#bbb;display:block}
+.ptr i:nth-child(2){background:#888}
+/* 我 / 服务指引 */
+.pc{padding:10px 10px 20px}
+.ali{display:flex;align-items:center;padding:16px 0;font-size:16px;color:#333;position:relative}
+.ali+.ali:before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
+.ali .th{width:28px;height:28px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+.ali .th svg{width:24px;height:24px}
+.rich{padding:10px;font-size:14px;line-height:1.6;color:#333;background:#f5f6f7}
+.rich p{margin:0 0 8px}
+.rich .img{height:450px;background:linear-gradient(160deg,#ffe0c4 0%,#ffd1a6 40%,#9fdede 100%);display:flex;align-items:center;justify-content:center;color:#8a5a2b;font-size:13px;margin:4px 0 8px}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 首页 · 管理员（自上而下三屏） -->
+<div class="board" data-s="home">
+  <div class="screen" data-cap="首页 · 管理员 · 首屏|自绘青色顶栏（企业简称）+ 头像行 + 企业卡「查看信息」+ 互联活动卡；统计条 4 格中「门店数 0 / 采购业绩 ￥0」为写死值">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div></div>
+  </div>
+  <div class="screen" data-cap="首页 · 管理员 · 下滑|互联活动卡第二张图（全量）、服务指引前 5 条 +「查看全部」、常用工具「商品采购」；两张图恒为 0">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="606"></div></div></div>
+  </div>
+  <div class="screen" data-cap="首页 · 管理员 · 再下滑|品牌数据卡：门店数 / 客户数 / 客户群数 / 群客户数；指标全部带「(开发中)」，图表恒为 0；其后是员工数据卡">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="1235"></div></div></div>
+  </div>
+</div>
+
+<!-- 2 首次进入 / 加载 / 下拉刷新 -->
+<div class="board" data-s="home-first">
+  <div class="screen" data-cap="首次进入 · showModal|无标题，正文「前去创建计划任务」，按钮「跳过 / 确定」；确定 → redirectTo 互联活动编辑（朋友圈）">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div>
+      <div class="mask" style="top:0"></div>
+      <div class="wx-modal"><div class="c">前去创建计划任务</div><div class="b"><span>跳过</span><span>确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="加载中|showLoading「加载中」；企业未返回时顶栏与企业卡用兜底文案「飞冰互联 / 未知企业」，头像与姓名为空">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>飞冰互联</span><span class="capsule"><i></i><u></u></span></div><div class="scroll">
+      <div class="u-head"><div class="u-info"><div class="u-ava" style="background:rgba(255,255,255,.25)"></div><div class="u-name"><span></span></div><i class="u-go"></i></div></div>
+      <div class="content">
+        <div class="tc"><div class="corp"><span class="nm">未知企业</span></div></div>
+        <div class="tc"><div class="tc-t"><span>员工数据</span></div>
+          <div class="statis"><div><b>0</b><span>客户数</span></div><div><b>-</b><span>客户群数</span></div><div><b>-</b><span>群客户数</span></div></div>
+          <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新客户数</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="130,134,233"></div></div>
+        </div>
+      </div>
+    </div></div>
+      <div class="wx-loading"><span>加载中</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="下拉刷新|整页下移露出三点加载（窗口底色 #F7F7F7）并再次 showLoading「加载中」；重新取企业、员工、活动">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ptr"><i></i><i></i><i></i></div><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div>
+      <div class="wx-loading"><span>加载中</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 我 · 服务指引 -->
+<div class="board" data-s="me">
+  <div class="screen" data-cap="我（pages/index/me）|点首页头像行进入；导航标题「我」；一张卡两行：我的订单 / 我的兑换券（无右箭头）">
+    <div class="phone" data-head="white" data-title="我" data-back>
+      <div class="body"><div class="pc">
+        <div class="tc"><div class="ali"><span class="th"><i data-i="trade"></i></span><span>我的订单</span></div><div class="ali"><span class="th"><i data-i="star"></i></span><span>我的兑换券</span></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="服务指引详情（pages/index/guide）|导航标题取内容标题；正文 HTML 直接渲染，图片被全局样式固定为整宽 × 450 高（会拉伸）">
+    <div class="phone" data-head="white" data-title="新伙伴入驻须知" data-back>
+      <div class="body"><div class="rich">
+        <p>欢迎加入鲜果时光伙伴招募计划。完成以下三步即可开始采购：</p>
+        <p>1. 在活动详情里确认签约信息；<br>2. 补全门店地址与营业执照；<br>3. 添加对接人企业微信，进入伙伴群。</p>
+        <div class="img"><span>正文图片（被拉伸到 355 × 450）</span></div>
+        <p>如有疑问请联系对接人。</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="服务指引 · 加载中 / 无内容|标题先为配置的「服务指引」，showLoading「加载中」；内容为空时页面一直空白">
+    <div class="phone" data-head="white" data-title="服务指引" data-back>
+      <div class="body" style="background:#f5f6f7"><div class="wx-loading"><span>加载中</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 首页 · 非管理员 与 数据指标选择 -->
+<div class="board" data-s="home-staff">
+  <div class="screen" data-cap="首页 · 区域经理 / 店长 / 店员|底栏无「互联」；企业卡无「查看信息」；只有员工数据卡（客户群数 / 群客户数写死「-」）">
+    <div class="phone" data-head="none" data-tab="home" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="staff" data-off="0"></div></div></div>
+  </div>
+  <div class="screen" data-cap="员工数据 · 下滑|第二张图「总客户数」；两张图各自切近 7 天 / 近 30 天重新请求">
+    <div class="phone" data-head="none" data-tab="home" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="staff" data-off="360"></div></div></div>
+  </div>
+  <div class="screen" data-cap="数据指标 · 原生 picker|管理员互联活动卡点「新伙伴数」弹出 7 项；选中只改显示文字，图表不变">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div>
+      <div class="mask" style="top:0"></div>
+      <div class="wx-picker"><div class="ph"><span>取消</span><span>确定</span></div>
+        <div class="wh"><div>新伙伴数</div><div class="f1">新采购业绩</div><div class="f1" style="opacity:.4">新商户数</div><div class="f2">新门店数</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<template id="tpl-admin">
+  <div class="u-head"><div class="u-info"><div class="u-ava"><span>林</span></div><div class="u-name"><span>林晓</span></div><i class="u-go"></i></div></div>
+  <div class="content">
+    <div class="tc"><div class="corp"><span class="nm">鲜果时光</span><span class="go"><span>查看信息</span><i class="chev"></i></span></div></div>
+    <div class="tc"><div class="tc-t"><span>鲜果时光伙伴招募计划</span><span class="ex"><span>已签约</span><i class="chev"></i></span></div>
+      <div class="statis"><div><b>12</b><span>伙伴数</span></div><div><b>8</b><span>商户数</span></div><div><b>0</b><span>门店数</span></div><div><b>￥0</b><span>采购业绩</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新伙伴数</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="130,134,233"></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">总伙伴数</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="106,188,246"></div></div>
+      <div class="sec2"><span>服务指引</span><span class="x"><span>查看全部</span><i class="chev"></i></span></div>
+      <div class="gl"><span class="n">新伙伴入驻须知</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">门店物料申领流程</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">商品采购与结算说明</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">伙伴群运营规范</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">常见问题</span><i class="chev"></i></div>
+      <div class="sec2"><span>常用工具</span></div>
+      <div class="tl" style="margin-bottom:0"><span class="ti"><i data-i="home"></i></span><span>商品采购</span><i class="chev"></i></div>
+    </div>
+    <div class="tc"><div class="tc-t"><span>品牌数据</span></div>
+      <div class="statis"><div><b>36</b><span>门店数</span></div><div><b>1284</b><span>客户数</span></div><div><b>52</b><span>客户群数</span></div><div><b>2910</b><span>群客户数</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新门店数(开发中)</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="130,134,233"></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">总门店数(开发中)</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="106,188,246"></div></div>
+    </div>
+    <div class="tc"><div class="tc-t"><span>员工数据</span></div>
+      <div class="statis"><div><b>214</b><span>客户数</span></div><div><b>-</b><span>客户群数</span></div><div><b>-</b><span>群客户数</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新客户数</span></div><div class="ec" data-v="3,5,2,6,4,8,7" data-c="130,134,233"></div></div>
+    </div>
+  </div>
+</template>
+<template id="tpl-staff">
+  <div class="u-head"><div class="u-info"><div class="u-ava" style="background:linear-gradient(135deg,#b9d6f2,#5b8fc9)"><span>周</span></div><div class="u-name"><span>周宁</span></div><i class="u-go"></i></div></div>
+  <div class="content">
+    <div class="tc"><div class="corp"><span class="nm">鲜果时光</span></div></div>
+    <div class="tc"><div class="tc-t"><span>员工数据</span></div>
+      <div class="statis"><div><b>214</b><span>客户数</span></div><div><b>-</b><span>客户群数</span></div><div><b>-</b><span>群客户数</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新客户数</span></div><div class="ec" data-v="3,5,2,6,4,8,7" data-c="130,134,233"></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag">近7天</span><span class="at-tag act">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">总客户数</span></div><div class="ec" data-v="171,173,176,178,180,181,183,185,186,188,189,190,192,193,195,196,197,199,200,201,203,204,205,206,207,209,210,211,213,214" data-c="106,188,246"></div></div>
+    </div>
+  </div>
+</template>
+<script>
+/* 照 taro-base CustomEcharts（ec-canvas 高 250，grid 24/16/32/40，平滑折线 + 渐变面积，无图例）画静态图 */
+(function () {
+  function days(n) { const out = []; for (let i = n; i >= 1; i--) { const d = new Date(2026, 11, 9 - i); out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } return out; }
+  function ec(el) {
+    const v = el.dataset.v.split(',').map(Number); const c = el.dataset.c; const xs = days(v.length);
+    const W = 331, H = 250, L = 40, R = 16, T = 24, B = 32, pw = W - L - R, ph = H - T - B;
+    let max = Math.max(...v), step;
+    if (!max) { max = 1; step = 0.2; } else { const raw = max / 5; const p = Math.pow(10, Math.floor(Math.log10(raw))); step = [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw); max = Math.ceil(max / step) * step; }
+    const X = (i) => L + pw * (v.length === 1 ? 0 : i / (v.length - 1)), Y = (y) => T + ph * (1 - y / max);
+    let g = '';
+    for (let y = 0; y <= max + 1e-9; y += step) { const yy = Y(y).toFixed(1); g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#E0E6F1"/><text x="${L - 8}" y="${+yy + 4}" font-size="12" fill="#6E7079" text-anchor="end">${+y.toFixed(1)}</text>`; }
+    g += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="#6E7079"/>`;
+    const every = v.length > 7 ? 10 : 2;
+    xs.forEach((x, i) => { g += `<line x1="${X(i)}" x2="${X(i)}" y1="${T + ph}" y2="${T + ph + 5}" stroke="#6E7079"/>`; if (i % every === 0) g += `<text x="${X(i)}" y="${T + ph + 18}" font-size="11" fill="#6E7079" text-anchor="middle">${x}</text>`; });
+    const pts = v.map((y, i) => [X(i), Y(y)]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (x1 - x0) / 2; d += `C${x0 + m} ${y0} ${x1 - m} ${y1} ${x1} ${y1}`; }
+    const gid = 'g' + Math.random().toString(36).slice(2, 8);
+    g += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(${c},0.15)"/><stop offset="1" stop-color="rgba(${c},0.05)"/></linearGradient></defs>`;
+    g += `<path d="${d}L${X(v.length - 1)} ${T + ph}L${L} ${T + ph}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="rgb(${c})" stroke-width="1"/>`;
+    if (v.length <= 7) pts.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="2" fill="#fff" stroke="rgb(${c})" stroke-width="1"/>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  }
+  document.querySelectorAll('.scroll[data-tpl]').forEach((s) => {
+    const t = document.getElementById('tpl-' + s.dataset.tpl);
+    const box = document.createElement('div'); box.style.marginTop = `-${s.dataset.off || 0}px`;
+    box.appendChild(t.content.cloneNode(true)); s.appendChild(box);
+  });
+  document.querySelectorAll('.ec[data-v]').forEach(ec);
+})();
+</script>
+<script src="../_kit/mp.js"></script>
+</body></html>

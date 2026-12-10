@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "活跃补贴报备",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "popup": "/components/popup/index",
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index",
+    "steps": "../components/steps/index",
+    "code-input": "../components/code-input/index"
+  }
+}

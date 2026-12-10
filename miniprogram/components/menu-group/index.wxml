@@ -1,0 +1,28 @@
+<block wx:if="{{variant === 'cards'}}">
+  <view wx:if="{{title}}" class="label">{{title}}</view>
+  <view wx:for="{{items}}" wx:key="title" class="card-row" hover-class="hover" data-i="{{index}}" bindtap="onTap">
+    <image wx:if="{{item.icon}}" class="c-icon" src="{{item.icon}}" mode="aspectFit" />
+    <view class="c-main">
+      <view class="c-name">{{item.title}}</view>
+      <view wx:if="{{item.desc}}" class="c-desc">{{item.desc}}</view>
+    </view>
+    <text wx:if="{{item.extra}}" class="extra">{{item.extra}}</text>
+    <text wx:if="{{item.hint}}" class="hint">{{item.hint}}</text>
+    <view class="chev"></view>
+  </view>
+</block>
+<view wx:else class="group">
+  <view wx:if="{{title}}" class="g-title">{{title}}</view>
+  <view class="g-body">
+    <view wx:for="{{items}}" wx:key="title" class="row" hover-class="hover" data-i="{{index}}" bindtap="onTap">
+      <image wx:if="{{item.icon}}" class="icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="main">
+        <view class="name">{{item.title}}</view>
+        <view wx:if="{{item.desc}}" class="desc">{{item.desc}}</view>
+      </view>
+      <text wx:if="{{item.extra}}" class="extra">{{item.extra}}</text>
+      <text wx:if="{{item.hint}}" class="hint">{{item.hint}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+</view>

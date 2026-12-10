@@ -1,0 +1,18 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/management",
+      "name": "management",
+      "pages": [
+        "index",
+        "manage-rule/index",
+        "manage-role/index",
+        "role-staff/index",
+        "addressbook/index",
+        "safty-list/index",
+        "manageapp/index",
+        "usenode/index"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taro 创建卡券 coupons-edit</title>
+<style>
+  :root{
+    --bg:#FBFBF9;--bg-subtle:#F5F5F4;--surface:#FFFFFF;
+    --fg:#141413;--fg-muted:#5C5B57;--fg-faint:#8C897F;
+    --line:rgba(20,20,19,.09);--line-2:rgba(20,20,19,.15);
+    --accent:#8a1c2b;--accent-deep:#6f1622;--accent-tint:#f8ecee;
+    --ok:#14304d;--ok-tint:#e8eef5;--warn:#8a5a1c;--warn-bg:#f7f0e6;--warn-line:#e6d5b8;
+    --serif:'Noto Serif SC','Songti SC',ui-serif,Georgia,serif;
+    --sans:-apple-system,'PingFang SC','Segoe UI',ui-sans-serif,system-ui,sans-serif;
+    --mono:'SF Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0E0D0B;--bg-subtle:#1A1714;--surface:#17140F;
+    --fg:#EDECE5;--fg-muted:#A09E96;--fg-faint:#79746A;
+    --line:rgba(237,236,229,.11);--line-2:rgba(237,236,229,.19);
+    --accent:#c4667a;--accent-deep:#d6889a;--accent-tint:#2b1a1e;
+    --ok:#8fb0cf;--ok-tint:#16202b;--warn:#d6a94e;--warn-bg:#241E12;--warn-line:#4A3D1E;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.65;padding:34px 26px 60px}
+  .page{max-width:1200px;margin:0 auto}
+  h1{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--fg-muted);font-size:14px;margin:0 0 20px;font-family:var(--serif)}
+  .fig-stage{border:1px solid var(--line-2);border-radius:0;background:var(--surface);padding:16px 14px 12px;overflow:visible}
+  figcaption{margin-top:12px;font-size:12.5px;color:var(--fg-faint);font-family:var(--serif);font-style:italic}
+  svg{display:block;width:100%;height:auto;max-width:100%}
+  .legend{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--fg-muted)}
+  .legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line-2);background:var(--surface)}
+  .legend .l-acc{background:var(--accent-tint);border-color:var(--accent)}
+  .legend .l-ok{background:var(--ok-tint);border-color:transparent}
+  .legend .l-sub{background:var(--bg-subtle)}
+  .note{font-size:12.5px;color:var(--fg-muted);margin:10px 0 0;overflow-wrap:anywhere}
+
+  .mp-stage{border:1px solid var(--line-2);background:#fff;padding:0;margin:0;overflow:hidden;color-scheme:light}
+  /* 复位:优先级压到与 .sN 同级(:where 不计分),写在它们前面,于是类规则胜出;svg 子元素不复位(会抹掉 d/stroke 等表现属性) */
+  .mp-stage :where(.mp-root){all:revert}
+  .mp-stage :where(.mp-root *:not(svg *)){all:revert}
+  .mp-root{width:814px;pointer-events:none;color-scheme:light}
+  .mp-root svg{max-width:none}
+.s0{accent-color:auto;align-items:flex-start;border-collapse:separate;box-sizing:border-box;caption-side:top;color:rgb(51, 51, 51);color-scheme:normal;column-gap:36px;direction:ltr;display:flex;dominant-baseline:auto;empty-cells:show;fill:rgb(0, 0, 0);fill-opacity:1;fill-rule:nonzero;font-family:-apple-system, "system-ui", "PingFang SC", "Helvetica Neue", sans-serif;font-feature-settings:normal;font-kerning:auto;font-optical-sizing:auto;font-palette:normal;font-size:16px;font-size-adjust:none;font-stretch:100%;font-style:normal;font-synthesis-style:auto;font-synthesis-weight:auto;font-variant:normal;font-variation-settings:normal;font-weight:400;hyphens:manual;letter-spacing:normal;line-break:auto;line-height:normal;list-style-image:none;list-style-position:outside;list-style-type:disc;math-depth:0;math-style:normal;min-height:auto;min-width:auto;orphans:2;overflow-wrap:normal;padding-bottom:14px;padding-left:14px;padding-right:14px;padding-top:14px;paint-order:normal;quotes:auto;row-gap:36px;row-rule-color:rgb(51, 51, 51);ruby-position:over;stroke:none;stroke-dasharray:none;stroke-dashoffset:0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-width:1px;tab-size:8;text-align:start;text-anchor:start;text-decoration-skip-ink:auto;text-indent:0px;text-rendering:auto;text-shadow:none;text-size-adjust:auto;text-transform:none;text-underline-position:auto;text-wrap-mode:wrap;text-wrap-style:auto;visibility:visible;white-space-collapse:collapse;widows:2;word-break:normal;word-spacing:0px;writing-mode:horizontal-tb}
+.s1{align-items:center;box-sizing:border-box;column-gap:10px;display:flex;flex-direction:column;min-height:auto;min-width:auto;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s2{background-color:rgb(245, 246, 247);border-bottom-left-radius:40px;border-bottom-right-radius:40px;border-top-left-radius:40px;border-top-right-radius:40px;box-shadow:rgb(29, 31, 32) 0px 0px 0px 10px, rgb(58, 61, 63) 0px 0px 0px 11px, rgba(20, 30, 25, 0.22) 0px 24px 48px 0px;box-sizing:border-box;display:flex;flex-direction:column;font-size:14px;line-height:20.3px;min-height:812px;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s3{background-color:rgb(19, 194, 194);box-sizing:border-box;color:rgb(255, 255, 255);min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s4{align-items:center;background-color:rgb(19, 194, 194);box-sizing:border-box;display:flex;flex-shrink:0;font-size:15px;font-weight:600;justify-content:space-between;line-height:21.75px;padding-left:32px;padding-right:26px;row-rule-color:rgb(255, 255, 255)}
+.s5{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s6{align-items:center;box-sizing:border-box;column-gap:5px;display:flex;min-height:auto;min-width:auto;row-gap:5px;row-rule-color:rgb(255, 255, 255)}
+.s7{background-color:rgb(255, 255, 255);border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-top-left-radius:50% 80%;border-top-right-radius:50% 80%;box-sizing:border-box;display:block;font-style:italic;min-height:auto;min-width:auto;opacity:0.85;row-rule-color:rgb(255, 255, 255)}
+.s8{border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-bottom-style:solid;border-bottom-width:1px;border-left-style:solid;border-left-width:1px;border-right-style:solid;border-right-width:1px;border-top-left-radius:3px;border-top-right-radius:3px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:block;font-style:italic;min-height:auto;min-width:auto;opacity:0.9;position:relative;row-rule-color:rgb(255, 255, 255)}
+.s9{align-items:flex-end;background-color:rgb(19, 194, 194);box-sizing:border-box;color:rgb(255, 255, 255);display:flex;flex-shrink:0;justify-content:center;min-height:auto;min-width:auto;padding-bottom:11px;position:relative;row-rule-color:rgb(255, 255, 255);z-index:2}
+.s10{border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;bottom:15px;box-sizing:border-box;display:block;left:14px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(255, 255, 255);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)}
+.s11{box-sizing:border-box;display:block;font-size:16px;font-weight:700;line-height:23.2px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s12{align-items:center;background-color:rgba(0, 0, 0, 0.14);border-bottom-color:rgba(255, 255, 255, 0.3);border-bottom-left-radius:16px;border-bottom-right-radius:16px;border-bottom-style:solid;border-bottom-width:1px;border-left-color:rgba(255, 255, 255, 0.3);border-right-color:rgba(255, 255, 255, 0.3);border-right-style:solid;border-right-width:1px;border-top-color:rgba(255, 255, 255, 0.3);border-top-left-radius:16px;border-top-right-radius:16px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:flex;min-height:0px;min-width:0px;position:absolute;right:7px;row-rule-color:rgb(255, 255, 255);top:2px;z-index:3}
+.s13{background-color:rgba(255, 255, 255, 0.35);box-sizing:border-box;display:block;font-style:italic;left:43px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(255, 255, 255);top:8px}
+.s14{border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;border-right-style:solid;border-right-width:2px;border-top-left-radius:50%;border-top-right-radius:50%;border-top-style:solid;border-top-width:2px;box-sizing:border-box;display:block;flex-shrink:0;margin-bottom:0px;margin-left:0px;margin-right:13px;margin-top:0px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s15{background-color:rgb(255, 255, 255);box-sizing:border-box;display:flex;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s16{align-items:center;box-sizing:border-box;color:rgb(19, 194, 194);display:flex;flex-basis:0%;flex-grow:1;justify-content:center;min-height:auto;min-width:auto;position:relative;row-rule-color:rgb(19, 194, 194);text-decoration:none;text-decoration-line:none}
+.s17{align-items:center;box-sizing:border-box;color:rgb(51, 51, 51);display:flex;flex-basis:0%;flex-grow:1;justify-content:center;min-height:auto;min-width:auto;position:relative;row-rule-color:rgb(51, 51, 51);text-decoration:none;text-decoration-line:none}
+.s18{box-sizing:border-box;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;padding-top:12px;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s19{background-color:rgb(255, 255, 255);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-shadow:rgb(237, 237, 237) 0px 0px 0.5px 0.5px;box-sizing:border-box;margin-bottom:12px;margin-left:12px;margin-right:12px;margin-top:0px;overflow-x:hidden;overflow-y:hidden;padding-left:12px;padding-right:12px;row-rule-color:rgb(51, 51, 51)}
+.s20{align-items:center;border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;display:flex;font-weight:700;justify-content:space-between;margin-bottom:0px;margin-left:-12px;margin-right:-12px;margin-top:0px;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s21{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s22{align-items:center;border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;display:flex;justify-content:space-between;padding-bottom:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s23{background-color:rgb(247, 247, 247);box-sizing:border-box;display:block;min-height:auto;min-width:auto;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s24{align-items:center;border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;display:flex;padding-bottom:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s25{align-items:center;box-sizing:border-box;display:flex;flex-shrink:0;margin-right:6px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s26{box-sizing:border-box;color:rgb(255, 0, 0);display:block;font-style:normal;margin-left:6px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 0, 0)}
+.s27{box-sizing:border-box;color:rgb(153, 153, 153);display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153);text-align:right}
+.s28{border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;padding-bottom:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s29{box-sizing:border-box;row-rule-color:rgb(51, 51, 51)}
+.s30{border-bottom-color:rgb(229, 229, 229);border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom-style:solid;border-bottom-width:1px;border-left-color:rgb(229, 229, 229);border-left-style:solid;border-left-width:1px;border-right-color:rgb(229, 229, 229);border-right-style:solid;border-right-width:1px;border-top-color:rgb(229, 229, 229);border-top-left-radius:4px;border-top-right-radius:4px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;color:rgb(153, 153, 153);margin-top:8px;padding-bottom:8px;padding-left:8px;padding-right:8px;padding-top:8px;position:relative;row-rule-color:rgb(153, 153, 153)}
+.s31{box-sizing:border-box;display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51);text-align:right}
+.s32{border-right-style:solid;border-right-width:1px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;color:rgb(153, 153, 153);display:block;flex-shrink:0;margin-bottom:0px;margin-left:9px;margin-right:3px;margin-top:0px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)}
+.s33{border-right-style:solid;border-right-width:1px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;color:rgb(153, 153, 153);display:block;flex-shrink:0;margin-bottom:0px;margin-left:9px;margin-right:3px;margin-top:-4px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153);transform:matrix(-0.707107, 0.707107, -0.707107, -0.707107, 0, 0)}
+.s34{align-items:center;box-sizing:border-box;display:flex;padding-bottom:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s35{align-items:center;border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;column-gap:10px;display:flex;padding-bottom:12px;padding-top:12px;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s36{box-sizing:border-box;color:rgb(153, 153, 153);display:block;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s37{box-sizing:border-box;display:flex;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s38{background-color:rgb(52, 53, 69);box-sizing:border-box;color:rgb(255, 255, 255);display:block;flex-basis:0%;flex-grow:1;font-size:15px;line-height:21.75px;min-height:auto;min-width:auto;padding-bottom:30px;padding-top:12px;row-rule-color:rgb(255, 255, 255);text-align:center}
+.s39{background-color:rgb(19, 194, 194);box-sizing:border-box;color:rgb(255, 255, 255);display:block;flex-basis:0%;flex-grow:1;font-size:15px;line-height:21.75px;min-height:auto;min-width:auto;padding-bottom:30px;padding-top:12px;row-rule-color:rgb(255, 255, 255);text-align:center}
+.s40{background-color:rgb(17, 17, 17);border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-top-left-radius:3px;border-top-right-radius:3px;bottom:8px;box-sizing:border-box;left:50%;margin-left:-67px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(51, 51, 51);z-index:9}
+.s41{box-sizing:border-box;color:rgb(92, 91, 87);font-size:13px;line-height:19.5px;max-width:375px;min-height:auto;min-width:auto;row-rule-color:rgb(92, 91, 87);text-align:center}
+.s42{box-sizing:border-box;color:rgb(20, 20, 19);display:block;font-size:13.5px;font-weight:600;line-height:20.25px;row-rule-color:rgb(20, 20, 19)}
+.s43{background-color:rgb(245, 246, 247);border-bottom-left-radius:40px;border-bottom-right-radius:40px;border-top-left-radius:40px;border-top-right-radius:40px;box-shadow:rgb(29, 31, 32) 0px 0px 0px 10px, rgb(58, 61, 63) 0px 0px 0px 11px, rgba(20, 30, 25, 0.22) 0px 24px 48px 0px;box-sizing:border-box;display:flex;flex-direction:column;font-size:14px;line-height:20.3px;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s44{box-sizing:border-box;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s45{box-sizing:border-box;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s46{align-items:flex-start;background-color:rgb(255, 255, 255);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:flex;margin-bottom:12px;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s47{background-image:linear-gradient(135deg, rgb(201, 201, 246), rgb(130, 134, 233));border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-top-left-radius:4px;border-top-right-radius:4px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;margin-bottom:0px;margin-left:0px;margin-right:12px;margin-top:3px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s48{box-sizing:border-box;flex-basis:0%;flex-grow:1;margin-right:12px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s49{box-sizing:border-box;font-size:15px;line-height:21.75px;row-rule-color:rgb(51, 51, 51)}
+.s50{box-sizing:border-box;color:rgb(153, 153, 153);font-size:12px;line-height:17.4px;margin-top:3px;row-rule-color:rgb(153, 153, 153)}
+.s51{border-right-style:solid;border-right-width:1px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:block;flex-shrink:0;margin-bottom:0px;margin-left:3px;margin-right:3px;margin-top:8px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)}
+.s52{align-items:center;background-color:rgb(255, 255, 255);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;display:flex;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s53{box-sizing:border-box;display:block;font-size:15px;line-height:21.75px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s54{align-self:center;background-color:rgb(233, 233, 233);border-bottom-left-radius:13px;border-bottom-right-radius:13px;border-top-left-radius:13px;border-top-right-radius:13px;box-sizing:border-box;display:block;flex-shrink:0;min-height:auto;min-width:auto;position:relative;row-rule-color:rgb(51, 51, 51)}
+.p0::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;row-rule-color:rgb(255, 255, 255);top:1.5px;height:7px;width:16.5px}
+.p1::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);text-align:center;height:15.9375px;width:56px}
+.p2::after{content:"";background-color:rgb(19, 194, 194);bottom:0px;content:"";display:block;left:0px;position:absolute;right:0px;row-rule-color:rgb(19, 194, 194);top:44px;height:2px;width:187.5px}
+.p3::before{content:"";background-color:rgb(153, 153, 153);bottom:29.5px;content:"";display:block;left:31px;position:absolute;right:13px;row-rule-color:rgb(51, 51, 51);top:31px;transform:matrix(1, 0, 0, 1, -9, -0.75);height:1.5px;width:18px}
+.p4::after{content:"";background-color:rgb(153, 153, 153);bottom:13px;content:"";display:block;left:31px;position:absolute;right:29.5px;row-rule-color:rgb(51, 51, 51);top:31px;transform:matrix(1, 0, 0, 1, -0.75, -9);height:18px;width:1.5px}
+.p5::after{content:"0/200";bottom:6px;color:rgb(204, 204, 204);content:"0/200";display:block;font-size:12px;left:283.422px;line-height:17.4px;position:absolute;right:8px;row-rule-color:rgb(204, 204, 204);top:44.6094px;height:17.3906px;width:33.5781px}
+.p6::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;row-rule-color:rgb(255, 255, 255);top:1.5px;height:7px;width:16.5px}
+.p7::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);text-align:center;height:15.9375px;width:56px}
+.p8::after{content:"";background-color:rgb(19, 194, 194);bottom:0px;content:"";display:block;left:0px;position:absolute;right:0px;row-rule-color:rgb(19, 194, 194);top:44px;height:2px;width:187.5px}
+.p9::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-top-left-radius:50%;border-top-right-radius:50%;bottom:1.5px;box-shadow:rgba(0, 0, 0, 0.2) 0px 1px 3px 0px;content:"";display:block;left:1.5px;position:absolute;right:19.5px;row-rule-color:rgb(51, 51, 51);top:1.5px;height:23px;width:23px}
+.p10::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-top-left-radius:50%;border-top-right-radius:50%;bottom:1.5px;box-shadow:rgba(0, 0, 0, 0.2) 0px 1px 3px 0px;content:"";display:block;left:1.5px;position:absolute;right:19.5px;row-rule-color:rgb(51, 51, 51);top:1.5px;height:23px;width:23px}
+.p11::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-top-left-radius:50%;border-top-right-radius:50%;bottom:1.5px;box-shadow:rgba(0, 0, 0, 0.2) 0px 1px 3px 0px;content:"";display:block;left:1.5px;position:absolute;right:19.5px;row-rule-color:rgb(51, 51, 51);top:1.5px;height:23px;width:23px}
+</style></head><body><div class="page">
+<h1>Taro 创建卡券 coupons-edit</h1>
+<p class="sub">商品首页「创建一个菜单」误入的半成品表单</p>
+<figure class="mp-stage" data-w="814"><div style="width:814px" class="s0 mp-root">
+  <div class="s1">
+    <div style="height:auto;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p0"></i></span></div></div>
+      <div style="height:37px" class="s9"><span style="height:11px;width:11px" class="s10"></span><span class="s11">创建卡券</span><span style="height:32px;width:87px" class="s12 p1"><i style="height:16px;width:0.5px" class="s13"></i><u style="height:17px;width:17px" class="s14"></u></span></div>
+      <div style="height:46px" class="s15"><a href="#" class="s16 p2">卡券</a><a href="#" class="s17">设置</a></div>
+      <div class="s18">
+        <div class="s19"><div class="s20"><span class="s21">卡券基本信息</span></div>
+          <div class="s22"><span class="s21">卡券封面</span><span style="height:62px;width:62px" class="s23 p3 p4"></span></div>
+          <div class="s24"><span class="s25"><span class="s21">卡券名称</span><em class="s26">&#42;</em></span><span class="s27">请填写</span></div>
+          <div class="s28"><span class="s29">卡券描述</span><div style="height:70px" class="s30 p5">请填写</div></div>
+          <div class="s24"><span class="s25"><span class="s21">有效期</span><em class="s26">&#42;</em></span><span class="s31">固定时间范围</span><span style="height:7px;width:7px" class="s32"></span></div>
+          <div class="s24"><span class="s25"><span class="s21">开始日期</span></span><span class="s27">请选择开始时间</span><span style="height:7px;width:7px" class="s33"></span></div>
+          <div class="s24"><span class="s25"><span class="s21">结束时间</span></span><span class="s27">请选择结束时间</span><span style="height:7px;width:7px" class="s33"></span></div>
+          <div class="s34"><span class="s25"><span class="s21">卡券库存</span><em class="s26">&#42;</em></span><span class="s27">请填写</span></div>
+        </div>
+        <div class="s19"><div class="s20"><span class="s21">卡券优惠信息</span></div>
+          <div class="s24"><span class="s25"><span class="s21">卡券类型</span><em class="s26">&#42;</em></span><span class="s31">现金券</span><span style="height:7px;width:7px" class="s32"></span></div>
+          <div class="s24"><span class="s25"><span class="s21">使用门槛</span><em class="s26">&#42;</em></span><span class="s31">无门槛</span><span style="height:7px;width:7px" class="s32"></span></div>
+          <div class="s35"><span class="s21">优惠</span><span style="width:40px" class="s36">10</span><span class="s21">元</span></div>
+        </div>
+      </div>
+      <div class="s37"><span class="s38">取消</span><span class="s39">保存</span></div>
+    <div style="height:5px;width:134px" class="s40"></div></div>
+  <div class="s41"><b class="s42">创建卡券（coupons-edit）· 卡券 Tab</b>只从商品首页「创建一个菜单」误入；自定义青色头「创建卡券」；卡券基本信息：卡券封面、卡券名称&#42;、卡券描述、有效期&#42;（固定时间范围）+ 开始 / 结束日期、卡券库存&#42;；卡券优惠信息：卡券类型&#42;、使用门槛&#42;；底部 取消 / 保存</div></div>
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s43"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p6"></i></span></div></div>
+      <div style="height:37px" class="s9"><span style="height:11px;width:11px" class="s10"></span><span class="s11">创建卡券</span><span style="height:32px;width:87px" class="s12 p7"><i style="height:16px;width:0.5px" class="s13"></i><u style="height:17px;width:17px" class="s14"></u></span></div>
+      <div style="height:46px" class="s15"><a href="#" class="s17">卡券</a><a href="#" class="s16 p8">设置</a></div>
+      <div class="s44">
+        <div class="s45">
+          <div class="s46"><i style="height:18px;width:18px" class="s47"></i><div class="s48"><div class="s49">卡券标签</div><div class="s50">未设置</div></div><span style="height:7px;width:7px" class="s51"></span></div>
+          <div class="s46"><i style="height:18px;width:18px" class="s47"></i><div class="s48"><div class="s49">可用门店</div><div class="s50">未设置</div></div><span style="height:7px;width:7px" class="s51"></span></div>
+          <div class="s46"><i style="height:18px;width:18px" class="s47"></i><div class="s48"><div class="s49">适用业务</div><div class="s50">未设置</div></div><span style="height:7px;width:7px" class="s51"></span></div>
+          <div class="s46"><i style="height:18px;width:18px" class="s47"></i><div class="s48"><div class="s49">每人每日最多核销</div><div class="s50">未设置</div></div><span style="height:7px;width:7px" class="s51"></span></div>
+          <div class="s52"><span class="s53">可转增</span><span style="height:26px;width:44px" class="s54 p9"></span></div>
+          <div class="s52"><span class="s53">可与其他优惠券同享</span><span style="height:26px;width:44px" class="s54 p10"></span></div>
+          <div class="s52"><span class="s53">上架</span><span style="height:26px;width:44px" class="s54 p11"></span></div>
+        </div>
+      </div>
+      <div class="s37"><span class="s38">取消</span><span class="s39">保存</span></div>
+    <div style="height:5px;width:134px" class="s40"></div></div>
+  <div class="s41"><b class="s42">创建卡券 · 设置 Tab</b>卡券标签 / 可用门店 / 适用业务 / 每人每日最多核销（均「未设置」）+ 可转增 / 可与其他优惠券同享 / 上架三个开关（不进提交数据）；保存时先用空券码查券、调核销接口，再读不存在的地址字段而报错，不会创建卡券</div></div>
+</div></figure>
+<p class="note">左：卡券 Tab，基本信息与优惠信息；右：设置 Tab 四个入口与三个开关，保存会报错、不创建卡券。示意数据，不是运行截图。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/15-coupon/index.html #s=edit-taro · .board:not([hidden])。</p>
+</div><script>(function(){function fit(){document.querySelectorAll('.mp-stage').forEach(function(st){var r=st.querySelector('.mp-root');if(!r)return;var w=+st.getAttribute('data-w')||r.scrollWidth;var z=Math.min(1,st.clientWidth/w);r.style.zoom='';r.style.transformOrigin='0 0';r.style.transform=z<1?'scale('+z+')':'';st.style.height=Math.ceil(r.offsetHeight*z)+'px';st.querySelectorAll('[data-mp-scroll]').forEach(function(e){var v=e.getAttribute('data-mp-scroll').split(',');e.scrollTop=+v[0];e.scrollLeft=+v[1];});});}
+if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);})();</script></body></html>

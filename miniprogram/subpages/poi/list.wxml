@@ -1,0 +1,47 @@
+<!-- 点位 / 商业体列表（复刻原 poi-list / pob-list：「筛选类型 · 分组」格子 + 白卡（搜索 / 类型 / 标签 / 现有 N 家）+ 卡片 + 图标页脚） -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:else class="page">
+  <!-- 分组格子：外观同 filter-grid（原 CustomGridChecked）；保留重构的多选，组件暂不支持多选故本地实现 -->
+  <view wx:if="{{catalogRows.length}}" class="area">
+    <view class="area-head"><chart-options title="筛选类型" items="{{['分组']}}" current="{{0}}" /></view>
+    <view wx:for="{{catalogRows}}" wx:key="index" wx:for-item="row" wx:for-index="r" class="grow {{r === catalogRows.length - 1 ? 'last' : ''}}">
+      <view wx:for="{{row}}" wx:key="id" class="gcell" hover-class="gcell-hover" data-id="{{item.id}}" bindtap="onCatalog">
+        <view class="gtxt {{catalogMap[item.id] ? 'on' : ''}}">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="shop-box">
+    <view class="search"><search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" /></view>
+    <view class="filter-row">
+      <picker class="filter-cell" range="{{types}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
+        <view class="filter-txt {{typeIndex ? 't-primary' : ''}}"><text class="ellipsis">{{types[typeIndex].name}}</text><view class="down"></view></view>
+      </picker>
+      <view class="filter-sep"></view>
+      <view class="filter-cell" hover-class="t-hover" bindtap="onTags">
+        <view class="filter-txt {{tags.length ? 't-primary' : ''}}"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view>
+      </view>
+    </view>
+    <view class="count">现有{{label}}{{total}}家<text wx:if="{{batch}}" class="count-sel">已选 {{checkedCount}}</text></view>
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="sk-card"><view class="sk sk-img"></view><view class="sk sk-line"></view><view class="sk sk-line short"></view></view>
+
+  <poi-card wx:for="{{list}}" wx:key="id" item="{{item}}" kind="{{kind}}" selectable="{{batch}}" checked="{{checked[item.id]}}" data-i="{{index}}" bindtap="onCard" />
+
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <block wx:elif="{{empty}}">
+    <empty wx:if="{{filtered}}" text="没有符合条件的{{label}}" action="清除筛选" bind:action="onClear" />
+    <empty wx:else text="还没有{{label}}" action="创建一个{{label}}" bind:action="onCreate" />
+  </block>
+  <view wx:elif="{{loading && list.length}}" class="load-more">加载中…</view>
+  <view wx:elif="{{error}}" class="load-more" hover-class="t-hover" bindtap="loadMore">加载失败，点击重试</view>
+  <view wx:elif="{{finished && list.length > 5}}" class="load-more">没有更多了</view>
+
+  <!-- 原 List 页脚：⊕ 新增 / 批量操作；批量态：编辑标签 / 回收 / 取消编辑 -->
+  <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增{{label}}" cancel-text="批量操作" bind:confirm="onCreate" bind:cancel="onBatch" />
+  <bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="/subpages/poi/assets/equalizer.svg" bind:confirm="onBatchTags">
+    <view class="tool-t" hover-class="tool-hover" bindtap="onBatchRemove"><image class="tool-icon" src="/subpages/poi/assets/trash.svg" mode="aspectFit" /><text>回收</text></view>
+    <view class="tool-t" hover-class="tool-hover" bindtap="onBatchCancel"><image class="tool-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit" /><text>取消编辑</text></view>
+  </bottom-bar>
+</view>

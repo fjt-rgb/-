@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "添加跟进",
+  "usingComponents": { "form-item": "/components/form-item/index", "image-upload": "/components/image-upload/index", "bottom-bar": "/components/bottom-bar/index" }
+}

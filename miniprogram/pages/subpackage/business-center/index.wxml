@@ -1,0 +1,57 @@
+<info-shell title="商务中心" tabs="{{tabs}}" current="{{current}}" hero="{{current === 0}}" hero-icon="{{heroIcon}}" hero-title="商务中心" hero-desc="管理人员权限和数据范围" bind:tab="onTab">
+  <view wx:if="{{current === 0}}">
+    <block wx:if="{{state === 'loading'}}">
+      <view class="card sk-card"><view class="sk w40"></view><view class="sk"></view><view class="sk w60"></view></view>
+      <view class="gold sk-card"><view class="sk w40"></view><view class="sk"></view></view>
+    </block>
+    <view wx:elif="{{state === 'error'}}" class="card"><empty type="error" text="企业信息加载失败" bind:action="load" /></view>
+    <block wx:else>
+      <view wx:if="{{seller.fac}}" class="card">
+        <view class="card-title" hover-class="{{seller.platform ? 'hover' : 'none'}}" bindtap="toAll">商务统计数据<view wx:if="{{seller.platform}}" class="chev"></view></view>
+        <view class="grid4">
+          <view class="g" hover-class="hover" bindtap="toFacilitators"><view class="g-n">{{stat.facilitator}}</view><view class="g-l">服务商<view class="chev s"></view></view></view>
+          <view class="g" hover-class="hover" bindtap="toMerchants"><view class="g-n">{{stat.merchant}}</view><view class="g-l">商家<view class="chev s"></view></view></view>
+          <view class="g" hover-class="hover" bindtap="toShops"><view class="g-n">{{seller.shopCount}}</view><view class="g-l">门店<view class="chev s"></view></view></view>
+          <view class="g" hover-class="hover" bindtap="toSeats"><view class="g-n">{{stat.seat}}</view><view class="g-l">席位<view class="chev s"></view></view></view>
+        </view>
+      </view>
+      <view wx:else class="card due" hover-class="hover" bindtap="onDev">
+        <text class="flex-1">企业互通账号7天过期数：{{stat.due}}</text>
+        <text class="due-link">查看详情</text><view class="chev red"></view>
+      </view>
+
+      <view class="gold" hover-class="gold-hover" bindtap="onDev">
+        <view class="g-top">
+          <image class="badge" src="https://fbbc.cdn.bcebos.com/20241113/2a6485ef98754af894cdfbd4fe734f40.png" mode="aspectFit" />
+          <view class="g-title">{{seller.fac ? 'VIP服务商' : '企业版'}}</view>
+          <view class="g-date">{{seller.end}} 到期</view>
+        </view>
+        <view class="g-bottom">
+          <view class="g-note">
+            <view class="g-name ellipsis">{{seller.name}}</view>
+            <view class="g-id ellipsis">{{seller.fac ? '授权区域：' + seller.location : '组织ID：' + seller.id}}</view>
+          </view>
+          <view class="renew" hover-class="renew-hover" hover-stop-propagation catchtap="onDev">续费</view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">商务数据统计</view>
+        <view class="pad">
+          <view class="statis">
+            <!-- B1：账户余额无接口，同老版显示「—」 -->
+            <view class="s-item"><view class="s-n">—</view><view class="s-l">账户余额</view></view>
+            <view class="s-item"><view class="s-n">{{stat.seat}}</view><view class="s-l">授权席位</view></view>
+            <view class="s-item"><view class="s-n">{{stat.idle}}</view><view class="s-l">空闲席位</view></view>
+          </view>
+          <chart-options title="数据指标" items="{{metricItems}}" current="{{metric}}" bind:change="onMetric" />
+          <line-chart wx:if="{{chart.x.length}}" x="{{chart.x}}" series="{{chart.series}}" height="{{400}}" />
+          <view wx:else class="chart-empty">{{chartLoading ? '加载中…' : '暂无门店数据'}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+  <view wx:elif="{{current === 1}}" class="manage">
+    <menu-group wx:for="{{menu}}" wx:key="title" variant="cards" title="{{item.title}}" items="{{item.items}}" />
+  </view>
+</info-shell>

@@ -1,0 +1,4 @@
+.grid { display: flex; flex-wrap: wrap; border-top: 1rpx solid #d6e4ef; border-left: 1rpx solid #d6e4ef; }
+.cell { width: 33.333%; height: 110rpx; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12rpx; font-size: 26rpx; color: #13c2c2; border-right: 1rpx solid #d6e4ef; border-bottom: 1rpx solid #d6e4ef; box-sizing: border-box; }
+.cell.on { background: #13c2c2; color: #fff; }
+.ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

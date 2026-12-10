@@ -1,0 +1,25 @@
+<view class="page">
+  <view wx:for="{{months}}" wx:for-item="M" wx:key="key" class="mon">
+    <view class="mon-t">{{M.year !== thisYear ? M.year + '年' : ''}}{{M.month}}月</view>
+    <view wx:for="{{M.days}}" wx:for-item="D" wx:key="dn" class="day">
+      <view class="when"><view class="dn">{{D.day}}</view><view class="wk">{{D.week}}</view></view>
+      <view class="items">
+        <view wx:for="{{D.items}}" wx:key="id" class="it" hover-class="hover" data-id="{{item.id}}" bindtap="onItem">
+          <view class="flex-1">
+            <view class="t {{item.bad ? 'bad' : ''}}">{{item.title}}</view>
+            <view class="n"><text class="tm">{{item.time}}</text>
+              <ww-open-data wx:if="{{qy && item.who}}" type="userName" openid="{{item.who}}" corpid="{{corpid}}" />
+              <text wx:else>{{item.who}}</text>
+            </view>
+          </view>
+          <view class="chev"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{loading && !months.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !months.length}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="还没有巡检记录" action="填写巡检" bind:action="onInspect" />
+  <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+</view>

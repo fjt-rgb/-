@@ -1,0 +1,18 @@
+<block wx:if="{{state === 'ready'}}">
+  <tab-home wx:if="{{current === 'index'}}" id="tab" />
+  <tab-connect wx:elif="{{current === 'space'}}" id="tab" />
+  <tab-customer wx:elif="{{current === 'customer'}}" id="tab" />
+  <tab-data wx:elif="{{current === 'data'}}" id="tab" />
+  <tab-manage wx:elif="{{current === 'manager'}}" id="tab" />
+  <tab-bar list="{{tabs}}" current="{{current}}" bind:change="onTabChange" />
+</block>
+<view wx:elif="{{state === 'loading'}}" class="boot">
+  <view class="spinner"></view>
+  <view class="boot-text">正在进入…</view>
+</view>
+<view wx:elif="{{state === 'notQy'}}" class="boot">
+  <empty text="请在企业微信中打开飞冰互联" />
+</view>
+<view wx:else class="boot">
+  <empty type="error" text="登录失败，请检查网络后重试" bind:action="onRetry" />
+</view>

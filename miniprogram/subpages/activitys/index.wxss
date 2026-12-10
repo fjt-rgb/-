@@ -1,0 +1,18 @@
+@import "./common.wxss";
+/* 接龙首页（原 subpages/activitys/index.module.scss） */
+.statis-lg-item { flex: 1; }
+.stat { display: flex; align-items: center; margin-bottom: 24rpx; padding: 24rpx 0; text-align: center; background: #f7f7f7; border-radius: 8rpx; }
+.cell { flex: 1; padding: 0 12rpx; border-right: 1rpx solid #e0e0e0; }
+.cell:last-child { border-right: 0; }
+.cell-hover { opacity: .7; }
+.num { font-size: 32rpx; font-weight: 600; line-height: 1.4; color: #333; }
+.lbl { margin-top: 4rpx; font-size: 26rpx; color: #999; }
+.chart-ph { height: 360rpx; display: flex; align-items: center; justify-content: center; margin-top: 16rpx; border-radius: 8rpx; background: #fafafa; font-size: 26rpx; color: #999; }
+.type-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-top: 1rpx solid #f2f2f2; font-size: 28rpx; color: #333; box-sizing: border-box; }
+.type-icon { width: 36rpx; height: 36rpx; margin-right: 24rpx; flex-shrink: 0; }
+.tools { display: flex; flex-wrap: wrap; border-top: 1rpx solid #f2f2f2; }
+.tool { width: 50%; display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; font-size: 28rpx; color: #333; border-bottom: 1rpx solid #f2f2f2; box-sizing: border-box; }
+.tool:nth-child(odd) { border-right: 1rpx solid #f2f2f2; }
+.tool:nth-last-child(-n+2) { border-bottom: 0; }
+.tool-icon { width: 30rpx; height: 30rpx; margin: 0 24rpx 0 12rpx; }
+.more-hover { opacity: .7; }

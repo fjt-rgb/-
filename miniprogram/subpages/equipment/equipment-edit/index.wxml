@@ -1,0 +1,60 @@
+<nav-header title="创建设备" theme="brand" back />
+<tabs items="{{['设备', '设置']}}" current="{{tab}}" bind:change="onTab" />
+<view class="page">
+  <view hidden="{{tab !== 0}}">
+    <view class="card">
+      <view class="card-t">基本信息</view>
+      <view id="f-name" class="row {{errKey === 'name' ? 'err' : ''}}">
+        <view class="lb">设备名称<text class="req">*</text></view>
+        <input class="ipt" value="{{form.name}}" placeholder="请输入设备名称" maxlength="40" bindinput="onName" />
+      </view>
+      <view id="f-type" class="row {{errKey === 'type' ? 'err' : ''}}" hover-class="hv" bindtap="onType">
+        <view class="lb">设备类型<text class="req">*</text></view>
+        <text class="val {{form.type ? '' : 'ph'}}">{{form.type ? form.type.title : '请选择'}}</text><view class="chev"></view>
+      </view>
+      <view wx:if="{{!fixedShop}}" id="f-shop" class="row {{errKey === 'shop' ? 'err' : ''}}" hover-class="hv" bindtap="onShop">
+        <view class="lb">所属门店<text class="req">*</text></view>
+        <text class="val {{form.shop ? '' : 'ph'}}">{{form.shop ? form.shop.name : '请选择'}}</text><view class="chev"></view>
+      </view>
+      <view id="f-cover" class="row cover {{errKey === 'cover' ? 'err' : ''}}">
+        <view class="lb">设备封面<text class="req">*</text></view>
+        <image-upload value="{{form.cover}}" max="{{1}}" bind:change="onCover" />
+      </view>
+    </view>
+
+    <view class="card">
+      <!-- 原版：「责任人 ›」标题行即选择入口 -->
+      <view class="card-t tap" hover-class="hv" bindtap="onExecutor">
+        <text class="flex-1">责任人</text>
+        <text wx:if="{{form.executor}}" class="val">{{form.executor.name || form.executor.nickName}}</text><view class="chev dark"></view>
+      </view>
+      <view class="tip">添加班组长、维修人员等，设备异常时将通知他们</view>
+    </view>
+
+    <view wx:if="{{form.controls.length}}" class="card">
+      <view class="card-t">其他配置</view>
+      <block wx:for="{{form.controls}}" wx:key="name">
+        <view wx:if="{{item.type === 'image'}}" class="row v">
+          <view class="lb">{{item.name}}<text wx:if="{{item.required}}" class="req">*</text></view>
+          <image-upload value="{{item.value ? [item.value] : []}}" max="{{1}}" data-i="{{index}}" bind:change="onCtrlImg" />
+        </view>
+        <view wx:else class="row">
+          <view class="lb">{{item.name}}</view>
+          <input class="ipt" value="{{item.value}}" placeholder="请输入{{item.name}}" data-i="{{index}}" bindinput="onCtrl" />
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view hidden="{{tab !== 1}}">
+    <view class="menu" hover-class="hv" bindtap="onGroup">
+      <view class="flex-1"><view class="m-t">设备分组</view><view class="m-d">设置设备分组更好细分设备</view></view>
+      <text class="m-v">{{form.catalog ? form.catalog.name : '未设置'}}</text><view class="chev"></view>
+    </view>
+    <view class="menu" hover-class="hv" bindtap="onTags">
+      <view class="flex-1"><view class="m-t">设备标签</view><view class="m-d">设置设备标签精细化管理设备</view></view>
+      <text class="m-v ellipsis">{{tagText || '未设置'}}</text><view class="chev"></view>
+    </view>
+  </view>
+</view>
+<bottom-bar confirm-text="保存" cancel-text="取消" loading="{{saving}}" bind:confirm="onSave" bind:cancel="onCancel" />

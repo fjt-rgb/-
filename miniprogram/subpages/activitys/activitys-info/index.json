@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "接龙数据",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "empty": "/components/empty/index", "tabs": "/components/tabs/index" }
+}

@@ -1,0 +1,16 @@
+<view class="wrap">
+  <card>
+    <block wx:if="{{type !== 'text'}}">
+      <view class="field col"><view class="label">图片</view><image-upload value="{{item.imgUrl ? [item.imgUrl] : []}}" max="{{1}}" bind:change="onImg" /></view>
+      <view class="field"><view class="label">名称</view><input class="input" placeholder="请输入名称" value="{{item.title}}" data-k="title" bindinput="onInput" /></view>
+    </block>
+    <view wx:if="{{type === 'link'}}" class="field"><view class="label">链接</view><input class="input" placeholder="https://" value="{{item.url}}" data-k="url" bindinput="onInput" /></view>
+    <block wx:if="{{type === 'miniprogram'}}">
+      <view class="field"><view class="label">链接</view><input class="input" placeholder="请输入小程序页面路径" value="{{item.page}}" data-k="page" bindinput="onInput" /></view>
+      <view class="field"><view class="label">APPID</view><input class="input" placeholder="请输入APPID" value="{{item.appid}}" data-k="appid" bindinput="onInput" /></view>
+    </block>
+    <textarea wx:if="{{type === 'link'}}" class="ta" placeholder="请输入简介" value="{{item.desc}}" data-k="desc" bindinput="onInput" />
+    <textarea wx:if="{{type === 'text'}}" class="ta" placeholder="请输入文本" value="{{item.content}}" data-k="content" bindinput="onInput" maxlength="-1" />
+  </card>
+</view>
+<bottom-bar confirm-text="确定" bind:confirm="onSave" />

@@ -1,0 +1,48 @@
+/* 数据 Tab 共用样式（各子组件 @import）：复刻 taro-base pages/data 的 AtTag 行、白底内容块、灰色指标块、分节标题、昨日数据四列 */
+
+/* AtTag 行：等分，选中主色底白字（原 page-corp / page-area .tabList） */
+.dtags { display: flex; padding: 24rpx 18rpx; background: #fff; }
+.dtag { flex: 1; margin: 0 6rpx; padding: 12rpx 0; text-align: center; font-size: 26rpx; line-height: 40rpx; color: #13c2c2; border-radius: 8rpx; }
+.dtag.on { background: #13c2c2; color: #fff; font-weight: 500; }
+.dtag-hover { background: rgba(19, 194, 194, .08); }
+
+/* 白底内容块（原 .content：padding 24、margin-top 24） */
+.dbox { margin: 20rpx 0 0; padding: 12rpx; background: #fff; border-radius: 8rpx; }
+.dbox-pad { padding: 12rpx 24rpx 24rpx; }
+
+/* 灰色指标块：两列（原 .statisItem 46% + 2%） */
+.dtiles { display: flex; flex-wrap: wrap; }
+.dtile { width: 46%; margin: 2%; padding: 20rpx 24rpx; background: #f0f0f0; border-radius: 8rpx; }
+.dtile-k { font-size: 24rpx; color: #999; line-height: 34rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dtile-v { margin-top: 4rpx; font-size: 36rpx; font-weight: 600; color: #333; line-height: 50rpx; }
+.dtile.sk { height: 128rpx; background: #f5f5f5; }
+.dtile-hover { opacity: .8; }
+
+/* 分节：细分割线 + 粗体名（原 .echarts .statisCardName） */
+.dsec { margin: 0 2%; border-top: 1rpx solid rgba(0, 0, 0, .07); }
+.dsec-name { padding: 24rpx 0; font-size: 30rpx; font-weight: bold; color: #333; line-height: 42rpx; }
+
+/* 昨日数据：四列 + 日 / 周 / 月环比（原 .echarts111） */
+.dratio { display: flex; flex-wrap: wrap; }
+.dratio-c { width: 25%; margin-bottom: 40rpx; text-align: center; }
+.dratio-k { margin-bottom: 12rpx; font-size: 24rpx; color: #999; white-space: nowrap; }
+.dratio-v { font-size: 38rpx; font-weight: bold; color: #333; line-height: 52rpx; }
+.dratio-r { display: flex; justify-content: space-between; padding: 2rpx 12rpx; font-size: 24rpx; color: #999; line-height: 34rpx; }
+.up { color: #26bf4c; }
+.down { color: #ff3c32; }
+
+/* 占位（加载 / 失败） */
+.dph { height: 400rpx; display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #999; }
+.dph.small { height: 200rpx; }
+.dph-hover { opacity: .7; }
+
+/* 灰卡（门店 / 渠道 / 群 / 任务列表项，原 .shopItem） */
+.ditem { margin: 24rpx 0; padding: 20rpx 24rpx; background: #f0f0f0; border-radius: 8rpx; }
+.ditem-hover { background: #e8e8e8; }
+.ditem-nm { font-size: 28rpx; color: #333; line-height: 40rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ditem-row { display: flex; margin-top: 8rpx; }
+.ditem-col { flex: 1; min-width: 0; }
+.ditem-k { font-size: 22rpx; color: #999; line-height: 32rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ditem-v { font-size: 28rpx; color: #333; line-height: 40rpx; }
+.ditem-sub { margin-left: 2rpx; font-size: 22rpx; color: #999; }
+.ditem.sk { height: 200rpx; background: #f5f5f5; }

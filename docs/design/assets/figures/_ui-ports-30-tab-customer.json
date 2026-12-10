@@ -1,0 +1,92 @@
+[
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-01",
+  "hash": "#s=tab",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户 Tab · 服务商 / 普通商户 / 企微好友",
+  "sub": "管理员三段（默认服务商）；店长 / 店员只有企微好友",
+  "caption": "从左到右：服务商段（管理员默认第一段，搜索框右侧排序图标）；普通商户段，名称旁行业标签；企微好友段，搜索、恒为 0 的联系人总览、近30日 / 近90日 / 自定义、联系人清单；店长 / 店员只有企微好友一段，底栏没有「互联」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-02",
+  "hash": "#s=tab-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户 Tab · 加载、多选、僵尸粉与自定义时间",
+  "sub": "showLoading、多选底栏、僵尸粉空列表、区间日历",
+  "caption": "从左到右：请求时的「加载中」与空清单「暂无数据」；多选后清单上方「已选择(2) 取消选择」、底部删除 / 转让盖住底栏，点了只提示「敬请期待」；僵尸粉开启后图标变青、无数据；自定义时间段浮层，右上「确定」+ 区间日历。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-03",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户画像（Tab 入口）· 客户与管理页签",
+  "sub": "taro-base 旧画像：信息头、客服、标签、客户动态七个入口；底部客户 / 管理",
+  "caption": "从左到右：客户页签，青色自绘头「客户画像」、备注名、所属客服与切换、客户全部客服数与群聊数、客户标签、客户动态入口；切换客服浮层；客户动态全屏浮层（以跟进记录为例，AtTimeline）；管理页签五个入口。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-04",
+  "hash": "#s=detail-pop",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户画像（Tab 入口）· 客户码与服务群聊",
+  "sub": "客户码浮层；服务群聊的三种弹窗",
+  "caption": "从左到右：客户码全屏浮层；是好友但没有服务群时的确认弹窗；确定后的创建服务群浮层（群聊名称预填「@企业名」、预设类型、自定义客服）；非好友时的提示弹窗（只有确定）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-05",
+  "hash": "#s=field",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户详情 · 跟进团队",
+  "sub": "customer-field 展示 / 填写两态；follower-list",
+  "caption": "左：客户详情展示态，基础信息一组、企业自定义字段一组；中：点字段后的填写态，标题「编辑 字段名」，取消 / 保存；右：跟进团队，已加好友 / 已流失、添加渠道、添加时间、会话存档状态。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-06",
+  "hash": "#s=followup",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "添加跟进 · 跟进记录 · 活动列表",
+  "sub": "customer-followup 两种 type；新画像的两个「查看全部」页",
+  "caption": "从左到右：添加跟进记录（type=0），附件列表带文件名与删除，底部取消 / 保存；添加跟进计划（type=1）与「内容不能为空」提示，日期行仍叫「跟进完成日期」；跟进记录列表，「跟进完成日期」显示的是创建时间；活动列表，名后一块空的橙色角标。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-07",
+  "hash": "#s=seller",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "商户详情 · 数据 / 商家 / 门店 / 设置",
+  "sub": "InfoPage 四个底部页签，默认打开「数据」",
+  "caption": "从左到右：数据页签（默认），青色信息头 + 企业看板组件；商家页签，商家数据、商家门店数据（含日期范围 / 数据指标与折线）、恒为空的商家私域数据与商家动态；门店页签，门店列表组件；设置页签，飞冰星图版本总开关。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-08",
+  "hash": "#s=tab-sheet",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户 Tab · 排序与标签筛选",
+  "sub": "好友排序、标签筛选浮层、商户排序",
+  "caption": "从左到右：企微好友「排序」动作面板（添加时间 / 修改时间，当前项带箭头）；「筛选」标签选择浮层（搜索、按分类的标签块、取消 / 保存）；服务商段搜索框右侧的排序动作面板。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/30-tab-customer/index.html",
+  "slug": "ui-customer-09",
+  "hash": "#s=detail-new",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "客户画像（管理入口）· 新画像",
+  "sub": "user-detail-new：群聊 / 活动 / 卡券 / 跟进记录卡片；底部客户 / 设置",
+  "caption": "从左到右：上半屏，名称后括号带备注、加入时间、「最近30天活跃 / 最近30天订单金额」、客户标签、群聊列表；下半屏，活动 / 卡券 / 跟进记录前 3 条与「查看全部」；设置页签五个入口；用户码浮层，图位为空。示意数据，不是运行截图。"
+ }
+]

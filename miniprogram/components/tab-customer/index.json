@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "seller-list": "./seller-list/index",
+    "customer-list": "/subpages/customer/components/customer-list/index"
+  },
+  "componentPlaceholder": { "customer-list": "view" }
+}

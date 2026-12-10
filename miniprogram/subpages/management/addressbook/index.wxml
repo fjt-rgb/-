@@ -1,0 +1,14 @@
+<!-- 原 addressbook：顶卡（虚线 + 格 +「通讯录同步」/ 说明行）+ 两组通栏菜单 -->
+<view class="top" hover-class="hover" bindtap="onTip">
+  <view class="top-row">
+    <view class="add"><view class="plus"></view></view>
+    <view class="top-name">通讯录同步</view>
+  </view>
+  <view class="top-desc">员工与部门从企业微信自动同步</view>
+</view>
+<view wx:for="{{groups}}" wx:key="key" class="group">
+  <view wx:for="{{item.items}}" wx:for-item="row" wx:key="*this" class="row" hover-class="hover" bindtap="onTip">
+    <view class="row-name">{{row}}</view>
+    <view class="chev"></view>
+  </view>
+</view>

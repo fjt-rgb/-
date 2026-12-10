@@ -1,0 +1,52 @@
+[
+ {
+  "src": "docs/design/_mockups/12-trade/index.html",
+  "slug": "ui-trade-01",
+  "hash": "#s=home",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "交易首页（transaction/index）",
+  "sub": "InfoPage 橙色头 + 企业今日订单额 + 交易数据 + 常用工具 + 最新动态；底部「交易 / 管理」两个页签",
+  "caption": "左一：交易页签首屏，「企业今日订单额」大数字其实是已发布门店数、单位写「元」，下面一行才是订单总数量；交易数据三格中「本月新增」「活跃交易数」写死，折线全 0；左二：下滑后的常用工具（四项都无跳转）与最新动态；右二：管理页签；右一：点订单分组管理只提示「功能开发中」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/12-trade/index.html",
+  "slug": "ui-trade-02",
+  "hash": "#s=list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "订单列表（transaction/new-list）",
+  "sub": "Filter 搜索 + 状态 / 标签选择；订单卡片；批量操作与空状态",
+  "caption": "左一：订单列表，商品行数量写死 x1、商品图与门店头像为固定图；左二：状态用系统 Picker 选择；右二：批量勾选后点「编辑标签」弹确认，确定后只提示「功能开发中」；右一：无结果时 taro-base Empty「暂无数据」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/12-trade/index.html",
+  "slug": "ui-trade-03",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "订单详情（transaction-detail）",
+  "sub": "InfoPage 青色头：订单号 + 状态 + 二维码；商品、用户、订单信息；交易标签与最新动态；管理页签",
+  "caption": "左一：订单页签首屏，商品表与「共N项，合计，优惠，应付」行；左二：下滑后订单信息、交易标签（只列 SHOP_TAG，空时「暂无标签」）与最新动态；右二：管理页签；右一：点二维码弹出的「订单码」浮层。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/12-trade/index.html",
+  "slug": "ui-trade-04",
+  "hash": "#s=mine",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "订单中心（order/order-list?type=corp）",
+  "sub": "首页「我的 › 我的订单」进入；当前请求未 await，列表到不了",
+  "caption": "左：实际首屏，「加载中」不关、背后是「暂无数据」；中：代码里的 AtCard 订单卡片结构（当前因请求未 await 渲染不到）；右：点卡片复制订单号后的系统提示「内容已复制」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/12-trade/index.html",
+  "slug": "ui-trade-05",
+  "hash": "#s=refund",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "退款申请与退款详情（新版不可达）",
+  "sub": "transaction-refund · transaction-refund-request：代码仍在，入口已注释",
+  "caption": "左：退款申请列表，Filter + 状态 / 标签选择 +「现有退款申请N个」，无审批按钮；右：退款详情 InfoPage，「客户订单数」写死 9 / 1 / 0，使用信息的值与标签错位一格。示意数据，不是运行截图。"
+ }
+]

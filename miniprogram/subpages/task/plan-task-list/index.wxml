@@ -1,0 +1,7 @@
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<view wx:elif="{{error}}" class="empty-center"><empty type="error" text="加载失败，请稍后重试" bind:action="load" /></view>
+<block wx:else>
+  <view wx:if="{{list.length}}" class="count">现有计划{{list.length}}个</view>
+  <plan-card wx:for="{{list}}" wx:key="id" item="{{item}}" bind:open="onOpen" />
+  <view wx:if="{{!list.length}}" class="empty-center"><empty /></view>
+</block>

@@ -1,0 +1,49 @@
+<!-- 返回走 onCancel：有改动先确认 -->
+<nav-header title="{{navTitle}}" theme="brand" bind:height="onNavH">
+  <view slot="left" class="nb" hover-class="hv-op" bindtap="onCancel"><view class="nb-arrow"></view></view>
+</nav-header>
+<view class="tabs" style="top:{{navH}}px">
+  <view class="tab {{tab === 0 ? 'on' : ''}}" hover-class="hv" data-i="0" bindtap="onTab">门店号模板</view>
+  <view class="tab {{tab === 1 ? 'on' : ''}}" hover-class="hv" data-i="1" bindtap="onTab">欢迎语</view>
+  <!-- 原版「…」在头部右侧；小程序右上为胶囊，移到 Tab 行 -->
+  <view wx:if="{{id}}" class="dots" hover-class="hv" bindtap="onMore">···</view>
+</view>
+<view wx:if="{{state === 'loading'}}" class="sk-wrap"><view class="sk"></view><view class="sk"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="load" />
+<view wx:else class="page">
+  <view hidden="{{tab !== 0}}">
+    <view class="box">
+      <input class="tname" value="{{title}}" maxlength="30" placeholder="填写模板名称" placeholder-class="tname-ph" bindinput="onTitle" />
+      <view class="f" hover-class="hv" bindtap="onIconOpen"><view class="lb">模板图标</view><view class="ip"><image wx:if="{{iconUrl}}" class="icon" src="{{iconUrl}}" /></view><view class="chev"></view></view>
+      <view class="f last" hover-class="hv" bindtap="onCatalog"><view class="lb">模板分组</view><view class="ip ellipsis">{{catalog.name}}</view><view class="chev"></view></view>
+    </view>
+    <!-- 原版两页并排：标题 → ① 上传背景图 → ② 设置参数 / 前往设置 -->
+    <view class="box cols">
+      <view wx:for="{{pages}}" wx:key="key" class="col">
+        <view class="col-t">{{item.title}}</view>
+        <view class="step"><view class="st-ic up">↑</view>上传背景图</view>
+        <view class="st-body line">
+          <view class="bg-wrap">
+            <block wx:if="{{bg[item.key]}}">
+              <image class="bg" src="{{bg[item.key]}}" mode="aspectFill" data-k="{{item.key}}" bindtap="onBgPreview" />
+              <view class="bg-x" hover-class="hv-op" data-k="{{item.key}}" catchtap="onBgDel">×</view>
+            </block>
+            <view wx:else class="bg add" hover-class="hv" data-k="{{item.key}}" bindtap="onBg"><text class="plus">+</text></view>
+          </view>
+        </view>
+        <view class="step"><view class="st-ic set"></view>设置参数</view>
+        <view class="st-body">
+          <view class="go {{bg.friendConfig && bg.strangerConfig ? '' : 'dim'}}" hover-class="hv-op" data-k="{{item.key}}" bindtap="onDesign">前往设置</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view hidden="{{tab !== 1}}" class="box"><welcome-form value="{{welcome}}" errors="{{wErrors}}" bind:change="onWelcome" /></view>
+</view>
+<bottom-bar confirm-text="发布" cancel-text="取消" loading="{{saving}}" bind:confirm="onPublish" bind:cancel="onCancel" />
+
+<popup show="{{iconShow}}" title="选择模板图标" bind:close="onIconClose">
+  <view class="icons">
+    <view wx:for="{{icons}}" wx:key="name" class="ic {{item.name === icon ? 'on' : ''}}" hover-class="hv" data-i="{{index}}" bindtap="onIcon"><image src="{{item.url}}" mode="aspectFit" /></view>
+  </view>
+</popup>

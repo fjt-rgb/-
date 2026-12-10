@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "分组", "enablePullDownRefresh": true, "usingComponents": { "offline-group": "/components/offline-group/index" } }

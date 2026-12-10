@@ -1,0 +1,36 @@
+<!-- 上下游列表（原 stream-list）：筛选类型格子 → 列表卡（搜索 + 排序 / 类型 / 标签 / 现有数）→ 大图卡 → 底栏「⊕ 新增上下游 / 批量操作」 -->
+<view class="page">
+  <filter-grid wx:if="{{!parentId}}" items="{{groupItems}}" value="{{groupId}}" bind:change="onGroup" />
+  <view class="head-card">
+    <view class="search">
+      <search-bar variant="filter" placeholder="请输入名称" bind:search="onSearch">
+        <view class="sort" hover-class="hover" bindtap="onSort"><view class="sort-ic"><view></view><view></view><view></view></view></view>
+      </search-bar>
+    </view>
+    <view class="pickers">
+      <picker class="pk" mode="selector" range="{{types}}" range-key="name" value="{{typeIdx}}" bindchange="onType">
+        <view class="pk-in" hover-class="hover"><text class="ellipsis">{{types[typeIdx].name}}</text><view class="down"></view></view>
+      </picker>
+      <view class="pk" hover-class="hover" bindtap="onTagFilter"><view class="pk-in"><text class="ellipsis">{{tags.length ? (tags.length > 1 ? tags[0].name + '等' + tags.length + '个标签' : tags[0].name) : '不限标签'}}</text><view class="down"></view></view></view>
+    </view>
+    <view class="count">现有上下游{{total}}个</view>
+  </view>
+</view>
+<view wx:if="{{batchMode}}" class="batch-head">
+  <view class="b-link" hover-class="hover" bindtap="checkAll">全选</view>
+  <text>已选择{{checkedCount}}条数据</text>
+  <view class="b-link" hover-class="hover" bindtap="clearCheck">取消选择</view>
+</view>
+<view class="list">
+  <stream-card wx:for="{{list}}" wx:key="id" item="{{item}}" large footer checkable="{{batchMode}}" checked="{{checked[item.id]}}"
+    bind:open="onOpen" bind:check="onCheck" bind:more="onMore" bind:edit="onEdit" />
+</view>
+<empty wx:if="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="暂无上下游" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+
+<bottom-bar wx:if="{{!batchMode}}" variant="tool" confirm-text="新增上下游" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="enterBatch" />
+<bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="{{icons.tag}}" cancel-text="回收" cancel-icon="{{icons.trash}}" bind:confirm="batchTags" bind:cancel="batchRecycle">
+  <view class="t" hover-class="t-hover" bindtap="exitBatch"><image class="t-icon" src="{{icons.exit}}" mode="aspectFit" /><text>取消编辑</text></view>
+</bottom-bar>

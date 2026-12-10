@@ -1,0 +1,57 @@
+# ---- 微信小程序 ----
+# 个人本地配置（开发者工具自动生成，覆盖 project.config.json，不应提交）
+project.private.config.json
+# npm 构建产物（在开发者工具中“构建 npm”生成）
+miniprogram_npm/
+# 开发者工具代码包/上传产物
+*.zip
+dist/
+unpackage/
+
+# ---- 依赖 ----
+node_modules/
+.pnpm-store/
+
+# ---- 日志 ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- 环境变量 / 密钥 ----
+.env
+.env.*
+!.env.example
+*.pem
+private.*.key
+# 小程序代码上传密钥（miniprogram-ci 使用）
+private.wx*.key
+
+# ---- 编辑器 / IDE ----
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+.history/
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---- 其他 ----
+coverage/
+.cache/
+.temp/
+.tmp/
+
+# 设计站构建产物
+docs/design/dist/
+docs/design/dist-public/

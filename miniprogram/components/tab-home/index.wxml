@@ -1,0 +1,35 @@
+<nav-header title="{{seller.description || seller.name || '飞冰互联'}}" theme="brand" />
+<view class="head">
+  <view class="user" hover-class="user-hover" bindtap="toMe">
+    <image class="avatar" src="{{avatar}}" mode="aspectFill" />
+    <view class="nick ellipsis">
+      <ww-open-data wx:if="{{staff.nickName}}" type="userName" openid="{{staff.nickName}}" corpid="{{seller.id}}" />
+      <text wx:elif="{{staff.name}}">{{staff.name}}</text>
+      <view wx:elif="{{state === 'loading'}}" class="sk sk-nick"></view>
+    </view>
+    <view class="chev white"></view>
+  </view>
+</view>
+<view class="content">
+  <view wx:if="{{state === 'error'}}" class="err-card">
+    <empty type="error" text="首页数据加载失败" bind:action="onRetry" />
+  </view>
+  <block wx:else>
+    <card>
+      <view class="corp">
+        <view wx:if="{{state === 'loading'}}" class="sk sk-corp"></view>
+        <view wx:else class="corp-name ellipsis">{{seller.description || seller.name || '未知企业'}}</view>
+        <view wx:if="{{isAdmin}}" class="corp-more" hover-class="hover-text" bindtap="toSeller">查看信息<view class="chev"></view></view>
+      </view>
+    </card>
+    <block wx:if="{{state === 'ready'}}">
+      <block wx:if="{{isAdmin}}">
+        <home-activity-card wx:for="{{connectList}}" wx:key="id" class="act" activity="{{item}}" seller-id="{{seller.id}}" />
+        <home-activity-card wx:for="{{partnerList}}" wx:key="id" class="act" activity="{{item.activity}}" seller-id="{{seller.id}}" />
+        <view wx:if="{{loadingMore}}" class="load-more">加载中…</view>
+        <brand-card id="brand" />
+      </block>
+      <home-staff-card id="staff" />
+    </block>
+  </block>
+</view>

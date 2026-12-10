@@ -1,0 +1,27 @@
+<nav-header title="{{v ? v.title + '模板' : '桌贴模板'}}" theme="brand" back />
+<view wx:if="{{state === 'loading'}}" class="load">加载中…</view>
+<empty wx:elif="{{state === 'missing'}}" text="模板不存在或已被删除" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="load" />
+<block wx:else>
+  <view class="info">
+    <image class="ic" src="{{v.icon}}" mode="aspectFit" />
+    <view class="flex-1">
+      <view class="t ellipsis">{{v.title}}</view>
+      <view class="d">创建人：<ww-open-data wx:if="{{qy && v.creator}}" type="userName" openid="{{v.creator}}" corpid="{{corpid}}" /><text wx:else>{{v.creator || '-'}}</text></view>
+    </view>
+    <view class="dots" hover-class="hv-op" bindtap="onMore">···</view>
+  </view>
+  <view class="tabs">
+    <view class="tab {{tab === 0 ? 'on' : ''}}" data-i="0" hover-class="hv-op" bindtap="onTab">模板</view>
+    <view class="tab {{tab === 1 ? 'on' : ''}}" data-i="1" hover-class="hv-op" bindtap="onTab">规则</view>
+  </view>
+  <view wx:if="{{tab === 0}}" class="box">
+    <sticker-canvas vo="{{vo}}" width="{{w}}" />
+    <view class="cap">桌贴模板展示</view>
+  </view>
+  <view wx:else class="box">
+    <view class="r"><text class="flex-1">模板图标</text><image class="r-ic" src="{{v.icon}}" mode="aspectFit" /></view>
+    <view class="r"><text class="flex-1">模板分组</text><text class="r-v">{{v.catalog}}</text></view>
+  </view>
+  <bottom-bar confirm-text="编辑" cancel-text="取消" bind:confirm="onEdit" bind:cancel="onCancel" />
+</block>

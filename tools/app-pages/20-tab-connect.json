@@ -1,0 +1,22 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/connect",
+      "name": "pkg-connect",
+      "pages": [
+        "connect-detail/index",
+        "connect-edit/index",
+        "connect-introduce/index",
+        "connect-data-radar/index",
+        "member-list/index",
+        "connect-apply-list/index",
+        "connect-partners-school/index",
+        "connect-market/index",
+        "connect-report-list/index",
+        "connect-report-edit/index",
+        "connect-investment/index",
+        "connect-plan/index"
+      ]
+    }
+  ]
+}

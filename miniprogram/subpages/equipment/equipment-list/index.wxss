@@ -1,0 +1,52 @@
+/* 复刻原 equipment-list：筛选格子（filter-grid）→ 搜索卡（类型 / 标签下拉、现有设备 N 个）→ 设备卡片 → 「⊕ 新增设备 / 批量操作」底栏 */
+.page { padding: 24rpx 0 24rpx; }
+.fg { display: block; margin: 0 24rpx; }
+.hv-op { opacity: .6; }
+.hv-bg { background-color: #e8e8e8 !important; }
+.hv-card { background-color: #fafafa !important; }
+.page.in-batch { padding-bottom: calc(200rpx + env(safe-area-inset-bottom)); }
+.box { margin: 0 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.pickers { position: relative; display: flex; padding: 12rpx 0; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.pk { flex: 1; min-width: 0; }
+.pk + .pk { border-left: 1rpx solid #e3e3e3; }
+.pk-in { display: flex; align-items: center; justify-content: center; height: 64rpx; padding: 0 16rpx; font-size: 26rpx; color: #999; }
+.down { width: 10rpx; height: 10rpx; border-right: 3rpx solid #999; border-bottom: 3rpx solid #999; transform: rotate(45deg); margin: -6rpx 0 0 12rpx; flex-shrink: 0; }
+.total { padding: 24rpx; font-size: 34rpx; color: #333; }
+.list { padding: 0 24rpx; }
+.row { display: flex; align-items: center; margin-top: 20rpx; }
+.ck { width: 44rpx; height: 44rpx; border-radius: 50%; background: #fff; border: 2rpx solid #ccc; margin-right: 20rpx; flex-shrink: 0; }
+.ck.on { background: #13c2c2; border-color: #13c2c2; box-shadow: inset 0 0 0 8rpx #fff; }
+.dcard { flex: 1; min-width: 0; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; }
+.cover { width: 100%; height: 250rpx; border-radius: 8rpx; background: #eef6f8; }
+.title { display: flex; align-items: center; margin-top: 20rpx; font-size: 30rpx; font-weight: bold; color: #333; }
+.type { flex-shrink: 0; margin-left: 12rpx; padding: 0 12rpx; line-height: 32rpx; font-size: 20rpx; font-weight: 500; color: #fff; background: #eda150; border-radius: 0 12rpx 0 12rpx; }
+.bt { display: flex; margin-top: 20rpx; min-height: 100rpx; }
+.lf { width: 70%; padding-right: 24rpx; border-right: 1rpx solid #4ed1d1; display: flex; flex-direction: column; justify-content: space-between; }
+.tm { display: flex; align-items: center; flex-wrap: wrap; font-size: 24rpx; color: #999; }
+.who { color: #999; }
+.clk { width: 22rpx; height: 22rpx; border: 2rpx solid #999; border-radius: 50%; margin-right: 6rpx; }
+.gap { width: 40rpx; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
+.tag { margin: 0 12rpx 12rpx 0; padding: 2rpx 12rpx; max-width: 180rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 22rpx; color: #fff; background: #13c2c2; border-radius: 6rpx; }
+.rt { width: 30%; display: flex; align-items: center; justify-content: space-between; padding: 0 12rpx 0 16rpx; }
+.rl { display: flex; flex-direction: column; }
+.rl-t { font-size: 24rpx; color: #999; }
+.rl-v { font-size: 30rpx; font-weight: bold; color: #26bf4c; }
+.rl-v.bad { color: #ff3c32; }
+.st { width: 70rpx; height: 70rpx; }
+.ft { display: flex; align-items: center; margin-top: 12rpx; }
+.dots { width: 56rpx; height: 56rpx; line-height: 38rpx; text-align: center; background: #f2f2f2; border-radius: 8rpx; font-size: 28rpx; font-weight: 500; color: #333; }
+.go { padding: 10rpx 35rpx; background: #f2f2f2; border-radius: 8rpx; font-size: 28rpx; color: #333; }
+.sk { height: 460rpx; margin-top: 20rpx; border-radius: 12rpx; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 24rpx; color: #999; }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; padding-bottom: env(safe-area-inset-bottom); border-top: 1rpx solid rgba(0,0,0,.07); }
+.sel { display: flex; align-items: center; justify-content: center; padding: 12rpx; background: #f6f6f6; font-size: 24rpx; color: #999; }
+.sel .a { color: #13c2c2; margin-right: 24rpx; }
+.sel .n { color: #333; padding: 0 12rpx; }
+.sel .c { color: #13c2c2; margin-left: 24rpx; }
+.acts { display: flex; align-items: center; height: 108rpx; padding: 0 16rpx; }
+.act { flex: 1; margin: 0 8rpx; height: 76rpx; line-height: 76rpx; text-align: center; border-radius: 12rpx; font-size: 28rpx; color: #333; background: #f5f6f7; }
+.act.danger { color: #ff3c32; }
+.flex-1 { flex: 1; min-width: 0; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

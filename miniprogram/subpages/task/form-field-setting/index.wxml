@@ -1,0 +1,46 @@
+<view class="wrap">
+  <card title="{{t.pick}}">
+    <view class="pool">
+      <view hover-class="hover" wx:for="{{pool}}" wx:key="id" class="chip {{selectedMap[item.id] ? 'on' : ''}} {{item.disabled && selectedMap[item.id] ? 'lock' : ''}}" data-i="{{index}}" bindtap="onPool">
+        {{item.title}}<view wx:if="{{selectedMap[item.id] && !item.disabled}}" class="mark">✓</view>
+      </view>
+    </view>
+    <view wx:if="{{!pool.length}}" class="none">暂无预置项，可在下方自定义添加</view>
+  </card>
+  <card title="{{t.list}}">
+    <view wx:for="{{list}}" wx:key="id" class="row">
+      <view class="r-main">
+        <view class="r-title">{{item.title}}</view>
+        <view wx:if="{{item.note}}" class="r-note">{{item.note}}</view>
+      </view>
+      <view hover-class="hover" class="req {{item.required ? 'on' : ''}} {{item.disabled ? 'dis' : ''}}" data-i="{{index}}" bindtap="onRequired">必填</view>
+      <view hover-class="hover" class="op" data-i="{{index}}" bindtap="onOp">···</view>
+    </view>
+    <empty wx:if="{{!list.length}}" />
+    <view class="add">没找到合适的? <text class="t-primary" bindtap="onAdd">请添加</text></view>
+  </card>
+</view>
+<bottom-bar cancel-text="取消" confirm-text="确定" bind:cancel="onCancel" bind:confirm="onConfirm" />
+<popup show="{{show}}" title="{{t.custom}}" round bind:close="closeEdit">
+  <view class="pf">
+    <view class="pf-label">{{t.type}}</view>
+    <view class="radios">
+      <view hover-class="hover" wx:for="{{types}}" wx:key="value" class="radio {{edit.form_type === item.value ? 'on' : ''}}" data-v="{{item.value}}" bindtap="onEditType"><view class="dot"></view>{{item.label}}</view>
+    </view>
+    <view class="pf-label">{{t.name}}</view>
+    <input class="pf-in" placeholder="请输入{{t.name}}" value="{{edit.title}}" data-k="title" bindinput="onEditInput" />
+    <view class="pf-label">{{t.desc}}</view>
+    <input class="pf-in" placeholder="请输入{{t.desc}}" value="{{edit.note}}" data-k="note" bindinput="onEditInput" />
+    <block wx:if="{{edit.form_type === 'radio' || edit.form_type === 'checkbox'}}">
+      <view wx:for="{{edit.select_list}}" wx:key="index" class="opt">
+        <input class="pf-in flex-1" placeholder="请输入选项名称" value="{{item}}" data-i="{{index}}" bindinput="onOption" />
+        <view hover-class="hover" class="del" data-i="{{index}}" bindtap="onDelOption">删除</view>
+      </view>
+      <view hover-class="hover" class="more t-primary" bindtap="onAddOption">+ {{t.more}}</view>
+    </block>
+  </view>
+  <view slot="footer" class="pop-foot">
+    <view hover-class="hover" class="btn plain flex-1" bindtap="closeEdit">取消</view>
+    <view hover-class="hover" class="btn flex-1" bindtap="saveEdit">确定</view>
+  </view>
+</popup>

@@ -1,0 +1,91 @@
+<block wx:if="{{!allowed}}">
+  <nav-header title="门店号" back theme="brand" />
+  <empty text="无权限访问，请联系管理员" />
+</block>
+<info-shell wx:else title="门店号" tabs="{{tabs}}" current="{{tab}}" hero="{{tab < 2}}" hero-icon="{{heroes[tab].icon}}"
+  hero-title="{{heroes[tab].title}}" hero-desc="{{heroes[tab].desc}}" create-text="{{tab === 0 ? '门店号' : ''}}" create-icon="{{createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+  <!-- 门店号 -->
+  <view wx:if="{{tab === 0}}">
+    <view class="ocard" hover-class="hv" bindtap="onAllPlace">
+      <view class="ocard-title">企业全部门店号<view class="chev"></view></view>
+      <view class="count">
+        <view class="big">{{placeCount}}<text class="unit">个</text></view>
+        <view class="sm">累计引流客户<text class="n">{{customerCount}}</text></view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">门店号数据</view>
+      <view class="ocard-body">
+        <view class="stat-box">
+          <view class="stat-i"><view class="stat-n">{{placeCount}}</view><view class="stat-l">门店号总数</view></view>
+          <view class="stat-i"><view class="stat-n">{{customerCount}}</view><view class="stat-l">添加人数</view></view>
+          <!-- 原版写死 0；B1：接口确定前显示「—」 -->
+          <view class="stat-i"><view class="stat-n">—</view><view class="stat-l">扫码次数</view></view>
+        </view>
+        <chart-options title="日期范围" items="{{dateItems}}" current="{{dateIdx}}" bind:change="onDate" />
+        <chart-options title="选择指标" items="{{metricItems}}" current="{{metricIdx}}" bind:change="onMetric" />
+        <view wx:if="{{chartState === 'loading'}}" class="chart-ph">加载中…</view>
+        <view wx:elif="{{chartState === 'error'}}" class="chart-ph" hover-class="hv-op" bindtap="loadChart">加载失败，点击重试</view>
+        <line-chart wx:else x="{{chartX}}" series="{{chartSeries}}" height="{{420}}" />
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="hv-op" bindtap="onPlaceTrendsAll">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{placeTrends}}" loading="{{placeTrendsLoading}}" error="{{placeTrendsError}}" bind:retry="loadPlaceTrends" bind:itemtap="onPlaceTrend" /></view>
+    </view>
+  </view>
+
+  <!-- 渠道码 -->
+  <view wx:elif="{{tab === 1}}">
+    <view class="ocard" hover-class="hv" bindtap="onAllChannel">
+      <view class="ocard-title">企业全部渠道码<view class="chev"></view></view>
+      <view class="count">
+        <view class="big">{{channelCount}}<text class="unit">个</text></view>
+        <view class="sm">累计引流客户<text class="n">{{customerCount}}</text></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">常用工具</view>
+      <!-- 原版「渠道码标签」「更多工具」无动作，按 A15 隐藏 -->
+      <view class="tools">
+        <view class="tool" hover-class="hv" bindtap="onCheck"><image class="tool-icon" src="{{toolIcon}}" mode="aspectFit" /><text class="ellipsis">渠道码检查</text></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="hv-op" bindtap="onChannelTrendsAll">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{channelTrends}}" loading="{{channelTrendsLoading}}" error="{{channelTrendsError}}" bind:retry="loadChannelTrends" /></view>
+    </view>
+  </view>
+
+  <!-- 管理 -->
+  <view wx:else class="manage">
+    <view class="menu sw">
+      <view class="flex-1"><view class="menu-title">门店号总开关</view><view class="menu-desc">关闭本企业所有门店号加好友开关</view></view>
+      <switch checked="{{switchOn}}" disabled="{{switchBusy}}" color="#13c2c2" bindchange="onSwitch" />
+    </view>
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hv" data-i="{{index}}" bindtap="onMenu">
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1">
+        <view class="menu-title">{{item.title}}<text wx:if="{{item.todo}}" class="todo">开发中</text></view>
+        <view class="menu-desc">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>
+
+<popup show="{{rangeShow}}" title="自定义时间" bind:close="onRangeClose">
+  <view class="range">
+    <picker mode="date" value="{{rangeStart}}" end="{{today}}" bindchange="onRangeStart"><view class="range-row"><text>开始日期</text><text class="v">{{rangeStart || '请选择'}}</text></view></picker>
+    <picker mode="date" value="{{rangeEnd}}" start="{{rangeStart}}" end="{{today}}" bindchange="onRangeEnd"><view class="range-row"><text>结束日期</text><text class="v">{{rangeEnd || '请选择'}}</text></view></picker>
+  </view>
+  <view slot="footer" class="range-ok" hover-class="hv-op" bindtap="onRangeOk">确定</view>
+</popup>
+
+<popup show="{{checkShow}}" title="渠道码检查" bind:close="onCheckClose">
+  <view class="check-row" hover-class="hv" bindtap="onCheckPay"><text class="flex-1">检查员工接口付费</text><view class="chev"></view></view>
+  <view class="check-row" hover-class="hv" bindtap="onCheckLimit"><text class="flex-1">检查员工好友扩容</text><view class="chev"></view></view>
+</popup>

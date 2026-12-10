@@ -1,0 +1,14 @@
+@import "../common.wxss";
+.top { padding: 24rpx 0 0; background: #fff; }
+.seg { display: flex; width: 60%; margin: 0 auto 12rpx; border: 1rpx solid #13c2c2; border-radius: 80rpx; overflow: hidden; }
+.seg-i { flex: 1; text-align: center; line-height: 56rpx; font-size: 26rpx; color: #13c2c2; }
+.seg-i + .seg-i { border-left: 1rpx solid #13c2c2; }
+.seg-i.on { background: #13c2c2; color: #fff; }
+.seg-hover { background: rgba(19, 194, 194, .08); }
+.tabs-w { width: 75%; margin: 0 auto; }
+.pad { padding: 0 24rpx 32rpx; }
+.dtile.on { background: #e5f0fe; }
+.dtile.on .dtile-k { color: #218eec; }
+.dtile.on .dtile-v { color: #2d8eec; }
+.unit { margin-left: 4rpx; font-size: 24rpx; font-weight: normal; }
+.chart { margin: 0 2%; padding-top: 12rpx; border-top: 1rpx solid rgba(0, 0, 0, .07); }

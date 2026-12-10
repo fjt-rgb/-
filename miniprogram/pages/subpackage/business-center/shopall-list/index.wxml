@@ -1,0 +1,6 @@
+<tabs items="{{tabTitles}}" current="{{tabIndex}}" sticky bind:change="onTab" />
+<block wx:if="{{ready}}">
+  <view wx:for="{{tabs}}" wx:key="key" hidden="{{tabKey !== item.key}}">
+    <seller-list-view id="list-{{item.key}}" mode="row" type="{{item.key === 'ALL' ? '' : item.key}}" active="{{tabKey === item.key}}" />
+  </view>
+</block>

@@ -1,0 +1,29 @@
+<!-- 搜索 + 排序（原 taro-base Filter：灰底条、白色搜索框、右侧排序图标） -->
+<view class="filter">
+  <view class="flex-1"><search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" /></view>
+  <view class="sort-btn" hover-class="sort-hover" bindtap="onSort">
+    <image class="sort" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8E%92%E5%BA%8F.svg" />
+  </view>
+</view>
+<view wx:if="{{loading && !rows.length}}">
+  <view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"><view class="sk-logo"></view><view class="flex-1"><view class="sk-l"></view><view class="sk-l short"></view><view class="sk-l"></view></view></view>
+</view>
+<view wx:for="{{rows}}" wx:key="id" class="seller" hover-class="seller-hover" data-i="{{index}}" bindtap="onOpen">
+  <image class="logo" src="{{item.logo || 'https://feibingassets.cdn.bcebos.com/icon/ADMIN.png'}}" mode="aspectFill" lazy-load />
+  <view class="info">
+    <view class="name-row">
+      <text class="name ellipsis">{{item.name || '未命名企业'}}</text>
+      <text wx:if="{{item.industry}}" class="ind {{item.type === 'FACILITATOR' ? 'fac' : ''}}">{{item.industry}}</text>
+    </view>
+    <view class="note">
+      <view wx:if="{{item.note}}" class="ellipsis">{{item.note}}</view>
+      <view class="grid">
+        <view wx:for="{{item.stats}}" wx:for-item="st" wx:key="k" class="g">{{st.k}}：<text class="v">{{st.v}}</text></view>
+        <view class="g full">添加时间：<text class="v">{{item.date}}</text></view>
+      </view>
+    </view>
+  </view>
+</view>
+<empty wx:if="{{empty}}" text="{{nameLike ? '没有找到「' + nameLike + '」相关的商户' : (type === 'FACILITATOR' ? '还没有服务商' : '还没有普通商户')}}" />
+<empty wx:elif="{{error && !rows.length}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="refresh" />
+<view wx:elif="{{rows.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>

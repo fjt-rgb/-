@@ -1,0 +1,17 @@
+<view class="sec">左滑可移除，移除后职位改为店员</view>
+<view class="list">
+  <swipe-action wx:for="{{list}}" wx:key="id" text="移除" width="{{80}}" close-key="{{closeKey}}" data-i="{{index}}" bind:action="onRemove">
+    <view class="li">
+      <image class="avatar" src="{{pos.icon}}" mode="aspectFit" />
+      <view class="m">
+        <ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{corpid}}" />
+        <text wx:if="{{item.id === meId}}" class="me">我</text>
+      </view>
+    </view>
+  </swipe-action>
+</view>
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="还没有{{pos.title}}" action="添加{{pos.title}}" bind:action="onAdd" />
+<view wx:elif="{{finished && list.length}}" class="load-more">共 {{total}} 人</view>
+<bottom-bar confirm-text="添加{{pos.title || ''}}" loading="{{adding}}" bind:confirm="onAdd" />

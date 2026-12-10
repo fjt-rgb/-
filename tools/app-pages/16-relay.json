@@ -1,0 +1,5 @@
+{
+  "subpackages": [
+    { "root": "subpages/activitys", "name": "pkg-com-activitys", "pages": ["index", "activitys-list-two/index", "activitys-list/index", "activitys-detail/index", "activitys-info/index"] }
+  ]
+}

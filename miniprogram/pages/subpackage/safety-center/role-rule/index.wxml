@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="box">
+    <view class="h">定义角色规则</view>
+    <view class="hd">指定负责人管理指定范围内成员的客户</view>
+    <view wx:for="{{rules}}" wx:key="title" class="row" hover-class="hover" data-i="{{index}}" bindtap="onRule">
+      <view class="m">
+        <view class="n">{{item.title}}</view>
+        <view class="d">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+  <view class="tip">角色规则暂为说明性配置，尚未参与权限判定</view>
+</view>

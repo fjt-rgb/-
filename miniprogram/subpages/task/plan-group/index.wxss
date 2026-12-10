@@ -1,0 +1,8 @@
+.head { padding: 24rpx 24rpx 0; font-size: 28rpx; font-weight: 600; }
+.ph { height: calc(140rpx + env(safe-area-inset-bottom)); }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 20rpx; padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.08); }
+.fb { flex: 1; height: 84rpx; line-height: 84rpx; text-align: center; border-radius: var(--radius); font-size: 30rpx; color: #fff; background: var(--color-primary); }
+.fb.plain { background: #fafafa; color: var(--color-primary); }
+.fb.danger { background: var(--color-danger); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

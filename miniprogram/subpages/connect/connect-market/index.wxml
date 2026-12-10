@@ -1,0 +1,22 @@
+<view wx:if="{{state === 'loading'}}" class="wrap">
+  <view class="left"><view wx:for="{{4}}" wx:key="*this" class="sk-tab"></view></view>
+  <view class="right"><view wx:for="{{4}}" wx:key="*this" class="sk-prod"></view></view>
+</view>
+<view wx:elif="{{state === 'error'}}" class="empty-center full"><empty type="error" text="加载失败，请稍后重试" bind:action="onRetry" /></view>
+<view wx:elif="{{state === 'empty'}}" class="empty-center full"><empty text="暂无数据" /></view>
+<!-- 原版：左侧纵向分类 Tab（最宽 200rpx，超长省略）+ 右侧商品列表 -->
+<view wx:else class="wrap">
+  <scroll-view scroll-y class="left">
+    <view wx:for="{{groups}}" wx:key="id" class="tab ellipsis {{index === current ? 'on' : ''}}" hover-class="tab-hover" data-i="{{index}}" bindtap="onTab">{{item.name}}</view>
+  </scroll-view>
+  <scroll-view scroll-y class="right">
+    <view wx:for="{{groups[current].items}}" wx:key="id" class="prod" hover-class="hover" bindtap="onProduct">
+      <image class="img" src="{{item.img}}" mode="aspectFill" lazy-load />
+      <view class="info">
+        <view class="name ellipsis-2">{{item.name || '未命名商品'}}</view>
+        <view wx:if="{{item.description}}" class="desc ellipsis">{{item.description}}</view>
+        <view class="price">去小店查看</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "基本信息", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "media-view": "../components/media-view/index" } }

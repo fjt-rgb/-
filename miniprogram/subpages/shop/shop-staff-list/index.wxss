@@ -1,0 +1,10 @@
+@import "../common.wxss";
+.toolbar { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 24rpx; }
+.more { font-size: 40rpx; font-weight: bold; padding: 0 12rpx; color: var(--color-text-2); }
+.list { background: #fff; }
+.item { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid var(--color-border-light); }
+.avatar { width: 80rpx; height: 80rpx; border-radius: 8rpx; margin-right: 20rpx; background: #f2f2f2; }
+.name { font-size: 28rpx; }
+.role { font-size: 24rpx; }
+.switch-box { display: flex; align-items: center; gap: 8rpx; }
+switch { transform: scale(.8); }

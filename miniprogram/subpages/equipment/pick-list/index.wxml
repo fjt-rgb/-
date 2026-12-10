@@ -1,0 +1,1 @@
+<offline-pick-list wx:if="{{kind}}" kind="{{kind}}" selected="{{selected}}" bind:pick="onPick" />

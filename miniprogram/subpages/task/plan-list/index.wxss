@@ -1,0 +1,18 @@
+/* 复刻原 plan-list：areaCard（filter-grid）+ cardContainer（灰底搜索 / 两列下拉 / 现有任务数） */
+.page { padding: 20rpx 24rpx 0; }
+.hover { opacity: .7; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.head-card { padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.search { margin: -24rpx -24rpx 0; border-radius: 12rpx 12rpx 0 0; overflow: hidden; }
+.pickers { position: relative; display: flex; padding: 24rpx 0; border-bottom: 1rpx solid rgba(0, 0, 0, .07); }
+.pickers::after { content: ''; position: absolute; left: 50%; top: 50%; width: 1rpx; height: 32rpx; margin-top: -16rpx; background: #e3e3e3; }
+.pk { flex: 1; min-width: 0; }
+.pk-in { display: flex; align-items: center; justify-content: center; padding: 0 12rpx; min-height: 48rpx; font-size: 28rpx; color: #999; }
+.down { flex: none; width: 12rpx; height: 12rpx; margin: -6rpx 0 0 14rpx; border-right: 3rpx solid #999; border-bottom: 3rpx solid #999; transform: rotate(45deg); }
+.count { padding: 24rpx 0 0; font-size: 34rpx; color: #333; }
+.batch-head { display: flex; align-items: center; justify-content: space-between; margin: 20rpx 24rpx 0; font-size: 26rpx; color: #333; }
+.b-link { padding: 8rpx 0; color: var(--color-primary); }
+/* 底栏插槽项：与 bottom-bar tool 项同款 */
+.t { flex: 1; height: 140rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 26rpx; color: #333; }
+.t-hover { background: #f7f7f7; }
+.t-icon { width: 52rpx; height: 52rpx; margin-bottom: 8rpx; }

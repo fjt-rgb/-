@@ -1,0 +1,17 @@
+<tabs items="{{tabs}}" current="{{current}}" bind:change="onTab" />
+<!-- 原 Card + AtListItem：标题、券码、状态；右上复制 -->
+<view wx:for="{{list}}" wx:key="id" class="cp">
+  <view class="main">
+    <view class="name ellipsis-2">{{item.name}}</view>
+    <view class="code">{{item.code}}</view>
+    <view class="status {{item.used ? 'used' : ''}}">{{item.statusName}}<text wx:if="{{item.usedTime}}" class="sub">　{{item.usedTime}}</text></view>
+    <view wx:if="{{item.validity && !item.used}}" class="sub">{{item.validity}}</view>
+  </view>
+  <view class="copy" hover-class="copy-hover" data-code="{{item.code}}" bindtap="onCopy">
+    <image class="copy-ic" src="https://feibingassets.cdn.bcebos.com/icon/copy.svg" mode="aspectFit" />
+  </view>
+</view>
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="{{current ? '暂无已使用的兑换券' : '暂无可用的兑换券'}}" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

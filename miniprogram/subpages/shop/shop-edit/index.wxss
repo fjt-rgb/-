@@ -1,0 +1,45 @@
+@import "../common.wxss";
+/* 复刻原 shop-edit cardItem：白卡 12rpx 圆角，标题粗体 + 底线；行内分割线缩进；星号在标签后；占位右对齐 */
+.tab-body { padding: 0 24rpx 24rpx; }
+.ecard { margin-top: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.ecard-title { padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.ecard .row { margin: 0 24rpx; padding: 20rpx 0; min-height: 96rpx; box-sizing: border-box; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.ecard > .row:last-child { border-bottom: 0; }
+.row.col { flex-direction: column; align-items: stretch; }
+.row.col .k { margin-bottom: 16rpx; }
+.row.err .k { color: #ff3c32; }
+.k { width: 220rpx; flex: none; font-size: 30rpx; color: #333; }
+.req { color: #ff3c32; margin-left: 4rpx; }
+.v { flex: 1; min-width: 0; text-align: right; font-size: 28rpx; color: #333; }
+.ph { color: #c0c7d1; }
+/* 原 AtTextarea：大文本框 */
+.ta-row { padding: 24rpx 0; }
+.ta { width: 100%; height: 300rpx; font-size: 28rpx; line-height: 1.6; }
+.ta-sm { height: 200rpx; }
+.loc { margin-top: -1rpx; }
+.sk-wrap { padding: 24rpx; }
+.sk-line { height: 32rpx; margin: 16rpx 0; }
+.sk-line.short { width: 50%; }
+.sk-block { height: 300rpx; margin-top: 24rpx; }
+.t-hover { opacity: .6; }
+/* 设置：原 managerList */
+.mgr { margin-top: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.mgr-row { display: flex; align-items: flex-start; }
+.mgr-icon { flex: none; width: 40rpx; height: 40rpx; margin: 4rpx 24rpx 0 0; }
+.mgr-text { flex: 1; min-width: 0; margin-right: 16rpx; }
+.mgr-title { display: flex; align-items: center; justify-content: space-between; }
+.mgr-name { flex: none; font-size: 30rpx; color: #333; }
+.mgr-v { min-width: 0; max-width: 330rpx; margin-left: 24rpx; font-size: 24rpx; color: #999; text-align: right; }
+.mgr-note { margin-top: 6rpx; font-size: 24rpx; color: #999; }
+.mgr-row .chev { margin-top: 14rpx; }
+.mgr-count { display: flex; align-items: center; min-height: 88rpx; padding-top: 24rpx; border-top: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; color: #333; }
+.members { display: flex; flex-wrap: wrap; margin: 0 -2%; }
+.member { width: 16%; margin: 0 2% 24rpx; display: flex; flex-direction: column; align-items: center; }
+.avatar-wrap { position: relative; width: 96rpx; height: 96rpx; }
+.avatar { display: block; width: 96rpx; height: 96rpx; border-radius: 12rpx; background: #f1f1f1; }
+.role { position: absolute; top: 0; right: 0; padding: 0 6rpx; border-radius: 0 12rpx 0 12rpx; font-size: 18rpx; line-height: 28rpx; white-space: nowrap; color: #fff; background: #fa8f25; }
+.role.admin { background: #26bf4c; }
+.member-name { width: 100%; text-align: center; font-size: 24rpx; color: #999; margin-top: 8rpx; }
+.circle { box-sizing: border-box; width: 96rpx; height: 96rpx; line-height: 90rpx; text-align: center; border: 2rpx dashed #999; border-radius: 12rpx; font-size: 54rpx; color: #666; }
+.codes { min-height: 400rpx; }
+.code-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 28rpx; }

@@ -1,0 +1,7 @@
+<popup show="{{show}}" title="{{title}}" bind:close="onClose">
+  <view class="grid">
+    <view wx:for="{{icons}}" wx:key="*this" class="cell {{item === value ? 'on' : ''}}" data-v="{{item}}" bindtap="onPick">
+      <image src="{{item}}" mode="aspectFit" />
+    </view>
+  </view>
+</popup>

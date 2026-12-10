@@ -1,0 +1,20 @@
+<!-- 原 rule-list：角色成员管理（虚线 + / − 格）、配置超级管理员、角色名称、删除 -->
+<view class="page">
+  <view class="label">角色成员管理</view>
+  <view class="item">
+    <view class="staff-list">
+      <view class="add" hover-class="hover" bindtap="onDev"><view class="plus"></view></view>
+      <view class="add" hover-class="hover" bindtap="onDev"><view class="plus minus"></view></view>
+    </view>
+    <view class="count"></view>
+  </view>
+  <view class="item row" hover-class="hover" bindtap="onDev">
+    <text class="flex-1">配置超级管理员</text>
+    <!-- 原写死 0 人，接口确定前显示「—」 -->
+    <view class="cnt">—<view class="chev"></view></view>
+  </view>
+  <view class="label">角色名称</view>
+  <view class="item">{{role}}</view>
+  <view class="item del" hover-class="hover" bindtap="onDev">删除</view>
+  <view class="note">角色规则暂为说明性配置，尚未参与权限判定</view>
+</view>

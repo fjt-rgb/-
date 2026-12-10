@@ -1,0 +1,21 @@
+.cal { margin: 20rpx 24rpx; padding: 20rpx; background: #fff; border-radius: var(--radius); }
+.cal-h { display: flex; align-items: center; justify-content: space-between; padding: 0 12rpx 16rpx; font-size: 30rpx; font-weight: 600; }
+.nav { padding: 0 20rpx; font-size: 40rpx; color: var(--color-text-2); }
+.grid { display: flex; flex-wrap: wrap; }
+.wk, .day { width: 14.2857%; height: 76rpx; line-height: 76rpx; text-align: center; font-size: 26rpx; }
+.wk { color: var(--color-text-3); }
+.day.today { color: var(--color-primary); }
+.day.on { color: #fff; background: var(--color-primary); border-radius: 50%; }
+.block { margin: 0 24rpx; padding: 0 24rpx; background: #fff; border-radius: var(--radius); }
+.ok { margin: 48rpx 24rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 44rpx; color: #fff; font-size: 30rpx; background: var(--color-primary); }
+.opt { display: flex; justify-content: space-between; padding: 28rpx 32rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
+.pop-foot { display: flex; gap: 24rpx; padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom)); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }
+/* 本地表单行（同 form-item 外观），标签不换行 */
+.fi { display: flex; align-items: center; min-height: 100rpx; padding: 20rpx 24rpx; background: #fff; border-bottom: 1rpx solid #ededed; font-size: 28rpx; }
+.fi.last { border-bottom: none; }
+.fi-l { flex: none; white-space: nowrap; color: #333; }
+.fi-opt { color: #999; }
+.fi-v { flex: 1; min-width: 0; margin-left: 24rpx; text-align: right; color: #333; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fi-chev { flex: none; width: 16rpx; height: 16rpx; margin-left: 12rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); }

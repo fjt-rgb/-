@@ -1,0 +1,382 @@
+{
+  "pages": [
+    "pages/page-tabBar/index",
+    "pages/me/index",
+    "pages/guide/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "飞冰互联",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f7",
+    "backgroundTextStyle": "light"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于添加收货地址"
+    }
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation",
+    "getLocation"
+  ],
+  "plugins": {
+    "contactPlugin": {
+      "version": "2.2.5",
+      "provider": "wx5917c8c26f85c588"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "subpackages": [
+    {
+      "root": "pages/subpackage/attachment",
+      "name": "pkg-app-attach",
+      "pages": [
+        "attachment-edit/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/success",
+      "name": "pkg-app-success",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/template",
+      "name": "pkg-app-template",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/secondMenu",
+      "name": "pkg-app-menu",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "subpages/management",
+      "name": "management",
+      "pages": [
+        "index",
+        "manage-rule/index",
+        "manage-role/index",
+        "role-staff/index",
+        "addressbook/index",
+        "safty-list/index",
+        "manageapp/index",
+        "usenode/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/safety-center",
+      "name": "safety-center",
+      "pages": [
+        "index",
+        "role-rule/index",
+        "rule-list/index",
+        "role-list/index",
+        "app-manage/index",
+        "author-manage/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/tag",
+      "name": "tag",
+      "pages": [
+        "index",
+        "tag-list/index",
+        "tag-group-edit/index",
+        "tag-info/index",
+        "tag-rule/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/business-center",
+      "name": "business-center",
+      "pages": [
+        "index",
+        "seat/index",
+        "seller-list/index",
+        "refund-list/index",
+        "shopall-list/index",
+        "shop-seatlist/index"
+      ]
+    },
+    {
+      "root": "subpages/stream",
+      "name": "pkg-stream",
+      "pages": [
+        "index",
+        "stream-list/index",
+        "stream-detail/index",
+        "space-form/index",
+        "group-list/index",
+        "picker/index",
+        "stream-seller-list/index",
+        "stream-seller-detail/index",
+        "pos-add/index"
+      ]
+    },
+    {
+      "root": "subpages/task",
+      "name": "pkg-task",
+      "pages": [
+        "index/index",
+        "task-list/index",
+        "task-detail/index",
+        "task-sublist/index",
+        "task-export/index",
+        "task-addAndEdit/index",
+        "task-form/index",
+        "inspection/index",
+        "form-field-setting/index",
+        "shop-address/index",
+        "addTime/index",
+        "attachment-item/index",
+        "template-group-list/index",
+        "task-select-list/index",
+        "group-select-list/index",
+        "task-risk-list/index",
+        "plan-list/index",
+        "plan-detail/index",
+        "plan-addAndEdit/index",
+        "plan-group/index",
+        "plan-task-list/index",
+        "plan-staff-list/index",
+        "action-edit/index"
+      ]
+    },
+    {
+      "root": "subpages/poi",
+      "name": "poi",
+      "pages": [
+        "index",
+        "list",
+        "detail",
+        "form"
+      ]
+    },
+    {
+      "root": "subpages/shop",
+      "name": "shop",
+      "pages": [
+        "index",
+        "shop-list/index",
+        "shop-detail/index",
+        "shop-edit/index",
+        "shop-staff-list/index",
+        "shop-money-list/index",
+        "classify",
+        "picker",
+        "shop-city-list/index",
+        "shop-group-configuration/index",
+        "shop-group-setup/index",
+        "shop-tag-info/index"
+      ]
+    },
+    {
+      "root": "subpages/ip",
+      "name": "ip",
+      "pages": [
+        "index",
+        "ip-all-list/index",
+        "ip-detail/index",
+        "ip-edit/index",
+        "catalog-list/index",
+        "member-picker/index",
+        "pick-list/index",
+        "template-list/index",
+        "ip-template-preview/index",
+        "ip-template-edit/index",
+        "ip-template-design/index",
+        "table-sticker-preview/index",
+        "table-sticker-edit/index"
+      ]
+    },
+    {
+      "root": "subpages/equipment",
+      "name": "equipment",
+      "pages": [
+        "index",
+        "equipment-list/index",
+        "equipment-info/index",
+        "equipment-edit/index",
+        "equipment-inspection/index",
+        "equipment-inspection-record/index",
+        "equipment-inspection-info/index",
+        "inspection-template-list/index",
+        "inspection-template-edit/index",
+        "catalog-list/index",
+        "member-picker/index",
+        "pick-list/index"
+      ]
+    },
+    {
+      "root": "subpages/product",
+      "name": "pkg-com-product",
+      "pages": [
+        "index",
+        "product-list-new/index",
+        "product-edit-new/index",
+        "product-info/index",
+        "product-detail/index",
+        "product-list/index",
+        "product-shop-list/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/group",
+      "name": "pkg-group",
+      "pages": [
+        "group-list/index",
+        "pick-list/index",
+        "single-select/index"
+      ]
+    },
+    {
+      "root": "pages/store-product",
+      "name": "pkg-store-product",
+      "pages": [
+        "list/index",
+        "form/index",
+        "catalog/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/transaction",
+      "name": "pkg-com-trans",
+      "pages": [
+        "index",
+        "new-list/index",
+        "transaction-detail/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/order",
+      "name": "pkg-cus-order",
+      "pages": [
+        "order-list/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/groupchat",
+      "name": "pkg-cnet-groupchat",
+      "pages": [
+        "groupchat-template-list/index",
+        "groupchat-template-edit/index",
+        "groupchat-list/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/employee",
+      "name": "pkg-cnet-employee",
+      "pages": [
+        "employee-list/index"
+      ]
+    },
+    {
+      "root": "subpages/content",
+      "name": "content",
+      "pages": [
+        "index",
+        "material-list",
+        "material-form",
+        "material-detail",
+        "space-list",
+        "space-detail",
+        "space-form",
+        "staff-list",
+        "channel-list",
+        "channel-form",
+        "channel-node",
+        "group-manage",
+        "picker",
+        "product-picker"
+      ]
+    },
+    {
+      "root": "pages/subpackage/coupons",
+      "name": "pkg-com-coupons",
+      "pages": [
+        "index",
+        "coupon-list/index",
+        "coupon-edit/index",
+        "coupons-detail/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/coupon",
+      "name": "pkg-cus-coupon",
+      "pages": [
+        "coupon-list/index"
+      ]
+    },
+    {
+      "root": "subpages/activitys",
+      "name": "pkg-com-activitys",
+      "pages": [
+        "index",
+        "activitys-list-two/index",
+        "activitys-list/index",
+        "activitys-detail/index",
+        "activitys-info/index"
+      ]
+    },
+    {
+      "root": "subpages/connect",
+      "name": "pkg-connect",
+      "pages": [
+        "connect-detail/index",
+        "connect-edit/index",
+        "connect-introduce/index",
+        "connect-data-radar/index",
+        "member-list/index",
+        "connect-apply-list/index",
+        "connect-partners-school/index",
+        "connect-market/index",
+        "connect-report-list/index",
+        "connect-report-edit/index",
+        "connect-investment/index",
+        "connect-plan/index"
+      ]
+    },
+    {
+      "root": "subpages/customer",
+      "name": "pkg-customer",
+      "pages": [
+        "user-detail/index",
+        "customer-field/index",
+        "follower-list/index",
+        "customer-followup/index",
+        "record-list/index",
+        "seller-detail/index",
+        "index/index",
+        "customer-list/index",
+        "clientele/index",
+        "groupchat-detail/index",
+        "clientele-group-list/index",
+        "inspection-template-list/index",
+        "customer-edit/index",
+        "customer-limit/index"
+      ]
+    },
+    {
+      "root": "compon",
+      "name": "pkg-comp",
+      "pages": [
+        "staff-picker/index",
+        "tag-picker/index",
+        "type-list/index",
+        "type-form/index",
+        "catalog-list/index",
+        "trends-list/index"
+      ]
+    }
+  ],
+  "preloadRule": {}
+}

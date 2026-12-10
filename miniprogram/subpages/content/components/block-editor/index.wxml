@@ -1,0 +1,32 @@
+<view class="be">
+  <view wx:for="{{list}}" wx:key="index" class="mi">
+    <view class="mh">
+      <text class="mt">{{typeText[item.type] || item.type}}</text>
+      <view class="mo">
+        <image src="{{ops.up}}" data-i="{{index}}" data-dir="up" bindtap="onMove" />
+        <image src="{{ops.down}}" data-i="{{index}}" data-dir="down" bindtap="onMove" />
+        <image src="{{ops.del}}" data-i="{{index}}" bindtap="onDel" />
+      </view>
+    </view>
+    <textarea wx:if="{{item.type === 'DOCUMENT'}}" class="ta" maxlength="-1" placeholder="请输入内容" value="{{item.text}}" data-i="{{index}}" bindinput="onText" />
+    <image-upload wx:elif="{{item.type === 'BIG_IMG'}}" data-i="{{index}}" value="{{item.url}}" max="{{1}}" bind:change="onImg" />
+    <image-upload wx:elif="{{item.type === 'MIN_IMAGE'}}" data-i="{{index}}" value="{{item.url}}" max="{{9}}" bind:change="onImg" />
+    <view wx:elif="{{item.type === 'VIDEO'}}" class="vbox">
+      <video wx:if="{{item.url[0]}}" class="vd" src="{{item.url[0]}}" />
+      <view class="vup" data-i="{{index}}" bindtap="onVideo">{{uploading === index ? '上传中…' : (item.url[0] ? '重新上传视频' : '点击上传视频')}}</view>
+    </view>
+    <view wx:elif="{{item.type === 'ADDRESS'}}" class="addr">位置：{{item.title}}</view>
+  </view>
+  <view class="types">
+    <view wx:for="{{types}}" wx:key="type" class="ty" data-type="{{item.type}}" bindtap="onAdd">
+      <image src="{{item.icon}}" />
+      <view>{{item.type === 'MORE' ? '更多' : typeText[item.type]}}</view>
+    </view>
+  </view>
+  <popup show="{{moreShow}}" title="请选择你要添加的项目" bind:close="closeMore">
+    <view class="more">
+      <view class="mitem" bindtap="addMin"><view class="mtt">+小图</view><view class="mds">一次添加多张图片</view></view>
+      <view class="mitem" bindtap="addAddress"><view class="mtt">+位置</view><view class="mds">添加位置信息，顾客可方便查看地址</view></view>
+    </view>
+  </popup>
+</view>

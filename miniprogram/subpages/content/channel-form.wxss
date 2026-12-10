@@ -1,0 +1,11 @@
+page { background: #f5f6f7; }
+.content { padding: 20rpx 24rpx; }
+.card { background: #fff; border-radius: 12rpx; overflow: hidden; }
+.ct { padding: 24rpx; font-size: 30rpx; font-weight: 600; }
+.row { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid #f2f2f2; }
+.row.up { align-items: flex-start; }
+.lb { width: 170rpx; flex: none; font-size: 28rpx; }
+.req { color: #ff4d4f; margin-left: 4rpx; }
+.ipt { flex: 1; font-size: 28rpx; }
+.ph { color: #ccc; }
+.desc { display: block; width: auto; height: 220rpx; margin: 0 24rpx; padding: 20rpx 0; font-size: 28rpx; border-bottom: 1rpx solid #f2f2f2; }

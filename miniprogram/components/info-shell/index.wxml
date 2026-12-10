@@ -1,0 +1,59 @@
+<view class="head {{theme}}" style="height: {{headH}}px">
+  <view class="head-bar" style="top: {{statusH}}px; height: {{navH}}px">
+    <view class="back" bindtap="onBack"><view class="arrow"></view></view>
+    <text class="head-title">{{title}}</text>
+  </view>
+</view>
+<view class="shell {{tabs.length ? 'has-tabs' : ''}}">
+  <block wx:if="{{hero}}">
+    <view class="hero {{theme}}">
+      <image wx:if="{{heroIcon}}" class="hero-icon" src="{{heroIcon}}" mode="aspectFill" />
+      <view class="hero-info">
+        <view class="hero-title ellipsis" bindtap="onHeroTap">{{heroTitle}}<text wx:if="{{heroArrow}}" class="hero-arrow"> ›</text></view>
+        <view wx:if="{{heroDesc}}" class="hero-desc ellipsis-2">{{heroDesc}}</view>
+      </view>
+      <image wx:if="{{qrcode || qrCustom}}" class="hero-qr" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E7%99%BD%E8%89%B2%E4%BA%8C%E7%BB%B4%E7%A0%81.png" bindtap="onQr" />
+      <view wx:if="{{more}}" class="hero-more" hover-class="hero-more-hover" bindtap="onMore">···</view>
+    </view>
+    <view class="container">
+      <view wx:if="{{createText}}" class="create" hover-class="hover" bindtap="onCreate">
+        <image wx:if="{{createIcon}}" class="create-icon" src="{{createIcon}}" />
+        <text class="create-text ellipsis">创建一个{{createText}}</text>
+        <view class="chev"></view>
+      </view>
+      <slot></slot>
+    </view>
+  </block>
+  <view wx:else class="plain">
+    <view wx:if="{{more}}" class="plain-more" bindtap="onMore">···</view>
+    <slot></slot>
+  </view>
+</view>
+
+<view wx:if="{{tabs.length}}" class="tabbar">
+  <view wx:for="{{tabs}}" wx:key="title" class="tab {{index === current ? 'on' : ''}}" data-i="{{index}}" bindtap="onTab">
+    <image class="tab-icon" src="{{index === current ? item.selectedIcon : item.icon}}" mode="aspectFit" />
+    <text>{{item.title}}</text>
+  </view>
+</view>
+
+<view wx:if="{{qrShow}}" class="qr-mask" catchtouchmove="noop">
+  <view class="qr-head">
+    <view class="qr-x" bindtap="onQrClose">×</view>
+    <text class="qr-title">{{qrName}}码</text>
+  </view>
+  <view class="qr-body">
+    <view class="qr-card">
+      <view class="qr-card-head">
+        <view class="qr-card-title">{{qrName}}码</view>
+        <view class="qr-card-name ellipsis">{{heroTitle}}</view>
+      </view>
+      <view class="qr-img-wrap">
+        <image wx:if="{{qrUrl}}" class="qr-img" src="{{qrUrl}}" mode="widthFix" show-menu-by-longpress />
+        <view wx:else class="qr-img qr-ph">{{qrLoading ? '生成中…' : '生成失败'}}</view>
+      </view>
+      <view class="qr-note">扫{{qrName}}码·分享{{qrName}}</view>
+    </view>
+    <view class="qr-save {{qrUrl ? '' : 'dis'}}" bindtap="onSave">保存到相册</view>
+  </view>
+</view>

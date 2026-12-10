@@ -1,0 +1,11 @@
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error}}" type="error" text="加载失败，请稍后重试" bind:action="load" />
+<view wx:else class="list">
+  <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onPick">
+    <image class="icon" src="{{icon}}" mode="aspectFit" />
+    <view class="name ellipsis">{{item.name}}</view>
+    <image wx:if="{{checkId === item.id}}" class="check" src="{{check}}" mode="aspectFit" />
+  </view>
+  <empty wx:if="{{!list.length}}" text="暂无分组" />
+  <view wx:else class="row" hover-class="hover" data-i="{{-1}}" bindtap="onPick"><view class="name">不选择分组</view></view>
+</view>

@@ -1,0 +1,9 @@
+<view class="grid">
+  <view wx:for="{{value}}" wx:key="*this" class="cell">
+    <image class="img" src="{{item}}" mode="aspectFill" data-i="{{index}}" bindtap="onPreview" />
+    <view wx:if="{{!disabled}}" class="del" data-i="{{index}}" catchtap="onDel">×</view>
+  </view>
+  <view wx:if="{{!disabled && value.length < max}}" class="cell add" bindtap="onAdd">
+    <text wx:if="{{uploading}}" class="up">上传中</text><text wx:else class="plus">+</text>
+  </view>
+</view>

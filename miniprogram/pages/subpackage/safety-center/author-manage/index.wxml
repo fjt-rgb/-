@@ -1,0 +1,13 @@
+<!-- 原 author-manage：灰底分组标题 + 通栏白色列表（已开启 / 开关） -->
+<block wx:for="{{groups}}" wx:for-item="g" wx:key="title">
+  <view class="label">{{g.title}}</view>
+  <view class="box">
+    <view wx:for="{{g.items}}" wx:key="name" class="row">
+      <text class="flex-1">{{item.name}}</text>
+      <text wx:if="{{item.on}}" class="on">已开启</text>
+      <!-- 只读关闭态（A24）：原生 disabled switch 几乎看不见，改画企业微信关闭样式（浅灰底 + 描边 + 白色圆钮） -->
+      <view wx:else class="sw-off" aria-role="switch" aria-label="未开启"><view class="sw-knob"></view></view>
+    </view>
+  </view>
+</block>
+<view class="note">以上为默认权限，手机端暂不支持修改</view>

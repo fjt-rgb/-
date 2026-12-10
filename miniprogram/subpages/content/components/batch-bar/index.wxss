@@ -1,0 +1,6 @@
+.ph { height: calc(108rpx + env(safe-area-inset-bottom)); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.08); padding-bottom: env(safe-area-inset-bottom); }
+.b { flex: 1; height: 108rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #333; }
+.b + .b { border-left: 1rpx solid #f2f2f2; }
+.b.danger { color: #ff4d4f; }
+.plus { font-size: 36rpx; color: #13c2c2; margin-right: 8rpx; line-height: 1; }

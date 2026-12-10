@@ -1,0 +1,113 @@
+<!-- 上下游首页（原 subpages/stream/index）：InfoPage 三页签 上下游 / 商家 / 管理，橙色模块首页头 -->
+<info-shell title="{{sections[section].title}}" tabs="{{sections}}" current="{{section}}" hero="{{section < 2}}"
+  hero-icon="{{heads[section].icon}}" hero-title="{{heads[section].title}}" hero-desc="{{heads[section].desc}}"
+  create-text="{{section === 0 ? '上下游' : ''}}" create-icon="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg"
+  bind:tab="onSection" bind:create="onCreate">
+
+  <!-- 上下游 -->
+  <block wx:if="{{section === 0}}">
+    <view class="ocard" hover-class="hover" bindtap="toStreamList">
+      <view class="ocard-title">企业全部上下游<view class="chev"></view></view>
+      <view class="count">
+        <view class="statis-lg-num">{{ready ? spaceCount : '—'}}<text class="statis-lg-unit">个</text></view>
+        <!-- B1：伙伴人数原写死 1000，接口确定前显示「—」 -->
+        <view class="count-sub">共有合作伙伴<text class="count-sub-num">—</text>人</view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">上下游类型</view>
+      <view class="seg">
+        <view hover-class="hover" wx:for="{{builtin}}" wx:key="name" class="seg-it {{index === builtinIdx ? 'on' : ''}}" data-i="{{index}}" bindtap="onBuiltin">{{item.name}}</view>
+      </view>
+      <block wx:for="{{builtin[builtinIdx].children}}" wx:key="id">
+        <view wx:if="{{!fold || index < 5}}" class="type-row" hover-class="hover" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="toType">
+          <image class="type-ic" src="{{item.icon}}" mode="aspectFit" /><text class="type-name ellipsis">{{item.name}}</text><view class="chev"></view>
+        </view>
+      </block>
+      <view wx:if="{{builtin[builtinIdx].children.length > 5}}" class="fold" hover-class="hover" bindtap="toggleFold">{{fold ? '展开更多' : '收起'}}</view>
+      <view class="pad"></view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">上下游类型</view>
+      <view wx:if="{{customState === 'loading'}}" class="skeleton"></view>
+      <empty wx:elif="{{customState === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="onRetryTypes" />
+      <block wx:elif="{{customTypes.length}}">
+        <view wx:for="{{customTypes}}" wx:key="id" wx:if="{{index < 5}}" class="type-row" hover-class="hover" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="toType">
+          <image class="type-ic" src="{{item.icon}}" mode="aspectFit" /><text class="type-name ellipsis">{{item.name}}</text><view class="chev"></view>
+        </view>
+        <view class="look" hover-class="look-hover" bindtap="toStreamList">查看全部<view class="chev chev-p"></view></view>
+      </block>
+      <empty wx:else text="暂无自定义类型" />
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">上下游数据</view>
+      <view class="ocard-body">
+        <view class="statis">
+          <!-- B1：伙伴总数、活跃伙伴数原为写死 / 错用的数，接口确定前显示「—」 -->
+          <view class="statis-item"><view class="statis-num">—</view><view class="statis-name">伙伴总数</view></view>
+          <view class="statis-item"><view class="statis-num">{{ready ? monthNew : '—'}}</view><view class="statis-name">本月新增</view></view>
+          <view class="statis-item"><view class="statis-num">—</view><view class="statis-name">活跃伙伴数</view></view>
+        </view>
+        <seller-chart />
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">上下游工具</view>
+      <view class="ops">
+        <view wx:for="{{tools}}" wx:key="key" class="op" hover-class="hover" data-key="{{item.key}}" bindtap="onTool"><image class="op-icon" src="{{item.img}}" mode="aspectFit" /><text>{{item.title}}</text></view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="hover" data-type="VINCI_SC_SPACE" bindtap="toTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{spaceTrends}}" target-type="VINCI_SC_SPACE" loading="{{!ready}}" data-type="VINCI_SC_SPACE" bind:itemtap="onTrendTap" /></view>
+    </view>
+  </block>
+
+  <!-- 商家 -->
+  <block wx:elif="{{section === 1}}">
+    <view class="ocard" hover-class="hover" bindtap="toSellerList">
+      <view class="ocard-title">企业全部商家<view class="chev"></view></view>
+      <view class="count">
+        <view class="statis-lg-num">{{ready ? sellerCount : '—'}}<text class="statis-lg-unit">个</text></view>
+        <!-- B1：成员人数原写死 1000，接口确定前显示「—」 -->
+        <view class="count-sub">共有成员<text class="count-sub-num">—</text>人</view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">商家数据</view>
+      <view class="ocard-body">
+        <view class="statis">
+          <view class="statis-item"><view class="statis-num">{{ready ? sellerCount : '—'}}</view><view class="statis-name">商家总数</view></view>
+          <view class="statis-item"><view class="statis-num">{{ready ? monthNew : '—'}}</view><view class="statis-name">本月新增</view></view>
+          <!-- B1：活跃商家数原写死 0 -->
+          <view class="statis-item"><view class="statis-num">—</view><view class="statis-name">活跃商家数</view></view>
+        </view>
+        <seller-chart />
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">商家工具</view>
+      <view class="ops">
+        <view class="op" hover-class="hover" bindtap="onShare"><image class="op-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit" /><text>共享内容频道</text></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="hover" data-type="VINCI_SC_SELLER" bindtap="toTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{sellerTrends}}" target-type="VINCI_SC_SELLER" loading="{{!ready}}" data-type="VINCI_SC_SELLER" bind:itemtap="onTrendTap" /></view>
+    </view>
+  </block>
+
+  <!-- 管理 -->
+  <view wx:else class="manage">
+    <view wx:for="{{menus}}" wx:key="key" class="m-item" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+      <image class="m-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="m-main"><view class="m-name">{{item.title}}</view><view class="m-desc">{{item.desc}}</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

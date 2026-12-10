@@ -1,0 +1,5 @@
+<view class="sc" style="width:{{width}}px;{{h ? 'height:' + h + 'px' : ''}}">
+  <image wx:if="{{vo.backgroundUrl}}" class="bg" style="width:{{width}}px" src="{{vo.backgroundUrl}}" mode="widthFix" bindload="onLoad" />
+  <image wx:if="{{qr}}" class="qr" src="{{qrSample}}" style="left:{{qr.left}}px;top:{{qr.top}}px;width:{{qr.width}}px;height:{{qr.height}}px" />
+  <view wx:if="{{txt}}" class="txt {{txt.center ? 'center' : ''}}" style="{{txt.center ? '' : 'left:' + txt.left + 'px;'}}top:{{txt.top}}px;font-size:{{txt.size}}px;line-height:{{txt.size * 1.2}}px;color:{{txt.color}}">{{text}}</view>
+</view>

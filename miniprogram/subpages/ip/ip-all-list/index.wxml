@@ -1,0 +1,67 @@
+<view class="page {{batch ? 'in-batch' : ''}}">
+  <!-- 门店号才有分组筛选（原 areaCard：筛选类型 + CustomGridChecked） -->
+  <filter-grid wx:if="{{code === 'preQrCode'}}" class="fg" items="{{groupItems}}" value="{{groupId}}" collapse="{{2}}" bind:change="onGroup" />
+
+  <view class="box">
+    <search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch">
+      <view class="fi" hover-class="hv-op" bindtap="onSort"><view class="fi-l"></view><view class="fi-l s"></view><view class="fi-l"></view></view>
+    </search-bar>
+    <!-- 筛选行：左侧总数，右侧门店下拉（原版单独居中一行，合并进筛选行省一行高度） -->
+    <view class="filter-row">
+      <view class="total">现有{{label}} {{total}}个</view>
+      <view wx:if="{{!fixedShop}}" class="shop {{shop ? 'on' : ''}}" hover-class="hv-op" bindtap="onShop"><text class="ellipsis">{{shop ? shop.name : '不限门店'}}</text><view class="down"></view></view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{cards}}" wx:key="id" class="row">
+      <view wx:if="{{batch}}" class="ck {{checked[item.id] ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onCheck"></view>
+      <view class="pcard">
+        <view class="info">
+          <image class="qr" src="{{item.qr}}" mode="aspectFill" lazy-load data-i="{{index}}" catchtap="onPreview" />
+          <view class="main" hover-class="hv-op" data-i="{{index}}" bindtap="onCard">
+            <view class="head"><text class="name ellipsis">{{item.name}}（{{item.code}}）</text><text class="st {{item.ok ? 'ok' : ''}}">{{item.ok ? '正常' : '关闭'}}</text></view>
+            <view class="ln ellipsis">门店：{{item.shop}}</view>
+            <view class="ln">客服：<ww-open-data wx:if="{{qy && item.staff}}" class="ln-v" type="userName" openid="{{item.staff}}" corpid="{{corpid}}" /><text wx:else class="ln-v">{{item.staff || '-'}}</text></view>
+          </view>
+        </view>
+        <view wx:if="{{item.tags.length}}" class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="id" class="tag">{{t.name}}</text></view>
+        <view class="code">
+          <text>code：{{item.code || '-'}}</text>
+          <text wx:if="{{item.code}}" class="copy" hover-class="hv-op" data-i="{{index}}" bindtap="onCopy">复制</text>
+          <view class="flex-1"></view>
+          <text class="date">{{item.date}}</text>
+        </view>
+        <view wx:if="{{!batch}}" class="ft">
+          <view class="dots" hover-class="hv-bg" data-i="{{index}}" bindtap="onMore">...</view>
+          <view class="flex-1"></view>
+          <view class="btn" hover-class="hv-bg" data-i="{{index}}" bindtap="onFriend">{{item.friendOff ? '开启加好友' : '关闭加好友'}}</view>
+          <view wx:if="{{code === 'preQrCode'}}" class="btn" hover-class="hv-bg" data-i="{{index}}" bindtap="onEdit">编辑</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading && !cards.length}}"><view wx:for="{{3}}" wx:key="*this" class="sk"></view></view>
+    <empty wx:elif="{{error && !cards.length}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="reload" />
+    <empty wx:elif="{{empty && hasFilter}}" text="没有符合条件的{{label}}" action="清除筛选" bind:action="onClear" />
+    <empty wx:elif="{{empty}}" text="暂无{{label}}" />
+    <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  </view>
+</view>
+
+<!-- 底栏：常态「⊕ 新增门店号 / 批量操作」（原 Table FooterOptions）；批量态为操作条 -->
+<block wx:if="{{code === 'preQrCode'}}">
+  <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增门店号" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
+  <view wx:else class="foot">
+    <view wx:if="{{checkedN}}" class="sel">
+      <text class="a" bindtap="onAll">{{allChecked ? '取消全选' : '全选'}}</text>已选择<text class="n">{{checkedN}}</text>条数据<text class="c" bindtap="onUncheck">取消选择</text>
+    </view>
+    <view class="acts">
+      <view class="act" hover-class="hv-bg" bindtap="onBatchTags">编辑标签</view>
+      <view class="act" hover-class="hv-bg" bindtap="onBatchTemplate">批量模板</view>
+      <view class="act danger" hover-class="hv-bg" bindtap="onBatchRemove">回收</view>
+      <view class="act" hover-class="hv-bg" bindtap="onBatchExit">取消编辑</view>
+    </view>
+  </view>
+</block>

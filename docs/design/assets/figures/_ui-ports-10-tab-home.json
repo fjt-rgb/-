@@ -1,0 +1,14 @@
+[
+ {"src":"docs/design/_mockups/10-tab-home/index.html","slug":"ui-tab-home-01","hash":"#s=home","selector":".board:not([hidden])","width":1440,
+  "title":"首页 · 管理员自上而下三屏","sub":"自绘青色顶栏 + 头像行 + 企业卡 + 互联活动卡 + 品牌数据卡 + 员工数据卡",
+  "caption":"左：首屏，互联活动卡统计条 4 格（门店数 0、采购业绩 ￥0 写死）与第一张图（恒为 0）；中：下滑到第二张图、服务指引前 5 条与「查看全部」、常用工具「商品采购」；右：品牌数据卡，指标全带「(开发中)」、图表恒为 0。示意数据，不是运行截图。"},
+ {"src":"docs/design/_mockups/10-tab-home/index.html","slug":"ui-tab-home-02","hash":"#s=home-first","selector":".board:not([hidden])","width":1440,
+  "title":"首页 · 首次进入、加载与下拉刷新","sub":"showModal「前去创建计划任务」；showLoading「加载中」",
+  "caption":"左：企业首次使用本应用时的原生确认框（无标题，跳过 / 确定）；中：企业信息未返回时顶栏与企业卡显示兜底文案；右：下拉刷新整页下移露出三点，并再次弹出「加载中」。示意数据，不是运行截图。"},
+ {"src":"docs/design/_mockups/10-tab-home/index.html","slug":"ui-tab-home-03","hash":"#s=me","selector":".board:not([hidden])","width":1440,
+  "title":"我 · 服务指引详情","sub":"「我」两行入口；服务指引直接渲染 HTML",
+  "caption":"左：头像行进入的「我」，一张卡两行无箭头；中：服务指引详情，标题取内容标题，图片被固定为整宽 × 450 高；右：加载中，内容为空时页面保持空白。示意数据，不是运行截图。"},
+ {"src":"docs/design/_mockups/10-tab-home/index.html","slug":"ui-tab-home-04","hash":"#s=home-staff","selector":".board:not([hidden])","width":1440,
+  "title":"首页 · 非管理员视角与数据指标选择","sub":"区域经理 / 店长 / 店员只有企业卡与员工数据；指标是原生 picker",
+  "caption":"左：非管理员首页，底栏四项、企业卡无「查看信息」；中：员工数据第二张图，可单独切近 30 天；右：管理员点「数据指标」弹出原生 picker，选中只改文字不改图。示意数据，不是运行截图。"}
+]

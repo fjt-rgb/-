@@ -1,0 +1,19 @@
+.pad { padding: 0 24rpx 24rpx; }
+.fi { display: flex; align-items: center; min-height: 104rpx; margin: 0 24rpx 24rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; }
+.fi-l { flex: none; color: #333; }
+.fi-req { color: #ff3c32; margin-left: 6rpx; }
+.fi-c { flex: 1; min-width: 0; margin-left: 24rpx; }
+.ipt { text-align: right; font-size: 30rpx; color: #333; }
+.ph { color: #c0c7d1; }
+.top { padding-top: 24rpx; }
+/* 复刻原版：一人一行（头像 60rpx + 名字 + 右侧 ×） */
+.staffs { display: block; }
+.staff { display: flex; align-items: center; min-height: 96rpx; margin-bottom: 8rpx; }
+.av { width: 60rpx; height: 60rpx; border-radius: 6rpx; margin-right: 16rpx; background: #f1f1f1; flex: none; }
+.nm { flex: 1; min-width: 0; font-size: 28rpx; color: #333; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.x { display: flex; align-items: center; justify-content: center; width: 88rpx; height: 88rpx; margin-right: -24rpx; color: #333; font-size: 40rpx; }
+.x-hover { color: #ff3c32; }
+/* 原版虚线青框按钮 */
+.add { height: 88rpx; line-height: 88rpx; text-align: center; border: 2rpx dashed #13c2c2; color: #13c2c2; border-radius: 8rpx; font-size: 30rpx; }
+.add-hover { background: #e7f9f9; }
+.sk { height: 400rpx; margin: 24rpx; background: #fff; border-radius: 12rpx; }

@@ -1,0 +1,26 @@
+<view wx:if="{{state === 'loading'}}" class="sk-wrap"><view class="sk"></view></view>
+<empty wx:elif="{{state === 'missing'}}" text="记录不存在或已被删除" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="{{err}}" action="重新加载" bind:action="load" />
+<view wx:else class="card">
+  <view class="hd">
+    <view class="who">
+      <ww-open-data wx:if="{{qy && r.who}}" type="userName" openid="{{r.who}}" corpid="{{corpid}}" />
+      <text wx:else>{{r.who}}</text>填写的巡检任务
+    </view>
+    <view class="tm">{{r.time}}</view>
+  </view>
+  <view class="top">
+    <view class="dev" hover-class="hv-op" bindtap="onDevice">{{r.device}}<view class="chev"></view></view>
+    <view class="big {{r.bad ? 'bad' : ''}}">{{r.text}}</view>
+  </view>
+  <view class="sec">巡检项目</view>
+  <view wx:for="{{r.items}}" wx:key="name" class="it">
+    <text class="flex-1">{{index + 1}}. {{item.name}}</text>
+    <text class="mk {{item.status ? 'ok' : 'no'}}">{{item.status ? '✓' : '✕'}}</text>
+  </view>
+  <view wx:if="{{!r.items.length}}" class="none">无巡检项目</view>
+  <block wx:if="{{r.remark}}">
+    <view class="sec">备注</view>
+    <view class="remark">{{r.remark}}</view>
+  </block>
+</view>

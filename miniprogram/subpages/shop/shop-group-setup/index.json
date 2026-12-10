@@ -1,0 +1,1 @@
+{ "navigationStyle": "custom", "usingComponents": { "nav-header": "/components/nav-header/index", "bottom-bar": "/components/bottom-bar/index", "empty": "/components/empty/index" } }

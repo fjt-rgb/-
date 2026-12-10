@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "配置标签规则",
+  "usingComponents": {
+    "form-item": "/components/form-item/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

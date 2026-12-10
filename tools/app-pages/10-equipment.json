@@ -1,0 +1,22 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/equipment",
+      "name": "equipment",
+      "pages": [
+        "index",
+        "equipment-list/index",
+        "equipment-info/index",
+        "equipment-edit/index",
+        "equipment-inspection/index",
+        "equipment-inspection-record/index",
+        "equipment-inspection-info/index",
+        "inspection-template-list/index",
+        "inspection-template-edit/index",
+        "catalog-list/index",
+        "member-picker/index",
+        "pick-list/index"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.tabs { background: #fff; width: 100%; }
+.sticky { position: sticky; z-index: 10; }
+.row { display: flex; }
+.row.nowrap { display: inline-flex; white-space: nowrap; }
+.tab { flex: 1; text-align: center; padding: 24rpx 24rpx; font-size: 28rpx; color: #333; position: relative; flex-shrink: 0; }
+.tab.on { color: #13c2c2; }
+.tab.on::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 60%; transform: translateX(-50%); height: 4rpx; background: #13c2c2; }

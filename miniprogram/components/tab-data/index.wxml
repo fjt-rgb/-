@@ -1,0 +1,74 @@
+<!-- 看板头（原 pageHead：#f7f7f7 灰底，看板名 ⇄ 贴在胶囊一行左侧，第二标题在 30% 处） -->
+<nav-header bg="#f7f7f7" color="#333">
+  <view slot="left" class="hd">
+    <block wx:if="{{ready}}">
+      <view class="hd-t" hover-class="{{boards.length > 1 ? 'hd-hover' : 'none'}}" bindtap="onBoards">
+        <text>{{NAMES[board]}}</text>
+        <image wx:if="{{boards.length > 1}}" class="ex" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/exchange.png" />
+      </view>
+      <view wx:if="{{board === 'area' && area}}" class="hd-t hd-2" hover-class="{{areas.length > 1 ? 'hd-hover' : 'none'}}" bindtap="onSecond">
+        <text class="ellipsis">{{area.name}}</text>
+        <image wx:if="{{areas.length > 1}}" class="ex" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/exchange.png" />
+      </view>
+      <view wx:elif="{{board === 'shop' && shops.length}}" class="hd-t hd-2" hover-class="{{shops.length > 1 ? 'hd-hover' : 'none'}}" bindtap="onSecond">
+        <text class="ellipsis">{{shops[shopIndex].name}}</text>
+        <image wx:if="{{shops.length > 1}}" class="ex" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/exchange.png" />
+      </view>
+    </block>
+    <view wx:else class="sk-t"></view>
+  </view>
+</nav-header>
+<!-- 重构调整：头部下补企业名与统计截止日 -->
+<view class="meta">
+  <block wx:if="{{ready}}">
+    <text class="meta-corp ellipsis">{{sellerName}}</text>
+    <text class="meta-asof">数据截至 昨日</text>
+  </block>
+  <view wx:else class="sk-m"></view>
+</view>
+
+<view wx:if="{{!ready}}" class="sk-body">
+  <view class="sk-tags"></view>
+  <view class="sk-card"></view><view class="sk-card"></view>
+</view>
+<block wx:else>
+  <view hidden="{{board !== 'platform'}}"><data-platform wx:if="{{seen.platform}}" id="b-platform" seller-id="{{sellerId}}" /></view>
+  <view hidden="{{board !== 'corp'}}"><data-corp wx:if="{{seen.corp}}" id="b-corp" seller-id="{{sellerId}}" /></view>
+  <view hidden="{{board !== 'area'}}">
+    <block wx:if="{{seen.area}}">
+      <data-area wx:if="{{area}}" id="b-area" seller-id="{{sellerId}}" area="{{area}}" />
+      <empty wx:elif="{{areasLoaded}}" text="您还没有负责的战区" action="看个人数据" bind:action="gotoOwner" />
+      <view wx:else class="sk-body"><view class="sk-tags"></view><view class="sk-card"></view></view>
+    </block>
+  </view>
+  <view hidden="{{board !== 'owner'}}"><data-owner wx:if="{{seen.owner}}" id="b-owner" /></view>
+  <view hidden="{{board !== 'shop'}}">
+    <block wx:if="{{seen.shop}}">
+      <data-shop wx:if="{{shops.length}}" id="b-shop" seller-id="{{sellerId}}" shop-id="{{shops[shopIndex].id}}" />
+      <empty wx:elif="{{shopsLoaded}}" text="您还没有绑定门店哦" />
+      <view wx:else class="sk-body"><view class="sk-card"></view><view class="sk-card"></view></view>
+    </block>
+  </view>
+</block>
+
+<!-- 切换看板（原 AtFloatLayout + AtListItem 右箭头） -->
+<popup show="{{showBoards}}" title="切换看板" bind:close="onBoardsClose">
+  <view wx:for="{{boards}}" wx:key="*this" class="opt {{item === board ? 'on' : ''}}" hover-class="opt-hover" data-b="{{item}}" bindtap="onBoard">
+    <text class="opt-t ellipsis">{{NAMES[item]}}</text>
+    <view wx:if="{{item === board}}" class="tick"></view><view wx:else class="chev"></view>
+  </view>
+</popup>
+<popup show="{{showSecond}}" title="{{board === 'area' ? '切换战区' : '切换门店'}}" bind:close="onSecondClose">
+  <block wx:if="{{board === 'area'}}">
+    <view wx:for="{{areas}}" wx:key="id" class="opt {{index === areaIndex ? 'on' : ''}}" hover-class="opt-hover" data-i="{{index}}" bindtap="onPickSecond">
+      <text class="opt-t ellipsis">{{item.name}}</text>
+      <view wx:if="{{index === areaIndex}}" class="tick"></view><view wx:else class="chev"></view>
+    </view>
+  </block>
+  <block wx:else>
+    <view wx:for="{{shops}}" wx:key="id" class="opt {{index === shopIndex ? 'on' : ''}}" hover-class="opt-hover" data-i="{{index}}" bindtap="onPickSecond">
+      <text class="opt-t ellipsis">{{item.name}}</text>
+      <view wx:if="{{index === shopIndex}}" class="tick"></view><view wx:else class="chev"></view>
+    </view>
+  </block>
+</popup>

@@ -1,0 +1,10 @@
+.act { flex-shrink: 0; margin-left: 16rpx; padding: 0 20rpx; line-height: 48rpx; border-radius: 24rpx; font-size: 24rpx; color: #fff; background: var(--color-primary); }
+.act.added { color: var(--color-text-3); background: var(--color-bg-block); }
+/* 原 AtSearchBar：白底条，灰色圆角框，未聚焦时图标 + 「搜索」居中 */
+.sb { padding: 16rpx 24rpx; background: #fff; }
+.sb-box { position: relative; display: flex; align-items: center; height: 64rpx; padding: 0 20rpx; background: #f2f2f2; border-radius: 32rpx; }
+.sb-in { flex: 1; height: 64rpx; font-size: 28rpx; }
+.sb-ph { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #bbb; pointer-events: none; }
+.sb-ic { position: relative; flex: none; width: 22rpx; height: 22rpx; margin-right: 12rpx; border: 3rpx solid #999; border-radius: 50%; }
+.sb-ic::after { content: ''; position: absolute; width: 3rpx; height: 10rpx; background: #999; right: -5rpx; bottom: -8rpx; transform: rotate(-45deg); }
+.sb-clear { flex: none; width: 36rpx; height: 36rpx; line-height: 34rpx; text-align: center; border-radius: 50%; background: #c8c8c8; color: #fff; font-size: 28rpx; }

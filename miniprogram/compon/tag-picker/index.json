@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "选择标签",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f6f7",
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

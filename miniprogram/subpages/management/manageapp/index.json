@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "飞冰应用管理", "navigationBarBackgroundColor": "#13c2c2", "navigationBarTextStyle": "black", "usingComponents": { "menu-group": "/components/menu-group/index" } }

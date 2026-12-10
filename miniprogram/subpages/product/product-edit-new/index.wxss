@@ -1,0 +1,12 @@
+@import "../common.wxss";
+/* 原 product-edit-new/index.module.scss：cardItem 24rpx 外边距、12rpx 圆角，cardTitle 粗体 + 下分割线 */
+.body { padding-bottom: 8rpx; }
+.sec { margin: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; box-shadow: 0 0 1px 1px #ededed; }
+.sec-title { padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid #f0f0f0; }
+.req { margin-left: 4rpx; color: #ff3c32; }
+.lab-dis { color: #c0c7d1; }
+.ipt { width: 100%; text-align: right; font-size: 28rpx; color: #333; }
+.ph { color: #c0c7d1; }
+.ta-box { box-sizing: border-box; width: 100%; position: relative; padding: 20rpx 20rpx 52rpx; background: #f7f8fa; border-radius: 8rpx; }
+.ta { width: 100%; height: 160rpx; font-size: 28rpx; color: #333; }
+.ta-count { position: absolute; right: 20rpx; bottom: 14rpx; font-size: 24rpx; color: #c0c7d1; }

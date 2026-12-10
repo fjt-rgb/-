@@ -1,0 +1,9 @@
+.row { display: flex; align-items: center; min-height: 100rpx; padding: 20rpx 24rpx; background: #fff; border-bottom: 1rpx solid #ededed; }
+.row.err { background: #fff2f0; }
+.row.err .label { color: var(--color-danger, #ff4d4f); }
+.label { width: 200rpx; flex: none; font-size: 28rpx; color: #333; }
+.req { color: #ff3c32; margin-left: 4rpx; }
+.ipt { flex: 1; min-width: 0; font-size: 28rpx; text-align: right; }
+.ph { color: #bbb; }
+.map { width: 44rpx; height: 44rpx; margin-left: 16rpx; flex: none; padding: 8rpx; }
+.tip { padding: 8rpx 24rpx 16rpx; font-size: 24rpx; color: #999; background: #fff; border-bottom: 1rpx solid #ededed; }

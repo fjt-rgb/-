@@ -1,0 +1,11 @@
+.page { padding: 24rpx; }
+.box { padding: 24rpx; border-radius: 12rpx; background: #fff; }
+.h { font-size: 30rpx; color: #0476be; }
+.hd { font-size: 24rpx; color: var(--color-text-3); margin-top: 6rpx; }
+.m { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; padding-top: 24rpx; border-top: 1rpx solid #f5f6f7; }
+.hover { background: #f7f7f7; }
+.n { font-size: 30rpx; }
+.d { font-size: 24rpx; color: var(--color-text-3); margin-top: 6rpx; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #999; border-right: 3rpx solid #999; transform: rotate(45deg); margin-right: 6rpx; flex: none; }
+.tip { padding: 24rpx 8rpx; font-size: 24rpx; color: var(--color-text-3); }

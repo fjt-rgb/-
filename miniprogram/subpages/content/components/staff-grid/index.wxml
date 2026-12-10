@@ -1,0 +1,15 @@
+<view class="box">
+  <view class="grid">
+    <view wx:for="{{shown}}" wx:key="id" class="staff">
+      <image class="av" src="{{item.avatar || avatar}}" mode="aspectFill" />
+      <view class="nm ellipsis"><ww-open-data type="userName" openid="{{item.name || item.id}}" corpid="{{sellerId}}" /></view>
+      <text class="st {{item.admin ? 'admin' : ''}}">{{item.admin ? '管理员' : '店员'}}</text>
+    </view>
+    <view class="staff" bindtap="onAdd"><view class="op">+</view></view>
+    <view wx:if="{{employees.length}}" class="staff" bindtap="onRemove"><view class="op">−</view></view>
+  </view>
+  <view class="count" bindtap="onList">
+    <text>门店成员</text>
+    <view class="r">{{employees.length}}人<view class="chev"></view></view>
+  </view>
+</view>

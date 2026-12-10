@@ -1,0 +1,17 @@
+<!-- 复刻原 pages/me：灰色头（头像 + 昵称）+ 底部「我的订单 | 我的兑换券」横排 -->
+<view class="head">
+  <view class="avatar">
+    <image wx:if="{{avatar}}" class="avatar-img" src="{{avatar}}" mode="aspectFill" />
+    <view wx:else class="avatar-def"><view class="avatar-def-head" /><view class="avatar-def-body" /></view>
+  </view>
+  <view class="nick ellipsis">{{nick}}</view>
+  <view class="ops">
+    <view class="op" hover-class="hv-op" bindtap="toOrders">
+      <image class="op-icon" src="https://feibingassets.cdn.bcebos.com/icon/%E5%BE%85%E6%94%B6%E8%B4%A7.svg" />我的订单
+    </view>
+    <view class="op-sep" />
+    <view class="op" hover-class="hv-op" bindtap="toCoupons">
+      <image class="op-icon" src="https://feibingassets.cdn.bcebos.com/icon/%E6%94%B6%E8%97%8F.svg" />我的兑换券
+    </view>
+  </view>
+</view>

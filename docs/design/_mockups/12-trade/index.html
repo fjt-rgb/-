@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* —— taro-base InfoPage（自定义头 10vh + 彩色信息头 + AtTabBar 底栏）：1 CSS px = 2 rpx —— */
+.phone .head-brand{background:var(--ipc,#ff7007)}
+.ih{background:var(--ipc,#ff7007);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ih .ii{width:30px;height:30px;border-radius:4px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.ih .ii svg{width:22px;height:22px}
+.ih .in{margin-left:12px;flex:1;min-width:0}
+.ih .nm{font-size:15px;font-weight:700;display:flex;align-items:center;gap:2px;word-break:break-all}
+.ih .ex{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ih .iq{width:22.5px;height:22.5px;flex:none;display:grid;place-items:center}
+.ih .iq svg{width:22px;height:22px}
+.ipc{padding:0 12px 12px;margin-top:-25px;position:relative}
+.mf{padding:14px;display:flex;align-items:center;background:#fff;border-radius:4px}
+.mf .fi{width:21px;height:21px;margin-right:6px;color:var(--c-primary);display:grid;place-items:center}
+.mf .fi svg{width:21px;height:21px}
+.mf .fn{font-weight:700;font-size:15px;flex:1}
+.atb{height:81px;flex:none;background:#fff;display:flex;padding-top:6px;border-top:.5px solid #eee}
+.atb a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
+.atb a svg{width:25px;height:25px;color:#999}
+.atb a.on{color:#13c2c2}.atb a.on svg{color:#13c2c2}
+/* 卡片（.cardItem）：白底 8rpx 圆角 + 1px 阴影；标题行 24rpx 内边距、加粗 */
+.ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:12px;font-weight:700;font-size:14px}
+.ct .mo{font-size:13px;color:#999;font-weight:400;display:flex;align-items:center}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 0 4px}
+.chev.dn{transform:rotate(135deg);margin-top:-4px}
+/* 管理页签 .managerList */
+.ml{padding:12px 12px 77px}
+.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.mi .mic{margin-right:12px;padding-top:3px;width:18px;height:20px;color:#13c2c2;flex:none}
+.mi .mic svg{width:18px;height:18px}
+.mi .mt2{flex:1;margin-right:12px}
+.mi .mn{font-size:15px}
+.mi .md{font-size:12px;color:#999;margin-top:3px;line-height:1.45}
+.mi .chev{color:#999;margin-top:8px;flex:none}
+/* EchartsOptions */
+.eo{display:flex;align-items:center}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
+.eo .tl2{flex:1;display:flex;white-space:nowrap;overflow:hidden}
+.eo .tg{font-size:12px;height:24px;line-height:22px;margin:8px 6px 8px 0;padding:0 12px;border-radius:12px;border:1px solid #f7f7f7;background:#f7f7f7;color:#666}
+.eo .tg.on{border-color:#4ed1d1;color:#4ed1d1;background:#fff}
+.eo .op{color:#666;font-size:12px;padding:14px 0;display:flex;align-items:center}
+/* Trends（最新动态） */
+.trd{padding:12px;background:#fff}
+.trd .yr{font-size:16px}
+.trd .mo2{color:#13c2c2;padding:12px 0;font-size:14px}
+.trd .dy{display:flex;margin-bottom:12px}
+.trd .tt{width:15%;padding-top:12px}
+.trd .dn2{font-size:20px}
+.trd .wk{font-size:12px;color:#333}
+.trd .il{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
+.trd .it{padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.trd .it:last-child{border-bottom:none}
+.trd .t1{font-size:14px;color:#999;display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.trd .t1 .ok{width:14px;height:14px;border-radius:50%;background:#52c41a;flex:none;display:grid;place-items:center}
+.trd .t1 .ok:after{content:"";width:6px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.trd .t2{font-size:16px;font-weight:700;display:flex;gap:8px}
+.trd .t3{margin-top:3px;color:#333;font-size:14px}
+.trd .emp{text-align:center;color:#999;font-size:14px}
+/* AtFloatLayout 二维码浮层（InfoPage 自带） */
+.qfl{position:absolute;inset:0;background:#fff;border-radius:12px;z-index:6;overflow:hidden}
+.qfl .qh{height:81px;padding-bottom:12px;display:flex;align-items:flex-end;position:relative}
+.qfl .qh .x{position:absolute;left:12px;bottom:10px;font-size:25px;font-weight:700;line-height:1}
+.qfl .qh .tt3{flex:1;text-align:center;font-size:16px}
+.qfl .qb{padding:36px 27px}
+.qfl .qc{border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 3px rgba(0,0,0,.04)}
+.qfl .qch{padding:27px 19px;background:#13c3c3;color:#fff}
+.qfl .qct{font-weight:700;font-size:14px}
+.qfl .qcn{font-size:23px;font-weight:700;margin-top:18px;word-break:break-all}
+.qfl .qcc{padding:43px 0 22px;text-align:center}
+.qfl .qr2{margin:auto;width:60%;padding:6px;border:.5px solid #f5f6f7;border-radius:2px}
+.qfl .qr2 i{display:block;aspect-ratio:1;background:conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0) 0 0/18px 18px}
+.qfl .qn{margin-top:18px;color:#999;font-size:14px}
+.qfl .sv{width:90%;margin:38px auto 0;text-align:center;font-size:16px;color:#fff;background:#13c2c2;border-radius:6px;padding:12px 0}
+/* 系统 toast（showToast icon:none） */
+.wtoast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(17,17,17,.75);color:#fff;border-radius:6px;padding:10px 16px;font-size:14px;z-index:7;white-space:nowrap}
+.wload{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);color:#fff;border-radius:8px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px}
+.wload .sp3{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff}
+.wsucc{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);color:#fff;border-radius:8px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.wsucc .ck2{width:34px;height:18px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg);margin-top:-8px}
+/* 系统 showModal */
+.wm{position:absolute;left:38px;right:38px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wm .wt{font-size:17px;font-weight:600;padding:28px 20px 8px}
+.wm .wc{font-size:15px;color:#666;padding:0 22px 26px;line-height:1.5}
+.wm .wb{display:flex;border-top:.5px solid #e3e3e3}
+.wm .wb span{flex:1;height:52px;line-height:52px;font-size:17px;font-weight:600;color:#000}
+.wm .wb span+span{border-left:.5px solid #e3e3e3;color:#576b95}
+/* 系统 Picker（底部滚轮） */
+.wpk{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:12px 12px 0 0;padding-bottom:34px}
+.wpk .pkh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.wpk .pkh span{font-size:17px;color:#000}
+.wpk .pkh b{font-size:15px;font-weight:600;color:#fff;background:#07c160;border-radius:4px;padding:6px 18px}
+.wpk .pkw{position:relative;height:238px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.wpk .pkw span{height:34px;line-height:34px;font-size:17px;color:#000;opacity:.35}
+.wpk .pkw span.on{opacity:1}
+.wpk .pkw:before{content:"";position:absolute;left:0;right:0;top:102px;height:34px;border-top:.5px solid #e3e3e3;border-bottom:.5px solid #e3e3e3}
+/* AtActionSheet */
+.aas{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:34px;border-radius:4px 4px 0 0;overflow:hidden}
+.aas span{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:14px;border-top:.5px solid #eee}
+.aas span:first-child{border-top:none}
+.aas span.cc{border-top:6px solid #f7f7f7}
+/* taro-base Empty */
+.tbe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tbe .ei2{width:30%;aspect-ratio:1.25;border-radius:10px;background:linear-gradient(180deg,#eef6f6,#fff);border:1px dashed #cfe5e5;display:grid;place-items:center;color:#c8dede}
+.tbe .ei2 svg{width:38px;height:38px}
+.tbe .ex2{font-size:12px;color:#999}
+/* taro-base Filter */
+.tfl{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.tfl .fs{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;color:#9b9b9b;height:34px;padding:0 12px}
+.tfl .fs .mg{width:12px;height:12px;border:1.6px solid #9b9b9b;border-radius:50%;flex:none}
+.tfl .fs span{font-size:13px;padding:0 12px;color:#9b9b9b}
+.tfl .fo{color:#b4b4b4;margin-left:12px;display:flex;gap:12px}
+.tfl .fo svg{width:18px;height:18px}
+
+/* —— 交易节点私有 —— */
+.pg{padding:0 0 12px}
+.cs{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cs .sc{display:flex;font-size:27px;font-weight:700;align-items:baseline;line-height:1.2}
+.cs .sc span{font-size:12px;font-weight:400;margin-left:6px}
+.cs .st{margin-top:3px;display:flex;align-items:baseline;font-size:12px;gap:2px}
+.cc{padding:12px}
+.sl{background:#f7f7f7;padding:12px 0;margin-bottom:12px;text-align:center;border-radius:4px;display:flex;align-items:center}
+.sl .si{flex:1;padding:0 12px;border-right:.5px solid #e0e0e0}
+.sl .si:last-child{border-right:none}
+.sl .sd{font-size:16px;color:#333;font-weight:500}
+.sl .sn{font-size:14px;color:#999}
+.ech{height:150px}
+.ech svg{width:100%;height:100%}
+.ol{display:flex;flex-wrap:wrap;position:relative;border-top:.5px solid #f2f2f2}
+.ol:after{content:"";position:absolute;width:.5px;height:100%;background:#f2f2f2;top:0;left:50%}
+.ol .oi{display:flex;align-items:center;width:50%;padding:15px 12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.ol .oi svg{width:15px;height:15px;margin:0 12px 0 6px;color:#333}
+/* 订单列表 new-list */
+.cp{padding:6px;background:#f6f6f6;min-height:100%}
+.tb{background:#fff;padding:6px}
+.pkr{position:relative;display:flex;padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.pkr:after{content:"";position:absolute;width:.5px;height:30%;background:#e3e3e3;top:35%;left:50%}
+.pkr .pk{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#999;gap:6px}
+.nv{margin-bottom:12px;display:flex;align-items:center}
+.nv .ck3{margin-right:12px;width:22px;height:20px;border-radius:50%;background:#fff;flex:none}
+.nv .ck3.on{background:#13c2c2;display:grid;place-items:center}
+.nv .ck3.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.si2{width:96%;margin:7.5px auto 0;border-radius:10px;overflow:hidden;padding:7px 12px 12px;background:#fff}
+.nv .si2{width:100%;margin:7.5px 0 0}
+.si2 .rw{display:flex;margin-top:15px;align-items:flex-start}
+.si2 .hl2{display:flex;flex:1;min-width:0}
+.si2 .av{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffd27a,#ff9a3c)}
+.si2 .ht2{flex:1;margin-left:7px;font-weight:700}
+.si2 .ht2 .x1{font-size:13px;color:#202020}
+.si2 .ht2 .x2{font-size:11px;color:#9b9b9b}
+.si2 .sts{width:16.6%;text-align:right;font-weight:700;font-size:13px;color:#0fb9a8;white-space:nowrap}
+.si2 .gp{width:56px;height:56px;border-radius:8px;flex:none;background:linear-gradient(135deg,#ffe0b8,#f6a04d)}
+.si2 .gn{margin-left:11px;font-size:13px;font-weight:700;color:#202020;flex:1}
+.si2 .gr{text-align:right;width:16.6%}
+.si2 .gr .pr{font-size:13px;color:#202020}
+.si2 .gr .nm2{font-size:11px;color:#9b9b9b}
+.si2 .tg2{font-size:11px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.si2 .fl{flex:1;font-size:11px;color:#9b9b9b}
+.si2 .fr{flex:1;text-align:right;font-size:13px;color:#202020}
+.tft{flex:none;background:#fff}
+.tft .cd{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999;display:flex;justify-content:center;gap:0}
+.tft .cd .p{color:#13c2c2;margin-right:12px}.tft .cd .n{color:#000;padding:0 6px}.tft .cd .c{color:#13c2c2;margin-left:12px}
+.tft .bar{display:flex;padding:8px 0 30px}
+.tft .bar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#999}
+.tft .bar a svg{width:22px;height:22px}
+/* 订单详情 */
+.tsh{background:#fff;margin-top:10px;font-size:12px;border-radius:4px}
+.tsh .inf{padding:10px 0 0 10px;font-weight:700;font-size:14px}
+.ttb{margin:10px 10px 0;border:.5px solid #e8e8e8;font-size:13px}
+.ttb .tr{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.ttb .tr span{padding:9px 4px;border-bottom:.5px solid #e8e8e8}
+.ttb .tr:last-child span{border-bottom:none}
+.ttb .th span{background:#fafafa;font-weight:600;color:#333}
+.sg{display:flex;align-items:baseline;justify-content:center;padding:10px;color:#333;font-size:12px}
+.sg .tot{color:#13c2c2}
+.tt2{display:flex}
+.tt2 .col{padding:5px 45px 10px 10px;line-height:30px}
+.tt2 .col span{display:block;font-size:13px;color:#333;white-space:nowrap}
+.tgl{display:flex;flex-wrap:wrap;padding:0 12px;margin-bottom:12px}
+.tgl .tg3{font-size:11px;margin-top:6px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.tgl .nt{font-size:13px;color:#999}
+/* 订单中心 AtCard */
+.acd{margin-top:12px;background:#fff;border-radius:5px;border:.5px solid #e5e5e5;overflow:hidden}
+.acd .ah{display:flex;align-items:center;padding:9px 12px;border-bottom:.5px solid #e5e5e5;margin:0}
+.acd .ah .th3{width:16px;height:16px;color:#999;margin-right:8px;display:grid;place-items:center}
+.acd .ah .th3 svg{width:16px;height:16px}
+.acd .ah .at{flex:1;font-size:16px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acd .ah .ae{max-width:125px;font-size:14px;color:#13c2c2;white-space:nowrap}
+.acd .ab{padding:0 12px}
+.ali{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #eee}
+.ali .lt{width:37.5px;height:37.5px;border-radius:4px;background:#f0f0f0;flex:none;margin-right:12px}
+.ali .lc{flex:1;min-width:0}
+.ali .lc .l1{font-size:16px;color:#333}
+.ali .lc .l2{font-size:13px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ali .le{font-size:16px;color:#999}
+.afe{display:flex;justify-content:flex-end;padding:12px;color:#13c2c2;font-size:14px}
+/* 退款申请（transaction-refund） */
+.rcard{background:#fff;border-radius:6px;overflow:hidden}
+.rch{padding:12px 12px 0;font-size:17px}
+.rlist{padding:0 0 0 12px}
+.ritem{padding:12px 12px 12px 0;border-bottom:.5px solid #e3e3e3;position:relative}
+.ritem .rt{display:flex;align-items:center;justify-content:space-between}
+.ritem .rn{font-size:16px}
+.ritem .rr{font-size:12px;text-align:right}
+.ritem .rnote{margin-top:2px;display:flex;align-items:center;color:#333;font-size:13px}
+.ritem .rtime{font-size:12px;color:#999}
+.ritem .chev{position:absolute;right:10px;top:46%;color:#999}
+.cs3{display:flex;justify-content:space-between}
+.cs3 .cs{flex:1}
+
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 交易首页 pages/subpackage/transaction/index：InfoPage，backColor 未设 → 默认橙 #ff7007 -->
+<div class="board" data-s="home">
+  <div class="screen" data-cap="交易首页 · 交易页签|InfoPage 橙色头；「企业今日订单额」显示的是已发布门店数 + 「元」，下方是订单总数量">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007">
+      <div class="body">
+<div class="ih"><span class="ii"><i data-i="trade"></i></span><div class="in"><div class="nm"><span>交易</span></div><div class="ex">交易是双方或多方之间进行的价值交换行为，通常涉及商品、服务、货币或资产的转移。</div></div></div>
+<div class="ipc"><div class="pg">
+  <div class="ci" data-go="list"><div class="ct"><span>企业今日订单额</span><span class="mo"><i class="chev"></i></span></div>
+    <div class="cs"><div class="sc"><b>12</b><span>元</span></div><div class="st"><span>订单总数量</span><span>1286</span><span>单</span></div></div></div>
+  <div class="ci"><div class="ct"><span>交易数据</span></div>
+    <div class="cc">
+      <div class="sl"><div class="si"><div class="sd">12</div><div class="sn">交易总数</div></div><div class="si"><div class="sd">-</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">0</div><div class="sn">活跃交易数</div></div></div>
+      <div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+      <div class="eo"><span class="on2">数据指标</span><span class="op"><span>新增交易</span><i class="chev dn"></i></span></div>
+      <div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div>
+    </div>
+    <div class="ci" style="margin-top:0"><div class="ct"><span>常用工具</span></div>
+      <div class="ol"><div class="oi"><i data-i="chart"></i><span>订单监控</span></div><div class="oi"><i data-i="guide"></i><span>订单申述</span></div><div class="oi"><i data-i="data"></i><span>订单数据</span></div><div class="oi"><i data-i="material"></i><span>更多工具</span></div></div></div>
+  </div>
+  <div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div>
+<div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il">
+<div class="it"><div class="t1"><span class="ok"></span><span>鲜榨橙汁</span></div><div class="t2"><span>李娜</span><span>新建订单</span></div><div class="t3"><span>11:02</span></div></div>
+<div class="it"><div class="t1"><span class="ok"></span><span>果切拼盘</span></div><div class="t2"><span>陈静</span><span>订单支付</span></div><div class="t3"><span>10:47</span></div></div>
+</div></div>
+<div class="dy"><div class="tt"><div class="dn2">07</div><div class="wk">周一</div></div><div class="il">
+<div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>王磊</span><span>修改订单</span></div><div class="t3"><span>18:20</span></div></div>
+</div></div></div></div>
+</div></div></div>
+      <div class="atb"><a class="on"><i data-i="trade"></i><span>交易</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="交易页签 · 下滑|「常用工具」嵌在交易数据卡里，四项都无跳转；最新动态为订单日志">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007">
+      <div class="body"><div style="margin-top:-385px">
+<div class="ih"><span class="ii"><i data-i="trade"></i></span><div class="in"><div class="nm"><span>交易</span></div><div class="ex">交易是双方或多方之间进行的价值交换行为，通常涉及商品、服务、货币或资产的转移。</div></div></div>
+<div class="ipc"><div class="pg">
+  <div class="ci" data-go="list"><div class="ct"><span>企业今日订单额</span><span class="mo"><i class="chev"></i></span></div>
+    <div class="cs"><div class="sc"><b>12</b><span>元</span></div><div class="st"><span>订单总数量</span><span>1286</span><span>单</span></div></div></div>
+  <div class="ci"><div class="ct"><span>交易数据</span></div>
+    <div class="cc">
+      <div class="sl"><div class="si"><div class="sd">12</div><div class="sn">交易总数</div></div><div class="si"><div class="sd">-</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">0</div><div class="sn">活跃交易数</div></div></div>
+      <div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+      <div class="eo"><span class="on2">数据指标</span><span class="op"><span>新增交易</span><i class="chev dn"></i></span></div>
+      <div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div>
+    </div>
+    <div class="ci" style="margin-top:0"><div class="ct"><span>常用工具</span></div>
+      <div class="ol"><div class="oi"><i data-i="chart"></i><span>订单监控</span></div><div class="oi"><i data-i="guide"></i><span>订单申述</span></div><div class="oi"><i data-i="data"></i><span>订单数据</span></div><div class="oi"><i data-i="material"></i><span>更多工具</span></div></div></div>
+  </div>
+  <div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div>
+<div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il">
+<div class="it"><div class="t1"><span class="ok"></span><span>鲜榨橙汁</span></div><div class="t2"><span>李娜</span><span>新建订单</span></div><div class="t3"><span>11:02</span></div></div>
+<div class="it"><div class="t1"><span class="ok"></span><span>果切拼盘</span></div><div class="t2"><span>陈静</span><span>订单支付</span></div><div class="t3"><span>10:47</span></div></div>
+</div></div>
+<div class="dy"><div class="tt"><div class="dn2">07</div><div class="wk">周一</div></div><div class="il">
+<div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>王磊</span><span>修改订单</span></div><div class="t3"><span>18:20</span></div></div>
+</div></div></div></div>
+</div></div></div></div>
+      <div class="atb"><a class="on"><i data-i="trade"></i><span>交易</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="交易首页 · 管理页签|订单分组管理 · 订单标签管理（进公共标签组 TRANSACTION_TAG）">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007">
+      <div class="body"><div class="ml">
+<div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">订单分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合交易的场景对订单进行分组管理。</div></div><i class="chev"></i></div>
+<div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">订单标签管理</div><div class="md">通过定义订单标签，我们可以更加细分的管理交易。</div></div><i class="chev"></i></div></div></div>
+      <div class="atb"><a class=""><i data-i="trade"></i><span>交易</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点「订单分组管理」|showToast「功能开发中」">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007">
+      <div class="body"><div class="ml">
+<div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">订单分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合交易的场景对订单进行分组管理。</div></div><i class="chev"></i></div>
+<div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">订单标签管理</div><div class="md">通过定义订单标签，我们可以更加细分的管理交易。</div></div><i class="chev"></i></div></div><div class="wtoast">功能开发中</div></div>
+      <div class="atb"><a class=""><i data-i="trade"></i><span>交易</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 订单列表 pages/subpackage/transaction/new-list -->
+<div class="board" data-s="list">
+  <div class="screen" data-cap="订单列表|Filter 搜索 + 状态 / 标签两个选择；卡片：门店、订单号、状态、商品行（单价、写死 x1）、标签、下单时间、共计">
+    <div class="phone" data-head="white" data-title="订单列表" data-back>
+      <div class="body"><div class="cp"><div class="tb"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"><i data-i="filter"></i></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div></div><div class="nv"><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光南京西路店</div><div class="x2">订单号：6750a1c2e4b0f1a2b3c4d5e6</div></div></div><div class="sts">已支付</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffd27a,#ff9a3c)"></span><div class="gn"><span>鲜榨橙汁</span></div></div><div class="gr"><div class="pr">¥18</div><div class="nm2">x1</div></div></div><div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffc6d3,#ec6a8b)"></span><div class="gn"><span>草莓奶昔</span></div></div><div class="gr"><div class="pr">¥22</div><div class="nm2">x1</div></div></div><div class="rw"><span class=tg2>外卖</span></div><div class="rw"><span class="fl">2026/12/08 11:02</span><span class="fr">共计：<b style="font-weight:400">￥58</b></span></div></div></div><div class="nv"><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光静安寺店</div><div class="x2">订单号：6750a0d1e4b0f1a2b3c4d5a1</div></div></div><div class="sts">已支付</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#a9e8e8,#13c2c2)"></span><div class="gn"><span>果切拼盘</span></div></div><div class="gr"><div class="pr">¥36</div><div class="nm2">x1</div></div></div><div class="rw"></div><div class="rw"><span class="fl">2026/12/08 10:47</span><span class="fr">共计：<b style="font-weight:400">￥36</b></span></div></div></div><div class="nv"><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光徐家汇店</div><div class="x2">订单号：67509a02e4b0f1a2b3c4d590</div></div></div><div class="sts">超时取消</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffe592,#f2b230)"></span><div class="gn"><span>芒果千层</span></div></div><div class="gr"><div class="pr">¥32</div><div class="nm2">x1</div></div></div><div class="rw"></div><div class="rw"><span class="fl">2026/12/08 09:15</span><span class="fr">共计：<b style="font-weight:400">￥32</b></span></div></div></div></div></div>
+      <div class="tft"><div class="bar"><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="订单状态选择|系统 Picker：全部类型 · 待支付 · 已取消 · 超时取消 · 已部分支付 · 已支付 · 支付异常">
+    <div class="phone" data-head="white" data-title="订单列表" data-back>
+      <div class="body"><div class="cp"><div class="tb"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"><i data-i="filter"></i></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div></div><div class="nv"><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光南京西路店</div><div class="x2">订单号：6750a1c2e4b0f1a2b3c4d5e6</div></div></div><div class="sts">已支付</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffd27a,#ff9a3c)"></span><div class="gn"><span>鲜榨橙汁</span></div></div><div class="gr"><div class="pr">¥18</div><div class="nm2">x1</div></div></div><div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffc6d3,#ec6a8b)"></span><div class="gn"><span>草莓奶昔</span></div></div><div class="gr"><div class="pr">¥22</div><div class="nm2">x1</div></div></div><div class="rw"><span class=tg2>外卖</span></div><div class="rw"><span class="fl">2026/12/08 11:02</span><span class="fr">共计：<b style="font-weight:400">￥58</b></span></div></div></div><div class="nv"><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光静安寺店</div><div class="x2">订单号：6750a0d1e4b0f1a2b3c4d5a1</div></div></div><div class="sts">已支付</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#a9e8e8,#13c2c2)"></span><div class="gn"><span>果切拼盘</span></div></div><div class="gr"><div class="pr">¥36</div><div class="nm2">x1</div></div></div><div class="rw"></div><div class="rw"><span class="fl">2026/12/08 10:47</span><span class="fr">共计：<b style="font-weight:400">￥36</b></span></div></div></div><div class="nv"><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光徐家汇店</div><div class="x2">订单号：67509a02e4b0f1a2b3c4d590</div></div></div><div class="sts">超时取消</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffe592,#f2b230)"></span><div class="gn"><span>芒果千层</span></div></div><div class="gr"><div class="pr">¥32</div><div class="nm2">x1</div></div></div><div class="rw"></div><div class="rw"><span class="fl">2026/12/08 09:15</span><span class="fr">共计：<b style="font-weight:400">￥32</b></span></div></div></div></div><div class="mask"></div>
+        <div class="wpk"><div class="pkh"><span>取消</span><b>确定</b></div><div class="pkw"><span style="opacity:0"></span><span style="opacity:0"></span><span style="opacity:0"></span><span class="on">全部类型</span><span>待支付</span><span>已取消</span><span>超时取消</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="批量操作|点「批量操作」进勾选模式；勾选后点「编辑标签」弹确认，确定后只提示「功能开发中」（回收同样）">
+    <div class="phone" data-head="white" data-title="订单列表" data-back>
+      <div class="body"><div class="cp"><div class="tb"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"><i data-i="filter"></i></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div></div><div class="nv"><span class="ck3 on"></span><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光南京西路店</div><div class="x2">订单号：6750a1c2e4b0f1a2b3c4d5e6</div></div></div><div class="sts">已支付</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffd27a,#ff9a3c)"></span><div class="gn"><span>鲜榨橙汁</span></div></div><div class="gr"><div class="pr">¥18</div><div class="nm2">x1</div></div></div><div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffc6d3,#ec6a8b)"></span><div class="gn"><span>草莓奶昔</span></div></div><div class="gr"><div class="pr">¥22</div><div class="nm2">x1</div></div></div><div class="rw"><span class=tg2>外卖</span></div><div class="rw"><span class="fl">2026/12/08 11:02</span><span class="fr">共计：<b style="font-weight:400">￥58</b></span></div></div></div><div class="nv"><span class="ck3"></span><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光静安寺店</div><div class="x2">订单号：6750a0d1e4b0f1a2b3c4d5a1</div></div></div><div class="sts">已支付</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#a9e8e8,#13c2c2)"></span><div class="gn"><span>果切拼盘</span></div></div><div class="gr"><div class="pr">¥36</div><div class="nm2">x1</div></div></div><div class="rw"></div><div class="rw"><span class="fl">2026/12/08 10:47</span><span class="fr">共计：<b style="font-weight:400">￥36</b></span></div></div></div><div class="nv"><span class="ck3"></span><div class="si2" data-go="detail"><div class="rw"><div class="hl2"><span class="av"></span><div class="ht2"><div class="x1">鲜果时光徐家汇店</div><div class="x2">订单号：67509a02e4b0f1a2b3c4d590</div></div></div><div class="sts">超时取消</div></div>
+<div class="rw"><div class="hl2" style="flex:1"><span class="gp" style="background:linear-gradient(135deg,#ffe592,#f2b230)"></span><div class="gn"><span>芒果千层</span></div></div><div class="gr"><div class="pr">¥32</div><div class="nm2">x1</div></div></div><div class="rw"></div><div class="rw"><span class="fl">2026/12/08 09:15</span><span class="fr">共计：<b style="font-weight:400">￥32</b></span></div></div></div></div><div class="mask"></div>
+        <div class="wm"><div class="wt">编辑标签提示</div><div class="wc">确定要编辑1条订单标签吗?</div><div class="wb"><span>取消</span><span>确定</span></div></div></div>
+      <div class="tft"><div class="cd"><span class="p">全选</span><span>已选择</span><span class="n">1</span><span>条数据</span><span class="c">取消选择</span></div><div class="bar"><a><i data-i="sort"></i><span>编辑标签</span></a><a><i data-i="more"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="无订单|taro-base Empty「暂无数据」；筛选「支付异常」等无结果时同样">
+    <div class="phone" data-head="white" data-title="订单列表" data-back>
+      <div class="body"><div class="cp"><div class="tb"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"><i data-i="filter"></i></div></div><div class="pkr"><div class="pk"><span>支付异常</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div></div><div class="tbe" style="height:40vh"><span class="ei2"><i data-i="material"></i></span><span class="ex2">暂无数据</span></div></div></div>
+      <div class="tft"><div class="bar"><a><i data-i="edit"></i><span>批量操作</span></a></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 订单详情 transaction-detail：InfoPage backColor #13c2c2 -->
+<div class="board" data-s="detail">
+  <div class="screen" data-cap="订单详情 · 订单页签|头：「订单号:id」+ 状态 + 二维码；商品信息表与合计行；用户信息、订单信息两列表">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2">
+      <div class="body"><div class="ih"><span class="ii"><i data-i="trade"></i></span><div class="in"><div class="nm"><span>订单号:6750a1c2e4b0f1a2b3c4d5e6</span></div><div class="ex">已支付</div></div><span class="iq"><i data-i="qr"></i></span></div><div class="ipc"><div class="pg">
+<div class="tsh"><div class="inf">商品信息</div>
+ <div class="ttb"><div class="tr th"><span>商品</span><span>数量</span><span>价格</span></div><div class="tr"><span>鲜榨橙汁</span><span>2</span><span>18</span></div><div class="tr"><span>草莓奶昔</span><span>1</span><span>22</span></div></div>
+ <div class="sg"><span>共2项，合计：58，优惠：0，应付：</span><span class="tot">58</span></div></div>
+<div class="tsh"><div class="inf">用户信息</div><div class="tt2"><div class="col"><span>用户名</span><span>备注名</span><span>手机号</span><span>用户ID</span></div><div class="col" style="padding-right:10px"><span>王小雨</span><span>-</span><span>-</span><span>83021</span></div></div></div>
+<div class="tsh"><div class="inf">订单信息</div><div class="tt2"><div class="col"><span>订单号</span><span>汇付单号</span><span>门店名称</span><span>生成时间</span><span>订单状态</span><span>支付时间</span><span>来源</span></div><div class="col" style="padding-right:10px"><span>6750a1c2e4b0f1a2b3c4d5e6</span><span>-</span><span>鲜果时光</span><span>2026-12-08 11:02:18</span><span>已支付</span><span>2026-12-08 11:02:40</span><span>小程序</span></div></div></div>
+<div class="ci"><div class="ct"><span>交易标签</span><span class="mo"><i class="chev"></i></span></div><div class="tgl"><span class="nt">暂无标签</span></div></div>
+<div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="emp">暂无相关动态信息</div></div></div>
+</div></div></div>
+      <div class="atb"><a class="on"><i data-i="trade"></i><span>订单</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="订单页签 · 下滑|门店名称显示 sellerName（企业名）；交易标签只列 SHOP_TAG，无标签显示「暂无标签」；最新动态按 task_v2 查">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2">
+      <div class="body"><div style="margin-top:-330px"><div class="ih"><span class="ii"><i data-i="trade"></i></span><div class="in"><div class="nm"><span>订单号:6750a1c2e4b0f1a2b3c4d5e6</span></div><div class="ex">已支付</div></div><span class="iq"><i data-i="qr"></i></span></div><div class="ipc"><div class="pg">
+<div class="tsh"><div class="inf">商品信息</div>
+ <div class="ttb"><div class="tr th"><span>商品</span><span>数量</span><span>价格</span></div><div class="tr"><span>鲜榨橙汁</span><span>2</span><span>18</span></div><div class="tr"><span>草莓奶昔</span><span>1</span><span>22</span></div></div>
+ <div class="sg"><span>共2项，合计：58，优惠：0，应付：</span><span class="tot">58</span></div></div>
+<div class="tsh"><div class="inf">用户信息</div><div class="tt2"><div class="col"><span>用户名</span><span>备注名</span><span>手机号</span><span>用户ID</span></div><div class="col" style="padding-right:10px"><span>王小雨</span><span>-</span><span>-</span><span>83021</span></div></div></div>
+<div class="tsh"><div class="inf">订单信息</div><div class="tt2"><div class="col"><span>订单号</span><span>汇付单号</span><span>门店名称</span><span>生成时间</span><span>订单状态</span><span>支付时间</span><span>来源</span></div><div class="col" style="padding-right:10px"><span>6750a1c2e4b0f1a2b3c4d5e6</span><span>-</span><span>鲜果时光</span><span>2026-12-08 11:02:18</span><span>已支付</span><span>2026-12-08 11:02:40</span><span>小程序</span></div></div></div>
+<div class="ci"><div class="ct"><span>交易标签</span><span class="mo"><i class="chev"></i></span></div><div class="tgl"><span class="nt">暂无标签</span></div></div>
+<div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="emp">暂无相关动态信息</div></div></div>
+</div></div></div></div>
+      <div class="atb"><a class="on"><i data-i="trade"></i><span>订单</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="订单详情 · 管理页签|交易分组管理（toast「功能开发中」）· 交易标签管理（进选标签页）">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2">
+      <div class="body"><div class="ml">
+<div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">交易分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合交易的场景对交易进行分组管理。</div></div><i class="chev"></i></div>
+<div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">交易标签管理</div><div class="md">通过定义交易标签，我们可以更加细分的管理交易。</div></div><i class="chev"></i></div></div></div>
+      <div class="atb"><a class=""><i data-i="trade"></i><span>订单</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="订单码浮层|点头部二维码：InfoPage 自带 AtFloatLayout「订单码」，保存到相册">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2">
+      <div class="body"><div class="ih"><span class="ii"><i data-i="trade"></i></span><div class="in"><div class="nm"><span>订单号:6750a1c2e4b0f1a2b3c4d5e6</span></div><div class="ex">已支付</div></div><span class="iq"><i data-i="qr"></i></span></div><div class="ipc"><div class="pg">
+<div class="tsh"><div class="inf">商品信息</div>
+ <div class="ttb"><div class="tr th"><span>商品</span><span>数量</span><span>价格</span></div><div class="tr"><span>鲜榨橙汁</span><span>2</span><span>18</span></div><div class="tr"><span>草莓奶昔</span><span>1</span><span>22</span></div></div>
+ <div class="sg"><span>共2项，合计：58，优惠：0，应付：</span><span class="tot">58</span></div></div>
+<div class="tsh"><div class="inf">用户信息</div><div class="tt2"><div class="col"><span>用户名</span><span>备注名</span><span>手机号</span><span>用户ID</span></div><div class="col" style="padding-right:10px"><span>王小雨</span><span>-</span><span>-</span><span>83021</span></div></div></div>
+<div class="tsh"><div class="inf">订单信息</div><div class="tt2"><div class="col"><span>订单号</span><span>汇付单号</span><span>门店名称</span><span>生成时间</span><span>订单状态</span><span>支付时间</span><span>来源</span></div><div class="col" style="padding-right:10px"><span>6750a1c2e4b0f1a2b3c4d5e6</span><span>-</span><span>鲜果时光</span><span>2026-12-08 11:02:18</span><span>已支付</span><span>2026-12-08 11:02:40</span><span>小程序</span></div></div></div>
+<div class="ci"><div class="ct"><span>交易标签</span><span class="mo"><i class="chev"></i></span></div><div class="tgl"><span class="nt">暂无标签</span></div></div>
+<div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="emp">暂无相关动态信息</div></div></div>
+</div></div><div class="mask"></div>
+        <div class="qfl"><div class="qh"><span class="x">×</span><span class="tt3">订单码</span></div><div class="qb"><div class="qc"><div class="qch"><div class="qct">订单码</div><div class="qcn">订单号:6750a1c2e4b0f1a2b3c4d5e6</div></div><div class="qcc"><div class="qr2"><i></i></div><div class="qn">扫订单码·分享订单</div></div></div><div class="sv">保存到相册</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 订单中心 order/order-list?type=corp -->
+<div class="board" data-s="mine">
+  <div class="screen" data-cap="订单中心 · 实际首屏|请求 Promise 未 await，列表展开时抛错：「加载中」不关、列表恒为空">
+    <div class="phone" data-head="white" data-title="订单中心" data-back>
+      <div class="body"><div class="tbe" style="height:100%"><span class="ei2"><i data-i="material"></i></span><span class="ex2">暂无数据</span></div><div class="wload"><span class="sp3"></span><span>加载中</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="代码里的订单卡片（当前到不了）|AtCard：复制图标 + 订单号、下单时间；商品行 AtListItem；收货地址；总计">
+    <div class="phone" data-head="white" data-title="订单中心" data-back>
+      <div class="body" style="padding:0 0"><div class="acd"><div class="ah"><span class="th3"><i data-i="copy"></i></span><span class="at">6748f3a0e4b0c1d2e3f4a5b6</span><span class="ae">2026-12-05 16:30</span></div>
+<div class="ab"><div class="ali"><span class="lt"></span><div class="lc"><div class="l1">企业席位 · 年度</div><div class="l2">¥1980</div></div><span class="le">X1</span></div>
+<div class="ali"><div class="lc"><div class="l1">上海市静安区南京西路 1 号</div><div class="l2">李娜 138****0000</div></div></div></div>
+<div class="afe"><span>总计：¥1980</span></div></div>
+<div class="acd"><div class="ah"><span class="th3"><i data-i="copy"></i></span><span class="at">6730b912e4b0c1d2e3f4a001</span><span class="ae">2026-11-10 09:12</span></div>
+<div class="ab"><div class="ali"><span class="lt"></span><div class="lc"><div class="l1">门店桌贴物料包</div><div class="l2">¥120</div></div><span class="le">X2</span></div></div>
+<div class="afe"><span>总计：¥240</span></div></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点卡片复制订单号|wx.setClipboardData 系统提示「内容已复制」">
+    <div class="phone" data-head="white" data-title="订单中心" data-back>
+      <div class="body"><div class="acd"><div class="ah"><span class="th3"><i data-i="copy"></i></span><span class="at">6748f3a0e4b0c1d2e3f4a5b6</span><span class="ae">2026-12-05 16:30</span></div>
+<div class="ab"><div class="ali"><span class="lt"></span><div class="lc"><div class="l1">企业席位 · 年度</div><div class="l2">¥1980</div></div><span class="le">X1</span></div>
+<div class="ali"><div class="lc"><div class="l1">上海市静安区南京西路 1 号</div><div class="l2">李娜 138****0000</div></div></div></div>
+<div class="afe"><span>总计：¥1980</span></div></div>
+<div class="acd"><div class="ah"><span class="th3"><i data-i="copy"></i></span><span class="at">6730b912e4b0c1d2e3f4a001</span><span class="ae">2026-11-10 09:12</span></div>
+<div class="ab"><div class="ali"><span class="lt"></span><div class="lc"><div class="l1">门店桌贴物料包</div><div class="l2">¥120</div></div><span class="le">X2</span></div></div>
+<div class="afe"><span>总计：¥240</span></div></div><div class="wsucc"><span class="ck2"></span><span>内容已复制</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 退款（transaction-refund / transaction-refund-request，新版不可达） -->
+<div class="board" data-s="refund">
+  <div class="screen" data-cap="退款申请（不可达）|Filter + 状态选择（全部退款 · 已同意 · 待审批 · 拒绝退款）+ 标签；「现有退款申请N个」；无审批操作">
+    <div class="phone" data-head="white" data-title="退款申请" data-back>
+      <div class="body"><div style="padding:12px">
+        <div class="rcard"><div class="tfl" style="background:#f6f6f6"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"><i data-i="filter"></i></div></div>
+          <div class="pkr"><div class="pk"><span>全部退款</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div>
+          <div class="rch"><span>现有退款申请2个</span></div>
+          <div class="rlist">
+            <div class="ritem"><div class="rt"><span class="rn">陈静</span><span class="rr" style="color:#13c2c2">待审批</span></div><div class="rnote"><span>退款金额：36</span></div><div class="rnote" style="justify-content:space-between"><span>订单号：6750a0d1e4b0f1a2b3c4d5a1</span><span class="rtime">2026-12-07</span></div><i class="chev"></i></div>
+            <div class="ritem"><div class="rt"><span class="rn">王磊</span><span class="rr" style="color:#eda150">已同意</span></div><div class="rnote"><span>退款金额：22</span></div><div class="rnote" style="justify-content:space-between"><span>订单号：67509c11e4b0f1a2b3c4d5b2</span><span class="rtime">2026-12-06</span></div><i class="chev"></i></div>
+          </div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="退款详情（不可达）|InfoPage 青色头：申请人 + 状态；「客户订单数」写死 9 / 1 / 0；基本信息、使用信息多为「-」；管理页签只有一项无响应">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2">
+      <div class="body">
+        <div class="ih"><span class="ii"><i data-i="shop"></i></span><div class="in"><div class="nm"><span>陈静</span><i class="chev"></i></div><div class="ex">状态：待审批</div></div><span class="iq"><i data-i="qr"></i></span></div>
+        <div class="ipc"><div class="pg">
+          <div class="ci"><div class="ct"><span>客户订单数</span><span class="mo"><i class="chev"></i></span></div>
+            <div class="cs3"><div class="cs"><div class="sc"><b>9</b></div><div class="st"><span>已付款</span></div></div><div class="cs"><div class="sc"><b>1</b></div><div class="st"><span>待付款</span></div></div><div class="cs"><div class="sc"><b>0</b><span>个</span></div><div class="st"><span>已取消</span></div></div></div></div>
+          <div class="tsh"><div class="inf">基本信息</div><div class="tt2"><div class="col"><span>商品名称</span><span>商品价格</span></div><div class="col" style="padding-right:10px"><span>-</span><span>36</span></div></div></div>
+          <div class="tsh"><div class="inf">使用信息</div><div class="tt2"><div class="col"><span>申请时间</span><span>联系电话</span><span>退款金额</span><span>退款原因</span><span>说明附件</span></div><div class="col" style="padding-right:10px"><span>-</span><span>36</span><span>配送超时</span><span>-</span><span></span></div></div></div>
+        </div></div>
+      </div>
+      <div class="atb"><a class="on"><i data-i="trade"></i><span>订单</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

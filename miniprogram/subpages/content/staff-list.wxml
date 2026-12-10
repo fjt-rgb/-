@@ -1,0 +1,22 @@
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<block wx:else>
+  <view class="list">
+    <view wx:for="{{employees}}" wx:key="id" class="row" data-id="{{item.id}}" bindtap="onItem">
+      <view wx:if="{{removing}}" class="ck {{checked[item.id] ? 'on' : ''}}"></view>
+      <image class="av" src="{{item.avatar || avatar}}" mode="aspectFill" />
+      <view class="nm"><ww-open-data type="userName" openid="{{item.name || item.id}}" corpid="{{sellerId}}" /></view>
+      <text class="role {{adminMap[item.id] ? 'admin' : ''}}">{{adminMap[item.id] ? '@管理员' : '@店员'}}</text>
+      <view wx:if="{{!removing}}" class="sw">
+        <text class="swt">设为管理</text>
+        <switch checked="{{adminMap[item.id]}}" color="#13c2c2" disabled="{{saving}}" data-id="{{item.id}}" bindchange="onAdmin" />
+      </view>
+    </view>
+    <empty wx:if="{{!employees.length}}" text="暂无成员" />
+  </view>
+  <bottom-bar wx:if="{{removing}}" cancel-text="取消" confirm-text="确认移除" loading="{{saving}}" bind:cancel="onCancelRemove" bind:confirm="onConfirmRemove" />
+  <bottom-bar wx:elif="{{local}}" cancel-text="新增成员" confirm-text="完成" bind:cancel="onAdd" bind:confirm="onDone">
+    <view wx:if="{{employees.length}}" class="del-btn" bindtap="onStartRemove">删除成员</view>
+  </bottom-bar>
+  <bottom-bar wx:else cancel-text="删除成员" confirm-text="新增成员" loading="{{saving}}" bind:cancel="onStartRemove" bind:confirm="onAdd" />
+</block>

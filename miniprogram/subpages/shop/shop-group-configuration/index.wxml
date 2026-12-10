@@ -1,0 +1,50 @@
+<!-- 裂变群链接列表（复刻原页：白卡搜索 + 计数；二维码卡；灰底操作钮；图标页脚） -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:else class="page">
+  <view class="head-card">
+    <view class="filter">
+      <view class="flex-1"><search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" /></view>
+      <view class="sort" hover-class="t-hover" bindtap="onSort">排序</view>
+    </view>
+    <view class="count">门店裂变群链接{{total}}个<text wx:if="{{batch}}" class="count-sel">已选 {{checkedCount}}</text></view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="jw" hover-class="{{batch ? 'hover' : 'none'}}" data-i="{{index}}" bindtap="onCard">
+    <view wx:if="{{batch}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+    <view class="flex-1">
+      <view class="jw-top">
+        <image wx:if="{{item.qrCode}}" class="qr" src="{{item.qrCode}}" mode="aspectFit" lazy-load data-url="{{item.qrCode}}" catchtap="onPreview" />
+        <view class="flex-1">
+          <view class="flex items-center">
+            <text class="name ellipsis">{{item.roomBaseName || '未命名群'}}</text>
+            <text class="kind">(群链接)</text>
+            <text class="copy" hover-class="t-hover" data-link="{{item.link}}" catchtap="onCopy">复制</text>
+          </view>
+          <view class="line">状态：<text class="{{item.closed ? 'closed' : 'okc'}}">{{item.closed ? '关闭' : '正常'}}</text></view>
+          <view class="line wrap">群链接：{{item.link || '-'}}</view>
+          <view class="line ellipsis-2">种子群：{{names['g' + item.chatId] || '-'}}</view>
+        </view>
+      </view>
+      <view class="jw-foot">
+        <view class="flex-1 shop ellipsis">关联门店：{{names['s' + item.shopId] || '-'}}</view>
+        <text class="time">{{item._time}}</text>
+      </view>
+      <view wx:if="{{!batch}}" class="acts">
+        <view class="act more" hover-class="t-hover" data-i="{{index}}" catchtap="onMore">···</view>
+        <view class="act" hover-class="t-hover" data-i="{{index}}" catchtap="onEdit">编辑</view>
+      </view>
+    </view>
+  </view>
+
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="{{nameLike ? '没有符合条件的群链接' : '还没有裂变群链接'}}" action="{{nameLike ? '' : '新增群链接'}}" bind:action="onAdd" />
+  <view wx:elif="{{loading && list.length}}" class="load-more">加载中…</view>
+  <view wx:elif="{{error}}" class="load-more" hover-class="t-hover" bindtap="loadMore">加载失败，点击重试</view>
+  <view wx:elif="{{finished && list.length > 5}}" class="load-more">没有更多了</view>
+
+  <view wx:if="{{loading && !list.length}}" class="sk-card"><view class="sk sk-qr"></view><view class="flex-1"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view></view>
+
+  <!-- 原 List 页脚：⊕ 新增群链接 / 批量操作；批量态：回收 / 取消编辑 -->
+  <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增群链接" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
+  <bottom-bar wx:else variant="tool" confirm-text="回收" confirm-icon="/subpages/shop/assets/trash.svg" cancel-text="取消编辑" bind:confirm="onBatchRemove" bind:cancel="onBatchCancel" />
+</view>

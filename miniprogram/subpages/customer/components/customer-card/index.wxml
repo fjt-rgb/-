@@ -1,0 +1,58 @@
+<!-- manage：复刻原 customer-list UserItemContent（无头像白卡）；tab：好友行（头像） -->
+<view wx:if="{{scope === 'manage'}}" class="mc {{selectable ? 'sel' : ''}}" hover-class="card-hover" bindtap="onTap">
+  <image wx:if="{{selectable}}" class="mc-check" src="{{checked ? ICON.checked : ICON.unchecked}}" />
+  <view class="mc-main">
+    <view class="mc-top">
+      <view class="mc-name-row">
+        <text class="mc-name ellipsis">{{v.name}}</text>
+        <text class="corp {{v.isCorp ? 'is-corp' : ''}}">{{v.corp}}</text>
+      </view>
+      <view class="mc-by">
+        <text wx:if="{{v.mine}}">由我添加</text>
+        <block wx:elif="{{v.follower}}"><ww-open-data type="userName" openid="{{v.follower}}" corpid="{{sellerId}}" /><text class="by-t">添加</text></block>
+      </view>
+    </view>
+    <view wx:if="{{v.tags.length}}" class="mc-tags">
+      <text wx:for="{{v.tags}}" wx:key="*this" class="mc-tag ellipsis">{{item}}</text>
+    </view>
+    <view class="mc-body">
+      <view class="ellipsis">所在群列表：{{v.groups || '—'}}</view>
+      <view class="ellipsis">添加渠道：{{v.addWay}}</view>
+    </view>
+    <view class="mc-foot">
+      <text class="date">{{v.date}}</text>
+      <view wx:if="{{!selectable}}" class="ops">
+        <view class="mc-op" hover-class="op-hover" hover-stop-propagation catchtap="onChat">聊天</view>
+        <view class="mc-op" hover-class="op-hover" hover-stop-propagation catchtap="onFollow">跟进计划</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view wx:else class="card" hover-class="card-hover" bindtap="onTap">
+  <view class="top">
+    <image class="avatar {{v.avatar ? '' : 'none'}}" src="{{v.avatar || 'https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%88%91%E7%9A%84%283%29.svg'}}" mode="aspectFill" lazy-load />
+    <view class="main">
+      <view class="name-row">
+        <text class="name ellipsis">{{v.name}}</text>
+        <text class="corp {{v.isCorp ? 'is-corp' : ''}}">{{v.corp}}</text>
+      </view>
+      <view class="by">
+        <block wx:if="{{v.mine}}">由我添加</block>
+        <block wx:elif="{{v.follower}}"><ww-open-data type="userName" openid="{{v.follower}}" corpid="{{sellerId}}" /><text class="by-t">添加</text></block>
+        <text class="way">{{v.addWay}}</text>
+      </view>
+    </view>
+    <image wx:if="{{selectable}}" class="check" src="{{checked ? ICON.checked : ICON.unchecked}}" />
+  </view>
+  <view wx:if="{{v.tags.length}}" class="tags">
+    <text wx:for="{{v.tags}}" wx:key="*this" class="tag">{{item}}</text>
+  </view>
+  <view class="foot">
+    <text class="date">添加于 {{v.date}}</text>
+    <view wx:if="{{!selectable}}" class="ops">
+      <view class="op" hover-class="op-hover" hover-stop-propagation catchtap="onChat">聊天</view>
+      <view class="op primary" hover-class="op-hover" hover-stop-propagation catchtap="onFollow">写跟进</view>
+    </view>
+  </view>
+</view>

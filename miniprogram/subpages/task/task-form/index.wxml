@@ -1,0 +1,99 @@
+<tabs items="{{tabs}}" current="{{current}}" sticky bind:change="onTab" />
+<view class="wrap">
+  <!-- 基本信息 -->
+  <view hidden="{{current !== 0}}">
+    <card title="基本信息">
+      <view class="field">
+        <view class="label">任务名称<text class="req">*</text></view>
+        <input class="input" placeholder="例：达人招募" value="{{form.name}}" data-k="name" bindinput="onInput" maxlength="50" />
+      </view>
+      <textarea class="ta" placeholder="{{descPh}}" value="{{form.description}}" data-k="description" bindinput="onInput" maxlength="-1" />
+      <deadline-field end-time="{{form.endTime}}" start-time="{{form.startTime}}" remind="{{form.remind}}" repeat="{{form.repeat}}" tip="任务截止时间为整个任务周期，结束后无法回传成果和审批" bind:change="onTime" />
+      <view hover-class="hover" class="field" bindtap="onReverseTip">
+        <view class="label wide">报名后是否反选<text class="req">*</text></view>
+        <view class="radios">
+          <view wx:for="{{needOptions}}" wx:key="value" class="radio dis {{form.reverse === item.value ? 'on' : ''}}"><view class="dot"></view>{{item.label}}</view>
+        </view>
+      </view>
+      <view wx:if="{{isLive}}" class="field">
+        <view class="label wide">直播类型</view>
+        <view class="radios">
+          <view hover-class="hover" wx:for="{{streamingOptions}}" wx:key="value" class="radio {{form.streaming === item.value ? 'on' : ''}}" data-k="streaming" data-v="{{item.value}}" bindtap="onRadio"><view class="dot"></view>{{item.label}}</view>
+        </view>
+      </view>
+    </card>
+    <card title="报名表单">
+      <form-item label="达人报名信息" value="已设置{{form.registration.length}}项" arrow bind:tap="onFields" />
+      <view wx:if="{{regText}}" class="note">{{regText}}</view>
+    </card>
+    <card>
+      <view hover-class="hover" class="acc" bindtap="toggleOther">
+        <view><view class="bold">其他设置</view><view class="note">联系二维码/分享设置/达人IP要求/门店地址/封面图</view></view>
+        <view class="chev {{otherOpen ? 'up' : ''}}"></view>
+      </view>
+      <block wx:if="{{otherOpen}}">
+        <view class="field col"><view class="label">联系二维码</view><image-upload value="{{form.qr}}" max="{{1}}" bind:change="onQr" /></view>
+        <form-item label="分享设置" value="{{shareOptions[form.share === '1' ? 1 : 0].label}}" arrow bind:tap="openShare" />
+        <picker mode="region" value="{{form.region}}" bindchange="onRegion">
+          <form-item label="达人IP要求" value="{{ipText}}" placeholder="请选择省市区" arrow />
+        </picker>
+        <form-item wx:if="{{hasShop}}" label="门店地址" value="{{form.shopAddress.length ? '已填写' + form.shopAddress.length + '个' : '请创建'}}" arrow bind:tap="onShops" />
+        <view class="field col"><view class="label">封面图</view><image-upload value="{{form.cover}}" max="{{1}}" bind:change="onCover" /></view>
+      </block>
+    </card>
+  </view>
+  <!-- 设置 -->
+  <view hidden="{{current !== 1}}">
+    <card title="佣金设置">
+      <view class="field">
+        <view class="label">佣金模式<text class="req">*</text></view>
+        <view class="grey">常规佣金</view>
+      </view>
+      <view class="field col">
+        <view class="label wide">设置金额与人数<text class="req">*</text></view>
+        <view class="money">
+          <input class="m-in" type="digit" placeholder="任务金0.00" value="{{form.taskMoney}}" data-k="taskMoney" bindinput="onMoney" />元
+          <input class="m-in" type="number" placeholder="需要0" value="{{form.needPeople}}" data-k="needPeople" bindinput="onMoney" />人
+        </view>
+        <view class="note">合计：¥{{total}}</view>
+      </view>
+    </card>
+    <card title="结算方式">
+      <view hover-class="hover" wx:for="{{settlements}}" wx:key="id" class="settle {{form.balance === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onSettle">
+        <image class="s-banner" src="{{item.banner}}" mode="aspectFill" />
+        <view class="s-main">
+          <view class="s-name">{{item.name}}<text class="s-desc">{{item.desc}}</text></view>
+          <view wx:if="{{item.leader}}" class="s-leader">{{item.leader}}</view>
+          <view class="s-note">{{item.note}}</view>
+        </view>
+      </view>
+    </card>
+  </view>
+</view>
+<view class="ph {{form.balance === prepaidId ? 'big' : ''}}"></view>
+<view class="foot">
+  <block wx:if="{{form.balance === prepaidId}}">
+    <view hover-class="hover" class="agree" bindtap="toggleAgree"><view class="ck {{agree ? 'on' : ''}}"></view>点击创建即代表阅读同意<text class="t-primary" catchtap="showNotice">《任务发布须知》</text></view>
+    <view class="pay">
+      <view>预付款 <text class="t-sub bold">¥{{total}}</text></view>
+      <view hover-class="hover" class="t-primary" bindtap="toggleDetail">{{detailOpen ? '收起明细' : '展开明细'}}</view>
+    </view>
+    <view wx:if="{{detailOpen}}" class="detail">
+      <view class="d-row"><text>粉丝数≧0</text><text>￥{{form.taskMoney || 0}}</text></view>
+      <view class="d-row"><text>任务金{{form.taskMoney || 0}}*需求人数{{form.needPeople || 0}}人</text><text>¥{{total}}</text></view>
+      <view class="d-row bold"><text>合计</text><text>¥{{total}}</text></view>
+      <view class="d-tip">*自报价模式下，会以最大自报价金额来进行预支付结算，任务结束后可进行退款</view>
+    </view>
+  </block>
+  <view hover-class="hover" class="btn block {{saving ? 'dis' : ''}}" bindtap="onSubmit">{{saving ? '提交中…' : (isEdit ? '保存' : '创建')}}</view>
+</view>
+<popup show="{{shareShow}}" title="分享权限" round bind:close="closeShare">
+  <view hover-class="hover" wx:for="{{shareOptions}}" wx:key="value" class="opt" data-v="{{item.value}}" bindtap="onShareTmp">
+    <view class="radio {{shareTmp === item.value ? 'on' : ''}}"><view class="dot"></view>{{item.label}}</view>
+    <view wx:if="{{item.desc}}" class="note">{{item.desc}}</view>
+  </view>
+  <view slot="footer" class="pop-foot">
+    <view hover-class="hover" class="btn plain flex-1" bindtap="closeShare">取消</view>
+    <view hover-class="hover" class="btn flex-1" bindtap="confirmShare">确定</view>
+  </view>
+</popup>

@@ -1,0 +1,33 @@
+/* 复刻原 Card + AtInput：卡片 8rpx 圆角、行内边距、标签 30rpx */
+.page { padding: 20rpx 24rpx 40rpx; }
+.card { padding: 0 24rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+.row { display: flex; align-items: center; min-height: 100rpx; padding: 20rpx 0; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; }
+.row.col { flex-direction: column; align-items: stretch; padding-top: 28rpx; }
+.row.last { border-bottom: 0; }
+.row.bad .lb { color: #ff3c32; }
+.lb { width: 200rpx; flex: none; color: #333; }
+.row.col .lb { width: auto; }
+.req { color: #ff3c32; margin-left: 4rpx; }
+.opt { color: #999; font-size: 24rpx; }
+.ipt { flex: 1; min-width: 0; font-size: 30rpx; color: #333; text-align: right; }
+.ph { color: #c0c7d1; }
+.msg { padding: 0 0 16rpx; font-size: 24rpx; color: #ff3c32; text-align: right; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.row.col .msg { padding: 8rpx 0 0; text-align: left; border: 0; }
+/* 附件类型：原 AtButton size=small 三个独立按钮 */
+.types { display: flex; }
+.type { margin-left: 16rpx; height: 60rpx; line-height: 58rpx; padding: 0 22rpx; border: 1rpx solid #d6e4ef; border-radius: 6rpx; font-size: 28rpx; color: #333; background: #fff; }
+.type.on { border-color: #13c2c2; background: #13c2c2; color: #fff; }
+.type-hover { opacity: .8; }
+/* 封面：原 Upload length=1 整宽大框 */
+.cover { position: relative; margin-top: 24rpx; height: 400rpx; border-radius: 8rpx; overflow: hidden; }
+.cover .img { width: 100%; height: 100%; display: block; }
+.cover.add { display: flex; align-items: center; justify-content: center; border: 1rpx solid #d6e4ef; background: #fff; }
+.cover.add.err { border-color: #ff3c32; }
+.add-hover { background: #f7f7f7; }
+.plus { position: relative; width: 64rpx; height: 64rpx; }
+.plus::before, .plus::after { content: ''; position: absolute; background: #ccc; }
+.plus::before { left: 0; right: 0; top: 31rpx; height: 3rpx; }
+.plus::after { top: 0; bottom: 0; left: 31rpx; width: 3rpx; }
+.loading { font-size: 26rpx; color: #999; }
+.x { position: absolute; right: 0; top: 0; width: 56rpx; height: 56rpx; line-height: 52rpx; text-align: center; background: rgba(0,0,0,.5); color: #fff; font-size: 34rpx; border-radius: 0 0 0 8rpx; }
+.x-hover { background: rgba(0,0,0,.7); }

@@ -1,0 +1,89 @@
+<!-- 铺位首页（复刻原 InfoPage：橙色头 + 创建一个 X；全部数大数字卡 / 数据卡 / 类型 / 基础 / 最新动态；管理页独立卡片） -->
+<view wx:if="{{denied}}" class="denied">
+  <empty text="仅企业管理员可用" />
+</view>
+<info-shell wx:else tabs="{{tabs}}" current="{{current}}" hero="{{current < 2}}"
+  hero-icon="{{tab.heroIcon}}" hero-title="{{tab.title}}" hero-desc="{{tab.desc}}"
+  create-text="{{current < 2 ? tab.title : ''}}" create-icon="{{tab.selectedIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+
+  <block wx:if="{{current < 2}}">
+    <block wx:for="{{['poi', 'pob']}}" wx:key="*this" wx:for-item="k" wx:for-index="ki">
+      <block wx:if="{{ki === current}}">
+        <!-- 企业全部 X 数（原 countStatis：居中大数字 + 本月新增） -->
+        <view class="ocard" hover-class="hover" data-kind="{{k}}" bindtap="onAll">
+          <view class="ocard-title"><text>企业全部{{tab.title}}{{k === 'poi' ? '数' : ''}}</text><view class="extra"><view class="chev"></view></view></view>
+          <view class="statis-lg">
+            <view class="statis-lg-item">
+              <view wx:if="{{!ready}}" class="sk sk-num"></view>
+              <view wx:else class="statis-lg-num">{{stat[k].total}}<text class="statis-lg-unit">个</text></view>
+              <view class="statis-lg-name">本月新增{{tab.title}}<text class="side-num">{{ready ? stat[k].month : '—'}}</text>个</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- X 数据：三格（B1：折线接口确定前隐藏，原折线取的是门店统计；活跃商业体数无来源，显示「—」） -->
+        <view class="ocard">
+          <view class="ocard-title">{{tab.title}}数据</view>
+          <view wx:if="{{k === 'poi'}}" class="statis-list">
+            <view class="statis-cell"><view class="statis-data">{{ready ? stat.poi.month : '—'}}</view><view class="statis-name">本月新增</view></view>
+            <view class="statis-cell"><view class="statis-data">{{ready ? stat.poi.year : '—'}}</view><view class="statis-name">年度新增</view></view>
+            <view class="statis-cell"><view class="statis-data">{{ready ? stat.poi.total : '—'}}</view><view class="statis-name">点位总数</view></view>
+          </view>
+          <view wx:else class="statis-list">
+            <view class="statis-cell"><view class="statis-data">{{ready ? stat.pob.total : '—'}}</view><view class="statis-name">商业体总数</view></view>
+            <view class="statis-cell"><view class="statis-data">{{ready ? stat.pob.month : '—'}}</view><view class="statis-name">本月新增</view></view>
+            <view class="statis-cell"><view class="statis-data">—</view><view class="statis-name">活跃商业体数</view></view>
+          </view>
+        </view>
+
+        <!-- 点位类型（仅点位） -->
+        <view wx:if="{{k === 'poi'}}" class="ocard">
+          <view class="ocard-title">点位类型</view>
+          <view class="seg">
+            <view wx:for="{{typeTabs}}" wx:key="*this" class="seg-item {{index === typeIndex ? 'on' : ''}}" hover-class="t-hover" data-i="{{index}}" bindtap="onTypeTab">{{item}}</view>
+          </view>
+          <view wx:for="{{typeRows}}" wx:key="type" class="type-row" hover-class="hover" data-i="{{index}}" bindtap="onTypeRow">
+            <image class="type-icon" src="{{item.icon}}" mode="aspectFit" />
+            <text class="flex-1">{{item.name}}</text>
+            <view class="chev"></view>
+          </view>
+          <view wx:if="{{!typeRows.length}}" class="type-none">暂无该类点位类型</view>
+          <view wx:if="{{typeMore}}" class="more" hover-class="t-hover" bindtap="onTypeMore">{{typeOpen ? '收起' : '展开更多'}}</view>
+        </view>
+
+        <!-- X 基础 -->
+        <view class="ocard">
+          <view class="ocard-title">{{tab.title}}基础</view>
+          <view class="ops">
+            <view wx:for="{{base[k]}}" wx:key="name" class="op" hover-class="hover" data-kind="{{k}}" data-act="{{item.act}}" bindtap="onBase">
+              <image class="op-icon" src="{{item.icon}}" mode="aspectFit" />
+              <text>{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 最新动态 -->
+        <view class="ocard">
+          <view class="ocard-title">
+            <text>最新动态</text>
+            <view class="extra" hover-class="t-hover" data-kind="{{k}}" bindtap="onAllTrends">查看全部<view class="chev"></view></view>
+          </view>
+          <view class="ocard-body"><trends-feed auto-link list="{{trends[k]}}" loading="{{trendsState[k] === 'loading'}}" error="{{trendsState[k] === 'error'}}" data-kind="{{k}}" bind:retry="onRetryTrends" /></view>
+        </view>
+      </block>
+    </block>
+  </block>
+
+  <!-- 管理 -->
+  <view wx:else class="manage">
+    <view wx:for="{{manage}}" wx:key="title" class="manage-item" hover-class="hover" data-i="{{index}}" bindtap="onManage">
+      <image class="manage-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1">
+        <view class="manage-title">{{item.title}}</view>
+        <view class="manage-desc">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

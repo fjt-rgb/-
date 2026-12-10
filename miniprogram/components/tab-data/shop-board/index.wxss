@@ -1,0 +1,31 @@
+@import "../common.wxss";
+/* 区域卡 */
+.region { margin-top: 20rpx; padding-bottom: 24rpx; background: #fff; border-radius: 8rpx; overflow: hidden; }
+.r-opt { padding: 0 24rpx; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; padding: 0 24rpx 16rpx; font-size: 26rpx; }
+.crumb { padding: 8rpx 0; color: #13c2c2; }
+.crumb.cur { color: #333; }
+.crumb-hover { opacity: .6; }
+.sep { margin: 0 10rpx; color: #ccc; }
+.grid { display: flex; flex-wrap: wrap; border-top: 1rpx solid #d6e4ef; }
+.g { width: 33.333%; height: 110rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 8rpx; border-right: 1rpx solid #d6e4ef; border-bottom: 1rpx solid #d6e4ef; }
+.g:nth-child(3n) { border-right: none; }
+.g-hover { background: #f5f9fc; }
+.g.on { background: #13c2c2; }
+.g.on .g-n, .g.on .g-c { color: #fff; }
+.g-n { max-width: 100%; font-size: 28rpx; color: #13c2c2; line-height: 40rpx; }
+.g-c { font-size: 24rpx; color: #999; line-height: 34rpx; }
+/* 门店卡 */
+.shop-card { margin-top: 20rpx; background: #fff; border-radius: 8rpx; overflow: hidden; }
+.sort { display: flex; align-items: center; height: 64rpx; margin-left: 20rpx; font-size: 24rpx; color: #666; flex: none; }
+.sort-hover { opacity: .6; }
+.arr { margin-left: 4rpx; color: #13c2c2; }
+.count-row { display: flex; align-items: center; padding: 24rpx 24rpx 0; }
+.cnt { flex: 1; min-width: 0; display: flex; align-items: center; }
+.cnt-t { min-width: 0; font-size: 32rpx; font-weight: 500; color: #333; }
+.copy { flex: none; margin-left: 12rpx; padding: 0 12rpx; line-height: 44rpx; font-size: 24rpx; color: #fff; background: #13c2c2; border-radius: 6rpx; }
+.copy-hover { opacity: .8; }
+.copy.dis { opacity: .5; }
+.type { display: flex; align-items: center; max-width: 200rpx; height: 64rpx; margin-left: 16rpx; font-size: 24rpx; color: #666; }
+.down { width: 10rpx; height: 10rpx; border-right: 3rpx solid #999; border-bottom: 3rpx solid #999; transform: rotate(45deg); margin: -6rpx 0 0 10rpx; flex: none; }
+.list { padding: 0 24rpx 8rpx; }

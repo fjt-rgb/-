@@ -1,0 +1,9 @@
+<card title="员工数据">
+  <view class="statis">
+    <view class="item"><view class="num {{total === '—' ? 'na' : ''}}">{{total}}</view><view class="name">客户数</view></view>
+    <view class="item"><view class="num na">—</view><view class="name">客户群数</view></view>
+    <view class="item"><view class="num na">—</view><view class="name">群客户数</view></view>
+  </view>
+  <chart-block names="{{['新客户数']}}" date="{{newDate}}" x="{{newChart.x}}" series="{{newChart.series}}" loading="{{newLoading}}" bind:date="onNewDate" />
+  <chart-block names="{{['总客户数']}}" date="{{allDate}}" x="{{allChart.x}}" series="{{allChart.series}}" loading="{{allLoading}}" last bind:date="onAllDate" />
+</card>

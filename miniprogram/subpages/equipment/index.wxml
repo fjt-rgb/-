@@ -1,0 +1,61 @@
+<block wx:if="{{!allowed}}">
+  <nav-header title="设备" back theme="brand" />
+  <empty text="无权限访问，请联系管理员" />
+</block>
+<info-shell wx:else title="设备" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="设备"
+  hero-desc="对门店各种物理设备统一管理，一站式巡检、监控各种类型的数字化设备。" create-text="设备" create-icon="{{createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+  <!-- 设备 Tab -->
+  <view wx:if="{{tab === 0}}">
+    <view class="ocard" hover-class="hover" bindtap="onAll">
+      <view class="ocard-title">企业全部设备数<view class="chev"></view></view>
+      <view class="count">
+        <view class="big">{{count}}<text class="unit">个</text></view>
+        <view class="sm">共有设备类型<text class="n">{{typeCount}}</text>种</view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">设备类型</view>
+      <view wx:if="{{typeState === 'loading'}}" class="tip">加载中…</view>
+      <empty wx:elif="{{typeState === 'error'}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="loadTypes" />
+      <view wx:elif="{{typeState === 'empty'}}" class="type-empty">
+        <empty text="暂无设备类型" action="去添加设备类型" data-key="type" bind:action="onTool" />
+      </view>
+      <block wx:else>
+        <view wx:for="{{types}}" wx:key="id" class="type-row" hover-class="hover" data-i="{{index}}" bindtap="onType">
+          <image class="type-icon" src="{{item.icon}}" mode="aspectFit" />
+          <text class="flex-1 ellipsis">{{item.title}}</text>
+          <view class="chev"></view>
+        </view>
+        <view class="look" hover-class="hv-op" bindtap="onAll">查看全部 ›</view>
+      </block>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">设备工具</view>
+      <view class="tools">
+        <view wx:for="{{tools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" /><text class="ellipsis">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="hv-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+
+  <!-- 管理 Tab -->
+  <view wx:else class="manage">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1">
+        <view class="menu-title">{{item.title}}</view>
+        <view class="menu-desc">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

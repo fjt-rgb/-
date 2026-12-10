@@ -1,0 +1,27 @@
+<!-- 分类列表：预置（只读）+ 自建（左滑回收） -->
+<view class="doc">左滑回收</view>
+<view class="list">
+  <view wx:for="{{presets}}" wx:key="id" class="sw">
+    <view class="in" hover-class="hover" data-kind="preset" data-i="{{index}}" bindtap="onTapRow">
+      <image class="thumb" src="{{thumb}}" mode="aspectFit" />
+      <view class="nm ellipsis">{{item.name}}</view>
+      <text class="pre">预置</text>
+    </view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="sw">
+    <view class="del" hover-class="del-hover" data-kind="own" data-i="{{index}}" bindtap="onDelete">回收</view>
+    <view class="in" hover-class="hover"
+      style="transform: translateX({{moveId === item.id ? moveX + 'px' : (openId === item.id ? '-140rpx' : '0')}}); {{moveId === item.id ? 'transition:none' : ''}}"
+      data-id="{{item.id}}" data-kind="own" data-i="{{index}}"
+      bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtap="onTapRow">
+      <image class="thumb" src="{{thumb}}" mode="aspectFit" />
+      <view class="nm ellipsis">{{item.name}}</view>
+    </view>
+  </view>
+</view>
+<empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+<empty wx:elif="{{empty && !presets.length}}" text="暂无分类" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<view wx:elif="{{error}}" class="load-more" hover-class="retry-hover" bindtap="loadMore">加载失败，点击重试</view>
+<view wx:elif="{{finished && list.length > 10}}" class="load-more">没有更多了</view>
+<bottom-bar cancel-text="取消" confirm-text="新增分类" bind:cancel="onCancel" bind:confirm="onAdd" />

@@ -1,0 +1,48 @@
+<empty wx:if="{{error0}}" type="error" text="加载失败" action="重试" bind:action="loadRoot" />
+<view wx:elif="{{loading0}}" class="load-more">加载中…</view>
+<block wx:else>
+  <view class="head">
+    <image class="hi" src="{{root.metadata.cover || icon}}" mode="aspectFill" />
+    <view class="hb">
+      <view class="hn">{{root.name}}<text wx:if="{{system}}" class="sys">系统</text><text wx:if="{{product}}" class="sys pd">商品</text></view>
+      <view class="hd">{{root.description || '暂无描述'}}</view>
+    </view>
+      </view>
+
+  <scroll-view class="crumbs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cr">
+      <block wx:for="{{path}}" wx:key="id">
+        <text wx:if="{{index}}" class="sep">/</text>
+        <text class="crumb {{index === path.length - 1 ? 'on' : ''}}" data-i="{{index}}" bindtap="onCrumb">{{item.name}}</text>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="card">
+    <view class="ct">子频道<text class="cnt">{{children.length}}</text></view>
+    <view wx:if="{{childrenLoading}}" class="none">加载中…</view>
+    <block wx:else>
+      <view wx:for="{{children}}" wx:key="id" class="child" hover-class="hover" data-i="{{index}}" bindtap="onChild">
+        <image class="ci" src="{{item.cover || icon}}" mode="aspectFill" />
+        <text class="cn">{{item.name}}</text>
+        <view class="chev"></view>
+      </view>
+      <view wx:if="{{!children.length}}" class="none">暂无子频道</view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="ct">关联内容<text class="cnt">{{total || 0}}</text></view>
+    <material-card wx:for="{{list}}" wx:key="id" item="{{item}}" type-name="{{item._type}}" seller-id="{{sellerId}}" footer
+      checkable="{{removing}}" checked="{{checked[item.id]}}"
+      bind:open="onOpen" bind:edit="onEdit" bind:more="onItemMore" bind:check="onCheck" />
+    <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+    <empty wx:elif="{{empty}}" text="暂无内容" />
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+    <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+  </view>
+  <bottom-bar wx:if="{{removing}}" cancel-text="取消" confirm-text="移除" bind:cancel="onCancelRemove" bind:confirm="onConfirmRemove" />
+  <bottom-bar wx:else cancel-text="添加子频道" confirm-text="{{product ? '添加商品' : '添加内容'}}" bind:cancel="onAddChild" bind:confirm="onAddContent">
+    <view class="more-btn" bindtap="onMore">更多管理</view>
+  </bottom-bar>
+</block>

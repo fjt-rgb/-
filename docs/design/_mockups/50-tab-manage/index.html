@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理 Tab · 高保真原型（照源码还原当前界面）</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* Tab 壳：navigationStyle custom；管理 Tab 自绘白底黑字顶栏（pages/tool/index.tsx 内联 style） */
+.phone .head-none{background:#fff;color:#000}
+.phone .tabbar{height:58px;padding:8px 0;border-top:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 3px rgba(0,0,0,.04);position:relative;z-index:3}
+.phone .tabbar a{gap:1px;font-size:12px;color:#999}
+.phone .tabbar a.on{color:#13c2c2}
+.phone .tabbar a svg{width:25px;height:25px}
+.body.col{display:flex;flex-direction:column;background:#f5f6f7}
+.ph-h{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:14px;position:relative;z-index:2;background:#fff;color:#000}
+.ph-h .capsule{top:6px}
+.scroll{flex:1;overflow:hidden;position:relative;padding-bottom:20px}
+/* 旧版（默认）：.panelItem 列表式菜单 */
+.pi{margin-top:16px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.pt{position:relative;padding:16px 12px;margin:0 16px;color:#6a6a77;font-size:16px;font-weight:bold;line-height:1.5;border-bottom:1px solid #d8d8d8}
+.pt:before{content:"";position:absolute;left:0;top:50%;margin-top:-10px;width:2px;height:20px;background:#4ed1d1;border-radius:1px;box-shadow:0 3px 6px rgba(97,144,232,.2)}
+.pc{padding:0 16px}
+.ai{display:flex;align-items:center;padding:0 15px;height:72px;border-bottom:1px solid #d8d8d8}
+.ai:last-child{border-bottom:none}
+.ai .ic{width:35px;height:35px;border-radius:50%;border:2.5px solid rgba(120,164,250,.16);display:grid;place-items:center;color:#13c2c2;flex:none}
+.ai .ic svg{width:15px;height:15px}
+.ai .tt{flex:1;margin-left:12px}
+.ai .tt b{display:block;color:#6a6a77;font-size:14px;font-weight:bold}
+.ai .tt span{display:block;color:#88889c;font-size:11px;min-height:15px}
+.ai .ar{width:31px;height:31px;border-radius:50%;background:#13c2c2;box-shadow:2px 5px 15px rgba(120,164,250,.3);display:grid;place-items:center;flex:none}
+.ai .ar:before{content:"";width:6px;height:6px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:translateX(-1px) rotate(45deg)}
+/* 版本切换 AtListItem */
+.ali{display:flex;align-items:center;background:#fff;padding:12px 16px;font-size:16px;color:#333;position:relative}
+.ali:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.5px;background:#e5e5e5}
+.ali .x{margin-left:auto;color:#999;font-size:14px}
+.ali .a{width:8px;height:8px;border-top:1.5px solid #c7c7c7;border-right:1.5px solid #c7c7c7;transform:rotate(45deg);margin-left:8px}
+/* 新版：.manageCard 宫格 */
+.mc{border-radius:6px;background:#fff;margin:12px 12px 0;padding:12px 0}
+.mc .ct{color:#666;font-size:13px;padding:0 12px}
+.mc .cc{display:flex;flex-wrap:wrap}
+.mc .it{width:25%;margin-top:24px;display:flex;flex-direction:column;align-items:center}
+.mc .it .ig{width:35px;height:35px;color:#13c2c2;display:grid;place-items:center}
+.mc .it .ig svg{width:32px;height:32px}
+.mc .it span{color:#333;font-size:14px;max-width:80%;margin-top:2px}
+/* 微信原生弹层 */
+.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wx-modal .c{font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
+.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
+.wx-loading{position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(17,17,17,.7);border-radius:8px;color:#fff;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px}
+.wx-loading:before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff}
+.lst{display:flex;flex-direction:column;gap:3px;width:15px}
+.lst i{display:block;height:2px;border-radius:1px;background:currentColor}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 主屏：新版宫格（唯一菜单，components/tab-manage 已实现；只按职位过滤，无版本切换行） -->
+<div class="board" data-s="manage">
+  <div class="screen" data-cap="管理 · 管理员|新版四组宫格为唯一菜单：管理和安全 / 组织和协同 / 线下零售网络 / 线上客户网络；不做版本切换">
+    <div class="phone" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="new" data-pos="ADMIN"></div></div></div>
+  </div>
+  <div class="screen" data-cap="管理 · 区域经理|只剩「线上客户网络」的客户、卡券、接龙（素材仅管理员）">
+    <div class="phone" data-head="none" data-tab="manage" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="new" data-pos="AREA_MANAGER"></div></div></div>
+  </div>
+  <div class="screen" data-cap="管理 · 店长|「线上客户网络」只有客户；店员等其他职位四组都不满足（重构目标为空状态，见重构调整）">
+    <div class="phone" data-head="none" data-tab="manage" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="new" data-pos="MANAGER"></div></div></div>
+  </div>
+</div>
+
+<!-- 2 旧版，不实现：原默认列表式菜单（仅作需求存档） -->
+<div class="board" data-s="manage-old">
+  <div class="screen" data-cap="旧版，不实现 · 管理员（默认旧版）|manager-version 缺省 oldVersion：六组列表式菜单共 13 项；白名单外企业没有「版本切换」行">
+    <div class="phone long" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="ADMIN"></div></div></div>
+  </div>
+  <div class="screen" data-cap="旧版，不实现 · 店长（默认旧版）|只剩「客户」组的客诉列表、批量加好友与「工具」组的员工海报、门店物料">
+    <div class="phone" data-head="none" data-tab="manage" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="MANAGER"></div></div></div>
+  </div>
+  <div class="screen" data-cap="旧版，不实现 · 区域经理 / 店员 / 职位未返回|只有批量加好友与工具两项；「战区管理」所在的资产组仅管理员可见，故区域经理也看不到">
+    <div class="phone" data-head="none" data-tab="manage" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="STAFF"></div></div></div>
+  </div>
+</div>
+
+<!-- 3 旧版，不实现：版本切换（业主决定只实现新版，不做切换） -->
+<div class="board" data-s="manage-switch">
+  <div class="screen" data-cap="旧版，不实现 · 白名单企业管理员 · 旧版|顶部多一行 AtListItem「版本切换」，右侧「体验新版」+ 箭头">
+    <div class="phone" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="ADMIN" data-ver="old"></div></div></div>
+  </div>
+  <div class="screen" data-cap="旧版，不实现 · 点「版本切换」· showModal|无标题，正文「确定要进行版本切换吗?」，按钮「取消 / 确定」">
+    <div class="phone" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="ADMIN" data-ver="old"></div></div>
+      <div class="mask" style="top:0"></div>
+      <div class="wx-modal"><div class="c">确定要进行版本切换吗?</div><div class="b"><span>取消</span><span>确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="旧版，不实现 · 确定后 · showLoading「切换中...」|等 2 秒后 reLaunch Tab 壳（回到首页 Tab），之后才写 manager-version">
+    <div class="phone" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="old" data-pos="ADMIN" data-ver="old"></div></div>
+      <div class="wx-loading"><span>切换中...</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+/* 菜单常量照 src/pages/tool/index.tsx：旧版 moduleList、新版 newList；root 为职位名单 */
+(function () {
+  const OLD = [
+    { t: '资产', root: ['ADMIN'], c: [{ t: '战区管理', root: ['ADMIN', 'AREA_MANAGER'] }] },
+    { t: '客户', c: [{ t: '客诉列表', root: ['ADMIN', 'MANAGER'] }, { t: '客诉数据', root: ['ADMIN'] }, { t: '批量加好友' }] },
+    { t: '工具', c: [{ t: '员工海报' }, { t: '门店物料' }] },
+    { t: '群运营', root: ['ADMIN'], c: [{ t: '群聊列表' }, { t: '创群模板' }, { t: '裂变群模板' }] },
+    { t: '接口付费', root: ['ADMIN'], c: [{ t: '到期列表' }] },
+    { t: '管理', root: ['ADMIN'], c: [{ t: '角色列表' }, { t: '客户secret' }, { t: '好友上限' }] },
+  ];
+  const NEW = [
+    { t: '管理和安全', root: ['ADMIN'], c: [{ t: '企业管理', i: 'user' }, { t: '安全中心', i: 'shield' }, { t: '标签中心', i: 'switch' }, { t: '商务中心', i: 'brief' }] },
+    { t: '组织和协同', root: ['ADMIN'], c: [{ t: '上下游', i: 'users' }, { t: '任务', i: 'group' }] },
+    { t: '线下零售网络', root: ['ADMIN'], c: [{ t: '铺位', i: 'location' }, { t: '门店', i: 'shop' }, { t: '门店号', i: 'layers' }, { t: '设备', i: 'device' }, { t: '商品', i: 'product' }, { t: '交易', i: 'trade' }] },
+    { t: '线上客户网络', root: ['ADMIN', 'AREA_MANAGER', 'MANAGER'], c: [{ t: '客户', i: 'users' }, { t: '素材', i: 'material', root: ['ADMIN'] }, { t: '卡券', i: 'coupon', root: ['ADMIN', 'AREA_MANAGER'] }, { t: '接龙', i: 'product', root: ['ADMIN', 'AREA_MANAGER'] }] },
+  ];
+  const ok = (x, p) => !x.root || x.root.includes(p);
+  const ver = (v) => v ? `<div class="ali"><span>版本切换</span><span class="x">${v === 'new' ? '回到旧版' : '体验新版'}</span><i class="a"></i></div>` : '';
+  function oldHtml(p) {
+    return OLD.filter((m) => ok(m, p)).map((m) => `<div class="pi"><div class="pt">${m.t}</div><div class="pc">${m.c.filter((x) => ok(x, p)).map((x) => `<div class="ai"><span class="ic"><span class="lst"><i></i><i></i><i></i></span></span><div class="tt"><b>${x.t}</b><span></span></div><span class="ar"></span></div>`).join('')}</div></div>`).join('');
+  }
+  function newHtml(p) {
+    return NEW.filter((m) => ok(m, p)).map((m) => `<div class="mc"><div class="ct">${m.t}</div><div class="cc">${m.c.filter((x) => ok(x, p)).map((x) => `<div class="it"><span class="ig"><i data-i="${x.i}"></i></span><span>${x.t}</span></div>`).join('')}</div></div>`).join('');
+  }
+  document.querySelectorAll('[data-tpl]').forEach((s) => {
+    const html = ver(s.dataset.ver) + (s.dataset.tpl === 'old' ? oldHtml(s.dataset.pos) : newHtml(s.dataset.pos));
+    s.insertAdjacentHTML('afterbegin', html);
+  });
+})();
+</script>
+<script src="../_kit/mp.js"></script>
+</body></html>

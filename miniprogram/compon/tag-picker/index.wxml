@@ -1,0 +1,58 @@
+<!-- 选择标签：tree（分页 + 下钻）/ flat（分类平铺） -->
+<view class="page">
+  <block wx:if="{{mode === 'tree'}}">
+    <view class="filter">
+      <search-bar class="flex-1" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+      <view class="sort" hover-class="op-hover" bindtap="onSort"><view class="sort-ic"><view></view><view></view><view></view></view></view>
+    </view>
+    <view wx:if="{{path.length}}" class="crumb">
+      <text class="pri" hover-class="op-hover" data-n="0" bindtap="onCrumb">全部</text>
+      <block wx:for="{{path}}" wx:key="id">
+        <text class="sep">›</text>
+        <text class="{{index === path.length - 1 ? 'cur' : 'pri'}}" hover-class="{{index === path.length - 1 ? 'none' : 'op-hover'}}" data-n="{{index + 1}}" bindtap="onCrumb">{{item.name}}</text>
+      </block>
+    </view>
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onRow">
+        <view class="ck-hit" data-i="{{index}}" catchtap="onCheck"><view class="ck {{selectedMap[item.id] ? 'on' : ''}}"></view></view>
+        <view class="ti"><image src="{{icon}}" mode="widthFix" /></view>
+        <view class="nm ellipsis">{{item.name}}</view>
+        <view wx:if="{{drillable}}" class="chev"></view>
+      </view>
+    </view>
+    <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+    <empty wx:elif="{{empty}}" text="{{nameLike ? '没有找到相关标签' : '暂无标签'}}" />
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+    <view wx:elif="{{error}}" class="load-more" hover-class="op-hover" bindtap="loadMore">加载失败，点击重试</view>
+    <view wx:elif="{{finished && list.length > 10}}" class="load-more">没有更多了</view>
+  </block>
+
+  <block wx:else>
+    <view class="sel-card">
+      <view class="sel-h">已选</view>
+      <view class="chips">
+        <view wx:for="{{selected}}" wx:key="id" class="chip on" hover-class="op-hover" data-i="{{index}}" bindtap="onUnpick">{{item.name || item.tagName}}</view>
+        <view wx:if="{{!selected.length}}" class="none">暂无已选择标签</view>
+      </view>
+    </view>
+    <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="loadFlat" />
+    <empty wx:elif="{{state === 'empty'}}" text="暂无标签" />
+    <view wx:for="{{groups}}" wx:key="id" wx:for-item="g" wx:for-index="gi" class="grp">
+      <view class="grp-h">{{g.name}}</view>
+      <view class="chips">
+        <view wx:for="{{g.child}}" wx:key="id" class="chip {{selectedMap[item.id] ? 'on' : ''}}" hover-class="op-hover" data-g="{{gi}}" data-i="{{index}}" bindtap="onChip">{{item.name}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="foot-ph"></view>
+  <view class="foot">
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="picked">
+      <view class="picked-row">
+        <view wx:for="{{selected}}" wx:key="id" class="pk" hover-class="op-hover" data-i="{{index}}" bindtap="onUnpick">{{item.name || item.tagName}}<text class="x">×</text></view>
+      </view>
+    </scroll-view>
+    <view class="ok" hover-class="op-hover" bindtap="onConfirm">{{mode === 'flat' ? '完成' : '确定'}}<text wx:if="{{selected.length}}"> · {{selected.length}}</text></view>
+  </view>
+</view>

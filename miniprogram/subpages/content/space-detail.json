@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "portal-head": "./components/portal-head/index",
+    "portal-tabbar": "./components/portal-tabbar/index",
+    "catalog-grid": "./components/catalog-grid/index",
+    "material-card": "./components/material-card/index",
+    "staff-grid": "./components/staff-grid/index",
+    "trends-feed": "/components/trends-feed/index",
+    "qrcode-popup": "./components/qrcode-popup/index",
+    "empty": "/components/empty/index"
+  }
+}

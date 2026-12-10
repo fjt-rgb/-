@@ -1,0 +1,17 @@
+<view class="head">{{name}} · 对应任务<text class="t-3">（{{total}}）</text></view>
+<task-card wx:for="{{list}}" wx:key="id" item="{{item}}" mode="brief" checkable="{{removing}}" checked="{{removeMap[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="暂无任务" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>
+<view class="ph"></view>
+<view class="foot">
+  <block wx:if="{{removing}}">
+    <view hover-class="hover" class="fb plain" bindtap="onCancelRemove">取消</view>
+    <view hover-class="hover" class="fb danger" bindtap="onRemove">移除({{removeCount}})</view>
+  </block>
+  <block wx:else>
+    <view hover-class="hover" class="fb plain" bindtap="onManage">更多管理</view>
+    <view hover-class="hover" class="fb" bindtap="onAdd">添加任务</view>
+  </block>
+</view>

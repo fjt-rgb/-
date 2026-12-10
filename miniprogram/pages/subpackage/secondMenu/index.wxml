@@ -1,0 +1,14 @@
+<!-- 二级菜单 -->
+<view class="list">
+  <view wx:if="{{depth}}" class="up" hover-class="up-hover" bindtap="onUp">‹ 返回上级</view>
+  <view wx:for="{{list}}" wx:key="title" class="item" hover-class="{{item.tappable ? 'hover' : 'none'}}" data-i="{{index}}" bindtap="onItem">
+    <view class="text">
+      <view class="name">{{item.title}}</view>
+      <view wx:if="{{item.desc}}" class="note">描述：{{item.desc}}</view>
+      <view wx:if="{{item.range}}" class="note">适用范围：{{item.range}}</view>
+    </view>
+    <view wx:if="{{item.tappable}}" class="chev"></view>
+  </view>
+  <view wx:if="{{!ready}}" class="load">加载中…</view>
+  <empty wx:elif="{{!list.length}}" text="暂无菜单" />
+</view>

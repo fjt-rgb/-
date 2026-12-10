@@ -1,0 +1,105 @@
+<!-- 自定义白头：左对齐三个子页（右侧为胶囊） -->
+<view class="head-ph" style="height:{{statusH + navH}}px"></view>
+<view class="head" style="padding-top:{{statusH}}px">
+  <view class="subs" style="height:{{navH}}px">
+    <view wx:for="{{subs}}" wx:key="*this" class="sub {{index === sub ? 'on' : ''}}" hover-class="tab-hover" data-i="{{index}}" bindtap="onSub">{{item}}</view>
+  </view>
+</view>
+
+<view class="body">
+  <!-- 合作广场 -->
+  <block wx:if="{{sub === 0}}">
+    <view class="start">
+      <view class="start-top">
+        <view class="big" hover-class="hover" data-i="0" bindtap="onCreate">
+          <image class="big-img" src="{{types[0].icon}}" />
+          <view class="t">{{types[0].name}}</view>
+          <view class="d">{{types[0].desc}}</view>
+        </view>
+        <view class="right-col">
+          <view class="block" hover-class="hover" data-i="1" bindtap="onCreate">
+            <view><view class="t">{{types[1].name}}</view><view class="d">{{types[1].desc}}</view></view>
+            <image class="block-img" src="{{types[1].icon}}" />
+          </view>
+          <view class="block" hover-class="hover" data-i="2" bindtap="onCreate">
+            <view><view class="t">{{types[2].name}}</view><view class="d">{{types[2].desc}}</view></view>
+            <image class="block-img" src="{{types[2].icon}}" />
+          </view>
+        </view>
+      </view>
+      <view class="start-bottom">
+        <view class="block half" hover-class="hover" data-i="3" bindtap="onCreate">
+          <view><view class="t">{{types[3].name}}</view><view class="d">{{types[3].desc}}</view></view>
+          <image class="block-img" src="{{types[3].icon}}" />
+        </view>
+        <view class="block half" hover-class="hover" data-i="4" bindtap="onCreate">
+          <view><view class="t">{{types[4].name}}</view><view class="d">{{types[4].desc}}</view></view>
+          <image class="block-img" src="{{types[4].icon}}" />
+        </view>
+      </view>
+    </view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="type-tabs">
+      <view class="type-row">
+        <view wx:for="{{types}}" wx:key="type" class="type-tab {{index === typeIdx ? 'on' : ''}}" hover-class="tab-hover" data-i="{{index}}" bindtap="onType">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </block>
+
+  <!-- 联盟 -->
+  <view wx:if="{{sub === 1}}" class="seg-card">
+    <view class="seg">
+      <view wx:for="{{mineItems}}" wx:key="*this" class="seg-item {{index === mineIdx ? 'on' : ''}}" hover-class="tab-hover" data-i="{{index}}" bindtap="onMine">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 列表（合作广场 / 联盟） -->
+  <block wx:if="{{sub !== 2}}">
+    <alliance-card wx:for="{{list}}" wx:key="id" item="{{item}}" />
+    <view wx:if="{{error && !list.length}}" class="empty-box"><empty type="error" text="{{error}}" bind:action="onRetry" /></view>
+    <view wx:elif="{{inited && !loading && !list.length}}" class="empty-box">
+      <empty wx:if="{{sub === 1}}" text="暂无联盟" action="去合作广场" bind:action="toSquare" />
+      <empty wx:else text="暂无联盟" />
+    </view>
+    <block wx:elif="{{loading && !list.length}}">
+      <view wx:for="{{[1,2]}}" wx:key="*this" class="sk-card"><view class="sk-cover"></view><view class="sk-l"></view><view class="sk-l short"></view></view>
+    </block>
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+    <view wx:elif="{{error}}" class="load-more" hover-class="tab-hover" bindtap="loadMore">加载失败，点击重试</view>
+    <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+  </block>
+
+  <!-- 企业主页：复刻原三个等分子页（企业介绍 / 合作品牌 / 联系方式）；C1：改为当前企业，无数据源的项显示「—」 -->
+  <block wx:if="{{sub === 2}}">
+    <view class="corp-tabs">
+      <view wx:for="{{corpTabs}}" wx:key="*this" class="corp-tab {{index === corpTab ? 'on' : ''}}" hover-class="tab-hover" data-i="{{index}}" bindtap="onCorpTab">{{item}}</view>
+    </view>
+    <block wx:if="{{corpState === 'ready'}}">
+      <view wx:if="{{corpTab === 0}}" class="corp">
+        <view class="corp-title">
+          <view class="corp-t">企业概况</view>
+          <view class="corp-more" hover-class="tab-hover" bindtap="toCorpDetail">查看详情<view class="chev"></view></view>
+        </view>
+        <view wx:for="{{corpRows}}" wx:key="name" class="corp-item">
+          <view class="corp-label">{{item.name}}</view>
+          <view class="corp-value {{item.value === '—' ? 'none' : ''}}">{{item.value}}</view>
+        </view>
+      </view>
+      <!-- 合作品牌：原为代码常量，暂无数据源（C1） -->
+      <view wx:elif="{{corpTab === 1}}" class="empty-box"><empty text="暂无合作品牌" /></view>
+      <view wx:else class="corp">
+        <view class="corp-title"><view class="corp-t">联系方式</view></view>
+        <view wx:for="{{contactRows}}" wx:key="name" class="corp-item">
+          <view class="corp-label">{{item.name}}</view>
+          <view class="corp-value {{item.value === '—' ? 'none' : ''}}">
+            <text user-select>{{item.value}}</text>
+            <text wx:if="{{item.copy && item.value !== '—'}}" class="copy" hover-class="tab-hover" data-v="{{item.value}}" catchtap="onCopy">复制</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <empty wx:elif="{{corpState === 'error'}}" type="error" text="企业信息加载失败" bind:action="onRetry" />
+    <view wx:else class="corp sk-corp">
+      <view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="sk-l"></view>
+    </view>
+  </block>
+</view>

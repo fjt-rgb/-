@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "编辑附件", "usingComponents": { "card": "/components/card/index", "image-upload": "/components/image-upload/index", "bottom-bar": "/components/bottom-bar/index" } }

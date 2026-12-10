@@ -1,0 +1,7 @@
+<view class="ph"></view>
+<view class="bar">
+  <view wx:for="{{items}}" wx:key="title" class="item {{index === current ? 'on' : ''}}" data-i="{{index}}" bindtap="onTap">
+    <image class="ic" src="{{index === current ? item.selectedImage : item.image}}" mode="aspectFit" />
+    <view class="t">{{item.title}}</view>
+  </view>
+</view>

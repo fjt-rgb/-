@@ -1,0 +1,82 @@
+[
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-01",
+  "hash": "#s=home",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "铺位首页（subpages/poi/index）",
+  "sub": "InfoPage 橙色头 + 创建一个点位 / 商业体 + 统计卡 + 折线；底部点位 / 商业体 / 授权 / 管理四个页签",
+  "caption": "左：点位页签，「本月新增点位」读不存在的字段恒为 0，折线为点位月度统计；中：商业体页签，「本月新增」与「活跃商业体数」写死 0；右：管理页签六项（点位 / 商业体的类型、分组、标签管理）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-02",
+  "hash": "#s=type",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "铺位首页 · 下滑、选择类型、自定义日期",
+  "sub": "点位类型分段与点位基础；创建前的公共选择类型页；AtCalendar 区间选择",
+  "caption": "左：点位页签下滑，点位类型分段（主点位 / DTC / O2O / 电商）、点位基础三项、最新动态；中：「创建一个点位」进入的公共选择类型页（青色导航「选择类型」）；右：日期范围「自定义」弹出的日历浮层。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-03",
+  "hash": "#s=list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "点位列表与商业体列表（poi-list / pob-list）",
+  "sub": "分组宫格 + Filter + 类型 / 标签选择 +「现有点位N家」；Table 卡片与底栏",
+  "caption": "左一：点位列表，卡片显示现场图、类型角标、租赁与业绩预估；左二：批量勾选后点「回收」的确认弹窗；右二：选中分组无结果时「暂无数据」；右一：商业体列表，卡片显示分组、创建人、创建时间。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-04",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "点位详情（poi-detail）",
+  "sub": "InfoPage 青色头：点位 / 数据 / 设置三个页签；解散确认",
+  "caption": "左一：点位页签，点位数据三格、点位标签、最新动态；左二：数据页签，企业子页签条为空，下方是企业数据组件；右二：设置页签，点位分组 Picker、点位标签、「解散此点位」；右一：解散确认弹窗。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-05",
+  "hash": "#s=form",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "点位表单（poi-edit）",
+  "sub": "自定义青色头「创建点位」；AtTabs 点位 / 设置；底部取消 / 创建",
+  "caption": "左一：点位页签首屏（点位基本信息）；左二：下滑后的租赁信息与点位属性；右二：设置页签（点位标签、关联门店）；右一：提交缺项时的 toast。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-06",
+  "hash": "#s=map",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "地图选点、关联门店与商业体表单",
+  "sub": "wx.chooseLocation → 前端逆地址解析回填；单选列表选门店；pob-from",
+  "caption": "左一：系统选点页（静态示意地图）；左二：选点后回填地理位置与经纬度；右二：关联门店的「单选列表」；右一：创建商业体表单（pob-from）。示意地图，不是真实地图数据；示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-07",
+  "hash": "#s=group",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "点位分组（template-group-list?type=POI）",
+  "sub": "一级分组、组内点位、添加分组弹窗、更多管理动作面板",
+  "caption": "左一：分组列表，底部「添加分组」；左二：组内「关联点位」，底部「添加点位 / 更多管理」；右二：AtModal「添加分组」；右一：更多管理动作面板（编辑当前分组 · 移除门店 · 删除该分组）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/07-poi/index.html",
+  "slug": "ui-poi-08",
+  "hash": "#s=cert",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "授权页签与授权表单",
+  "sub": "首页「授权」页签；cert-from（商业体表单副本）",
+  "caption": "左：授权页签，「企业全部授权数」取网格标签数，「本月新增授权」显示的是点位总数；右：从模板进入的授权表单，未传标题时头部显示「编辑商业体」。示意数据，不是运行截图。"
+ }
+]

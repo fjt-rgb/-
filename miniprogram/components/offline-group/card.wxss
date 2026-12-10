@@ -1,0 +1,9 @@
+.mc { display: flex; align-items: flex-start; }
+.mc-img { width: 120rpx; height: 120rpx; border-radius: 8rpx; margin-right: 20rpx; flex-shrink: 0; background: #9ac3e5; }
+.mc-img.round { border-radius: 50%; }
+.mc-main { flex: 1; min-width: 0; }
+.mc-head { display: flex; align-items: center; }
+.mc-title { flex: 1; min-width: 0; font-size: 30rpx; font-weight: 600; color: #333; }
+.mc-tag { margin-left: 8rpx; padding: 0 10rpx; font-size: 22rpx; line-height: 36rpx; color: #fff; background: #eda150; border-radius: 6rpx; }
+.mc-badge { margin-left: 12rpx; font-size: 24rpx; flex-shrink: 0; }
+.mc-line { font-size: 24rpx; color: #666; line-height: 40rpx; }

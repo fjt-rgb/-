@@ -1,0 +1,1 @@
+<offline-group wx:if="{{kind}}" id="g" kind="{{kind}}" pid="{{pid}}" name="{{name}}" />

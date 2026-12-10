@@ -1,0 +1,17 @@
+<!-- 自定义白头：左对齐分段（原 taro-base customer-list .pageHead，右侧为胶囊） -->
+<view class="head-ph" style="height:{{statusH + navH}}px"></view>
+<view class="head" style="padding-top:{{statusH}}px">
+  <view class="subs" style="height:{{navH}}px">
+    <block wx:if="{{ready}}">
+      <view wx:for="{{segs}}" wx:key="key" class="sub {{index === current ? 'on' : ''}}" hover-class="sub-hover" data-i="{{index}}" bindtap="onSeg">{{item.title}}</view>
+    </block>
+  </view>
+</view>
+<block wx:if="{{ready}}">
+  <seller-list wx:if="{{key === 'FACILITATOR'}}" id="sellers" type="FACILITATOR" seller-id="{{sellerId}}" />
+  <seller-list wx:elif="{{key === 'DEFAULT'}}" id="sellers" type="DEFAULT" seller-id="{{sellerId}}" />
+  <customer-list wx:else id="friends" scope="tab" />
+</block>
+<view wx:else class="sk-wrap">
+  <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="sk"><view class="sk-logo"></view><view class="flex-1"><view class="sk-l"></view><view class="sk-l short"></view></view></view>
+</view>

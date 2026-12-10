@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "card": "/components/card/index", "chart-block": "/components/tab-home/chart-block/index" } }

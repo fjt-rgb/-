@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公共选择页与组件 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* 底部按钮栏 bottom-btn-group */
+.footer-bar.bbg{justify-content:flex-end;align-items:center}
+.footer-bar.bbg .btn{flex:none;width:100px;height:38px;font-size:14.5px}
+.btn.lite{background:#fafafa;color:var(--c-primary-l)}
+.btn.pl{background:var(--c-primary-l)}
+.bbg .pv{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--t2);margin-right:auto;gap:2px}
+.bbg .pv svg{width:20px;height:20px}
+/* 卡片标题 */
+.ct{font-size:14.5px;font-weight:600;padding:14px 14px 4px;display:flex;align-items:center}
+.ct span{flex:1}
+.ct small{font-size:12px;color:var(--t3);font-weight:400}
+.cells .cell .lb{flex:1}
+.cells .cell .lb i{font-style:normal;color:var(--c-danger);margin-left:2px}
+.cell.dis{color:var(--t4)}
+.cell.dis .v{color:var(--t4)}
+.cnt{font-size:12.5px;color:var(--t2);padding:0 16px 10px}
+.cnt b{color:var(--c-primary)}
+/* 最终执行人员 */
+.avs{display:flex;gap:10px;padding:10px 14px 16px;align-items:flex-start}
+.av{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--t2);width:44px}
+.more-av{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--t3);width:44px}
+.more-av .c{width:44px;height:44px;border-radius:50%;background:var(--c-page);display:grid;place-items:center;color:var(--t3)}
+.more-av .c svg{width:18px;height:18px}
+.shopi{display:flex;gap:10px;align-items:center;padding:10px 14px}
+.shopi .pic{width:44px;height:44px;border-radius:8px;flex:none;background:linear-gradient(135deg,#ffe2c9,#ffb27a)}
+.shopi .m{flex:1;font-size:14.5px}
+.shopi .m small{display:block;font-size:12px;color:var(--t3)}
+.minus{width:20px;height:20px;border-radius:50%;background:var(--c-danger);position:relative;flex:none}
+.minus:after{content:"";position:absolute;left:5px;right:5px;top:9.25px;height:1.5px;background:#fff}
+/* 抽屉 */
+.drawer{position:absolute;inset:0;background:#fff;z-index:6;display:flex;flex-direction:column}
+.drawer .dh{height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;border-bottom:.5px solid var(--c-line2)}
+.drawer .li .t{font-size:15px}
+/* 勾选列表 + 已选栏 */
+.ck{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:54px;background:#fff;position:relative}
+.ck+.ck:before{content:"";position:absolute;left:44px;right:0;top:0;height:.5px;background:var(--c-line2)}
+.ck .ti{width:30px;height:30px;border-radius:8px;background:var(--c-primary-bg);color:var(--c-primary);display:grid;place-items:center;flex:none}
+.ck .ti svg{width:16px;height:16px}
+.ck .n{flex:1;font-size:15px}
+.ck .n small{font-size:12px;color:var(--t3);margin-left:6px}
+.ck .go{width:7px;height:7px;border-top:1.5px solid var(--t4);border-right:1.5px solid var(--t4);transform:rotate(45deg);flex:none;margin-right:4px}
+.picked{flex:none;background:#fff;box-shadow:0 -1px 10px rgba(0,0,0,.06);padding:10px 14px 30px;display:flex;align-items:center;gap:10px}
+.picked .chs{flex:1;display:flex;gap:6px;overflow:hidden}
+.picked .chs span{height:28px;padding:0 10px;border-radius:14px;background:var(--c-primary-bg);color:var(--c-primary-d);font-size:12.5px;display:flex;align-items:center;white-space:nowrap}
+.picked .chs span:after{content:"×";margin-left:5px;color:var(--c-primary)}
+.picked .btn{height:38px;font-size:14.5px;border-radius:19px;flex:none}
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff}
+.sbar .search{margin:0;flex:1;background:var(--c-page)}
+.sbar .srt{width:34px;height:34px;border-radius:17px;background:var(--c-page);display:grid;place-items:center;color:var(--t2);flex:none}
+.sbar .srt svg{width:17px;height:17px}
+.bc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);padding:10px 14px;background:#fff;border-top:.5px solid var(--c-line2)}
+.bc b{color:var(--t1);font-weight:500}
+.bc .pri{color:var(--c-primary)}
+/* 平铺标签 */
+.tsel{background:#fff;margin:12px;border-radius:12px;padding:12px 14px}
+.tsel .h{font-size:13px;color:var(--t3);margin-bottom:8px}
+.tgrp{background:#fff;padding:4px 14px 14px}
+.tgrp .h{font-size:14px;font-weight:600;padding:12px 0 10px}
+.tchip{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:15px;background:var(--c-page);color:var(--t2);font-size:13px;margin:0 8px 8px 0}
+.tchip.on{background:var(--c-primary);color:#fff}
+/* 类型 */
+.ty{background:#fff;border-radius:12px;margin:0 12px 12px;padding-bottom:6px}
+.ty-h{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);padding:14px 14px 2px}
+.ty-h span{flex:1}
+.lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;background:var(--c-primary)}
+.lg svg{width:18px;height:18px}
+.grid a.off{color:var(--t4)}
+.grid a.off .gi{background:var(--c-block);color:var(--t4)}
+.add-card{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;margin:12px;padding:0 14px;height:50px;color:var(--c-primary);font-size:15px;font-weight:500}
+.add-card svg{width:20px;height:20px}
+/* 类型表单 */
+.th-card{display:flex;align-items:center;gap:12px;background:#fff;padding:16px}
+.th-card .lg{width:48px;height:48px;border-radius:12px}
+.th-card .lg svg{width:24px;height:24px}
+.th-card .m{flex:1}
+.th-card .m b{font-size:17px;display:block}
+.ctl{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:.5px solid var(--c-line2);font-size:14.5px}
+.ctl .nm{flex:1}
+.ctl .nm small{display:block;font-size:12px;color:var(--t3)}
+.ctl .op{display:flex;gap:12px;color:var(--t3);font-size:13px}
+.ro{display:flex;align-items:center;padding:0 14px;min-height:50px;border-top:.5px solid var(--c-line2);font-size:14.5px}
+.ro .lb{flex:1}
+.ro .lb i{font-style:normal;color:var(--c-danger);margin-left:2px}
+.ro .ph{color:var(--t4)}
+.ro .upload{width:44px;height:44px;font-size:20px}
+.libg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 16px 8px}
+.libg span{height:58px;border-radius:10px;background:var(--c-page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--t1)}
+.libg span.off{color:var(--t4)}
+.libg span em{font-style:normal;font-size:10px;color:var(--t4)}
+/* 分类 */
+.doc{padding:12px 16px 6px;font-size:12.5px;color:var(--t3)}
+.sw{display:flex;background:#fff;position:relative;overflow:hidden}
+.sw .in{display:flex;align-items:center;gap:12px;padding:0 14px;height:56px;flex:none;width:100%;font-size:15px}
+.sw.open .in{margin-left:-80px}
+.sw .del{width:80px;flex:none;background:var(--c-danger);color:#fff;display:grid;place-items:center;font-size:14px}
+.sw+.sw{border-top:.5px solid var(--c-line2)}
+.modal .inp{margin:0 20px 20px;height:40px;border-radius:8px;background:var(--c-page);display:flex;align-items:center;padding:0 12px;color:var(--t1);font-size:14px;text-align:left}
+/* 动态 */
+.yr{font-size:20px;font-weight:700;padding:16px 16px 0}
+.mo{font-size:14px;color:var(--t2);padding:4px 16px 8px}
+.day{display:flex;gap:12px;padding:0 16px 6px}
+.day .dt{width:44px;flex:none;text-align:center}
+.day .dt b{display:block;font-size:20px;line-height:1.2}
+.day .dt span{font-size:11.5px;color:var(--t3)}
+.day .ev{flex:1;border-left:1.5px solid var(--c-line2);padding-left:14px;padding-bottom:10px}
+.evi{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;position:relative}
+.evi:before{content:"";position:absolute;left:-20.5px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--c-primary);box-shadow:0 0 0 3px #fff}
+.evi .t{font-size:14.5px;display:flex;align-items:center;gap:6px}
+.evi .t span{flex:1}
+.evi .t.lk:after{content:"";width:6px;height:6px;border-top:1.5px solid var(--t4);border-right:1.5px solid var(--t4);transform:rotate(45deg)}
+.evi .d{font-size:12px;color:var(--t3);margin-top:4px;display:flex;gap:8px}
+.evi .d span:last-child{margin-left:auto}
+/* 组件板 */
+.kit{width:400px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,30,25,.10);padding-bottom:16px;overflow:hidden}
+.kit-h{font-size:17px;font-weight:700;padding:18px 18px 4px}
+.kit-s{font-size:12px;color:var(--t3);padding:14px 18px 8px;display:flex;align-items:center;gap:8px}
+.kit-s code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--c-page);color:var(--c-primary-d);padding:1px 6px;border-radius:4px}
+.kit .well{background:var(--c-page);margin:0 14px;border-radius:12px;padding:10px 0;overflow:hidden}
+.kit .well .cells,.kit .well .card{margin:0 10px}
+.kit .row.btns{flex-wrap:wrap;padding:0 18px;gap:10px}
+.kit .demo{position:relative;height:280px;background:var(--c-page);margin:0 14px;border-radius:12px;overflow:hidden}
+.kit .demo .mask{border-radius:12px}
+.kit .demo.sm{height:210px}
+.kit .bar-demo{background:#fff;border-radius:12px;margin:0 14px;box-shadow:0 -1px 10px rgba(0,0,0,.06)}
+.kit .bar-demo .footer-bar{padding:10px 14px;box-shadow:none;border-radius:12px}
+.as a.on{color:var(--c-primary);font-weight:500}
+.as a.on:after{content:" ✓"}
+.as .tl{height:44px;line-height:44px;text-align:center;font-size:13px;color:var(--t3)}
+.loading{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--t3);padding:12px 0}
+.spin{width:14px;height:14px;border:2px solid #d6f3f3;border-top-color:var(--c-primary);border-radius:50%;flex:none}
+.nomore{text-align:center;font-size:12px;color:var(--t4);padding:4px 0 8px}
+.failed{text-align:center;font-size:12.5px;color:var(--t3);padding:6px 0}
+.failed span{color:var(--c-primary)}
+.ups{display:flex;gap:10px;padding:0 18px;flex-wrap:wrap}
+.up-img{width:76px;height:76px;border-radius:8px;position:relative;flex:none}
+.up-img .x{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;display:grid;place-items:center}
+.cover{margin:0 18px;height:120px;border-radius:10px;background:linear-gradient(135deg,#bfeaea,#13c2c2);color:#fff;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px 10px;font-size:12px}
+.chk-row{display:flex;gap:18px;padding:0 18px;align-items:center;font-size:14px}
+.chk-row label{display:flex;align-items:center;gap:6px}
+.gck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px}
+.gck span{height:34px;border-radius:8px;background:var(--c-page);display:grid;place-items:center;font-size:13px;color:var(--t2)}
+.gck span.on{background:var(--c-primary-bg);color:var(--c-primary-d);box-shadow:inset 0 0 0 1px var(--c-primary)}
+.stage{display:flex;gap:4px;padding:0 18px}
+.stage span{flex:1;height:26px;border-radius:4px;background:var(--c-block);font-size:11.5px;color:var(--t3);display:grid;place-items:center}
+.stage span.on{background:var(--c-primary);color:#fff}
+.copt{display:flex;align-items:center;gap:8px;padding:0 18px;font-size:13px;color:var(--t2)}
+.copt .chip{background:var(--c-page);height:26px;font-size:12px}
+.copt .chip.on{background:var(--c-primary-bg)}
+.copt .sel{margin-left:auto;font-size:12.5px}
+.copt .sel:after{content:"";display:inline-block;border:4px solid transparent;border-top-color:var(--t3);margin-left:4px;vertical-align:-1px}
+.ring{display:flex;align-items:center;gap:18px;padding:4px 18px}
+.ring .r{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--chart1) 0 42%,var(--chart2) 0 70%,var(--chart3) 0 88%,var(--chart4) 0 100%);position:relative;flex:none}
+.ring .r:after{content:"";position:absolute;inset:22px;border-radius:50%;background:#fff}
+.ring .lgd{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t2)}
+.ring .lgd span{display:flex;align-items:center;gap:6px}
+.ring .lgd i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.ib{display:flex;align-items:center;gap:12px;padding:16px;background:var(--c-sub);color:#fff}
+.ib .ico{background:rgba(255,255,255,.22)}
+.ib .m{flex:1}
+.ib .m b{display:block;font-size:17px}
+.ib .m span{font-size:12px;opacity:.85}
+.ib .qr{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.ib .qr svg{width:18px;height:18px}
+.ib-add{display:flex;align-items:center;gap:8px;margin:-10px 12px 0;background:#fff;border-radius:12px;padding:12px 14px;position:relative;font-size:14.5px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.ib-add .ico{width:26px;height:26px;border-radius:7px}
+.ib-add .ico svg{width:15px;height:15px}
+.ib-add .tx{flex:1}
+.kit .chart{padding-right:22px}
+.kit .chart svg{overflow:visible}
+.ib-tabs{display:flex;border-top:.5px solid var(--c-line2);background:#fff;margin-top:12px}
+.ib-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10.5px;color:var(--t4)}
+.ib-tabs a.on{color:var(--c-sub)}
+.ib-tabs a svg{width:22px;height:22px}
+/* ===== 照源码还原的六组（staff-select / tag-select / template-list / select-type-list / template-preview / template-tool / catalog-list / Trends） ===== */
+.rb .ss{padding-bottom:90px}
+.rb .sc{margin:12px 12px 0;border-radius:6px;background:#fff;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.rb .sct{padding:12px;font-size:14px;font-weight:bold;border-bottom:1px solid #f0f0f0}
+.rb .si{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rb .si .t em,.rb .pir .t em,.rb .pup .t em{color:red;font-style:normal}
+.rb .si .n{display:flex;align-items:center;gap:4px;color:#333;max-width:65%;justify-content:flex-end}
+.rb .si .n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb .ph{color:#999}
+.rb .ar{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);flex:none;margin:0 3px 0 2px;display:inline-block}
+.rb .sl{padding:0 0 50px 12px;position:relative}
+.rb .sv{display:flex;align-items:center;border-bottom:1px solid #e3e3e3;padding:6px 0;font-size:14px;color:#999}
+.rb .sav{width:35px;height:35px;border-radius:12px;margin-right:12px;flex:none;background:linear-gradient(135deg,#9ee3e3,#13c2c2);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.rb .sav.b{background:linear-gradient(135deg,#a9d3fb,#4a90e2)}.rb .sav.o{background:linear-gradient(135deg,#ffc69a,#ff7007)}.rb .sav.p{background:linear-gradient(135deg,#c9c9f6,#8286e9)}.rb .sav.g{background:linear-gradient(135deg,#bfe3cd,#79b090)}
+.rb .lk{position:absolute;left:30%;right:30%;bottom:9px;display:flex;align-items:center;justify-content:center;gap:2px;color:#13c2c2;border:1px solid #13c2c2;border-radius:25px;padding:5px 0;font-size:12px}
+.rb .lk .ar{border-color:#13c2c2}
+.rb .fbg{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 5px 30px;box-shadow:0 -1px 10px rgba(0,0,0,.1);display:flex;justify-content:flex-end;gap:9px;z-index:4}
+.rb .fbg span{width:100px;height:42px;border-radius:6px;display:grid;place-items:center;font-size:16px;font-weight:bold}
+.rb .fbg .cl{background:#fafafa;color:#4ed1d1}
+.rb .fbg .sb2{background:#4ed1d1;color:#fff;margin-right:9px}
+.rb .tb-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.rb .tb-empty .il{width:112px;height:86px;margin:0 auto 6px;border-radius:10px;background:linear-gradient(180deg,#eef3f6,#fff);border:1px solid #e3e8ec;position:relative}
+.rb .tb-empty .il:after{content:"";position:absolute;left:30px;right:30px;top:26px;height:30px;border-radius:6px;background:#dfe6eb}
+.rb .tb-empty span{font-size:12px;color:#747474}
+.rb .ats{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:4px 4px 0 0;padding-bottom:30px}
+.rb .ats .it{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:14px;border-bottom:.5px solid #e5e5e5}
+.rb .ats .ckm{width:10px;height:5px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(-45deg) translateY(-2px)}
+.rb .ats .ft{height:50px;display:grid;place-items:center;font-size:14px;border-top:6px solid #f7f7f7}
+.rb .wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.rb .wx-modal .c{font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
+.rb .wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.rb .wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.rb .wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
+.rb .wx-toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:rgba(17,17,17,.7);color:#fff;border-radius:8px;padding:12px 18px;font-size:15px;z-index:7;max-width:240px;text-align:center}
+.rb .dl .dr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e3e3;padding:6px 12px}
+.rb .dl .l{display:flex;align-items:center;font-size:14px}
+.rb .dl .sav{margin-right:12px}
+.rb .mi{width:19px;height:19px;border-radius:50%;border:1.5px solid red;position:relative;margin-right:12px;flex:none;display:inline-block}
+.rb .mi:after{content:"";position:absolute;left:3px;right:3px;top:7px;height:1.5px;background:red}
+/* tag-select */
+.rb .flt{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.rb .flt .fs{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:4px;height:34px;padding:0 12px;color:#9b9b9b;font-size:13px}
+.rb .sr{width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
+.rb .fi{width:16px;height:14px;margin-left:12px;border-top:1.5px solid #b4b4b4;border-bottom:1.5px solid #b4b4b4;position:relative}
+.rb .fi:after{content:"";position:absolute;left:3px;right:3px;top:5px;height:1.5px;background:#b4b4b4}
+.rb .tr{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#fff;border-bottom:1px solid #e3e3e3;font-size:14px}
+.rb .tr .l{display:flex;align-items:center}
+.rb .cko{width:19px;height:19px;border-radius:50%;border:1px solid #999;margin-right:12px;flex:none;position:relative}
+.rb .cko.on{background:#13c2c2;border-color:#13c2c2}
+.rb .cko.on:after{content:"";position:absolute;left:5px;top:5px;width:7px;height:3.5px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg)}
+.rb .tr .ti{width:35px;height:35px;border-radius:6px;background:rgba(19,194,194,.2);display:grid;place-items:center;margin-right:12px;color:#13c2c2}
+.rb .tr .ti svg{width:17px;height:17px}
+.rb .tft{position:absolute;left:0;right:0;bottom:0;height:81px;background:#f1f1f1;padding:12px 12px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.rb .tft .sc2{display:flex;gap:12px;overflow:hidden;width:calc(100% - 120px)}
+.rb .chp{background:#bdbdbd;border-radius:6px;color:#fff;height:25px;padding:0 6px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px}
+.rb .chp i{font-style:normal;font-size:12px}
+.rb .tft .ok{background:#13c2c2;height:30px;padding:0 12px;color:#fff;border-radius:6px;white-space:nowrap;display:grid;place-items:center;font-size:14px}
+.rb .phone .head-none{background:#f5f6f7}.rb .phone.tealtop .head-none{background:#13c2c2;color:#fff}
+.rb .body.col{display:flex;flex-direction:column}
+.rb .scroll{flex:1;overflow:hidden;position:relative}
+.rb .tsh{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#000;background:#f5f6f7;position:relative}
+.rb .tsh .bk{position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
+.rb .tsh .capsule{top:6px}
+.rb .tsh .done{position:absolute;right:12px;bottom:-1px;background:#13c2c2;color:#fff;font-size:14px;font-weight:400;padding:6px 12px;border-radius:6px;z-index:2}
+.rb .tcn{background:#f5f6f7;color:#999;padding:12px;font-size:13px}
+.rb .tcl{padding:0 12px 12px;background:#fff;display:flex;flex-wrap:wrap}
+.rb .tg{padding:2px 12px;background:#f5f6f7;color:#999;border-radius:4px;margin:12px 12px 0 0;font-size:14px}
+.rb .tg.on{background:#13c2c2;color:#fff}
+/* template-list / select-type-list */
+.rb .tyl{padding:0 12px 100px}
+.rb .tyl .ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.rb .tyl .add{display:flex;align-items:center;gap:6px;font-weight:bold;color:#13c2c2;padding:12px;font-size:14px}
+.rb .tyl .add:before{content:"+";width:18px;height:18px;border-radius:50%;background:#13c2c2;color:#fff;display:grid;place-items:center;font-size:16px;font-weight:400;line-height:1}
+.rb .tyl .cgt{color:#999;padding:8px 12px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rb .tyl .ti{padding:12px 0;margin:0 12px;display:flex;align-items:center;border-bottom:1px solid #f0f0f0}
+.rb .tyl .ti .ic{width:25px;height:25px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+.rb .tyl .ti .ic svg{width:22px;height:22px}
+.rb .tyl .ti .n{flex:1;font-size:15px}
+.rb .tyl .ti .a{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin-right:4px}
+.rb .stl{padding:0 12px 12px}
+.rb .tk{background:#fff;margin-bottom:12px;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.rb .tk:first-child{margin-top:12px}
+.rb .tk .h{padding:8px;border-bottom:1px solid #e5e6e7;color:#999;font-size:14px}
+.rb .tk .g{display:flex;flex-wrap:wrap}
+.rb .tk .gi{width:33.333%;height:100px;padding:12px;text-align:center;border-right:1px solid #e5e6e7;border-bottom:1px solid #e5e6e7;position:relative}
+.rb .tk .gi .ic{width:42px;height:42px;margin:6px auto 0;border-radius:6px;display:grid;place-items:center;color:#13c2c2}
+.rb .tk .gi .ic svg{width:30px;height:30px}
+.rb .tk .gi span{display:block;font-size:13px;color:#000}
+.rb .tk .gi b{position:absolute;right:0;top:0;font-size:8px;font-weight:400;background:#f5f6f7;padding:3px;border-radius:0 0 0 4px}
+/* template-preview / template-tool */
+.rb .tl-h{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#fff;background:#13c2c2;position:relative}
+.rb .tl-h .bk{position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.rb .tl-h .capsule{top:6px}
+.rb .tl-h .more{position:absolute;right:12px;bottom:6px;font-size:27px;font-weight:bold;letter-spacing:1px;line-height:1;z-index:2}
+.rb .tpi{padding:14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e3e3e3}
+.rb .tpi .ic{width:60px;height:60px;border-radius:6px;background:#e7f9f9;display:grid;place-items:center;color:#13c2c2}
+.rb .tpi .ic svg{width:34px;height:34px}
+.rb .tpi .nm{font-size:16px;font-weight:bold}
+.rb .tpi .st{margin-top:2px;font-size:13px;color:#999}
+.rb .att{display:flex;height:44px;border-bottom:.5px solid #e5e5e5}
+.rb .att span{flex:1;display:grid;place-items:center;font-size:14px;color:#333;position:relative}
+.rb .att span.on{color:#13c2c2}
+.rb .att span.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
+.rb .pcd{margin:12px;padding:0 12px;background:#fff;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.rb .pct{padding:12px;margin:0 -12px;font-weight:bold;font-size:14px;border-bottom:1px solid #f0f0f0}
+.rb .pir{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px;gap:8px}
+.rb .pir .t{width:96px;flex:none}
+.rb .pir>span:nth-child(2){flex:1;text-align:right}
+.rb .pup{padding:12px 0;font-size:14px}
+.rb .upb{width:76px;height:76px;margin-top:10px;border:1px dashed #ccc;border-radius:4px;background:#f7f7f7;display:grid;place-items:center}
+.rb .upb:before{content:"+";font-size:30px;font-weight:200;color:#bbb;line-height:1}
+.rb .lgo{flex:none !important;width:40px;height:40px;border:.5px solid #e3e3e3;border-radius:6px;display:grid;place-items:center;color:#13c2c2;margin-left:auto}
+.rb .lgo svg{width:22px;height:22px}
+.rb .ctlx{padding:0 0 12px;background:#f5f6f7}
+.rb .cti{background:#fff;margin:0 12px;padding:0 12px;border-radius:6px}
+.rb .cti .top{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rb .cti .ds{color:#999;font-size:13px}
+.rb .cti .bot{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:#666}
+.rb .cti .l{display:flex;align-items:center}
+.rb .cti .r{display:flex;align-items:center;gap:14px}
+.rb .cti .up,.rb .cti .dn{width:8px;height:8px;border-top:1.6px solid #333;border-left:1.6px solid #333;transform:rotate(45deg);margin-top:4px;display:inline-block}
+.rb .cti .dn{transform:rotate(225deg);margin-top:-4px}
+.rb .cti .dis{border-color:#999}
+.rb .cti .set{border:1px solid #999;color:#999;border-radius:4px;padding:1px 8px;font-size:12px}
+.rb .adi{text-align:center;padding:6px;margin:0 12px 12px;border:1px dashed #13c2c2;color:#13c2c2;border-radius:6px;font-size:14px}
+.rb .afl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:30px}
+.rb .afl .h{height:50px;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;border-bottom:.5px solid #eee}
+.rb .afl .h i{position:absolute;right:16px;font-style:normal;color:#999;font-size:22px}
+.rb .afl .gc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 18px}
+.rb .afl .gc>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#333}
+.rb .afl .gi2{width:70px;height:56px;border-radius:6px;background:#f5f5f5;display:grid;place-items:center;color:#4a90e2}
+.rb .afl .gi2 svg{width:22px;height:22px}
+/* catalog-list / Trends */
+.rb .dh{padding:0 30px}
+.rb .dh .t{margin-top:12px;height:28px}
+.rb .dh .e{padding:6px 0;font-size:14px;color:#999}
+.rb .cl2{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:16px;background:#fff;border-bottom:.5px solid #e5e5e5;position:relative;z-index:1}
+.rb .cl2 .th{width:28px;height:28px;border-radius:4px;background:#fff1e6;color:#ff7007;display:grid;place-items:center}
+.rb .cl2 .th svg{width:18px;height:18px}
+.rb .swp{position:relative;overflow:hidden}
+.rb .swp .rc{position:absolute;right:0;top:0;bottom:0;width:70px;background:red;color:#fff;display:grid;place-items:center;font-size:14px}
+.rb .am{position:absolute;left:38px;right:38px;top:40%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.rb .am .mt{text-align:center;font-size:16px;padding:20px 0 12px}
+.rb .am .in{margin:0 20px 20px;border:.5px solid #e5e5e5;border-radius:4px;padding:8px 10px;color:#999;font-size:14px}
+.rb .am .ft{display:flex;border-top:.5px solid #e5e5e5}
+.rb .am .ft span{flex:1;height:46px;display:grid;place-items:center;font-size:16px;color:#333}
+.rb .am .ft span+span{border-left:.5px solid #e5e5e5;color:#13c2c2}
+.rb .trd{padding:12px;font-size:14px}
+.rb .trd .tyr{font-size:16px}
+.rb .trd .tmo{color:#13c2c2;padding:12px 0}
+.rb .trd .dy{display:flex;margin-bottom:12px}
+.rb .trd .dt{width:15%;padding-top:12px;display:flex;flex-direction:column}
+.rb .trd .dt b{font-size:20px;font-weight:400}
+.rb .trd .dt span{font-size:12px;color:#333}
+.rb .trd .il2{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
+.rb .trd .ii{padding:12px 0;border-bottom:1px solid #e3e3e3}
+.rb .trd .ii:last-child{border-bottom:none}
+.rb .trd .nt{display:flex;align-items:center;gap:4px;color:#999;font-size:14px;margin-bottom:2px}
+.rb .okc{width:14px;height:14px;border-radius:50%;background:#52c41a;position:relative;flex:none}
+.rb .okc:after{content:"";position:absolute;left:4px;top:3.5px;width:5px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
+.rb .trd .ns{display:flex;font-size:16px;font-weight:bold}
+.rb .trd .tm{margin-top:3px;color:#333}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 选择员工 compon/staff-select -->
+<div class="board rb" data-s="staff">
+  <div class="screen" data-cap="选择员工 · 人员执行方式|青底白字导航；三张卡：任务执行方式、人员执行配置（四行）、最终执行人员（前 5 人 +「查看更多」）；底部「取消 / 保存」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
+      <div class="sc"><div class="si" style="border-bottom:0"><span class="t">任务执行方式<em>*</em></span><span class="n"><span>人员执行方式</span><i class="ar"></i></span></div></div>
+      <div class="sc"><div class="sct">人员执行配置</div>
+        <div class="si"><span class="t">通讯录</span><span class="n"><span>共6人</span><i class="ar"></i></span></div>
+        <div class="si"><span class="t">战区标签</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
+        <div class="si"><span class="t">分组标签</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
+        <div class="si" style="border-bottom:0"><span class="t">全部人员</span><span class="n"><span>共6人</span><i class="ar"></i></span></div>
+      </div>
+      <div class="sc"><div class="sct">最终执行人员</div><div class="sl">
+        <div class="sv"><span class="sav">林</span><span>林晓</span></div><div class="sv"><span class="sav b">周</span><span>周宁</span></div><div class="sv"><span class="sav o">陈</span><span>陈默</span></div>
+        <div class="sv"><span class="sav p">王</span><span>王一帆</span></div><div class="sv"><span class="sav g">李</span><span>李可</span></div>
+        <div class="lk"><span>查看更多</span><i class="ar"></i></div>
+      </div></div>
+    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div></div></div>
+  </div>
+  <div class="screen" data-cap="点「任务执行方式」· ActionSheet|两项：人员执行方式（当前项带对勾）/ 门店执行方式；底部「取消」；切换后清空已选，不提示">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
+      <div class="sc"><div class="si" style="border-bottom:0"><span class="t">任务执行方式<em>*</em></span><span class="n"><span>人员执行方式</span><i class="ar"></i></span></div></div>
+      <div class="sc"><div class="sct">人员执行配置</div>
+        <div class="si"><span class="t">通讯录</span><span class="n"><span>共6人</span><i class="ar"></i></span></div>
+        <div class="si"><span class="t">战区标签</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
+      </div>
+    </div>
+      <div class="mask"></div>
+      <div class="ats"><div class="it"><span>人员执行方式</span><i class="ckm"></i></div><div class="it"><span>门店执行方式</span></div><div class="ft"><span>取消</span></div></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="选择员工 · 门店执行方式|门店执行配置一行「配置的门店列表」；未选门店时最终执行门店显示 Empty「暂无数据」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
+      <div class="sc"><div class="si" style="border-bottom:0"><span class="t">任务执行方式<em>*</em></span><span class="n"><span>门店执行方式</span><i class="ar"></i></span></div></div>
+      <div class="sc"><div class="sct">门店执行配置</div><div class="si" style="border-bottom:0"><span class="t">配置的门店列表</span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div></div>
+      <div class="sc"><div class="sct">最终执行门店</div><div style="position:relative;height:244px"><div class="tb-empty"><div class="il"></div><span>暂无数据</span></div></div></div>
+    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div></div></div>
+  </div>
+</div>
+
+<!-- 2 查看更多 / 删除确认 / 派发版 -->
+<div class="board rb" data-s="staff2">
+  <div class="screen" data-cap="查看更多 · AtDrawer|右侧滑出整屏抽屉：每行红色减号 + 头像 + 姓名 + 箭头；底部按钮组「取消 / 关闭」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body" style="background:#fff">
+      <div class="dl">
+        <div class="dr"><span class="l"><i class="mi"></i><span class="sav">林</span><span>林晓</span></span><i class="ar"></i></div>
+        <div class="dr"><span class="l"><i class="mi"></i><span class="sav b">周</span><span>周宁</span></span><i class="ar"></i></div>
+        <div class="dr"><span class="l"><i class="mi"></i><span class="sav o">陈</span><span>陈默</span></span><i class="ar"></i></div>
+        <div class="dr"><span class="l"><i class="mi"></i><span class="sav p">王</span><span>王一帆</span></span><i class="ar"></i></div>
+        <div class="dr"><span class="l"><i class="mi"></i><span class="sav g">李</span><span>李可</span></span><i class="ar"></i></div>
+        <div class="dr"><span class="l"><i class="mi"></i><span class="sav">赵</span><span>赵然</span></span><i class="ar"></i></div>
+      </div>
+      <div class="fbg"><span class="cl">取消</span><span class="sb2">关闭</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="点头像 / 减号 · 删除确认|showModal 无标题「确定要删除员工周宁吗？」，确定后从已选移除；门店为「确定要删除门店…吗？」">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
+      <div class="sc"><div class="sct">最终执行人员</div><div class="sl">
+        <div class="sv"><span class="sav">林</span><span>林晓</span></div><div class="sv"><span class="sav b">周</span><span>周宁</span></div><div class="sv"><span class="sav o">陈</span><span>陈默</span></div>
+        <div class="sv"><span class="sav p">王</span><span>王一帆</span></div><div class="sv"><span class="sav g">李</span><span>李可</span></div>
+        <div class="lk"><span>查看更多</span><i class="ar"></i></div>
+      </div></div>
+    </div>
+      <div class="mask"></div>
+      <div class="wx-modal"><div class="c">确定要删除员工周宁吗？</div><div class="b"><span>取消</span><span>确定</span></div></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="选择员工 · 门店派发版（staff-selectTwo）|执行配置：门店*、是否企业内派发*（是 / 否）；选「否」出现报名配置：门店大小*、价格方式*、价格* 元">
+    <div class="phone" data-head="brand" data-title="选择员工" data-back><div class="body"><div class="ss">
+      <div class="sc"><div class="sct">执行配置</div>
+        <div class="si"><span class="t">门店<em>*</em></span><span class="n"><span>鲜果时光南京西路店</span><i class="ar"></i></span></div>
+        <div class="si"><span class="t">是否企业内派发<em>*</em></span><span class="n"><span>否</span><i class="ar"></i></span></div>
+      </div>
+      <div class="sc"><div class="sct">报名配置</div>
+        <div class="si"><span class="t">门店大小<em>*</em></span><span class="n"><span class="ph">例：150平米</span></span></div>
+        <div class="si"><span class="t">价格方式<em>*</em></span><span class="n"><span class="ph">请选择</span><i class="ar"></i></span></div>
+        <div class="si" style="border-bottom:0"><span class="t">价格<em>*</em></span><span class="n"><span class="ph">请输入价格</span><span style="color:#333;margin-left:4px">元</span></span></div>
+      </div>
+    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div></div></div>
+  </div>
+</div>
+
+<!-- 3 选择标签 -->
+<div class="board rb" data-s="tag">
+  <div class="screen" data-cap="选择标签 · 第一层（taro-base tag-select）|灰底搜索框「请输入名称」+ 筛选图标；行：勾选圈 · 标签图标 · 名称 · 箭头；底部灰条：已选横滚 +「确定 · N」">
+    <div class="phone" data-head="brand" data-title="选择标签" data-back><div class="body">
+      <div class="flt"><div class="fs"><i class="sr"></i><span>请输入名称</span></div><i class="fi"></i></div>
+      <div class="tr"><span class="l"><i class="cko on"></i><span class="ti"><i data-i="tag"></i></span><span>华东战区</span></span><i class="ar"></i></div>
+      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>华南战区</span></span><i class="ar"></i></div>
+      <div class="tr"><span class="l"><i class="cko on"></i><span class="ti"><i data-i="tag"></i></span><span>华北战区</span></span><i class="ar"></i></div>
+      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>西南战区</span></span><i class="ar"></i></div>
+      <div class="tft"><div class="sc2"><span class="chp"><span>华北战区</span><i>×</i></span><span class="chp"><span>华东战区</span><i>×</i></span></div><span class="ok">确定 · 2</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="选择标签 · 下钻|战区类点行再开一层本页（标题为上级名称）；确定时 navigateBack 回退 level 层">
+    <div class="phone" data-head="brand" data-title="华东战区" data-back><div class="body">
+      <div class="flt"><div class="fs"><i class="sr"></i><span>请输入名称</span></div><i class="fi"></i></div>
+      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>上海区</span></span><i class="ar"></i></div>
+      <div class="tr"><span class="l"><i class="cko on"></i><span class="ti"><i data-i="tag"></i></span><span>杭州区</span></span><i class="ar"></i></div>
+      <div class="tr"><span class="l"><i class="cko"></i><span class="ti"><i data-i="tag"></i></span><span>南京区</span></span><i class="ar"></i></div>
+      <div class="tft"><div class="sc2"><span class="chp"><span>杭州区</span><i>×</i></span><span class="chp"><span>华北战区</span><i>×</i></span><span class="chp"><span>华东战区</span><i>×</i></span></div><span class="ok">确定 · 3</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="标签列表 · 平铺（compon/tag/tag-select-list）|自绘浅灰顶栏：返回 + 粗体标题 + 青色「完成」（压在胶囊上）；已选区（空时「暂无已选择标签」）+ 按分类分组的标签块">
+    <div class="phone" data-head="none" style="--hd:#f5f6f7"><div class="body col">
+      <div class="tsh"><i class="bk"></i><span>选择标签</span><span class="capsule"><i></i><u></u></span><span class="done">完成</span></div>
+      <div class="scroll" style="background:#fff">
+        <div class="tcl"><span class="tg on">高价值</span><span class="tg on">复购</span></div>
+        <div class="tcn">客户等级</div><div class="tcl"><span class="tg on">高价值</span><span class="tg">普通</span><span class="tg">沉睡</span></div>
+        <div class="tcn">消费偏好</div><div class="tcl"><span class="tg">果切</span><span class="tg on">复购</span><span class="tg">鲜榨</span><span class="tg">礼盒</span></div>
+        <div class="tcn">来源渠道</div><div class="tcl"><span class="tg">门店扫码</span><span class="tg">朋友圈</span><span class="tg">社群</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- 4 类型列表 -->
+<div class="board rb" data-s="type">
+  <div class="screen" data-cap="类型列表 · 管理（compon/list/template-list）|白底导航「门店类型列表」；「⊕ 新增分类」卡；调用方预置分组在前、自建分类在后，行：图标 + 名称 + 箭头；底部「取消 / 新增类型」">
+    <div class="phone" data-head="white" data-title="门店类型列表" data-back><div class="body"><div class="tyl">
+      <div class="ci"><div class="add"><span>新增分类</span></div></div>
+      <div class="ci"><div class="cgt">零售</div>
+        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">实体店铺</span><i class="a"></i></div>
+        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">商城店铺</span><i class="a"></i></div>
+        <div class="ti" style="border-bottom:0"><span class="ic"><i data-i="shop"></i></span><span class="n">知识店铺</span><i class="a"></i></div></div>
+      <div class="ci"><div class="cgt">电商</div>
+        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">微信小店</span><i class="a"></i></div>
+        <div class="ti"><span class="ic"><i data-i="shop"></i></span><span class="n">京东店铺</span><i class="a"></i></div>
+        <div class="ti" style="border-bottom:0"><span class="ic"><i data-i="shop"></i></span><span class="n">淘宝店铺</span><i class="a"></i></div></div>
+      <div class="ci"><div class="cgt">社区店</div>
+        <div class="ti" style="border-bottom:0"><span class="ic"><i data-i="tag"></i></span><span class="n">社区团购点</span><i class="a"></i></div></div>
+    </div><div class="fbg"><span class="cl">取消</span><span class="sb2">新增类型</span></div></div></div>
+  </div>
+  <div class="screen" data-cap="选择类型（taro-base select-type-list）|青底白字导航「选择类型」（或调用方 headTitle）；分组白卡 + 三列宫格（图标 + 名称）；系统预置分组的格子右上角「系统」">
+    <div class="phone" data-head="brand" data-title="选择类型" data-back><div class="body"><div class="stl">
+      <div class="tk"><div class="h">零售</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>实体店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>商城店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>知识店铺</span><b>系统</b></div></div></div>
+      <div class="tk"><div class="h">电商</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>微信小店</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>京东店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>淘宝店铺</span><b>系统</b></div></div></div>
+      <div class="tk"><div class="h">社区店</div><div class="g"><div class="gi"><span class="ic"><i data-i="tag"></i></span><span>社区团购点</span></div></div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="选择类型 · 待开放 / 未配置路径|点 disabled 的类型 toast「该类型待开放」；类型与调用方都没给路径时 toast「未配置路径信息」">
+    <div class="phone" data-head="brand" data-title="选择类型" data-back><div class="body"><div class="stl">
+      <div class="tk"><div class="h">零售</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>实体店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>商城店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>知识店铺</span><b>系统</b></div></div></div>
+      <div class="tk"><div class="h">电商</div><div class="g"><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>微信小店</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>京东店铺</span><b>系统</b></div><div class="gi"><span class="ic"><i data-i="shop"></i></span><span>淘宝店铺</span><b>系统</b></div></div></div>
+    </div><div class="wx-toast"><span>该类型待开放</span></div></div></div>
+  </div>
+</div>
+
+<!-- 5 类型详情与编辑 -->
+<div class="board rb" data-s="typeform">
+  <div class="screen" data-cap="类型预览（compon/add/template-preview）|自绘青色顶栏只有返回与右侧「...」（无标题）；图标 + 名称 +「已启用」；类型 / 规则两个页签；控件按只读样式渲染；底部「取消 / 编辑」">
+    <div class="phone tealtop" data-head="none"><div class="body col" style="background:#fff">
+      <div class="tl-h head-brand"><i class="bk"></i><span></span><span class="capsule"><i></i><u></u></span><span class="more">...</span></div>
+      <div class="scroll">
+        <div class="tpi"><span class="ic"><i data-i="shop"></i></span><div><div class="nm">社区团购点</div><div class="st">已启用</div></div></div>
+        <div class="att"><span class="on">类型</span><span>规则</span></div>
+        <div class="pcd"><div class="pct">基本信息</div>
+          <div class="pir"><span class="t">团购点名称<em>*</em></span><span class="ph">请输入团购点名称</span></div>
+          <div class="pir"><span class="t">团长电话<em>*</em></span><span class="ph">请输入团长电话</span></div>
+          <div class="pup"><span class="t">门头照片<em>*</em></span><div class="upb"></div></div>
+        </div>
+      </div>
+      <div class="fbg"><span class="cl">取消</span><span class="sb2" style="background:#13c2c2">编辑</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="添加类型（compon/add/template-tool）|青底白字导航；类型 / 规则页签；基本信息：类型名称*（≤6 字）、类型图标*、类型分类；控件配置：每个控件一张卡（标题输入、说明、⊖ 属性、上 / 下移、设置）；虚线「新增控件」">
+    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body">
+      <div class="att" style="background:#fff"><span class="on">类型</span><span>规则</span></div>
+      <div class="pcd" style="margin-top:12px"><div class="pct">基本信息</div>
+        <div class="pir"><span class="t">类型名称<em>*</em></span><span>社区团购点</span></div>
+        <div class="pir"><span class="t">类型图标<em>*</em></span><span class="lgo"><i data-i="tag"></i></span><i class="ar"></i></div>
+        <div class="pir" style="border-bottom:0"><span class="t">类型分类</span><span>社区店</span><i class="ar"></i></div>
+      </div>
+      <div class="pcd" style="border-radius:6px 6px 0 0;margin-bottom:0"><div class="pct" style="border-bottom:0">控件配置</div></div>
+      <div class="ctlx"><div class="cti"><div class="top"><span>团购点名称</span><span class="ds">待填写者输入</span></div><div class="bot"><span class="l"><i class="mi"></i><span>文本</span></span><span class="r"><i class="up"></i><i class="dn dis"></i><span class="set">设置</span></span></div></div></div>
+      <div class="ctlx" style="padding-top:0"><div class="cti"><div class="top"><span class="ph">请输入控件标题</span><span class="ds">待填写者上传</span></div><div class="bot"><span class="l"><i class="mi"></i><span>图片</span></span><span class="r"><i class="up"></i><i class="dn dis"></i><span class="set">设置</span></span></div></div></div>
+      <div class="adi"><span>新增控件</span></div>
+      <div class="fbg"><span class="cl">取消</span><span class="sb2">保存</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="新增控件 · 控件库（AtFloatLayout）|19 种控件宫格，只有文本、图片可用；其余点了 toast「功能待开放」；有未命名控件时先 toast「请输入控件标题」">
+    <div class="phone" data-head="brand" data-title="添加类型" data-back><div class="body">
+      <div class="att" style="background:#fff"><span class="on">类型</span><span>规则</span></div>
+      <div class="mask"></div>
+      <div class="afl"><div class="h"><span>控件库</span><i>×</i></div><div class="gc">
+        <div><span class="gi2"><i data-i="edit"></i></span><span>文本</span></div><div><span class="gi2"><i data-i="image"></i></span><span>图片</span></div><div><span class="gi2"><i data-i="edit"></i></span><span>多行文本</span></div><div><span class="gi2"><i data-i="chart"></i></span><span>数字</span></div>
+        <div><span class="gi2"><i data-i="trade"></i></span><span>金额</span></div><div><span class="gi2"><i data-i="chart"></i></span><span>公式</span></div><div><span class="gi2"><i data-i="calendar"></i></span><span>日期</span></div><div><span class="gi2"><i data-i="calendar"></i></span><span>日期+时间</span></div>
+        <div><span class="gi2"><i data-i="calendar"></i></span><span>时长</span></div><div><span class="gi2"><i data-i="filter"></i></span><span>单选</span></div><div><span class="gi2"><i data-i="filter"></i></span><span>多选</span></div><div><span class="gi2"><i data-i="user"></i></span><span>成员</span></div>
+        <div><span class="gi2"><i data-i="users"></i></span><span>部门</span></div><div><span class="gi2"><i data-i="location"></i></span><span>位置</span></div><div><span class="gi2"><i data-i="link"></i></span><span>附件</span></div><div><span class="gi2"><i data-i="layers"></i></span><span>关联申请单</span></div>
+        <div><span class="gi2"><i data-i="layers"></i></span><span>明细</span></div><div><span class="gi2"><i data-i="edit"></i></span><span>说明文字</span></div><div><span class="gi2"><i data-i="phone"></i></span><span>手机号</span></div>
+      </div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- 6 分类列表与所有动态 -->
+<div class="board rb" data-s="catalog">
+  <div class="screen" data-cap="分类列表（compon/list/catalog-list）|白底导航「分类列表」；说明「左滑回收」；AtListItem 行（缩略图 + 名称），左滑露出红色「回收」；底部「取消 / 新增分类」">
+    <div class="phone" data-head="white" data-title="分类列表" data-back><div class="body" style="background:#fff">
+      <div class="dh"><div class="t"></div><div class="e">左滑回收</div></div>
+      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>零售</span></div>
+      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>电商</span></div>
+      <div class="swp"><div class="cl2" style="transform:translateX(-70px)"><span class="th"><i data-i="layers"></i></span><span>社区店</span></div><span class="rc">回收</span></div>
+      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>快闪店</span></div>
+      <div class="fbg"><span class="cl">取消</span><span class="sb2">新增分类</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="新增 / 编辑分类 · AtModal|标题「添加分类」（编辑时「编辑分类」）+ 输入框「请输入分类名称」；取消 / 确定；接口失败也 toast「新增成功」/「修改成功」">
+    <div class="phone" data-head="white" data-title="分类列表" data-back><div class="body" style="background:#fff">
+      <div class="dh"><div class="t"></div><div class="e">左滑回收</div></div>
+      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>零售</span></div>
+      <div class="cl2"><span class="th"><i data-i="layers"></i></span><span>电商</span></div>
+      <div class="mask"></div>
+      <div class="am"><div class="mt">添加分类</div><div class="in"><span>请输入分类名称</span></div><div class="ft"><span>取消</span><span>确定</span></div></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="所有动态（taro-base Trends）|青底白字导航；年 → 月（青字）→ 日（日期 + 今天 / 周几）；灰底条目：对勾图标 + 对象名称、操作人 + 动作、时间；任何条目点击都进计划详情">
+    <div class="phone" data-head="brand" data-title="所有动态" data-back><div class="body" style="background:#fff"><div class="trd">
+      <div class="tyr">2026年</div><div class="tmo">12月</div>
+      <div class="dy"><div class="dt"><b>9</b><span>今天</span></div><div class="il2">
+        <div class="ii"><div class="nt"><i class="okc"></i><span>鲜果时光南京西路店</span></div><div class="ns"><span>林晓</span><span>&nbsp;&nbsp;编辑门店&nbsp;&nbsp;</span></div><div class="tm"><span>10:24</span></div></div>
+        <div class="ii"><div class="nt"><i class="okc"></i><span>鲜果时光静安店</span></div><div class="ns"><span>周宁</span><span>&nbsp;&nbsp;新增门店&nbsp;&nbsp;</span></div><div class="tm"><span>09:02</span></div></div>
+      </div></div>
+      <div class="dy"><div class="dt"><b>8</b><span>周二</span></div><div class="il2">
+        <div class="ii"><div class="nt"><i class="okc"></i><span>未查询到相关信息</span></div><div class="ns"><span>陈默</span><span>&nbsp;&nbsp;删除门店&nbsp;&nbsp;</span></div><div class="tm"><span>17:45</span></div></div>
+      </div></div>
+    </div></div></div>
+  </div>
+</div>
+
+
+<!-- 7 组件板 · 一 -->
+<div class="board" data-s="kit1">
+  <div class="screen" data-cap="重构后 · 组件板 · 单元格与列表|list-item · cell · kv · check-list；行高 50，分割线左缩进 14">
+    <div class="kit">
+      <div class="kit-h">单元格与列表</div>
+      <div class="kit-s"><code>list-item</code><span>标题 / 值 / 箭头 / 必填 / 开关</span></div>
+      <div class="well"><div class="cells">
+        <div class="cell link"><span class="ico s"><i data-i="product"></i></span><span>我的订单</span></div>
+        <div class="cell link"><span class="flex1">门店<span style="color:var(--c-danger)"> *</span></span><span class="v">南京西路店</span></div>
+        <div class="cell"><span class="flex1">发送欢迎语</span><span class="switch on"></span></div>
+        <div class="cell"><span class="flex1">营业面积</span><span class="ph">请输入</span></div>
+      </div></div>
+      <div class="kit-s"><code>list</code><span>头像 + 两行 + 右侧辅助</span></div>
+      <div class="well"><div class="list" style="margin:0 10px;border-radius:12px">
+        <div class="li"><span class="avatar s">林</span><span class="m"><span class="t"><span>林晓</span><span class="tag">管理员</span></span><span class="d" style="display:block">鲜果时光（华东）</span></span><span class="r">12/09</span></div>
+        <div class="li"><span class="avatar s o">周</span><span class="m"><span class="t"><span>周宁</span><span class="tag o">店长</span></span><span class="d" style="display:block">南京西路店</span></span><span class="r">12/08</span></div>
+      </div></div>
+      <div class="kit-s"><code>kv</code><span>详情键值</span></div>
+      <div class="well"><div class="card" style="margin:0 10px"><dl class="kv"><dt>订单号</dt><dd>DD20261209001</dd><dt>下单时间</dt><dd>2026-12-09 10:32</dd><dt>实付</dt><dd>¥ 128.00</dd></dl></div></div>
+      <div class="kit-s"><code>check-list</code><span>单选 / 多选</span></div>
+      <div class="chk-row"><label><span class="radio on"></span><span>体验价</span></label><label><span class="radio"></span><span>常规价</span></label><label><span class="check on"></span><span>买单</span></label><label><span class="check"></span><span>外卖</span></label></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="重构后 · 组件板 · 卡片、标签与按钮|fb-card · doc-header · tag · button · bottom-btn-group">
+    <div class="kit">
+      <div class="kit-h">卡片、标签与按钮</div>
+      <div class="kit-s"><code>fb-card</code><span>标题 + extra + 查看全部</span></div>
+      <div class="well"><div class="card" style="margin:0 10px"><div class="card-h"><span>门店动态</span><span class="more">查看全部</span></div><div class="stats c2"><div class="stat"><b>128</b><span>门店数</span></div><div class="stat"><b>96</b><span>本月活跃</span></div></div></div></div>
+      <div class="kit-s"><code>doc-header</code><span>标题 + 说明</span></div>
+      <div style="padding:0 18px"><div class="bold">配置使用范围</div><div class="small muted">设置后，仅范围内的员工可见此类型</div></div>
+      <div class="kit-s"><code>tag</code><span>六种语义色</span></div>
+      <div class="tags" style="padding:0 18px"><span class="tag">已启用</span><span class="tag o">招募中</span><span class="tag r">已过期</span><span class="tag w">待审核</span><span class="tag b">进行中</span><span class="tag g">已结束</span></div>
+      <div class="kit-s"><code>button</code><span>主 / 描边 / 灰 / 危险 / 小号</span></div>
+      <div class="row btns"><span class="btn">主按钮</span><span class="btn ghost">描边</span><span class="btn gray">次要</span><span class="btn danger">删除</span><span class="btn sm">小号</span><span class="btn sm ghost">小号</span></div>
+      <div class="kit-s"><code>bottom-btn-group</code><span>预览 + 取消 / 保存，提交中防重</span></div>
+      <div class="bar-demo"><div class="footer-bar bbg"><span class="pv"><i data-i="image"></i><span>预览</span></span><span class="btn lite">取消</span><span class="btn pl">保存</span></div></div>
+      <div class="kit-s"><code>bottom-btn-group</code><span>提交中</span></div>
+      <div class="bar-demo"><div class="footer-bar bbg"><span class="btn lite">取消</span><span class="btn pl" style="opacity:.7"><span class="spin" style="border-color:rgba(255,255,255,.4);border-top-color:#fff;margin-right:6px"></span><span>保存中</span></span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="重构后 · 组件板 · 搜索筛选与状态|search-filter · chips · filter · seg · empty · 骨架 / 加载 / 到底 / 失败">
+    <div class="kit">
+      <div class="kit-h">搜索筛选与状态</div>
+      <div class="kit-s"><code>search-filter</code><span>键盘「搜索」生效；排序 ActionSheet</span></div>
+      <div class="well"><div class="sbar" style="background:none;padding:0 10px"><div class="search" style="background:#fff"><span>请输入名称</span></div><span class="srt" style="background:#fff"><i data-i="sort"></i></span></div></div>
+      <div class="kit-s"><code>chips</code><span>/</span><code>filter</code><span>/</span><code>seg</code></div>
+      <div class="well" style="padding:0">
+        <div class="chips"><span class="chip on">全部</span><span class="chip">营业中</span><span class="chip">已闭店</span><span class="chip dd">更多</span></div>
+        <div class="filter"><a class="on">城市</a><a>战区</a><a>类型</a></div>
+        <div class="seg"><a class="on">类型</a><a>规则</a><a>动态</a></div>
+      </div>
+      <div class="kit-s"><code>empty</code></div>
+      <div class="empty" style="padding:6px 0 4px">暂无数据</div>
+      <div class="kit-s"><code>paged-list</code><span>骨架 · 加载中 · 到底 · 失败重试</span></div>
+      <div style="padding:0 18px"><div class="skel" style="height:12px;width:60%"></div><div class="sp" style="height:8px"></div><div class="skel" style="height:12px;width:85%"></div></div>
+      <div class="loading"><span class="spin"></span><span>加载中</span></div>
+      <div class="nomore">— 没有更多了 —</div>
+      <div class="failed">加载失败，<span>点击重试</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8 组件板 · 二 -->
+<div class="board" data-s="kit2">
+  <div class="screen" data-cap="重构后 · 组件板 · 弹层|action-sheet（带选中态）· modal · toast · bottom-popup">
+    <div class="kit">
+      <div class="kit-h">弹层</div>
+      <div class="kit-s"><code>action-sheet</code><span>单选，选中项 ✓，再点取消</span></div>
+      <div class="demo"><div class="mask"></div><div class="sheet as" style="padding-bottom:0"><div class="tl">排序方式</div><a class="on">按添加时间 ↓</a><a>按名称</a><a class="cancel">取消</a></div></div>
+      <div class="kit-s"><code>modal</code><span>/</span><code>toast</code></div>
+      <div class="demo sm"><div class="mask"></div><div class="modal" style="left:44px;right:44px"><div class="mt">确定删除？</div><div class="mc">删除后不可恢复。</div><div class="mb"><a>取消</a><a style="color:var(--c-danger)">删除</a></div></div></div>
+      <div style="height:10px"></div>
+      <div class="demo" style="height:80px;background:#fff"><div class="toast" style="top:50%">保存成功</div></div>
+      <div class="kit-s"><code>bottom-popup</code><span>标题 + 内容 + 底部按钮</span></div>
+      <div class="demo"><div class="mask"></div><div class="sheet" style="padding-bottom:12px"><div class="sheet-h"><span>选择城市</span><span class="x">×</span></div><div class="seg" style="border-top:.5px solid var(--c-line2)"><a class="on">上海市</a><a>静安区</a><a>请选择</a></div><div class="cells" style="margin:8px 0 0;border-radius:0"><div class="cell"><span>静安区</span></div><div class="cell"><span>徐汇区</span></div></div></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="重构后 · 组件板 · 上传与选择|image-upload 三种形态 · grid-checked · stage · icon-selector">
+    <div class="kit">
+      <div class="kit-h">上传与选择</div>
+      <div class="kit-s"><code>image-upload type=grid</code><span>选图即上传</span></div>
+      <div class="ups"><span class="up-img" style="background:linear-gradient(135deg,#ffd2ad,#ff9d57)"><span class="x">×</span></span><span class="up-img" style="background:linear-gradient(135deg,#c8f0e0,#79b090)"><span class="x">×</span></span><span class="up-img" style="background:linear-gradient(135deg,#d6e6fb,#6abcf6)"><span class="x">×</span></span><span class="upload">+</span></div>
+      <div class="kit-s"><code>image-upload type=list</code></div>
+      <div class="well"><div class="cells"><div class="cell"><span class="flex1">图片附件</span><span class="pri small">点击上传</span></div></div></div>
+      <div class="kit-s"><code>image-upload type=cover</code></div>
+      <div class="cover"><span>点击切换</span></div>
+      <div class="kit-s"><code>grid-checked</code><span>单选可取消</span></div>
+      <div class="gck"><span>广东省</span><span class="on">浙江省</span><span>江苏省</span><span>上海市</span><span>四川省</span><span>湖北省</span></div>
+      <div class="kit-s"><code>stage</code><span>进度段</span></div>
+      <div class="stage"><span class="on">线索</span><span class="on">意向</span><span class="on">洽谈</span><span>签约</span><span>复购</span></div>
+      <div class="kit-s"><code>icon-selector</code><span>类型图标</span></div>
+      <div class="ups"><span class="lg"><i data-i="shop"></i></span><span class="lg" style="background:var(--c-sub)"><i data-i="star"></i></span><span class="lg" style="background:#8286e9"><i data-i="brief"></i></span><span class="lg" style="background:#79b090"><i data-i="device"></i></span><span class="lg" style="background:#6abcf6"><i data-i="calendar"></i></span><span class="lg" style="background:#ce4f48"><i data-i="coupon"></i></span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="重构后 · 组件板 · 图表与外壳|chart-options · ec-chart 折线 / 柱 / 环形 · stats · rank · info-page">
+    <div class="kit">
+      <div class="kit-h">图表与外壳</div>
+      <div class="kit-s"><code>chart-options</code><span>/</span><code>ec-chart</code><span>五色折线</span></div>
+      <div class="copt"><span class="chip on">日</span><span class="chip">周</span><span class="chip">月</span><span class="sel">近 7 日</span></div>
+      <div class="chart" data-line="12,18,15,22,19,30,26;8,10,12,9,14,16,18" data-x="12/3,12/4,12/5,12/6,12/7,12/8,12/9" data-c="1,2" style="height:140px"></div>
+      <div class="legend"><span><i style="background:var(--chart1)"></i>新增</span><span><i style="background:var(--chart2)"></i>活跃</span></div>
+      <div class="chart" data-type="bar" data-line="32,45,28,51,40;20,26,18,30,22" data-x="周一,周二,周三,周四,周五" data-c="3,4" style="height:120px;margin-bottom:14px"></div>
+      <div class="ring"><span class="r"></span><span class="lgd"><span><i style="background:var(--chart1)"></i>门店活码 42%</span><span><i style="background:var(--chart2)"></i>群聊 28%</span><span><i style="background:var(--chart3)"></i>名片 18%</span><span><i style="background:var(--chart4)"></i>其他 12%</span></span></div>
+      <div class="kit-s"><code>rank</code></div>
+      <div class="rank"><span class="n">1</span><span style="width:76px">南京西路店</span><span class="bar"><i style="width:92%"></i></span><span class="small muted">284</span></div>
+      <div class="rank"><span class="n">2</span><span style="width:76px">徐家汇店</span><span class="bar"><i style="width:70%"></i></span><span class="small muted">216</span></div>
+      <div class="kit-s"><code>info-page</code><span>模块首页外壳：彩色头部 + 创建入口 + 底部分栏</span></div>
+      <div class="well" style="padding:0;background:var(--c-page)">
+        <div class="ib"><span class="ico"><i data-i="shop"></i></span><span class="m"><b>门店</b><span>管理 128 家门店</span></span><span class="qr"><i data-i="qr"></i></span></div>
+        <div class="ib-add"><span class="ico"><i data-i="plus"></i></span><span class="tx">创建一个门店</span><span class="muted">›</span></div>
+        <div class="ib-tabs"><a class="on"><i data-i="home"></i><span>首页</span></a><a><i data-i="material"></i><span>列表</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

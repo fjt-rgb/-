@@ -1,0 +1,8 @@
+<view class="wrap {{sticky ? 'sticky' : ''}} {{variant}}">
+  <view class="box">
+    <view class="ic"></view>
+    <input class="input" value="{{kw}}" placeholder="{{placeholder}}" placeholder-class="ph" confirm-type="search" bindinput="onInput" bindconfirm="onConfirm" />
+    <view wx:if="{{kw}}" class="clear" bindtap="onClear">×</view>
+  </view>
+  <slot></slot>
+</view>

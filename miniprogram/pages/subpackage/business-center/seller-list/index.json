@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "服务商",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "seller-list-view": "../components/seller-list-view/index" }
+}

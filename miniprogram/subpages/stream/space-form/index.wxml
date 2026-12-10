@@ -1,0 +1,50 @@
+<view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="onRetry" />
+<block wx:else>
+  <tabs items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+  <view wx:if="{{tab === 0}}" class="card">
+    <view class="card-title">基本信息</view>
+    <view class="row">
+      <view class="label">{{kind === 'union' ? '联盟名称' : '上下游名称'}}<text class="req">*</text></view>
+      <input class="val" placeholder="请填写" placeholder-class="ph" value="{{form.name}}" data-key="name" bindinput="onInput" />
+    </view>
+    <block wx:if="{{kind === 'stream'}}">
+      <view wx:if="{{parentId}}" class="row"><view class="label">上游</view><view class="val">{{parentName || '-'}}</view></view>
+      <view class="row" hover-class="hover" bindtap="onGroup"><view class="label">所属分组</view><view class="val {{form.catalog ? '' : 'ph'}}">{{form.catalog.name || '未分组'}}</view><view class="chev"></view></view>
+      <view class="row">
+        <view class="label">期望参与人数<text class="req">*</text></view>
+        <input class="val" type="number" placeholder="请填写" placeholder-class="ph" value="{{form.expectNum}}" data-key="expectNum" bindinput="onInput" />
+      </view>
+    </block>
+    <view class="row col">
+      <view class="label">{{kind === 'union' ? '招募要求' : '简介'}}<text class="req">*</text></view>
+      <textarea class="ta" maxlength="500" placeholder="{{kind === 'union' ? '请填写招募要求' : '请填写上下游简介'}}" placeholder-class="ph" value="{{form.brief}}" data-key="brief" bindinput="onInput" />
+    </view>
+    <view class="row col">
+      <view class="label">封面<text class="req">*</text></view>
+      <image-upload value="{{form.cover}}" max="{{1}}" bind:change="onCover" />
+    </view>
+  </view>
+  <view wx:else class="card">
+    <view class="row col">
+      <view class="label-row"><view class="label">管理员<text class="req">*</text></view><view class="pick" hover-class="hover" bindtap="onAddStaff">选择<view class="chev"></view></view></view>
+      <view class="staffs">
+        <view wx:for="{{form.staffs}}" wx:key="id" class="staff">
+          <ww-open-data type="userName" openid="{{item.id}}" corpid="{{sellerId}}" />
+          <text class="x" data-i="{{index}}" bindtap="onRemoveStaff">×</text>
+        </view>
+        <text wx:if="{{!form.staffs.length}}" class="ph">未选择</text>
+      </view>
+    </view>
+    <view class="row" hover-class="hover" bindtap="onTags">
+      <view class="label">{{kind === 'union' ? '联盟标签' : '上下游标签'}}</view>
+      <view class="val tags">
+        <text wx:for="{{form.tags}}" wx:key="id" class="tag">{{item.name}}</text>
+        <text wx:if="{{!form.tags.length}}" class="ph">未设置</text>
+      </view>
+      <view class="chev"></view>
+    </view>
+    <view wx:if="{{kind === 'stream' && id}}" class="danger" hover-class="hover" bindtap="onDissolve">解散此上下游</view>
+  </view>
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+</block>

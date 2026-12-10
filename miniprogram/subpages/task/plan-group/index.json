@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "计划内分组", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "task-card": "../components/task-card/index" } }

@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "客户详情",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "cell": "/components/cell/index", "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index" }
+}

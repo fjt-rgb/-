@@ -1,0 +1,13 @@
+<view class="list">
+  <view wx:for="{{blocks}}" wx:key="index" class="item">
+    <text wx:if="{{item.kind === 'text'}}" class="text" user-select>{{item.text}}</text>
+    <image wx:elif="{{item.kind === 'big'}}" class="big" src="{{item.urls[0]}}" mode="widthFix" lazy-load data-urls="{{item.urls}}" data-cur="{{item.urls[0]}}" bindtap="onPreview" />
+    <view wx:elif="{{item.kind === 'grid'}}" class="grid">
+      <image wx:for="{{item.urls}}" wx:for-item="u" wx:key="*this" class="cell" src="{{u}}" mode="aspectFill" lazy-load data-urls="{{item.urls}}" data-cur="{{u}}" bindtap="onPreview" />
+    </view>
+    <video wx:elif="{{item.kind === 'video'}}" class="video" src="{{item.urls[0]}}" />
+    <view wx:elif="{{item.kind === 'address'}}" class="addr" data-loc="{{item.loc}}" bindtap="onLocation">
+      <image class="addr-ic" src="https://feibingassets.cdn.bcebos.com/icon/%E5%AE%9A%E4%BD%8D.svg" mode="widthFix" />{{item.name}}
+    </view>
+  </view>
+</view>

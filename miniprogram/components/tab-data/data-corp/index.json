@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "corp-base": "../corp-base/index",
+    "shop-board": "../shop-board/index",
+    "rank-list": "../rank-list/index",
+    "corp-ops": "../corp-ops/index"
+  }
+}

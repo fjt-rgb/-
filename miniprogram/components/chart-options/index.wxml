@@ -1,0 +1,9 @@
+<view class="opts">
+  <view wx:if="{{!hideTitle}}" class="name">{{title}}</view>
+  <scroll-view wx:if="{{type === 'tags'}}" class="tags" scroll-x enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{items}}" wx:key="*this" class="tag {{index === current ? 'on' : ''}}" hover-class="tag-hover" data-i="{{index}}" bindtap="onTag">{{item}}</view>
+  </scroll-view>
+  <picker wx:else mode="selector" range="{{items}}" value="{{current}}" bindchange="onPick">
+    <view class="sel">{{items[current]}}<view class="down"></view></view>
+  </picker>
+</view>

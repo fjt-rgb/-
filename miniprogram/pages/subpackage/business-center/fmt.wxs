@@ -1,0 +1,30 @@
+// 时间展示格式化（数据保持毫秒时间戳，展示时再格式化）
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function toDate(v) {
+  if (typeof v === 'number') return getDate(v);
+  var s = v + '';
+  if (getRegExp('^\\d+$').test(s)) return getDate(parseInt(s));
+  return getDate(s.replace(getRegExp('-', 'g'), '/'));
+}
+
+/** kind: 'date' YYYY-MM-DD · 'min' YYYY-MM-DD HH:mm · 'sec' YYYY-MM-DD HH:mm:ss */
+function time(v, kind) {
+  if (!v) return '—';
+  var d = toDate(v);
+  if (isNaN(d.getTime())) return '—';
+  var s = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  if (kind === 'date') return s;
+  s = s + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  if (kind === 'sec') s = s + ':' + pad(d.getSeconds());
+  return s;
+}
+
+/** 店铺有效期：按时间戳比较（原用格式化字符串比较） */
+function expired(endTime, now) {
+  if (!endTime) return false;
+  var d = toDate(endTime);
+  return !isNaN(d.getTime()) && d.getTime() <= now;
+}
+
+module.exports = { time: time, expired: expired };

@@ -1,0 +1,30 @@
+<view wx:if="{{view}}" class="card">
+  <view class="cover">
+    <image wx:if="{{view.cover}}" class="img" src="{{view.cover}}" mode="aspectFill" lazy-load />
+    <view wx:else class="ph"><image class="ph-logo" src="{{typeIcon}}" mode="aspectFit" wx:if="{{typeIcon}}" /><text wx:else>暂无封面</text></view>
+  </view>
+  <view class="title ellipsis-2">
+    <text wx:if="{{view.typeName}}" class="badge">{{view.typeName}}</text>{{view.name}}
+  </view>
+  <view class="des ellipsis">招募要求：{{view.brief}}</view>
+  <view class="bottom">
+    <view class="left">
+      <view class="time">
+        <view class="clock"></view><text>{{view.time}}</text>
+        <text class="creator-label">创建人：</text>
+        <ww-open-data wx:if="{{view.creator}}" type="userName" openid="{{view.creator}}" corpid="{{view.corpid}}" />
+        <text wx:else>-</text>
+      </view>
+      <view class="tags">
+        <view wx:for="{{view.tags}}" wx:key="*this" class="tag ellipsis">{{item}}</view>
+      </view>
+    </view>
+    <view class="right">
+      <view class="num-box">
+        <view class="num-title">企业数</view>
+        <view class="num">{{view.count}}</view>
+      </view>
+      <image class="ring" src="https://feibingassets.cdn.bcebos.com/common/%E8%BF%9B%E5%BA%A6%E5%9C%88.svg" />
+    </view>
+  </view>
+</view>

@@ -1,0 +1,55 @@
+<block wx:if="{{!allowed || state !== 'ready'}}">
+  <nav-header title="商品详情" back theme="brand" />
+  <empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+  <view wx:elif="{{state === 'loading'}}"><view class="sk"></view><view class="sk"></view><view class="sk"></view></view>
+  <empty wx:elif="{{state === 'missing'}}" text="{{missingText || '商品不存在或已被删除'}}" />
+  <empty wx:else type="error" text="加载失败" bind:action="load" />
+</block>
+<info-shell wx:else theme="brand" title="商品详情" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="{{d.name}}"
+  hero-desc="{{d.desc}}" qrcode="subpages/product/product-info/index?id={{id}}" qr-name="商品" more bind:tab="onTab" bind:more="onMore">
+  <view wx:if="{{tab === 0}}">
+    <view class="card">
+      <view class="card-head">商品数据</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view class="statis-lg-num">{{d.price}}<text class="statis-lg-unit">元</text></view>
+          <view class="statis-lg-name shop">所属门店：<text class="shop-name ellipsis">{{d.shopName}}</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="card" hover-class="hover" bindtap="onTags">
+      <view class="card-head">商品标签<view class="chev"></view></view>
+      <view class="pad">
+        <view wx:if="{{d.tags.length}}" class="tags"><text wx:for="{{d.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+        <view wx:else class="none">暂无标签</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">常用工具</view>
+      <view class="ops">
+        <view class="op" hover-class="hover" bindtap="onMore">
+          <image class="op-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%9B%B4%E5%A4%9A.svg" mode="aspectFit" />更多
+        </view>
+        <view class="op blank"></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" /></view>
+    </view>
+  </view>
+  <view wx:else class="manage">
+    <view class="menu" hover-class="hover" bindtap="onGroup">
+      <image class="menu-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E5%88%86%E7%BB%84.png" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">商品分组</view><view class="menu-desc">设置商品分组更好细分管理</view></view>
+      <text class="menu-extra ellipsis">{{d.group}}</text>
+      <view class="chev"></view>
+    </view>
+    <view class="menu" hover-class="hover" bindtap="onTags">
+      <image class="menu-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">商品标签</view><view class="menu-desc">设置商品标签更好细分管理</view></view>
+      <text class="menu-extra ellipsis">{{d.tags.length ? d.tags[0] + (d.tags.length > 1 ? ' 等' + d.tags.length + '个' : '') : '未设置'}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

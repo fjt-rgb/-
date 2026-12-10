@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "企业员工列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "search-bar": "/components/search-bar/index", "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index" }
+}

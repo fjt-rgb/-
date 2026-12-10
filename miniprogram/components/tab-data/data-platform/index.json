@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "card": "/components/card/index",
+    "tabs": "/components/tabs/index",
+    "empty": "/components/empty/index",
+    "realtime-card": "../realtime-card/index"
+  }
+}

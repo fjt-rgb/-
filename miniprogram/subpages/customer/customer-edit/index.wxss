@@ -1,0 +1,20 @@
+/* 设置群发（原 customer-edit：白卡分组、卡内粗体标题） */
+.group { margin-top: 20rpx; padding: 0 24rpx; background: #fff; }
+.group:first-child { margin-top: 0; }
+.g-title { padding: 28rpx 0 8rpx; font-size: 30rpx; font-weight: bold; color: #333; }
+.ph { color: #c0c7d1; }
+.ipt { text-align: right; font-size: 30rpx; }
+.ta-box { position: relative; padding: 20rpx 24rpx 56rpx; background: #f5f6f7; border-radius: 8rpx; }
+.ta { width: 100%; height: 160rpx; font-size: 28rpx; line-height: 1.5; }
+.cnt { position: absolute; right: 24rpx; bottom: 16rpx; font-size: 24rpx; color: #c0c7d1; }
+.add { display: flex; align-items: center; height: 88rpx; font-size: 30rpx; color: var(--color-primary, #13c2c2); }
+.add-icon { width: 40rpx; height: 40rpx; margin-right: 12rpx; }
+.hover-t { opacity: .6; }
+.fi { display: flex; align-items: center; min-height: 100rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; }
+.fi-v { display: block; padding: 24rpx 0; }
+.fi-v.last { border-bottom: none; padding-bottom: 8rpx; }
+.fi-l { flex: none; color: #333; }
+.fi-v .fi-l { margin-bottom: 16rpx; }
+.fi-req { color: #ff3c32; margin-left: 4rpx; }
+.fi-c { flex: 1; min-width: 0; margin-left: 24rpx; }
+form-item { display: block; margin: 0 -24rpx; }

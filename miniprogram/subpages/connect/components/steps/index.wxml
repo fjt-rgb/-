@@ -1,0 +1,12 @@
+<view class="steps">
+  <view wx:for="{{items}}" wx:key="title" class="step {{index === current ? 'cur' : ''}} {{item.status}}" data-i="{{index}}" bindtap="onTap">
+    <view class="line {{index === 0 ? 'hide' : ''}}"></view>
+    <view class="dot">
+      <text wx:if="{{item.status === 'success'}}">✓</text>
+      <text wx:elif="{{item.status === 'error'}}">✕</text>
+      <text wx:else>{{index + 1}}</text>
+    </view>
+    <view class="line r {{index === items.length - 1 ? 'hide' : ''}}"></view>
+    <view class="title">{{item.title}}</view>
+  </view>
+</view>

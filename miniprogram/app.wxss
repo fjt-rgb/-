@@ -1,0 +1,90 @@
+/* 设计令牌（docs/design/60-common/comp-architecture.md 第五节） */
+page {
+  --color-primary: #13c2c2;
+  --color-primary-light: #4ed1d1;
+  --color-primary-dark: #0f9b9b;
+  --color-primary-bg: #e7f9f9;
+  --color-sub: #ff7007;
+  --color-danger: #ff4d4f;
+  --color-warn: #eda150;
+  --color-ok: #52c41a;
+  --color-bg-page: #f5f6f7;
+  --color-bg-block: #f2f2f2;
+  --color-border: #e3e3e3;
+  --color-border-light: #ededed;
+  --color-text: #333;
+  --color-text-2: #666;
+  --color-text-3: #999;
+  --color-text-4: #acacac;
+  --radius: 12rpx;
+  --gap: 24rpx;
+  background: var(--color-bg-page);
+  color: var(--color-text);
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+view, text, image, input, textarea, button, scroll-view { box-sizing: border-box; }
+button::after { border: none; }
+
+/* 布局 */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.flex-1 { flex: 1; min-width: 0; }
+.wrap { flex-wrap: wrap; }
+.page-pad { padding: 0 var(--gap); }
+
+/* 文字 */
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.t-primary { color: var(--color-primary); }
+.t-sub { color: var(--color-sub); }
+.t-danger { color: var(--color-danger); }
+.t-2 { color: var(--color-text-2); }
+.t-3 { color: var(--color-text-3); }
+.fs-24 { font-size: 24rpx; }
+.fs-26 { font-size: 26rpx; }
+.fs-30 { font-size: 30rpx; }
+.fs-32 { font-size: 32rpx; }
+.bold { font-weight: 600; }
+.border-bottom { border-bottom: 1rpx solid var(--color-border); }
+
+/* 按钮 */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 72rpx; padding: 0 32rpx; border-radius: var(--radius); font-size: 28rpx; background: var(--color-primary); color: #fff; margin: 0; line-height: 1; }
+.btn.plain { background: #fff; color: var(--color-primary); border: 1rpx solid var(--color-primary); }
+.btn.ghost { background: #fafafa; color: var(--color-primary-light); }
+.btn.danger { background: var(--color-danger); }
+.btn.block { display: flex; width: 100%; height: 84rpx; }
+.btn[disabled] { opacity: .5; }
+
+/* 统计格 */
+.statis { display: flex; padding: 24rpx 0; }
+.statis-item { flex: 1; text-align: center; }
+.statis-num { font-size: 36rpx; font-weight: 600; color: var(--color-text); line-height: 1.4; }
+.statis-name { font-size: 24rpx; color: var(--color-text-3); }
+
+/* 加载更多 */
+.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 24rpx; color: var(--color-text-3); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ===== 复刻原详情页卡片（subpages/shop/shop-detail 等 .cardItem / .statisList） ===== */
+.ocard { margin-top: 20rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
+.ocard-title { display: flex; justify-content: space-between; align-items: center; padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; }
+.ocard-title .extra { display: flex; align-items: center; font-size: 26rpx; font-weight: normal; color: #999; }
+.ocard-body { padding: 0 24rpx 24rpx; }
+.statis-lg { display: flex; }
+.statis-lg-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 12rpx 24rpx 34rpx; }
+.statis-lg-num { display: flex; align-items: baseline; font-size: 54rpx; font-weight: bold; color: #333; line-height: 1.3; }
+.statis-lg-unit { margin-left: 12rpx; font-size: 24rpx; font-weight: normal; }
+.statis-lg-name { margin-top: 6rpx; font-size: 24rpx; color: #333; }
+
+/* 通用按压态：可点元素加 hover-class="hv"（底色）或 "hv-op"（半透明） */
+.hv { background-color: rgba(0, 0, 0, .04) !important; }
+.hv-op { opacity: .7; }
+
+/* 整页空态 / 失败态：在剩余区域垂直居中（复刻老版 Empty 居中）；full 用于页面没有头部筛选区时 */
+.empty-center { display: flex; flex-direction: column; justify-content: center; min-height: 72vh; }
+.empty-center.full { min-height: 88vh; }

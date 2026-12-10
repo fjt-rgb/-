@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "创建计划",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "tabs": "/components/tabs/index",
+    "card": "/components/card/index",
+    "form-item": "/components/form-item/index",
+    "image-upload": "/components/image-upload/index",
+    "popup": "/components/popup/index",
+    "bottom-bar": "/components/bottom-bar/index"
+  }
+}

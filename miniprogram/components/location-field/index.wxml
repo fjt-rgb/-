@@ -1,0 +1,14 @@
+<view class="row {{error === 'address' ? 'err' : ''}}" id="f-address">
+  <view class="label">{{label}}<text wx:if="{{required}}" class="req">*</text></view>
+  <input class="ipt" value="{{value.address}}" placeholder="{{placeholder}}" placeholder-class="ph" bindinput="onAddr" />
+  <image class="map" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E5%9C%B0%E5%9B%BE.svg" mode="aspectFit" bindtap="onMap" />
+</view>
+<view class="tip">经纬度将根据选择地址自动生成</view>
+<view class="row {{error === 'longitude' ? 'err' : ''}}" id="f-longitude">
+  <view class="label">经度<text wx:if="{{required}}" class="req">*</text></view>
+  <input class="ipt" type="digit" value="{{value.longitude}}" placeholder="请填写" placeholder-class="ph" bindinput="onLng" />
+</view>
+<view class="row {{error === 'latitude' ? 'err' : ''}}" id="f-latitude">
+  <view class="label">纬度<text wx:if="{{required}}" class="req">*</text></view>
+  <input class="ipt" type="digit" value="{{value.latitude}}" placeholder="请填写" placeholder-class="ph" bindinput="onLat" />
+</view>

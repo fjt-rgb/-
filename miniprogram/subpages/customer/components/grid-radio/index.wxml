@@ -1,0 +1,5 @@
+<view class="grid">
+  <view wx:for="{{items}}" wx:key="value" class="cell {{value === item.value + '' ? 'on' : ''}}" data-i="{{index}}" bindtap="onTap">
+    <text class="ellipsis-2">{{item.label}}</text>
+  </view>
+</view>

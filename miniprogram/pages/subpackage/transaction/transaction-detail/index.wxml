@@ -1,0 +1,65 @@
+<block wx:if="{{!allowed || state !== 'ready'}}">
+  <nav-header title="订单详情" back theme="brand" />
+  <empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+  <view wx:elif="{{state === 'loading'}}"><view class="sk"></view><view class="sk"></view><view class="sk"></view></view>
+  <empty wx:elif="{{state === 'missing'}}" text="订单不存在或无权查看" />
+  <empty wx:else type="error" text="加载失败" bind:action="load" />
+</block>
+<info-shell wx:else theme="brand" title="订单详情" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{d.icon}}" hero-title="{{d.title}}"
+  hero-desc="{{d.statusName}}" qrcode="pages/subpackage/transaction/transaction-detail/index?id={{id}}" qr-name="订单" bind:tab="onTab">
+  <view wx:if="{{tab === 0}}">
+    <view class="card">
+      <view class="card-head">商品信息</view>
+      <view class="pad">
+        <view class="tr th"><text class="c1">商品</text><text class="c2">数量</text><text class="c3">价格</text></view>
+        <view wx:for="{{d.items}}" wx:key="k" class="tr"><text class="c1 ellipsis">{{item.name}}</text><text class="c2">{{item.quantity}}</text><text class="c3">¥{{item.price}}</text></view>
+        <view wx:if="{{!d.items.length}}" class="tr-none">暂无数据</view>
+        <view class="sum">共{{d.count}}项，合计：¥{{d.total}}，优惠：¥{{d.discount}}，应付：<text class="real">¥{{d.real}}</text></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">用户信息</view>
+      <view class="pad kv">
+        <view class="row"><text class="k">用户名</text><text class="v">{{d.buyerName}}</text></view>
+        <view class="row"><text class="k">备注名</text><text class="v">{{d.remark}}</text></view>
+        <view class="row"><text class="k">手机号</text><text class="v">{{d.phone}}</text></view>
+        <view class="row"><text class="k">用户ID</text><text class="v">{{d.buyerId}}</text></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">订单信息</view>
+      <view class="pad kv">
+        <view class="row"><text class="k">订单号</text><text class="v">{{id}}</text></view>
+        <view class="row"><text class="k">汇付单号</text><text class="v">{{d.hfNo || '-'}}</text></view>
+        <view class="row"><text class="k">门店名称</text><text class="v">{{d.shopName}}</text></view>
+        <view class="row"><text class="k">生成时间</text><text class="v">{{d.created}}</text></view>
+        <view class="row"><text class="k">订单状态</text><text class="v">{{d.statusName}}</text></view>
+        <view class="row"><text class="k">支付时间</text><text class="v">{{d.payTime}}</text></view>
+        <view class="row"><text class="k">来源</text><text class="v">{{d.source}}</text></view>
+      </view>
+    </view>
+    <view class="card" hover-class="hover" bindtap="onTags">
+      <view class="card-head">交易标签<view class="chev"></view></view>
+      <view class="pad">
+        <view wx:if="{{d.tags.length}}" class="tags"><text wx:for="{{d.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+        <view wx:else class="none">暂无标签</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" /></view>
+    </view>
+  </view>
+  <view wx:else class="manage">
+    <view class="menu" hover-class="hover" bindtap="onTags">
+      <image class="menu-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">交易标签</view><view class="menu-desc">设置交易标签更好细分管理</view></view>
+      <view class="chev"></view>
+    </view>
+    <view class="menu" hover-class="hover" bindtap="onTagManage">
+      <image class="menu-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">交易标签管理</view><view class="menu-desc">通过定义订单标签，我们可以更加细分的管理交易。</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

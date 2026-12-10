@@ -1,0 +1,40 @@
+/* 客户群详情（原 groupchat-detail/index.module.scss；Taro px = rpx） */
+.set-wrap { padding: 4rpx 24rpx 0; }
+.hover { background: #f7f7f7; }
+.hover-t { opacity: .6; }
+.chev { width: 14rpx; height: 14rpx; margin-left: 12rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); flex: none; }
+.chev.sm { width: 12rpx; height: 12rpx; border-color: #999; }
+
+/* 群成员头像：100rpx 圆角 12rpx，名字 26rpx #999，每行 4 个 */
+.staff-list { display: flex; flex-wrap: wrap; padding: 24rpx 0 0; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.staff { width: 25%; display: flex; flex-direction: column; align-items: center; padding-bottom: 24rpx; }
+.staff-av { width: 100rpx; height: 100rpx; border-radius: 12rpx; background: #f1f1f1; }
+.staff-nm { width: 120rpx; margin-top: 10rpx; font-size: 26rpx; color: #999; text-align: center; }
+.staff-empty { width: 100%; padding: 16rpx 0 40rpx; text-align: center; font-size: 26rpx; color: #999; }
+
+/* 「查看全部群成员 N人 ›」 */
+.row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; box-sizing: border-box; }
+.row-t { flex: 1; font-size: 30rpx; color: #333; }
+.row-v { font-size: 26rpx; color: #999; }
+
+.brief { padding: 0 24rpx 24rpx; font-size: 28rpx; line-height: 1.6; color: #333; word-break: break-all; white-space: pre-wrap; }
+.none { min-height: 120rpx; display: flex; align-items: center; justify-content: center; padding-bottom: 24rpx; font-size: 28rpx; color: #999; }
+
+/* 骨架 */
+.sk-card { padding: 24rpx; }
+.sk { background: #f2f3f5; border-radius: 8rpx; }
+.sk-av { width: 100rpx; height: 100rpx; margin-bottom: 24rpx; }
+.sk-line { height: 28rpx; margin-bottom: 16rpx; }
+.sk-line.short { width: 50%; }
+
+/* 全部群成员弹层 */
+.pop-info { padding: 20rpx 24rpx; font-size: 26rpx; color: #999; line-height: 1.7; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.pop-info view { display: flex; align-items: center; }
+.mem { display: flex; align-items: center; min-height: 120rpx; padding: 20rpx 24rpx; box-sizing: border-box; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.mem-av { width: 80rpx; height: 80rpx; margin-right: 20rpx; border-radius: 12rpx; background: #f1f1f1; flex: none; }
+.mem-main { flex: 1; min-width: 0; }
+.mem-nm { display: flex; align-items: center; font-size: 30rpx; color: #333; }
+.qy { margin-left: 8rpx; font-size: 24rpx; color: #fa8f25; flex: none; }
+.wx { margin-left: 8rpx; font-size: 24rpx; color: #26bf4c; flex: none; }
+.lost { margin-left: 8rpx; padding: 0 8rpx; font-size: 20rpx; line-height: 32rpx; color: #fff; background: #ff3c32; border-radius: 6rpx; flex: none; }
+.mem-note { margin-top: 4rpx; font-size: 24rpx; color: #999; }

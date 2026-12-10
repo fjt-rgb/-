@@ -1,0 +1,56 @@
+<!-- 商户详情：商家 / 门店 / 数据（复刻原 InfoPage 版式；「设置」页签不做，A21） -->
+<info-shell theme="brand" title="商户详情" tabs="{{tabs}}" current="{{tab}}" hero="{{tab !== 1 && state === 'ready'}}"
+  hero-icon="{{head.logo || ADMIN_ICON}}" hero-title="{{head.title}}" hero-desc="{{head.desc}}"
+  qrcode="{{state === 'ready' ? qrcode : ''}}" qr-name="商户" bind:tab="onTab">
+
+  <empty wx:if="{{state === 'denied'}}" text="仅管理员可查看商户详情" action="返回" bind:action="onBack" />
+  <view wx:elif="{{state === 'loading'}}" class="plain-pad"><view class="ocard sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view><view class="ocard sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view></view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
+
+  <block wx:else>
+    <!-- 商家 -->
+    <view hidden="{{tab !== 0}}">
+      <view class="ocard">
+        <view class="ocard-title"><text>商家数据</text></view>
+        <view class="statis-lg">
+          <view class="statis-lg-item"><view class="statis-lg-num">{{counts.customer}}</view><view class="statis-lg-name">客户数</view></view>
+          <view class="statis-lg-item"><view class="statis-lg-num">{{counts.shops}}</view><view class="statis-lg-name">门店数</view></view>
+          <view class="statis-lg-item"><view class="statis-lg-num">{{counts.staffs}}</view><view class="statis-lg-name">员工数</view></view>
+        </view>
+      </view>
+
+      <view class="ocard">
+        <view class="ocard-title"><text>商家门店数据</text></view>
+        <view class="statis-lg">
+          <view class="statis-lg-item"><view class="statis-lg-num">{{shopStat.total}}</view><view class="statis-lg-name">门店总数</view></view>
+          <view class="statis-lg-item"><view class="statis-lg-num">{{shopStat.month}}</view><view class="statis-lg-name">本月新增</view></view>
+          <view class="statis-lg-item"><view class="statis-lg-num">{{shopStat.active}}</view><view class="statis-lg-name">活跃门店数</view></view>
+        </view>
+        <view class="ocard-body">
+          <chart-options title="日期范围" items="{{['近7天', '近30天', rangeLabel]}}" current="{{range}}" bind:change="onRange" />
+          <chart-options title="数据指标" items="{{['新增门店', '门店总数']}}" current="{{metric}}" bind:change="onMetric" />
+          <view wx:if="{{chartState === 'loading'}}" class="ph">加载中…</view>
+          <!-- 统计接口未就绪 / 无数据时由 line-chart 显示「暂无数据」，不在卡片里弹「加载失败」 -->
+          <line-chart wx:else x="{{x}}" series="{{series}}" legend="{{false}}" />
+        </view>
+      </view>
+
+      <!-- 原版两块无数据源，恢复区块、显示空态 -->
+      <view class="ocard">
+        <view class="ocard-title"><text>商家私域数据</text></view>
+        <empty text="暂无数据" />
+      </view>
+      <view class="ocard">
+        <view class="ocard-title"><text>商家动态</text></view>
+        <empty text="暂无相关动态信息" />
+      </view>
+    </view>
+
+    <!-- 门店 -->
+    <view hidden="{{tab !== 1}}" class="plain-pad"><shop-board wx:if="{{seen[1]}}" id="shops" seller-id="{{id}}" mode="shop" /></view>
+    <!-- 数据 -->
+    <view hidden="{{tab !== 2}}" class="data-wrap"><data-corp wx:if="{{seen[2]}}" id="corp" seller-id="{{id}}" /></view>
+  </block>
+</info-shell>
+
+<date-range show="{{showRange}}" start="{{start}}" end="{{end}}" bind:close="onRangeClose" bind:confirm="onRangeOk" />

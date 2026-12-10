@@ -1,0 +1,83 @@
+<!-- 上下游详情（原 stream-detail）：info-shell 详情青色头，底部 上下游 / 设置 -->
+<block wx:if="{{state !== 'ready'}}">
+  <nav-header back theme="brand" title="上下游" />
+  <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:else type="error" text="上下游不存在或已解散" bind:action="onRetry" />
+</block>
+<!-- A18：二维码隐藏 -->
+<info-shell wx:else theme="brand" title="{{section === 0 ? '上下游' : '设置'}}" tabs="{{sections}}" current="{{section}}" hero="{{section === 0}}"
+  hero-icon="{{headIcon}}" hero-title="{{info.name}}" hero-desc="{{info.brief}}" more bind:tab="onSection" bind:more="onMore">
+
+  <block wx:if="{{section === 0}}">
+    <view class="ocard first">
+      <view class="ocard-title">上下游企业数</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item"><view class="statis-lg-num">{{actors.length}}</view><view class="statis-lg-name">企业数</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{staffTotal}}</view><view class="statis-lg-name">员工数</view></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">上下游数据</view>
+      <!-- 与原版一致：企业维度新增商家 / 商家总数折线 -->
+      <view class="ocard-body"><seller-chart /></view>
+    </view>
+    <view class="ocard" hover-class="hover" bindtap="onTags">
+      <view class="ocard-title">上下游标签<view class="chev"></view></view>
+      <view class="tags">
+        <text wx:for="{{tags}}" wx:key="*this" class="tag ellipsis">{{item}}</text>
+        <text wx:if="{{!tags.length}}" class="none">暂无标签</text>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">管理人员</view>
+      <view class="ocard-body">
+        <view class="avatars">
+          <block wx:for="{{members}}" wx:key="id"><view wx:if="{{index < 8}}" class="av"><image class="av-img" src="{{avatar}}" mode="aspectFill" /><view class="av-name ellipsis"><ww-open-data type="userName" openid="{{item.id}}" corpid="{{corpid}}" /></view></view></block>
+          <view wx:if="{{!members.length}}" class="none">暂无管理人员</view>
+        </view>
+        <view class="row-link" hover-class="hover" bindtap="toggleAll"><text class="flex-1">查看全部管理人员</text><text class="t-3">{{members.length}}人</text><view class="chev {{showAll ? 'up' : ''}}"></view></view>
+        <view wx:if="{{showAll}}" class="all-members">
+          <view wx:for="{{members}}" wx:key="id" class="m-row"><ww-open-data type="userName" openid="{{item.id}}" corpid="{{corpid}}" /></view>
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">下游管理<view class="plus" hover-class="hover" bindtap="onAddSeller">+</view></view>
+      <block wx:for="{{actors}}" wx:key="id">
+        <view wx:if="{{index < 3}}" class="actor" hover-class="hover" data-id="{{item.id}}" bindtap="onActor">
+          <image wx:if="{{item.logo}}" class="a-logo" src="{{item.logo}}" mode="aspectFill" />
+          <view wx:else class="a-logo ph"></view>
+          <view class="flex-1">
+            <view class="a-name ellipsis">{{item.name}}</view>
+            <view wx:if="{{item.time}}" class="a-time">加入时间：{{item.time}}</view>
+          </view>
+          <view class="chev"></view>
+        </view>
+      </block>
+      <view wx:if="{{actors.length > 3}}" class="more-link" hover-class="hover" bindtap="onAllActors">查看更多商家<view class="chev"></view></view>
+      <view wx:if="{{!actors.length}}" class="none center">暂无商家</view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view class="extra" hover-class="hover" bindtap="toTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed list="{{trends}}" target-type="VINCI_SC_SPACE" bind:itemtap="onTrendTap" /></view>
+    </view>
+  </block>
+
+  <view wx:else class="pane">
+    <view class="ocard">
+      <view class="ocard-title">管理人员<view class="plus" hover-class="hover" bindtap="onAddMember">+</view></view>
+      <view class="chips">
+        <view wx:for="{{members}}" wx:key="id" class="chip">
+          <ww-open-data type="userName" openid="{{item.id}}" corpid="{{corpid}}" />
+          <text class="x" data-i="{{index}}" bindtap="onRemoveMember">×</text>
+        </view>
+        <view wx:if="{{!members.length}}" class="none">暂无管理人员</view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="set-row" hover-class="hover" bindtap="onGroup"><text class="flex-1">上下游分组</text><text class="t-3">{{groupName}}</text><view class="chev"></view></view>
+      <view class="set-row" hover-class="hover" bindtap="onTags"><text class="flex-1">上下游标签</text><text class="t-3 ellipsis val">{{tags.length ? tags.join('、') : '未设置'}}</text><view class="chev"></view></view>
+    </view>
+    <view class="danger" hover-class="hover" bindtap="onDissolve">解散此上下游</view>
+  </view>
+</info-shell>

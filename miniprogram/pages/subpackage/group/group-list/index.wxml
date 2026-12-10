@@ -1,0 +1,47 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<block wx:elif="{{!pid}}">
+  <view wx:if="{{gState === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{gState === 'error'}}" type="error" text="加载失败" bind:action="loadGroups" />
+  <empty wx:elif="{{gState === 'empty'}}" text="暂无分组" action="添加分组" bind:action="onAddGroup" />
+  <view wx:else class="groups">
+    <view wx:for="{{groups}}" wx:key="id" class="g-row" hover-class="hover" data-i="{{index}}" bindtap="onGroup">
+      <image class="g-icon" src="{{icon}}" mode="aspectFit" />
+      <text class="flex-1 ellipsis">{{item.name}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+  <view class="ph"></view>
+  <!-- 原 bottomButtonOne：白底通栏、主色粗体文字按钮 -->
+  <view class="tfoot"><view class="tb" hover-class="hover" bindtap="onAddGroup">添加分组</view></view>
+</block>
+<block wx:else>
+  <view class="sub">关联{{noun}}</view>
+  <view wx:for="{{list}}" wx:key="id" class="item" hover-class="hover" data-id="{{item.id}}" bindtap="onCard">
+    <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+    <image class="item-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+    <view class="item-main">
+      <view class="item-name"><text class="ellipsis">{{item.name}}</text><text wx:if="{{item.badge}}" class="badge">{{item.badge}}</text></view>
+      <view wx:for="{{item.lines}}" wx:for-item="l" wx:key="*this" class="item-line ellipsis">{{l}}</view>
+      <view class="item-foot">
+        <view wx:if="{{kind === 'activity'}}" class="flex-1 ellipsis">接龙创建人：<ww-open-data wx:if="{{item.owner}}" type="userName" openid="{{item.owner}}" corpid="{{item.sellerId}}" /><text wx:else>-</text></view>
+        <view wx:else class="flex-1"></view>
+        <text>{{item.time}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="暂无数据" />
+  <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+  <view class="ph"></view>
+  <!-- 原 bottomButtonTwo（移除时）· bottomButtonOne（添加 / 更多管理） -->
+  <view wx:if="{{removing}}" class="foot">
+    <view class="fb plain" hover-class="fb-hover" bindtap="onCancelRemove">取消</view>
+    <view class="fb" hover-class="fb-hover" bindtap="onRemove">移除{{checkedCount ? '(' + checkedCount + ')' : ''}}</view>
+  </view>
+  <view wx:else class="tfoot">
+    <view class="tb" hover-class="hover" bindtap="onAddItem">添加{{noun}}</view>
+    <view class="tb" hover-class="hover" bindtap="onMore">更多管理</view>
+  </view>
+</block>
+<input-modal show="{{modal}}" title="{{modalTitle}}" value="{{modalValue}}" placeholder="请输入分组名称" empty-tip="请输入分组名称" loading="{{saving}}" bind:confirm="onModalConfirm" bind:cancel="onModalCancel" />

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "商品",
+  "usingComponents": {
+    "fitem": "/components/form-item/index",
+    "image-upload": "/components/image-upload/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "popup": "/components/popup/index",
+    "empty": "/components/empty/index"
+  }
+}

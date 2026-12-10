@@ -1,0 +1,93 @@
+<!-- 点位 / 商业体表单（复刻原 poi-edit / pob-from） -->
+<nav-header title="{{title}}" theme="brand" back />
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:elif="{{state === 'loading'}}" class="sk-wrap"><view class="sk sk-line"></view><view class="sk sk-line short"></view><view class="sk sk-block"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<view wx:else class="form">
+  <tabs items="{{[label, '设置']}}" current="{{tabIndex}}" bind:change="onTab" />
+
+  <!-- 复刻原 poi-edit cardItem：「基本信息 / 租赁信息 / 属性」白卡；星号在标签后；占位右对齐 -->
+  <view hidden="{{tabIndex !== 0}}" class="tab-body">
+    <view class="ecard">
+      <view class="ecard-title">{{label}}基本信息</view>
+      <view id="f-name" class="row {{error === 'name' ? 'err' : ''}}">
+        <view class="k">{{label}}名称<text class="req">*</text></view>
+        <input class="v" value="{{form.name}}" placeholder="请填写" placeholder-class="ph" data-k="name" bindinput="onInput" />
+      </view>
+      <view wx:if="{{kind === 'pob'}}" class="row">
+        <view class="k">商业体激活码</view>
+        <input class="v" value="{{form.couponCode}}" placeholder="请填写" placeholder-class="ph" data-k="couponCode" bindinput="onInput" />
+      </view>
+      <view id="f-loc" class="loc">
+        <location-field value="{{form.location}}" required error="{{error}}" bind:change="onLocation" />
+      </view>
+      <block wx:if="{{kind === 'poi'}}">
+        <view class="row"><view class="k">楼层</view><input class="v" value="{{form.floor}}" placeholder="请填写" placeholder-class="ph" data-k="floor" bindinput="onInput" /></view>
+        <view class="row"><view class="k">使用面积（m²）</view><input class="v" type="digit" value="{{form.usableArea}}" placeholder="请填写" placeholder-class="ph" data-k="usableArea" bindinput="onInput" /></view>
+      </block>
+      <block wx:else>
+        <view id="f-siteImg" class="row col {{error === 'siteImg' ? 'err' : ''}}">
+          <view class="k">{{kind === 'poi' ? '现场图片' : '商业体图片'}}<text class="req">*</text></view>
+          <image-upload value="{{siteImgs}}" max="{{kind === 'poi' ? 1 : 9}}" bind:change="onImgs" />
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{kind === 'poi'}}" class="ecard">
+      <view class="ecard-title">租赁信息</view>
+      <view class="row"><view class="k">租金</view><input class="v" value="{{form.rent}}" placeholder="请填写" placeholder-class="ph" data-k="rent" bindinput="onInput" /></view>
+      <view class="row"><view class="k">租期</view><input class="v" value="{{form.leaseTerm}}" placeholder="请填写" placeholder-class="ph" data-k="leaseTerm" bindinput="onInput" /></view>
+      <view class="row"><view class="k">扣点</view><input class="v" value="{{form.commonssionRate}}" placeholder="请填写" placeholder-class="ph" data-k="commonssionRate" bindinput="onInput" /></view>
+      <view class="row"><view class="k">管理费</view><input class="v" value="{{form.adminFee}}" placeholder="请填写" placeholder-class="ph" data-k="adminFee" bindinput="onInput" /></view>
+      <view class="row"><view class="k">递增</view><input class="v" value="{{form.increment}}" placeholder="请填写" placeholder-class="ph" data-k="increment" bindinput="onInput" /></view>
+      <view class="row"><view class="k">堂食业绩预估</view><input class="v" value="{{form.dinelnPE}}" placeholder="请填写" placeholder-class="ph" data-k="dinelnPE" bindinput="onInput" /></view>
+      <view class="row"><view class="k">外卖业绩预估</view><input class="v" value="{{form.takeawayPE}}" placeholder="请填写" placeholder-class="ph" data-k="takeawayPE" bindinput="onInput" /></view>
+      <picker range="{{yesNo}}" range-key="label" value="{{reportIndex}}" bindchange="onReport">
+        <view class="row" hover-class="hover"><view class="k">是否建议直营</view><view class="v {{reportIndex < 0 ? 'ph' : ''}}">{{reportIndex < 0 ? '请选择' : yesNo[reportIndex].label}}</view><view class="chev"></view></view>
+      </picker>
+      <view id="f-siteImg" class="row col {{error === 'siteImg' ? 'err' : ''}}">
+        <view class="k">{{kind === 'poi' ? '现场图片' : '商业体图片'}}<text class="req">*</text></view>
+        <image-upload value="{{siteImgs}}" max="{{kind === 'poi' ? 1 : 9}}" bind:change="onImgs" />
+      </view>
+      <view class="row ta-row">
+        <textarea class="ta" value="{{form.assessmentReport}}" placeholder="评估报告" placeholder-class="ph" maxlength="-1" data-k="assessmentReport" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="ecard">
+      <view class="ecard-title">{{label}}属性</view>
+      <picker range="{{types}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
+        <view class="row" hover-class="hover"><view class="k">{{label}}类型</view><view class="v {{typeIndex < 0 ? 'ph' : ''}}">{{typeIndex < 0 ? '请选择' : types[typeIndex].name}}</view><view class="chev"></view></view>
+      </picker>
+      <picker range="{{catalogs}}" range-key="name" value="{{catalogIndex}}" bindchange="onCatalog">
+        <view class="row" hover-class="hover"><view class="k">{{label}}分组</view><view class="v">{{catalogs[catalogIndex].name}}</view><view class="chev"></view></view>
+      </picker>
+      <block wx:if="{{kind === 'poi'}}">
+        <picker range="{{channels}}" range-key="label" value="{{channelIndex}}" bindchange="onChannel">
+          <view class="row" hover-class="hover"><view class="k">点位渠道</view><view class="v {{channelIndex < 0 ? 'ph' : ''}}">{{channelIndex < 0 ? '请选择' : channels[channelIndex].label}}</view><view class="chev"></view></view>
+        </picker>
+        <picker range="{{stages}}" range-key="label" value="{{stageIndex}}" bindchange="onStage">
+          <view class="row" hover-class="hover"><view class="k">点位阶段</view><view class="v {{stageIndex < 0 ? 'ph' : ''}}">{{stageIndex < 0 ? '请选择' : stages[stageIndex].label}}</view><view class="chev"></view></view>
+        </picker>
+      </block>
+    </view>
+  </view>
+
+  <view hidden="{{tabIndex !== 1}}" class="tab-body">
+    <view class="ecard">
+    <view class="ecard-title">设置</view>
+    <view class="row" hover-class="hover" bindtap="onTags">
+      <view class="k">{{label}}标签</view>
+      <view class="v ellipsis {{tags.length ? '' : 'ph'}}">{{tags.length ? '' : '未设置'}}<text wx:for="{{tags}}" wx:key="id">{{index ? '、' : ''}}{{item.name}}</text></view>
+      <view class="chev"></view>
+    </view>
+    <view wx:if="{{kind === 'poi'}}" id="f-shopId" class="row {{error === 'shopId' ? 'err' : ''}}" hover-class="hover" bindtap="onShop">
+      <view class="k">关联门店<text class="req">*</text></view>
+      <view class="v ellipsis {{form.shopId ? '' : 'ph'}}">{{form.shopId ? shopName : '未关联'}}</view>
+      <view class="chev"></view>
+    </view>
+    </view>
+  </view>
+
+  <bottom-bar cancel-text="取消" confirm-text="{{id ? '修改' : '创建'}}" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+</view>

@@ -1,0 +1,140 @@
+<!-- 创建 / 编辑门店 -->
+<nav-header title="{{title}}" theme="brand" back />
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:elif="{{state === 'loading'}}" class="sk-wrap"><view class="sk sk-line"></view><view class="sk sk-line short"></view><view class="sk sk-block"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<view wx:else class="form">
+  <tabs items="{{['门店', '设置']}}" current="{{tabIndex}}" bind:change="onTab" />
+
+  <!-- 门店：复刻原 cardItem（白卡 + 粗体标题 + 行内分割线；星号在标签后；占位右对齐；简介大文本框） -->
+  <view hidden="{{tabIndex !== 0}}" class="tab-body">
+    <view class="ecard">
+      <view class="ecard-title">基本信息</view>
+      <view wx:if="{{typeName}}" class="row"><text class="k">门店类型</text><text class="v">{{typeName}}</text></view>
+      <view id="f-name" class="row {{error === 'name' ? 'err' : ''}}">
+        <text class="k">店铺名称<text class="req">*</text></text>
+        <input class="v" value="{{form.name}}" placeholder="请输入店铺名称" placeholder-class="ph" data-k="name" bindinput="onInput" />
+      </view>
+      <view class="row ta-row">
+        <textarea class="ta" value="{{form.description}}" placeholder="门店简介：描述门店的场景等信息" placeholder-class="ph" maxlength="500" data-k="description" bindinput="onInput" />
+      </view>
+      <view wx:if="{{!id}}" id="f-couponCode" class="row {{error === 'couponCode' ? 'err' : ''}}" hover-class="hover" bindtap="onCodeOpen">
+        <text class="k">绑定激活码<text class="req">*</text></text>
+        <text class="v {{form.couponCode ? '' : 'ph'}}">{{form.couponCode || '请选择'}}</text>
+        <view class="chev"></view>
+      </view>
+    </view>
+
+    <view class="ecard">
+      <view class="ecard-title">地址信息</view>
+      <view id="f-loc" class="loc"><location-field label="详细地址" value="{{form.location}}" required error="{{error}}" bind:change="onLocation" /></view>
+    </view>
+
+    <view class="ecard">
+      <view class="ecard-title">门店图片</view>
+      <view id="f-cover" class="row col {{error === 'cover' ? 'err' : ''}}">
+        <text class="k">门店头图<text class="req">*</text></text>
+        <image-upload value="{{cover}}" max="1" bind:change="onCover" />
+      </view>
+      <view class="row col">
+        <text class="k">门店环境照片</text>
+        <image-upload value="{{banner}}" max="3" bind:change="onBanner" />
+      </view>
+    </view>
+
+    <view class="ecard">
+      <view class="ecard-title">营业信息</view>
+      <view class="row"><text class="k">联系人</text><input class="v" value="{{form.contactName}}" placeholder="请填写" placeholder-class="ph" data-k="contactName" bindinput="onInput" /></view>
+      <view id="f-phone" class="row {{error === 'phone' ? 'err' : ''}}">
+        <text class="k">联系电话<text class="req">*</text></text>
+        <input class="v" type="number" value="{{form.phone}}" placeholder="请填写" placeholder-class="ph" data-k="phone" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="ecard">
+      <view class="ecard-title">门店运营信息</view>
+      <view class="row"><text class="k">三方门店Code</text><input class="v" value="{{form.metadata.thirdShopCode}}" placeholder="请填写" placeholder-class="ph" data-k="thirdShopCode" bindinput="onMeta" /></view>
+      <view class="row"><text class="k">入群链接</text><input class="v" value="{{form.metadata.groupLink}}" placeholder="请填写" placeholder-class="ph" data-k="groupLink" bindinput="onMeta" /></view>
+    </view>
+
+    <!-- A8：自定义类型模板字段 -->
+    <view wx:if="{{controls.length}}" class="ecard">
+      <view class="ecard-title">类型字段</view>
+      <view wx:for="{{controls}}" wx:key="index" id="f-c{{index}}" class="row {{item.type === 'image' || item.type === 'multiline' ? 'col' : ''}} {{error === 'c' + index ? 'err' : ''}}">
+        <text class="k">{{item.name}}<text wx:if="{{item.required}}" class="req">*</text></text>
+        <image-upload wx:if="{{item.type === 'image'}}" value="{{item.value}}" max="9" data-i="{{index}}" bind:change="onControl" />
+        <textarea wx:elif="{{item.type === 'multiline'}}" class="ta ta-sm" value="{{item.value}}" placeholder="{{item.placeholder || '请填写'}}" placeholder-class="ph" maxlength="-1" data-i="{{index}}" bindinput="onControl" />
+        <input wx:else class="v" type="{{item.type === 'number' || item.type === 'phone' ? 'number' : item.type === 'digit' ? 'digit' : 'text'}}" value="{{item.value}}" placeholder="{{item.placeholder || '请填写'}}" placeholder-class="ph" data-i="{{index}}" bindinput="onControl" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置：复刻原 managerList（成员卡 + 每项独立卡片，图标沿用原 CDN） -->
+  <view hidden="{{tabIndex !== 1}}" class="tab-body">
+    <view class="mgr">
+      <view class="members">
+        <view wx:for="{{members}}" wx:key="id" class="member" hover-class="t-hover" data-i="{{index}}" bindtap="onToggleAdmin">
+          <view class="avatar-wrap">
+            <image class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill" />
+            <text class="role {{adminMap[item.id] ? 'admin' : ''}}">{{adminMap[item.id] ? '管理员' : '店员'}}</text>
+          </view>
+          <view class="member-name ellipsis">
+            <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.name || item.id}}" corpid="{{form.seller.id}}" />
+            <text wx:else>{{item.name || item.id}}</text>
+          </view>
+        </view>
+        <view class="member" hover-class="t-hover" bindtap="onStaffAdd"><view class="circle">+</view></view>
+      </view>
+      <view class="mgr-count"><text class="flex-1">门店成员</text><text class="mgr-v">{{members.length}}人 · 点头像切换管理员 / 店员</text></view>
+    </view>
+
+    <view class="mgr mgr-row" hover-class="hover" bindtap="onTags">
+      <image class="mgr-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E6%A0%87%E7%AD%BE.png" mode="aspectFit" />
+      <view class="mgr-text">
+        <view class="mgr-title"><text class="mgr-name">门店标签管理</text><view class="mgr-v ellipsis">{{shopTags.length ? '' : '未设置'}}<text wx:for="{{shopTags}}" wx:key="id">{{index ? '、' : ''}}{{item.name}}</text></view></view>
+        <view class="mgr-note">设置门店标签精细化管理门店</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+    <view class="mgr mgr-row" hover-class="hover" bindtap="onGroup">
+      <image class="mgr-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E8%87%AA%E5%AE%9A%E4%B9%89%E6%9E%B6%E6%9E%84.png" mode="aspectFit" />
+      <view class="mgr-text">
+        <view class="mgr-title"><text class="mgr-name">门店分组管理</text><text class="mgr-v ellipsis">{{customTag ? customTag.name : '未设置'}}</text></view>
+        <view class="mgr-note">设置门店分组更好细分门店</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+    <view class="mgr mgr-row" hover-class="hover" bindtap="onOrg">
+      <image class="mgr-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E7%AE%A1%E7%90%86%E6%9E%B6%E6%9E%84.png" mode="aspectFit" />
+      <view class="mgr-text">
+        <view class="mgr-title"><text class="mgr-name">门店管理架构</text><view class="mgr-v ellipsis">{{orgNodes.length ? '' : '未配置'}}<text wx:for="{{orgNodes}}" wx:key="id">{{index ? '/' : ''}}{{item.name}}</text></view></view>
+        <view class="mgr-note">设置门店的管理组织架构</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+    <view class="mgr mgr-row" hover-class="hover" bindtap="onMoney">
+      <image class="mgr-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%AA%92%E4%BD%93%E7%9F%A9%E9%98%B5.png" mode="aspectFit" />
+      <view class="mgr-text">
+        <view class="mgr-title"><text class="mgr-name">第三方平台绑定</text><text class="mgr-v ellipsis">{{platforms.length ? '已绑定' + platforms.length + '个' : (id ? '未绑定' : '保存后可绑定')}}</text></view>
+        <view class="mgr-note">门店第三方平台信息绑定</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+
+  <popup show="{{codeShow}}" title="选择激活码" bind:close="onCodeClose">
+    <search-bar placeholder="搜索激活码" value="{{codeKw}}" bind:search="onCodeSearch" />
+    <view class="codes">
+      <view wx:for="{{codes}}" wx:key="id" class="code-row" hover-class="hover" data-i="{{index}}" bindtap="onCodePick">
+        <text class="flex-1">{{item.code}}</text>
+        <text wx:if="{{item.code === form.couponCode}}" class="t-primary">已选</text>
+      </view>
+      <view wx:if="{{codeState === 'loading'}}" class="load-more">加载中…</view>
+      <view wx:elif="{{codeState === 'error'}}" class="load-more t-primary" hover-class="t-hover" bindtap="onCodeMore">加载失败，点击重试</view>
+      <view wx:elif="{{codeState === 'empty'}}" class="load-more">暂无可用激活码</view>
+      <view wx:elif="{{!codeFinished}}" class="load-more t-primary" hover-class="t-hover" bindtap="onCodeMore">加载更多</view>
+    </view>
+  </popup>
+</view>

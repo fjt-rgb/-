@@ -1,0 +1,39 @@
+<wxs module="fmt" src="../fmt.wxs"></wxs>
+<tabs wx:if="{{tabs.length > 1}}" items="{{tabTitles}}" current="{{tabIndex}}" sticky bind:change="onTab" />
+
+<view hidden="{{tabKey !== 'seat'}}">
+  <view class="search-card">
+    <search-bar placeholder="请输入名称" bind:search="onSearch" />
+    <view class="pad"><chart-options title="席位状态" items="{{filterItems}}" current="{{filter}}" bind:change="onFilter" /></view>
+    <view class="count">现有席位{{total}}个</view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="c-head">
+      <text class="c-name ellipsis">{{item.metadata.shopName || '未使用'}}</text>
+      <text class="st {{item.status === 'NORMAL' && !item.metadata.shopName ? 'idle' : 'used'}}">{{item.status === 'NORMAL' && !item.metadata.shopName ? '空闲' : '已使用'}}</text>
+    </view>
+    <view class="c-body">
+      <view class="c-notes">
+        <view class="c-note">code：{{item.code || '—'}}</view>
+        <view class="c-note">门店：{{item.metadata.shopName || '未使用'}}</view>
+        <view class="c-note">来源：{{item.seller.name || '—'}}</view>
+        <view class="c-note">激活时间：{{fmt.time(item.createdTime, 'min')}}</view>
+        <view class="c-note">到期时间：{{fmt.time(item.endTime, 'min')}}</view>
+      </view>
+      <view class="c-time">{{fmt.time(item.createdTime, 'min')}}</view>
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !list.length}}" type="error" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="{{keyword ? '没有匹配的席位' : '暂无席位'}}" />
+  <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+</view>
+
+<block wx:if="{{ready && tabs.length > 1}}">
+  <view hidden="{{tabKey !== 'FACILITATOR'}}">
+    <seller-list-view id="list-FACILITATOR" type="FACILITATOR" facilitator-id="{{facilitatorId}}" active="{{tabKey === 'FACILITATOR'}}" />
+  </view>
+  <view hidden="{{tabKey !== 'DEFAULT'}}">
+    <seller-list-view id="list-DEFAULT" type="DEFAULT" facilitator-id="{{facilitatorId}}" active="{{tabKey === 'DEFAULT'}}" />
+  </view>
+</block>

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铺位 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+
+/* —— taro-base InfoPage（自定义头 10vh + 彩色信息头 + AtTabBar 底栏）：1 CSS px = 2 rpx —— */
+.phone .head-brand{background:var(--ipc,#ff7007)}
+.ih{background:var(--ipc,#ff7007);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ih .ii{width:30px;height:30px;border-radius:4px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.ih .ii svg{width:22px;height:22px}
+.ih .in{margin-left:12px;flex:1;min-width:0}
+.ih .nm{font-size:15px;font-weight:700;display:flex;align-items:center;gap:2px;word-break:break-all}
+.ih .ex{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ih .iq{width:22.5px;height:22.5px;flex:none;display:grid;place-items:center}
+.ih .iq svg{width:22px;height:22px}
+.ipc{padding:0 12px 12px;margin-top:-25px;position:relative}
+.mf{padding:14px;display:flex;align-items:center;background:#fff;border-radius:4px}
+.mf .fi{width:21px;height:21px;margin-right:6px;color:var(--c-primary);display:grid;place-items:center}
+.mf .fi svg{width:21px;height:21px}
+.mf .fn{font-weight:700;font-size:15px;flex:1}
+.atb{height:81px;flex:none;background:#fff;display:flex;padding-top:6px;border-top:.5px solid #eee}
+.atb a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
+.atb a svg{width:25px;height:25px;color:#999}
+.atb a.on{color:#13c2c2}.atb a.on svg{color:#13c2c2}
+/* 卡片（.cardItem）：白底 8rpx 圆角 + 1px 阴影；标题行 24rpx 内边距、加粗 */
+.ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:12px;font-weight:700;font-size:14px}
+.ct .mo{font-size:13px;color:#999;font-weight:400;display:flex;align-items:center}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 0 4px}
+.chev.dn{transform:rotate(135deg);margin-top:-4px}
+/* 管理页签 .managerList */
+.ml{padding:12px 12px 77px}
+.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.mi .mic{margin-right:12px;padding-top:3px;width:18px;height:20px;color:#13c2c2;flex:none}
+.mi .mic svg{width:18px;height:18px}
+.mi .mt2{flex:1;margin-right:12px}
+.mi .mn{font-size:15px}
+.mi .md{font-size:12px;color:#999;margin-top:3px;line-height:1.45}
+.mi .chev{color:#999;margin-top:8px;flex:none}
+/* EchartsOptions */
+.eo{display:flex;align-items:center}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
+.eo .tl2{flex:1;display:flex;white-space:nowrap;overflow:hidden}
+.eo .tg{font-size:12px;height:24px;line-height:22px;margin:8px 6px 8px 0;padding:0 12px;border-radius:12px;border:1px solid #f7f7f7;background:#f7f7f7;color:#666}
+.eo .tg.on{border-color:#4ed1d1;color:#4ed1d1;background:#fff}
+.eo .op{color:#666;font-size:12px;padding:14px 0;display:flex;align-items:center}
+/* Trends（最新动态） */
+.trd{padding:12px;background:#fff}
+.trd .yr{font-size:16px}
+.trd .mo2{color:#13c2c2;padding:12px 0;font-size:14px}
+.trd .dy{display:flex;margin-bottom:12px}
+.trd .tt{width:15%;padding-top:12px}
+.trd .dn2{font-size:20px}
+.trd .wk{font-size:12px;color:#333}
+.trd .il{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
+.trd .it{padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.trd .it:last-child{border-bottom:none}
+.trd .t1{font-size:14px;color:#999;display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.trd .t1 .ok{width:14px;height:14px;border-radius:50%;background:#52c41a;flex:none;display:grid;place-items:center}
+.trd .t1 .ok:after{content:"";width:6px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.trd .t2{font-size:16px;font-weight:700;display:flex;gap:8px}
+.trd .t3{margin-top:3px;color:#333;font-size:14px}
+.trd .emp{text-align:center;color:#999;font-size:14px}
+/* AtFloatLayout 二维码浮层（InfoPage 自带） */
+.qfl{position:absolute;inset:0;background:#fff;border-radius:12px;z-index:6;overflow:hidden}
+.qfl .qh{height:81px;padding-bottom:12px;display:flex;align-items:flex-end;position:relative}
+.qfl .qh .x{position:absolute;left:12px;bottom:10px;font-size:25px;font-weight:700;line-height:1}
+.qfl .qh .tt3{flex:1;text-align:center;font-size:16px}
+.qfl .qb{padding:36px 27px}
+.qfl .qc{border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 3px rgba(0,0,0,.04)}
+.qfl .qch{padding:27px 19px;background:#13c3c3;color:#fff}
+.qfl .qct{font-weight:700;font-size:14px}
+.qfl .qcn{font-size:23px;font-weight:700;margin-top:18px;word-break:break-all}
+.qfl .qcc{padding:43px 0 22px;text-align:center}
+.qfl .qr2{margin:auto;width:60%;padding:6px;border:.5px solid #f5f6f7;border-radius:2px}
+.qfl .qr2 i{display:block;aspect-ratio:1;background:conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0) 0 0/18px 18px}
+.qfl .qn{margin-top:18px;color:#999;font-size:14px}
+.qfl .sv{width:90%;margin:38px auto 0;text-align:center;font-size:16px;color:#fff;background:#13c2c2;border-radius:6px;padding:12px 0}
+/* 系统 toast（showToast icon:none） */
+.wtoast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(17,17,17,.75);color:#fff;border-radius:6px;padding:10px 16px;font-size:14px;z-index:7;white-space:nowrap}
+.wload{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);color:#fff;border-radius:8px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px}
+.wload .sp3{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff}
+.wsucc{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);color:#fff;border-radius:8px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.wsucc .ck2{width:34px;height:18px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg);margin-top:-8px}
+/* 系统 showModal */
+.wm{position:absolute;left:38px;right:38px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wm .wt{font-size:17px;font-weight:600;padding:28px 20px 8px}
+.wm .wc{font-size:15px;color:#666;padding:0 22px 26px;line-height:1.5}
+.wm .wb{display:flex;border-top:.5px solid #e3e3e3}
+.wm .wb span{flex:1;height:52px;line-height:52px;font-size:17px;font-weight:600;color:#000}
+.wm .wb span+span{border-left:.5px solid #e3e3e3;color:#576b95}
+/* 系统 Picker（底部滚轮） */
+.wpk{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:12px 12px 0 0;padding-bottom:34px}
+.wpk .pkh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.wpk .pkh span{font-size:17px;color:#000}
+.wpk .pkh b{font-size:15px;font-weight:600;color:#fff;background:#07c160;border-radius:4px;padding:6px 18px}
+.wpk .pkw{position:relative;height:238px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.wpk .pkw span{height:34px;line-height:34px;font-size:17px;color:#000;opacity:.35}
+.wpk .pkw span.on{opacity:1}
+.wpk .pkw:before{content:"";position:absolute;left:0;right:0;top:102px;height:34px;border-top:.5px solid #e3e3e3;border-bottom:.5px solid #e3e3e3}
+/* AtActionSheet */
+.aas{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:34px;border-radius:4px 4px 0 0;overflow:hidden}
+.aas span{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:14px;border-top:.5px solid #eee}
+.aas span:first-child{border-top:none}
+.aas span.cc{border-top:6px solid #f7f7f7}
+/* taro-base Empty */
+.tbe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tbe .ei2{width:30%;aspect-ratio:1.25;border-radius:10px;background:linear-gradient(180deg,#eef6f6,#fff);border:1px dashed #cfe5e5;display:grid;place-items:center;color:#c8dede}
+.tbe .ei2 svg{width:38px;height:38px}
+.tbe .ex2{font-size:12px;color:#999}
+/* taro-base Filter */
+.tfl{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.tfl .fs{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;color:#9b9b9b;height:34px;padding:0 12px}
+.tfl .fs .mg{width:12px;height:12px;border:1.6px solid #9b9b9b;border-radius:50%;flex:none}
+.tfl .fs span{font-size:13px;padding:0 12px;color:#9b9b9b}
+.tfl .fo{color:#b4b4b4;margin-left:12px;display:flex;gap:12px}
+.tfl .fo svg{width:18px;height:18px}
+
+/* —— 列表 / 详情通用（与交易节点同源） —— */
+.pg{padding:0 0 12px}
+.cs{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cs .sc{display:flex;font-size:27px;font-weight:700;align-items:baseline;line-height:1.2}
+.cs .sc span{font-size:12px;font-weight:400;margin-left:6px}
+.cs .st{margin-top:3px;display:flex;align-items:baseline;font-size:12px;gap:2px}
+.cc{padding:12px}
+.sl{background:#f7f7f7;padding:12px 0;margin-bottom:12px;text-align:center;border-radius:4px;display:flex;align-items:center}
+.sl .si{flex:1;padding:0 12px;border-right:.5px solid #e0e0e0}
+.sl .si:last-child{border-right:none}
+.sl .sd{font-size:16px;color:#333;font-weight:500}
+.sl .sn{font-size:14px;color:#999}
+.ech{height:150px}
+.ech svg{width:100%;height:100%}
+.ol{display:flex;flex-wrap:wrap;position:relative;border-top:.5px solid #f2f2f2}
+.ol:after{content:"";position:absolute;width:.5px;height:100%;background:#f2f2f2;top:0;left:50%}
+.ol .oi{display:flex;align-items:center;width:50%;padding:15px 12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.ol .oi svg{width:15px;height:15px;margin:0 12px 0 6px;color:#333}
+/* 订单列表 new-list */
+.cp{padding:6px;background:#f6f6f6;min-height:100%}
+.tb{background:#fff;padding:6px}
+.pkr{position:relative;display:flex;padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.pkr:after{content:"";position:absolute;width:.5px;height:30%;background:#e3e3e3;top:35%;left:50%}
+.pkr .pk{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#999;gap:6px}
+.nv{margin-bottom:12px;display:flex;align-items:center}
+.nv .ck3{margin-right:12px;width:22px;height:20px;border-radius:50%;background:#fff;flex:none}
+.nv .ck3.on{background:#13c2c2;display:grid;place-items:center}
+.nv .ck3.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.si2{width:96%;margin:7.5px auto 0;border-radius:10px;overflow:hidden;padding:7px 12px 12px;background:#fff}
+.nv .si2{width:100%;margin:7.5px 0 0}
+.si2 .rw{display:flex;margin-top:15px;align-items:flex-start}
+.si2 .hl2{display:flex;flex:1;min-width:0}
+.si2 .av{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffd27a,#ff9a3c)}
+.si2 .ht2{flex:1;margin-left:7px;font-weight:700}
+.si2 .ht2 .x1{font-size:13px;color:#202020}
+.si2 .ht2 .x2{font-size:11px;color:#9b9b9b}
+.si2 .sts{width:16.6%;text-align:right;font-weight:700;font-size:13px;color:#0fb9a8;white-space:nowrap}
+.si2 .gp{width:56px;height:56px;border-radius:8px;flex:none;background:linear-gradient(135deg,#ffe0b8,#f6a04d)}
+.si2 .gn{margin-left:11px;font-size:13px;font-weight:700;color:#202020;flex:1}
+.si2 .gr{text-align:right;width:16.6%}
+.si2 .gr .pr{font-size:13px;color:#202020}
+.si2 .gr .nm2{font-size:11px;color:#9b9b9b}
+.si2 .tg2{font-size:11px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.si2 .fl{flex:1;font-size:11px;color:#9b9b9b}
+.si2 .fr{flex:1;text-align:right;font-size:13px;color:#202020}
+.tft{flex:none;background:#fff}
+.tft .cd{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999;display:flex;justify-content:center;gap:0}
+.tft .cd .p{color:#13c2c2;margin-right:12px}.tft .cd .n{color:#000;padding:0 6px}.tft .cd .c{color:#13c2c2;margin-left:12px}
+.tft .bar{display:flex;padding:8px 0 30px}
+.tft .bar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#999}
+.tft .bar a svg{width:22px;height:22px}
+/* 订单详情 */
+.tsh{background:#fff;margin-top:10px;font-size:12px;border-radius:4px}
+.tsh .inf{padding:10px 0 0 10px;font-weight:700;font-size:14px}
+.ttb{margin:10px 10px 0;border:.5px solid #e8e8e8;font-size:13px}
+.ttb .tr{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.ttb .tr span{padding:9px 4px;border-bottom:.5px solid #e8e8e8}
+.ttb .tr:last-child span{border-bottom:none}
+.ttb .th span{background:#fafafa;font-weight:600;color:#333}
+.sg{display:flex;align-items:baseline;justify-content:center;padding:10px;color:#333;font-size:12px}
+.sg .tot{color:#13c2c2}
+.tt2{display:flex}
+.tt2 .col{padding:5px 45px 10px 10px;line-height:30px}
+.tt2 .col span{display:block;font-size:13px;color:#333;white-space:nowrap}
+.tgl{display:flex;flex-wrap:wrap;padding:0 12px;margin-bottom:12px}
+.tgl .tg3{font-size:11px;margin-top:6px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.tgl .nt{font-size:13px;color:#999}
+/* 订单中心 AtCard */
+.acd{margin-top:12px;background:#fff;border-radius:5px;border:.5px solid #e5e5e5;overflow:hidden}
+.acd .ah{display:flex;align-items:center;padding:9px 12px;border-bottom:.5px solid #e5e5e5;margin:0}
+.acd .ah .th3{width:16px;height:16px;color:#999;margin-right:8px;display:grid;place-items:center}
+.acd .ah .th3 svg{width:16px;height:16px}
+.acd .ah .at{flex:1;font-size:16px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acd .ah .ae{max-width:125px;font-size:14px;color:#13c2c2;white-space:nowrap}
+.acd .ab{padding:0 12px}
+.ali{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #eee}
+.ali .lt{width:37.5px;height:37.5px;border-radius:4px;background:#f0f0f0;flex:none;margin-right:12px}
+.ali .lc{flex:1;min-width:0}
+.ali .lc .l1{font-size:16px;color:#333}
+.ali .lc .l2{font-size:13px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ali .le{font-size:16px;color:#999}
+.afe{display:flex;justify-content:flex-end;padding:12px;color:#13c2c2;font-size:14px}
+/* 退款申请（transaction-refund） */
+.rcard{background:#fff;border-radius:6px;overflow:hidden}
+.rch{padding:12px 12px 0;font-size:17px}
+.rlist{padding:0 0 0 12px}
+.ritem{padding:12px 12px 12px 0;border-bottom:.5px solid #e3e3e3;position:relative}
+.ritem .rt{display:flex;align-items:center;justify-content:space-between}
+.ritem .rn{font-size:16px}
+.ritem .rr{font-size:12px;text-align:right}
+.ritem .rnote{margin-top:2px;display:flex;align-items:center;color:#333;font-size:13px}
+.ritem .rtime{font-size:12px;color:#999}
+.ritem .chev{position:absolute;right:10px;top:46%;color:#999}
+.cs3{display:flex;justify-content:space-between}
+.cs3 .cs{flex:1}
+
+
+
+/* —— 铺位节点私有 —— */
+.mf .fi{color:#ff7007}
+.tyl .tab3{margin:0 12px 15px;display:flex;background:#efefef;padding:3px;border-radius:6px}
+.tyl .tab3 span{flex:1;text-align:center;font-size:13px;height:30px;line-height:30px;border-radius:15px;color:#000;background:#eeeff1}
+.tyl .tab3 span.on{background:#fff;font-weight:600}
+.tyl .ty{display:flex;align-items:center;padding:12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.tyl .ty:last-child{border-bottom:0}
+.tyl .ty svg{width:17.5px;height:17.5px;margin-right:12px;color:#13c2c2}
+.tyl .ty span{flex:1}
+.tyl .ty .chev{color:#999}
+/* 列表页 poi-list / pob-list */
+.lp{padding:12px;overflow:hidden}
+.ac{background:#fff;border-radius:6px;margin-bottom:12px}
+.ac .eo{padding:0 12px}
+.cgr{display:flex}
+.cgr .gi2{flex:0 0 33.33%;height:55px;display:flex;align-items:center;justify-content:center;color:#13c2c2;font-size:14px;border-right:.5px solid #d6e4ef}
+.cgr .gi2:last-child{border-right:none}
+.cgr .gi2.on{background:#13c2c2;color:#fff}
+.sc2{background:#fff;border-radius:6px;padding:6px;margin-bottom:12px}
+.sc2 .tfl{background:#f6f6f6}
+.sc2 .hd2{padding:12px 12px 0;font-size:17px}
+.tbl .nv{margin-bottom:12px;display:flex;align-items:center}
+.tbl .cd3{width:100%;background:#fff;border-radius:6px;padding:12px;box-shadow:0 0 .5px .5px #ededed}
+.dt .im{width:100%;height:125px;border-radius:2px;background:linear-gradient(135deg,#d9ebe0,#9cc7ad)}
+.dt .ti{font-size:14px;font-weight:600;margin-top:10px;display:flex;align-items:center}
+.dt .ti .sb2{padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;margin-left:6px;line-height:16px}
+.dt .ds{font-size:11px;color:#999;margin-top:10px}
+.dt .ds .ct2{display:flex;flex-wrap:wrap;gap:0 8px}
+.dt .ds .bx{display:flex;justify-content:space-between;margin-top:10px}
+.dt .ds .bx .nm3{display:flex;gap:8px}
+.dt .bt{margin-top:10px;display:flex;flex-wrap:wrap}
+.dt .bt .tg4{font-size:11px;margin:0 6px 6px 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+/* 详情 */
+.st3{display:flex}
+.st3 .cs{flex:1}
+.tgl .tg3{font-size:11px;margin-top:6px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.ali2{display:flex;align-items:flex-start;padding:12px;background:#fff;border-bottom:.5px solid #eee}
+.ali2 .lt{width:28px;height:28px;border-radius:4px;background:linear-gradient(135deg,#d9ebe0,#9cc7ad);flex:none;margin-right:12px}
+.ali2 .l1{font-size:16px;color:#333}
+.ali2 .l2{font-size:13px;color:#999;line-height:1.5}
+.ats{height:1px;background:#fff;border-bottom:.5px solid #eee}
+.pct{background:#fff;padding:12px}
+.pct .tl3{display:flex;background:#efefef;padding:3px;border-radius:6px;margin-bottom:12px}
+.pct .tl3 span{flex:1;text-align:center;font-size:13px;height:28px;line-height:28px;border-radius:14px;color:#000}
+.pct .tl3 span.on{background:#fff;font-weight:600}
+.cnt{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.cnt .sti{width:48.5%;background:#f0f0f0;padding:10px 12px;border-radius:4px}
+.cnt .sti .dn3{color:#999;font-size:12px}
+.cnt .sti .dv{font-size:18px}
+.mi .mv{font-size:11px;color:#999;margin-top:6px;flex:none;display:flex;gap:4px;align-items:center}
+.mi .tgt{font-size:11px;color:#fff;background:#13c2c2;border-radius:4px;padding:0 5px}
+.wbtn{margin:6px 0 0;height:46px;border-radius:5px;background:#f8f8f8;color:#e64340;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;border:.5px solid rgba(0,0,0,.1)}
+/* 自定义头表单 poi-edit / pob-from / cert-from */
+.fh .head-brand{background:#13c2c2}
+.att{display:flex;background:#fff;border-bottom:.5px solid #eee}
+.att span{flex:1;text-align:center;height:45px;line-height:45px;font-size:14px;color:#333;position:relative}
+.att span.on{color:#13c2c2}
+.att span.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
+.fc{margin:12px 0;padding:0 12px;background:#fff}
+.fc .ft{padding:12px 0;font-weight:700;font-size:14px}
+.fc .sd{font-size:13px;color:#999;padding-top:12px}
+.fi2{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.fi2 .fl2{width:40%;margin-right:12px}
+.fi2 .fv{flex:1;text-align:right}
+.fi2 .fv.ph{color:#999}
+.fi2 .fx{position:relative;margin-left:12px;padding-left:12px;display:grid;place-items:center;color:#13c2c2;border-left:.5px solid #e3e3e3}
+.fi2 .fx svg{width:18px;height:18px}
+.fi2 .sn2{margin-right:6px}
+.fi2 .chev{color:#999;margin-left:6px}
+.fi2 .upl{width:50px;height:50px;border:.5px dashed #ccc;border-radius:4px;display:grid;place-items:center;color:#ccc;font-size:24px;font-weight:200}
+.sbt{display:flex;flex:none}
+.sbt span{flex:1;padding:12px 0 30px;color:#fff;text-align:center;font-size:14px}
+.sbt .c1{background:#343545}.sbt .c2{background:#13c2c2}
+.ml .mi .mn2{font-size:15px}
+.ml .mi .nd{font-size:12px;color:#999;margin-top:3px}
+/* 系统选点页（wx.chooseLocation） */
+.cl{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:3}
+.cl .map{height:390px;position:relative;background:linear-gradient(0deg,rgba(255,255,255,.0),rgba(255,255,255,0)),repeating-linear-gradient(0deg,#eef1ec 0 38px,#e3e8e0 38px 40px),repeating-linear-gradient(90deg,#eef1ec 0 52px,#e3e8e0 52px 54px);background-blend-mode:multiply}
+.cl .map .rd{position:absolute;background:#fff;box-shadow:0 0 0 1px #e2e2d8}
+.cl .map .pin{position:absolute;left:50%;top:45%;transform:translate(-50%,-100%);color:#07c160}
+.cl .map .pin svg{width:36px;height:36px}
+.cl .tb3{position:absolute;left:0;right:0;top:44px;display:flex;justify-content:space-between;padding:10px 14px;z-index:2}
+.cl .tb3 span{font-size:16px;color:#000}
+.cl .tb3 b{font-size:14px;color:#fff;background:#07c160;padding:6px 14px;border-radius:4px;font-weight:500}
+.cl .srch{margin:10px 14px;height:36px;border-radius:6px;background:#f2f2f2;display:flex;align-items:center;padding:0 12px;gap:8px;color:#999;font-size:14px}
+.cl .srch .mg{width:12px;height:12px;border:1.6px solid #999;border-radius:50%}
+.cl .pl{padding:0 14px}
+.cl .pi{padding:12px 0;border-bottom:.5px solid #eee;display:flex;align-items:center}
+.cl .pi .pn{font-size:15px;color:#000}
+.cl .pi .pa{font-size:12px;color:#999;margin-top:2px}
+.cl .pi .ok3{margin-left:auto;color:#07c160;font-size:18px}
+/* 分组 template-group-list */
+.dtl{padding:12px}
+.dtl .tgi{padding:12px;border-radius:6px;background:#fff;display:flex;align-items:center;margin-bottom:12px}
+.dtl .gw{width:25px;height:25px;color:#13c2c2;display:grid;place-items:center;flex:none}.dtl .gw svg{width:22px;height:22px}
+.dtl .tgi .gn,.dtl .shi .gn{font-size:15px;margin-left:12px;flex:1;color:#333}
+.dtl .chev{color:#999}
+.dh{padding:0 30px}
+.dh .dht{margin-top:12px;font-size:20px;font-weight:700;color:#333}
+.dh .dhe{font-size:14px;color:#999;margin-top:6px;padding-bottom:6px}
+.dtl .shi{padding:12px 0;display:flex;align-items:center;border-bottom:.5px solid #e3e3e3}
+.bb1{flex:none;border-top:.5px solid #e3e3e3;display:flex;background:#fff}
+.bb1 span{font-weight:700;flex:1;padding:14px 0 42px;text-align:center;color:#13c2c2;font-size:14px}
+.atm{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:270px;background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.atm .amc{padding:22px 20px}
+.atm .amt2{text-align:center;font-size:15px;font-weight:700}
+.atm .ami{margin-top:25px;background:#f5f6f7;padding:7px 6px;font-size:15px;border-radius:4px;color:#999}
+.atm .amf{display:flex;border-top:.5px solid #e5e5e5}
+.atm .amf span{flex:1;text-align:center;height:44px;line-height:44px;font-size:14px;color:#333}
+.atm .amf span+span{border-left:.5px solid #e5e5e5;color:#13c2c2}
+/* 选择类型 select-type-list */
+.stl{padding:0 12px 12px}
+.stl .tt4{background:#fff;margin-bottom:12px;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.stl .tth{padding:8px;border-bottom:.5px solid #e5e6e7;color:#999;font-size:14px}
+.stl .tyw{display:flex;flex-wrap:wrap}
+.stl .tyi{height:100px;width:33.333%;padding:12px;text-align:center;border-right:.5px solid #e5e6e7;border-bottom:.5px solid #e5e6e7;position:relative}
+.stl .tyi .tic{width:42px;height:42px;margin:6px auto 4px;border-radius:6px;display:grid;place-items:center;color:#13c2c2}
+.stl .tyi .tic svg{width:32px;height:32px}
+.stl .tyi .tyn{font-size:13px;color:#000}
+.stl .tyi .sys{position:absolute;right:0;top:0;font-size:8px;background:#f5f6f7;padding:3px;border-radius:0 0 0 4px}
+/* AtCalendar 浮层 */
+.cal{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:30px}
+.cal .ck4{text-align:right;padding:12px 16px;color:#13c2c2;font-size:15px;border-bottom:.5px solid #eee}
+.cal .cmh{display:flex;justify-content:center;align-items:center;gap:22px;padding:12px 0;font-size:16px}
+.cal .cmh i{color:#999;font-style:normal}
+.cal .wk2,.cal .dg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal .wk2 span{font-size:12px;color:#999;padding:6px 0}
+.cal .dg span{font-size:15px;height:40px;line-height:40px;color:#333}
+.cal .dg span.mu{color:#ccc}
+.cal .dg span.se{background:#13c2c2;color:#fff;border-radius:20px}
+.cal .dg span.rg{background:#e7f9f9}
+
+.cb{display:flex;align-items:center;padding:12px;border-bottom:.5px solid #e3e3e3;font-size:14px}
+.cbx{margin-right:12px;width:22px;height:22px;border-radius:50%;border:.5px solid #999;background:#fff;flex:none}
+.cbx.on{background:#13c2c2;border-color:#13c2c2;display:grid;place-items:center}
+.cbx.on:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 铺位首页 subpages/poi/index：InfoPage 四个页签，backColor 未设 → 橙 -->
+<div class="board" data-s="home">
+  <div class="screen" data-cap="铺位首页 · 点位页签|橙色头 + 创建一个点位；企业全部点位数（「本月新增点位」恒为 0）；点位数据三格 + 日期 / 指标标签 + 折线">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="poi"></i></span><div class="in"><div class="nm"><span>点位</span></div><div class="ex">点位是开店的重要资源，在这里统一维护公司点位开发信息。</div></div></div><div class="ipc"><div class="mf" data-go="type"><span class="fi"><i data-i="poi"></i></span><span class="fn">创建一个点位</span></div><div class="pg"><div class="ci" data-go="list"><div class="ct"><span>企业全部点位数</span><span class="mo"><i class="chev"></i></span></div>
+<div class="cs"><div class="sc"><b>36</b><span>个</span></div><div class="st"><span>本月新增点位</span><span>0</span><span>个</span></div></div></div>
+<div class="ci"><div class="ct"><span>点位数据</span></div><div class="cc">
+<div class="sl"><div class="si"><div class="sd">4</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">21</div><div class="sn">年度新增</div></div><div class="si"><div class="sd">36</div><div class="sn">点位总数</div></div></div>
+<div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+<div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="tg on">新增点位</span><span class="tg">点位总数</span></div></div>
+<div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>点位类型</span></div><div class="tyl"><div class="tab3"><span class="on">主点位</span><span>DTC</span><span>O2O</span><span>电商</span></div>
+<div class="ty"><i data-i="poi"></i><span>POI点位</span><i class="chev"></i></div></div></div><div class="ci"><div class="ct"><span>点位基础</span></div><div class="ol"><div class="oi"><i data-i="layers"></i><span>点位类型</span></div><div class="oi"><i data-i="group"></i><span>点位分组</span></div><div class="oi"><i data-i="tag"></i><span>点位标签</span></div></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div><div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>静安寺 1 号铺</span></div><div class="t2"><span>李娜</span><span>新建点位</span></div><div class="t3"><span>11:02</span></div></div><div class="it"><div class="t1"><span class="ok"></span><span>南京西路 B1-06</span></div><div class="t2"><span>陈静</span><span>修改点位</span></div><div class="t3"><span>10:47</span></div></div></div></div><div class="dy"><div class="tt"><div class="dn2">07</div><div class="wk">周一</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>王磊</span><span>新建点位</span></div><div class="t3"><span>18:20</span></div></div></div></div></div></div></div></div></div><div class="atb"><a class="on"><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="brief"></i><span>商业体</span></a><a class=""><i data-i="shield"></i><span>授权</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="铺位首页 · 商业体页签|同构；「本月新增商业体」「本月新增」写死 0，「活跃商业体数」无来源恒 0；商业体基础三项">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="brief"></i></span><div class="in"><div class="nm"><span>商业体</span></div><div class="ex">商业体是点位基础主数据之一，在这里统一维护公司商业体开发信息。</div></div></div><div class="ipc"><div class="mf"><span class="fi"><i data-i="brief"></i></span><span class="fn">创建一个商业体</span></div><div class="pg"><div class="ci" data-go="list"><div class="ct"><span>企业全部商业体</span><span class="mo"><i class="chev"></i></span></div>
+<div class="cs"><div class="sc"><b>8</b><span>个</span></div><div class="st"><span>本月新增商业体</span><span>0</span><span>个</span></div></div></div>
+<div class="ci"><div class="ct"><span>商业体数据</span></div><div class="cc">
+<div class="sl"><div class="si"><div class="sd">8</div><div class="sn">商业体总数</div></div><div class="si"><div class="sd">0</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">0</div><div class="sn">活跃商业体数</div></div></div>
+<div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+<div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="tg on">新增商业体</span><span class="tg">商业体总数</span></div></div>
+<div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>商业体基础</span></div><div class="ol"><div class="oi"><i data-i="layers"></i><span>商业体类型</span></div><div class="oi"><i data-i="group"></i><span>商业体分组</span></div><div class="oi"><i data-i="tag"></i><span>商业体标签</span></div></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div><div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>李娜</span><span>修改成员</span></div><div class="t3"><span>09:12</span></div></div></div></div></div></div></div></div></div><div class="atb"><a class=""><i data-i="poi"></i><span>点位</span></a><a class="on"><i data-i="brief"></i><span>商业体</span></a><a class=""><i data-i="shield"></i><span>授权</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="铺位首页 · 管理页签|点位 / 商业体各三项：类型管理 · 分组管理 · 标签管理">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ml"><div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">点位类型管理</div><div class="md">通过定义不同点位的类型，我们可以根据使用场景使用对应类型的点位。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">点位分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合点位的场景对点位进行分组管理</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">点位标签管理</div><div class="md">通过定义点位标签，我们可以更加细分的管理点位。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">商业体类型管理</div><div class="md">通过定义不同商业体的类型，我们可以根据使用场景使用对应类型的商业体。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">商业体分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合商业体的场景对商业体进行分组管理</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">商业体标签管理</div><div class="md">通过定义商业体标签，我们可以更加细分的管理商业体。</div></div><i class="chev"></i></div></div></div><div class="atb"><a class=""><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="brief"></i><span>商业体</span></a><a class=""><i data-i="shield"></i><span>授权</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+</div>
+
+<!-- 2 点位页签下滑、选点位类型、自定义日期 -->
+<div class="board" data-s="type">
+  <div class="screen" data-cap="点位页签 · 下滑|点位类型分段（主点位 / DTC / O2O / 电商）+ 类型行；点位基础三项；最新动态（点位日志）">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div style="margin-top:-560px"><div class="ih"><span class="ii"><i data-i="poi"></i></span><div class="in"><div class="nm"><span>点位</span></div><div class="ex">点位是开店的重要资源，在这里统一维护公司点位开发信息。</div></div></div><div class="ipc"><div class="mf" data-go="type"><span class="fi"><i data-i="poi"></i></span><span class="fn">创建一个点位</span></div><div class="pg"><div class="ci" data-go="list"><div class="ct"><span>企业全部点位数</span><span class="mo"><i class="chev"></i></span></div>
+<div class="cs"><div class="sc"><b>36</b><span>个</span></div><div class="st"><span>本月新增点位</span><span>0</span><span>个</span></div></div></div>
+<div class="ci"><div class="ct"><span>点位数据</span></div><div class="cc">
+<div class="sl"><div class="si"><div class="sd">4</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">21</div><div class="sn">年度新增</div></div><div class="si"><div class="sd">36</div><div class="sn">点位总数</div></div></div>
+<div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+<div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="tg on">新增点位</span><span class="tg">点位总数</span></div></div>
+<div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>点位类型</span></div><div class="tyl"><div class="tab3"><span class="on">主点位</span><span>DTC</span><span>O2O</span><span>电商</span></div>
+<div class="ty"><i data-i="poi"></i><span>POI点位</span><i class="chev"></i></div></div></div><div class="ci"><div class="ct"><span>点位基础</span></div><div class="ol"><div class="oi"><i data-i="layers"></i><span>点位类型</span></div><div class="oi"><i data-i="group"></i><span>点位分组</span></div><div class="oi"><i data-i="tag"></i><span>点位标签</span></div></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div><div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>静安寺 1 号铺</span></div><div class="t2"><span>李娜</span><span>新建点位</span></div><div class="t3"><span>11:02</span></div></div><div class="it"><div class="t1"><span class="ok"></span><span>南京西路 B1-06</span></div><div class="t2"><span>陈静</span><span>修改点位</span></div><div class="t3"><span>10:47</span></div></div></div></div><div class="dy"><div class="tt"><div class="dn2">07</div><div class="wk">周一</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>王磊</span><span>新建点位</span></div><div class="t3"><span>18:20</span></div></div></div></div></div></div></div></div></div></div><div class="atb"><a class="on"><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="brief"></i><span>商业体</span></a><a class=""><i data-i="shield"></i><span>授权</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="创建一个点位 · 选择类型|公共选择类型页：内置四组点位类型，其后接企业自定义的点位类型（POI_TYPE_MANAGE）">
+    <div class="phone" data-head="brand" data-title="选择类型" data-back style="--ipc:#13c2c2">
+      <div class="body" style="padding-top:12px"><div class="stl">
+        <div class="tt4"><div class="tth">主点位</div><div class="tyw"><div class="tyi" data-go="form"><span class="tic"><i data-i="poi"></i></span><div class="tyn">POI点位</div></div></div></div>
+        <div class="tt4"><div class="tth">DTC点位</div><div class="tyw"><div class="tyi"><span class="tic"><i data-i="phone"></i></span><div class="tyn">小程序点位</div></div><div class="tyi"><span class="tic"><i data-i="device"></i></span><div class="tyn">POS点位</div></div><div class="tyi"><span class="tic"><i data-i="shop"></i></span><div class="tyn">电商点位</div></div></div></div>
+        <div class="tt4"><div class="tth">O2O点位</div><div class="tyw"><div class="tyi"><span class="tic"><i data-i="trade"></i></span><div class="tyn">美团外卖点位</div></div><div class="tyi"><span class="tic"><i data-i="star"></i></span><div class="tyn">小红书点位</div></div></div></div>
+        <div class="tt4"><div class="tth">电商点位</div><div class="tyw"><div class="tyi"><span class="tic"><i data-i="product"></i></span><div class="tyn">京东点位</div></div><div class="tyi"><span class="tic"><i data-i="image"></i></span><div class="tyn">抖音点位</div></div><div class="tyi"><span class="tic"><i data-i="chart"></i></span><div class="tyn">快手点位</div></div><div class="tyi"><span class="tic"><i data-i="brief"></i></span><div class="tyn">淘宝点位</div></div></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="日期范围 · 自定义|点位页签点「自定义」弹 AtFloatLayout + AtCalendar 多选，右上「确定」；未选范围提示「请选择时间范围」">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="poi"></i></span><div class="in"><div class="nm"><span>点位</span></div><div class="ex">点位是开店的重要资源，在这里统一维护公司点位开发信息。</div></div></div><div class="ipc" style="margin-top:-25px"><div class="mf" data-go="type"><span class="fi"><i data-i="poi"></i></span><span class="fn">创建一个点位</span></div><div class="pg"><div class="ci" data-go="list"><div class="ct"><span>企业全部点位数</span><span class="mo"><i class="chev"></i></span></div>
+<div class="cs"><div class="sc"><b>36</b><span>个</span></div><div class="st"><span>本月新增点位</span><span>0</span><span>个</span></div></div></div>
+<div class="ci"><div class="ct"><span>点位数据</span></div><div class="cc">
+<div class="sl"><div class="si"><div class="sd">4</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">21</div><div class="sn">年度新增</div></div><div class="si"><div class="sd">36</div><div class="sn">点位总数</div></div></div>
+<div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+<div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="tg on">新增点位</span><span class="tg">点位总数</span></div></div>
+<div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>点位类型</span></div><div class="tyl"><div class="tab3"><span class="on">主点位</span><span>DTC</span><span>O2O</span><span>电商</span></div>
+<div class="ty"><i data-i="poi"></i><span>POI点位</span><i class="chev"></i></div></div></div><div class="ci"><div class="ct"><span>点位基础</span></div><div class="ol"><div class="oi"><i data-i="layers"></i><span>点位类型</span></div><div class="oi"><i data-i="group"></i><span>点位分组</span></div><div class="oi"><i data-i="tag"></i><span>点位标签</span></div></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div><div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>静安寺 1 号铺</span></div><div class="t2"><span>李娜</span><span>新建点位</span></div><div class="t3"><span>11:02</span></div></div><div class="it"><div class="t1"><span class="ok"></span><span>南京西路 B1-06</span></div><div class="t2"><span>陈静</span><span>修改点位</span></div><div class="t3"><span>10:47</span></div></div></div></div><div class="dy"><div class="tt"><div class="dn2">07</div><div class="wk">周一</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>王磊</span><span>新建点位</span></div><div class="t3"><span>18:20</span></div></div></div></div></div></div></div></div><div class="mask"></div><div class="cal"><div class="ck4"><span>确定</span></div><div class="cmh"><i>‹</i><span>2026年12月</span><i>›</i></div><div class="wk2"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="dg"><span class="mu">29</span><span class="mu">30</span><span class="se">1</span><span class="rg">2</span><span class="rg">3</span><span class="rg">4</span><span class="rg">5</span><span class="rg">6</span><span class="se">7</span><span class="">8</span><span class="">9</span><span class="mu">10</span><span class="mu">11</span><span class="mu">12</span><span class="mu">13</span><span class="mu">14</span><span class="mu">15</span><span class="mu">16</span><span class="mu">17</span><span class="mu">18</span><span class="mu">19</span><span class="mu">20</span><span class="mu">21</span><span class="mu">22</span><span class="mu">23</span><span class="mu">24</span><span class="mu">25</span><span class="mu">26</span><span class="mu">27</span><span class="mu">28</span><span class="mu">29</span><span class="mu">30</span><span class="mu">31</span><span class="mu">1</span><span class="mu">2</span></div></div></div><div class="atb"><a class="on"><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="brief"></i><span>商业体</span></a><a class=""><i data-i="shield"></i><span>授权</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+</div>
+
+<!-- 3 点位列表 poi-list / 商业体列表 pob-list -->
+<div class="board" data-s="list">
+  <div class="screen" data-cap="点位列表|「筛选类型：分组」宫格单选 + Filter 搜索 + 类型 Picker / 标签；「现有点位N家」；卡片：现场图、名称 + 类型角标、租赁与业绩预估、创建时间、标签">
+    <div class="phone" data-head="white" data-title="点位列表" data-back><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">华东区</span><span class="gi2">华南区</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有点位36家</span></div></div><div class="tbl"><div class="nv"><div class="cd3"><div class="dt" data-go="detail"><div class="im" style="background:linear-gradient(135deg,#d9ebe0,#9cc7ad)"></div><div class="ti"><span>静安寺 1 号铺</span><span class="sb2">POI点位</span></div>
+<div class="ds"><div class="ct2"><span>租金:28000</span><span>租期:3年</span><span>管理费:2600</span><span>递增:5%</span><span>是否建议直营:是</span></div>
+<div class="bx"><div class="nm3"><span>堂食业绩预估:120000</span><span>外卖业绩预估:40000</span></div><span>2026-12-08 11:02</span></div></div>
+<div class="bt"><span class="tg4">临街</span><span class="tg4">高客流</span></div></div></div></div><div class="nv"><div class="cd3"><div class="dt" data-go="detail"><div class="im" style="background:linear-gradient(135deg,#f3e2cf,#e0b48a)"></div><div class="ti"><span>南京西路 B1-06</span><span class="sb2">小程序点位</span></div>
+<div class="ds"><div class="ct2"><span>租金:16000</span><span>租期:2年</span><span>管理费:1200</span><span>递增:3%</span><span>是否建议直营:否</span></div>
+<div class="bx"><div class="nm3"><span>堂食业绩预估:80000</span><span>外卖业绩预估:30000</span></div><span>2026-12-07 15:20</span></div></div>
+<div class="bt"></div></div></div></div></div></div></div><div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增点位</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div></div>
+  </div>
+  <div class="screen" data-cap="批量操作 · 回收|勾选后点「回收」：showModal「回收提示」；确定后逐条删除、提示「删除成功」">
+    <div class="phone" data-head="white" data-title="点位列表" data-back><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">华东区</span><span class="gi2">华南区</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有点位36家</span></div></div><div class="tbl"><div class="nv"><span class="ck3 on"></span><div class="cd3"><div class="dt" data-go="detail"><div class="im" style="background:linear-gradient(135deg,#d9ebe0,#9cc7ad)"></div><div class="ti"><span>静安寺 1 号铺</span><span class="sb2">POI点位</span></div>
+<div class="ds"><div class="ct2"><span>租金:28000</span><span>租期:3年</span><span>管理费:2600</span><span>递增:5%</span><span>是否建议直营:是</span></div>
+<div class="bx"><div class="nm3"><span>堂食业绩预估:120000</span><span>外卖业绩预估:40000</span></div><span>2026-12-08 11:02</span></div></div>
+<div class="bt"><span class="tg4">临街</span><span class="tg4">高客流</span></div></div></div></div><div class="nv"><span class="ck3"></span><div class="cd3"><div class="dt" data-go="detail"><div class="im" style="background:linear-gradient(135deg,#f3e2cf,#e0b48a)"></div><div class="ti"><span>南京西路 B1-06</span><span class="sb2">小程序点位</span></div>
+<div class="ds"><div class="ct2"><span>租金:16000</span><span>租期:2年</span><span>管理费:1200</span><span>递增:3%</span><span>是否建议直营:否</span></div>
+<div class="bx"><div class="nm3"><span>堂食业绩预估:80000</span><span>外卖业绩预估:30000</span></div><span>2026-12-07 15:20</span></div></div>
+<div class="bt"></div></div></div></div></div></div><div class="mask"></div><div class="wm"><div class="wt">回收提示</div><div class="wc">确定要回收1条点位吗?</div><div class="wb"><span>取消</span><span>确定</span></div></div></div><div class="tft"><div class="cd"><span class="p">全选</span><span>已选择</span><span class="n">1</span><span>条数据</span><span class="c">取消选择</span></div><div class="bar"><a><i data-i="sort"></i><span>编辑标签</span></a><a><i data-i="more"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div></div></div>
+  </div>
+  <div class="screen" data-cap="无结果|选中分组后无点位：taro-base Empty「暂无数据」">
+    <div class="phone" data-head="white" data-title="点位列表" data-back><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2 on">华东区</span><span class="gi2">华南区</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有点位0家</span></div><div class="tbe" style="height:40vh"><span class="ei2"><i data-i="material"></i></span><span class="ex2">暂无数据</span></div></div></div></div><div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增点位</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div></div>
+  </div>
+  <div class="screen" data-cap="商业体列表 pob-list|同构；卡片：图片（有才显示）、名称 + 类型角标、分组、创建人、创建时间、标签">
+    <div class="phone" data-head="white" data-title="商业体列表" data-back><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">华东区</span><span class="gi2">华南区</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有商业体8家</span></div></div><div class="tbl"><div class="nv"><div class="cd3"><div class="dt"><div class="im" style="background:linear-gradient(135deg,#dfe6f3,#9db2d6)"></div><div class="ti"><span>静安嘉里中心</span><span class="sb2">商业体</span></div>
+<div class="ds"><div class="ct2"><span>分组:华东区</span></div><div class="bx"><div class="nm3"><span>创建人：李娜</span></div><span>2026-12-01 10:20</span></div></div><div class="bt"><span class="tg4">核心商圈</span></div></div></div></div><div class="nv"><div class="cd3"><div class="dt"><div class="ti"><span>徐家汇港汇广场</span><span class="sb2">商业体</span></div>
+<div class="ds"><div class="ct2"><span>分组:未分组</span></div><div class="bx"><div class="nm3"><span>创建人：-</span></div><span></span></div></div><div class="bt"></div></div></div></div></div></div></div><div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增商业体</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div></div>
+  </div>
+</div>
+
+<!-- 4 点位详情 poi-detail：InfoPage 青色，三个页签 -->
+<div class="board" data-s="detail">
+  <div class="screen" data-cap="点位详情 · 点位页签|青色头：点位名 + 省市区 + 二维码；点位数据（员工 / 客户 / 群人数）、点位标签、最新动态">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="ih"><span class="ii"><i data-i="poi"></i></span><div class="in"><div class="nm"><span>静安寺 1 号铺</span></div><div class="ex">上海市/上海市/静安区</div></div><span class=iq><i data-i=qr></i></span></div><div class="ipc"><div class="pg">
+<div class="ci"><div class="ct"><span>点位数据</span><span class="mo"><i class="chev"></i></span></div><div class="st3"><div class="cs"><div class="sc"><b>0</b></div><div class="st"><span>员工数</span></div></div><div class="cs"><div class="sc"><b>0</b></div><div class="st"><span>客户数</span></div></div><div class="cs"><div class="sc"><b>0</b></div><div class="st"><span>群人数</span></div></div></div></div>
+<div class="ci"><div class="ct"><span>点位标签</span><span class="mo"><i class="chev"></i></span></div><div class="tgl"><span class="tg3">临街</span><span class="tg3">高客流</span></div></div>
+<div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="emp">暂无相关动态信息</div></div></div></div></div></div><div class="atb"><a class="on"><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="data"></i><span>数据</span></a><a class=""><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="点位详情 · 数据页签|点位行（名称、联系电话、店铺地址）；企业子页签条为空；下方是企业数据组件（基础 / 门店 / 排行 / 运营 / 任务）">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="ali2"><span class="lt"></span><div><div class="l1">静安寺 1 号铺</div><div class="l2">联系电话：-</div><div class="l2">店铺地址：上海市静安区南京西路 1 号</div></div></div><div class="ats"></div>
+<div class="pct"><div class="tl3"><span class="on">基础</span><span>门店</span><span>排行</span><span>运营</span><span>任务</span></div>
+<div class="cnt"><div class="sti"><div class="dn3">企微总客户数</div><div class="dv">0</div></div><div class="sti"><div class="dn3">流失总客户数</div><div class="dv">0</div></div><div class="sti"><div class="dn3">客户群人数</div><div class="dv">0</div></div><div class="sti"><div class="dn3">客户群总数</div><div class="dv">0</div></div><div class="sti"><div class="dn3">今日新增</div><div class="dv">0</div></div><div class="sti"><div class="dn3">今日新增（飞冰）</div><div class="dv">-</div></div><div class="sti"><div class="dn3">昨日新增</div><div class="dv">0</div></div><div class="sti"><div class="dn3">昨日新增（飞冰）</div><div class="dv">0</div></div><div class="sti"><div class="dn3">7日新增</div><div class="dv">0</div></div><div class="sti"><div class="dn3">7日新增（飞冰）</div><div class="dv">0</div></div><div class="sti"><div class="dn3">30日新增</div><div class="dv">0</div></div><div class="sti"><div class="dn3">30日新增（飞冰）</div><div class="dv">0</div></div></div></div></div><div class="atb"><a class=""><i data-i="poi"></i><span>点位</span></a><a class="on"><i data-i="data"></i><span>数据</span></a><a class=""><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="点位详情 · 设置页签|点位分组（系统 Picker 选分组即保存）、点位标签；底部「解散此点位」">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="ml">
+<div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">点位分组</div><div class="md">设置点位分组更好细分管理</div></div><span class="mv"><span>华东区</span><i class="chev"></i></span></div>
+<div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">点位标签</div><div class="md">设置点位标签更好细分管理</div></div><span class="mv"><span class="tgt">临街</span><span class="tgt">高客流</span></span><i class="chev"></i></div>
+<div class="wbtn"><span>解散此点位</span></div></div></div><div class="atb"><a class=""><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="data"></i><span>数据</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="解散此点位|showModal「确认删除此点位吗？」，确认后提示「操作成功」并返回">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="ml">
+<div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">点位分组</div><div class="md">设置点位分组更好细分管理</div></div><span class="mv"><span>华东区</span><i class="chev"></i></span></div>
+<div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">点位标签</div><div class="md">设置点位标签更好细分管理</div></div><span class="mv"><span class="tgt">临街</span><span class="tgt">高客流</span></span><i class="chev"></i></div>
+<div class="wbtn"><span>解散此点位</span></div></div><div class="mask"></div><div class="wm"><div class="wt">确认删除此点位吗？</div><div class="wc">回收后相应点位将会永久丢失</div><div class="wb"><span>取消</span><span style="color:#ff7875">确认回收</span></div></div></div><div class="atb"><a class=""><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="data"></i><span>数据</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+</div>
+
+<!-- 5 点位表单 poi-edit：自定义青色头「创建点位」，AtTabs 点位 / 设置 -->
+<div class="board" data-s="form">
+  <div class="screen" data-cap="创建点位 · 点位页签|自定义青色头；点位基本信息：名称、地理位置（地图按钮选点）、经纬度、楼层、使用面积">
+    <div class="phone fh" data-head="brand" data-title="创建点位" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">点位</span><span>设置</span></div><div class="fc"><div class="ft">点位基本信息</div><div class="fi2"><span class="fl2">点位名称</span><span class="fv">静安寺 1 号铺</span></div><div class="fi2"><span class="fl2">地理位置</span><span class="fv">上海市静安区南京西路 1 号</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv">121.4453</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv">31.2235</span></div><div class="fi2"><span class="fl2">楼层</span><span class="fv">1F</span></div><div class="fi2"><span class="fl2">使用面积（m²）</span><span class="fv">86</span></div></div><div class="fc"><div class="ft">租赁信息</div><div class="fi2"><span class="fl2">租金</span><span class="fv">28000</span></div><div class="fi2"><span class="fl2">租期</span><span class="fv">3年</span></div><div class="fi2"><span class="fl2">扣点</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">管理费</span><span class="fv">2600</span></div><div class="fi2"><span class="fl2">递增</span><span class="fv">5%</span></div><div class="fi2"><span class="fl2">堂食业绩预估</span><span class="fv">120000</span></div><div class="fi2"><span class="fl2">外卖业绩预估</span><span class="fv">40000</span></div><div class="fi2"><span class="sn2">是否建议直营</span><span class="fv">是</span><i class="chev"></i></div><div class="fi2"><span class="fl2" style="width:30%">现场图片</span><span class="fv"></span><span class="upl">+</span></div><div class="fi2"><span class="fl2">评估报告</span><span class="fv ph">请填写</span></div></div><div class="fc"><div class="ft">点位属性</div><div class="fi2"><span class="sn2">点位类型</span><span class="fv">POI点位</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位分组</span><span class="fv">华东区</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位渠道</span><span class="fv">朋友推荐</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位阶段</span><span class="fv">新点位</span><i class="chev"></i></div></div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+  <div class="screen" data-cap="点位页签 · 下滑|租赁信息（租金…评估报告，含现场图片上传、是否建议直营）；点位属性四个 Picker">
+    <div class="phone fh" data-head="brand" data-title="创建点位" data-back style="--ipc:#13c2c2"><div class="body"><div style="margin-top:-480px"><div class="att"><span class="on">点位</span><span>设置</span></div><div class="fc"><div class="ft">点位基本信息</div><div class="fi2"><span class="fl2">点位名称</span><span class="fv">静安寺 1 号铺</span></div><div class="fi2"><span class="fl2">地理位置</span><span class="fv">上海市静安区南京西路 1 号</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv">121.4453</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv">31.2235</span></div><div class="fi2"><span class="fl2">楼层</span><span class="fv">1F</span></div><div class="fi2"><span class="fl2">使用面积（m²）</span><span class="fv">86</span></div></div><div class="fc"><div class="ft">租赁信息</div><div class="fi2"><span class="fl2">租金</span><span class="fv">28000</span></div><div class="fi2"><span class="fl2">租期</span><span class="fv">3年</span></div><div class="fi2"><span class="fl2">扣点</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">管理费</span><span class="fv">2600</span></div><div class="fi2"><span class="fl2">递增</span><span class="fv">5%</span></div><div class="fi2"><span class="fl2">堂食业绩预估</span><span class="fv">120000</span></div><div class="fi2"><span class="fl2">外卖业绩预估</span><span class="fv">40000</span></div><div class="fi2"><span class="sn2">是否建议直营</span><span class="fv">是</span><i class="chev"></i></div><div class="fi2"><span class="fl2" style="width:30%">现场图片</span><span class="fv"></span><span class="upl">+</span></div><div class="fi2"><span class="fl2">评估报告</span><span class="fv ph">请填写</span></div></div><div class="fc"><div class="ft">点位属性</div><div class="fi2"><span class="sn2">点位类型</span><span class="fv">POI点位</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位分组</span><span class="fv">华东区</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位渠道</span><span class="fv">朋友推荐</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位阶段</span><span class="fv">新点位</span><i class="chev"></i></div></div></div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+  <div class="screen" data-cap="创建点位 · 设置页签|点位标签（未设置）· 关联门店（未关联，进单选列表）">
+    <div class="phone fh" data-head="brand" data-title="创建点位" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span>点位</span><span class="on">设置</span></div><div class="ml" style="padding-bottom:12px">
+<div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn2">点位标签</div><div class="nd">未设置</div></div><i class="chev"></i></div>
+<div class="mi"><span class="mic"><i data-i="shop"></i></span><div class="mt2"><div class="mn2">关联门店</div><div class="nd">未关联</div></div><i class="chev"></i></div></div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+  <div class="screen" data-cap="提交校验|依次校验名称、地址、经度、纬度、现场图片、关联门店，缺项 toast 提示（如「请上传现场图片」）">
+    <div class="phone fh" data-head="brand" data-title="创建点位" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">点位</span><span>设置</span></div><div class="fc"><div class="ft">点位基本信息</div><div class="fi2"><span class="fl2">点位名称</span><span class="fv">静安寺 1 号铺</span></div><div class="fi2"><span class="fl2">地理位置</span><span class="fv">上海市静安区南京西路 1 号</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv">121.4453</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv">31.2235</span></div><div class="fi2"><span class="fl2">楼层</span><span class="fv">1F</span></div><div class="fi2"><span class="fl2">使用面积（m²）</span><span class="fv">86</span></div></div><div class="fc"><div class="ft">租赁信息</div><div class="fi2"><span class="fl2">租金</span><span class="fv">28000</span></div><div class="fi2"><span class="fl2">租期</span><span class="fv">3年</span></div><div class="fi2"><span class="fl2">扣点</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">管理费</span><span class="fv">2600</span></div><div class="fi2"><span class="fl2">递增</span><span class="fv">5%</span></div><div class="fi2"><span class="fl2">堂食业绩预估</span><span class="fv">120000</span></div><div class="fi2"><span class="fl2">外卖业绩预估</span><span class="fv">40000</span></div><div class="fi2"><span class="sn2">是否建议直营</span><span class="fv">是</span><i class="chev"></i></div><div class="fi2"><span class="fl2" style="width:30%">现场图片</span><span class="fv"></span><span class="upl">+</span></div><div class="fi2"><span class="fl2">评估报告</span><span class="fv ph">请填写</span></div></div><div class="fc"><div class="ft">点位属性</div><div class="fi2"><span class="sn2">点位类型</span><span class="fv">POI点位</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位分组</span><span class="fv">华东区</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位渠道</span><span class="fv">朋友推荐</span><i class="chev"></i></div><div class="fi2"><span class="sn2">点位阶段</span><span class="fv">新点位</span><i class="chev"></i></div></div><div class="wtoast">请上传现场图片</div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+</div>
+
+<!-- 6 地图选点、关联门店、商业体表单 -->
+<div class="board" data-s="map">
+  <div class="screen" data-cap="地图选点 · wx.chooseLocation|点地理位置右侧地图按钮：系统选点页，选地点后「完成」">
+    <div class="phone fh" data-head="brand" data-title="创建点位" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">点位</span><span>设置</span></div><div class="fc"><div class="ft">点位基本信息</div><div class="fi2"><span class="fl2">点位名称</span><span class="fv">静安寺 1 号铺</span></div><div class="fi2"><span class="fl2">地理位置</span><span class="fv">上海市静安区南京西路 1 号</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv">121.4453</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv">31.2235</span></div><div class="fi2"><span class="fl2">楼层</span><span class="fv">1F</span></div><div class="fi2"><span class="fl2">使用面积（m²）</span><span class="fv">86</span></div></div></div>
+      <div class="cl"><div class="map"><span class="rd" style="left:0;right:0;top:150px;height:16px"></span><span class="rd" style="top:0;bottom:0;left:190px;width:14px"></span><span class="rd" style="left:0;right:0;top:290px;height:10px"></span><span class="pin"><i data-i="poi"></i></span></div>
+      <div class="tb3"><span>取消</span><b>完成</b></div>
+      <div class="srch"><span class="mg"></span><span>搜索地点</span></div>
+      <div class="pl"><div class="pi"><div><div class="pn">[位置]</div><div class="pa">上海市静安区南京西路 1 号</div></div><span class="ok3">✓</span></div><div class="pi"><div><div class="pn">静安寺地铁站</div><div class="pa">上海市静安区华山路</div></div></div><div class="pi"><div><div class="pn">静安公园</div><div class="pa">上海市静安区南京西路 1649 号</div></div></div></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选点后回填|前端直连腾讯位置服务逆地址解析（key 写在前端）：回填地理位置与经纬度；省市区存入提交数据">
+    <div class="phone fh" data-head="brand" data-title="创建点位" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">点位</span><span>设置</span></div><div class="fc"><div class="ft">点位基本信息</div><div class="fi2"><span class="fl2">点位名称</span><span class="fv">静安寺 1 号铺</span></div><div class="fi2 hl"><span class="fl2">地理位置</span><span class="fv">上海市静安区南京西路 1 号</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv">121.4453</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv">31.2235</span></div><div class="fi2"><span class="fl2">楼层</span><span class="fv">1F</span></div><div class="fi2"><span class="fl2">使用面积（m²）</span><span class="fv">86</span></div></div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+  <div class="screen" data-cap="关联门店 · 单选列表|设置页签点「关联门店」：青色导航「单选列表」，CheckBox 单选门店，底部「取消 / 选择」">
+    <div class="phone" data-head="brand" data-title="单选列表" data-back style="--ipc:#13c2c2"><div class="body" style="background:#fff">
+      <div class="cb"><span class="cbx on"></span><span>鲜果时光静安寺店</span></div><div class="cb"><span class="cbx"></span><span>鲜果时光南京西路店</span></div><div class="cb"><span class="cbx"></span><span>鲜果时光徐家汇店</span></div><div class="cb"><span class="cbx"></span><span>鲜果时光五角场店</span></div>
+    </div><div class="sbt"><span class="c1">取消</span><span class="c2">选择</span></div></div>
+  </div>
+  <div class="screen" data-cap="创建商业体 · pob-from|自定义青色头「创建商业体」；名称、激活码、地理位置（同一套选点）、经纬度、图片；商业体属性：类型、分组">
+    <div class="phone fh" data-head="brand" data-title="创建商业体" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">商业体</span><span>设置</span></div><div class="fc"><div class="ft">商业体基本信息</div><div class="fi2"><span class="fl2">商业体名称</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">商业体激活码</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">地理位置</span><span class="fv ph">请填写</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2" style="width:30%">商业体图片</span><span class="fv"></span><span class="upl">+</span></div></div><div class="fc"><div class="ft">商业体属性</div><div class="fi2"><span class="sn2">商业体类型</span><span class="fv"></span><i class="chev"></i></div><div class="fi2"><span class="sn2">商业体分组</span><span class="fv"></span><i class="chev"></i></div></div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+</div>
+
+<!-- 7 分组 template-group-list?type=POI -->
+<div class="board" data-s="group">
+  <div class="screen" data-cap="点位分组 · 一级|分组列表（catalog POI），点进入组内；底部「添加分组」">
+    <div class="phone" data-head="white" data-title="点位分组" data-back><div class="body"><div class="dtl"><div class="tgi"><span class="gw"><i data-i="group"></i></span><span class="gn">默认分组</span><i class="chev"></i></div><div class="tgi"><span class="gw"><i data-i="group"></i></span><span class="gn">华东区</span><i class="chev"></i></div><div class="tgi"><span class="gw"><i data-i="group"></i></span><span class="gn">华南区</span><i class="chev"></i></div></div></div><div class="bb1"><span>添加分组</span></div></div>
+  </div>
+  <div class="screen" data-cap="分组内 · 关联点位|DocHeader「关联点位」+ 组内点位；底部「添加点位 / 更多管理」">
+    <div class="phone" data-head="white" data-title="点位分组" data-back><div class="body"><div class="dh"><div class="dht"></div><div class="dhe">关联点位</div></div><div class="dtl" style="padding-top:0"><div class="shi"><span class="gw"><i data-i="group"></i></span><span class="gn">静安寺 1 号铺</span><i class="chev"></i></div><div class="shi"><span class="gw"><i data-i="group"></i></span><span class="gn">南京西路 B1-06</span><i class="chev"></i></div><div class="shi"><span class="gw"><i data-i="group"></i></span><span class="gn">徐家汇 2 号铺</span><i class="chev"></i></div></div></div><div class="bb1"><span>添加点位</span><span>更多管理</span></div></div>
+  </div>
+  <div class="screen" data-cap="添加分组|AtModal：「添加分组」+ 输入框「请输入分组名称」；空值提示「请输入分组名称」，成功「创建成功」">
+    <div class="phone" data-head="white" data-title="点位分组" data-back><div class="body"><div class="dtl"><div class="tgi"><span class="gw"><i data-i="group"></i></span><span class="gn">默认分组</span><i class="chev"></i></div><div class="tgi"><span class="gw"><i data-i="group"></i></span><span class="gn">华东区</span><i class="chev"></i></div><div class="tgi"><span class="gw"><i data-i="group"></i></span><span class="gn">华南区</span><i class="chev"></i></div></div><div class="mask"></div><div class="atm"><div class="amc"><div class="amt2">添加分组</div><div class="ami">请输入分组名称</div></div><div class="amf"><span>取消</span><span>确定</span></div></div></div><div class="bb1"><span>添加分组</span></div></div>
+  </div>
+  <div class="screen" data-cap="更多管理|AtActionSheet：编辑当前分组 · 移除门店 · 删除该分组；删除弹「提示 / 请确认是否要删除该分组」">
+    <div class="phone" data-head="white" data-title="点位分组" data-back><div class="body"><div class="dh"><div class="dht"></div><div class="dhe">关联点位</div></div><div class="dtl" style="padding-top:0"><div class="shi"><span class="gw"><i data-i="group"></i></span><span class="gn">静安寺 1 号铺</span><i class="chev"></i></div><div class="shi"><span class="gw"><i data-i="group"></i></span><span class="gn">南京西路 B1-06</span><i class="chev"></i></div><div class="shi"><span class="gw"><i data-i="group"></i></span><span class="gn">徐家汇 2 号铺</span><i class="chev"></i></div></div><div class="mask"></div><div class="aas"><span>编辑当前分组</span><span>移除门店</span><span>删除该分组</span><span class="cc">取消</span></div></div></div>
+  </div>
+</div>
+
+<!-- 8 授权页签与授权表单 -->
+<div class="board" data-s="cert">
+  <div class="screen" data-cap="铺位首页 · 授权页签|创建一个授权；「企业全部授权数」取 GROUP_TAG 标签数，「本月新增授权」显示的是点位总数；动态与商业体页签同源">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="shield"></i></span><div class="in"><div class="nm"><span>授权</span></div><div class="ex">授权，加盟商被许可后给予的授权开店许可。</div></div></div><div class="ipc"><div class="mf"><span class="fi"><i data-i="shield"></i></span><span class="fn">创建一个授权</span></div><div class="pg"><div class="ci"><div class="ct"><span>企业全部授权数</span><span class="mo"><i class="chev"></i></span></div>
+<div class="cs"><div class="sc"><b>5</b><span>个</span></div><div class="st"><span>本月新增授权</span><span>36</span><span>个</span></div></div></div>
+<div class="ci"><div class="ct"><span>授权数据</span></div><div class="cc"><div class="sl"><div class="si"><div class="sd">5</div><div class="sn">授权总数</div></div><div class="si"><div class="sd">0</div><div class="sn">本月新增</div></div></div>
+<div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div>
+<div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="tg on">新增授权</span><span class="tg">授权总数</span></div></div><div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div><div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>未查询到相关信息</span></div><div class="t2"><span>李娜</span><span>修改成员</span></div><div class="t3"><span>09:12</span></div></div></div></div></div></div></div></div></div><div class="atb"><a class=""><i data-i="poi"></i><span>点位</span></a><a class=""><i data-i="brief"></i><span>商业体</span></a><a class="on"><i data-i="shield"></i><span>授权</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="创建授权 · cert-from|模板选择后进入；未传标题时头部显示「编辑商业体」，表单与商业体表单相同">
+    <div class="phone fh" data-head="brand" data-title="编辑商业体" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">商业体</span><span>设置</span></div><div class="fc"><div class="ft">商业体基本信息</div><div class="fi2"><span class="fl2">商业体名称</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">商业体激活码</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">地理位置</span><span class="fv ph">请填写</span><span class="fx"><i data-i="location"></i></span></div><div class="sd"><span>经纬度将根据选择地址自动生成</span></div><div class="fi2"><span class="fl2">经度</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2">纬度</span><span class="fv ph">请填写</span></div><div class="fi2"><span class="fl2" style="width:30%">商业体图片</span><span class="fv"></span><span class="upl">+</span></div></div><div class="fc"><div class="ft">商业体属性</div><div class="fi2"><span class="sn2">商业体类型</span><span class="fv"></span><i class="chev"></i></div><div class="fi2"><span class="sn2">商业体分组</span><span class="fv"></span><i class="chev"></i></div></div></div><div class="sbt"><span class="c1">取消</span><span class="c2">创建</span></div></div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

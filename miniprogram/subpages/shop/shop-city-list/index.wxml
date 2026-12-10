@@ -1,0 +1,19 @@
+<!-- 门店城市区域 -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
+  <search-bar placeholder="搜索城市" value="{{kw}}" bind:search="onSearch" />
+  <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+  <empty wx:elif="{{state === 'empty'}}" text="{{kw ? '没有符合条件的城市' : '暂无门店城市数据'}}" />
+  <block wx:else>
+    <scroll-view class="scroll" scroll-y scroll-into-view="{{into}}">
+      <view wx:for="{{groups}}" wx:key="k" wx:for-item="g" id="L-{{g.k}}">
+        <view class="letter">{{g.k}}</view>
+        <view wx:for="{{g.items}}" wx:key="code" class="city" hover-class="hover" data-code="{{item.code}}" data-name="{{item.name}}" bindtap="onCity">{{item.name}}（{{item.count}}）</view>
+      </view>
+    </scroll-view>
+    <view class="index">
+      <view wx:for="{{letters}}" wx:key="*this" class="idx" data-k="{{item}}" hover-class="b-hover" bindtap="onLetter">{{item}}</view>
+    </view>
+  </block>
+</block>

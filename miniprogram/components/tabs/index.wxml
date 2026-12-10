@@ -1,0 +1,5 @@
+<scroll-view scroll-x="{{scroll}}" enhanced show-scrollbar="{{false}}" class="tabs {{sticky ? 'sticky' : ''}}" style="{{sticky ? 'top:' + top + 'px' : ''}}">
+  <view class="row {{scroll ? 'nowrap' : ''}}">
+    <view wx:for="{{items}}" wx:key="*this" class="tab {{index === current ? 'on' : ''}}" data-i="{{index}}" bindtap="onTap">{{item}}</view>
+  </view>
+</scroll-view>

@@ -1,0 +1,26 @@
+<view class="card" hover-class="hover" bindtap="onTap">
+  <view class="top">
+    <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}"></view>
+    <image class="cover" src="{{cover}}" mode="aspectFill" lazy-load />
+    <view class="right">
+      <view class="title">
+        <text class="ov">{{item.title}}</text>
+        <text wx:if="{{typeName}}" class="type">{{typeName}}</text>
+      </view>
+      <view wx:if="{{item.tags.length}}" class="tags">
+        <text wx:for="{{item.tags}}" wx:key="id" wx:for-item="tag" class="tag">{{tag.name}}</text>
+      </view>
+      <view class="desc ellipsis-2">{{item.description || '暂无描述'}}</view>
+    </view>
+  </view>
+  <view class="note">
+    <view class="creator">创建人：<ww-open-data wx:if="{{item.creator.nickName}}" type="userName" openid="{{item.creator.nickName}}" corpid="{{sellerId || item.sellerId}}" /><text wx:else>-</text></view>
+    <text class="time">{{time}}</text>
+  </view>
+  <slot></slot>
+  <view wx:if="{{footer && !checkable}}" class="footer">
+    <view class="more" catchtap="onMore">···</view>
+    <view class="btn" catchtap="onPreview">预览</view>
+    <view wx:if="{{editable}}" class="btn" catchtap="onEdit">编辑</view>
+  </view>
+</view>

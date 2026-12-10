@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light",
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "popup": "/components/popup/index",
+    "nav-header": "/components/nav-header/index",
+    "info-shell": "/components/info-shell/index",
+    "trends-feed": "/components/trends-feed/index"
+  }
+}

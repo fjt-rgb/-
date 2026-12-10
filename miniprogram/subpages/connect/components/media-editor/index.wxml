@@ -1,0 +1,31 @@
+<view class="list">
+  <view wx:for="{{value}}" wx:key="index" class="item">
+    <view class="item-head">
+      <view class="item-type">{{typeText[item.type]}}</view>
+      <view class="ops">
+        <image class="op {{index === 0 ? 'dis' : ''}}" src="https://fbbc.cdn.bcebos.com/20240910/2280fcd34b4b4cab91f5f3dd1cfdbc26.png" data-i="{{index}}" data-dir="up" bindtap="onMove" />
+        <image class="op {{index === value.length - 1 ? 'dis' : ''}}" src="https://fbbc.cdn.bcebos.com/20240910/aa9104a8c83644dca658a64cd7fb3556.png" data-i="{{index}}" data-dir="down" bindtap="onMove" />
+        <image class="op" src="https://fbbc.cdn.bcebos.com/20240910/e2a8e3324d5041569560eb49bd31cc76.png" data-i="{{index}}" bindtap="onDel" />
+      </view>
+    </view>
+    <textarea wx:if="{{item.type === 'DOCUMENT'}}" class="ta" maxlength="-1" auto-height placeholder="请输入内容" value="{{item.text}}" data-i="{{index}}" bindinput="onText" />
+    <image-upload wx:elif="{{item.type === 'BIG_IMG'}}" value="{{item.url}}" max="{{1}}" data-i="{{index}}" bind:change="onImages" />
+    <image-upload wx:elif="{{item.type === 'MIN_IMAGE'}}" value="{{item.url}}" max="{{9}}" data-i="{{index}}" bind:change="onImages" />
+    <view wx:elif="{{item.type === 'VIDEO'}}">
+      <view wx:if="{{item.url[0]}}" class="video-box">
+        <video class="video" src="{{item.url[0]}}" />
+        <view class="video-del" data-i="{{index}}" bindtap="onVideoDel">删除视频</view>
+      </view>
+      <view wx:else class="video-add" data-i="{{index}}" bindtap="onVideo">{{uploadingVideo === index ? '上传中…' : '+ 上传视频'}}</view>
+    </view>
+    <view wx:elif="{{item.type === 'ADDRESS'}}" class="addr">
+      <image class="addr-ic" src="https://fbbc.cdn.bcebos.com/20240910/53bdce57b8634d2982ef20ce93896dcc.png" />{{item.title}}
+    </view>
+  </view>
+</view>
+<view class="types">
+  <view wx:for="{{typeList}}" wx:key="type" class="type" data-type="{{item.type}}" bindtap="onAdd">
+    <view class="type-ic">{{item.glyph}}</view>
+    <view>{{item.type === 'MORE' ? '更多' : typeText[item.type]}}</view>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<!-- 客户群群发：复刻原 inspection-template-list（白卡内 灰底搜索 + 分隔行列表） -->
+<view class="page">
+  <view class="card">
+    <view class="s-bar">
+      <view class="s-box">
+        <view class="s-ic"></view>
+        <input class="s-input" value="{{nameLike}}" placeholder="请输入名称" placeholder-class="s-ph" confirm-type="search" bindinput="onKwInput" bindconfirm="onKwConfirm" />
+        <view wx:if="{{nameLike}}" class="s-clear" hover-class="op-hover" catchtap="onKwClear">×</view>
+      </view>
+      <image class="s-sort" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%8E%92%E5%BA%8F.svg" hover-class="op-hover" bindtap="onSort" />
+    </view>
+    <view wx:if="{{loading && !list.length}}" class="list"><view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="row"><view class="sk-l w60"></view><view class="sk-l w40"></view></view></view>
+    <view wx:else class="list">
+      <view wx:for="{{list}}" wx:key="id" class="row" hover-class="{{choose ? 'hover' : 'none'}}" data-i="{{index}}" bindtap="onRow">
+        <view class="row-main">
+          <view class="nm ellipsis">{{item.name}}</view>
+          <view class="meta">
+            <view class="owner">创建人：<ww-open-data wx:if="{{item._owner}}" type="userName" openid="{{item._owner}}" corpid="{{sellerId}}" /><text wx:else>—</text></view>
+            <text class="date">{{item._date}}</text>
+          </view>
+        </view>
+        <view wx:if="{{choose}}" class="chev"></view>
+      </view>
+      <empty wx:if="{{empty}}" text="{{nameLike ? '没有找到相关群发' : '还没有群发'}}" />
+      <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+    </view>
+  </view>
+  <view wx:if="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
+</view>
+<bottom-bar wx:if="{{!choose}}" confirm-text="新增群发" bind:confirm="onAdd" />

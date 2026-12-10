@@ -1,0 +1,16 @@
+<view class="df">
+  <view class="label">{{label}}<text wx:if="{{required}}" class="req">*</text></view>
+  <view wx:if="{{!endTime}}" class="chips">
+    <view hover-class="hover" class="chip" bindtap="onToday">今天</view>
+    <view hover-class="hover" class="chip" bindtap="onTomorrow">明天</view>
+    <view hover-class="hover" class="chip" bindtap="onOther"><image class="cal" src="{{icon}}" />其他时间</view>
+  </view>
+  <view wx:else class="set">
+    <view hover-class="hover" class="set-tag" bindtap="onOther">
+      <text>{{text}} 截止</text>
+      <text wx:if="{{remindText}}" class="bell">提醒：{{remindText}}</text>
+    </view>
+    <view hover-class="hover" class="x" bindtap="onClear">×</view>
+  </view>
+  <view wx:if="{{tip}}" class="tip">{{tip}}</view>
+</view>

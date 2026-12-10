@@ -1,0 +1,14 @@
+{
+  "subpackages": [
+    {
+      "root": "pages/subpackage/groupchat",
+      "name": "pkg-cnet-groupchat",
+      "pages": ["groupchat-template-list/index", "groupchat-template-edit/index", "groupchat-list/index"]
+    },
+    {
+      "root": "pages/subpackage/employee",
+      "name": "pkg-cnet-employee",
+      "pages": ["employee-list/index"]
+    }
+  ]
+}

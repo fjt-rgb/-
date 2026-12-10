@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "trends-feed": "/components/trends-feed/index",
+    "location-card": "/components/location-card/index",
+    "line-chart": "/components/line-chart/index",
+    "chart-options": "/components/chart-options/index",
+    "empty": "/components/empty/index"
+  }
+}

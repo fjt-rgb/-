@@ -1,0 +1,8 @@
+<view class="block {{last ? 'last' : ''}}">
+  <chart-options title="日期范围" items="{{dates}}" current="{{date}}" bind:change="onDate" />
+  <chart-options title="数据指标" type="options" items="{{names}}" current="{{target}}" bind:change="onTarget" />
+  <view class="plot">
+    <!-- 无数据 / 加载中的提示由 line-chart 自己显示（empty-text），这里不再叠一层 -->
+    <line-chart x="{{na ? naX : x}}" series="{{na ? [] : series}}" height="{{360}}" empty-text="{{loading ? '加载中…' : '暂无数据'}}" />
+  </view>
+</view>

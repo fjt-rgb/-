@@ -1,0 +1,14 @@
+<nav-header title="管理" theme="white" />
+<view class="content">
+  <view wx:if="{{loading}}" class="card"><view class="grid"><view wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this" class="item"><view class="icon sk"></view><view class="name sk-t"></view></view></view></view>
+  <empty wx:elif="{{!groups.length}}" text="暂无可用功能" />
+  <view wx:for="{{groups}}" wx:key="title" wx:for-item="g" class="card">
+    <view class="card-title">{{g.title}}</view>
+    <view class="grid">
+      <view wx:for="{{g.children}}" wx:key="url" class="item" hover-class="item-hover" data-url="{{item.url}}" bindtap="onItem">
+        <image class="icon" src="{{item.icon}}" mode="aspectFit" />
+        <view class="name">{{item.title}}</view>
+      </view>
+    </view>
+  </view>
+</view>

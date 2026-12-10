@@ -1,0 +1,17 @@
+<view class="av">
+  <view wx:if="{{text}}" class="text">{{text}}</view>
+  <view wx:if="{{images.length}}" class="{{moments ? 'grid' : 'cards'}}">
+    <image wx:for="{{images}}" wx:key="index" class="{{moments ? 'g-img' : 'c-img'}}" src="{{item}}" mode="aspectFill" lazy-load data-i="{{index}}" bindtap="onImg" />
+  </view>
+  <view hover-class="hover" wx:for="{{others}}" wx:key="index" class="other" data-i="{{index}}" bindtap="onLink">
+    <video wx:if="{{item.type === 'video'}}" class="video" src="{{item.url}}" object-fit="contain" />
+    <view wx:else class="link">
+      <image wx:if="{{item.thumb}}" class="l-img" src="{{item.thumb}}" mode="aspectFill" />
+      <view class="l-main">
+        <view class="ellipsis">{{item.type === 'miniprogram' ? '[小程序] ' : (item.type === 'text' ? '' : '[网页] ')}}{{item.title}}</view>
+        <view wx:if="{{item.desc}}" class="l-desc ellipsis">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!text && !images.length && !others.length}}" class="none">-</view>
+</view>

@@ -1,0 +1,12 @@
+.ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* 原 taro-base Card：白底 8rpx 圆角、24rpx 外边距 */
+.cp { display: flex; align-items: flex-start; margin: 24rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+.main { flex: 1; min-width: 0; }
+.name { font-size: 30rpx; color: #333; }
+.code { margin-top: 8rpx; font-size: 26rpx; color: #999; word-break: break-all; }
+.status { margin-top: 4rpx; font-size: 26rpx; color: #26bf4c; }
+.status.used { color: #ff3c32; }
+.sub { margin-top: 4rpx; font-size: 24rpx; color: #999; }
+.copy { flex: none; margin: -12rpx -12rpx 0 16rpx; padding: 12rpx; border-radius: 8rpx; }
+.copy-hover { background: #f2f2f2; }
+.copy-ic { display: block; width: 50rpx; height: 50rpx; }

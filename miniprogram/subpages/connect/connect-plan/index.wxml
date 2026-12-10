@@ -1,0 +1,16 @@
+<view class="card">
+  <view class="q-main">请输入你的计划名称</view>
+  <input class="ipt" placeholder="计划名称" placeholder-class="ph" value="{{form.planTitle}}" data-key="planTitle" bindinput="onInput" />
+  <view class="head">{{stepHeads[current]}}</view>
+  <block wx:for="{{stepFields[current]}}" wx:key="key">
+    <view class="q">{{item.label}}</view>
+    <input class="ipt" type="{{item.num ? 'number' : 'text'}}" placeholder="请填写" placeholder-class="ph" value="{{form[item.key]}}" data-key="{{item.key}}" bindinput="onInput" />
+  </block>
+</view>
+<steps items="{{steps}}" current="{{current}}" clickable bind:change="onStep" />
+<view class="switch-row">
+  <text>状态: {{isSwitch ? '已完成' : '未完成'}}</text>
+  <switch checked="{{isSwitch}}" color="#13c2c2" bindchange="onSwitch" />
+</view>
+<view wx:if="{{code}}" class="del" hover-class="del-hover" bindtap="onDelete">删除</view>
+<bottom-bar confirm-text="{{current < 2 ? '下一步' : '提交'}}" loading="{{saving}}" bind:confirm="onNext" />

@@ -1,0 +1,19 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/stream",
+      "name": "pkg-stream",
+      "pages": [
+        "index",
+        "stream-list/index",
+        "stream-detail/index",
+        "space-form/index",
+        "group-list/index",
+        "picker/index",
+        "stream-seller-list/index",
+        "stream-seller-detail/index",
+        "pos-add/index"
+      ]
+    }
+  ]
+}

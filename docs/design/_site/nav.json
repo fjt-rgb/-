@@ -1,0 +1,687 @@
+{
+ "site": {
+  "title": "飞冰互联小程序 · 原生重构设计站",
+  "brand": "飞冰互联小程序 设计站",
+  "subtitle": "把 Taro 版企微小程序（新版本）梳理成设计 · 旧代码就是需求 · 原生重构",
+  "version": "0.1",
+  "sectionNumbers": false,
+  "collapsibleToc": true,
+  "maxTocDepth": 4
+ },
+ "audienceLabel": {
+  "internal": "内部 · 含待确认与实施台账",
+  "public": "可对外版本"
+ },
+ "home": {
+  "quickstartTitle": "先读这三页",
+  "quickstart": [
+   "doc-spec",
+   "app-architecture",
+   "decisions"
+  ],
+  "lede": {
+   "internal": "<strong>内部版本。</strong>飞冰互联企业微信小程序（AppID wx457323d79650a0cb）新版本的逐页设计，供用微信原生小程序重构。旧代码就是需求；原缺陷直接修，重复页面合并。",
+   "public": "飞冰互联小程序原生重构设计。"
+  },
+  "coverageNote": {
+   "internal": "各页按源码梳理（2026-12-09），尚未与实际运行截图逐页核对；产品口径问题统一在「待确认汇总」。",
+   "public": ""
+  },
+  "foot": {
+   "internal": "源：web-wework-connect-mobile_20260826 · taro-base_20260826",
+   "public": ""
+  }
+ },
+ "provenance": {
+  "事实": "源码可支持",
+  "分析": "我方分析与建议",
+  "待确认": "待业主确认",
+  "规划": "规划中,未实施"
+ },
+ "states": {
+  "定稿": "本轮可用",
+  "草案": "结构已定,内容待打磨",
+  "骨架": "只有结构与缺口清单",
+  "待补充": "等材料或实测读数"
+ },
+ "chapters": [
+  {
+   "id": "app",
+   "dir": "00-app",
+   "icon": "target",
+   "title": "应用壳",
+   "blurb": "启动 · 企微登录 · 身份与职位 · Tab 壳 · 请求层 · 分包与页面地图",
+   "entities": [
+    {
+     "slug": "app-overview",
+     "title": "应用壳 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "app-prototype",
+     "title": "应用壳 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "app-architecture",
+     "title": "应用壳 架构",
+     "audience": "internal"
+    },
+    {
+     "slug": "page-map",
+     "title": "页面地图与分包",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "t-home",
+   "dir": "10-tab-home",
+   "icon": "target",
+   "title": "首页 Tab",
+   "blurb": "企业卡 · 互联活动 · 员工数据 · 我的 · 服务指引",
+   "entities": [
+    {
+     "slug": "home-overview",
+     "title": "首页 Tab 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "home-prototype",
+     "title": "首页 Tab 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "home-architecture",
+     "title": "首页 Tab 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "t-connect",
+   "dir": "20-tab-connect",
+   "icon": "target",
+   "title": "互联 Tab",
+   "blurb": "互联空间 · 联盟 · 伙伴 · 互联商城 · 报备",
+   "entities": [
+    {
+     "slug": "connect-overview",
+     "title": "互联 Tab 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "connect-prototype",
+     "title": "互联 Tab 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "connect-architecture",
+     "title": "互联 Tab 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "t-customer",
+   "dir": "30-tab-customer",
+   "icon": "target",
+   "title": "客户 Tab",
+   "blurb": "客户列表 · 客户画像 · 跟进 · 标签",
+   "entities": [
+    {
+     "slug": "customer-overview",
+     "title": "客户 Tab 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "customer-prototype",
+     "title": "客户 Tab 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "customer-architecture",
+     "title": "客户 Tab 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "t-data",
+   "dir": "40-tab-data",
+   "icon": "target",
+   "title": "数据 Tab",
+   "blurb": "按职位分层的看板：互联 · 企业 · 战区 · 个人 · 门店",
+   "entities": [
+    {
+     "slug": "data-overview",
+     "title": "数据 Tab 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "data-prototype",
+     "title": "数据 Tab 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "data-architecture",
+     "title": "数据 Tab 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "t-manage",
+   "dir": "50-tab-manage",
+   "icon": "grid",
+   "title": "管理 Tab",
+   "blurb": "四组十六个入口，按职位过滤 · 版本切换",
+   "entities": [
+    {
+     "slug": "manage-overview",
+     "title": "管理 Tab 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "manage-prototype",
+     "title": "管理 Tab 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "manage-architecture",
+     "title": "管理 Tab 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "g-security",
+   "dir": "50-tab-manage/1-security",
+   "parent": "t-manage",
+   "icon": "layers",
+   "title": "管理和安全",
+   "blurb": "企业管理 · 安全中心 · 标签中心 · 商务中心",
+   "entities": []
+  },
+  {
+   "id": "m-enterprise",
+   "dir": "50-tab-manage/1-security/01-enterprise",
+   "parent": "g-security",
+   "icon": "target",
+   "title": "企业管理",
+   "blurb": "管理规则 · 管理员与角色 · 通讯录 · 应用管理 · 使用统计",
+   "entities": [
+    {
+     "slug": "ent-overview",
+     "title": "企业管理 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "ent-prototype",
+     "title": "企业管理 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "ent-architecture",
+     "title": "企业管理 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-safety",
+   "dir": "50-tab-manage/1-security/02-safety",
+   "parent": "g-security",
+   "icon": "target",
+   "title": "安全中心",
+   "blurb": "角色与规则 · 应用与授权管理 · 账号统计",
+   "entities": [
+    {
+     "slug": "safety-overview",
+     "title": "安全中心 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "safety-prototype",
+     "title": "安全中心 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "safety-architecture",
+     "title": "安全中心 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-tag",
+   "dir": "50-tab-manage/1-security/03-tag",
+   "parent": "g-security",
+   "icon": "target",
+   "title": "标签中心",
+   "blurb": "15 类标签 · 标签组 · 标签规则",
+   "entities": [
+    {
+     "slug": "tag-overview",
+     "title": "标签中心 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "tag-prototype",
+     "title": "标签中心 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "tag-architecture",
+     "title": "标签中心 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-business",
+   "dir": "50-tab-manage/1-security/04-business",
+   "parent": "g-security",
+   "icon": "target",
+   "title": "商务中心",
+   "blurb": "版本与到期 · 席位 · 服务商与商户 · 退款",
+   "entities": [
+    {
+     "slug": "biz-overview",
+     "title": "商务中心 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "biz-prototype",
+     "title": "商务中心 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "biz-architecture",
+     "title": "商务中心 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "g-collab",
+   "dir": "50-tab-manage/2-collab",
+   "parent": "t-manage",
+   "icon": "layers",
+   "title": "组织和协同",
+   "blurb": "上下游 · 任务",
+   "entities": []
+  },
+  {
+   "id": "m-stream",
+   "dir": "50-tab-manage/2-collab/05-stream",
+   "parent": "g-collab",
+   "icon": "target",
+   "title": "上下游",
+   "blurb": "上下游企业 · 邀请 · 协同",
+   "entities": [
+    {
+     "slug": "stream-overview",
+     "title": "上下游 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "stream-prototype",
+     "title": "上下游 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "stream-architecture",
+     "title": "上下游 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-task",
+   "dir": "50-tab-manage/2-collab/06-task",
+   "parent": "g-collab",
+   "icon": "target",
+   "title": "任务",
+   "blurb": "任务 · 计划 · 模板 · 动态表单 · 巡检",
+   "entities": [
+    {
+     "slug": "task-overview",
+     "title": "任务 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "task-prototype",
+     "title": "任务 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "task-architecture",
+     "title": "任务 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "g-offline",
+   "dir": "50-tab-manage/3-offline",
+   "parent": "t-manage",
+   "icon": "layers",
+   "title": "线下零售网络",
+   "blurb": "铺位 · 门店 · 门店号 · 设备 · 商品 · 交易",
+   "entities": []
+  },
+  {
+   "id": "m-poi",
+   "dir": "50-tab-manage/3-offline/07-poi",
+   "parent": "g-offline",
+   "icon": "target",
+   "title": "铺位",
+   "blurb": "铺位地图 · 铺位详情 · 选点",
+   "entities": [
+    {
+     "slug": "poi-overview",
+     "title": "铺位 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "poi-prototype",
+     "title": "铺位 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "poi-architecture",
+     "title": "铺位 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-shop",
+   "dir": "50-tab-manage/3-offline/08-shop",
+   "parent": "g-offline",
+   "icon": "target",
+   "title": "门店",
+   "blurb": "门店列表 · 门店详情 · 分组与网格",
+   "entities": [
+    {
+     "slug": "shop-overview",
+     "title": "门店 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "shop-prototype",
+     "title": "门店 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "shop-architecture",
+     "title": "门店 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-ip",
+   "dir": "50-tab-manage/3-offline/09-ip",
+   "parent": "g-offline",
+   "icon": "target",
+   "title": "门店号",
+   "blurb": "门店号 · 热区模板 · 海报 / 桌贴",
+   "entities": [
+    {
+     "slug": "ip-overview",
+     "title": "门店号 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "ip-prototype",
+     "title": "门店号 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "ip-architecture",
+     "title": "门店号 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-equipment",
+   "dir": "50-tab-manage/3-offline/10-equipment",
+   "parent": "g-offline",
+   "icon": "target",
+   "title": "设备",
+   "blurb": "设备台账 · 巡检",
+   "entities": [
+    {
+     "slug": "equip-overview",
+     "title": "设备 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "equip-prototype",
+     "title": "设备 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "equip-architecture",
+     "title": "设备 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-product",
+   "dir": "50-tab-manage/3-offline/11-product",
+   "parent": "g-offline",
+   "icon": "target",
+   "title": "商品",
+   "blurb": "商品 · 规格 · 分类",
+   "entities": [
+    {
+     "slug": "product-overview",
+     "title": "商品 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "product-prototype",
+     "title": "商品 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "product-architecture",
+     "title": "商品 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-trade",
+   "dir": "50-tab-manage/3-offline/12-trade",
+   "parent": "g-offline",
+   "icon": "target",
+   "title": "交易",
+   "blurb": "订单 · 售后",
+   "entities": [
+    {
+     "slug": "trade-overview",
+     "title": "交易 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "trade-prototype",
+     "title": "交易 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "trade-architecture",
+     "title": "交易 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "g-online",
+   "dir": "50-tab-manage/4-online",
+   "parent": "t-manage",
+   "icon": "layers",
+   "title": "线上客户网络",
+   "blurb": "客户 · 素材 · 卡券 · 接龙",
+   "entities": []
+  },
+  {
+   "id": "m-customer",
+   "dir": "50-tab-manage/4-online/13-customer",
+   "parent": "g-online",
+   "icon": "target",
+   "title": "客户",
+   "blurb": "客户网络 · 客群 · 群聊 · 跟进团队",
+   "entities": [
+    {
+     "slug": "cnet-overview",
+     "title": "客户 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "cnet-prototype",
+     "title": "客户 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "cnet-architecture",
+     "title": "客户 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-material",
+   "dir": "50-tab-manage/4-online/14-material",
+   "parent": "g-online",
+   "icon": "target",
+   "title": "素材",
+   "blurb": "素材库 · 内容 · 频道",
+   "entities": [
+    {
+     "slug": "material-overview",
+     "title": "素材 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "material-prototype",
+     "title": "素材 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "material-architecture",
+     "title": "素材 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-coupon",
+   "dir": "50-tab-manage/4-online/15-coupon",
+   "parent": "g-online",
+   "icon": "target",
+   "title": "卡券",
+   "blurb": "卡券 · 核销 · 兑换券",
+   "entities": [
+    {
+     "slug": "coupon-overview",
+     "title": "卡券 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "coupon-prototype",
+     "title": "卡券 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "coupon-architecture",
+     "title": "卡券 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "m-relay",
+   "dir": "50-tab-manage/4-online/16-relay",
+   "parent": "g-online",
+   "icon": "target",
+   "title": "接龙",
+   "blurb": "活动接龙 · 报名",
+   "entities": [
+    {
+     "slug": "relay-overview",
+     "title": "接龙 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "relay-prototype",
+     "title": "接龙 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "relay-architecture",
+     "title": "接龙 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "common",
+   "dir": "60-common",
+   "icon": "layers",
+   "title": "公共选择页与组件",
+   "blurb": "员工 / 标签 / 类型选择页 · 组件库 · 设计令牌",
+   "entities": [
+    {
+     "slug": "comp-overview",
+     "title": "公共选择页与组件 总览",
+     "audience": "internal"
+    },
+    {
+     "slug": "comp-prototype",
+     "title": "公共选择页与组件 原型",
+     "audience": "internal"
+    },
+    {
+     "slug": "comp-architecture",
+     "title": "公共选择页与组件 架构",
+     "audience": "internal"
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "dir": "99-appendix",
+   "icon": "target",
+   "title": "附录",
+   "blurb": "文档总则 · 待确认汇总 · 全量页面表 · 实现台账",
+   "entities": [
+    {
+     "slug": "doc-spec",
+     "title": "文档总则（含重构原则）",
+     "audience": "internal"
+    },
+    {
+     "slug": "decisions",
+     "title": "待确认汇总",
+     "audience": "internal"
+    },
+    {
+     "slug": "page-map-all",
+     "title": "全量页面表（原项目 455 页）",
+     "audience": "internal"
+    },
+    {
+     "slug": "impl-status",
+     "title": "实现台账",
+     "audience": "internal"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "门店成员",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

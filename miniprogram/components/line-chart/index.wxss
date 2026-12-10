@@ -1,0 +1,9 @@
+.chart { width: 100%; }
+.chart { position: relative; overflow: hidden; }
+.canvas { width: 100%; display: block; }
+.offscreen { position: fixed; left: -2000px; top: 0; width: 690rpx; }
+.img { width: 100%; display: block; }
+.legend { display: flex; justify-content: center; gap: 24rpx; padding: 8rpx 0 16rpx; font-size: 22rpx; color: #666; }
+.lg { display: flex; align-items: center; }
+.dot { width: 20rpx; height: 6rpx; border-radius: 3rpx; margin-right: 8rpx; }
+.empty { display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #999; }

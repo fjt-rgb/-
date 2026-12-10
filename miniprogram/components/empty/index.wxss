@@ -1,0 +1,4 @@
+.empty { padding: 160rpx 0 120rpx; display: flex; flex-direction: column; align-items: center; }
+.img { width: 240rpx; opacity: .9; }
+.text { margin-top: 16rpx; font-size: 26rpx; color: #999; }
+.action { margin-top: 24rpx; padding: 10rpx 32rpx; border: 1rpx solid #13c2c2; border-radius: 42rpx; color: #13c2c2; font-size: 26rpx; }

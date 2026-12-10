@@ -1,0 +1,14 @@
+<view class="wrap">
+  <card>
+    <picker range="{{doneOptions}}" value="{{doneIdx}}" data-k="doneIdx" bindchange="onPick"><form-item label="导出数据" value="{{doneOptions[doneIdx]}}" arrow /></picker>
+    <picker range="{{typeNames}}" value="{{typeIdx}}" data-k="typeIdx" bindchange="onPick"><form-item label="任务类型" value="{{typeNames[typeIdx]}}" arrow /></picker>
+    <picker range="{{statusOptions}}" range-key="label" value="{{statusIdx}}" data-k="statusIdx" bindchange="onPick"><form-item label="任务状态" value="{{statusOptions[statusIdx].label}}" arrow /></picker>
+  </card>
+  <card>
+    <picker mode="date" value="{{startDate}}" data-k="startDate" bindchange="onDate"><form-item label="开始时间" value="{{startDate}}" placeholder="请选择" arrow /></picker>
+    <picker mode="date" value="{{endDate}}" data-k="endDate" bindchange="onDate"><form-item label="结束时间" value="{{endDate}}" placeholder="请选择" arrow /></picker>
+    <!-- 长标签超过 form-item 200rpx 会折成两行：本地行，标签不换行、按内容取宽 -->
+    <picker range="{{leaveOptions}}" value="{{leaveIdx}}" data-k="leaveIdx" bindchange="onPick"><view class="fi last"><text class="fi-l">包含90天内离职的成员</text><text class="fi-v">{{leaveOptions[leaveIdx]}}</text><view class="fi-chev"></view></view></picker>
+  </card>
+</view>
+<bottom-bar confirm-text="导出任务" bind:confirm="onExport" />

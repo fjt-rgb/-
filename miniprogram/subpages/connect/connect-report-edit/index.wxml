@@ -1,0 +1,52 @@
+<view wx:if="{{state === 'loading'}}" class="page"><view class="sk"></view><view class="sk short"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="onRetry" />
+<view wx:else class="page">
+  <view class="card">
+    <view class="h1">通过企业服务码报备</view>
+    <view class="h2">可在客户的企业微信上门服务模块中查看企业服务码</view>
+    <view class="seller" hover-class="seller-hover" bindtap="openSellers">
+      <text>报备企业：</text>
+      <image wx:if="{{reportSeller.logo}}" class="logo" src="{{reportSeller.logo}}" mode="aspectFill" />
+      <text class="{{reportSeller ? '' : 'ph'}}">{{reportSeller.name || '请选择'}}</text>
+      <view class="down"></view>
+    </view>
+    <code-input value="{{code}}" disabled="{{disabled}}" bind:change="onCode" />
+    <button class="btn submit" disabled="{{disabled || code.length < 6 || submitting}}" loading="{{submitting && !disabled}}" bindtap="onSubmit">报备</button>
+    <view wx:if="{{disabled && id && (status === 'apply' || status === 'fail')}}" class="edit-info" hover-class="edit-hover" bindtap="onEditInfo">修改信息</view>
+  </view>
+
+  <steps items="{{steps}}" current="{{current}}" />
+
+  <view wx:if="{{role === 'owner' && id && current === 1}}" class="actions">
+    <button class="btn block" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onStartProcess">开始受理</button>
+  </view>
+  <view wx:if="{{role === 'owner' && id && current === 2}}" class="card result">
+    <picker mode="selector" range="{{['报备成功', '报备驳回']}}" bindchange="onResult">
+      <view class="row" hover-class="row-hover"><text>报备结果：</text><text class="{{result ? '' : 'ph'}}">{{result ? resultText[result] : '请选择'}}</text><view class="chev"></view></view>
+    </picker>
+    <textarea wx:if="{{result === 'fail'}}" class="ta" maxlength="600" placeholder="驳回原因..." value="{{reason}}" bindinput="onReason" />
+    <button class="btn block" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmitResult">提交结果</button>
+  </view>
+  <view wx:if="{{pending}}" class="pending">部分步骤未完成，<text class="t-primary retry" bindtap="onRetrySteps">点此重试</text></view>
+  <view wx:if="{{current === 3 && status === 'fail'}}" class="fail">驳回原因：{{description || '-'}}</view>
+</view>
+
+<popup show="{{sellerShow}}" title="请选择报备企业" bind:close="closeSellers">
+  <search-bar placeholder="搜索企业名称" bind:search="onSellerSearch" />
+  <scroll-view scroll-y class="sellers" bindscrolltolower="onSellerMore">
+    <view wx:if="{{applySeller.partnerId}}" class="s-item {{applySeller.status === 'none' ? '' : 'off'}}" hover-class="s-hover" data-self="{{true}}" bindtap="pickSeller">
+      <image wx:if="{{applySeller.logo}}" class="s-logo" src="{{applySeller.logo}}" mode="aspectFill" />
+      <view wx:else class="s-logo ph-bg"></view>
+      <view class="flex-1 ellipsis">{{applySeller.name}}(本企业)</view>
+      <view class="s-status">{{resultText[applySeller.status]}}</view>
+    </view>
+    <view wx:for="{{sellers}}" wx:key="partnerId" class="s-item {{item.status === 'none' ? '' : 'off'}}" hover-class="s-hover" data-i="{{index}}" bindtap="pickSeller">
+      <image wx:if="{{item.logo}}" class="s-logo" src="{{item.logo}}" mode="aspectFill" />
+      <view wx:else class="s-logo ph-bg"></view>
+      <view class="flex-1 ellipsis">{{item.name}}</view>
+      <view class="s-status">{{item.statusText}}</view>
+    </view>
+    <view wx:if="{{sellerLoading}}" class="load-more">加载中…</view>
+    <view wx:elif="{{!sellers.length && !applySeller.partnerId}}" class="load-more">暂无可报备企业</view>
+  </scroll-view>
+</popup>

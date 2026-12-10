@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "任务风险级", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "popup": "/components/popup/index" } }

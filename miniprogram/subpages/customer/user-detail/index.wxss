@@ -1,0 +1,84 @@
+/* 客户画像（原 user-detail-new/index.module.scss；Taro px = rpx） */
+.hover { background: #f7f7f7; }
+.hover-t { opacity: .6; }
+.chev { width: 14rpx; height: 14rpx; margin-left: 12rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); flex: none; }
+.chev.sm { width: 12rpx; height: 12rpx; border-color: #999; }
+
+/* 信息头：主色底 40/50/84 内边距，下方白卡上移 50rpx 压边 */
+.hero { display: flex; align-items: center; padding: 40rpx 50rpx 84rpx; background: var(--color-primary, #13c2c2); color: #fff; }
+.avatar-box { position: relative; flex: none; }
+.avatar { display: block; width: 100rpx; height: 100rpx; border-radius: 8rpx; background: #b9c6d3; }
+.avatar.no-av { background: #9ac3e5; }
+.badge { position: absolute; right: -4rpx; bottom: -4rpx; width: 40rpx; height: 40rpx; border-radius: 8rpx; background: #fff; }
+.h-main { flex: 1; min-width: 0; margin-left: 24rpx; }
+.h-name { display: flex; align-items: center; font-size: 30rpx; font-weight: bold; }
+.chev-w { width: 14rpx; height: 14rpx; margin-left: 8rpx; border-top: 3rpx solid #fff; border-right: 3rpx solid #fff; transform: rotate(45deg); flex: none; }
+.h-sub { margin-top: 6rpx; font-size: 24rpx; opacity: .95; }
+.h-qr { width: 45rpx; height: 45rpx; margin-left: 24rpx; flex: none; }
+.h-more { margin-left: 12rpx; padding: 0 8rpx; font-size: 40rpx; line-height: 48rpx; font-weight: bold; letter-spacing: 2rpx; flex: none; }
+
+.cards { position: relative; margin-top: -50rpx; padding: 0 24rpx 24rpx; }
+.cards .ocard:first-child { margin-top: 0; }
+
+/* 所属客服 */
+.staff-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; font-size: 30rpx; color: #333; }
+.staff-nm { flex: 1; min-width: 0; display: flex; align-items: center; }
+.me-tag { margin-left: 8rpx; padding: 0 8rpx; font-size: 20rpx; line-height: 32rpx; color: #fff; background: var(--color-primary, #13c2c2); border-radius: 6rpx; }
+.switch { padding: 4rpx 20rpx; font-size: 24rpx; line-height: 40rpx; color: #fff; background: var(--color-primary, #13c2c2); border-radius: 12rpx; }
+
+/* 客户标签 */
+.tags { display: flex; flex-wrap: wrap; align-items: center; padding: 0 24rpx 24rpx; max-height: 160rpx; overflow: hidden; }
+.tag { max-width: 200rpx; margin: 0 12rpx 12rpx 0; padding: 2rpx 12rpx; font-size: 22rpx; line-height: 36rpx; color: #fff; background: var(--color-primary, #13c2c2); border-radius: 6rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tag-empty { font-size: 26rpx; color: #999; }
+
+/* 群聊 / 活动 / 卡券 / 跟进记录 */
+.list { border-top: 1rpx solid rgba(0,0,0,.07); }
+.row { display: flex; align-items: center; min-height: 96rpx; padding: 20rpx 24rpx; box-sizing: border-box; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.row-img { width: 80rpx; height: 80rpx; margin-right: 20rpx; border-radius: 12rpx; background: #f2f2f2; flex: none; }
+.row-main { flex: 1; min-width: 0; }
+.row-t { font-size: 28rpx; color: #333; }
+.row-sub { margin-top: 6rpx; font-size: 24rpx; color: #999; }
+.ok { color: #26bf4c; }
+.bad { color: #ff3c32; }
+.ev-type { margin-right: 8rpx; padding: 0 8rpx; font-size: 22rpx; color: var(--color-primary, #13c2c2); background: var(--color-primary-bg, #e7f9f9); border-radius: 6rpx; }
+.none { padding: 32rpx 24rpx; text-align: center; font-size: 26rpx; color: #999; }
+.all { display: flex; align-items: center; justify-content: center; height: 88rpx; font-size: 28rpx; color: #999; }
+.add { width: 48rpx; height: 48rpx; line-height: 44rpx; text-align: center; font-size: 40rpx; font-weight: normal; color: #999; }
+
+/* 客户动态 */
+.rec { display: flex; align-items: center; min-height: 96rpx; margin: 0 24rpx; border-top: 1rpx solid rgba(0,0,0,.07); }
+.rec-icon { width: 36rpx; height: 36rpx; margin-right: 20rpx; flex: none; }
+.rec-t { flex: 1; font-size: 30rpx; color: #333; }
+
+/* 设置页签（原 ManageList） */
+.menus { padding: 24rpx; }
+.menu { display: flex; align-items: center; min-height: 96rpx; margin-bottom: 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; }
+.menu-icon { width: 36rpx; height: 36rpx; margin-right: 24rpx; flex: none; }
+.menu-t { flex: 1; font-size: 30rpx; color: #333; }
+
+/* 切换客服 */
+.pick { display: flex; align-items: center; min-height: 112rpx; padding: 0 32rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; }
+.pick-av { width: 64rpx; height: 64rpx; margin-right: 20rpx; border-radius: 8rpx; background: #b9c6d3; flex: none; }
+.pick-nm { flex: 1; min-width: 0; }
+.pick-lost { margin-right: 16rpx; font-size: 24rpx; color: #ff3c32; }
+.pick-on { font-size: 32rpx; color: var(--color-primary, #13c2c2); }
+
+/* 客户码 */
+.qr-mask { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+.qr-card { position: relative; width: 600rpx; padding: 40rpx 32rpx 32rpx; background: #fff; border-radius: 12rpx; text-align: center; }
+.qr-x { position: absolute; right: 12rpx; top: 0; width: 72rpx; height: 72rpx; line-height: 72rpx; font-size: 44rpx; color: #999; }
+.qr-t { font-size: 32rpx; font-weight: 600; color: var(--color-primary, #13c2c2); }
+.qr-n { margin-top: 8rpx; font-size: 26rpx; color: #666; }
+.qr-img-box { width: 400rpx; height: 400rpx; margin: 24rpx auto; display: flex; align-items: center; justify-content: center; background: #f7f7f7; }
+.qr-img { width: 400rpx; height: 400rpx; }
+.qr-tip { font-size: 24rpx; color: #999; }
+.qr-ops { display: flex; margin-top: 24rpx; }
+.qr-op { flex: 1; margin: 0 8rpx; padding: 0; height: 80rpx; line-height: 80rpx; font-size: 28rpx; background: var(--color-primary-bg, #e7f9f9); color: var(--color-primary, #13c2c2); border-radius: 12rpx; }
+.qr-op::after { border: none; }
+
+/* 骨架 */
+.sk-hero { height: 140rpx; opacity: .6; }
+.sk-card { padding: 24rpx; }
+.sk { background: #f2f3f5; border-radius: 8rpx; }
+.sk-line { height: 28rpx; margin-bottom: 16rpx; }
+.sk-line.short { width: 50%; }

@@ -1,0 +1,43 @@
+<view wx:if="{{state === 'loading'}}" class="load">加载中…</view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="load" />
+<view wx:else class="page">
+  <view class="box">
+    <view class="f"><view class="lb">模板名称<text class="req">*</text></view><input class="ip" value="{{title}}" maxlength="30" placeholder="填写模板名称" bindinput="onTitle" /></view>
+    <view class="f" hover-class="hv-op" bindtap="onIconOpen"><view class="lb">模板图标</view><view class="ip"><image wx:if="{{iconUrl}}" class="icon" src="{{iconUrl}}" /><text wx:else class="ph">请选择</text></view><view class="chev"></view></view>
+  </view>
+
+  <view class="box">
+    <view class="box-t">桌贴展示页</view>
+    <view class="step"><text class="no">①</text>背景图</view>
+    <view wx:if="{{body.backgroundUrl}}" class="cv">
+      <sticker-canvas vo="{{body}}" width="{{w - 1}}" bind:load="onNat" />
+      <view class="bg-x" hover-class="hv-op" bindtap="onBgDel">×</view>
+    </view>
+    <view wx:else class="up" hover-class="hv-op" bindtap="onBg"><text class="plus">+</text><text>上传背景图</text></view>
+
+    <view class="grp {{body.backgroundUrl ? '' : 'dim'}}">
+      <view class="step"><text class="no">②</text>设置二维码</view>
+      <view class="sl"><view class="sl-l">宽度/高度（{{body.qrCodeW}}）<text class="req">*</text></view><slider min="0" max="{{natW || 1000}}" value="{{body.qrCodeW || 0}}" disabled="{{!body.backgroundUrl}}" activeColor="#13c2c2" block-size="20" data-k="qrCodeSize" bindchange="onSlide" /></view>
+      <view class="sl"><view class="sl-l">左边距（{{body.qrCodeX}}）<text class="req">*</text></view><slider min="0" max="{{natW || 1000}}" value="{{body.qrCodeX || 0}}" disabled="{{!body.backgroundUrl}}" activeColor="#13c2c2" block-size="20" data-k="qrCodeX" bindchange="onSlide" /></view>
+      <view class="sl"><view class="sl-l">上边距（{{body.qrCodeY}}）<text class="req">*</text></view><slider min="0" max="{{natH || 1000}}" value="{{body.qrCodeY || 0}}" disabled="{{!body.backgroundUrl}}" activeColor="#13c2c2" block-size="20" data-k="qrCodeY" bindchange="onSlide" /></view>
+
+      <view class="step"><text class="no">③</text>设置桌台号</view>
+      <view class="sl"><view class="sl-l">字体大小（{{body.tableSize}}）<text class="req">*</text></view><slider min="0" max="{{natW ? natW / 4 : 300}}" value="{{body.tableSize || 0}}" disabled="{{!body.backgroundUrl}}" activeColor="#13c2c2" block-size="20" data-k="tableSize" bindchange="onSlide" /></view>
+      <view class="sl"><view class="sl-l">上边距（{{body.tableY}}）<text class="req">*</text></view><slider min="0" max="{{natH || 1000}}" value="{{body.tableY || 0}}" disabled="{{!body.backgroundUrl}}" activeColor="#13c2c2" block-size="20" data-k="tableY" bindchange="onSlide" /></view>
+      <view wx:if="{{body.tableXelementLayoutType !== 'CENTER'}}" class="sl"><view class="sl-l">左边距（{{body.tableX}}）<text class="req">*</text></view><slider min="0" max="{{natW || 1000}}" value="{{body.tableX || 0}}" disabled="{{!body.backgroundUrl}}" activeColor="#13c2c2" block-size="20" data-k="tableX" bindchange="onSlide" /></view>
+      <picker range="{{layouts}}" range-key="label" value="{{layoutIdx}}" disabled="{{!body.backgroundUrl}}" bindchange="onLayout">
+        <view class="f"><view class="lb">定位方式</view><view class="ip">{{layouts[layoutIdx].label}}</view><view class="chev"></view></view>
+      </picker>
+      <picker range="{{colors}}" range-key="label" value="{{colorIdx}}" disabled="{{!body.backgroundUrl}}" bindchange="onColor">
+        <view class="f"><view class="lb">字体颜色</view><view class="ip">{{colors[colorIdx].label}}</view><view class="chev"></view></view>
+      </picker>
+    </view>
+  </view>
+</view>
+<bottom-bar confirm-text="发布" cancel-text="取消" loading="{{saving}}" bind:confirm="onPublish" bind:cancel="onCancel" />
+
+<popup show="{{iconShow}}" title="选择模板图标" bind:close="onIconClose">
+  <view class="icons">
+    <view wx:for="{{icons}}" wx:key="name" class="ic {{item.name === icon ? 'on' : ''}}" data-i="{{index}}" hover-class="hv-op" bindtap="onIcon"><image src="{{item.url}}" mode="aspectFit" /></view>
+  </view>
+</popup>

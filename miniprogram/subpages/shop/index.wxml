@@ -1,0 +1,89 @@
+<!-- 门店首页（复刻原 InfoPage：橙色头 + 创建一个 X；全部门店大数字卡 / 数据卡 / 最新动态；管理页独立卡片）-->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<info-shell wx:else tabs="{{tabs}}" current="{{current}}" hero="{{current < 2}}"
+  hero-icon="{{tab.heroIcon}}" hero-title="{{tab.title}}" hero-desc="{{tab.desc}}"
+  create-text="{{current < 2 ? tab.create : ''}}" create-icon="{{tab.createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+
+  <!-- 门店 -->
+  <block wx:if="{{current === 0}}">
+    <view class="ocard" hover-class="hover" bindtap="onShops">
+      <view class="ocard-title"><text>企业全部门店</text><view class="extra"><view class="chev"></view></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view wx:if="{{!ready}}" class="sk sk-num"></view>
+          <view wx:else class="statis-lg-num">{{stat.shops}}<text class="statis-lg-unit">个</text></view>
+          <view class="statis-lg-name">共<text class="side-num">{{ready ? stat.staffs : '—'}}</text>位店员</view>
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">门店数据</view>
+      <view class="statis-list">
+        <view class="statis-cell"><view class="statis-data">{{ready ? stat.shops : '-'}}</view><view class="statis-name">门店总数</view></view>
+        <view class="statis-cell"><view class="statis-data">{{ready ? stat.shopsMonth : '-'}}</view><view class="statis-name">本月新增</view></view>
+        <!-- B1：活跃门店数无接口（原误显示在职员工数），恢复格子显示「—」 -->
+        <view class="statis-cell"><view class="statis-data">—</view><view class="statis-name">活跃门店数</view></view>
+      </view>
+      <view class="chart-box">
+        <chart-options title="日期范围" items="{{dates}}" current="{{chart.shop.date}}" data-k="shop" bind:change="onDate" />
+        <chart-options title="数据指标" items="{{chart.shop.names}}" current="{{chart.shop.target}}" data-k="shop" bind:change="onTarget" />
+        <line-chart wx:if="{{chart.shop.state === 'ready'}}" x="{{chart.shop.x}}" series="{{chart.shop.series}}" height="400" />
+        <view wx:elif="{{chart.shop.state === 'loading'}}" class="chart-ph">加载中…</view>
+        <view wx:elif="{{chart.shop.state === 'error'}}" class="chart-ph"><empty type="error" text="加载失败" data-k="shop" bind:action="onRetryChart" /></view>
+        <view wx:else class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title"><text>最新动态</text><view class="extra" hover-class="t-hover" data-k="shop" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed auto-link list="{{trends.shop}}" loading="{{trendsState.shop === 'loading'}}" error="{{trendsState.shop === 'error'}}" data-k="shop" bind:retry="onRetryTrends" /></view>
+    </view>
+  </block>
+
+  <!-- 门店网格 -->
+  <block wx:elif="{{current === 1}}">
+    <view class="ocard" hover-class="hover" bindtap="onGrids">
+      <view class="ocard-title"><text>企业全部门店网格</text><view class="extra"><view class="chev"></view></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view wx:if="{{!ready}}" class="sk sk-num"></view>
+          <view wx:else class="statis-lg-num">{{stat.grids}}<text class="statis-lg-unit">个</text></view>
+          <view class="statis-lg-name">共<text class="side-num">{{ready ? stat.shops : '—'}}</text>家门店</view>
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">门店网格数据</view>
+      <view class="statis-list">
+        <view class="statis-cell"><view class="statis-data">{{ready ? stat.grids : '-'}}</view><view class="statis-name">网格总数</view></view>
+        <view class="statis-cell"><view class="statis-data">{{ready ? stat.gridsMonth : '-'}}</view><view class="statis-name">本月新增</view></view>
+        <!-- B1：活跃网格数无接口，恢复格子显示「—」 -->
+        <view class="statis-cell"><view class="statis-data">—</view><view class="statis-name">活跃网格数</view></view>
+      </view>
+      <view class="chart-box">
+        <chart-options title="日期范围" items="{{dates}}" current="{{chart.grid.date}}" data-k="grid" bind:change="onDate" />
+        <chart-options title="数据指标" items="{{chart.grid.names}}" current="{{chart.grid.target}}" data-k="grid" bind:change="onTarget" />
+        <line-chart wx:if="{{chart.grid.state === 'ready'}}" x="{{chart.grid.x}}" series="{{chart.grid.series}}" height="400" />
+        <view wx:elif="{{chart.grid.state === 'loading'}}" class="chart-ph">加载中…</view>
+        <view wx:elif="{{chart.grid.state === 'error'}}" class="chart-ph"><empty type="error" text="加载失败" data-k="grid" bind:action="onRetryChart" /></view>
+        <view wx:else class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title"><text>最新动态</text><view class="extra" hover-class="t-hover" data-k="grid" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed auto-link list="{{trends.grid}}" loading="{{trendsState.grid === 'loading'}}" error="{{trendsState.grid === 'error'}}" data-k="grid" bind:retry="onRetryTrends" /></view>
+    </view>
+  </block>
+
+  <!-- 管理 -->
+  <view wx:else class="manage">
+    <view wx:for="{{manage}}" wx:key="title" class="manage-item" hover-class="hover" data-i="{{index}}" bindtap="onManage">
+      <image class="manage-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1">
+        <view class="manage-title">{{item.title}}</view>
+        <view class="manage-desc">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

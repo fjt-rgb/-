@@ -1,0 +1,7 @@
+.placeholder { height: calc(118rpx + env(safe-area-inset-bottom)); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; background: #fff; box-shadow: 0 2rpx 4rpx rgba(0,0,0,.12), 0 0 6rpx rgba(0,0,0,.04); padding-bottom: env(safe-area-inset-bottom); }
+.item { flex: 1; padding: 16rpx; text-align: center; font-size: 0; }
+.item-hover { opacity: .7; }
+.icon { height: 50rpx; }
+.text { font-size: 24rpx; color: #999; line-height: 1.4; margin-top: 2rpx; }
+.text.on { color: #13c2c2; }

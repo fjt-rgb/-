@@ -1,0 +1,7 @@
+@import "../common.wxss";
+.list { margin: 20rpx 24rpx; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.row { display: flex; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid #f2f2f2; font-size: 28rpx; }
+.row:last-child { border-bottom: 0; }
+.row.none { color: var(--color-text-3); }
+.icon { width: 40rpx; height: 40rpx; margin-right: 20rpx; flex: none; }
+.tick { flex: none; width: 14rpx; height: 26rpx; margin-right: 8rpx; border-right: 4rpx solid var(--color-primary); border-bottom: 4rpx solid var(--color-primary); transform: rotate(45deg); }

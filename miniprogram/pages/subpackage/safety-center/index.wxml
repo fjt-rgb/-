@@ -1,0 +1,48 @@
+<!-- 原 safety-center：InfoPage「安全 | 管理」；安全页签 = 头卡 + 创建一个账户 + 企业全部账号 + 账号数据（统计 + 趋势） -->
+<info-shell title="安全中心" tabs="{{tabs}}" current="{{current}}" hero="{{current === 0}}" hero-icon="{{heroIcon}}"
+  hero-title="安全" hero-desc="管理人员权限和数据范围" create-text="{{current === 0 ? '账户' : ''}}" create-icon="{{createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+  <view wx:if="{{current === 0}}">
+    <view class="ocard">
+      <view class="ocard-title" hover-class="hover" bindtap="toAccounts">企业全部账号<view class="extra"><view class="chev"></view></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view class="statis-lg-num">{{accountTotal}}<text class="statis-lg-unit">个</text></view>
+          <!-- B1：活跃账号接口确定前显示「—」 -->
+          <view class="statis-lg-name">最近30天活跃账号 — 人</view>
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">账号数据</view>
+      <view class="ocard-body">
+        <view class="statis-box">
+          <view wx:for="{{accountStats}}" wx:key="*this" class="sb-item">
+            <view class="sb-num">—</view>
+            <view class="sb-name">{{item}}</view>
+          </view>
+        </view>
+        <chart-options title="日期范围" items="{{dateItems}}" current="{{dateCurrent}}" bind:change="onDate" />
+        <chart-options title="数据指标" items="{{targetItems}}" current="{{targetCurrent}}" bind:change="onTarget" />
+        <!-- B1：账号趋势接口确定前不画假数据 -->
+        <view class="chart-empty">账号趋势数据暂未开放</view>
+      </view>
+    </view>
+  </view>
+  <view wx:elif="{{current === 1}}" class="manage">
+    <view class="admin">
+      <view class="staff-list">
+        <view wx:for="{{admins}}" wx:key="id" class="staff">
+          <view class="staff-av"><image src="https://feibingassets.cdn.bcebos.com/icon/ADMIN.png" mode="aspectFill" /></view>
+          <view class="staff-nm"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{corpid}}" /></view>
+        </view>
+        <view class="add-staff" hover-class="hover" bindtap="toAdmins"><view class="plus"></view></view>
+      </view>
+      <view class="staff-count" hover-class="hover" bindtap="toAdmins">
+        <text class="sc-name">配置超级管理员</text>
+        <view class="cnt">{{adminTotal}}{{adminTotal === '—' || adminTotal === '' ? '' : '人'}}<view class="chev"></view></view>
+      </view>
+    </view>
+    <menu-group variant="cards" items="{{menu}}" />
+  </view>
+</info-shell>

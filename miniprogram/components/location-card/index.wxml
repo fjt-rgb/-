@@ -1,0 +1,10 @@
+<view class="loc">
+  <map wx:if="{{ok}}" class="map" latitude="{{lat}}" longitude="{{lng}}" markers="{{markers}}" scale="16" enable-scroll="{{false}}" enable-zoom="{{false}}" bindtap="onNav"></map>
+  <view class="info">
+    <view class="addr">
+      <view class="t ellipsis-2">{{value.address || '暂无地址'}}</view>
+      <view class="s">{{value.province || '-'}} / {{value.city || '-'}} / {{value.area || '-'}}</view>
+    </view>
+    <view wx:if="{{ok}}" class="nav" bindtap="onNav">导航</view>
+  </view>
+</view>

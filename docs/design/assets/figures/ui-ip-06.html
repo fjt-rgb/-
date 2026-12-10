@@ -1,0 +1,201 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门店号详情 · 欢迎语演示、门店码与切换客服</title>
+<style>
+  :root{
+    --bg:#FBFBF9;--bg-subtle:#F5F5F4;--surface:#FFFFFF;
+    --fg:#141413;--fg-muted:#5C5B57;--fg-faint:#8C897F;
+    --line:rgba(20,20,19,.09);--line-2:rgba(20,20,19,.15);
+    --accent:#8a1c2b;--accent-deep:#6f1622;--accent-tint:#f8ecee;
+    --ok:#14304d;--ok-tint:#e8eef5;--warn:#8a5a1c;--warn-bg:#f7f0e6;--warn-line:#e6d5b8;
+    --serif:'Noto Serif SC','Songti SC',ui-serif,Georgia,serif;
+    --sans:-apple-system,'PingFang SC','Segoe UI',ui-sans-serif,system-ui,sans-serif;
+    --mono:'SF Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0E0D0B;--bg-subtle:#1A1714;--surface:#17140F;
+    --fg:#EDECE5;--fg-muted:#A09E96;--fg-faint:#79746A;
+    --line:rgba(237,236,229,.11);--line-2:rgba(237,236,229,.19);
+    --accent:#c4667a;--accent-deep:#d6889a;--accent-tint:#2b1a1e;
+    --ok:#8fb0cf;--ok-tint:#16202b;--warn:#d6a94e;--warn-bg:#241E12;--warn-line:#4A3D1E;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.65;padding:34px 26px 60px}
+  .page{max-width:1200px;margin:0 auto}
+  h1{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--fg-muted);font-size:14px;margin:0 0 20px;font-family:var(--serif)}
+  .fig-stage{border:1px solid var(--line-2);border-radius:0;background:var(--surface);padding:16px 14px 12px;overflow:visible}
+  figcaption{margin-top:12px;font-size:12.5px;color:var(--fg-faint);font-family:var(--serif);font-style:italic}
+  svg{display:block;width:100%;height:auto;max-width:100%}
+  .legend{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--fg-muted)}
+  .legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line-2);background:var(--surface)}
+  .legend .l-acc{background:var(--accent-tint);border-color:var(--accent)}
+  .legend .l-ok{background:var(--ok-tint);border-color:transparent}
+  .legend .l-sub{background:var(--bg-subtle)}
+  .note{font-size:12.5px;color:var(--fg-muted);margin:10px 0 0;overflow-wrap:anywhere}
+
+  .mp-stage{border:1px solid var(--line-2);background:#fff;padding:0;margin:0;overflow:hidden;color-scheme:light}
+  /* 复位:优先级压到与 .sN 同级(:where 不计分),写在它们前面,于是类规则胜出;svg 子元素不复位(会抹掉 d/stroke 等表现属性) */
+  .mp-stage :where(.mp-root){all:revert}
+  .mp-stage :where(.mp-root *:not(svg *)){all:revert}
+  .mp-root{width:1225px;pointer-events:none;color-scheme:light}
+  .mp-root svg{max-width:none}
+.s0{accent-color:auto;align-items:flex-start;border-collapse:separate;box-sizing:border-box;caption-side:top;color:rgb(51, 51, 51);color-scheme:normal;column-gap:36px;direction:ltr;display:flex;dominant-baseline:auto;empty-cells:show;fill:rgb(0, 0, 0);fill-opacity:1;fill-rule:nonzero;font-family:-apple-system, "system-ui", "PingFang SC", "Helvetica Neue", sans-serif;font-feature-settings:normal;font-kerning:auto;font-optical-sizing:auto;font-palette:normal;font-size:16px;font-size-adjust:none;font-stretch:100%;font-style:normal;font-synthesis-style:auto;font-synthesis-weight:auto;font-variant:normal;font-variation-settings:normal;font-weight:400;hyphens:manual;letter-spacing:normal;line-break:auto;line-height:normal;list-style-image:none;list-style-position:outside;list-style-type:disc;math-depth:0;math-style:normal;min-height:auto;min-width:auto;orphans:2;overflow-wrap:normal;padding-bottom:14px;padding-left:14px;padding-right:14px;padding-top:14px;paint-order:normal;quotes:auto;row-gap:36px;row-rule-color:rgb(51, 51, 51);ruby-position:over;stroke:none;stroke-dasharray:none;stroke-dashoffset:0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-width:1px;tab-size:8;text-align:start;text-anchor:start;text-decoration-skip-ink:auto;text-indent:0px;text-rendering:auto;text-shadow:none;text-size-adjust:auto;text-transform:none;text-underline-position:auto;text-wrap-mode:wrap;text-wrap-style:auto;visibility:visible;white-space-collapse:collapse;widows:2;word-break:normal;word-spacing:0px;writing-mode:horizontal-tb}
+.s1{align-items:center;box-sizing:border-box;column-gap:10px;display:flex;flex-direction:column;min-height:auto;min-width:auto;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s2{background-color:rgb(245, 246, 247);border-bottom-left-radius:40px;border-bottom-right-radius:40px;border-top-left-radius:40px;border-top-right-radius:40px;box-shadow:rgb(29, 31, 32) 0px 0px 0px 10px, rgb(58, 61, 63) 0px 0px 0px 11px, rgba(20, 30, 25, 0.22) 0px 24px 48px 0px;box-sizing:border-box;display:flex;flex-direction:column;font-size:14px;line-height:20.3px;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s3{background-color:rgb(19, 194, 194);box-sizing:border-box;color:rgb(255, 255, 255);min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s4{align-items:center;background-color:rgb(19, 194, 194);box-sizing:border-box;display:flex;flex-shrink:0;font-size:15px;font-weight:600;justify-content:space-between;line-height:21.75px;padding-left:32px;padding-right:26px;row-rule-color:rgb(255, 255, 255)}
+.s5{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s6{align-items:center;box-sizing:border-box;column-gap:5px;display:flex;min-height:auto;min-width:auto;row-gap:5px;row-rule-color:rgb(255, 255, 255)}
+.s7{background-color:rgb(255, 255, 255);border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-top-left-radius:50% 80%;border-top-right-radius:50% 80%;box-sizing:border-box;display:block;font-style:italic;min-height:auto;min-width:auto;opacity:0.85;row-rule-color:rgb(255, 255, 255)}
+.s8{border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-bottom-style:solid;border-bottom-width:1px;border-left-style:solid;border-left-width:1px;border-right-style:solid;border-right-width:1px;border-top-left-radius:3px;border-top-right-radius:3px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:block;font-style:italic;min-height:auto;min-width:auto;opacity:0.9;position:relative;row-rule-color:rgb(255, 255, 255)}
+.s9{align-items:center;box-sizing:border-box;display:flex;flex-shrink:0;font-size:16px;font-weight:600;justify-content:center;line-height:23.2px;position:relative;row-rule-color:rgb(255, 255, 255)}
+.s10{align-items:center;box-sizing:border-box;display:flex;font-size:22px;font-weight:300;left:12px;line-height:31.9px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(255, 255, 255);top:0px}
+.s11{align-items:center;background-color:rgba(0, 0, 0, 0.12);border-bottom-color:rgba(255, 255, 255, 0.3);border-bottom-left-radius:16px;border-bottom-right-radius:16px;border-bottom-style:solid;border-bottom-width:1px;border-left-color:rgba(255, 255, 255, 0.3);border-right-color:rgba(255, 255, 255, 0.3);border-right-style:solid;border-right-width:1px;border-top-color:rgba(255, 255, 255, 0.3);border-top-left-radius:16px;border-top-right-radius:16px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:flex;min-height:0px;min-width:0px;position:absolute;right:7px;row-rule-color:rgb(255, 255, 255);top:6px}
+.s12{background-color:rgba(255, 255, 255, 0.35);box-sizing:border-box;display:block;font-style:italic;left:43px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(255, 255, 255);top:8px}
+.s13{border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;border-right-style:solid;border-right-width:2px;border-top-left-radius:50%;border-top-right-radius:50%;border-top-style:solid;border-top-width:2px;box-sizing:border-box;display:block;flex-shrink:0;margin-bottom:0px;margin-left:0px;margin-right:13px;margin-top:0px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s14{background-color:rgb(245, 246, 247);box-sizing:border-box;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s15{box-sizing:border-box;margin-top:0px;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:2px;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s16{background-color:rgb(255, 255, 255);border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-top-left-radius:4px;border-top-right-radius:4px;box-shadow:rgb(237, 237, 237) 0px 0px 0.5px 0.5px;box-sizing:border-box;margin-top:10px;overflow-x:hidden;overflow-y:hidden;row-rule-color:rgb(51, 51, 51)}
+.s17{align-items:center;box-sizing:border-box;display:flex;font-weight:700;justify-content:space-between;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s18{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s19{border-bottom-color:rgb(238, 238, 238);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;display:flex;row-rule-color:rgb(51, 51, 51)}
+.s20{box-sizing:border-box;color:rgb(51, 51, 51);display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;padding-bottom:11px;padding-top:11px;position:relative;row-rule-color:rgb(51, 51, 51);text-align:center;text-decoration:none;text-decoration-line:none}
+.s21{box-sizing:border-box;color:rgb(19, 194, 194);display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;padding-bottom:11px;padding-top:11px;position:relative;row-rule-color:rgb(19, 194, 194);text-align:center;text-decoration:none;text-decoration-line:none}
+.s22{background-color:rgb(244, 244, 244);border-bottom-color:rgb(34, 34, 34);border-bottom-left-radius:24px;border-bottom-right-radius:24px;border-bottom-style:solid;border-bottom-width:6px;border-left-color:rgb(34, 34, 34);border-left-style:solid;border-left-width:6px;border-right-color:rgb(34, 34, 34);border-right-style:solid;border-right-width:6px;border-top-color:rgb(34, 34, 34);border-top-left-radius:24px;border-top-right-radius:24px;border-top-style:solid;border-top-width:6px;box-sizing:border-box;margin-bottom:12px;margin-left:auto;margin-right:auto;margin-top:12px;overflow-x:hidden;overflow-y:hidden;padding-bottom:10px;padding-left:6px;padding-right:6px;padding-top:22px;row-rule-color:rgb(51, 51, 51)}
+.s23{box-sizing:border-box;column-gap:6px;display:flex;margin-bottom:8px;margin-left:4px;margin-right:4px;margin-top:8px;row-gap:6px;row-rule-color:rgb(51, 51, 51)}
+.s24{background-color:rgb(173, 216, 230);border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-top-left-radius:50%;border-top-right-radius:50%;box-sizing:border-box;display:block;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s25{background-color:rgb(255, 255, 255);border-bottom-left-radius:5px;border-bottom-right-radius:5px;border-top-left-radius:5px;border-top-right-radius:5px;box-sizing:border-box;font-size:13px;line-height:18.85px;max-width:78%;min-height:auto;min-width:auto;padding-bottom:10px;padding-left:10px;padding-right:10px;padding-top:10px;row-rule-color:rgb(51, 51, 51)}
+.s26{box-sizing:border-box;row-rule-color:rgb(51, 51, 51)}
+.s27{box-sizing:border-box;display:block;font-weight:400;row-rule-color:rgb(51, 51, 51)}
+.s28{box-sizing:border-box;color:rgb(153, 153, 153);column-gap:8px;display:flex;font-size:11px;line-height:15.95px;margin-top:6px;row-gap:8px;row-rule-color:rgb(153, 153, 153)}
+.s29{box-sizing:border-box;display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s30{background-image:linear-gradient(135deg, rgb(255, 210, 154), rgb(255, 138, 61));border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-top-left-radius:3px;border-top-right-radius:3px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s31{background-color:rgb(255, 255, 255);border-bottom-left-radius:5px;border-bottom-right-radius:5px;border-top-left-radius:5px;border-top-right-radius:5px;box-sizing:border-box;font-size:13px;line-height:18.85px;max-width:78%;min-height:auto;min-width:auto;padding-bottom:8px;padding-left:10px;padding-right:10px;padding-top:8px;row-rule-color:rgb(51, 51, 51)}
+.s32{box-sizing:border-box;display:block;font-size:12px;font-weight:400;line-height:17.4px;margin-bottom:6px;row-rule-color:rgb(51, 51, 51)}
+.s33{aspect-ratio:5 / 4;background-image:linear-gradient(135deg, rgb(191, 233, 233), rgb(19, 194, 194));border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-top-left-radius:3px;border-top-right-radius:3px;box-sizing:border-box;display:block;font-style:italic;row-rule-color:rgb(51, 51, 51)}
+.s34{background-color:rgb(255, 255, 255);border-top-color:rgb(238, 238, 238);border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:flex;flex-shrink:0;min-height:auto;min-width:auto;padding-top:8px;row-rule-color:rgb(51, 51, 51)}
+.s35{align-items:center;box-sizing:border-box;color:rgb(19, 194, 194);column-gap:2px;display:flex;flex-basis:0%;flex-direction:column;flex-grow:1;min-height:auto;min-width:auto;row-gap:2px;row-rule-color:rgb(19, 194, 194);text-decoration:none;text-decoration-line:none}
+.s36{box-sizing:border-box;display:block;fill:none;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194);stroke:rgb(19, 194, 194);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7px;vertical-align:-3.08px}
+.s37{box-sizing:border-box;row-rule-color:rgb(19, 194, 194)}
+.s38{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194)}
+.s39{align-items:center;box-sizing:border-box;color:rgb(51, 51, 51);column-gap:2px;display:flex;flex-basis:0%;flex-direction:column;flex-grow:1;min-height:auto;min-width:auto;row-gap:2px;row-rule-color:rgb(51, 51, 51);text-decoration:none;text-decoration-line:none}
+.s40{box-sizing:border-box;display:block;fill:none;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51);stroke:rgb(51, 51, 51);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7px;vertical-align:-3.08px}
+.s41{background-color:rgb(17, 17, 17);border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-top-left-radius:3px;border-top-right-radius:3px;bottom:8px;box-sizing:border-box;left:50%;margin-left:-67px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(51, 51, 51);z-index:9}
+.s42{box-sizing:border-box;color:rgb(92, 91, 87);font-size:13px;line-height:19.5px;max-width:375px;min-height:auto;min-width:auto;row-rule-color:rgb(92, 91, 87);text-align:center}
+.s43{box-sizing:border-box;color:rgb(20, 20, 19);display:block;font-size:13.5px;font-weight:600;line-height:20.25px;row-rule-color:rgb(20, 20, 19)}
+.s44{align-items:center;background-color:rgb(19, 194, 194);box-sizing:border-box;color:rgb(255, 255, 255);display:flex;padding-bottom:42px;padding-left:25px;padding-right:25px;padding-top:20px;row-rule-color:rgb(255, 255, 255)}
+.s45{background-color:rgb(154, 195, 229);border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-top-left-radius:50%;border-top-right-radius:50%;box-sizing:border-box;display:block;flex-shrink:0;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;padding-bottom:9px;padding-left:9px;padding-right:9px;padding-top:9px;row-rule-color:rgb(255, 255, 255)}
+.s46{background-color:rgb(255, 255, 255);box-sizing:border-box;padding-bottom:2px;padding-left:2px;padding-right:2px;padding-top:2px;row-rule-color:rgb(255, 255, 255)}
+.s47{box-sizing:border-box;display:block;row-rule-color:rgb(255, 255, 255)}
+.s48{box-sizing:border-box;fill:rgb(255, 255, 255);row-rule-color:rgb(255, 255, 255)}
+.s49{box-sizing:border-box;fill:rgb(34, 34, 34);row-rule-color:rgb(255, 255, 255)}
+.s50{box-sizing:border-box;flex-basis:0%;flex-grow:1;margin-left:12px;min-height:auto;min-width:0px;row-rule-color:rgb(255, 255, 255)}
+.s51{box-sizing:border-box;display:block;font-size:15px;font-weight:700;line-height:21.75px;row-rule-color:rgb(255, 255, 255)}
+.s52{box-sizing:border-box;display:block;font-size:12px;line-height:17.4px;margin-top:2px;row-rule-color:rgb(255, 255, 255)}
+.s53{box-sizing:border-box;display:block;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s54{box-sizing:border-box;fill:none;flex-shrink:0;row-rule-color:rgb(255, 255, 255);stroke:rgb(255, 255, 255);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7px;vertical-align:-3.08px}
+.s55{box-sizing:border-box;row-rule-color:rgb(255, 255, 255)}
+.s56{background-color:rgb(255, 255, 255);border-bottom-left-radius:12px;border-bottom-right-radius:12px;border-top-left-radius:12px;border-top-right-radius:12px;bottom:0px;box-sizing:border-box;left:0px;min-height:0px;min-width:0px;overflow-x:hidden;overflow-y:hidden;position:absolute;right:0px;row-rule-color:rgb(51, 51, 51);top:0px;z-index:6}
+.s57{align-items:flex-end;box-sizing:border-box;display:flex;padding-bottom:12px;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s58{bottom:12px;box-sizing:border-box;display:block;font-size:15px;left:12px;line-height:21.75px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(51, 51, 51)}
+.s59{box-sizing:border-box;display:block;flex-basis:0%;flex-grow:1;font-size:16px;font-weight:400;line-height:23.2px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51);text-align:center}
+.s60{box-sizing:border-box;padding-bottom:36px;padding-left:27px;padding-right:27px;padding-top:36px;row-rule-color:rgb(51, 51, 51)}
+.s61{border-bottom-left-radius:12px;border-bottom-right-radius:12px;border-top-left-radius:12px;border-top-right-radius:12px;box-shadow:rgba(0, 0, 0, 0.12) 0px 2px 4px 0px, rgba(0, 0, 0, 0.04) 0px 0px 6px 0px;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;row-rule-color:rgb(51, 51, 51)}
+.s62{background-color:rgb(19, 195, 195);box-sizing:border-box;color:rgb(255, 255, 255);padding-bottom:27px;padding-left:19px;padding-right:19px;padding-top:27px;row-rule-color:rgb(255, 255, 255)}
+.s63{box-sizing:border-box;display:block;font-weight:700;row-rule-color:rgb(255, 255, 255)}
+.s64{box-sizing:border-box;display:block;font-size:23px;font-weight:700;line-height:33.35px;margin-top:18px;row-rule-color:rgb(255, 255, 255)}
+.s65{box-sizing:border-box;padding-bottom:22px;padding-top:43px;row-rule-color:rgb(51, 51, 51);text-align:center}
+.s66{border-bottom-color:rgb(245, 246, 247);border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-bottom-style:solid;border-bottom-width:1px;border-left-color:rgb(245, 246, 247);border-left-style:solid;border-left-width:1px;border-right-color:rgb(245, 246, 247);border-right-style:solid;border-right-width:1px;border-top-color:rgb(245, 246, 247);border-top-left-radius:2px;border-top-right-radius:2px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;margin-bottom:auto;margin-left:auto;margin-right:auto;margin-top:auto;padding-bottom:6px;padding-left:6px;padding-right:6px;padding-top:6px;row-rule-color:rgb(51, 51, 51)}
+.s67{box-sizing:border-box;display:block;row-rule-color:rgb(51, 51, 51)}
+.s68{box-sizing:border-box;fill:rgb(255, 255, 255);row-rule-color:rgb(51, 51, 51)}
+.s69{box-sizing:border-box;fill:rgb(34, 34, 34);row-rule-color:rgb(51, 51, 51)}
+.s70{box-sizing:border-box;color:rgb(153, 153, 153);margin-top:18px;row-rule-color:rgb(153, 153, 153)}
+.s71{box-sizing:border-box;display:flex;margin-top:38px;row-rule-color:rgb(51, 51, 51)}
+.s72{align-items:center;box-sizing:border-box;color:rgb(153, 153, 153);column-gap:4px;display:flex;flex-basis:0%;flex-direction:column;flex-grow:1;font-size:12px;line-height:17.4px;min-height:auto;min-width:auto;row-gap:4px;row-rule-color:rgb(153, 153, 153);text-align:center}
+.s73{box-sizing:border-box;display:block;fill:none;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153);stroke:rgb(153, 153, 153);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7px;vertical-align:-2.64px}
+.s74{box-sizing:border-box;row-rule-color:rgb(153, 153, 153)}
+.s75{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s76{box-sizing:border-box;margin-top:-25px;padding-bottom:12px;padding-left:12px;padding-right:12px;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s77{align-items:center;box-sizing:border-box;display:flex;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s78{box-sizing:border-box;display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s79{background-color:rgb(19, 194, 194);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;color:rgb(255, 255, 255);display:block;font-size:12px;line-height:17.4px;min-height:auto;min-width:auto;padding-bottom:2px;padding-left:10px;padding-right:10px;padding-top:2px;row-rule-color:rgb(255, 255, 255);text-decoration:none;text-decoration-line:none}
+.s80{box-sizing:border-box;display:flex;row-rule-color:rgb(51, 51, 51)}
+.s81{align-items:center;box-sizing:border-box;display:flex;flex-basis:0%;flex-direction:column;flex-grow:1;min-height:auto;min-width:auto;padding-bottom:17px;padding-left:12px;padding-right:12px;padding-top:6px;row-rule-color:rgb(51, 51, 51)}
+.s82{box-sizing:border-box;display:block;font-size:27px;font-weight:700;line-height:39.15px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s83{box-sizing:border-box;display:block;font-size:12px;line-height:17.4px;margin-top:3px;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s84{background-color:rgba(0, 0, 0, 0.5);bottom:0px;box-sizing:border-box;left:0px;position:absolute;right:0px;row-rule-color:rgb(51, 51, 51);top:0px;z-index:5}
+.s85{background-color:rgb(255, 255, 255);border-top-left-radius:12px;border-top-right-radius:12px;bottom:0px;box-sizing:border-box;left:0px;max-height:60%;overflow-x:hidden;overflow-y:hidden;position:absolute;right:0px;row-rule-color:rgb(51, 51, 51);z-index:6}
+.s86{align-items:center;border-bottom-color:rgb(237, 237, 237);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;display:flex;justify-content:space-between;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s87{align-items:center;box-sizing:border-box;column-gap:6px;display:flex;min-height:auto;min-width:auto;row-gap:6px;row-rule-color:rgb(51, 51, 51)}
+.s88{background-color:rgb(232, 244, 244);border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-top-left-radius:4px;border-top-right-radius:4px;box-sizing:border-box;display:block;flex-shrink:0;font-style:italic;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s89{box-sizing:border-box;color:rgb(19, 194, 194);display:block;font-size:15px;line-height:21.75px;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194)}
+.p0::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;row-rule-color:rgb(255, 255, 255);top:1.5px;height:7px;width:16.5px}
+.p1::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:11px;width:11px}
+.p2::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);text-align:center;height:15.9375px;width:56px}
+.p3::after{content:"";background-color:rgb(19, 194, 194);bottom:0px;content:"";display:block;left:52.6406px;position:absolute;right:52.6406px;row-rule-color:rgb(19, 194, 194);top:40.2969px;height:2px;width:70.2188px}
+.p4::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;row-rule-color:rgb(255, 255, 255);top:1.5px;height:7px;width:16.5px}
+.p5::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:11px;width:11px}
+.p6::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);text-align:center;height:15.9375px;width:56px}
+.p7::after{content:"";background-color:rgb(255, 255, 255);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;row-rule-color:rgb(255, 255, 255);top:1.5px;height:7px;width:16.5px}
+.p8::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:11px;width:11px}
+.p9::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255);text-align:center;height:15.9375px;width:56px}
+</style></head><body><div class="page">
+<h1>门店号详情 · 欢迎语演示、门店码与切换客服</h1>
+<p class="sub">聊天气泡；门店码浮层；客服选择浮层</p>
+<figure class="mp-stage" data-w="1225"><div style="width:1225px" class="s0 mp-root">
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p0"></i></span></div><div style="height:44px" class="s9"><span style="height:44px" class="s10 p1"></span><span class="s5">门店号详情</span><span style="height:32px;width:87px" class="s11 p2"><i style="height:16px;width:0.5px" class="s12"></i><u style="height:17px;width:17px" class="s13"></u></span></div></div>
+      <div class="s14">
+        <div class="s15">
+          <div class="s16"><div class="s17"><span class="s18">门店号内容</span></div>
+            <div class="s19"><a href="#" class="s20">扫码演示</a><a href="#" class="s21 p3">欢迎语演示</a></div>
+            <div style="height:520px;width:325px" class="s22">
+              <div class="s23"><span style="height:25px;width:25px" class="s24"></span><div class="s25"><span class="s26">#用户昵称#，🔥欢迎光临本店🔥</span></div></div>
+              <div class="s23"><span style="height:25px;width:25px" class="s24"></span><div class="s25"><b class="s27">万象城店 A08 扫码点单</b><div class="s28"><span class="s29">当前桌台：A08</span><i style="height:25px;width:25px" class="s30"></i></div></div></div>
+              <div class="s23"><span style="height:25px;width:25px" class="s24"></span><div style="width:62%" class="s31"><b class="s32">鲜果时光会员中心</b><i style="width:100%" class="s33"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="height:81px" class="s34"><a href="#" class="s35"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:24px;width:24px" class="s36"><rect x="4" y="4" width="6.5" height="6.5" rx="1" style="height:6.5px;width:6.5px" class="s37"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" style="height:6.5px;width:6.5px" class="s37"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" style="height:6.5px;width:6.5px" class="s37"></rect><path d="M13.5 13.5h2.5v2.5M20 13.5v6.5h-6.5M16.5 17h.1" class="s37"></path></svg><span class="s38">门店号</span></a><a href="#" class="s39"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:24px;width:24px" class="s40"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" style="height:7px;width:7px" class="s26"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" style="height:7px;width:7px" class="s26"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" style="height:7px;width:7px" class="s26"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" style="height:7px;width:7px" class="s26"></rect></svg><span class="s18">管理</span></a></div>
+    <div style="height:5px;width:134px" class="s41"></div></div>
+  <div class="s42"><b class="s43">欢迎语演示</b>手机框背景 + 气泡：文字原样显示（#用户昵称# 不替换）、链接卡片、小程序卡片</div></div>
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p4"></i></span></div><div style="height:44px" class="s9"><span style="height:44px" class="s10 p5"></span><span class="s5">门店号详情</span><span style="height:32px;width:87px" class="s11 p6"><i style="height:16px;width:0.5px" class="s12"></i><u style="height:17px;width:17px" class="s13"></u></span></div></div>
+      <div class="s14">
+        <div class="s44"><span style="height:66px;width:66px" class="s45"><span style="height:100%;width:100%" class="s46"><svg viewBox="0 0 21 21" style="height:48px;width:48px" class="s47"><rect width="21" height="21" fill="#fff" style="height:21px;width:21px" class="s48"></rect><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" class="s49"></path><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" class="s48"></path><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z" class="s49"></path></svg></span></span><div class="s50"><b class="s51">万象城店 A08</b><span class="s52">所属门店：鲜果时光·万象城店</span><span class="s52">创建时间：2026-12-08</span></div><span style="height:22px;width:22px" class="s53"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:22px;width:22px" class="s54"><rect x="4" y="4" width="6" height="6" rx="1" style="height:6px;width:6px" class="s55"></rect><rect x="14" y="4" width="6" height="6" rx="1" style="height:6px;width:6px" class="s55"></rect><rect x="4" y="14" width="6" height="6" rx="1" style="height:6px;width:6px" class="s55"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2" class="s55"></path></svg></span></div>
+      </div>
+      <div class="s56">
+        <div style="height:81px" class="s57"><span class="s58">关闭</span><b class="s59">门店号</b></div>
+        <div class="s60">
+          <div class="s61"><div class="s62"><span class="s63">门店号</span><b class="s64">万象城店 A08</b></div>
+            <div class="s65"><div style="width:60%" class="s66"><svg viewBox="0 0 21 21" style="height:178.594px;width:178.594px" class="s67"><rect width="21" height="21" fill="#fff" style="height:21px;width:21px" class="s68"></rect><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" class="s69"></path><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" class="s68"></path><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z" class="s69"></path></svg></div><div class="s70">扫门店码·分享门店</div></div></div>
+          <div class="s71"><div class="s72"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:20px;width:20px" class="s73"><path d="M5 6.5h14M5 12h14M5 17.5h9" class="s74"></path><circle cx="18.5" cy="17.5" r="2" class="s74"></circle></svg><span class="s75">转发到聊天</span></div><div class="s72"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:20px;width:20px" class="s73"><path d="M4 5.5h16v10.5H9l-5 4z" class="s74"></path></svg><span class="s75">分享到微信</span></div><div class="s72"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:20px;width:20px" class="s73"><rect x="3.5" y="4.5" width="17" height="15" rx="2" style="height:15px;width:17px" class="s74"></rect><circle cx="9" cy="10" r="1.8" class="s74"></circle><path d="m4 18 5-5 4 4 3-3 4 4" class="s74"></path></svg><span class="s75">保存到相册</span></div></div>
+        </div>
+      </div>
+    <div style="height:5px;width:134px" class="s41"></div></div>
+  <div class="s42"><b class="s43">门店码浮层</b>左上「关闭」、标题「门店号」；卡片显示海报码；转发到聊天 / 分享到微信（无动作）/ 保存到相册（保存的是页面路径字符串）</div></div>
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p7"></i></span></div><div style="height:44px" class="s9"><span style="height:44px" class="s10 p8"></span><span class="s5">门店号详情</span><span style="height:32px;width:87px" class="s11 p9"><i style="height:16px;width:0.5px" class="s12"></i><u style="height:17px;width:17px" class="s13"></u></span></div></div>
+      <div class="s14">
+        <div class="s44"><span style="height:66px;width:66px" class="s45"><span style="height:100%;width:100%" class="s46"><svg viewBox="0 0 21 21" style="height:48px;width:48px" class="s47"><rect width="21" height="21" fill="#fff" style="height:21px;width:21px" class="s48"></rect><path fill="#222" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" class="s49"></path><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" class="s48"></path><path fill="#222" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM9 9h3v1H9zM13 8h1v3h-1zM15 9h2v1h-2zM18 9h2v2h-2zM8 12h2v2H8zM11 12h1v3h-1zM14 13h3v1h-3zM9 16h2v2H9zM13 15h1v2h-1zM16 16h2v1h-2zM18 18h2v2h-2zM12 18h2v2h-2zM1 9h2v1H1zM4 10h2v2H4z" class="s49"></path></svg></span></span><div class="s50"><b class="s51">万象城店 A08</b><span class="s52">所属门店：鲜果时光·万象城店</span><span class="s52">创建时间：2026-12-08</span></div><span style="height:22px;width:22px" class="s53"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:22px;width:22px" class="s54"><rect x="4" y="4" width="6" height="6" rx="1" style="height:6px;width:6px" class="s55"></rect><rect x="14" y="4" width="6" height="6" rx="1" style="height:6px;width:6px" class="s55"></rect><rect x="4" y="14" width="6" height="6" rx="1" style="height:6px;width:6px" class="s55"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2" class="s55"></path></svg></span></div>
+        <div class="s76">
+          <div class="s16"><div class="s77"><span class="s18">所属客服：</span><span class="s78">张伟</span><a href="#" class="s79">切换客服</a></div></div>
+          <div class="s16"><div class="s17"><span class="s18">门店号数据</span></div>
+            <div class="s80"><div class="s81"><b class="s82">0</b><span class="s83">扫码人数</span></div><div class="s81"><b class="s82">0</b><span class="s83">加好友人数</span></div><div class="s81"><b class="s82">0</b><span class="s83">进群人数</span></div></div></div>
+        </div>
+        <div class="s84"></div>
+        <div class="s85">
+          <div class="s86"><span class="s87"><i style="height:25px;width:25px" class="s88"></i><span class="s18">张伟</span></span><span class="s89">✓</span></div>
+          <div class="s86"><span class="s87"><i style="height:25px;width:25px" class="s88"></i><span class="s18">李娜</span></span></div>
+          <div class="s86"><span class="s87"><i style="height:25px;width:25px" class="s88"></i><span class="s18">王芳</span></span></div>
+          <div class="s86"><span class="s87"><i style="height:25px;width:25px" class="s88"></i><span class="s18">陈静</span></span></div>
+          <div style="height:30px" class="s26"></div>
+        </div>
+      </div>
+    <div style="height:5px;width:134px" class="s41"></div></div>
+  <div class="s42"><b class="s43">切换客服</b>底部 AtFloatLayout 列出可选员工，当前客服打勾；无人时「无相关绑定客服人员」</div></div>
+</div></figure>
+<p class="note">左：欢迎语演示，文字原样显示 #用户昵称#，链接卡片与小程序卡片；中：门店码浮层，左上「关闭」，转发到聊天 / 分享到微信 / 保存到相册；右：切换客服浮层，当前客服打勾。示意数据，不是运行截图。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/09-ip/index.html #s=detail-state · .board:not([hidden])。</p>
+</div><script>(function(){function fit(){document.querySelectorAll('.mp-stage').forEach(function(st){var r=st.querySelector('.mp-root');if(!r)return;var w=+st.getAttribute('data-w')||r.scrollWidth;var z=Math.min(1,st.clientWidth/w);r.style.zoom='';r.style.transformOrigin='0 0';r.style.transform=z<1?'scale('+z+')':'';st.style.height=Math.ceil(r.offsetHeight*z)+'px';st.querySelectorAll('[data-mp-scroll]').forEach(function(e){var v=e.getAttribute('data-mp-scroll').split(',');e.scrollTop=+v[0];e.scrollLeft=+v[1];});});}
+if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);})();</script></body></html>

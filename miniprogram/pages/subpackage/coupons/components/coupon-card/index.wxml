@@ -1,0 +1,20 @@
+<view class="cp" hover-class="hover" bindtap="onTap">
+  <view class="left {{item.type === 'DISCOUNT' ? 'dis' : ''}}">
+    <view class="face">
+      <block wx:if="{{item.type === 'DISCOUNT'}}"><text class="big">{{item.face}}</text><text class="sym">折</text></block>
+      <block wx:else><text class="sym">￥</text><text class="big">{{item.face}}</text></block>
+    </view>
+    <view class="cond">{{item.cond}}</view>
+  </view>
+  <view class="right">
+    <view class="type">{{item.typeName}}</view>
+    <view class="name ellipsis">{{item.name}}</view>
+    <view wx:if="{{item.validity}}" class="line">{{item.validity}}</view>
+    <block wx:if="{{!brief}}">
+      <view class="line ellipsis">使用场景：{{item.scenes.length ? item.scenes.join(' ') : '-'}}</view>
+      <view class="line ellipsis">使用门店：{{item.shops.length ? item.shops.join('、') : '-'}}</view>
+    </block>
+    <view class="qty {{item.left <= 0 ? 'red' : ''}}">{{item.left}}/{{item.quantity}}</view>
+    <view wx:if="{{selectable}}" class="ck {{checked ? 'on' : ''}}"></view>
+  </view>
+</view>

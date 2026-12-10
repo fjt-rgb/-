@@ -1,0 +1,104 @@
+<portal-head nav-title="素材" color="#ff7007" show-info="{{current !== 3}}" title="{{tabs[current].title}}" desc="{{tabs[current].desc}}" icon="{{tabs[current].icon}}"
+  create-text="{{tabs[current].create}}" create-icon="{{tabs[current].selectedImage}}" bind:create="onCreate">
+
+  <!-- 内容库 -->
+  <block wx:if="{{current === 0}}">
+    <view class="card">
+      <view class="ct" hover-class="ct-hover" bindtap="toSpaceList">企业全部内容库<view class="chev"></view></view>
+      <view class="count">
+        <view class="num">{{spaceTotal}}<text class="unit">个</text></view>
+        <view class="sub">共有内容素材{{materialTotal}}个</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="ct">内容库类型</view>
+      <view class="types">
+        <view wx:if="{{spaceTypesLoading}}" class="loading">加载中…</view>
+        <block wx:else>
+          <block wx:for="{{spaceTypes}}" wx:key="id">
+            <view wx:if="{{!spaceFold || index < 3}}" class="type" hover-class="hover" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="toSpaceType">
+              <image class="ti" src="{{item.logo}}" />
+              <view class="tn ellipsis">{{item.title}}</view>
+              <view class="chev"></view>
+            </view>
+          </block>
+          <view wx:if="{{spaceTypes.length > 3}}" class="fold" hover-class="hover" bindtap="toggleSpaceFold">{{spaceFold ? '展开更多' : '收起'}}<view class="chev {{spaceFold ? 'dn' : 'up'}}"></view></view>
+          <empty wx:if="{{!spaceTypes.length}}" />
+        </block>
+      </view>
+    </view>
+    <view class="card">
+      <view class="ct">内容库数据</view>
+      <view class="statis">
+        <view class="si"><view class="sv">{{spaceTotal}}</view><view class="sn">内容库总数</view></view>
+        <!-- B1：本月新增无统计接口，原版写死 0，显示「—」；折线同样待接口，暂不显示 -->
+        <view class="si"><view class="sv">—</view><view class="sn">本月新增</view></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="ct">最新动态<view class="link" hover-class="link-hover" bindtap="toTrends">查看全部<view class="chev"></view></view></view>
+      <view class="feed"><trends-feed list="{{trends}}" loading="{{trendState === 'loading'}}" error="{{trendState === 'error'}}" bind:retry="loadTrends" /></view>
+    </view>
+  </block>
+
+  <!-- 素材 -->
+  <block wx:elif="{{current === 1}}">
+    <view class="card" hover-class="hover" bindtap="toMaterialList">
+      <view class="ct">企业全部素材数<view class="chev"></view></view>
+      <view class="count"><view class="num">{{materialTotal}}<text class="unit">个</text></view></view>
+    </view>
+    <view class="card">
+      <view class="ct">常用素材类型</view>
+      <view class="seg">
+        <view wx:for="{{materialGroups}}" wx:key="type" class="sg {{index === groupCurrent ? 'on' : ''}}" hover-class="sg-hover" data-i="{{index}}" bindtap="onGroupTab">{{item.short}}</view>
+      </view>
+      <view class="types">
+        <block wx:for="{{materialGroups[groupCurrent].children}}" wx:key="type">
+          <view wx:if="{{!materialFold || index < 3}}" class="type" hover-class="hover" data-type="{{item.type}}" data-name="{{item.name}}" bindtap="toMaterialType">
+            <image class="ti" src="{{item.icon}}" />
+            <view class="tn ellipsis">{{item.name}}</view>
+            <view class="chev"></view>
+          </view>
+        </block>
+        <view wx:if="{{materialGroups[groupCurrent].children.length > 3}}" class="fold" hover-class="hover" bindtap="toggleMaterialFold">{{materialFold ? '展开更多' : '收起'}}<view class="chev {{materialFold ? 'dn' : 'up'}}"></view></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="ct">素材数据</view>
+      <view class="statis">
+        <view class="si"><view class="sv">{{materialTotal}}</view><view class="sn">素材总数</view></view>
+        <view class="si"><view class="sv">—</view><view class="sn">本月新增</view></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 频道 -->
+  <block wx:elif="{{current === 2}}">
+    <view class="card">
+      <view class="ct" hover-class="ct-hover" bindtap="toChannelList">企业全部频道数<view class="chev"></view></view>
+      <view class="count"><view class="num">{{channelTotal}}<text class="unit">个</text></view></view>
+    </view>
+    <view class="card">
+      <view class="ct">频道数据</view>
+      <view class="statis">
+        <view class="si"><view class="sv">{{channelTotal}}</view><view class="sn">频道总数</view></view>
+        <view class="si"><view class="sv">—</view><view class="sn">本月新增</view></view>
+        <view class="si"><view class="sv">—</view><view class="sn">活跃客户数</view></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 管理 -->
+  <view wx:else class="menu">
+    <view wx:for="{{menu}}" wx:key="key" class="mi" hover-class="hover" data-key="{{item.key}}" bindtap="onMenu">
+      <image class="mic" src="{{item.icon}}" />
+      <view class="mt">
+        <view class="mn">{{item.title}}</view>
+        <view class="md">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</portal-head>
+
+<portal-tabbar items="{{tabs}}" current="{{current}}" bind:change="onTab" />

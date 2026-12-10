@@ -1,0 +1,2 @@
+/* 原 manageapp：同企业管理首页 .cardItem，通栏 */
+.page { padding: 0 0 40rpx; }

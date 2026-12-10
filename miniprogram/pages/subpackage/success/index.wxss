@@ -1,0 +1,12 @@
+/* 原 success：图标上下 80rpx、标题 48rpx、说明 24rpx 灰、按钮各占 40% */
+page { background: #fff; }
+.page { text-align: center; padding-top: 80rpx; }
+.icon { position: relative; width: 128rpx; height: 128rpx; margin: 0 auto 80rpx; border-radius: 50%; border: 8rpx solid #13c2c2; }
+.tick { position: absolute; left: 38rpx; top: 18rpx; width: 30rpx; height: 56rpx; border-right: 8rpx solid #13c2c2; border-bottom: 8rpx solid #13c2c2; transform: rotate(45deg); }
+.explain { font-size: 48rpx; font-weight: 500; color: #333; line-height: 1.4; }
+.sub { margin-top: 24rpx; font-size: 26rpx; color: #999; }
+.ops { display: flex; justify-content: center; margin-top: 64rpx; padding: 0 24rpx; }
+/* 双类选择器压过内置 button:not([size=mini]) 的 184px 宽度 */
+.ops .op { width: 40%; height: 88rpx; line-height: 88rpx; margin: 0 20rpx; padding: 0; border-radius: 12rpx; font-size: 32rpx; font-weight: normal; background: #13c2c2; color: #fff; }
+.ops .op.plain { background: #fff; color: #13c2c2; border: 1rpx solid #13c2c2; }
+.ops .op-hover { opacity: .8; }

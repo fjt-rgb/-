@@ -1,0 +1,107 @@
+<block wx:if="{{!allowed}}">
+  <nav-header title="商品" back theme="sub" />
+  <empty text="暂无权限，请联系管理员" />
+</block>
+<info-shell wx:else title="商品" tabs="{{tabs}}" current="{{tab}}" hero="{{tab !== 2}}" hero-icon="{{hero.icon}}" hero-title="{{hero.title}}"
+  hero-desc="{{hero.desc}}" create-text="{{hero.create}}" create-icon="{{hero.createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+  <!-- 商品 -->
+  <view wx:if="{{tab === 0}}">
+    <view class="card">
+      <view class="card-head" hover-class="hover" bindtap="onAll">企业全部商品<view class="chev"></view></view>
+      <view class="count"><view class="big">{{count}}<text class="unit">个</text></view></view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">商品数据</view>
+      <view class="card-body">
+        <view class="statis-box">
+          <view class="statis-cell"><view class="statis-data">{{count}}</view><view class="statis-name">商品总数</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">本月新增</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">活跃商品数</view></view>
+        </view>
+        <chart-options title="日期范围" items="{{dates}}" current="{{chart.product.date}}" data-k="product" bind:change="onDate" />
+        <chart-options title="数据指标" type="options" items="{{chart.product.names}}" current="{{chart.product.target}}" data-k="product" bind:change="onTarget" />
+        <!-- B1：统计接口确定前不画假数据 -->
+        <view class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">商品类型</view>
+      <view wx:for="{{types}}" wx:key="type" class="type-row" hover-class="hover" data-i="{{index}}" bindtap="onType">
+        <image class="type-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="flex-1 ellipsis">{{item.name}}</text>
+        <view class="chev"></view>
+      </view>
+      <view class="look" hover-class="hover-op" bindtap="onAll">查看全部<view class="look-chev"></view></view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">商品管理</view>
+      <view class="tools">
+        <view wx:for="{{tools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" /><text class="ellipsis">{{item.title}}</text>
+        </view>
+        <view wx:if="{{tools.length % 2}}" class="tool blank"></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view wx:elif="{{tab === 1}}">
+    <view class="card">
+      <view class="card-head" hover-class="hover" bindtap="onAllMenu">企业全部菜单<view class="chev"></view></view>
+      <view class="count">
+        <view class="big">{{menuCount}}<text class="unit">个</text></view>
+        <view class="count-sub">共发布门店<text class="count-sub-num">{{dash}}</text>个</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">菜单数据</view>
+      <view class="card-body">
+        <view class="statis-box">
+          <view class="statis-cell"><view class="statis-data">{{menuCount}}</view><view class="statis-name">商品总数</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">本月新增</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">活跃商品数</view></view>
+        </view>
+        <chart-options title="日期范围" items="{{dates}}" current="{{chart.menu.date}}" data-k="menu" bind:change="onDate" />
+        <chart-options title="数据指标" type="options" items="{{chart.menu.names}}" current="{{chart.menu.target}}" data-k="menu" bind:change="onTarget" />
+        <view class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">菜单管理</view>
+      <view class="tools">
+        <view wx:for="{{menuTools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" /><text class="ellipsis">{{item.title}}</text>
+        </view>
+        <view wx:if="{{menuTools.length % 2}}" class="tool blank"></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+
+  <!-- 管理 -->
+  <view wx:else class="manage">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1">
+        <view class="menu-title">{{item.title}}</view>
+        <view class="menu-desc">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

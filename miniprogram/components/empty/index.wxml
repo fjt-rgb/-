@@ -1,0 +1,5 @@
+<view class="empty">
+  <image class="img" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/default/%E6%9A%82%E6%97%A0%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9.svg" mode="widthFix" />
+  <view class="text">{{text}}</view>
+  <view wx:if="{{action || type === 'error'}}" class="action" bindtap="onAction">{{action || '重新加载'}}</view>
+</view>

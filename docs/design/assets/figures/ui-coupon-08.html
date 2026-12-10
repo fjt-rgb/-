@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡券包列表与模板管理</title>
+<style>
+  :root{
+    --bg:#FBFBF9;--bg-subtle:#F5F5F4;--surface:#FFFFFF;
+    --fg:#141413;--fg-muted:#5C5B57;--fg-faint:#8C897F;
+    --line:rgba(20,20,19,.09);--line-2:rgba(20,20,19,.15);
+    --accent:#8a1c2b;--accent-deep:#6f1622;--accent-tint:#f8ecee;
+    --ok:#14304d;--ok-tint:#e8eef5;--warn:#8a5a1c;--warn-bg:#f7f0e6;--warn-line:#e6d5b8;
+    --serif:'Noto Serif SC','Songti SC',ui-serif,Georgia,serif;
+    --sans:-apple-system,'PingFang SC','Segoe UI',ui-sans-serif,system-ui,sans-serif;
+    --mono:'SF Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0E0D0B;--bg-subtle:#1A1714;--surface:#17140F;
+    --fg:#EDECE5;--fg-muted:#A09E96;--fg-faint:#79746A;
+    --line:rgba(237,236,229,.11);--line-2:rgba(237,236,229,.19);
+    --accent:#c4667a;--accent-deep:#d6889a;--accent-tint:#2b1a1e;
+    --ok:#8fb0cf;--ok-tint:#16202b;--warn:#d6a94e;--warn-bg:#241E12;--warn-line:#4A3D1E;
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.65;padding:34px 26px 60px}
+  .page{max-width:1200px;margin:0 auto}
+  h1{font-family:var(--serif);font-size:24px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--fg-muted);font-size:14px;margin:0 0 20px;font-family:var(--serif)}
+  .fig-stage{border:1px solid var(--line-2);border-radius:0;background:var(--surface);padding:16px 14px 12px;overflow:visible}
+  figcaption{margin-top:12px;font-size:12.5px;color:var(--fg-faint);font-family:var(--serif);font-style:italic}
+  svg{display:block;width:100%;height:auto;max-width:100%}
+  .legend{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--fg-muted)}
+  .legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line-2);background:var(--surface)}
+  .legend .l-acc{background:var(--accent-tint);border-color:var(--accent)}
+  .legend .l-ok{background:var(--ok-tint);border-color:transparent}
+  .legend .l-sub{background:var(--bg-subtle)}
+  .note{font-size:12.5px;color:var(--fg-muted);margin:10px 0 0;overflow-wrap:anywhere}
+
+  .mp-stage{border:1px solid var(--line-2);background:#fff;padding:0;margin:0;overflow:hidden;color-scheme:light}
+  /* 复位:优先级压到与 .sN 同级(:where 不计分),写在它们前面,于是类规则胜出;svg 子元素不复位(会抹掉 d/stroke 等表现属性) */
+  .mp-stage :where(.mp-root){all:revert}
+  .mp-stage :where(.mp-root *:not(svg *)){all:revert}
+  .mp-root{width:1225px;pointer-events:none;color-scheme:light}
+  .mp-root svg{max-width:none}
+.s0{accent-color:auto;align-items:flex-start;border-collapse:separate;box-sizing:border-box;caption-side:top;color:rgb(51, 51, 51);color-scheme:normal;column-gap:36px;direction:ltr;display:flex;dominant-baseline:auto;empty-cells:show;fill:rgb(0, 0, 0);fill-opacity:1;fill-rule:nonzero;font-family:-apple-system, "system-ui", "PingFang SC", "Helvetica Neue", sans-serif;font-feature-settings:normal;font-kerning:auto;font-optical-sizing:auto;font-palette:normal;font-size:16px;font-size-adjust:none;font-stretch:100%;font-style:normal;font-synthesis-style:auto;font-synthesis-weight:auto;font-variant:normal;font-variation-settings:normal;font-weight:400;hyphens:manual;letter-spacing:normal;line-break:auto;line-height:normal;list-style-image:none;list-style-position:outside;list-style-type:disc;math-depth:0;math-style:normal;min-height:auto;min-width:auto;orphans:2;overflow-wrap:normal;padding-bottom:14px;padding-left:14px;padding-right:14px;padding-top:14px;paint-order:normal;quotes:auto;row-gap:36px;row-rule-color:rgb(51, 51, 51);ruby-position:over;stroke:none;stroke-dasharray:none;stroke-dashoffset:0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-width:1px;tab-size:8;text-align:start;text-anchor:start;text-decoration-skip-ink:auto;text-indent:0px;text-rendering:auto;text-shadow:none;text-size-adjust:auto;text-transform:none;text-underline-position:auto;text-wrap-mode:wrap;text-wrap-style:auto;visibility:visible;white-space-collapse:collapse;widows:2;word-break:normal;word-spacing:0px;writing-mode:horizontal-tb}
+.s1{align-items:center;box-sizing:border-box;column-gap:10px;display:flex;flex-direction:column;min-height:auto;min-width:auto;row-gap:10px;row-rule-color:rgb(51, 51, 51)}
+.s2{background-color:rgb(245, 246, 247);border-bottom-left-radius:40px;border-bottom-right-radius:40px;border-top-left-radius:40px;border-top-right-radius:40px;box-shadow:rgb(29, 31, 32) 0px 0px 0px 10px, rgb(58, 61, 63) 0px 0px 0px 11px, rgba(20, 30, 25, 0.22) 0px 24px 48px 0px;box-sizing:border-box;display:flex;flex-direction:column;font-size:14px;line-height:20.3px;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s3{background-color:rgb(255, 255, 255);box-sizing:border-box;color:rgb(0, 0, 0);min-height:auto;min-width:auto}
+.s4{align-items:center;background-color:rgb(255, 255, 255);box-sizing:border-box;display:flex;flex-shrink:0;font-size:15px;font-weight:600;justify-content:space-between;line-height:21.75px;padding-left:32px;padding-right:26px}
+.s5{box-sizing:border-box;display:block;min-height:auto;min-width:auto}
+.s6{align-items:center;box-sizing:border-box;column-gap:5px;display:flex;min-height:auto;min-width:auto;row-gap:5px}
+.s7{background-color:rgb(0, 0, 0);border-bottom-left-radius:2px;border-bottom-right-radius:2px;border-top-left-radius:50% 80%;border-top-right-radius:50% 80%;box-sizing:border-box;display:block;font-style:italic;min-height:auto;min-width:auto;opacity:0.85}
+.s8{border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-bottom-style:solid;border-bottom-width:1px;border-left-style:solid;border-left-width:1px;border-right-style:solid;border-right-width:1px;border-top-left-radius:3px;border-top-right-radius:3px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:block;font-style:italic;min-height:auto;min-width:auto;opacity:0.9;position:relative}
+.s9{align-items:center;box-sizing:border-box;display:flex;flex-shrink:0;font-size:17px;font-weight:600;justify-content:center;line-height:24.65px;position:relative}
+.s10{align-items:center;box-sizing:border-box;display:flex;font-size:22px;font-weight:300;left:12px;line-height:31.9px;min-height:0px;min-width:0px;position:absolute;top:0px}
+.s11{align-items:center;background-color:rgba(255, 255, 255, 0.65);border-bottom-color:rgba(0, 0, 0, 0.12);border-bottom-left-radius:16px;border-bottom-right-radius:16px;border-bottom-style:solid;border-bottom-width:1px;border-right-color:rgba(0, 0, 0, 0.12);border-right-style:solid;border-right-width:1px;border-top-color:rgba(0, 0, 0, 0.12);border-top-left-radius:16px;border-top-right-radius:16px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:flex;min-height:0px;min-width:0px;position:absolute;right:7px;top:6px}
+.s12{background-color:rgba(0, 0, 0, 0.15);box-sizing:border-box;display:block;font-style:italic;left:43px;min-height:0px;min-width:0px;position:absolute;top:8px}
+.s13{border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;border-right-style:solid;border-right-width:2px;border-top-left-radius:50%;border-top-right-radius:50%;border-top-style:solid;border-top-width:2px;box-sizing:border-box;display:block;flex-shrink:0;margin-bottom:0px;margin-left:0px;margin-right:13px;margin-top:0px;min-height:auto;min-width:auto}
+.s14{box-sizing:border-box;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;overflow-x:hidden;overflow-y:hidden;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s15{align-items:center;background-color:rgb(246, 246, 246);box-sizing:border-box;column-gap:12px;display:flex;padding-left:12px;padding-right:12px;row-gap:12px;row-rule-color:rgb(51, 51, 51)}
+.s16{align-items:center;background-color:rgb(255, 255, 255);border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-top-left-radius:4px;border-top-right-radius:4px;box-sizing:border-box;color:rgb(155, 155, 155);column-gap:12px;display:flex;flex-basis:0%;flex-grow:1;font-size:13px;line-height:18.85px;min-height:auto;min-width:auto;padding-left:12px;padding-right:12px;row-gap:12px;row-rule-color:rgb(155, 155, 155)}
+.s17{box-sizing:border-box;color:rgb(180, 180, 180);display:flex;min-height:auto;min-width:auto;row-rule-color:rgb(180, 180, 180)}
+.s18{box-sizing:border-box;display:block;fill:none;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(180, 180, 180);stroke:rgb(180, 180, 180);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7px;vertical-align:-3.08px}
+.s19{box-sizing:border-box;row-rule-color:rgb(180, 180, 180)}
+.s20{box-sizing:border-box;padding-left:12px;padding-right:12px;row-rule-color:rgb(51, 51, 51)}
+.s21{background-color:rgb(255, 255, 255);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;margin-top:12px;padding-bottom:12px;padding-left:12px;padding-right:30px;padding-top:12px;position:relative;row-rule-color:rgb(51, 51, 51)}
+.s22{box-sizing:border-box;font-size:15px;line-height:21.75px;row-rule-color:rgb(51, 51, 51)}
+.s23{box-sizing:border-box;color:rgb(153, 153, 153);column-gap:6px;display:flex;font-size:12px;justify-content:space-between;line-height:17.4px;margin-top:6px;row-gap:6px;row-rule-color:rgb(153, 153, 153)}
+.s24{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s25{border-right-style:solid;border-right-width:1px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;color:rgb(153, 153, 153);display:block;flex-shrink:0;margin-bottom:0px;margin-left:3px;margin-right:3px;margin-top:-4px;position:absolute;right:12px;row-rule-color:rgb(153, 153, 153);top:50%;transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)}
+.s26{background-color:rgb(17, 17, 17);border-bottom-left-radius:3px;border-bottom-right-radius:3px;border-top-left-radius:3px;border-top-right-radius:3px;bottom:8px;box-sizing:border-box;left:50%;margin-left:-67px;min-height:0px;min-width:0px;position:absolute;row-rule-color:rgb(51, 51, 51);z-index:9}
+.s27{box-sizing:border-box;color:rgb(92, 91, 87);font-size:13px;line-height:19.5px;max-width:375px;min-height:auto;min-width:auto;row-rule-color:rgb(92, 91, 87);text-align:center}
+.s28{box-sizing:border-box;color:rgb(20, 20, 19);display:block;font-size:13.5px;font-weight:600;line-height:20.25px;row-rule-color:rgb(20, 20, 19)}
+.s29{background-color:rgb(255, 255, 255);box-sizing:border-box;display:flex;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s30{align-items:center;box-sizing:border-box;color:rgb(19, 194, 194);display:flex;flex-basis:0%;flex-grow:1;justify-content:center;min-height:auto;min-width:auto;position:relative;row-rule-color:rgb(19, 194, 194);text-decoration:none;text-decoration-line:none}
+.s31{align-items:center;box-sizing:border-box;color:rgb(51, 51, 51);display:flex;flex-basis:0%;flex-grow:1;justify-content:center;min-height:auto;min-width:auto;position:relative;row-rule-color:rgb(51, 51, 51);text-decoration:none;text-decoration-line:none}
+.s32{box-sizing:border-box;padding-bottom:12px;padding-left:12px;padding-right:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s33{background-color:rgb(255, 255, 255);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top-left-radius:6px;border-top-right-radius:6px;box-sizing:border-box;margin-bottom:12px;padding-left:12px;padding-right:12px;row-rule-color:rgb(51, 51, 51)}
+.s34{border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;color:rgb(153, 153, 153);font-size:17px;line-height:24.65px;padding-bottom:14px;padding-top:14px;row-rule-color:rgb(153, 153, 153)}
+.s35{align-items:center;border-bottom-color:rgb(240, 240, 240);border-bottom-style:solid;border-bottom-width:1px;box-sizing:border-box;display:flex;padding-bottom:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s36{box-sizing:border-box;display:block;flex-basis:0%;flex-grow:1;min-height:auto;min-width:auto;row-rule-color:rgb(51, 51, 51)}
+.s37{box-sizing:border-box;color:rgb(153, 153, 153);display:block;margin-right:6px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153)}
+.s38{border-right-style:solid;border-right-width:1px;border-top-style:solid;border-top-width:1px;box-sizing:border-box;color:rgb(153, 153, 153);display:block;flex-shrink:0;margin-bottom:0px;margin-left:3px;margin-right:3px;margin-top:0px;min-height:auto;min-width:auto;row-rule-color:rgb(153, 153, 153);transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)}
+.s39{align-items:center;box-sizing:border-box;display:flex;padding-bottom:12px;padding-top:12px;row-rule-color:rgb(51, 51, 51)}
+.s40{box-sizing:border-box;row-rule-color:rgb(51, 51, 51)}
+.s41{align-items:center;box-sizing:border-box;color:rgb(19, 194, 194);column-gap:6px;display:flex;justify-content:center;padding-bottom:12px;padding-top:12px;row-gap:6px;row-rule-color:rgb(19, 194, 194)}
+.s42{align-items:center;border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-bottom-style:solid;border-bottom-width:1px;border-left-style:solid;border-left-width:1px;border-right-style:solid;border-right-width:1px;border-top-left-radius:50%;border-top-right-radius:50%;border-top-style:solid;border-top-width:1px;box-sizing:border-box;display:flex;font-style:italic;justify-content:center;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194)}
+.s43{box-sizing:border-box;display:block;fill:none;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194);stroke:rgb(19, 194, 194);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7px;vertical-align:-3.08px}
+.s44{box-sizing:border-box;row-rule-color:rgb(19, 194, 194)}
+.s45{box-sizing:border-box;display:block;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194)}
+.s46{background-color:rgb(255, 255, 255);box-sizing:border-box;column-gap:9px;display:flex;flex-shrink:0;min-height:auto;min-width:auto;padding-bottom:26px;padding-left:16px;padding-right:16px;padding-top:10px;row-gap:9px;row-rule-color:rgb(51, 51, 51)}
+.s47{align-items:center;border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom-style:dashed;border-bottom-width:1px;border-left-style:dashed;border-left-width:1px;border-right-style:dashed;border-right-width:1px;border-top-left-radius:4px;border-top-right-radius:4px;border-top-style:dashed;border-top-width:1px;box-sizing:border-box;color:rgb(19, 194, 194);display:flex;flex-basis:0%;flex-grow:1;font-size:15px;justify-content:center;line-height:21.75px;min-height:auto;min-width:auto;row-rule-color:rgb(19, 194, 194)}
+.s48{align-items:center;background-color:rgb(19, 194, 194);border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-top-left-radius:4px;border-top-right-radius:4px;box-sizing:border-box;color:rgb(255, 255, 255);display:flex;flex-basis:0%;flex-grow:1;font-size:15px;justify-content:center;line-height:21.75px;min-height:auto;min-width:auto;row-rule-color:rgb(255, 255, 255)}
+.s49{background-color:rgb(250, 251, 252);box-sizing:border-box;padding-bottom:100px;padding-left:50px;padding-right:50px;padding-top:100px;row-rule-color:rgb(51, 51, 51);text-align:center}
+.p0::after{content:"";background-color:rgb(0, 0, 0);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;top:1.5px;height:7px;width:16.5px}
+.p1::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:11px;width:11px}
+.p2::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;text-align:center;height:15.9375px;width:56px}
+.p3::before{content:"";border-bottom-left-radius:50%;border-bottom-right-radius:50%;border-bottom-style:solid;border-bottom-width:1px;border-left-style:solid;border-left-width:1px;border-right-style:solid;border-right-width:1px;border-top-left-radius:50%;border-top-right-radius:50%;border-top-style:solid;border-top-width:1px;content:"";display:block;flex-shrink:0;min-height:auto;min-width:auto;row-rule-color:rgb(155, 155, 155);height:11px;width:11px}
+.p4::after{content:"";background-color:rgb(0, 0, 0);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;top:1.5px;height:7px;width:16.5px}
+.p5::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:11px;width:11px}
+.p6::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;text-align:center;height:15.9375px;width:56px}
+.p7::after{content:"";background-color:rgb(19, 194, 194);bottom:0px;content:"";display:block;left:0px;position:absolute;right:0px;row-rule-color:rgb(19, 194, 194);top:44px;height:2px;width:187.5px}
+.p8::after{content:"";background-color:rgb(0, 0, 0);border-bottom-left-radius:1px;border-bottom-right-radius:1px;border-top-left-radius:1px;border-top-right-radius:1px;bottom:1.5px;content:"";display:block;left:1.5px;position:absolute;right:5px;top:1.5px;height:7px;width:16.5px}
+.p9::before{content:"";border-bottom-style:solid;border-bottom-width:2px;border-left-style:solid;border-left-width:2px;content:"";display:block;margin-left:6px;min-height:auto;min-width:auto;transform:matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0);height:11px;width:11px}
+.p10::before{content:"• • •";content:"• • •";display:block;flex-basis:0%;flex-grow:1;font-size:11px;font-weight:700;letter-spacing:-1px;line-height:15.95px;min-height:auto;min-width:auto;text-align:center;height:15.9375px;width:56px}
+.p11::after{content:"";background-color:rgb(19, 194, 194);bottom:0px;content:"";display:block;left:0px;position:absolute;right:0px;row-rule-color:rgb(19, 194, 194);top:44px;height:2px;width:187.5px}
+</style></head><body><div class="page">
+<h1>卡券包列表与模板管理</h1>
+<p class="sub">coupons-list 与 coupons-template-edit 空壳</p>
+<figure class="mp-stage" data-w="1225"><div style="width:1225px" class="s0 mp-root">
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p0"></i></span></div><div style="height:44px" class="s9"><span style="height:44px" class="s10 p1"></span><span class="s5">卡劵列表</span><span style="height:32px;width:87px" class="s11 p2"><i style="height:16px;width:0.5px" class="s12"></i><u style="height:17px;width:17px" class="s13"></u></span></div></div>
+      <div class="s14">
+        <div style="height:50px" class="s15"><span style="height:34px" class="s16 p3">请输入名称</span><span class="s17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:20px;width:20px" class="s18"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" class="s19"></path></svg></span></div>
+        <div class="s20">
+          <div class="s21"><div class="s22">新客立减券</div><div class="s23"><span class="s24">类型：现金券</span><span class="s24">2026/12/01 10:30</span></div><span style="height:7px;width:7px" class="s25"></span></div>
+          <div class="s21"><div class="s22">周末8折券</div><div class="s23"><span class="s24">类型：折扣券</span><span class="s24">2026/11/20 14:02</span></div><span style="height:7px;width:7px" class="s25"></span></div>
+        </div>
+      </div>
+    <div style="height:5px;width:134px" class="s26"></div></div>
+  <div class="s27"><b class="s28">企业全部卡券包数 › coupons-list</b>标题「卡劵列表」；Filter（搜索 + 排序：创建时间）；行：券名、类型、创建时间；列出的其实是券模板，与卡券列表同源</div></div>
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p4"></i></span></div><div style="height:44px" class="s9"><span style="height:44px" class="s10 p5"></span><span class="s5">模板管理</span><span style="height:32px;width:87px" class="s11 p6"><i style="height:16px;width:0.5px" class="s12"></i><u style="height:17px;width:17px" class="s13"></u></span></div></div>
+      <div style="height:46px" class="s29"><a href="#" class="s30 p7">模板</a><a href="#" class="s31">规则</a></div>
+      <div class="s14">
+        <div class="s32">
+          <div class="s33"><div class="s34">填写模板名称</div><div class="s35"><span class="s36">模板图标</span><span class="s37">其他</span><span style="height:7px;width:7px" class="s38"></span></div><div class="s39"><span class="s36">模板分组</span><span class="s37">其他</span><span style="height:7px;width:7px" class="s38"></span></div></div>
+          <div class="s33"><div style="height:60px" class="s40"></div></div>
+          <div class="s33"><div class="s41"><i style="height:18px;width:18px" class="s42"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:12px;width:12px" class="s43"><path d="M12 5v14M5 12h14" class="s44"></path></svg></i><span class="s45">添加控件</span></div></div>
+        </div>
+      </div>
+      <div class="s46"><span style="height:42px" class="s47">预览</span><span style="height:42px" class="s48">发布</span></div>
+    <div style="height:5px;width:134px" class="s26"></div></div>
+  <div class="s27"><b class="s28">卡券包模板 › coupons-template-edit</b>标题「模板管理」；模板 / 规则；「填写模板名称」、模板图标 其他、模板分组 其他（Picker 无选项）、空白卡、「添加控件」（无动作）；底部 预览 / 发布（均无动作）</div></div>
+  <div class="s1">
+    <div style="height:812px;width:375px" class="s2"><div class="s3"><div style="height:44px" class="s4"><span class="s5">9:41</span><span class="s6"><i style="height:11px;width:15px" class="s7"></i><i style="height:12px;width:25px" class="s8 p8"></i></span></div><div style="height:44px" class="s9"><span style="height:44px" class="s10 p9"></span><span class="s5">模板管理</span><span style="height:32px;width:87px" class="s11 p10"><i style="height:16px;width:0.5px" class="s12"></i><u style="height:17px;width:17px" class="s13"></u></span></div></div>
+      <div style="height:46px" class="s29"><a href="#" class="s31">模板</a><a href="#" class="s30 p11">规则</a></div>
+      <div class="s14">
+        <div class="s49">标签页二的内容</div>
+      </div>
+      <div class="s46"><span style="height:42px" class="s47">预览</span><span style="height:42px" class="s48">发布</span></div>
+    <div style="height:5px;width:134px" class="s26"></div></div>
+  <div class="s27"><b class="s28">模板管理 · 规则 Tab</b>只有占位文字「标签页二的内容」</div></div>
+</div></figure>
+<p class="note">左：「企业全部卡券包数」进入的列表，列的是券模板；中：卡券包模板编辑页，全部控件无动作；右：规则 Tab 只有占位文字。示意数据，不是运行截图。 原型界面(mock,非产品界面),从原型 HTML 原样移植:docs/design/_mockups/15-coupon/index.html #s=pkg · .board:not([hidden])。</p>
+</div><script>(function(){function fit(){document.querySelectorAll('.mp-stage').forEach(function(st){var r=st.querySelector('.mp-root');if(!r)return;var w=+st.getAttribute('data-w')||r.scrollWidth;var z=Math.min(1,st.clientWidth/w);r.style.zoom='';r.style.transformOrigin='0 0';r.style.transform=z<1?'scale('+z+')':'';st.style.height=Math.ceil(r.offsetHeight*z)+'px';st.querySelectorAll('[data-mp-scroll]').forEach(function(e){var v=e.getAttribute('data-mp-scroll').split(',');e.scrollTop=+v[0];e.scrollLeft=+v[1];});});}
+if(document.readyState!=='loading')fit();else document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);})();</script></body></html>

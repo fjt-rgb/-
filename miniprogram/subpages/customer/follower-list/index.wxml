@@ -1,0 +1,20 @@
+<view wx:if="{{state === 'loading'}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"><view class="sk-av"></view><view class="sk-main"><view class="sk-line"></view><view class="sk-line short"></view></view></view></view>
+<empty wx:elif="{{state === 'empty'}}" text="暂无数据" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:else class="list">
+  <view wx:for="{{list}}" wx:key="id" class="row">
+    <image class="av" src="{{item.avatar || AVATAR_NONE}}" mode="aspectFill" lazy-load />
+    <view class="main">
+      <view class="l1">
+        <text wx:if="{{item.name}}" class="nm ellipsis">{{item.name}}</text>
+        <view wx:else class="nm ellipsis"><ww-open-data type="userName" openid="{{item.id}}" corpid="{{sellerId}}" /></view>
+        <text class="st {{item.lost ? 'lost' : ''}}">{{item.lost ? '已流失' : '已加好友'}}</text>
+        <text class="way">{{item.way}}</text>
+      </view>
+      <view class="l2">
+        <text>添加时间：{{item.time}}</text>
+        <text class="{{item.archive ? 'on' : 'off'}}">{{item.archive ? '已开启会话存档' : '未开启会话存档'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

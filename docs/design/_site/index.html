@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="飞冰互联企业微信小程序原生重构设计：逐页需求、架构、原型与实施台账。"><meta name="theme-color" content="#0d3028"><title>{{SITE_TITLE}}</title><link rel="stylesheet" href="{{STYLES_HREF}}"><style>{{HOME_STYLES}}</style>{{SITE_CLIENT}}</head>
+<body class="ug-home nd-home">
+<a class="nd-home-skip" href="#product-system">跳到产品目录</a>
+<header class="ug-topbar nd-home-topbar"><a class="ug-brand" href="{{HOME_HREF}}"><span class="nd-brand-mark" aria-hidden="true"></span><span>飞冰互联 <small>原生重构设计</small></span></a><div class="ug-search" id="ug-search-box">{{ICON_SEARCH}}<input id="ug-search-input" aria-label="搜索设计文档" placeholder="搜索页面、接口与路径…" autocomplete="off"><div class="ug-search-results" id="ug-search-results" hidden></div></div><div class="ug-controls"><span class="sol-audience a-{{AUDIENCE}}">{{AUDIENCE_LABEL}}</span><button id="ug-theme-toggle" class="ug-btn ug-btn-icon" type="button" aria-label="切换主题">{{ICON_SUN}}</button></div></header>
+<main>{{HOME_CONTENT}}</main>
+<footer class="nd-home-footer"><a href="index.html">飞冰互联 <span>原生重构设计</span></a><p>{{FOOT}}</p><span>更新于 {{GENERATED_AT}}</span></footer>
+<script id="ug-search-index" type="application/json">{{SEARCH_INDEX_JSON}}</script>
+<script>(()=>{const root=document.documentElement,key='feibing-fde-theme';let theme='light';try{theme=localStorage.getItem(key)||theme;}catch{}root.dataset.theme=theme;document.getElementById('ug-theme-toggle').addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem(key,next);}catch{}});})();</script>
+</body></html>

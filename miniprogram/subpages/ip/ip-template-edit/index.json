@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "编辑模板",
+  "usingComponents": {
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index",
+    "popup": "/components/popup/index",
+    "welcome-form": "../components/welcome-form/index",
+    "nav-header": "/components/nav-header/index"
+  },
+  "navigationStyle": "custom"
+}

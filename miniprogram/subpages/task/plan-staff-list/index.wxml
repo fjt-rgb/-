@@ -1,0 +1,18 @@
+<view class="top"><text class="t-3">共{{list.length}}人</text><view hover-class="hover" class="more" bindtap="onMore">···</view></view>
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error}}" type="error" text="加载失败，请稍后重试" bind:action="load" />
+<view wx:else class="list">
+  <view hover-class="hover" wx:for="{{list}}" wx:key="id" class="row" data-id="{{item.id}}" bindtap="onRow">
+    <view wx:if="{{deleting}}" class="ck {{checked[item.id] ? 'on' : ''}}"></view>
+    <image class="av" src="{{item.avatar}}" mode="aspectFill" />
+    <ww-open-data type="userName" openid="{{item.openid}}" corpid="{{corpId}}" />
+  </view>
+  <empty wx:if="{{!list.length}}" />
+</view>
+<block wx:if="{{deleting}}">
+  <view class="ph"></view>
+  <view class="foot">
+    <view hover-class="hover" class="fb plain" bindtap="onCancel">取消</view>
+    <view hover-class="hover" class="fb grey" bindtap="onDelete">确认移除({{checkedCount}})</view>
+  </view>
+</block>

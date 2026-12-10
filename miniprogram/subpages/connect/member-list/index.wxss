@@ -1,0 +1,12 @@
+/* 伙伴 / 客户管理（原 connect-partners-list、connect-customer-list：Card + AtListItem，角色标签主色底白字） */
+.list { padding: 0 24rpx; }
+.item { display: flex; align-items: center; min-height: 96rpx; margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; box-sizing: border-box; }
+.hover { background: #f7f8f9; }
+.logo { width: 80rpx; height: 80rpx; flex-shrink: 0; border-radius: 8rpx; background: #f2f2f2; }
+.main { flex: 1; min-width: 0; margin-left: 24rpx; }
+.title { font-size: 30rpx; color: #333; }
+.note { display: flex; align-items: center; margin-top: 8rpx; font-size: 24rpx; color: #999; }
+.role { flex-shrink: 0; margin-left: 12rpx; padding: 0 12rpx; line-height: 36rpx; border-radius: 6rpx; background: var(--color-primary); color: #fff; font-size: 22rpx; }
+.chev { width: 14rpx; height: 14rpx; flex-shrink: 0; margin-left: 16rpx; border-top: 3rpx solid #ccc; border-right: 3rpx solid #ccc; transform: rotate(45deg); }
+.sk { height: 128rpx; margin: 20rpx 24rpx 0; border-radius: 12rpx; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

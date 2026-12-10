@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "创建任务",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "card": "/components/card/index",
+    "form-item": "/components/form-item/index",
+    "image-upload": "/components/image-upload/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "deadline-field": "../components/deadline-field/index",
+    "attachment-editor": "../components/attachment-editor/index"
+  }
+}

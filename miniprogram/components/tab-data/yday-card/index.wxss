@@ -1,0 +1,2 @@
+@import "../common.wxss";
+.gap { height: 24rpx; }

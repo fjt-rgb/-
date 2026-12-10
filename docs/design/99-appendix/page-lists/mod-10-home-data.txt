@@ -1,0 +1,7 @@
+pages/subpackage/calendar/action-edit/index	新增动作
+pages/subpackage/calendar/action-record/index	任务记录
+pages/subpackage/calendar/action-detail/index	任务详情
+subpages/mission/task-addAndEdit/enclosure-setting/index	附件配置
+subpacket/task/task-form/registration-form-setting/index	达人报名信息
+subpacket/task/task-form/shop-address/index	门店地址
+star-maps/pages/task/addItem/index	添加任务

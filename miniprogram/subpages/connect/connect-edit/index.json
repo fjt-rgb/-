@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "新建互联活动",
+  "usingComponents": {
+    "image-upload": "/components/image-upload/index",
+    "popup": "/components/popup/index",
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "media-editor": "../components/media-editor/index"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "上下游列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "filter-grid": "/components/filter-grid/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index",
+    "stream-card": "../components/stream-card/index"
+  }
+}

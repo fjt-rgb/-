@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "任务列表", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index", "task-card": "../components/task-card/index" } }

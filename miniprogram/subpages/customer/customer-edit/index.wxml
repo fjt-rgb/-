@@ -1,0 +1,24 @@
+<!-- 设置群发：群发基础信息 / 欢迎语设置两张白卡（复刻原版：卡内粗体标题、文本框计数、⊕ 新增附件） -->
+<view class="group">
+  <view class="g-title">群发基础信息</view>
+  <view class="fi"><view class="fi-l">群发名称<text class="fi-req">*</text></view><view class="fi-c"><input class="ipt" value="{{name}}" placeholder="请填写" placeholder-class="ph" maxlength="50" data-k="name" bindinput="onInput" /></view></view>
+  <view class="fi fi-v">
+    <view class="fi-l">群发描述</view>
+    <view class="ta-box"><textarea class="ta" value="{{description}}" placeholder="请填写" placeholder-class="ph" maxlength="200" data-k="description" bindinput="onInput" /><text class="cnt">{{description.length}}/200</text></view>
+  </view>
+  <picker range="{{chats}}" range-key="name" value="{{chatIndex}}" disabled="{{!chats.length}}" bindchange="onChat">
+    <form-item label="群发门店群" required arrow value="{{chatName}}" placeholder="{{loading ? '加载中…' : (chats.length ? '请选择' : '暂无客户群')}}" />
+  </picker>
+</view>
+<view class="group">
+  <view class="g-title">欢迎语设置</view>
+  <view class="fi fi-v">
+    <view class="fi-l">欢迎语内容<text class="fi-req">*</text></view>
+    <view class="ta-box"><textarea class="ta" value="{{content}}" placeholder="请填写" placeholder-class="ph" maxlength="200" data-k="content" bindinput="onInput" /><text class="cnt">{{content.length}}/200</text></view>
+  </view>
+  <view class="fi fi-v last">
+    <view class="fi-l">欢迎语附件</view>
+    <view class="add" hover-class="hover-t" bindtap="onAttach"><image class="add-icon" src="/assets/icons/add-circle.svg" />新增欢迎语附件</view>
+  </view>
+</view>
+<bottom-bar confirm-text="发布" bind:confirm="onPublish" />

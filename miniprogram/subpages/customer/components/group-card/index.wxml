@@ -1,0 +1,21 @@
+<!-- 原 clientele 群卡片：群名（人数）· 灰框公告 / 关联门店 · 群主 + 建群时间 · 右下灰按钮 -->
+<view class="gc" hover-class="hover" bindtap="onTap">
+  <view class="top">
+    <view class="nm ellipsis">{{v.name}}（{{v.num}}）</view>
+    <image wx:if="{{checkable}}" class="ck" src="{{checked ? ICON.checked : ICON.unchecked}}" />
+  </view>
+  <view class="info">
+    <view class="brief">{{v.brief || '暂无群公告'}}</view>
+    <view wx:if="{{v.shops}}" class="shops ellipsis">关联门店：{{v.shops}}</view>
+  </view>
+  <view class="note">
+    <view class="owner">
+      <text>群主：</text>
+      <ww-open-data wx:if="{{v.owner}}" type="userName" openid="{{v.owner}}" corpid="{{sellerId}}" /><text wx:else>—</text>
+    </view>
+    <text class="time">{{v.time}}</text>
+  </view>
+  <view wx:if="{{action && !checkable}}" class="foot">
+    <view class="act" hover-class="act-hover" hover-stop-propagation catchtap="onAction">{{action}}</view>
+  </view>
+</view>

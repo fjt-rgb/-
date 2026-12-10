@@ -1,0 +1,6 @@
+.card { margin-top: 20rpx; padding: 0 24rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+.head { display: flex; align-items: center; justify-content: space-between; line-height: 88rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.title { flex: 1; }
+.extra { display: flex; align-items: center; font-weight: normal; font-size: 26rpx; color: #999; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin-left: 8rpx; }
+.body { overflow: hidden; }

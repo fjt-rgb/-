@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "创建巡检任务",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "card": "/components/card/index",
+    "form-item": "/components/form-item/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "deadline-field": "../components/deadline-field/index"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "选择",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "search-bar": "/components/search-bar/index"
+  }
+}

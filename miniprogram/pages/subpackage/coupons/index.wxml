@@ -1,0 +1,59 @@
+<block wx:if="{{!allowed}}">
+  <nav-header title="卡券" back theme="sub" />
+  <empty text="暂无权限，请联系管理员" />
+</block>
+<info-shell wx:else title="卡券" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="卡券"
+  hero-desc="一站式管理营销会员卡和优惠券，包括多渠道优惠券的统一管理和营销成本核算分析。" create-text="卡券" create-icon="{{createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+  <view wx:if="{{tab === 0}}">
+    <view class="card">
+      <view class="card-head" hover-class="hover" bindtap="onAll">企业全部卡券数<view class="chev"></view></view>
+      <view class="count">
+        <view class="big">{{total}}<text class="unit">个</text></view>
+        <view class="count-sub">共有卡券客户<text class="count-sub-num">{{dash}}</text>人</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">卡券数据</view>
+      <view class="card-body">
+        <view class="statis-box">
+          <view class="statis-cell"><view class="statis-data">{{total}}</view><view class="statis-name">卡券总数</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">本月新增</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">活跃卡券数</view></view>
+        </view>
+        <chart-options title="日期范围" items="{{dates}}" current="{{dateIdx}}" bind:change="onDate" />
+        <chart-options title="数据指标" type="options" items="{{targets}}" current="{{targetIdx}}" bind:change="onTarget" />
+        <!-- B1：统计接口确定前不画假数据 -->
+        <view class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">卡券类型</view>
+      <view wx:for="{{types}}" wx:key="type" class="type-row" hover-class="hover" data-type="{{item.type}}" bindtap="onType">
+        <image class="type-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="flex-1">{{item.name}}</text>
+        <text wx:if="{{item.count !== ''}}" class="type-n">{{item.count}}个</text>
+        <view class="chev"></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">卡券基础</view>
+      <view class="tools">
+        <view wx:for="{{tools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" /><text class="ellipsis">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+  <view wx:else class="manage">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">{{item.title}}</view><view class="menu-desc">{{item.desc}}</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

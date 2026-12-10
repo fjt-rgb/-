@@ -1,0 +1,22 @@
+<view class="cal">
+  <view class="cal-h"><view hover-class="hover" class="nav" bindtap="prev">‹</view><text>{{year}}年{{month + 1}}月</text><view hover-class="hover" class="nav" bindtap="next">›</view></view>
+  <view class="grid"><view wx:for="{{week}}" wx:key="*this" class="wk">{{item}}</view></view>
+  <view class="grid">
+    <view hover-class="hover" wx:for="{{days}}" wx:key="key" class="day {{item.on ? 'on' : ''}} {{item.today ? 'today' : ''}}" data-date="{{item.date}}" bindtap="onDay">{{item.d}}</view>
+  </view>
+</view>
+<view class="block">
+  <picker mode="time" value="{{endTime}}" bindchange="onEndTime"><form-item label="截止时间" value="{{endTime}}" arrow /></picker>
+  <picker range="{{reminds}}" value="{{remind}}" bindchange="onRemind"><form-item label="提醒时间" value="{{reminds[remind]}}" arrow /></picker>
+  <form-item label="设置重复" value="{{repeats[repeat]}}" arrow bind:tap="openRepeat" />
+  <!-- 「开始日期（选填）」超过 form-item 200rpx 标签宽会折行：本地行，标签不换行、按内容取宽 -->
+  <picker mode="date" value="{{startDate}}" bindchange="onStartDate"><view class="fi"><text class="fi-l">开始日期<text class="fi-opt">（选填）</text></text><text class="fi-v">{{startDate}}</text><view class="fi-chev"></view></view></picker>
+  <picker mode="time" value="{{startTime}}" bindchange="onStartTime"><view class="fi last"><text class="fi-l">开始时间<text class="fi-opt">（选填）</text></text><text class="fi-v">{{startTime}}</text><view class="fi-chev"></view></view></picker>
+</view>
+<view hover-class="hover" class="ok" bindtap="onConfirm">确定</view>
+<popup show="{{repeatShow}}" title="设置重复" round bind:close="closeRepeat">
+  <view hover-class="hover" wx:for="{{repeats}}" wx:key="*this" class="opt" data-i="{{index}}" bindtap="onRepeatTmp">
+    <text>{{item}}</text><text wx:if="{{repeatTmp === index}}" class="t-primary">✓</text>
+  </view>
+  <view slot="footer" class="pop-foot"><view hover-class="hover" class="btn plain flex-1" bindtap="closeRepeat">取消</view><view hover-class="hover" class="btn flex-1" bindtap="confirmRepeat">确定</view></view>
+</popup>

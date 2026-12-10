@@ -1,0 +1,17 @@
+<view wx:if="{{state === 'loading'}}" class="sk-wrap"><view class="sk"></view><view class="sk short"></view><view class="sk short"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="onRetry" />
+<block wx:else>
+  <!-- 原版：白底两栏，左对齐「年度计划 / 已完成」+ 大数字 -->
+  <view class="stat">
+    <view class="stat-item"><view class="stat-t">年度计划</view><view class="stat-n">{{plans.length}}</view></view>
+    <view class="stat-item"><view class="stat-t">已完成</view><view class="stat-n">{{doneCount}}</view></view>
+  </view>
+  <view wx:for="{{plans}}" wx:key="code" class="item" hover-class="hover" data-code="{{item.code}}" bindtap="onTap">
+    <view class="bar"></view>
+    <view class="flex-1 ellipsis">{{item.planTitle || '未命名计划'}}</view>
+    <text wx:if="{{item.isSwitch}}" class="done">已完成</text>
+    <view class="chev"></view>
+  </view>
+  <empty wx:if="{{!plans.length}}" text="暂无招商计划" />
+</block>
+<bottom-bar confirm-text="制定计划" bind:confirm="onAdd" />

@@ -1,0 +1,24 @@
+<!-- 群聊列表 / 选择客户群：复刻原 clientele（筛选类型「群分组」宫格卡 + 搜索卡「现有群聊N个」+ 群卡片） -->
+<view class="page">
+  <filter-grid wx:if="{{!actorId}}" tabs="{{gridTabs}}" items="{{catalogs}}" value="{{catalogId}}" bind:change="onCatalog" />
+  <view class="s-card">
+    <view class="s-bar">
+      <view class="s-box">
+        <view class="s-ic"></view>
+        <input class="s-input" value="{{nameLike}}" placeholder="请输入名称" placeholder-class="s-ph" confirm-type="search" bindinput="onKwInput" bindconfirm="onKwConfirm" />
+        <view wx:if="{{nameLike}}" class="s-clear" hover-class="op-hover" catchtap="onKwClear">×</view>
+      </view>
+      <image class="s-sort" src="{{SORT_ICON}}" hover-class="op-hover" bindtap="onSort" />
+    </view>
+    <view class="s-count">现有群聊{{total}}个<text wx:if="{{pick}}" class="s-picked">已选 {{checkedCount}}</text></view>
+  </view>
+
+  <view wx:if="{{loading && !list.length}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"><view class="sk-l w60"></view><view class="sk-l"></view><view class="sk-l w40"></view></view></view>
+  <group-card wx:for="{{list}}" wx:key="id" item="{{item}}" seller-id="{{sellerId}}"
+    action="{{actorId || pick ? '' : '关联门店'}}" checkable="{{pick}}" checked="{{!!checked[item.id]}}"
+    bind:open="onOpen" bind:action="onLinkShop" bind:check="onCheck" />
+  <empty wx:if="{{empty}}" text="{{nameLike ? '没有找到相关客户群' : '暂无客户群'}}" />
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+  <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
+</view>
+<bottom-bar wx:if="{{pick}}" confirm-text="确认{{checkedCount ? '(' + checkedCount + ')' : ''}}" cancel-text="取消" bind:confirm="onDone" bind:cancel="onCancel" />

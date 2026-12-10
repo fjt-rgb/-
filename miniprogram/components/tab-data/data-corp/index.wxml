@@ -1,0 +1,11 @@
+<!-- AtTag 行：基础 / 门店 / 排行 / 运营 / 任务（商户详情复用时 only>=0 不显示） -->
+<view wx:if="{{only < 0}}" class="dtags">
+  <view wx:for="{{SUBS}}" wx:key="*this" class="dtag {{sub === index ? 'on' : ''}}" hover-class="dtag-hover" data-i="{{index}}" bindtap="onSub">{{item}}</view>
+</view>
+<view class="pad">
+  <view hidden="{{sub !== 0}}"><corp-base wx:if="{{seen[0]}}" id="base" seller-id="{{sellerId}}" /></view>
+  <view hidden="{{sub !== 1}}"><shop-board wx:if="{{seen[1]}}" id="shop" seller-id="{{sellerId}}" mode="shop" /></view>
+  <view hidden="{{sub !== 2}}"><rank-list wx:if="{{seen[2]}}" id="rank" seller-id="{{sellerId}}" /></view>
+  <view hidden="{{sub !== 3}}"><corp-ops wx:if="{{seen[3]}}" id="ops" seller-id="{{sellerId}}" /></view>
+  <view hidden="{{sub !== 4}}"><shop-board wx:if="{{seen[4]}}" id="task" seller-id="{{sellerId}}" mode="task" /></view>
+</view>

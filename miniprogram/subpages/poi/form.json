@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "tabs": "/components/tabs/index",
+    "image-upload": "/components/image-upload/index",
+    "location-field": "/components/location-field/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

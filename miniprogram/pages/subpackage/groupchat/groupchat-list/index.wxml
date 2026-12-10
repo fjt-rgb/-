@@ -1,0 +1,14 @@
+<view class="cat">门店群配置</view>
+<picker range="{{ways}}" range-key="room_base_name" value="{{wayIndex}}" disabled="{{!ways.length}}" bindchange="onWay">
+  <view class="sel" hover-class="hover">
+    <text class="sel-n">门店裂变群链接</text>
+    <text class="sel-v {{wayIndex >= 0 ? '' : 'ph'}}">{{wayIndex >= 0 ? ways[wayIndex].room_base_name : (state === 'loading' ? '加载中…' : (ways.length ? '请选择' : '暂无可选链接'))}}</text>
+    <view class="chev"></view>
+  </view>
+</picker>
+<view class="cat">门店关联社群</view>
+<view class="card">
+  <view wx:for="{{chats}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onChat"><text class="flex-1 ellipsis">{{item.name || '未命名群聊'}}</text><view class="chev"></view></view>
+  <empty wx:if="{{!chats.length}}" text="还没有关联社群" />
+</view>
+<bottom-bar confirm-text="关联社群" cancel-text="返回" loading="{{saving}}" bind:confirm="onLinkChats" bind:cancel="onBack" />

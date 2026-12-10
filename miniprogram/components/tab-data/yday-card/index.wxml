@@ -1,0 +1,24 @@
+<!-- plain：嵌在白底块里的分节（企业 · 基础）；否则 Card（运营 › 总览） -->
+<view wx:if="{{plain}}" class="dsec">
+  <view class="dsec-name">昨日数据</view>
+  <template is="yd-body" data="{{state, items}}" />
+</view>
+<card wx:else title="昨日数据">
+  <view class="gap"></view>
+  <template is="yd-body" data="{{state, items}}" />
+</card>
+
+<template name="yd-body">
+  <view wx:if="{{state === 'loading'}}" class="dph small">加载中…</view>
+  <view wx:elif="{{state === 'error'}}" class="dph small" hover-class="dph-hover" bindtap="refresh">加载失败，点击重试</view>
+  <view wx:else class="dratio">
+    <view wx:for="{{items}}" wx:key="name" class="dratio-c">
+      <view class="dratio-k">{{item.name}}</view>
+      <view class="dratio-v">{{item.value}}</view>
+      <view wx:for="{{item.r}}" wx:for-item="r" wx:for-index="ri" wx:key="ri" class="dratio-r">
+        <text>{{ri === 0 ? '日' : (ri === 1 ? '周' : '月')}}</text>
+        <text class="{{r.none ? '' : (r.up ? 'up' : 'down')}}">{{r.text}}</text>
+      </view>
+    </view>
+  </view>
+</template>

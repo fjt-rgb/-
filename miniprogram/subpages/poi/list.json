@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "点位列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index",
+    "chart-options": "/components/chart-options/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "poi-card": "./components/poi-card/index"
+  }
+}

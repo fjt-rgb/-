@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "所有动态",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "empty": "/components/empty/index" }
+}

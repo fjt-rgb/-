@@ -1,0 +1,125 @@
+<!-- 任务首页（原 src/subpages/task/index）：InfoPage 三页签 任务 / 计划 / 管理 -->
+<block wx:if="{{checking}}">
+  <nav-header back theme="sub" title="任务" />
+  <view class="loading">加载中…</view>
+</block>
+<block wx:elif="{{!allowed}}">
+  <nav-header back theme="sub" title="任务" />
+  <empty text="仅对企业管理员开放" />
+</block>
+<info-shell wx:else title="{{head.title}}" tabs="{{tabs}}" current="{{current}}" hero="{{current < 2}}"
+  hero-icon="{{head.icon}}" hero-title="{{head.title}}" hero-desc="{{head.desc}}"
+  create-text="{{head.create}}" create-icon="{{head.createIcon}}"
+  bind:tab="onTab" bind:create="onCreate">
+
+  <!-- 任务 -->
+  <block wx:if="{{current === 0}}">
+    <view class="ocard" hover-class="hover" bindtap="goTaskList">
+      <view class="ocard-title">企业全部任务数<view class="chev"></view></view>
+      <view class="count">
+        <view class="statis-lg-num">{{statsLoading ? '—' : stats.total}}<text class="statis-lg-unit">个</text></view>
+        <!-- B1：未完成数接口口径待确认，原写死 22，显示「—」 -->
+        <view class="count-sub">目前暂未完成任务数<text class="count-sub-num">—</text>个</view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">任务数据</view>
+      <view class="ocard-body">
+        <view class="statis">
+          <view class="statis-item"><view class="statis-num">{{statsLoading ? '—' : stats.today}}</view><view class="statis-name">今日新增</view></view>
+          <view class="statis-item"><view class="statis-num">{{statsLoading ? '—' : stats.month}}</view><view class="statis-name">本月新增</view></view>
+          <view class="statis-item"><view class="statis-num">{{statsLoading ? '—' : stats.total}}</view><view class="statis-name">任务总数</view></view>
+        </view>
+        <task-chart id="taskChart" />
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">任务类型</view>
+      <view class="seg">
+        <view hover-class="hover" wx:for="{{taskGroups}}" wx:key="name" class="seg-it {{index === taskTypeIdx ? 'on' : ''}}" data-i="{{index}}" bindtap="onTaskTypeTab">{{item.name}}</view>
+      </view>
+      <block wx:for="{{taskGroups[taskTypeIdx].items}}" wx:key="type">
+        <view wx:if="{{taskExpand || index < 5}}" class="type-row" hover-class="hover" data-type="{{item.type}}" data-name="{{item.name}}" bindtap="onTaskType">
+          <image class="type-icon" src="{{item.icon}}" mode="aspectFit" /><text class="type-name ellipsis">{{item.name}}</text><view class="chev"></view>
+        </view>
+      </block>
+      <view wx:if="{{taskGroups[taskTypeIdx].items.length > 5}}" class="fold" hover-class="hover" bindtap="toggleTaskExpand">{{taskExpand ? '收起' : '展开更多'}}</view>
+      <view class="pad"></view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">任务类型</view>
+      <view wx:if="{{customLoading}}" class="skeleton"></view>
+      <block wx:elif="{{custom.length}}">
+        <view wx:for="{{custom}}" wx:key="type" class="type-row" hover-class="hover" data-type="{{item.type}}" data-name="{{item.name}}" bindtap="onTaskType">
+          <image class="type-icon" src="{{item.icon}}" mode="aspectFit" /><text class="type-name ellipsis">{{item.name}}</text><view class="chev"></view>
+        </view>
+        <view class="look" hover-class="look-hover" bindtap="goTaskList">查看全部<view class="chev chev-p"></view></view>
+      </block>
+      <empty wx:else text="暂无数据" />
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">任务工具</view>
+      <view class="ops">
+        <view wx:for="{{taskTools}}" wx:key="name" class="op" hover-class="hover" data-url="{{item.url}}" bindtap="onUrl">
+          <image class="op-icon" src="{{item.icon}}" mode="aspectFit" /><text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view wx:if="{{taskTrends.length}}" class="extra" hover-class="hover" bindtap="goTaskTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed auto-link list="{{taskTrends}}" target-type="task_v2" loading="{{taskTrendsState === 'loading'}}" error="{{taskTrendsState === 'error'}}" bind:retry="loadTaskTrends" /></view>
+    </view>
+  </block>
+
+  <!-- 计划 -->
+  <block wx:elif="{{current === 1}}">
+    <view class="ocard" hover-class="hover" bindtap="goPlanList">
+      <view class="ocard-title">企业全部计划数<view class="chev"></view></view>
+      <view class="count">
+        <view class="statis-lg-num">{{planLoaded ? planTotal : '—'}}<text class="statis-lg-unit">个</text></view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">计划类型</view>
+      <view class="seg">
+        <view hover-class="hover" wx:for="{{planGroups}}" wx:key="name" class="seg-it {{index === planTypeIdx ? 'on' : ''}}" data-i="{{index}}" bindtap="onPlanTypeTab">{{item.name}}</view>
+      </view>
+      <block wx:for="{{planGroups[planTypeIdx].items}}" wx:key="type">
+        <view wx:if="{{planExpand || index < 5}}" class="type-row" hover-class="hover" data-type="{{item.type}}" bindtap="onPlanType">
+          <image class="type-icon" src="{{item.icon}}" mode="aspectFit" /><text class="type-name ellipsis">{{item.name}}</text><view class="chev"></view>
+        </view>
+      </block>
+      <view wx:if="{{planGroups[planTypeIdx].items.length > 5}}" class="fold" hover-class="hover" bindtap="togglePlanExpand">{{planExpand ? '收起' : '展开更多'}}</view>
+      <view class="pad"></view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">计划工具</view>
+      <view class="ops">
+        <view wx:for="{{planTools}}" wx:key="name" class="op" hover-class="hover" data-url="{{item.url}}" bindtap="onUrl">
+          <image class="op-icon" src="{{item.icon}}" mode="aspectFit" /><text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title">最新动态<view wx:if="{{planTrends.length}}" class="extra" hover-class="hover" bindtap="goPlanTrends">查看全部<view class="chev"></view></view></view>
+      <view class="ocard-body"><trends-feed auto-link list="{{planTrends}}" target-type="plan" loading="{{!planLoaded}}" /></view>
+    </view>
+  </block>
+
+  <!-- 管理 -->
+  <view wx:else class="manage">
+    <view wx:for="{{manage}}" wx:key="name" class="m-item" hover-class="hover" data-i="{{index}}" bindtap="onManage">
+      <image class="m-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="m-main"><view class="m-name">{{item.name}}</view><view class="m-desc">{{item.desc}}</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

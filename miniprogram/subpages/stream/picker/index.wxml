@@ -1,0 +1,25 @@
+<block wx:if="{{kind === 'streamGroup'}}">
+  <view wx:if="{{groupState === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{groupState === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="loadGroups" />
+  <view wx:else class="groups">
+    <view wx:for="{{groups}}" wx:key="id" class="g-row" hover-class="hover" data-i="{{index}}" bindtap="onGroupTap">
+      <text class="flex-1">{{item.name}}</text><text wx:if="{{checked[item.id]}}" class="tick">✓</text>
+    </view>
+    <view class="g-row muted" hover-class="hover" bindtap="onNoGroup">不选择分组</view>
+    <empty wx:if="{{!groups.length}}" text="还没有分组" />
+  </view>
+</block>
+<block wx:else>
+  <search-bar placeholder="请输入名称" sticky bind:search="onSearch" />
+  <view class="list">
+    <block wx:for="{{list}}" wx:key="id">
+      <stream-card wx:if="{{kind === 'stream'}}" item="{{item}}" checkable checked="{{checked[item.id]}}" bind:check="onCheck" />
+      <seller-card wx:else item="{{item}}" checkable checked="{{checked[item.id]}}" bind:check="onCheck" />
+    </block>
+  </view>
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="暂无数据" />
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+</block>
+<bottom-bar confirm-text="确定{{mode === 'multi' ? '（' + count + '）' : ''}}" bind:confirm="onConfirm" />

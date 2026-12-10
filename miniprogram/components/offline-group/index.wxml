@@ -1,0 +1,44 @@
+<import src="./card.wxml" />
+<!-- 一级：分组列表 -->
+<view wx:if="{{!pid}}" class="wrap">
+  <view wx:if="{{gState === 'loading'}}" class="skeleton"><view wx:for="{{4}}" wx:key="*this" class="sk-row"></view></view>
+  <empty wx:elif="{{gState === 'error'}}" type="error" text="加载失败" action="重新加载" bind:action="loadGroups" />
+  <view wx:else class="groups">
+    <view wx:for="{{groups}}" wx:key="id" class="g-row" hover-class="hover" data-i="{{index}}" bindtap="onGroup">
+      <image class="g-icon" src="{{icon}}" mode="aspectFit" />
+      <text class="g-name ellipsis">{{item.name}}</text>
+      <view class="chev"></view>
+    </view>
+    <empty wx:if="{{gState === 'empty'}}" text="暂无分组" />
+  </view>
+  <bottom-bar confirm-text="添加分组" bind:confirm="onAddGroup" />
+</view>
+
+<!-- 二级：组内成员 -->
+<view wx:else class="wrap">
+  <view class="card">
+    <view class="card-head">关联内容</view>
+    <view wx:for="{{cards}}" wx:key="id" class="m-row" hover-class="hover" data-i="{{index}}" bindtap="onMember">
+      <view wx:if="{{removing}}" class="ck {{checked[item.id] ? 'on' : ''}}"></view>
+      <view class="flex-1"><template is="member-card" data="{{c: item, qy, corpid}}" /></view>
+    </view>
+    <view wx:if="{{loading && !cards.length}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{error && !cards.length}}" type="error" text="{{error}}" action="重新加载" bind:action="reload" />
+    <empty wx:elif="{{empty}}" text="暂无{{label}}" />
+    <view wx:elif="{{finished && cards.length}}" class="load-more">没有更多了</view>
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  </view>
+  <bottom-bar wx:if="{{removing}}" confirm-text="移除{{checkedN ? '（' + checkedN + '）' : ''}}" cancel-text="取消" bind:confirm="onConfirmRemove" bind:cancel="onCancelRemove" />
+  <bottom-bar wx:else confirm-text="添加{{label}}" cancel-text="更多管理" bind:confirm="onAdd" bind:cancel="onMore" />
+</view>
+
+<view wx:if="{{modal}}" class="mask" catchtouchmove="noop">
+  <view class="modal">
+    <view class="m-title">{{modalTitle}}</view>
+    <input class="m-input" value="{{input}}" placeholder="请输入分组名称" maxlength="20" focus bindinput="onInput" />
+    <view class="m-btns">
+      <view class="m-btn" bindtap="onModalCancel">取消</view>
+      <view class="m-btn ok" bindtap="onModalOk">{{saving ? '提交中…' : '确定'}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "企业管理",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "menu-group": "/components/menu-group/index", "empty": "/components/empty/index" }
+}

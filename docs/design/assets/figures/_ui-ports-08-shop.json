@@ -1,0 +1,112 @@
+[
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-01",
+  "hash": "#s=home",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店首页 · 门店 / 门店网格 / 管理",
+  "sub": "InfoPage：橙色 10vh 自定义头 + 橙色头卡 + 底部图片 Tab",
+  "caption": "左：门店 Tab，企业全部门店（个数 + 店员数）、门店数据（「活跃门店数」实际显示在职员工数，只有「数据指标」一行标签）、最新动态创建；中：门店网格 Tab，网格总数取 GROUP_TAG 标签数、本月新增写死 0，日期范围 + 数据指标两行标签；右：管理 Tab 六项入口。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-02",
+  "hash": "#s=list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店列表 · 下钻、批量与卡片菜单",
+  "sub": "筛选类型宫格下钻；Table 卡片；批量编辑标签 / 回收",
+  "caption": "左：第 1 级，筛选类型（城市 / 战区 / 自定义）+ 3 列宫格、搜索、类型与标签下拉、卡片；中左：第 3 级胶囊点选高亮；中右：批量态回收确认（showModal）；右：卡片「...」动作单（一店一群 / 下架 / 删除）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-03",
+  "hash": "#s=list-states",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店列表 · 加载、空结果与城市架构",
+  "sub": "showLoading「加载中」；Empty「暂无数据」；AtIndexes 城市索引",
+  "caption": "左：首屏加载，宫格未返回时只剩搜索卡与「现有门店0家」；中：搜索无结果显示「暂无数据」；右：城市架构 shop-city-list，按拼音分组「城市（门店数）」，右侧字母条。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-04",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店详情 · 门店 / 经营 / 数据 / 设置",
+  "sub": "InfoPage 青色头；四个底部 Tab",
+  "caption": "左：门店 Tab，门店数据（员工数 / 客户数 / 群人数）、门店标签、最新动态、多渠道门店；中左：经营 Tab 三组入口；中右：数据 Tab · 基础（corp-tab 数字块 + 实时访问数据）；右：设置 Tab，成员头像与五项设置。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-05",
+  "hash": "#s=detail-more",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店详情 · 渠道、群数据、门店码与菜单",
+  "sub": "数据子页签与头卡操作",
+  "caption": "左：数据 · 渠道，门店号扫码 / 新增；中左：数据 · 群数据，每群 9 个数；中右：头卡二维码打开的「门店码」全屏浮层；右：右上「...」动作单（下架 / 编辑 / 删除）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-06",
+  "hash": "#s=edit",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "创建 / 编辑门店",
+  "sub": "选择类型 → 门店 / 设置两页签 → 保存校验",
+  "caption": "左：公共选择类型页（零售 / 电商）；中左：门店页签长表单（基本信息、地址信息、门店图片、营业信息、门店运营信息）；中右：设置页签（成员店长 / 店员、标签、分组、管理架构、第三方平台）；右：保存时缺项 toast。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-07",
+  "hash": "#s=staff",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店成员与第三方平台绑定",
+  "sub": "设为管理开关、删除态；三方平台绑定弹窗",
+  "caption": "左：门店成员列表，@管理员 / @店员 与「设为管理」开关；中左：删除成员勾选态；中右：第三方平台绑定，「你还可以绑定」列出全部 7 个平台（含已绑）；右：「添加三方门店」输入弹窗。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-08",
+  "hash": "#s=classify",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店架构管理（defined-tag-list）",
+  "sub": "一级架构 → 节点内（绑定成员 / 子架构 / 关联门店）→ 更多管理；选择模式",
+  "caption": "左：第 1 级，底部只有「添加架构」；中左：节点内三段 + 底部添加门店 / 添加子架构 / 更多管理；中右：更多管理动作单；右：从门店详情进入的选择模式（单选 + 取消 / 确认）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-09",
+  "hash": "#s=grid",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店网格、分组与标签详情",
+  "sub": "shop-grid-list · defined-tag-list?type=CUSTOM_TAG · shop-tag-info",
+  "caption": "左：门店网格列表 + 「添加网格」弹窗；中左：网格内关联门店，底部添加门店 / 更多管理；中右：门店分组管理一级列表；右：门店标签详情（标题为标签名），底部添加门店 / 移除门店 / 修改标签。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-10",
+  "hash": "#s=picker",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店相关选择页",
+  "sub": "shop-select-list · group-select-list · shop-checked · shop-select-configuration",
+  "caption": "左：选择门店，加门店 / 已添加；中左：分组列表，当前分组打勾；中右：门店组（门店号筛选门店用），已选胶囊 + 勾选列表 + 取消 / 确定；右：选择裂变群链接，底部返回 / 新建裂变群。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/08-shop/index.html",
+  "slug": "ui-shop-11",
+  "hash": "#s=fission",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店裂变群",
+  "sub": "裂变群链接列表 · 创建表单 · 校验",
+  "caption": "左：裂变群链接列表，卡片二维码、复制、状态、群链接、种子群、关联门店，「...」与编辑；中：创建门店裂变群链接，选已有群后带出关联门店；右：所选群未关联门店时 toast「群聊未关联门店」。示意数据，不是运行截图。"
+ }
+]

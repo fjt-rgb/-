@@ -1,0 +1,3 @@
+@import "../common.wxss";
+/* 接龙详情（原 activitys-detail/index.module.scss；数据卡用全局 .ocard / .statis-lg） */
+.more-hover { opacity: .7; }

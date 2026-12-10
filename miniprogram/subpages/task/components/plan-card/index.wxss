@@ -1,0 +1,40 @@
+.card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: var(--radius); }
+.lg-wrap { position: relative; }
+.lg-cover { display: block; width: 100%; height: 300rpx; border-radius: 10rpx; background: #f2f2f2; }
+.lg-wrap .ck { position: absolute; left: 16rpx; top: 16rpx; margin: 0; z-index: 1; }
+.top { display: flex; align-items: flex-start; }
+.ck { width: 36rpx; height: 36rpx; margin: 50rpx 16rpx 0 0; border-radius: 50%; border: 2rpx solid #ccc; flex-shrink: 0; background: #fff; }
+.ck.on { background: var(--color-primary); border-color: var(--color-primary); box-shadow: inset 0 0 0 6rpx #fff; }
+.cover { width: 150rpx; height: 150rpx; border-radius: 10rpx; flex-shrink: 0; background: #f2f2f2; }
+.main { flex: 1; min-width: 0; margin-left: 20rpx; }
+.title { display: flex; align-items: center; margin-top: 12rpx; }
+.top .title { margin-top: 0; }
+.name { flex: 0 1 auto; font-size: 30rpx; font-weight: 600; }
+.badge { flex-shrink: 0; margin-left: 10rpx; padding: 0 10rpx; border-radius: 6rpx; font-size: 22rpx; line-height: 36rpx; color: #fff; background: var(--color-warn); }
+.desc { display: block; margin-top: 8rpx; font-size: 24rpx; color: var(--color-text-2); max-height: 108rpx; overflow: hidden; }
+.desc3 { margin-top: 12rpx; font-size: 24rpx; color: var(--color-text-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 16rpx; }
+.tag { margin: 0 12rpx 8rpx 0; padding: 0 14rpx; border-radius: 6rpx; font-size: 22rpx; line-height: 40rpx; color: var(--color-text-2); background: var(--color-bg-block); }
+.foot { display: flex; align-items: center; margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid var(--color-border-light); font-size: 24rpx; color: var(--color-text-3); }
+.who { display: flex; align-items: center; flex: 1; min-width: 0; overflow: hidden; }
+.time { flex-shrink: 0; margin-left: 12rpx; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.card-hover { background: #fafafa; }
+/* large：复刻原 plan-list detail 卡（大图 350rpx、标题 28 粗 + 黄色类型角标、描述 #999、底部时间创建人 / 任务数环） */
+.large .lg-cover { height: 350rpx; border-radius: 8rpx; }
+.large .title { margin-top: 20rpx; }
+.large .name { font-size: 30rpx; font-weight: bold; color: #333; }
+.large .badge, .brief .badge { margin-left: 12rpx; padding: 0 12rpx; border-radius: 0 12rpx 0 12rpx; font-size: 20rpx; font-weight: 500; line-height: 34rpx; background: #eda150; }
+.large .desc { margin-top: 16rpx; font-size: 26rpx; color: #999; max-height: 80rpx; }
+.lg-bottom { display: flex; align-items: center; margin-top: 20rpx; }
+.lg-left { flex: 1; min-width: 0; padding-right: 24rpx; border-right: 1rpx solid #ccc; }
+.lg-meta { display: flex; align-items: center; font-size: 22rpx; color: #999; white-space: nowrap; overflow: hidden; }
+.lg-time { margin-right: 48rpx; }
+.lg-tags { display: flex; flex-wrap: wrap; margin-top: 16rpx; }
+.lg-tag { max-width: 180rpx; margin: 0 12rpx 8rpx 0; padding: 2rpx 12rpx; font-size: 22rpx; color: #6e6b6b; background: #f1f1f1; border-radius: 6rpx; }
+.lg-right { flex: none; display: flex; align-items: center; padding-left: 20rpx; }
+.lg-num-box { display: flex; flex-direction: column; justify-content: space-between; height: 70rpx; margin-right: 20rpx; font-size: 22rpx; font-weight: 600; }
+.lg-num-title { font-weight: normal; color: #999; }
+.lg-num { font-size: 28rpx; color: #ff3c32; }
+.lg-all { font-size: 22rpx; }
+.lg-ring { width: 70rpx; height: 70rpx; }

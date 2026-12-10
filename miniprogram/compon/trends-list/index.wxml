@@ -1,0 +1,35 @@
+<!-- 所有动态：年 → 月 → 日时间线 -->
+<view class="trends">
+  <view wx:for="{{years}}" wx:key="y" wx:for-item="Y">
+    <view class="year">{{Y.y}}年</view>
+    <view wx:for="{{Y.months}}" wx:key="m" wx:for-item="M">
+      <view class="month">{{M.m}}月</view>
+      <view wx:for="{{M.days}}" wx:key="d" wx:for-item="D" class="day">
+        <view class="dt"><view class="dn">{{D.d}}</view><view class="dw">{{D.week}}</view></view>
+        <view class="items">
+          <view wx:for="{{D.items}}" wx:key="key" class="it" hover-class="{{item.link ? 'hover' : 'none'}}" data-link="{{item.link}}" bindtap="onItem">
+            <view class="flex-1">
+              <view class="tt">
+                <image class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg" />
+                <text class="ellipsis">{{item.title}}</text>
+              </view>
+              <view class="op">
+                <ww-open-data wx:if="{{qy && item.operator}}" type="userName" openid="{{item.operator}}" corpid="{{item.sellerId}}" />
+                <text wx:elif="{{item.operator}}">{{item.operator}}</text>
+                <text class="act {{item.operator ? '' : 'first'}}">{{item.action}}</text>
+                <text wx:if="{{item.sub}}" class="sub">{{item.sub}}</text>
+              </view>
+              <view class="tm">{{item.time}}</view>
+            </view>
+            <view wx:if="{{item.link}}" class="chev"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="onPullDownRefresh" />
+  <empty wx:elif="{{empty}}" text="暂无相关动态信息" />
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  <view wx:elif="{{error}}" class="load-more" hover-class="retry-hover" bindtap="onReachBottom">加载失败，点击重试</view>
+  <view wx:elif="{{finished && list.length > 10}}" class="load-more">没有更多了</view>
+</view>

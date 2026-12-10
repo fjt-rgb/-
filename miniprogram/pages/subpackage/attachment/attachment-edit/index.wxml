@@ -1,0 +1,75 @@
+<!-- 添加附件：图片 / 链接 / 小程序（复刻原版：Card 内「附件类型」三个小按钮 + 整宽封面上传 + 输入行 + 发送欢迎语开关） -->
+<view class="page">
+  <view class="card">
+    <view class="row">
+      <view class="lb flex-1">附件类型</view>
+      <view class="types">
+        <view wx:for="{{types}}" wx:key="value" class="type {{form.type === item.value ? 'on' : ''}}" hover-class="type-hover" data-v="{{item.value}}" bindtap="onType">{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="row col">
+      <view class="lb">封面<text wx:if="{{form.type !== 'link'}}" class="req">*</text><text wx:if="{{form.type === 'link'}}" class="opt">（选填）</text></view>
+      <view wx:if="{{form.imageUrl}}" class="cover">
+        <image class="img" src="{{form.imageUrl}}" mode="aspectFill" bindtap="onPreview" />
+        <view class="x" hover-class="x-hover" catchtap="onDelImage">×</view>
+      </view>
+      <view wx:else class="cover add {{errors.imageUrl ? 'err' : ''}}" hover-class="add-hover" bindtap="onUpload">
+        <text wx:if="{{uploading}}" class="loading">上传中…</text>
+        <view wx:else class="plus"></view>
+      </view>
+      <view wx:if="{{errors.imageUrl}}" class="msg">{{errors.imageUrl}}</view>
+    </view>
+
+    <block wx:if="{{form.type === 'link'}}">
+      <view class="row {{errors.link ? 'bad' : ''}}">
+        <view class="lb">链接<text class="req">*</text></view>
+        <input class="ipt" maxlength="-1" placeholder="请输入链接" placeholder-class="ph" value="{{form.link}}" data-key="link" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.link}}" class="msg">{{errors.link}}</view>
+      <view class="row {{errors.urlTitle ? 'bad' : ''}}">
+        <view class="lb">链接标题<text class="req">*</text></view>
+        <input class="ipt" placeholder="请输入链接标题" placeholder-class="ph" value="{{form.urlTitle}}" data-key="urlTitle" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.urlTitle}}" class="msg">{{errors.urlTitle}}</view>
+      <view class="row {{errors.urlDesc ? 'bad' : ''}}">
+        <view class="lb">链接摘要<text class="req">*</text></view>
+        <input class="ipt" placeholder="请输入链接摘要" placeholder-class="ph" value="{{form.urlDesc}}" data-key="urlDesc" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.urlDesc}}" class="msg">{{errors.urlDesc}}</view>
+      <view class="row {{errors.linkExpire ? 'bad' : ''}}">
+        <view class="lb">有效期(分)<text class="req">*</text></view>
+        <input class="ipt" type="number" placeholder="请输入有效期" placeholder-class="ph" value="{{form.linkExpire}}" data-key="linkExpire" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.linkExpire}}" class="msg">{{errors.linkExpire}}</view>
+    </block>
+
+    <block wx:if="{{form.type === 'miniprogram'}}">
+      <view class="row {{errors.title ? 'bad' : ''}}">
+        <view class="lb">标题<text class="req">*</text></view>
+        <input class="ipt" maxlength="64" placeholder="请输入标题" placeholder-class="ph" value="{{form.title}}" data-key="title" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.title}}" class="msg">{{errors.title}}</view>
+      <view class="row {{errors.appId ? 'bad' : ''}}">
+        <view class="lb">appId<text class="req">*</text></view>
+        <input class="ipt" placeholder="请输入小程序 appId" placeholder-class="ph" value="{{form.appId}}" data-key="appId" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.appId}}" class="msg">{{errors.appId}}</view>
+      <view class="row {{errors.page ? 'bad' : ''}}">
+        <view class="lb">路径<text class="req">*</text></view>
+        <input class="ipt" placeholder="请输入页面路径" placeholder-class="ph" value="{{form.page}}" data-key="page" bindinput="onInput" />
+      </view>
+      <view wx:if="{{errors.page}}" class="msg">{{errors.page}}</view>
+      <view class="row">
+        <view class="lb">原始ID</view>
+        <input class="ipt" placeholder="选填" placeholder-class="ph" value="{{form.originalId}}" data-key="originalId" bindinput="onInput" />
+      </view>
+    </block>
+
+    <view class="row last">
+      <view class="lb flex-1">发送欢迎语</view>
+      <switch color="#13c2c2" checked="{{form.noticeType === 0}}" bindchange="onNotice" />
+    </view>
+  </view>
+</view>
+<bottom-bar confirm-text="确认" disabled="{{uploading}}" bind:confirm="onSubmit" />

@@ -1,0 +1,25 @@
+page { background: #f5f6f7; }
+.head { display: flex; align-items: center; padding: 30rpx 24rpx; background: #fff; }
+.hi { width: 100rpx; height: 100rpx; border-radius: 12rpx; flex: none; background: #f2f2f2; }
+.hb { flex: 1; min-width: 0; margin-left: 20rpx; }
+.hn { display: flex; align-items: center; font-size: 32rpx; font-weight: 600; }
+.hd { margin-top: 6rpx; font-size: 24rpx; color: #999; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sys { margin-left: 10rpx; padding: 0 8rpx; font-size: 20rpx; line-height: 30rpx; font-weight: normal; color: #ff7007; border: 1rpx solid #ff7007; border-radius: 4rpx; }
+.sys.pd { color: #13c2c2; border-color: #13c2c2; }
+.more { padding: 0 12rpx; font-size: 40rpx; font-weight: 700; color: #666; }
+.crumbs { white-space: nowrap; background: #fff; border-top: 1rpx solid #f2f2f2; }
+.cr { display: inline-flex; align-items: center; padding: 20rpx 24rpx; font-size: 26rpx; }
+.sep { margin: 0 12rpx; color: #ccc; }
+.crumb { color: #13c2c2; }
+.crumb.on { color: #333; font-weight: 600; }
+.card { margin: 20rpx 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.ct { display: flex; align-items: center; padding: 24rpx; font-size: 30rpx; font-weight: 600; }
+.cnt { margin-left: 10rpx; font-size: 24rpx; color: #999; font-weight: normal; }
+.add { margin-left: auto; font-size: 26rpx; color: #13c2c2; font-weight: normal; }
+.child { display: flex; align-items: center; padding: 20rpx 24rpx; border-top: 1rpx solid #f5f6f7; }
+.child.hover { background: #fafafa; }
+.ci { width: 60rpx; height: 60rpx; border-radius: 8rpx; flex: none; background: #f2f2f2; }
+.cn { flex: 1; margin-left: 16rpx; font-size: 28rpx; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #999; border-right: 3rpx solid #999; transform: rotate(45deg); flex: none; }
+.none { padding: 20rpx 24rpx 28rpx; font-size: 24rpx; color: #999; }
+.more-btn { flex: 1; height: 84rpx; line-height: 84rpx; text-align: center; border-radius: 12rpx; font-size: 30rpx; background: #fafafa; color: #666; }

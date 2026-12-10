@@ -1,0 +1,37 @@
+<!-- 门店成员 -->
+<nav-header title="门店成员" theme="brand" back />
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:else class="page">
+  <view class="toolbar">
+    <text class="t-3 fs-26">共{{members.length}}人</text>
+    <view wx:if="{{!removing}}" class="more" hover-class="b-hover" bindtap="onMore">···</view>
+  </view>
+  <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+  <empty wx:elif="{{state === 'empty'}}" text="暂无门店成员" action="新增成员" bind:action="onAdd" />
+  <view wx:else class="list">
+    <view wx:for="{{members}}" wx:key="id" class="item" data-i="{{index}}" hover-class="b-hover" bindtap="onCheck">
+      <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+      <image class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill" />
+      <view class="flex-1">
+        <view class="name ellipsis">
+          <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.name || item.id}}" corpid="{{corp}}" />
+          <text wx:else>{{item.name || item.id}}</text>
+        </view>
+        <text class="role" style="color: {{adminMap[item.id] ? '#67C23A' : '#E6A23C'}}">@{{adminMap[item.id] ? '管理员' : '店员'}}</text>
+      </view>
+      <view wx:if="{{!removing}}" class="switch-box" catchtap="noop">
+        <text class="fs-24 t-3">设为管理</text>
+        <switch checked="{{adminMap[item.id]}}" color="#13c2c2" disabled="{{saving}}" data-i="{{index}}" bindchange="onSwitch" />
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{removing}}">
+    <view class="bar-ph"></view>
+    <view class="bar">
+      <view class="b ghost" hover-class="b-hover" bindtap="onCancelRemove">取消</view>
+      <view class="b danger {{saving ? 'dis' : ''}}" hover-class="b-hover" bindtap="onConfirmRemove">确认移除{{checkedCount ? '(' + checkedCount + ')' : ''}}</view>
+    </view>
+  </block>
+</view>

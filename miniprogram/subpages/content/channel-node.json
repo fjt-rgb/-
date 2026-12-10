@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "频道",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "material-card": "./components/material-card/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

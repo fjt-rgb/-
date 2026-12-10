@@ -1,0 +1,6 @@
+{
+  "subpackages": [
+    { "root": "pages/subpackage/coupons", "name": "pkg-com-coupons", "pages": ["index", "coupon-list/index", "coupon-edit/index", "coupons-detail/index"] },
+    { "root": "pages/subpackage/coupon", "name": "pkg-cus-coupon", "pages": ["coupon-list/index"] }
+  ]
+}

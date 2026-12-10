@@ -1,0 +1,29 @@
+<!-- 计划列表（原 plan-list）：筛选类型（分组 / 状态）格子 → 列表卡（搜索 / 类型 / 标签 / 现有计划数）→ 计划卡 → 底栏「⊕ 新增计划 / 批量操作」 -->
+<view class="page">
+  <filter-grid tabs="{{filterTabs}}" current="{{filterTab}}" items="{{filterTab === 0 ? catalogs : statuses}}" value="{{filterTab === 0 ? catalogId : status}}" bind:tab="onFilterTab" bind:change="onFilter" />
+  <view class="head-card">
+    <view class="search"><search-bar variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" /></view>
+    <view class="pickers">
+      <picker class="pk" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
+        <view class="pk-in" hover-class="hover"><text class="ellipsis">{{typeNames[typeIdx]}}</text><view class="down"></view></view>
+      </picker>
+      <view class="pk" hover-class="hover" bindtap="onTags"><view class="pk-in"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
+    </view>
+    <view class="count">现有计划{{total}}个</view>
+  </view>
+</view>
+<view wx:if="{{batch}}" class="batch-head">
+  <view class="b-link" hover-class="hover" bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</view>
+  <text>已选择{{checkedCount}}条</text>
+  <view class="b-link" hover-class="hover" bindtap="onClearCheck">取消选择</view>
+</view>
+<plan-card wx:for="{{list}}" wx:key="id" item="{{item}}" checkable="{{batch}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="暂无计划" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+
+<bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增计划" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
+<bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="{{icons.tag}}" cancel-text="回收" cancel-icon="{{icons.trash}}" bind:confirm="onBatchTags" bind:cancel="onRecycle">
+  <view class="t" hover-class="t-hover" bindtap="onCancelBatch"><image class="t-icon" src="{{icons.exit}}" mode="aspectFit" /><text>取消编辑</text></view>
+</bottom-bar>

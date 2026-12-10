@@ -1,0 +1,16 @@
+<!-- 原版：Card 包 AtListItem（logo、标题、备注 + 角色标签、右箭头） -->
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="item" hover-class="hover" data-id="{{item.sellerId}}" bindtap="onTap">
+    <image wx:if="{{item.logo}}" class="logo" src="{{item.logo}}" mode="aspectFill" lazy-load />
+    <view wx:else class="logo ph"></view>
+    <view class="main">
+      <view class="title ellipsis">{{item.title || '未知企业'}}</view>
+      <view class="note"><text class="ellipsis">{{item.note}}</text><text wx:if="{{item.role}}" class="role">{{item.role}}</text></view>
+    </view>
+    <view class="chev"></view>
+  </view>
+</view>
+<view wx:if="{{loading && !list.length}}"><view class="sk"></view><view class="sk"></view><view class="sk"></view></view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="{{kind === 'partner' ? '暂无伙伴' : '暂无客户'}}" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

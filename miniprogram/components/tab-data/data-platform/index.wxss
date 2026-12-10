@@ -1,0 +1,4 @@
+@import "../common.wxss";
+.pad { padding: 0 24rpx 32rpx; }
+.sk { height: 300rpx; margin-top: 20rpx; background: #fff; border-radius: 8rpx; }
+.gap { padding-top: 24rpx; }

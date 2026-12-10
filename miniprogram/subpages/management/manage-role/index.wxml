@@ -1,0 +1,24 @@
+<!-- 原 manage-role：每张卡「成员头像格 + 虚线 ⊕」+「配置X  N人 ›」；末张「更多管理权限设置」 -->
+<view class="page">
+  <view wx:for="{{positions}}" wx:key="type" class="mitem">
+    <view class="staffs">
+      <view wx:for="{{item.staffs}}" wx:for-item="s" wx:key="id" class="st">
+        <view class="st-av"><image src="{{s.avatar || item.icon}}" mode="aspectFill" /></view>
+        <view class="st-nm"><ww-open-data type="userName" openid="{{s.nickName}}" corpid="{{corpid}}" /></view>
+      </view>
+      <view class="add" hover-class="add-hover" data-i="{{index}}" bindtap="onPosition">
+        <view class="plus"></view>
+      </view>
+    </view>
+    <view class="count" hover-class="hover" data-i="{{index}}" bindtap="onPosition">
+      <view class="c-name">配置{{item.title}}</view>
+      <text class="c-num">{{item.count === '' ? '' : item.count + '人'}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+  <view class="mitem link" hover-class="hover" bindtap="toRoles">
+    <view class="c-name">更多管理权限设置</view>
+    <view class="chev dark"></view>
+  </view>
+  <view class="foot-note">未设置职位的员工默认为店员，只看到首页、客户、数据和自己的任务。</view>
+</view>

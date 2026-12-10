@@ -1,0 +1,174 @@
+<!-- 选择员工：exec 版（任务执行方式 / 人员 / 门店）与 dispatch 版（门店派发执行配置） -->
+<view class="page">
+  <!-- ===== exec ===== -->
+  <block wx:if="{{variant === 'exec'}}">
+    <view class="card">
+      <view class="row last" hover-class="hover" bindtap="onMode">
+        <view class="t">任务执行方式<text class="req">*</text></view>
+        <view class="n">{{modes[modeIdx].label}}<view class="chev"></view></view>
+      </view>
+    </view>
+    <block wx:if="{{modeIdx === 0}}">
+      <view class="card">
+        <view class="card-title">人员执行配置</view>
+        <view wx:if="{{has.departments}}" class="row {{qy ? '' : 'dis'}}" hover-class="hover" bindtap="onContact">
+          <view class="t">通讯录</view>
+          <view class="n">
+            <text wx:if="{{!qy}}" class="ph">仅企业微信可用</text>
+            <text wx:elif="{{form.staffList.length && form.execStaffs.length}}">共{{form.staffList.length}}人</text>
+            <text wx:else class="ph">请选择</text>
+            <view class="chev"></view>
+          </view>
+        </view>
+        <view wx:if="{{has.definedTag}}" class="row" hover-class="hover" bindtap="onDefinedTag">
+          <view class="t">战区标签</view>
+          <view class="n"><text wx:if="{{form.sellerDefinedTagList.length}}">共{{form.sellerDefinedTagList.length}}个标签</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+        <view wx:if="{{has.groupTag}}" class="row" hover-class="hover" bindtap="onGroupTag">
+          <view class="t">分组标签</view>
+          <view class="n"><text wx:if="{{form.groupTagList.length}}">共{{form.groupTagList.length}}个标签</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+        <view wx:if="{{has.all}}" class="row last" hover-class="hover" bindtap="onAll">
+          <view class="t">全部人员</view>
+          <view class="n"><text wx:if="{{form.staffList.length}}">共{{form.staffList.length}}人</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+      </view>
+      <view class="card">
+        <view class="card-title flex items-center">
+          <text class="flex-1">最终执行人员</text>
+          <text wx:if="{{counting}}" class="cnt">统计中…</text>
+          <text wx:elif="{{userCount !== null}}" class="cnt">预计 <text class="t-primary">{{userCount}}</text> 人</text>
+        </view>
+        <view wx:if="{{form.staffList.length}}" class="list {{form.staffList.length > 5 ? 'has-more' : ''}}">
+          <view wx:for="{{staffShow}}" wx:key="id" class="person" hover-class="hover" data-id="{{item.id}}" bindtap="onDelStaff">
+            <image class="avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" lazy-load />
+            <view class="name ellipsis">
+              <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
+              <text wx:else>{{item.name || item.nickName}}</text>
+            </view>
+          </view>
+          <view wx:if="{{form.staffList.length > 5}}" class="more" hover-class="op-hover" data-kind="staffs" bindtap="onMore">查看更多<view class="chev pri"></view></view>
+        </view>
+        <empty wx:else text="暂未选择执行人员" />
+      </view>
+    </block>
+    <block wx:else>
+      <view class="card">
+        <view class="card-title">门店执行配置</view>
+        <view class="row last" hover-class="hover" bindtap="onShops">
+          <view class="t">配置的门店列表</view>
+          <view class="n"><text wx:if="{{form.shops.length}}">共{{form.shops.length}}家</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+      </view>
+      <view class="card">
+        <view class="card-title flex items-center">
+          <text class="flex-1">最终执行门店</text>
+          <text wx:if="{{userCount !== null && form.shops.length}}" class="cnt">预计 <text class="t-primary">{{userCount}}</text> 人</text>
+        </view>
+        <view wx:if="{{form.shops.length}}" class="list {{form.shops.length > 5 ? 'has-more' : ''}}">
+          <view wx:for="{{shopShow}}" wx:key="id" class="person" hover-class="hover" data-id="{{item.id}}" bindtap="onDelShop">
+            <image class="avatar" src="{{item.cover || defaultAvatar}}" mode="aspectFill" lazy-load />
+            <view class="name ellipsis">{{item.name}}</view>
+          </view>
+          <view wx:if="{{form.shops.length > 5}}" class="more" hover-class="op-hover" data-kind="shops" bindtap="onMore">查看更多<view class="chev pri"></view></view>
+        </view>
+        <empty wx:else text="暂未选择执行门店" />
+      </view>
+    </block>
+  </block>
+
+  <!-- ===== dispatch ===== -->
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">执行配置</view>
+      <view class="row" hover-class="hover" bindtap="onShop">
+        <view class="t">门店<text class="req">*</text></view>
+        <view class="n wide"><text wx:if="{{shopName}}" class="ellipsis">{{shopName}}</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+      </view>
+      <picker range="{{taskModes}}" range-key="label" value="{{taskModeIdx < 0 ? 0 : taskModeIdx}}" bindchange="onTaskMode">
+        <view class="row last">
+          <view class="t">是否企业内派发<text class="req">*</text></view>
+          <view class="n"><text wx:if="{{taskModeIdx > -1}}">{{taskModes[taskModeIdx].label}}</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+      </picker>
+    </view>
+    <block wx:if="{{form.task_mode === 'DISTRIBUTE'}}">
+      <view class="card">
+        <view class="card-title">人员执行配置</view>
+        <view class="row {{qy ? '' : 'dis'}}" hover-class="hover" bindtap="onContact">
+          <view class="t">通讯录</view>
+          <view class="n">
+            <text wx:if="{{!qy}}" class="ph">仅企业微信可用</text>
+            <text wx:elif="{{form.staffList.length && form.execStaffs.length}}">共{{form.staffList.length}}人</text>
+            <text wx:else class="ph">请选择</text>
+            <view class="chev"></view>
+          </view>
+        </view>
+        <view class="row" hover-class="hover" bindtap="onDefinedTag">
+          <view class="t">战区标签</view>
+          <view class="n"><text wx:if="{{form.sellerDefinedTagList.length}}">共{{form.sellerDefinedTagList.length}}个标签</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+        <view class="row" hover-class="hover" bindtap="onGroupTag">
+          <view class="t">分组标签</view>
+          <view class="n"><text wx:if="{{form.groupTagList.length}}">共{{form.groupTagList.length}}个标签</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+        <view class="row last" hover-class="hover" bindtap="onAll">
+          <view class="t">全部人员</view>
+          <view class="n"><text wx:if="{{form.staffList.length}}">共{{form.staffList.length}}人</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+      </view>
+      <view wx:if="{{form.staffList.length}}" class="card">
+        <view class="card-title flex items-center">
+          <text class="flex-1">最终执行人员</text>
+          <text wx:if="{{counting}}" class="cnt">统计中…</text>
+          <text wx:elif="{{userCount !== null}}" class="cnt">预计 <text class="t-primary">{{userCount}}</text> 人</text>
+        </view>
+        <view class="list {{form.staffList.length > 5 ? 'has-more' : ''}}">
+          <view wx:for="{{staffShow}}" wx:key="id" class="person" hover-class="hover" data-id="{{item.id}}" bindtap="onDelStaff">
+            <image class="avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" lazy-load />
+            <view class="name ellipsis">
+              <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
+              <text wx:else>{{item.name || item.nickName}}</text>
+            </view>
+          </view>
+          <view wx:if="{{form.staffList.length > 5}}" class="more" hover-class="op-hover" data-kind="staffs" bindtap="onMore">查看更多<view class="chev pri"></view></view>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{form.task_mode === 'APPLICATION'}}" class="card">
+      <view class="card-title">报名配置</view>
+      <view class="row">
+        <view class="t">门店大小<text class="req">*</text></view>
+        <input class="ipt" placeholder="例：150平米" placeholder-class="ph" value="{{form.storeSize}}" data-key="storeSize" bindinput="onInput" />
+      </view>
+      <picker range="{{pricings}}" range-key="label" value="{{pricingIdx < 0 ? 0 : pricingIdx}}" bindchange="onPricing">
+        <view class="row">
+          <view class="t">价格方式<text class="req">*</text></view>
+          <view class="n"><text wx:if="{{pricingIdx > -1}}">{{pricings[pricingIdx].label}}</text><text wx:else class="ph">请选择</text><view class="chev"></view></view>
+        </view>
+      </picker>
+      <view class="row last">
+        <view class="t">价格<text class="req">*</text></view>
+        <input class="ipt" type="digit" placeholder="请输入价格" placeholder-class="ph" value="{{form.priceSd}}" data-key="priceSd" bindinput="onInput" />
+        <text class="unit">元</text>
+      </view>
+    </view>
+  </block>
+
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSave" />
+</view>
+
+<!-- 查看更多：整屏抽屉（原 AtDrawer） -->
+<view wx:if="{{drawer}}" class="drawer" catchtouchmove="noop">
+  <scroll-view scroll-y class="drawer-body">
+    <view wx:for="{{drawerList}}" wx:key="id" class="drawer-row">
+      <view class="minus-hit" hover-class="op-hover" data-id="{{item.id}}" bindtap="onDrawerDel"><view class="minus"></view></view>
+      <image class="avatar" src="{{(drawer === 'shops' ? item.cover : item.avatar) || defaultAvatar}}" mode="aspectFill" lazy-load />
+      <view class="name flex-1 ellipsis">
+        <text wx:if="{{drawer === 'shops' || !qy}}">{{item.name || item.nickName}}</text>
+        <ww-open-data wx:else type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
+      </view>
+    </view>
+  </scroll-view>
+  <view class="drawer-foot"><view class="btn block" hover-class="op-hover" bindtap="onCloseDrawer">关闭</view></view>
+</view>

@@ -1,0 +1,33 @@
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<block wx:else>
+  <tabs items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+  <view hidden="{{tab !== 0}}" class="content">
+    <view class="card">
+      <view class="ct">基本信息</view>
+      <view class="row">
+        <view class="lb">标题<text class="req">*</text><image class="logo" src="{{logo}}" bindtap="openIcon" /></view>
+        <input class="ipt" value="{{title}}" data-k="title" placeholder="请输入内容库标题" placeholder-class="ph" bindinput="onInput" />
+      </view>
+      <textarea class="desc" value="{{description}}" data-k="description" maxlength="-1" placeholder="内容库简介：描述内容库的场景等信息" placeholder-class="ph" bindinput="onInput" />
+      <view class="row up"><view class="lb">封面</view><image-upload value="{{cover}}" max="{{1}}" bind:change="onCover" /></view>
+      <form-item label="分组" arrow value="{{groupName}}" placeholder="请选择" bind:tap="onGroup" />
+    </view>
+  </view>
+  <view hidden="{{tab !== 1}}" class="content">
+    <staff-grid employees="{{employees}}" staffs="{{staffs}}" seller-id="{{sellerId}}" bind:add="onAddStaff" bind:remove="onRemoveStaff" bind:list="onStaffList" />
+    <view class="card mt">
+      <view class="mi" bindtap="onTags">
+        <image class="mic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E6%A0%87%E7%AD%BE.png" />
+        <view class="mt2">
+          <view class="mn">内容库标签</view>
+          <view wx:if="{{tags.length}}" class="tags"><text wx:for="{{tags}}" wx:key="id" class="tag">{{item.name}}</text></view>
+          <view wx:else class="md">设置内容库标签更好细分内容库</view>
+        </view>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </view>
+  <bottom-bar cancel-text="取消" confirm-text="{{id ? '保存' : '创建'}}" loading="{{submitting}}" bind:confirm="onSubmit" bind:cancel="onCancel" />
+  <icon-popup show="{{iconShow}}" title="内容库图标" value="{{logo}}" bind:select="onIcon" bind:close="closeIcon" />
+</block>

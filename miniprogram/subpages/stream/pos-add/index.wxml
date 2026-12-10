@@ -1,0 +1,42 @@
+<tabs items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+<view wx:if="{{tab === 0}}" class="card">
+  <view class="card-title">基本信息</view>
+  <view class="row">
+    <view class="label">商家名称<text class="req">*</text></view>
+    <input class="val" placeholder="请填写" placeholder-class="ph" value="{{form.name}}" data-key="name" bindinput="onInput" />
+  </view>
+  <view wx:if="{{parentId}}" class="row"><view class="label">上游</view><view class="val">{{parentName || '-'}}</view></view>
+  <view class="row col">
+    <view class="label">商家简介<text class="req">*</text></view>
+    <textarea class="ta" maxlength="500" placeholder="请填写商家简介" placeholder-class="ph" value="{{form.description}}" data-key="description" bindinput="onInput" />
+  </view>
+  <view class="row col">
+    <view class="label">logo<text class="req">*</text></view>
+    <image-upload value="{{form.logo}}" max="{{1}}" bind:change="onLogo" />
+  </view>
+  <picker mode="selector" range="{{groups}}" range-key="name" value="{{groupIdx}}" bindchange="onGroup">
+    <view class="row"><view class="label">商家分组</view><view class="val">{{groups[groupIdx].name}}</view><view class="chev"></view></view>
+  </picker>
+</view>
+<view wx:else class="card">
+  <view class="row col">
+    <view class="label-row"><view class="label">管理员</view><view class="pick" hover-class="hover" bindtap="onAddStaff">选择<view class="chev"></view></view></view>
+    <view class="staffs">
+      <view wx:for="{{form.staffs}}" wx:key="id" class="staff">
+        <ww-open-data type="userName" openid="{{item.id}}" corpid="{{sellerId}}" />
+        <text class="x" data-i="{{index}}" bindtap="onRemoveStaff">×</text>
+      </view>
+      <text wx:if="{{!form.staffs.length}}" class="ph">未选择</text>
+    </view>
+  </view>
+  <view class="row" hover-class="hover" bindtap="onTags">
+    <view class="label">商家标签</view>
+    <view class="val tags">
+      <text wx:for="{{form.tags}}" wx:key="id" class="tag">{{item.name}}</text>
+      <text wx:if="{{!form.tags.length}}" class="ph">未设置</text>
+    </view>
+    <view class="chev"></view>
+  </view>
+</view>
+<!-- 原底栏：取消 / 保存 -->
+<bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />

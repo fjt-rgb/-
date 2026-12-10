@@ -1,0 +1,9 @@
+/* 添加跟进（原 customer-followup：内容文本框 ≤1000、日期行、附件；底栏 取消 / 保存） */
+.box { margin-top: 20rpx; padding: 24rpx; background: #fff; }
+.box.flat { padding: 0; }
+.lb { margin-bottom: 16rpx; font-size: 30rpx; color: #333; }
+.req { color: #ff3c32; margin-left: 4rpx; }
+.ta-box { position: relative; padding: 20rpx 24rpx 56rpx; background: #f5f6f7; border-radius: 8rpx; }
+.ta { width: 100%; height: 240rpx; font-size: 28rpx; line-height: 1.5; }
+.ph { color: #c0c7d1; }
+.cnt { position: absolute; right: 24rpx; bottom: 16rpx; font-size: 24rpx; color: #c0c7d1; }

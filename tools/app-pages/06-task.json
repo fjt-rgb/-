@@ -1,0 +1,33 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/task",
+      "name": "pkg-task",
+      "pages": [
+        "index/index",
+        "task-list/index",
+        "task-detail/index",
+        "task-sublist/index",
+        "task-export/index",
+        "task-addAndEdit/index",
+        "task-form/index",
+        "inspection/index",
+        "form-field-setting/index",
+        "shop-address/index",
+        "addTime/index",
+        "attachment-item/index",
+        "template-group-list/index",
+        "task-select-list/index",
+        "group-select-list/index",
+        "task-risk-list/index",
+        "plan-list/index",
+        "plan-detail/index",
+        "plan-addAndEdit/index",
+        "plan-group/index",
+        "plan-task-list/index",
+        "plan-staff-list/index",
+        "action-edit/index"
+      ]
+    }
+  ]
+}

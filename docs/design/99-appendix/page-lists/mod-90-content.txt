@@ -1,0 +1,37 @@
+subpages/content/content-create/index	创建任务
+subpages/content/content-group-list/index	内容库分组
+subpages/content/content-groupnrk-list/index	内容库分组
+subpages/content/content-groupsc-list/index	内容库分组
+subpages/content/content-select-list/index	任务列表
+subpages/content/content-select-list-two/index	任务列表
+subpages/content/content-select-listnrk/index	任务列表
+subpages/content/content-select-listsc/index	任务列表
+subpages/content/content-select-listsp-two/index	任务列表
+subpages/content/notice-detail/index	素材详情
+subpages/content/content-staff-list/index	门店成员
+subpages/content/group-select-list/index	分组列表
+subpages/content/content-select-list-source/index	任务列表
+subpages/channel/channel-list/index	
+subpages/channel/channel-detail/index	
+subpages/channel/channel-new-list/index	频道分组
+subpages/channel/channel-group-list/index	频道分组
+subpages/channel/channel-create/index	创建频道
+subpages/channel/channel-two-list/index	频道列表
+subpages/channel/channel-chi-list/index	子频道
+subpages/channel/channel-chitwo-list/index	子频道分组
+subpages/channel/channel-grouping-list/index	频道分组
+subpages/channel/channelgrouping-select-list/index	频道列表
+subpages/channel/channel-update/index	修改频道
+subpages/source/index	素材
+subpages/source/source-list/index	素材列表
+subpages/source/source-detail/index	素材详情
+subpages/source/source-detail-two/index	素材详情
+subpages/source/source-detail-yxdt/index	素材详情
+subpages/source/source-create/index	创建素材
+subpages/source/content-depot-list/index	内容库列表
+subpages/source/source-detailXin/index	内容详情
+subpages/source/source-content-select/index	标签列表
+subpages/source/source-qw2-create/index	添加素材
+subpages/source/source-product-update/index	添加素材
+subpages/source/source-select-list/index	任务列表
+subpages/source/source-wxVideo/index	添加素材

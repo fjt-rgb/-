@@ -1,0 +1,12 @@
+{
+  "component": true,
+  "usingComponents": {
+    "card": "/components/card/index",
+    "tabs": "/components/tabs/index",
+    "empty": "/components/empty/index",
+    "line-chart": "/components/line-chart/index",
+    "chart-options": "/components/chart-options/index",
+    "realtime-card": "../realtime-card/index",
+    "yday-card": "../yday-card/index"
+  }
+}

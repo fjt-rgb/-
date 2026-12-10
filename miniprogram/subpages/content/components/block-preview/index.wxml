@@ -1,0 +1,11 @@
+<view class="pv">
+  <view wx:for="{{list}}" wx:key="index" class="it">
+    <text wx:if="{{item.type === 'DOCUMENT'}}" class="tx" user-select>{{item.text}}</text>
+    <image wx:elif="{{item.type === 'BIG_IMG'}}" class="big" src="{{item.url[0]}}" mode="widthFix" lazy-load data-url="{{item.url[0]}}" data-i="{{index}}" bindtap="onImg" />
+    <view wx:elif="{{item.type === 'MIN_IMAGE'}}" class="mins">
+      <image wx:for="{{item.url}}" wx:for-item="u" wx:key="*this" class="min" src="{{u}}" mode="aspectFill" lazy-load data-url="{{u}}" data-i="{{index}}" bindtap="onImg" />
+    </view>
+    <video wx:elif="{{item.type === 'VIDEO'}}" class="vd" src="{{item.url[0]}}" />
+    <view wx:elif="{{item.type === 'ADDRESS'}}" class="addr" data-i="{{index}}" bindtap="onAddr">位置：{{item.title}}</view>
+  </view>
+</view>

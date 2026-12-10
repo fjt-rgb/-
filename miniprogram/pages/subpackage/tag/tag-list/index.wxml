@@ -1,0 +1,40 @@
+<view class="page">
+  <!-- 原 tag-list 头卡：灰底筛选（白色搜索框）+ 类型横滑页签（粗体 + 主色下划线） -->
+  <view class="head">
+    <view class="filter">
+      <view class="sbox">
+        <view class="sic"></view>
+        <input class="sinput" value="{{kw}}" placeholder="请输入标签组名称" placeholder-class="ph" confirm-type="search" bindinput="onKwInput" bindconfirm="onKwConfirm" />
+        <view wx:if="{{kw}}" class="sclear" hover-class="hover" bindtap="onKwClear">×</view>
+      </view>
+    </view>
+    <scroll-view wx:if="{{!fixed}}" class="stabs" scroll-x enhanced show-scrollbar="{{false}}" scroll-into-view="tab{{tabIndex}}">
+      <view class="tab-row">
+        <view wx:for="{{tabItems}}" wx:key="*this" id="tab{{index}}" class="tab {{index === tabIndex ? 'on' : ''}}" data-index="{{index}}" bindtap="onTabTap">{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+  <view class="card add" hover-class="hover" bindtap="onAdd"><image class="plus" src="/assets/icons/add-circle.svg" mode="aspectFit" />添加标签组</view>
+
+  <block wx:if="{{state === 'loading' && !groups.length}}">
+    <view wx:for="{{[1, 2]}}" wx:key="*this" class="card"><view class="sk-t"></view><view class="sk-r"></view><view class="sk-r"></view></view>
+  </block>
+  <empty wx:elif="{{state === 'error'}}" type="error" bind:action="load" />
+  <empty wx:elif="{{state === 'empty' && keyword}}" text="没有匹配的标签组" />
+  <empty wx:elif="{{state === 'empty'}}" text="还没有{{typeLabel}}组" action="添加标签组" bind:action="onAdd" />
+  <block wx:else>
+    <view wx:for="{{groups}}" wx:for-item="g" wx:for-index="gi" wx:key="id" class="card">
+      <view class="g-title" hover-class="hover" data-id="{{g.id}}" bindtap="onGroup"><text class="flex-1 ellipsis">{{g.name}}</text><view class="chev"></view></view>
+      <view wx:if="{{g.failed}}" class="g-none">标签加载失败，下拉刷新重试</view>
+      <view wx:elif="{{!g.tags.length}}" class="g-none">组内暂无标签</view>
+      <swipe-action wx:for="{{g.tags}}" wx:key="id" close-key="{{closeKey}}" data-gi="{{gi}}" data-ti="{{index}}" bind:action="onDelTag">
+        <view class="t-row" hover-class="hover" data-id="{{item.id}}" bindtap="onTag">
+          <image class="t-ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit" />
+          <text class="flex-1 ellipsis">{{item.name}}</text>
+          <view class="chev"></view>
+        </view>
+      </swipe-action>
+    </view>
+  </block>
+  <view class="gap"></view>
+</view>

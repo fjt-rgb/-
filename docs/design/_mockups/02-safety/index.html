@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安全中心 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* taro-base InfoPage：navigationStyle custom；头 10vh，backColor 未传 → #ff7007；底部 AtTabBar 10vh */
+.head-none{background:#ff7007;color:#fff}
+.head-teal{background:#15c2c0;color:#000}
+.head-teal .capsule{background:rgba(255,255,255,.6)}
+.ip-hd{height:37px;flex:none;background:#ff7007;position:relative;color:#fff}
+.ip-hd .bk{position:absolute;left:10px;bottom:9px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.ip-hd .capsule{top:4px;background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.ip-hd .capsule i{background:rgba(255,255,255,.35)}
+.ip-head{background:#ff7007;color:#fff;display:flex;align-items:center;padding:20px 25px 42px}
+.ip-head .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+.ip-head .ic svg{width:20px;height:20px}
+.ip-head .inf{margin-left:12px;flex:1}
+.ip-head .nm{font-size:15px;font-weight:bold}
+.ip-head .ex{font-size:12px;line-height:1.4}
+.ip-ct{padding:0 12px 12px;margin-top:-25px}
+.ip-fn{padding:14px;display:flex;align-items:center;background:#fff;border-radius:4px}
+.ip-fn .fi{width:21px;height:21px;margin-right:6px;color:#ff7007;display:grid;place-items:center}
+.ip-fn .fi svg{width:21px;height:21px}
+.ip-fn .fname{font-weight:bold;font-size:15px;flex:1}
+.ip-foot{height:81px;flex:none;background:#fff;border-top:.5px solid #e5e5e5;display:flex;align-items:flex-start;padding:6px 0 3px}
+.ip-foot a{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;color:#333;font-size:14px;text-decoration:none}
+.ip-foot a svg{width:25px;height:25px;color:#999}
+.ip-foot a span{padding:3px 0;line-height:1.4}
+.ip-foot a.on{color:#13c2c2}
+.ip-foot a.on svg{color:#13c2c2}
+/* safety-center/index.module.scss .cardItem */
+.sc-card{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.sc-card .ct{display:flex;align-items:center;justify-content:space-between;padding:12px;font-weight:bold;font-size:14px}
+.sc-card .ct .r{font-size:13px;color:#999;display:flex;align-items:center;font-weight:normal}
+.cnt-st{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cnt-st .big{display:flex;font-size:27px;font-weight:bold;align-items:baseline}
+.cnt-st .big span+span{font-size:12px;font-weight:normal;margin-left:6px}
+.cnt-st .sm{margin-top:3px;display:flex;align-items:baseline;font-size:12px}
+.cnt-st .sm span:nth-child(2){margin:0 2px}
+.sc-cc{padding:12px}
+.st-list{background:#f7f7f7;padding:12px 0;margin-bottom:12px;text-align:center;border-radius:4px;display:flex;align-items:center}
+.st-list .it{flex:1;padding:0 12px;border-right:.5px solid #e0e0e0}
+.st-list .it:last-child{border-right:none}
+.st-list .d{font-size:16px;color:#333;font-weight:500}
+.st-list .n{font-size:14px;color:#999}
+.eo{display:flex;align-items:center}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
+.eo .tl2{flex:1;display:flex;white-space:nowrap;overflow:hidden}
+.at-tag{display:inline-flex;align-items:center;font-size:12px;height:24px;padding:0 12px;margin:8px 6px 8px 0;border-radius:12px;background:#f7f7f7;border:.5px solid #f7f7f7;color:#666;white-space:nowrap}
+.at-tag.on{background:#fff;border-color:#4ed1d1;color:#4ed1d1}
+.zc{padding:4px 0 0}.zc svg{display:block}
+/* managerList / managerItem */
+.ml{padding:12px}
+.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.mi .ii{width:17.5px;height:17.5px;margin-right:12px;margin-top:3px;color:#13c2c2;flex:none;display:grid;place-items:center}
+.mi .ii svg{width:17.5px;height:17.5px}
+.mi .it{flex:1;margin-right:12px}
+.mi .it .n{font-size:15px}
+.mi .it .d{font-size:12px;color:#999;margin-top:3px}
+.mi>.chev{align-self:center}
+.chev{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin:0 4px 0 6px;flex:none}
+.sc{flex:1}
+.sl{display:flex;align-items:center;gap:8px}
+.add{width:52px;height:52px;border-radius:6px;border:.5px dashed #666;display:grid;place-items:center;color:#666;font-size:30px;font-weight:200;line-height:1}
+.add span{display:block;margin-top:-3px}
+.cnt{margin-top:12px;padding-top:12px;border-top:.5px solid #f5f6f7;display:flex;align-items:center;justify-content:space-between}
+.cnt .a{flex:1;font-size:15px}
+.cnt .b{font-size:13px;color:#999;display:flex;align-items:center}
+.rr .t1{font-size:15px;color:#0476be}
+.rr .t2{font-size:12px;color:#999;margin-top:9px;padding-bottom:5px}
+.rr .row{padding-top:12px;margin-top:0;border-top:.5px solid #f5f6f7;display:flex;align-items:center;justify-content:space-between}
+.rr .row+.row{margin-top:0}
+.rr .row .n{font-size:15px}
+.rr .row .d{font-size:12px;color:#999;margin-top:9px;padding-bottom:5px}
+.lb{margin-bottom:12px;font-size:14px}
+/* role-list */
+.rl{padding:12px 12px 20px}
+.rl .ti{padding:12px;border-radius:6px;background:#fff;display:flex;align-items:center;margin-bottom:12px}
+.rl .ti .ii,.rl .si .ii{width:18px;height:18px;color:#13c2c2;display:grid;place-items:center;flex:none}
+.rl .ti .ii svg,.rl .si .ii svg{width:18px;height:18px}
+.rl .nm{font-size:15px;margin-left:12px;flex:1;color:#333}
+.rl .si{padding:12px 0;display:flex;align-items:center;border-bottom:.5px solid #e3e3e3}
+.rl .si .ii{color:#ff7007}
+.btm1{flex:none;display:flex;align-items:center;background:#f5f6f7;border-top:.5px solid #e3e3e3}
+.btm1 span{flex:1;text-align:center;font-weight:bold;color:#13c2c2;padding:14px 0 42px;font-size:14px}
+/* AtModal */
+.at-modal{position:absolute;left:52px;right:52px;top:50%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.at-modal .mc2{padding:20px}
+.at-modal .mt2{text-align:center;font-size:15px;font-weight:bold}
+.at-modal .ip{margin-top:25px;background:#f5f6f7;padding:7px 6px;font-size:15px;border-radius:4px;color:#ccc}
+.at-modal .ft{display:flex;border-top:.5px solid #e5e5e5}
+.at-modal .ft span{flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#333}
+.at-modal .ft span+span{border-left:.5px solid #e5e5e5;color:#13c2c2}
+.sheet.as a{font-size:14px;height:50px;line-height:50px}
+/* author-manage */
+.am{margin:12px 0;padding-bottom:12px}
+.am .lb2{margin:12px;font-size:14px}
+.am .card2{margin-top:10px;background:#fff;border-radius:4px}
+.am .cc2{padding:0 12px}
+.am .row{height:45px;display:flex;align-items:center;border-bottom:.5px solid #f0f0f0}
+.am .row .tx{flex:1;font-size:15px}
+.am .row .on3{color:#bababa;font-size:14px}
+.sw{width:36px;height:22px;border-radius:11px;background:#fff;border:1px solid #dfdfdf;position:relative;flex:none}
+.sw:after{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 安全中心 pages/subpackage/safety-center/index（InfoPage） -->
+<div class="board" data-s="safety">
+  <div class="screen" data-cap="安全中心 · 安全页签（默认）|橙色自定义头只有返回箭头；「安全 · 管理人员权限和数据范围」+「创建一个账户」；「企业全部账号」实为任务总数、「200」写死；任务数据三格 + 日期范围 / 数据指标 + 恒 0 折线">
+    <div class="phone" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ip-head"><span class="ic"><i data-i="user"></i></span><div class="inf"><div class="nm">安全</div><div class="ex">管理人员权限和数据范围</div></div></div>
+        <div class="ip-ct">
+          <div class="ip-fn"><span class="fi"><i data-i="task"></i></span><span class="fname">创建一个账户</span></div>
+          <div class="sc-card">
+            <div class="ct"><span>企业全部账号</span><span class="r"><span class="chev"></span></span></div>
+            <div class="cnt-st"><div class="big"><span>128</span><span>个</span></div><div class="sm"><span>最近30天活跃账号</span><span>200</span><span>人</span></div></div>
+          </div>
+          <div class="sc-card">
+            <div class="ct"><span>任务数据</span></div>
+            <div class="sc-cc">
+              <div class="st-list">
+                <div class="it"><div class="d">3</div><div class="n">活跃账号</div></div>
+                <div class="it"><div class="d">26</div><div class="n">授权账号</div></div>
+                <div class="it"><div class="d">0</div><div class="n">异常账号</div></div>
+              </div>
+              <div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="at-tag on">近7天</span><span class="at-tag">近30天</span><span class="at-tag">自定义</span></div></div>
+              <div class="eo"><span class="on2">数据指标</span><div class="tl2"><span class="at-tag on">新增账号</span><span class="at-tag">账号总数</span></div></div>
+              <div class="zc"><svg viewBox="0 0 327 140" width="100%" height="140"><line x1="26" x2="323" y1="6.0" y2="6.0" stroke="#eee"/><text x="21" y="9.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="26" x2="323" y1="29.2" y2="29.2" stroke="#eee"/><text x="21" y="32.7" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="26" x2="323" y1="52.4" y2="52.4" stroke="#eee"/><text x="21" y="55.9" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="26" x2="323" y1="75.6" y2="75.6" stroke="#eee"/><text x="21" y="79.1" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="26" x2="323" y1="98.8" y2="98.8" stroke="#eee"/><text x="21" y="102.3" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="26" x2="323" y1="122.0" y2="122.0" stroke="#eee"/><text x="21" y="125.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="26.0" y="136" font-size="9" fill="#999" text-anchor="start">2026-12-02</text><text x="125.0" y="136" font-size="9" fill="#999" text-anchor="middle">2026-12-04</text><text x="224.0" y="136" font-size="9" fill="#999" text-anchor="middle">2026-12-06</text><text x="323.0" y="136" font-size="9" fill="#999" text-anchor="end">2026-12-08</text><path d="M26.0 122 L75.5 122 L125.0 122 L174.5 122 L224.0 122 L273.5 122 L323.0 122" fill="none" stroke="rgb(130,134,233)" stroke-width="2"/><circle cx="26.0" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/><circle cx="75.5" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/><circle cx="125.0" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/><circle cx="174.5" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/><circle cx="224.0" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/><circle cx="273.5" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/><circle cx="323.0" cy="122" r="2.2" fill="#fff" stroke="rgb(130,134,233)" stroke-width="1.5"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ip-foot"><a class="on"><i data-i="task"></i><span>安全</span></a><a data-go="safety"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="安全中心 · 管理页签|无头部，直接是内容：虚线「+」+「配置超级管理员 0人 ›」（写死、无点击）；8 项菜单，图标 + 标题 + 说明 + 箭头。数据权限管理及以下 5 项 navigateTo 空地址，点击无反应">
+    <div class="phone" data-head="none">
+      <div class="ip-hd"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ml">
+          <div class="mi"><div class="sc">
+            <div class="sl"><div class="add"><span>+</span></div></div>
+            <div class="cnt"><span class="a">配置超级管理员</span><span class="b"><span>0人</span><span class="chev"></span></span></div>
+          </div></div>
+          <div class="mi" data-go="safety-role"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">成员权限管理</div><div class="d">配置成员的角色和数据权限</div></div><span class="chev"></span></div>
+          <div class="mi" data-go="safety-role"><span class="ii"><i data-i="group"></i></span><div class="it"><div class="n">角色权限管理</div><div class="d">创建和管理角色的功能权限</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="ii"><i data-i="tag"></i></span><div class="it"><div class="n">数据权限管理</div><div class="d">创建和管理数据管理架构</div></div><span class="chev"></span></div>
+          <div class="mi" data-go="safety-app"><span class="ii"><i data-i="star"></i></span><div class="it"><div class="n">应用管理</div><div class="d">定义和管理应用功能</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="ii"><i data-i="shield"></i></span><div class="it"><div class="n">管理行为日志</div><div class="d">查看管理员操作行为日志</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="ii"><i data-i="layers"></i></span><div class="it"><div class="n">操作行为日志</div><div class="d">查看成员的操作行为日志</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="ii"><i data-i="group"></i></span><div class="it"><div class="n">成员使用统计</div><div class="d">成员使用情况数据分析和统计</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="ii"><i data-i="tag"></i></span><div class="it"><div class="n">设置报警规则</div><div class="d">设置安全敏感行为的报警规则</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="ip-foot"><a data-go="safety"><i data-i="task"></i><span>安全</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 角色：role-rule · rule-list · role-list -->
+<div class="board" data-s="safety-role">
+  <div class="screen" data-cap="角色管理（成员权限管理）|白色导航栏；一张卡：蓝字「定义角色规则」+ 说明，下列店长、加盟商两行，点行进 rule-list?role=">
+    <div class="phone" data-head="white" data-title="角色管理" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mi rr"><div class="sc">
+            <div class="t1">定义角色规则</div><div class="t2">指定负责人管理指定范围内成员的客户</div>
+            <div class="row"><div><div class="n">店长</div><div class="d">定义店长角色成员和能力</div></div><span class="chev"></span></div>
+            <div class="row"><div><div class="n">加盟商</div><div class="d">定义加盟商角色成员和能力</div></div><span class="chev"></span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="角色成员（导航标题「设置管理规则」）|不读 role 参数，角色名称固定「店长」；「+」「−」、配置超级管理员、删除都是空函数">
+    <div class="phone" data-head="white" data-title="设置管理规则" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="lb">角色成员管理</div>
+          <div class="mi"><div class="sc">
+            <div class="sl"><div class="add"><span>+</span></div><div class="add"><span>−</span></div></div>
+            <div class="cnt"></div>
+          </div></div>
+          <div class="mi"><div class="sc">
+            <div class="cnt" style="margin-top:0;height:30px;box-sizing:content-box"><span class="a">配置超级管理员</span><span class="b"><span>0人</span><span class="chev"></span></span></div>
+          </div></div>
+          <div class="lb">角色名称</div>
+          <div class="mi"><span style="font-size:14px">店长</span></div>
+          <div class="mi" style="justify-content:center;align-items:center;color:red"><span style="font-size:14px">删除</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="角色列表（角色权限管理）|「CONTENT_CHANNEL_MANAGE」内容分组有数据时才显示系统角色四行；自定义角色写死一行「管理员」；底部三个按钮沿用内容分组页">
+    <div class="phone" data-head="white" data-title="角色列表" data-back>
+      <div class="body">
+        <div class="rl">
+          <div class="lb">系统角色（不可删除）</div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">管理员</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">加盟商</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">店长</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">店员</span><span class="chev"></span></div>
+          <div class="lb">自定义角色</div>
+          <div class="si"><span class="ii"><i data-i="filter"></i></span><span class="nm">管理员</span><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="btm1"><span data-go="safety-rolelist">添加角色</span><span>添加数据范围</span><span data-go="safety-rolelist">更多管理</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 应用：app-manage · author-manage -->
+<div class="board" data-s="safety-app">
+  <div class="screen" data-cap="应用管理|一张卡：蓝字「定义应用功能」+ 说明，下列飞冰互联、飞冰引擎；点击绑在整张卡上，都进管理权限">
+    <div class="phone" data-head="white" data-title="应用管理" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mi rr" data-go="safety-app"><div class="sc">
+            <div class="t1">定义应用功能</div><div class="t2">设置应用对应的功能</div>
+            <div class="row"><div><div class="n">飞冰互联</div><div class="d">配置飞冰互联应用的功能</div></div><span class="chev"></span></div>
+            <div class="row"><div><div class="n">飞冰引擎</div><div class="d">配置飞冰引擎页面的功能</div></div><span class="chev"></span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="管理权限|青色导航栏；四组：「已开启」灰字或开关（初始全关，可拨动、不保存）；客户模块里「导出用户列表」出现两次">
+    <div class="phone long" data-head="teal" data-title="管理权限" data-back>
+      <div class="body">
+        <div class="am">
+          <div class="lb2">客户模块权限</div>
+          <div class="card2"><div class="cc2">
+            <div class="row"><span class="tx">查看客户列表</span><span class="on3">已开启</span></div>
+            <div class="row"><span class="tx">导出用户列表</span><span class="sw"></span></div>
+            <div class="row"><span class="tx">查看客户统计数据</span><span class="on3">已开启</span></div>
+            <div class="row"><span class="tx">导出成员客户统计</span><span class="sw"></span></div>
+            <div class="row"><span class="tx">导出用户列表</span><span class="sw"></span></div>
+          </div></div>
+          <div class="lb2">客户群模块权限</div>
+          <div class="card2"><div class="cc2">
+            <div class="row"><span class="tx">客户群模板权限</span><span class="on3">已开启</span></div>
+            <div class="row"><span class="tx">导出客户群列表</span><span class="sw"></span></div>
+          </div></div>
+          <div class="lb2">活动模块权限</div>
+          <div class="card2"><div class="cc2">
+            <div class="row"><span class="tx">管理账户</span><span class="sw"></span></div>
+            <div class="row"><span class="tx">查看员工收款记录</span><span class="sw"></span></div>
+            <div class="row"><span class="tx">替员工发起退款</span><span class="sw"></span></div>
+          </div></div>
+          <div class="lb2">内容模块权限</div>
+          <div class="card2"><div class="cc2">
+            <div class="row"><span class="tx">联系我</span><span class="on3">已开启</span></div>
+            <div class="row"><span class="tx">加入群聊</span><span class="on3">已开启</span></div>
+            <div class="row"><span class="tx">配置欢迎语</span><span class="sw"></span></div>
+            <div class="row"><span class="tx">配置企业客户标签</span><span class="sw"></span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 角色列表的状态与弹层 -->
+<div class="board" data-s="safety-rolelist">
+  <div class="screen" data-cap="角色列表 · 内容分组为空|系统角色整段不显示，只剩写死的自定义角色「管理员」">
+    <div class="phone" data-head="white" data-title="角色列表" data-back>
+      <div class="body">
+        <div class="rl">
+          <div class="lb">自定义角色</div>
+          <div class="si"><span class="ii"><i data-i="filter"></i></span><span class="nm">管理员</span><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="btm1"><span>添加角色</span><span>添加数据范围</span><span>更多管理</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点「添加角色」|AtModal「添加分组」+ 输入框「请输入分组名称」；确定后新建一个 CONTENT_CHANNEL_MANAGE 内容分组，toast「创建成功」；空名 toast「请输入分组名称」">
+    <div class="phone" data-head="white" data-title="角色列表" data-back>
+      <div class="body">
+        <div class="rl">
+          <div class="lb">系统角色（不可删除）</div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">管理员</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">加盟商</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">店长</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">店员</span><span class="chev"></span></div>
+        </div>
+        <div class="mask"></div>
+        <div class="at-modal"><div class="mc2"><div class="mt2">添加分组</div><div class="ip"><span>请输入分组名称</span></div></div><div class="ft"><span>取消</span><span>确定</span></div></div>
+      </div>
+      <div class="btm1"><span>添加角色</span><span>添加数据范围</span><span>更多管理</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点「更多管理」|AtActionSheet：编辑当前分组 / 移除素材 / 删除该分组 / 取消；「添加数据范围」则跳内容选择页（多选）">
+    <div class="phone" data-head="white" data-title="角色列表" data-back>
+      <div class="body">
+        <div class="rl">
+          <div class="lb">系统角色（不可删除）</div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">管理员</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">加盟商</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">店长</span><span class="chev"></span></div>
+          <div class="ti"><span class="ii"><i data-i="layers"></i></span><span class="nm">店员</span><span class="chev"></span></div>
+        </div>
+        <div class="mask"></div>
+        <div class="sheet as"><a>编辑当前分组</a><a>移除素材</a><a>删除该分组</a><a class="cancel">取消</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

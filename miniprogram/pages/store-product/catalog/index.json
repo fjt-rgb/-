@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "分类设置",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "input-modal": "/components/input-modal/index",
+    "bottom-bar": "/components/bottom-bar/index"
+  }
+}

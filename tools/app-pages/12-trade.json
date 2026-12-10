@@ -1,0 +1,6 @@
+{
+  "subpackages": [
+    { "root": "pages/subpackage/transaction", "name": "pkg-com-trans", "pages": ["index", "new-list/index", "transaction-detail/index"] },
+    { "root": "pages/subpackage/order", "name": "pkg-cus-order", "pages": ["order-list/index"] }
+  ]
+}

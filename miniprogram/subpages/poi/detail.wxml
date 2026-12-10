@@ -1,0 +1,100 @@
+<!-- 点位 / 商业体详情（复刻原 poi-detail：数据大数字卡 / 标签实底 / 最新动态；重构加位置卡） -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<info-shell theme="brand" wx:else title="" tabs="{{tabs}}" current="{{current}}" hero="{{keys[current] === 'main'}}"
+  hero-icon="{{heroIcon}}" hero-title="{{obj.name || label + '详情'}}" hero-desc="{{region}}"
+  qrcode="{{state === 'ready' ? qrcode : ''}}" qr-name="{{label}}" more="{{state === 'ready'}}"
+  bind:tab="onTab" bind:more="onMore">
+
+  <view wx:if="{{state === 'loading'}}" class="card sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view></view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+  <empty wx:elif="{{state === 'gone'}}" text="{{label}}不存在或已删除" />
+
+  <block wx:else>
+    <!-- 主页签 -->
+    <block wx:if="{{keys[current] === 'main'}}">
+      <!-- 原 statisList：大数字 54rpx，无灰底 -->
+      <view wx:if="{{kind === 'poi'}}" class="ocard" hover-class="hover" bindtap="onData">
+        <view class="ocard-title"><text>点位数据</text><view class="extra"><view class="chev"></view></view></view>
+        <view class="statis-lg">
+          <view class="statis-lg-item"><view class="statis-lg-num">{{staffCount}}</view><view class="statis-lg-name">员工数</view></view>
+          <view class="statis-lg-item"><view class="statis-lg-num">{{shopStat ? (shopStat.lx_all_nums || 0) : '—'}}</view><view class="statis-lg-name">客户数</view></view>
+          <view class="statis-lg-item"><view class="statis-lg-num">{{shopStat ? (shopStat.group_retain_custome_nums || 0) : '—'}}</view><view class="statis-lg-name">群人数</view></view>
+        </view>
+      </view>
+
+      <view class="ocard">
+        <view class="ocard-title">{{label}}位置</view>
+        <view class="ocard-body"><location-card value="{{loc}}" name="{{obj.name}}" /></view>
+      </view>
+
+      <view class="ocard" hover-class="hover" bindtap="onTags">
+        <view class="ocard-title"><text>{{label}}标签</text><view class="extra"><view class="chev"></view></view></view>
+        <view class="tag-box">
+          <text wx:for="{{tags}}" wx:key="id" class="stag">{{item.name}}</text>
+          <text wx:if="{{!tags.length}}" class="no-tag">暂无标签</text>
+        </view>
+      </view>
+
+      <view wx:if="{{kind === 'pob' && obj._siteImg.length}}" class="ocard">
+        <view class="ocard-title">商业体图片</view>
+        <view class="ocard-body imgs"><image wx:for="{{obj._siteImg}}" wx:key="*this" class="img" src="{{item}}" mode="aspectFill" lazy-load /></view>
+      </view>
+
+      <view class="ocard">
+        <view class="ocard-title">
+          <text>最新动态</text><view class="extra" hover-class="t-hover" bindtap="onAllTrends">查看全部<view class="chev"></view></view>
+        </view>
+        <view class="ocard-body"><trends-feed auto-link list="{{trends}}" loading="{{trendsState === 'loading'}}" error="{{trendsState === 'error'}}" bind:retry="loadTrends" /></view>
+      </view>
+    </block>
+
+    <!-- 数据页签（点位）：租赁、业绩预估、关联门店客户 / 群指标 -->
+    <block wx:elif="{{keys[current] === 'data'}}">
+      <view class="ocard">
+        <view class="ocard-title">租赁信息</view>
+        <view class="kv-grid">
+          <view wx:for="{{rent}}" wx:key="k" class="kv"><view class="kv-v ellipsis">{{item.v}}</view><view class="kv-k">{{item.k}}</view></view>
+        </view>
+      </view>
+      <view class="ocard">
+        <view class="ocard-title">
+          <text>关联门店数据</text>
+          <view wx:if="{{shop}}" class="extra" hover-class="t-hover" bindtap="onData">门店数据<view class="chev"></view></view>
+        </view>
+        <view wx:if="{{!shop}}" class="none">该点位未关联门店，关联后可查看客户与群数据</view>
+        <block wx:else>
+          <view class="shop-name" hover-class="t-hover" bindtap="onShop">{{shop.name}}</view>
+          <view class="kv-grid">
+            <view class="kv"><view class="kv-v">{{shopStat.all_nums || 0}}</view><view class="kv-k">企微总客户数</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.user_lost_nums_all || 0}}</view><view class="kv-k">流失总客户数</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.group_customers || 0}}</view><view class="kv-k">客户群人数</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.group_nums || 0}}</view><view class="kv-k">客户群总数</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.lx_add_nums_1 || 0}}</view><view class="kv-k">昨日新增</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.lx_add_nums_7 || 0}}</view><view class="kv-k">7日新增</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.lx_add_nums_30 || 0}}</view><view class="kv-k">30日新增</view></view>
+            <view class="kv"><view class="kv-v">{{shopStat.add_nums_fb30 || 0}}</view><view class="kv-k">30日新增（飞冰）</view></view>
+          </view>
+        </block>
+      </view>
+    </block>
+
+    <!-- 设置页签 -->
+    <block wx:else>
+      <view class="card set">
+        <picker range="{{catalogs}}" range-key="name" value="{{catalogIndex}}" bindchange="onCatalog">
+          <view class="row" hover-class="hover"><text class="row-k">{{label}}分组</text><text class="row-v ellipsis">{{catalogName}}</text><view class="chev"></view></view>
+        </picker>
+        <view class="row" hover-class="hover" bindtap="onTags">
+          <text class="row-k">{{label}}标签</text>
+          <text class="row-v ellipsis">{{tags.length ? '' : '未设置'}}<text wx:for="{{tags}}" wx:key="id">{{index ? '、' : ''}}{{item.name}}</text></text>
+          <view class="chev"></view>
+        </view>
+        <view wx:if="{{kind === 'poi'}}" class="row" hover-class="hover" bindtap="onPickShop">
+          <text class="row-k">关联门店</text><text class="row-v ellipsis">{{shop ? shop.name : '未关联'}}</text><view class="chev"></view>
+        </view>
+        <view class="row"><text class="row-k">创建时间</text><text class="row-v">{{createdText || '-'}}</text></view>
+      </view>
+      <view class="danger-btn" hover-class="hover" bindtap="onRemove">解散此{{label}}</view>
+    </block>
+  </block>
+</info-shell>

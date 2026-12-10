@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "card": "/components/card/index",
+    "empty": "/components/empty/index",
+    "home-activity-card": "/components/home-activity-card/index",
+    "home-staff-card": "/components/home-staff-card/index",
+    "brand-card": "./brand-card/index"
+  }
+}

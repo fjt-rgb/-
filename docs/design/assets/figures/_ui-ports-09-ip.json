@@ -1,0 +1,132 @@
+[
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-01",
+  "hash": "#s=home",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号首页 · 门店号 / 渠道码 / 管理",
+  "sub": "InfoPage 橙色自定义头 + 头卡 + 卡片 + 底部三 Tab",
+  "caption": "左：门店号 Tab，「创建一个门店号」、企业全部门店号（累计引流客户）、门店号数据（扫码次数写死 0）、日期范围与「选择指标」折线、最新动态；中：渠道码 Tab，企业全部渠道码、常用工具三项、最新动态（与门店号 Tab 共用同一份数据）；右：管理 Tab，门店号总开关与七项菜单。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-02",
+  "hash": "#s=home-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号首页 · 自定义日期、未实现入口与渠道码检查",
+  "sub": "日历浮层；toast「开发者」；公共二级菜单",
+  "caption": "左：「自定义」弹出日历，右上「确定」；中：异常扫描 / 扫码查询 / 管理日志没有地址，点击 toast「开发者」，总开关切换不确认；右：渠道码检查进入公共二级菜单「门店号检查」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-03",
+  "hash": "#s=list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号列表 · 主屏、批量回收与卡片动作单",
+  "sub": "分组宫格 + 搜索排序 + 不限门店 + Table 卡片",
+  "caption": "左：筛选类型只有「分组」，卡片含码图、名称（code）、正常 / 关闭、门店、客服、标签、code 复制、日期与「... / 关闭加好友 / 编辑」；中：批量态底栏编辑标签 / 批量模板 / 回收 / 取消编辑，回收确认；右：「...」动作单，下载桌台码 / 下载桌贴码（橙字）与删除（红字）。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-04",
+  "hash": "#s=list-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号列表 · 加好友开关、渠道码列表与空结果",
+  "sub": "原文确认弹窗；code=qrCode 同页；筛选无结果 Empty",
+  "caption": "左：开关加好友确认原文「确定要关闭这条门店号好友功能么吗?」；中：渠道码列表，无分组宫格、无编辑按钮、无底栏；右：选中分组并按门店筛选后无结果，搜索卡内显示「暂无数据」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-05",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号详情 · 门店号 Tab 与管理 Tab",
+  "sub": "青色自定义头「门店号详情」；底部门店号 / 管理",
+  "caption": "左：头卡、所属客服 + 切换客服、门店号数据（恒为 0）、备用员工、扫码演示；中：下半屏，标签卡标题为「门店标签」、最新动态；右：管理 Tab，三个开关、备用员工开关与头像增删、标签、小程序卡片推送、所属分组与三类模板，每项改动立即提交。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-06",
+  "hash": "#s=detail-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号详情 · 欢迎语演示、门店码与切换客服",
+  "sub": "聊天气泡；门店码浮层；客服选择浮层",
+  "caption": "左：欢迎语演示，文字原样显示 #用户昵称#，链接卡片与小程序卡片；中：门店码浮层，左上「关闭」，转发到聊天 / 分享到微信 / 保存到相册；右：切换客服浮层，当前客服打勾。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-07",
+  "hash": "#s=edit",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "创建门店号 · 门店号 Tab、设置 Tab 与校验",
+  "sub": "青色自定义头；AtTabs 门店号 / 设置；底部取消 / 保存",
+  "caption": "左：基本信息（名称、模板、关联门店、员工、红字提示、备选员工）与设置欢迎语；左二：链接地址、欢迎语标题 / 描述 / 有效期 / 图片、发送欢迎语、支付宝跳转与设置附件；右二：设置 Tab 八项；右：空名称保存时 toast「请输入门店号名称」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-08",
+  "hash": "#s=catalog",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号分组 · 一级、组内、更多管理与添加分组",
+  "sub": "ip-group-list；标题改为「门店号分组」/ 分组名",
+  "caption": "左：一级分组行与「添加分组」；左二：组内「关联内容」门店号卡片，底部添加门店号 / 更多管理；右二：更多管理动作单，「移除门店号」在有门店号时置灰；右：添加分组弹窗。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-09",
+  "hash": "#s=picker",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择页 · 选择门店号与选择列表",
+  "sub": "ip-group-select-list、ip-select-list",
+  "caption": "左：选择门店号，卡片右下「加门店号 / 已添加」；左二：点「已添加」弹「移除后，该门店号将不会展示」；右二：小程序卡片推送三项 +「不选择」；右：所属分组 +「不选择」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-10",
+  "hash": "#s=tpl",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "模板列表 · 门店号 / 海报 / 桌贴",
+  "sub": "青色系统导航；Filter + 按分组分段 + 底部取消 / 新增模板",
+  "caption": "左：门店号模板管理模式，点行进预览；左二：选择模式只列已启用，打勾后底部「选择」；右二：海报模板列表，管理模式点行无动作，「新增模板」进桌贴编辑；右：桌贴模板列表，点行进桌贴预览。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-11",
+  "hash": "#s=tpl-edit",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "门店号模板 · 预览、停用、编辑与欢迎语",
+  "sub": "ip-template-preview、ip-template-edit",
+  "caption": "左：预览页，两张展示页并排（二维码叠层尺寸为 0，不显示）；左二：规则 Tab 两行「请选择」与停用确认；右二：编辑模板，名称、图标、分组与两张展示页的上传背景 / 前往设置；右：欢迎语 Tab 与发布校验 toast「请先上传好友背景图」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-12",
+  "hash": "#s=design",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "热区设计器 · 画布、设置与微调",
+  "sub": "ip-template-design：黑底画布 + 底部工具",
+  "caption": "左：画布，右上「当前展示页: 非好友」，二维码热区与按钮热区，底部增加热区 / 设置背景图 / 设置二维码；中：选中热区与设置面板（名称、跳转方式、链接地址）；右：微调面板（宽度 / 高度 / X轴 / Y轴）与操作条。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/09-ip/index.html",
+  "slug": "ui-ip-13",
+  "hash": "#s=sticker",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "桌贴模板 · 预览、编辑与新建",
+  "sub": "ip-tableStickers-preview、ip-tableStickers-edit",
+  "caption": "左：桌贴预览，标题「<模板名>模板」，背景叠二维码与「桌台码」，标签「桌贴模版展示」；中：桌贴编辑，① 背景图 ② 设置二维码 ③ 设置桌台号与定位方式、字体颜色；右：新建未传背景，滑杆数值为空，保存 toast「请输入模板名称」。示意数据，不是运行截图。"
+ }
+]

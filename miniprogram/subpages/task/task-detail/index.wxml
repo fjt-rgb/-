@@ -1,0 +1,198 @@
+<!-- 任务详情（原 task-detail / task-detail-b）：info-shell 详情青色头，底部 任务 / 执行 / 数据 / 设置 -->
+<block wx:if="{{loading || error}}">
+  <nav-header back theme="brand" title="任务" />
+  <view wx:if="{{loading}}" class="load-more">加载中…</view>
+  <empty wx:else type="error" text="{{error}}" bind:action="retry" />
+</block>
+<info-shell wx:else theme="brand" title="{{titles[current]}}" tabs="{{tabs}}" current="{{current}}" hero="{{current === 0}}"
+  hero-icon="https://fbbc.cdn.bcebos.com/20250619/592179538f994441bb3741fbb67cb170.png" hero-title="{{task.name}}" hero-desc="{{description}}"
+  qrcode="{{qrPath}}" qr-name="任务" more bind:tab="onTab" bind:more="onMore">
+
+  <!-- 任务 -->
+  <block wx:if="{{current === 0}}">
+    <view class="ocard first">
+      <view class="ocard-title">任务数据</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item"><view class="statis-lg-num">{{stat.total}}</view><view class="statis-lg-name">执行总数</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{stat.done}}</view><view class="statis-lg-name">已完成</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{stat.undone}}</view><view class="statis-lg-name">未完成</view></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">任务内容</view>
+      <view class="ocard-body">
+        <attachment-view value="{{attachments}}" moments="{{moments}}" />
+        <view class="deadline">{{endText}}</view>
+      </view>
+    </view>
+    <view class="ocard" hover-class="hover" bindtap="onTags">
+      <view class="ocard-title">任务标签<view class="chev"></view></view>
+      <view class="tag-list">
+        <text wx:for="{{tags}}" wx:key="*this" class="tag ellipsis">{{item}}</text>
+        <text wx:if="{{!tags.length}}" class="no-tag">暂无标签</text>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">子任务<view class="add" hover-class="hover" bindtap="onAddSub">+</view></view>
+      <view class="ev">
+        <view wx:for="{{subs}}" wx:key="id" class="ev-row" hover-class="hover" data-id="{{item.id}}" bindtap="onSub">
+          <image class="ev-img" src="{{item.cover}}" mode="aspectFill" />
+          <view class="ev-main"><view class="ev-name ellipsis">{{item.name}}</view><view class="ev-time">创建时间：{{item.createdText}}</view></view>
+        </view>
+        <view wx:if="{{!subs.length}}" class="ev-none">暂无子任务</view>
+        <view wx:else class="ev-all" hover-class="hover" bindtap="onAllSubs">查看全部子任务<view class="chev"></view></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">任务计划<view class="add" hover-class="hover" bindtap="onAddPlan">+</view></view>
+      <view class="ev">
+        <view wx:for="{{plans}}" wx:key="id" class="ev-row" hover-class="hover" data-id="{{item.id}}" bindtap="onPlan">
+          <image class="ev-img" src="{{item.cover}}" mode="aspectFill" />
+          <view class="ev-main"><view class="ev-name ellipsis">{{item.name}}</view><view class="ev-time">{{item.typeName}}</view></view>
+        </view>
+        <view wx:if="{{!plans.length}}" class="ev-none">暂无协作计划</view>
+        <view wx:else class="ev-all" hover-class="hover" bindtap="onAllPlans">查看全部协作计划<view class="chev"></view></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title" hover-class="hover" bindtap="onTrends">任务动态<view class="chev"></view></view>
+      <!-- 原「评论」子页签是写死的示例文案，不复刻 -->
+      <view class="ocard-body"><trends-feed auto-link list="{{trends}}" target-type="task_v2" loading="{{trendsLoading}}" /></view>
+    </view>
+  </block>
+
+  <!-- 执行 -->
+  <view wx:elif="{{current === 1}}" class="pane">
+    <view class="ocard">
+      <tabs items="{{execTabs}}" current="{{execIdx}}" bind:change="onExecTab" />
+      <picker wx:if="{{execTabs[execIdx] === '执行' || execTabs[execIdx] === '报名'}}" range="{{statusFilter}}" range-key="label" value="{{statusIdx}}" bindchange="onStatus">
+        <view class="filter" hover-class="hover">任务状态：{{statusFilter[statusIdx].label}}<view class="down"></view></view>
+      </picker>
+    </view>
+    <view wx:for="{{rows}}" wx:key="id" class="ex-row">
+      <view class="ex-left">
+        <block wx:if="{{execTabs[execIdx] === '排行'}}">
+          <image wx:if="{{item.medal}}" class="medal" src="{{item.medal}}" mode="widthFix" />
+          <view wx:else class="rank">{{item.rank}}</view>
+        </block>
+        <image wx:else class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="ex-info">
+          <ww-open-data wx:if="{{item.openid}}" type="userName" openid="{{item.openid}}" corpid="{{item.corpId}}" />
+          <view wx:if="{{execTabs[execIdx] !== '排行'}}" class="shop ellipsis">{{item.shop}}</view>
+          <view wx:if="{{execTabs[execIdx] === '报名'}}" class="sub" style="color:{{item.subColor}}">{{item.subText}}</view>
+        </view>
+      </view>
+      <view class="ex-right">
+        <block wx:if="{{execTabs[execIdx] === '报名'}}">
+          <view wx:if="{{item.hasForm}}" class="tb" hover-class="hover" data-i="{{index}}" data-mode="SIGN" bindtap="onDetail">报名详情</view>
+          <view wx:if="{{item.hasNote}}" class="tb" hover-class="hover" data-i="{{index}}" data-mode="NOTE" bindtap="onDetail">笔记详情</view>
+          <view wx:if="{{item.canPass}}" class="tb ok" hover-class="hover" data-i="{{index}}" data-status="PROGRESS" bindtap="onAudit">通过</view>
+          <view wx:if="{{item.canReject}}" class="tb no" hover-class="hover" data-i="{{index}}" data-status="FAIL" bindtap="onAudit">驳回</view>
+          <view wx:if="{{item.canApprove}}" class="tb ok" hover-class="hover" data-i="{{index}}" data-status="FINISH" bindtap="onAudit">审核通过</view>
+        </block>
+        <text wx:elif="{{execTabs[execIdx] === '执行'}}" style="color:{{isB ? item.doneColor : item.subColor}}">{{isB ? item.doneText : item.subText}}</text>
+        <text wx:elif="{{execTabs[execIdx] === '奖励'}}">奖励：{{item.money}}元</text>
+        <text wx:else>总奖励：{{item.money}}元</text>
+      </view>
+    </view>
+    <view wx:if="{{rowsLoading}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{rowsError && !rows.length}}" type="error" text="加载失败，请稍后重试" bind:action="resetRows" />
+    <empty wx:elif="{{!rows.length}}" />
+    <view wx:else class="load-more">{{rowsFinished ? '没有更多了' : '上拉加载更多'}}</view>
+  </view>
+
+  <!-- 数据：原大号数字（54rpx 粗） -->
+  <view wx:elif="{{current === 2}}" class="pane">
+    <view class="ocard">
+      <view class="ocard-title">任务执行</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.distribute}}</view><view class="statis-lg-name">派发人数</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.distributeDone}}</view><view class="statis-lg-name">已完成</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.distributeOpen}}</view><view class="statis-lg-name">未完成</view></view>
+      </view>
+    </view>
+    <view wx:if="{{!isB}}" class="ocard">
+      <view class="ocard-title">达人报名</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.apply}}</view><view class="statis-lg-name">报名人数</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.reject}}</view><view class="statis-lg-name">驳回人数</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.applyDone}}</view><view class="statis-lg-name">已完成</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{data.applyOpen}}</view><view class="statis-lg-name">未完成</view></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">任务奖励</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item"><view class="statis-lg-num money">{{data.totalMoney}}<text class="statis-lg-unit">元</text></view><view class="statis-lg-name">总奖金</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num money">{{data.paid}}<text class="statis-lg-unit">元</text></view><view class="statis-lg-name">已发放（{{data.ratio}}）</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num money">{{data.remain}}<text class="statis-lg-unit">元</text></view><view class="statis-lg-name">剩余金额</view></view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">任务完成</view>
+      <view class="statis-lg">
+        <view class="statis-lg-item"><view class="statis-lg-num">{{stat.total}}</view><view class="statis-lg-name">任务执行总数</view></view>
+        <view class="statis-lg-item"><view class="statis-lg-num">{{stat.undone}}</view><view class="statis-lg-name">未完成总数</view></view>
+      </view>
+      <!-- B1：「今日完成 / 昨日完成 / 近7天 / 近30天」折线原为假数据，接口确定前隐藏 -->
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view wx:else class="pane">
+    <view class="m-item col">
+      <view class="avatars">
+        <view wx:for="{{executors}}" wx:key="id" class="av">
+          <image src="{{item.avatar}}" mode="aspectFill" />
+          <ww-open-data wx:if="{{item.openid}}" type="userName" openid="{{item.openid}}" corpid="{{item.corpId}}" />
+        </view>
+        <view wx:if="{{!executors.length}}" class="no-exec">暂无执行人</view>
+      </view>
+      <view class="exec-all" hover-class="hover" bindtap="openExec"><text class="flex-1">查看全部任务执行人</text><text class="m-val">{{executorTotal}}人</text><view class="chev"></view></view>
+    </view>
+    <view wx:for="{{settings}}" wx:key="key" class="m-item" hover-class="hover" data-key="{{item.key}}" bindtap="onSetting">
+      <image class="m-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="m-main"><view class="m-name">{{item.name}}</view><view class="m-desc">{{item.desc}}</view></view>
+      <text class="m-val ellipsis">{{settingVals[item.key]}}</text><view class="chev"></view>
+    </view>
+  </view>
+</info-shell>
+<popup show="{{execShow}}" title="任务执行人员" round bind:close="closeExec">
+  <view wx:for="{{execAll}}" wx:key="id" class="ex-row pop">
+    <view class="ex-left">
+      <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="ex-info">
+        <ww-open-data wx:if="{{item.openid}}" type="userName" openid="{{item.openid}}" corpid="{{item.corpId}}" />
+        <view class="shop">{{item.shop}}</view>
+      </view>
+    </view>
+    <text style="color:{{item.doneColor}}">{{item.doneText}}</text>
+  </view>
+  <empty wx:if="{{!execAll.length}}" text="暂无执行人" />
+  <view slot="footer" class="pop-foot"><view class="btn block" hover-class="hover" bindtap="closeExec">关闭</view></view>
+</popup>
+<view wx:if="{{detailShow}}" class="drawer" catchtouchmove="noop">
+  <nav-header theme="white" title="{{detailMode === 'SIGN' ? '报名详情' : '笔记详情'}}" />
+  <view class="d-back" hover-class="hover" bindtap="closeDetail">‹ 返回</view>
+  <scroll-view scroll-y class="d-body">
+    <block wx:if="{{detailMode === 'SIGN'}}">
+      <view wx:for="{{detailList}}" wx:key="index" class="d-item">
+        <text>{{item.title}}：</text>
+        <image wx:if="{{item.type === 'image' && item.value}}" class="d-img" src="{{item.value}}" mode="aspectFill" data-url="{{item.value}}" bindtap="previewImg" />
+        <video wx:elif="{{item.type === 'video' && item.value}}" class="d-video" src="{{item.value}}" />
+        <text wx:else>{{item.value || '-'}}</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view wx:for="{{detailList}}" wx:key="index" class="d-note">
+        <view class="bold">笔记{{index + 1}}</view>
+        <view wx:if="{{item.name}}" class="d-line">笔记名称：{{item.name}}</view>
+        <view wx:if="{{item.note}}" class="d-line">笔记描述：{{item.note}}</view>
+        <view wx:if="{{item.image_url}}" class="d-line">笔记截图：<image class="d-img" src="{{item.image_url}}" mode="aspectFill" data-url="{{item.image_url}}" bindtap="previewImg" /></view>
+        <view wx:if="{{item.video_url}}" class="d-line">笔记视频：<video class="d-video" src="{{item.video_url}}" /></view>
+        <view hover-class="hover" wx:if="{{item.work_url}}" class="d-line t-primary" data-url="{{item.work_url}}" bindtap="copy">笔记链接地址：{{item.work_url}}（点击复制）</view>
+      </view>
+    </block>
+    <empty wx:if="{{!detailList.length}}" />
+  </scroll-view>
+</view>

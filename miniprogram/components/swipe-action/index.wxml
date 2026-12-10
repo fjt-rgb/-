@@ -1,0 +1,5 @@
+<wxs module="sw" src="./swipe.wxs"></wxs>
+<view class="sa">
+  <view class="act" style="width:{{width}}px" bindtap="onAction">{{text}}</view>
+  <view class="main" data-w="{{width}}" data-disabled="{{disabled}}" change:prop="{{sw.reset}}" prop="{{closeKey}}" bindtouchstart="{{sw.start}}" bindtouchmove="{{sw.move}}" bindtouchend="{{sw.end}}" bindtouchcancel="{{sw.end}}"><slot></slot></view>
+</view>

@@ -1,0 +1,34 @@
+<block wx:if="{{level === 1}}">
+  <view wx:if="{{groupState === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{groupState === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="loadGroups" />
+  <empty wx:elif="{{!groups.length}}" text="还没有分组" action="添加分组" bind:action="onAddGroup" />
+  <view wx:else class="groups">
+    <view wx:for="{{groups}}" wx:key="id" class="g-row" hover-class="hover" data-i="{{index}}" bindtap="onGroupTap">
+      <image class="g-ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png" mode="aspectFit" />
+      <text class="g-name ellipsis">{{item.name}}</text>
+      <text class="cnt">{{item.count}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+  <!-- 原 bottomButtonOne：灰底文字按钮条 -->
+  <view wx:if="{{groups.length}}" class="ph"></view>
+  <view wx:if="{{groups.length}}" class="foot"><view class="fb" hover-class="fb-hover" bindtap="onAddGroup">添加分组</view></view>
+</block>
+<block wx:else>
+  <view class="sub-head">
+    <text>关联{{noun}}<text class="t-3">（{{total}}）</text></text>
+    <text wx:if="{{!removeMode}}" class="t-primary link" hover-class="hover" bindtap="onManage">更多管理</text>
+  </view>
+  <view class="list">
+    <block wx:for="{{list}}" wx:key="id">
+      <stream-card wx:if="{{kind === 'stream'}}" item="{{item}}" checkable="{{removeMode}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+      <seller-card wx:else item="{{item}}" checkable="{{removeMode}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+    </block>
+  </view>
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="暂无数据" />
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+  <bottom-bar wx:if="{{removeMode}}" cancel-text="取消" confirm-text="移除（{{checkedCount}}）" bind:cancel="cancelRemove" bind:confirm="confirmRemove" />
+  <bottom-bar wx:else confirm-text="添加{{noun}}" bind:confirm="onAddItems" />
+</block>

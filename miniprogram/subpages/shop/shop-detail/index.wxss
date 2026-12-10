@@ -1,0 +1,63 @@
+@import "../common.wxss";
+/* 门店页签：复刻原 firstChild（.ocard / .statis-lg 为全局类） */
+.ocard-title .chev { margin-left: 8rpx; }
+.statis-lg-item { border-radius: 8rpx; }
+.t-hover { opacity: .6; }
+.kv-line { font-size: 26rpx; color: #999; margin-top: 12rpx; line-height: 1.5; }
+.tag-box { display: flex; flex-wrap: wrap; align-items: center; max-height: 144rpx; overflow: hidden; padding: 0 24rpx 24rpx; }
+.stag { max-width: 180rpx; margin: 12rpx 12rpx 0 0; padding: 2rpx 12rpx; border-radius: 6rpx; font-size: 22rpx; color: #fff; background: var(--color-primary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.no-tag { font-size: 26rpx; color: #999; }
+/* 多渠道门店彩卡（原 cardChild，底色取平台色） */
+.chan { display: flex; align-items: center; margin-top: 24rpx; padding: 24rpx; border-radius: 12rpx; color: #fff; }
+.chan:first-child { margin-top: 0; }
+.chan-avatar { flex: none; width: 80rpx; height: 80rpx; border-radius: 50%; margin-right: 24rpx; background: rgba(255,255,255,.3); }
+.chan-name { flex: 1; min-width: 0; font-size: 30rpx; font-weight: bold; }
+.chan-right { flex: none; max-width: 40%; margin-left: 24rpx; text-align: right; color: rgba(255,255,255,.8); }
+.chan-status { font-size: 28rpx; }
+.chan-code { margin-top: 8rpx; font-size: 24rpx; }
+/* 经营页签：原 typeList 行 */
+.type-item { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-top: 1rpx solid rgba(0,0,0,.07); font-size: 28rpx; color: #333; }
+.type-icon { flex: none; width: 40rpx; height: 40rpx; margin-right: 24rpx; }
+.sk-card { padding: 24rpx; }
+.sk-line { height: 32rpx; margin: 16rpx 0; }
+.sk-line.short { width: 50%; }
+/* 数据页签：原 tabList（白底 AtTag，选中青底白字） */
+.seg { display: flex; gap: 12rpx; margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 8rpx; }
+.seg-item { flex: 1; text-align: center; padding: 12rpx 0; font-size: 26rpx; color: #333; border-radius: 12rpx; }
+.seg-item.on { background: var(--color-primary-light); color: #fff; }
+.ph { padding: 60rpx 0; text-align: center; font-size: 26rpx; color: var(--color-text-3); }
+.blocks { display: flex; flex-wrap: wrap; padding: 0 12rpx 12rpx; }
+.block { width: calc(50% - 24rpx); margin: 0 12rpx 20rpx; padding: 20rpx; background: #f7f7f7; border-radius: 8rpx; }
+.block-n { font-size: 24rpx; color: var(--color-text-3); }
+.block-v { font-size: 34rpx; font-weight: bold; margin-top: 4rpx; }
+.ratios { display: flex; gap: 12rpx; margin-top: 8rpx; font-size: 22rpx; }
+.ratio text { margin-right: 4rpx; }
+.up { color: #26bf4c; }
+.down { color: #ff3c32; }
+.gray-card { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 8rpx; }
+.gray-title { display: flex; align-items: baseline; font-size: 28rpx; color: #333; margin-bottom: 8rpx; }
+.gray-sub { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #333; }
+/* 原 contactItem：灰底，名称 24rpx 灰在上、数字 36rpx 在下 */
+.six { display: flex; flex-wrap: wrap; background: #f0f0f0; border-radius: 8rpx; padding: 8rpx 24rpx; }
+.six-i { width: 33.33%; padding: 12rpx 0; }
+.six-v { font-size: 36rpx; color: #333; line-height: 1.3; }
+.six-n { font-size: 24rpx; color: #999; }
+/* 设置页签：原 managerList，每项独立卡片 */
+.mgr { margin-top: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.mgr-row { display: flex; align-items: flex-start; }
+.mgr-icon { flex: none; width: 40rpx; height: 40rpx; margin: 4rpx 24rpx 0 0; }
+.mgr-text { flex: 1; min-width: 0; margin-right: 16rpx; }
+.mgr-title { display: flex; align-items: center; justify-content: space-between; }
+.mgr-name { flex: none; font-size: 30rpx; color: #333; }
+.mgr-v { min-width: 0; max-width: 330rpx; margin-left: 24rpx; font-size: 24rpx; color: #999; }
+.mgr-note { margin-top: 6rpx; font-size: 24rpx; color: #999; }
+.mgr-row .chev { margin-top: 14rpx; }
+.mgr-count { display: flex; align-items: center; min-height: 88rpx; padding-top: 24rpx; border-top: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; }
+.members { display: flex; flex-wrap: wrap; margin: 0 -2%; }
+.member { width: 16%; margin: 0 2% 24rpx; display: flex; flex-direction: column; align-items: center; border-radius: 12rpx; }
+.avatar-wrap { position: relative; width: 96rpx; height: 96rpx; }
+.avatar { display: block; width: 96rpx; height: 96rpx; border-radius: 12rpx; background: #f1f1f1; }
+.role { position: absolute; top: 0; right: 0; padding: 0 6rpx; border-radius: 0 12rpx 0 12rpx; font-size: 18rpx; line-height: 28rpx; white-space: nowrap; color: #fff; background: #fa8f25; }
+.role.admin { background: #26bf4c; }
+.member-name { width: 100%; text-align: center; font-size: 24rpx; color: #999; margin-top: 8rpx; }
+.circle { box-sizing: border-box; width: 96rpx; height: 96rpx; line-height: 90rpx; text-align: center; border: 2rpx dashed #999; border-radius: 12rpx; font-size: 54rpx; color: #666; }

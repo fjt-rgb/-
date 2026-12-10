@@ -1,0 +1,27 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/product",
+      "name": "pkg-com-product",
+      "pages": [
+        "index",
+        "product-list-new/index",
+        "product-edit-new/index",
+        "product-info/index",
+        "product-detail/index",
+        "product-list/index",
+        "product-shop-list/index"
+      ]
+    },
+    {
+      "root": "pages/subpackage/group",
+      "name": "pkg-group",
+      "pages": ["group-list/index", "pick-list/index", "single-select/index"]
+    },
+    {
+      "root": "pages/store-product",
+      "name": "pkg-store-product",
+      "pages": ["list/index", "form/index", "catalog/index"]
+    }
+  ]
+}

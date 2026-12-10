@@ -1,0 +1,40 @@
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+
+<!-- 一级：分组行 -->
+<block wx:elif="{{!id}}">
+  <view class="list">
+    <view wx:for="{{groups}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onGroup">
+      <image class="gi" src="{{icon}}" />
+      <text class="gn">{{item.name}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+  <empty wx:if="{{!groups.length}}" text="暂无数据" />
+  <bottom-bar confirm-text="添加分组" bind:confirm="onAddGroup" />
+</block>
+
+<!-- 二级：关联内容 -->
+<block wx:else>
+  <view class="dh">关联内容<text class="cnt">{{items.length}}</text></view>
+  <view class="list">
+    <block wx:if="{{kind === 'material'}}">
+      <material-card wx:for="{{items}}" wx:key="id" item="{{item}}" type-name="{{item._type}}" seller-id="{{sellerId}}" footer
+        checkable="{{removing}}" checked="{{checked[item.id]}}" bind:open="onOpenMaterial" bind:edit="onEditMaterial" bind:check="onCheck" />
+    </block>
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onOpenItem">
+        <view wx:if="{{removing}}" class="ck {{checked[item.id] ? 'on' : ''}}"></view>
+        <image class="cv" src="{{item.cover || channelIcon}}" mode="aspectFill" />
+        <view class="bd">
+          <view class="tt"><text class="tn">{{item.title}}</text><text wx:if="{{item.type}}" class="tag">{{item.type}}</text></view>
+          <view class="ds">{{item.desc || '暂无描述'}}</view>
+        </view>
+        <view wx:if="{{!removing}}" class="chev"></view>
+      </view>
+    </block>
+  </view>
+  <empty wx:if="{{!items.length}}" text="暂无数据" />
+  <bottom-bar wx:if="{{removing}}" cancel-text="取消" confirm-text="移除" bind:cancel="onCancelRemove" bind:confirm="onConfirmRemove" />
+  <bottom-bar wx:else cancel-text="更多管理" confirm-text="添加{{meta.item}}" bind:cancel="onMore" bind:confirm="onAddItems" />
+</block>

@@ -1,0 +1,17 @@
+/* 原 business-center/seat：.shopCard 筛选卡 + .shopItem 席位卡 */
+.search-card { margin: 20rpx 24rpx 0; padding-bottom: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.pad { padding: 0 24rpx; }
+/* 原 .shopCardHeader .shopCount：34rpx 深色 */
+.count { padding: 16rpx 24rpx 0; font-size: 32rpx; color: #333; }
+/* 原 .shopItem：名称 32rpx 粗、状态文字色、说明行 26rpx #333 单行省略、右下角时间 */
+.card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.c-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8rpx; }
+.c-name { flex: 1; min-width: 0; font-size: 32rpx; font-weight: bold; color: #333; }
+.st { flex: none; margin-left: 16rpx; font-size: 24rpx; }
+.c-body { display: flex; justify-content: space-between; align-items: flex-end; }
+.c-notes { flex: 1; min-width: 0; }
+.c-note { font-size: 26rpx; color: #333; line-height: 50rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.c-time { font-size: 24rpx; color: #999; margin-left: 16rpx; line-height: 50rpx; white-space: nowrap; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st.idle { color: #26bf4c; }
+.st.used { color: #fa8f25; }

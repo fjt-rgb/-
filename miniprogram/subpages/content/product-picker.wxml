@@ -1,0 +1,23 @@
+<tabs items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
+<search-bar wx:if="{{tab !== 2}}" placeholder="请输入商品名称" bind:search="onSearch" />
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="item">
+    <image class="img" src="{{item.img}}" mode="aspectFill" lazy-load />
+    <view class="info">
+      <view class="tt">{{item.title}}</view>
+      <view class="sub"><text>库存{{item.stock}}</text><text wx:if="{{item.shop}}" class="shop">{{item.shop}}</text></view>
+      <view class="foot">
+        <view class="money">
+          <view wx:if="{{item.earn}}" class="earn">赚<text class="ev">¥{{item.earn}}</text></view>
+          <view class="price">售价 ¥{{item.price}}<text wx:if="{{item.rate}}" class="rate">佣金率{{item.rate}}</text></view>
+        </view>
+        <view class="btn {{added[item.id] ? 'on' : ''}} {{busy === item.id ? 'dis' : ''}}" data-i="{{index}}" bindtap="onTap">{{busy === item.id ? '处理中' : (added[item.id] ? '已添加' : '添加')}}</view>
+      </view>
+    </view>
+  </view>
+  <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+  <empty wx:elif="{{finished && !list.length}}" text="暂无商品" />
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
+</view>
+<bottom-bar wx:if="{{mode === 'channel'}}" confirm-text="完成" bind:confirm="onDone" />

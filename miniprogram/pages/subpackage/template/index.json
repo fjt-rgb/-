@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "模板",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f6f7",
+  "usingComponents": { "empty": "/components/empty/index" }
+}

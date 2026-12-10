@@ -1,0 +1,35 @@
+<!-- 门店标签详情（复刻原 shop-tag-Info：白底行列表 图标 + 名称 + ›，移除态右侧勾选；底部灰底三项文字按钮） -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:else class="page">
+  <view class="head">
+    <text class="head-name ellipsis">{{tag ? tag.name : (tagState === 'error' ? '标签加载失败' : '加载中…')}}</text>
+    <text class="head-count">关联门店 {{total}} 家</text>
+  </view>
+  <view class="list">
+    <view wx:for="{{list}}" wx:key="id" class="item" hover-class="hover" data-i="{{index}}" bindtap="onCard">
+      <image class="icon" src="{{item._cover || 'https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg'}}" mode="aspectFill" lazy-load />
+      <view class="main">
+        <view class="name ellipsis">{{item.name || '未命名门店'}}</view>
+        <view wx:if="{{item._addr}}" class="addr ellipsis">{{item._addr}}</view>
+      </view>
+      <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+      <view wx:else class="chev"></view>
+    </view>
+    <view wx:if="{{loading && !list.length}}" class="sk-wrap"><view class="sk sk-line"></view><view class="sk sk-line"></view><view class="sk sk-line short"></view></view>
+  </view>
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="暂无关联门店" action="添加门店" bind:action="onAdd" />
+  <view wx:elif="{{loading && list.length}}" class="load-more">加载中…</view>
+  <view wx:elif="{{error}}" class="load-more" hover-class="t-hover" bindtap="loadMore">加载失败，点击重试</view>
+
+  <view class="foot-ph"></view>
+  <view wx:if="{{!removing}}" class="foot">
+    <view class="foot-t" hover-class="foot-hover" bindtap="onAdd">添加门店</view>
+    <view class="foot-t" hover-class="foot-hover" bindtap="onRemoveMode">移除门店</view>
+    <view class="foot-t" hover-class="foot-hover" bindtap="onRename">修改标签</view>
+  </view>
+  <view wx:else class="foot two">
+    <view class="fb ghost" hover-class="t-hover" bindtap="onRemoveCancel">取消</view>
+    <view class="fb ok" hover-class="t-hover" bindtap="onRemoveConfirm">移除{{checkedCount ? '(' + checkedCount + ')' : ''}}</view>
+  </view>
+</view>

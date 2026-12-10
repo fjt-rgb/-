@@ -1,0 +1,1 @@
+<view class="page"><menu-group variant="cards" items="{{items}}" /></view>

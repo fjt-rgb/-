@@ -1,0 +1,52 @@
+.shell { min-height: 100vh; }
+.shell.has-tabs { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+.head { position: relative; background: var(--color-primary, #13c2c2); color: #fff; }
+.head.sub, .hero.sub { background: var(--color-sub, #ff7007); }
+.head-bar { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; }
+.head-title { font-size: 32rpx; font-weight: 500; max-width: 50%; }
+.back { position: absolute; left: 0; top: 0; bottom: 0; width: 88rpx; display: flex; align-items: center; justify-content: center; }
+.arrow { width: 20rpx; height: 20rpx; border-left: 4rpx solid #fff; border-bottom: 4rpx solid #fff; transform: rotate(45deg); }
+.hero { position: relative; display: flex; align-items: center; padding: 40rpx 50rpx 84rpx; background: var(--color-primary, #13c2c2); color: #fff; }
+.hero-icon { width: 60rpx; height: 60rpx; border-radius: 8rpx; flex: none; }
+.hero-info { flex: 1; min-width: 0; margin-left: 24rpx; }
+.hero-title { font-size: 30rpx; font-weight: bold; }
+.hero-desc { font-size: 24rpx; line-height: 1.4; margin-top: 4rpx; opacity: .95; }
+.hero-qr { width: 45rpx; height: 45rpx; margin-left: 24rpx; flex: none; }
+.hero-more { flex: none; display: flex; align-items: center; justify-content: center; width: 64rpx; height: 64rpx; margin: 0 -12rpx 0 12rpx; font-size: 36rpx; font-weight: bold; letter-spacing: 2rpx; }
+.hero-more-hover { opacity: .6; }
+
+.container { padding: 0 24rpx 24rpx; margin-top: -50rpx; position: relative; }
+.plain { position: relative; padding-bottom: 24rpx; }
+.plain-more { text-align: right; padding: 0 36rpx; font-size: 40rpx; font-weight: bold; color: var(--color-text-2, #666); }
+
+.create { display: flex; align-items: center; padding: 28rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+.create.hover { background: #f7f7f7; }
+.create-icon { width: 42rpx; height: 42rpx; margin-right: 12rpx; flex: none; }
+.create-text { flex: 1; font-size: 30rpx; font-weight: bold; color: #333; }
+.chev { width: 16rpx; height: 16rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); }
+
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: #fff; padding-bottom: env(safe-area-inset-bottom); border-top: 1rpx solid #eee; }
+/* 原 InfoPage 页脚 AtTabBar：高约 10vh、图标 26px、文字 13px、未选中 #333 */
+.tab { flex: 1; height: 140rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 26rpx; color: #333; }
+.tab.on { color: var(--color-primary, #13c2c2); }
+.tab-icon { width: 52rpx; height: 52rpx; margin-bottom: 8rpx; }
+
+.qr-mask { position: fixed; inset: 0; z-index: 200; background: #f5f6f7; display: flex; flex-direction: column; }
+.qr-head { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 10vh; padding-bottom: 24rpx; }
+.qr-x { position: absolute; left: 24rpx; bottom: 16rpx; font-size: 56rpx; line-height: 1; color: #333; padding: 0 12rpx; }
+.qr-title { font-size: 32rpx; }
+.qr-body { padding: 72rpx 54rpx; }
+.qr-card { background: #fff; border-radius: 24rpx; overflow: hidden; }
+.qr-card-head { padding: 32rpx; background: var(--color-primary, #13c2c2); color: #fff; }
+.qr-card-title { font-size: 32rpx; font-weight: bold; }
+.qr-card-name { font-size: 26rpx; margin-top: 8rpx; }
+.qr-img-wrap { padding: 48rpx 80rpx 16rpx; }
+.qr-img { width: 100%; }
+.qr-ph { height: 480rpx; line-height: 480rpx; text-align: center; color: #999; background: #fafafa; }
+.qr-note { text-align: center; color: #999; font-size: 24rpx; padding: 16rpx 0 40rpx; }
+.qr-save { margin-top: 48rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 12rpx; background: var(--color-primary, #13c2c2); color: #fff; font-size: 30rpx; }
+.qr-save.dis { opacity: .5; }
+.hero-arrow { font-weight: normal; opacity: .8; }

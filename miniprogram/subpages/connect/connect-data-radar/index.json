@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "数据雷达", "usingComponents": { "tabs": "/components/tabs/index", "empty": "/components/empty/index", "chart-options": "/components/chart-options/index" } }

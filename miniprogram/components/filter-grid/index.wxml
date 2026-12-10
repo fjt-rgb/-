@@ -1,0 +1,9 @@
+<view wx:if="{{items.length}}" class="card">
+  <view class="head"><chart-options title="{{title}}" items="{{tabs}}" current="{{current}}" bind:change="onTab" /></view>
+  <view wx:for="{{shown}}" wx:key="index" wx:for-item="row" wx:for-index="r" class="row {{r === shown.length - 1 && !foldable ? 'last' : ''}}">
+    <view wx:for="{{row}}" wx:key="_i" class="cell" style="flex: 0 0 {{100 / columns}}%" data-i="{{item._i}}" bindtap="onItem" hover-class="cell-hover">
+      <view class="txt {{item._on ? 'on' : ''}}"><view class="label {{item.sub !== undefined && item.sub !== '' ? '' : 'two'}}">{{item.label}}</view><view wx:if="{{item.sub !== undefined && item.sub !== ''}}" class="sub">{{item.sub}}</view></view>
+    </view>
+  </view>
+  <view wx:if="{{foldable}}" class="fold" hover-class="cell-hover" bindtap="onFold"><text>{{expanded ? '收起' : '展开'}}</text><view class="arr {{expanded ? 'up' : ''}}"></view></view>
+</view>

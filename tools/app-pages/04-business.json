@@ -1,0 +1,16 @@
+{
+  "subpackages": [
+    {
+      "root": "pages/subpackage/business-center",
+      "name": "business-center",
+      "pages": [
+        "index",
+        "seat/index",
+        "seller-list/index",
+        "refund-list/index",
+        "shopall-list/index",
+        "shop-seatlist/index"
+      ]
+    }
+  ]
+}

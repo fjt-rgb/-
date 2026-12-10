@@ -1,0 +1,11 @@
+<view class="page">
+  <rich-text wx:if="{{state === 'ready'}}" nodes="{{html}}" user-select />
+  <view wx:elif="{{state === 'loading'}}" class="sk-wrap">
+    <view class="sk sk-title"></view>
+    <view class="sk"></view>
+    <view class="sk"></view>
+    <view class="sk sk-short"></view>
+  </view>
+  <empty wx:elif="{{state === 'empty'}}" text="内容不存在或已下线" />
+  <empty wx:else type="error" text="加载失败" bind:action="onRetry" />
+</view>

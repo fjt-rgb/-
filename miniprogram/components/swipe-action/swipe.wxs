@@ -1,0 +1,54 @@
+// 左滑露出右侧操作：拖动在视图层完成（wxs），不走 setData
+var sx = 0;
+var sy = 0;
+var dir = 0;
+var base = 0;
+
+function start(e, ins) {
+  var t = e.touches[0];
+  sx = t.clientX;
+  sy = t.clientY;
+  dir = 0;
+  base = e.instance.getState().x || 0;
+}
+
+function move(e, ins) {
+  var d = e.instance.getDataset();
+  if (d.disabled) return;
+  var t = e.touches[0];
+  var dx = t.clientX - sx;
+  var dy = t.clientY - sy;
+  if (!dir) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    dir = Math.abs(dx) > Math.abs(dy) ? 1 : 2;
+  }
+  if (dir !== 1) return;
+  var x = Math.min(0, Math.max(-d.w, base + dx));
+  e.instance.getState().x = x;
+  e.instance.setStyle({ transform: 'translateX(' + x + 'px)', transition: 'none' });
+  return false;
+}
+
+function end(e, ins) {
+  var d = e.instance.getDataset();
+  var st = e.instance.getState();
+  if (dir !== 1) {
+    // 已展开时点一下内容区：收起
+    if (dir === 0 && (st.x || 0) < 0) {
+      st.x = 0;
+      e.instance.setStyle({ transform: 'translateX(0px)', transition: 'transform .2s' });
+      return false;
+    }
+    return;
+  }
+  var open = (st.x || 0) < -d.w / 3;
+  st.x = open ? -d.w : 0;
+  e.instance.setStyle({ transform: 'translateX(' + st.x + 'px)', transition: 'transform .2s' });
+}
+
+function reset(nv, ov, owner, ins) {
+  ins.getState().x = 0;
+  ins.setStyle({ transform: 'translateX(0px)', transition: 'transform .2s' });
+}
+
+module.exports = { start: start, move: move, end: end, reset: reset };

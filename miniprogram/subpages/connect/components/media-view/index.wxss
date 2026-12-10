@@ -1,0 +1,8 @@
+.item { margin-top: 20rpx; }
+.text { font-size: 28rpx; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
+.big { width: 100%; display: block; border-radius: 8rpx; }
+.grid { display: flex; flex-wrap: wrap; }
+.cell { width: 31%; height: 200rpx; margin: 0 2% 2% 0; border-radius: 8rpx; }
+.video { width: 100%; }
+.addr { display: flex; align-items: center; font-size: 26rpx; color: var(--color-text-2); }
+.addr-ic { width: 32rpx; margin-right: 8rpx; }

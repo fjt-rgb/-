@@ -1,0 +1,39 @@
+<!-- 统一选择页 -->
+<nav-header title="{{title}}" theme="brand" back />
+<view class="top">
+  <search-bar placeholder="{{placeholder}}" value="{{nameLike}}" bind:search="onSearch" />
+  <scroll-view wx:if="{{mode === 'multi' && selected.length}}" class="chips" scroll-x enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{selected}}" wx:key="id" class="chip" data-i="{{index}}" bindtap="onUnpick">{{item.name || item.id}} ×</view>
+  </scroll-view>
+</view>
+
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="item {{selectedMap[item.id] ? 'on' : ''}}" hover-class="hover" data-i="{{index}}" bindtap="onItem">
+    <view class="{{mode === 'single' ? 'radio' : 'check'}} {{selectedMap[item.id] ? 'on' : ''}}"></view>
+    <block wx:if="{{kind === 'joinWay'}}">
+      <image wx:if="{{item.qrCode}}" class="qr" src="{{item.qrCode}}" mode="aspectFit" lazy-load />
+      <view class="flex-1">
+        <view class="name ellipsis">{{item.name}}（群链接）</view>
+        <view class="sub"><text class="{{item.closed ? 't-3' : 'ok'}}">{{item.closed ? '关闭' : '正常'}}</text></view>
+        <view class="sub ellipsis">群链接：{{item.link || '-'}}</view>
+      </view>
+    </block>
+    <view wx:else class="flex-1">
+      <view class="name ellipsis">{{item.name}}</view>
+      <view wx:if="{{item._addr}}" class="sub ellipsis">{{item._addr}}</view>
+      <view wx:if="{{item._note}}" class="note">{{item._note}}</view>
+    </view>
+  </view>
+</view>
+<empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="{{nameLike ? '没有符合条件的结果' : '暂无可选数据'}}" action="{{kind === 'joinWay' ? '新建裂变群' : ''}}" bind:action="onNewJoinWay" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<view wx:elif="{{error}}" class="load-more" hover-class="b-hover" bindtap="loadMore">加载失败，点击重试</view>
+<view wx:elif="{{finished && list.length > 10}}" class="load-more">没有更多了</view>
+
+<view class="bar-ph"></view>
+<view class="bar">
+  <view class="b ghost" hover-class="b-hover" bindtap="onCancel">取消</view>
+  <view wx:if="{{kind === 'joinWay'}}" class="b ghost" bindtap="onNewJoinWay">新建裂变群</view>
+  <view class="b ok" hover-class="b-hover" bindtap="onConfirm">确定{{mode === 'multi' && selected.length ? '(' + selected.length + ')' : ''}}</view>
+</view>

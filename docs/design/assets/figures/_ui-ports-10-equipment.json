@@ -1,0 +1,132 @@
+[
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-01",
+  "hash": "#s=home",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备首页 · 设备 Tab、管理 Tab 与无设备",
+  "sub": "InfoPage 橙色自定义头 + 头卡 + 页内底部 Tab（设备 · 管理）",
+  "caption": "左：设备 Tab，企业全部设备数、设备类型（前 5 个自定义类型）、设备工具、最新动态，「共有设备类型 10 种」是写死文案；中：管理 Tab 四个管理入口；右：没有设备与自定义类型时的空状态。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-02",
+  "hash": "#s=list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备列表 · 主屏、批量操作与「...」",
+  "sub": "筛选类型「分组」+ 分组宫格、搜索、类型 / 标签筛选；大图卡片；Table 底栏",
+  "caption": "左：列表主屏，卡片显示类型角标、管理员、标签、巡检状态，「...」与「填写巡检」；中：批量态，左侧勾选圈 + 「已选择 n 条数据」，底栏换成编辑标签 / 回收 / 取消编辑；右：「...」动作单只有删除。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-03",
+  "hash": "#s=list-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备列表 · 类型 Picker、删除确认与无设备",
+  "sub": "原生 Picker；wx.showModal；空状态",
+  "caption": "左：类型筛选是原生 Picker，选项里没有「全部类型」；中：删除确认「确认删除此设备？」；右：「现有设备0个」+ 暂无数据。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-04",
+  "hash": "#s=info",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备详情 · 主屏、设备信息与设备码",
+  "sub": "青色自定义头；状态、最新动态、标签、巡检项目统计；两个 AtFloatLayout",
+  "caption": "左：设备详情，右上「...」被胶囊按钮遮住；中：设备信息浮层，顶部标题为空（读 title 字段）；右：全屏设备码浮层，卡片里设备名同样为空。小程序码为示意图形，不可扫。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-05",
+  "hash": "#s=info-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备详情 · 无巡检记录、「...」与删除确认",
+  "sub": "默认「正常」；动作单只有删除；删除确认后返回",
+  "caption": "左：还没有巡检记录时状态仍显示「正常」、「暂无巡检动态」「暂无标签」「近20次未出现异常」；中：「...」动作单；右：删除确认弹窗。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-06",
+  "hash": "#s=edit",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择类型与创建设备",
+  "sub": "公共选择类型页 → 「创建」页（设备 / 设置两个 Tab）",
+  "caption": "左：选择类型，系统分类「生产设备」三类带「系统」角标，其后是企业自定义类型；中：创建 · 设备 Tab，基本信息与责任人，底部取消 / 保存；右：创建 · 设置 Tab，设备分组与设备标签。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-07",
+  "hash": "#s=inspect",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "填写巡检",
+  "sub": "逐项 ✓ / ✗ + 上报设备状态 + 备注",
+  "caption": "左：未选完时「提交」半透明，顶部设备名为空白；中：全部选完可提交，备注不会随提交保存；右：toast「操作成功」后返回。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-08",
+  "hash": "#s=record",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备检查记录与巡检记录",
+  "sub": "青色导航栏；按月 / 日分组；记录详情 AtCard",
+  "caption": "左：检查记录（只取第一页）；中：点开 12-08 的异常记录，详情因状态拼写判断仍显示「正常」，执行人为空；右：没有记录时整页留白。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-09",
+  "hash": "#s=tpl",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "巡检模板列表、选择模式与编辑",
+  "sub": "列表 · choose=true · 添加巡检模板",
+  "caption": "左：巡检模板列表，底部「新增模版」；中：选择模式，标题「请选择巡检模板」，末行「不选择巡检模版」；右：添加巡检模板，第 2 项左滑出「删除」，▼ ▲ 只是图标。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-10",
+  "hash": "#s=group",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备分组、组内设备与选择设备",
+  "sub": "equipment-group-list 一级 / 二级 · equipment-select-list",
+  "caption": "左：设备分组一级列表，底部「添加分组」；中：组内设备，「关联内容」+ 设备卡，底部添加设备 / 更多管理；右：选择设备，逐条「加设备」/「已添加」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-11",
+  "hash": "#s=edit-more",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择列表（类型 / 分组）与自定义类型配置",
+  "sub": "group-select-list 两种用法；自定义类型带出「其他配置」",
+  "caption": "左：设备类型的选择列表，固定 7 类 + 自定义类型，末行文案却是「不选择分组」；中：选自定义类型后多出「其他配置」卡；右：设备分组的选择列表。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-12",
+  "hash": "#s=group-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备分组 · 更多管理、移除设备与添加分组",
+  "sub": "AtActionSheet · 移除勾选态 · AtModal",
+  "caption": "左：组内「更多管理」动作单，组内有设备时「移除设备」反而是灰字；中：移除设备勾选态，底部取消 / 移除；右：添加分组弹窗。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/10-equipment/index.html",
+  "slug": "ui-equip-13",
+  "hash": "#s=list-batch",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设备列表 · 批量编辑标签与回收",
+  "sub": "两个确认弹窗 + 未勾选提示",
+  "caption": "左：批量编辑标签确认；中：批量回收确认；右：未勾选就点操作时的 toast。示意数据，不是运行截图。"
+ }
+]

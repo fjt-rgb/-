@@ -1,0 +1,26 @@
+<view wx:if="{{state === 'loading'}}" class="sk"><view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="sk-row"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<block wx:elif="{{!editing}}">
+  <view class="group">
+    <view class="item"><text class="lb">头像</text><image class="av" src="{{info.avatar || AVATAR_NONE}}" /></view>
+    <view class="item"><text class="lb">名称</text><text class="v">{{info.name}}</text></view>
+    <view class="item"><text class="lb">性别</text><text class="v">{{info.gender}}</text></view>
+    <view class="item"><text class="lb">来源</text><text class="v">{{info.addWay}}</text></view>
+    <view class="item"><text class="lb">渠道</text><text class="v">{{info.state}}</text></view>
+  </view>
+  <view wx:if="{{fields.length}}" class="group">
+    <view class="g-title">企业自定义字段</view>
+    <view wx:for="{{fields}}" wx:key="name" class="item" hover-class="hover" data-i="{{index}}" bindtap="onEdit">
+      <text class="lb">{{item.name}}</text>
+      <text class="v {{item.value ? '' : 'ph'}}">{{item.value || '未填写'}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+</block>
+<block wx:else>
+  <view class="group">
+    <view class="g-title">{{editing.name}}</view>
+    <view class="edit"><input class="ipt" value="{{value}}" placeholder="请输入{{editing.name}}" maxlength="100" focus bindinput="onInput" /></view>
+  </view>
+  <bottom-bar confirm-text="保存" cancel-text="取消" loading="{{saving}}" bind:confirm="onSave" bind:cancel="onCancel" />
+</block>

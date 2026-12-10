@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="box">
+    <view class="h">定义应用功能</view>
+    <view class="hd">设置应用对应的功能</view>
+    <view wx:for="{{apps}}" wx:key="key" class="row" hover-class="hover" data-i="{{index}}" bindtap="onApp">
+      <view class="m">
+        <view class="n">{{item.title}}</view>
+        <view class="d">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</view>

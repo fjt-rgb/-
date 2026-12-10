@@ -1,0 +1,15 @@
+.placeholder { height: calc(132rpx + env(safe-area-inset-bottom)); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 24rpx; padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 10px rgba(0,0,0,.1); }
+.b { flex: 1; height: 84rpx; line-height: 84rpx; text-align: center; border-radius: 12rpx; font-size: 30rpx; }
+.ok { background: #4ed1d1; color: #fff; }
+.ok.dis { opacity: .5; }
+.cancel { background: #fafafa; color: #4ed1d1; }
+.b-hover { opacity: .8; }
+/* tool：原 List 页脚 AtTabBar（白底、顶部细线、图标 26px、文字 13px #333） */
+.placeholder.tool { height: calc(140rpx + env(safe-area-inset-bottom)); }
+.bar.tool { gap: 0; padding: 0 0 env(safe-area-inset-bottom); box-shadow: none; border-top: 1rpx solid #eee; }
+.t { flex: 1; height: 140rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 26rpx; color: #333; }
+.t.dis { opacity: .4; }
+.t-hover { background: #f7f7f7; }
+.t-icon { width: 52rpx; height: 52rpx; margin-bottom: 8rpx; }
+.t.danger { color: #ff3c32; }

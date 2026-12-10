@@ -1,0 +1,4 @@
+.sa { position: relative; overflow: hidden; }
+.act { position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: var(--color-danger); color: #fff; font-size: 30rpx; }
+.main { position: relative; z-index: 1; width: calc(100% + 2px); background: #fff; }
+/* 内容层宽出 2px 由 .sa 裁掉：避免亚像素取整时右缘露出一条删除按钮的红线 */

@@ -1,0 +1,21 @@
+.body { padding: 0 24rpx 24rpx; }
+.ipt { text-align: right; font-size: 28rpx; }
+.sub { padding: 24rpx 0 12rpx; font-size: 26rpx; color: #666; }
+.staffs { display: flex; flex-wrap: wrap; }
+.staff { display: flex; align-items: center; width: 48%; margin: 0 2% 16rpx 0; padding: 12rpx; background: #f7f7f7; border-radius: 8rpx; }
+.av { width: 56rpx; height: 56rpx; border-radius: 50%; margin-right: 12rpx; background: #b9c6d3; }
+.nm { flex: 1; font-size: 26rpx; }
+.x { padding: 0 8rpx; color: #999; font-size: 32rpx; }
+.add { width: 48%; height: 80rpx; line-height: 80rpx; text-align: center; border: 2rpx dashed #13c2c2; color: #13c2c2; border-radius: 8rpx; font-size: 26rpx; }
+.foot { display: flex; padding: 20rpx 24rpx; }
+.b { flex: 1; margin: 0 12rpx; height: 80rpx; line-height: 80rpx; text-align: center; border-radius: 12rpx; font-size: 28rpx; }
+.cancel { background: #fafafa; color: #4ed1d1; }
+.ok { background: #13c2c2; color: #fff; }
+.ok.dis { opacity: .6; }
+.fi { display: flex; align-items: center; min-height: 100rpx; padding: 0 24rpx; border-bottom: 1rpx solid #f2f2f2; font-size: 28rpx; }
+.fi-v { display: block; padding: 24rpx; }
+.fi-l { flex: none; color: #333; }
+.fi-v .fi-l { margin-bottom: 16rpx; }
+.fi-req { color: #ff4d4f; margin-left: 4rpx; }
+.fi-c { flex: 1; min-width: 0; margin-left: 24rpx; }
+.fi-v .fi-c { margin-left: 0; }

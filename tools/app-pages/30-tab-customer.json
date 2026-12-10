@@ -1,0 +1,24 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/customer",
+      "name": "pkg-customer",
+      "pages": [
+        "user-detail/index",
+        "customer-field/index",
+        "follower-list/index",
+        "customer-followup/index",
+        "record-list/index",
+        "seller-detail/index",
+        "index/index",
+        "customer-list/index",
+        "clientele/index",
+        "groupchat-detail/index",
+        "clientele-group-list/index",
+        "inspection-template-list/index",
+        "customer-edit/index",
+        "customer-limit/index"
+      ]
+    }
+  ]
+}

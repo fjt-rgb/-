@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "分组",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "stream-card": "../components/stream-card/index",
+    "seller-card": "../components/seller-card/index"
+  }
+}

@@ -1,0 +1,10 @@
+.list { margin: 20rpx 24rpx; background: #fff; border-radius: var(--radius); }
+.row { display: flex; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); }
+.addr { flex: 1; min-width: 0; font-size: 28rpx; }
+.ops text { margin-left: 24rpx; font-size: 26rpx; }
+.add { justify-content: center; border-bottom: 0; font-size: 28rpx; }
+.pf { padding: 24rpx 32rpx; }
+.ta { width: 100%; height: 200rpx; padding: 16rpx; border-radius: 8rpx; background: var(--color-bg-page); font-size: 28rpx; }
+.pop-foot { display: flex; gap: 24rpx; padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom)); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

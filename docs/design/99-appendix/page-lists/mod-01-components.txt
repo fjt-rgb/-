@@ -1,0 +1,12 @@
+compon/list/catalog-list/index	分类列表
+compon/list/template-list/index	类型列表
+compon/list/type-base-list/index	类型列表
+compon/list/trends-list/index	所有动态
+compon/list/select-type-list/index	选择类型
+compon/add/template-tool/index	添加类型
+compon/add/template-preview/index	预览
+compon/tag/tag-select-list/index	标签列表
+compon/tag-select/index	选择标签
+compon/staff-select/index	选择员工
+compon/staff-selectTwo/index	选择员工
+compon/shop-select/index	选择门店

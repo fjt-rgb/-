@@ -1,0 +1,16 @@
+<search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onRow">
+    <image class="ic" src="{{icon}}" mode="aspectFit" />
+    <text class="flex-1 ellipsis">{{item.title}}</text>
+    <image wx:if="{{select && checkId === item.id}}" class="ck" src="{{check}}" />
+    <!-- 原版行尾无箭头 -->
+  </view>
+  <view wx:if="{{select && finished}}" class="row none" hover-class="hover" bindtap="onNone">不选择巡检模板</view>
+</view>
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="reload" />
+<empty wx:elif="{{empty && !select}}" text="{{keyword ? '没有匹配的模板' : '暂无巡检模板'}}" />
+<view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+<bottom-bar wx:if="{{!select}}" confirm-text="新增模板" bind:confirm="onAdd" />

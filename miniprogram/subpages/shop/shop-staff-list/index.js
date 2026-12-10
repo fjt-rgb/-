@@ -1,0 +1,95 @@
+/**
+ * 门店成员（原 src/subpages/shop/shop-staff-list）?shopId=&fixSellerId=&mode=remove
+ * 「…」：新增成员 / 删除成员；删除态勾选后「确认移除」；「设为管理」开关
+ * 重构：GET 带 sellerId（原调不存在的 getWithSellerId）；写回取全量 → merge（管理员 ⊆ 成员）；选人传 id 数组
+ */
+const svc = require('../../../services/shop');
+const { toast } = require('../../../utils/util');
+const { isQy } = require('../../../utils/env');
+const { isAdmin, pickStaffs } = require('../lib');
+
+Page({
+  data: { denied: false, state: 'loading', members: [], adminMap: {}, removing: false, checked: {}, checkedCount: 0, corp: '', qy: true, saving: false },
+
+  async onLoad(q) {
+    this.shopId = q.shopId || q.id || '';
+    this.fixSellerId = q.fixSellerId && q.fixSellerId !== 'undefined' ? q.fixSellerId : '';
+    this.setData({ qy: isQy(), removing: q.mode === 'remove' || q.deleteStaff === 'true' });
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
+    this.load();
+  },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.load().then(() => wx.stopPullDownRefresh()); },
+
+  async load() {
+    if (!this.data.members.length) this.setData({ state: 'loading' });
+    try {
+      const { data: shop } = await svc.get(this.shopId, this.fixSellerId, { silent: true });
+      const admins = shop.wxStaffs || [];
+      const adminMap = {};
+      admins.forEach((a) => { adminMap[a.id] = true; });
+      const seen = {};
+      const members = admins.concat(shop.wxEmployees || []).filter((m) => (seen[m.id] ? false : (seen[m.id] = true)));
+      this.setData({ members, adminMap, corp: (shop.seller && shop.seller.id) || '', state: members.length ? 'ready' : 'empty' });
+    } catch (e) { this.setData({ state: this.data.members.length ? 'ready' : 'error' }); }
+  },
+
+  /** 写回：成员与管理员（emit saved 让详情刷新） */
+  async save(members, admins, okText) {
+    this.setData({ saving: true });
+    wx.showLoading({ title: '保存中', mask: true });
+    try {
+      await svc.save(this.shopId, { members, admins }, this.fixSellerId);
+      wx.hideLoading();
+      toast(okText || '操作成功', 'success');
+      const ch = this.getOpenerEventChannel && this.getOpenerEventChannel();
+      if (ch && ch.emit) ch.emit('saved', true);
+      await this.load();
+      return true;
+    } catch (e) { wx.hideLoading(); return false; } finally { this.setData({ saving: false }); }
+  },
+  admins(map) { return this.data.members.filter((m) => map[m.id]); },
+
+  onMore() {
+    wx.showActionSheet({
+      itemList: ['新增成员', '删除成员'],
+      success: (r) => { if (r.tapIndex === 0) this.onAdd(); else this.setData({ removing: true, checked: {}, checkedCount: 0 }); },
+    });
+  },
+  async onAdd() {
+    const users = await pickStaffs(this.data.members.map((m) => m.id), true);
+    if (!users) return;
+    // 选人结果即新成员全集；管理员取交集
+    const ids = {};
+    users.forEach((u) => { ids[u.id] = true; });
+    this.save(users, this.data.members.filter((m) => this.data.adminMap[m.id] && ids[m.id]));
+  },
+  async onSwitch(e) {
+    const m = this.data.members[e.currentTarget.dataset.i];
+    const map = { ...this.data.adminMap, [m.id]: e.detail.value };
+    this.setData({ [`adminMap.${m.id}`]: e.detail.value });
+    const ok = await this.save(this.data.members, this.admins(map));
+    if (!ok) this.setData({ [`adminMap.${m.id}`]: !e.detail.value });
+  },
+  onCheck(e) {
+    if (!this.data.removing) return;
+    const m = this.data.members[e.currentTarget.dataset.i];
+    const on = !this.data.checked[m.id];
+    this.setData({ [`checked.${m.id}`]: on, checkedCount: this.data.checkedCount + (on ? 1 : -1) });
+  },
+  noop() {},
+  onCancelRemove() { this.setData({ removing: false, checked: {}, checkedCount: 0 }); },
+  onConfirmRemove() {
+    if (this.data.saving) return;
+    const { checked, checkedCount } = this.data;
+    if (!checkedCount) { toast('请勾选要移除的成员'); return; }
+    wx.showModal({
+      title: '提示', content: `确定要移除${checkedCount}名成员吗？`, confirmColor: '#ff4d4f',
+      success: async (r) => {
+        if (!r.confirm) return;
+        const rest = this.data.members.filter((m) => !checked[m.id]);
+        const ok = await this.save(rest, rest.filter((m) => this.data.adminMap[m.id]), '移除成功');
+        if (ok) this.onCancelRemove();
+      },
+    });
+  },
+});

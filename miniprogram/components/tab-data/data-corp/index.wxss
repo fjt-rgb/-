@@ -1,0 +1,2 @@
+@import "../common.wxss";
+.pad { padding: 0 24rpx 32rpx; }

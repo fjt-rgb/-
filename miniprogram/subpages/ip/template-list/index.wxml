@@ -1,0 +1,28 @@
+<search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
+<view class="page">
+  <view wx:if="{{withDefault && !keyword}}" class="card">
+    <view class="card-t">默认</view>
+    <view class="row" hover-class="hover" data-idx="{{-1}}" bindtap="onRow">
+      <image class="ic" src="https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E5%8F%B7%E6%A8%A1%E7%89%88.png" mode="aspectFit" />
+      <text class="flex-1 ellipsis">默认样式</text>
+      <view wx:if="{{selectedId === 'default'}}" class="check"></view>
+    </view>
+  </view>
+  <view wx:for="{{groups}}" wx:for-item="g" wx:key="id" class="card">
+    <view class="card-t">{{g.name}}</view>
+    <view wx:for="{{g.items}}" wx:key="id" class="row" hover-class="{{type === 'POSTER' && !select ? 'none' : 'hover'}}" data-idx="{{item.idx}}" bindtap="onRow">
+      <image class="ic" src="{{item.icon}}" mode="aspectFit" lazy-load />
+      <text class="flex-1 ellipsis">{{item.title}}</text>
+      <text wx:if="{{item.off}}" class="off">已停用</text>
+      <view wx:if="{{select && selectedId === item.id}}" class="check"></view>
+      <view wx:elif="{{!select && type !== 'POSTER'}}" class="chev"></view>
+    </view>
+  </view>
+  <view wx:if="{{loading && !groups.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !groups.length}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="reload" />
+  <empty wx:elif="{{empty && !withDefault}}" text="{{keyword ? '没有匹配的模板' : '暂无模板'}}" />
+  <view wx:elif="{{finished && groups.length}}" class="load-more">没有更多了</view>
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+</view>
+<bottom-bar wx:if="{{select}}" confirm-text="选择" cancel-text="取消" bind:confirm="onConfirm" bind:cancel="onCancel" />
+<bottom-bar wx:elif="{{canAdd}}" confirm-text="新增模板" cancel-text="取消" bind:confirm="onConfirm" bind:cancel="onCancel" />

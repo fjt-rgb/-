@@ -1,0 +1,11 @@
+.item { display: flex; align-items: center; min-height: 100rpx; padding: 20rpx 24rpx; background: #fff; border-bottom: 1rpx solid #ededed; }
+.item.v { flex-direction: column; align-items: stretch; }
+.label { width: 200rpx; flex: none; font-size: 28rpx; color: #333; }
+.item.v .label { width: auto; margin-bottom: 16rpx; }
+.req { color: #ff3c32; margin-left: 4rpx; }
+.ctrl { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; font-size: 28rpx; }
+.item.v .ctrl { display: block; width: 100%; }
+.val { color: #333; text-align: right; }
+.ph { color: #bbb; }
+.chev { width: 16rpx; height: 16rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); margin-left: 12rpx; flex: none; }
+.tip { padding: 8rpx 24rpx 16rpx; font-size: 24rpx; color: #999; background: #fff; }

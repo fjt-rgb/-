@@ -1,0 +1,41 @@
+<wxs module="fmt" src="../fmt.wxs"></wxs>
+<view wx:if="{{regions[0].length || regions[1].length || regions[2].length}}" class="area-card">
+  <view class="area-head"><chart-options title="筛选类型" items="{{regionTabs}}" current="{{regionTab}}" bind:change="onRegionTab" /></view>
+  <view wx:if="{{!regions[regionTab].length}}" class="area-none">暂无数据</view>
+  <!-- 原 CustomGridChecked：三列框线格，主色名称 + 灰色数量；选中主色底白字（filter-grid 暂不支持数量行，本地同款样式） -->
+  <view wx:else class="grid">
+    <view wx:for="{{regions[regionTab]}}" wx:key="id" class="cell {{index % 3 === 2 ? 'r' : ''}} {{index >= regions[regionTab].length - (regions[regionTab].length % 3 || 3) ? 'b' : ''}}" hover-class="cell-hover" data-id="{{item.id}}" bindtap="onRegion">
+      <view class="cell-in {{picked && picked.id === item.id && picked.tab === regionTab ? 'on' : ''}}">
+        <view class="cell-n ellipsis">{{item.name}}</view>
+        <view class="cell-c">{{item.count}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="search-card">
+  <search-bar placeholder="请输入门店名称" bind:search="onSearch" />
+  <view class="filter-row">
+    <picker range="{{typeNames}}" value="{{typeIndex}}" bindchange="onType">
+      <view class="picker">{{typeNames[typeIndex]}}<view class="down"></view></view>
+    </picker>
+  </view>
+  <view class="count">现有门店{{total}}家</view>
+</view>
+<view wx:for="{{list}}" wx:key="id" class="card" hover-class="hover" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onShop">
+  <view class="c-head">
+    <view class="c-name ellipsis">{{item.name}}<text wx:if="{{typeName[item.type]}}" class="type">{{typeName[item.type]}}</text></view>
+    <text class="st {{fmt.expired(item.cert.endTime, now) ? 'no' : 'ok'}}">{{fmt.expired(item.cert.endTime, now) ? '已到期' : '正常'}}</text>
+  </view>
+  <view wx:if="{{item.tags.length}}" class="tags">
+    <block wx:for="{{item.tags}}" wx:for-item="t" wx:key="id"><text wx:if="{{t.metadata.code}}" class="tag">{{t.name}}</text></block>
+  </view>
+  <view class="block">
+    <view>激活时间：{{fmt.time(item.cert.beginTime, 'min')}}</view>
+    <view>到期时间：{{fmt.time(item.cert.endTime, 'min')}}</view>
+    <view>所属企业：{{item.seller.name || '—'}}</view>
+  </view>
+</view>
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="{{keyword || picked || typeIndex ? '没有匹配的门店' : '暂无门店'}}" />
+<view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>

@@ -1,0 +1,25 @@
+<!-- 时间胶囊（原 AtSegmentedControl 60%）+ 页签（原 AtTabs 75%） -->
+<view class="top">
+  <view class="seg">
+    <view wx:for="{{spans}}" wx:key="*this" class="seg-i {{span === index ? 'on' : ''}}" hover-class="seg-hover" data-i="{{index}}" bindtap="onSpan">{{item}}</view>
+  </view>
+  <view class="tabs-w"><tabs items="{{tabs}}" current="{{tab}}" bind:change="onTab" /></view>
+</view>
+<view class="pad">
+  <view class="dbox">
+    <view wx:if="{{state === 'error'}}" class="dph" hover-class="dph-hover" bindtap="refresh">加载失败，点击重试</view>
+    <block wx:else>
+      <!-- 指标块：添加与流失可选中（浅蓝），驱动下方折线；聊天无逐日数据，仅展示 -->
+      <view class="dtiles">
+        <view wx:for="{{tab === 0 ? ADD : CHAT}}" wx:key="key" class="dtile {{tab === 0 && cur === item.key ? 'on' : ''}}" hover-class="{{tab === 0 ? 'dtile-hover' : 'none'}}" data-k="{{item.key}}" bindtap="onCur">
+          <view class="dtile-k">{{item.name}}</view>
+          <view class="dtile-v">{{state === 'loading' ? '—' : stat[item.key]}}<text wx:if="{{item.unit && state !== 'loading'}}" class="unit">{{item.unit}}</text></view>
+        </view>
+      </view>
+      <view wx:if="{{tab === 0}}" class="chart">
+        <view wx:if="{{state === 'loading'}}" class="dph">加载中…</view>
+        <line-chart wx:else x="{{x}}" series="{{series}}" height="{{420}}" legend="{{false}}" />
+      </view>
+    </block>
+  </view>
+</view>

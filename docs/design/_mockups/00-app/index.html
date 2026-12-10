@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>应用壳 · 高保真原型（照源码还原当前界面）</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* ===== 与首页 Tab 原型同源（pages/index、taro-base Card / EchartsOptions / CustomEcharts） ===== */
+
+/* Tab 壳：navigationStyle custom，自绘顶栏；底栏 pages/page-tabBar（白底、阴影、12px 字、选中 #13c2c2、无安全区） */
+.phone .head-none{background:#13c2c2;color:#fff}
+.phone.wh .head-none{background:#fff;color:#000}
+.phone .tabbar{height:58px;padding:8px 0;border-top:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 3px rgba(0,0,0,.04);position:relative;z-index:3}
+.phone .tabbar a{gap:1px;font-size:12px;color:#999}
+.phone .tabbar a.on{color:#13c2c2}
+.phone .tabbar a svg{width:25px;height:25px}
+.body.col{display:flex;flex-direction:column;background:#f5f6f7}
+.ph-h{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:14px;position:relative;z-index:2}
+.ph-h .capsule{top:6px}
+.scroll{flex:1;overflow:hidden;position:relative}
+/* pages/index/index.module.scss */
+.u-head{background:#13c2c2;color:#fff;padding:10px 25px 42px}
+.u-info{display:flex;align-items:center;position:relative}
+.u-ava{width:45px;height:45px;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,#f3d1b5,#c98b62);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:600}
+.u-name{margin-left:12px;font-size:16px;line-height:45px}
+.u-go{position:absolute;right:0;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:rotate(45deg)}
+.content{margin-top:-32px;padding:0 10px 92px}
+/* taro-base/components/Card */
+.tc{margin-top:10px;padding:0 12px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.tc-t{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ededed;font-size:14px;line-height:40px;font-weight:bold;color:#6a6a77}
+.tc-t .ex{display:flex;align-items:center;gap:2px}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 0 2px}
+.corp{display:flex;align-items:center;padding:14px 0}
+.corp .nm{flex:1;font-weight:bold;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.corp .go{display:flex;align-items:center;color:#999;font-size:14px}
+.corp .go .chev{color:#c7c7c7;width:9px;height:9px}
+/* 统计条 .statis */
+.statis{background:#f7f7f7;padding:12px 0;text-align:center;margin:24px 0 12px;border-radius:4px;display:flex;align-items:center}
+.statis>div{flex:1;padding:0 4px;border-right:1px solid #e0e0e0}
+.statis>div:last-child{border-right:none}
+.statis b{display:block;font-size:16px;color:#333;font-weight:500;line-height:1.4}
+.statis span{display:block;font-size:14px;color:#999;line-height:1.4}
+/* taro-base/components/EchartsOptions + CustomEcharts */
+.eb{border-bottom:1px solid #ededed;margin-bottom:12px}
+.eo{display:flex;align-items:center}
+.eo .on{font-size:12px;color:#999;margin-right:12px}
+.eo .tags{display:flex;flex:1;white-space:nowrap}
+.at-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;margin:8px 6px 8px 0;border-radius:12px;font-size:12px;background:#f7f7f7;border:1px solid #f7f7f7;color:#333}
+.at-tag.act{background:#fff;border-color:#4ed1d1;color:#4ed1d1}
+.eo .pk{display:flex;align-items:center;color:#666;font-size:12px;padding:14px 0}
+.eo .pk:after{content:"";width:6px;height:6px;border-right:1.3px solid #666;border-bottom:1.3px solid #666;transform:rotate(45deg);margin:-3px 0 0 6px}
+.ec{height:250px}
+.ec svg{display:block;width:100%;height:100%}
+/* 服务指引 / 常用工具 */
+.sec2{display:flex;justify-content:space-between;color:#333;margin-top:12px;font-size:14px}
+.sec2 .x{color:#999;display:flex;align-items:center}
+.gl{border-bottom:1px solid #ededed;padding:12px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.gl .n{color:#4690ff}
+.gl .chev,.tl .chev{color:#ababab;width:8px;height:8px}
+.tl{border-bottom:1px solid #ededed;padding:12px 0;display:flex;align-items:center;font-size:14px;color:#333}
+.tl .ti{width:20px;height:20px;margin-right:4px;color:#acacac;display:grid;place-items:center}
+.tl .ti svg{width:20px;height:20px}
+.tl .chev{margin-left:auto}
+/* 微信原生弹层 */
+.wx-modal{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wx-modal .c{font-size:17px;color:#000;padding:40px 24px 36px;line-height:1.5}
+.wx-modal .b{display:flex;border-top:.5px solid rgba(0,0,0,.1)}
+.wx-modal .b span{flex:1;height:56px;line-height:56px;font-size:17px;font-weight:600;color:#000}
+.wx-modal .b span+span{border-left:.5px solid rgba(0,0,0,.1);color:#576b95}
+.wx-loading{position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(17,17,17,.7);border-radius:8px;color:#fff;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px}
+.wx-loading:before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff}
+.wx-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:12px 12px 0 0;padding-bottom:34px}
+.wx-picker .ph{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;font-size:17px}
+.wx-picker .ph span:first-child{color:#000;opacity:.6}
+.wx-picker .ph span:last-child{background:#07c160;color:#fff;border-radius:6px;padding:6px 18px;font-size:15px;font-weight:600}
+.wx-picker .wh{position:relative;height:238px;overflow:hidden;padding-top:102px}
+.wx-picker .wh div{height:34px;line-height:34px;text-align:center;font-size:17px;color:#000}
+.wx-picker .wh div.f1{opacity:.55}.wx-picker .wh div.f2{opacity:.3}
+.wx-picker .wh:before{content:"";position:absolute;left:0;right:0;top:102px;height:34px;border-top:.5px solid #e5e5e5;border-bottom:.5px solid #e5e5e5;background:rgba(0,0,0,.02)}
+.ptr{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#f7f7f7}
+.ptr i{width:6px;height:6px;border-radius:50%;background:#bbb;display:block}
+.ptr i:nth-child(2){background:#888}
+/* 我 / 服务指引 */
+.pc{padding:10px 10px 20px}
+.ali{display:flex;align-items:center;padding:16px 0;font-size:16px;color:#333;position:relative}
+.ali+.ali:before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
+.ali .th{width:28px;height:28px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+.ali .th svg{width:24px;height:24px}
+.rich{padding:10px;font-size:14px;line-height:1.6;color:#333;background:#f5f6f7}
+.rich p{margin:0 0 8px}
+.rich .img{height:450px;background:linear-gradient(160deg,#ffe0c4 0%,#ffd1a6 40%,#9fdede 100%);display:flex;align-items:center;justify-content:center;color:#8a5a2b;font-size:13px;margin:4px 0 8px}
+
+/* ===== 管理 Tab 旧版菜单（pages/tool） ===== */
+.phone.wh .ph-h{background:#fff;color:#000}
+/* 旧版（默认）：.panelItem 列表式菜单 */
+.pi{margin-top:16px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.pt{position:relative;padding:16px 12px;margin:0 16px;color:#6a6a77;font-size:16px;font-weight:bold;line-height:1.5;border-bottom:1px solid #d8d8d8}
+.pt:before{content:"";position:absolute;left:0;top:50%;margin-top:-10px;width:2px;height:20px;background:#4ed1d1;border-radius:1px;box-shadow:0 3px 6px rgba(97,144,232,.2)}
+.pc{padding:0 16px}
+.ai{display:flex;align-items:center;padding:0 15px;height:72px;border-bottom:1px solid #d8d8d8}
+.ai:last-child{border-bottom:none}
+.ai .ic{width:35px;height:35px;border-radius:50%;border:2.5px solid rgba(120,164,250,.16);display:grid;place-items:center;color:#13c2c2;flex:none}
+.ai .ic svg{width:15px;height:15px}
+.ai .tt{flex:1;margin-left:12px}
+.ai .tt b{display:block;color:#6a6a77;font-size:14px;font-weight:bold}
+.ai .tt span{display:block;color:#88889c;font-size:11px;min-height:15px}
+.ai .ar{width:31px;height:31px;border-radius:50%;background:#13c2c2;box-shadow:2px 5px 15px rgba(120,164,250,.3);display:grid;place-items:center;flex:none}
+.ai .ar:before{content:"";width:6px;height:6px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:translateX(-1px) rotate(45deg)}
+/* 版本切换 AtListItem */
+.ali{display:flex;align-items:center;background:#fff;padding:12px 16px;font-size:16px;color:#333;position:relative}
+.ali:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.5px;background:#e5e5e5}
+.ali .x{margin-left:auto;color:#999;font-size:14px}
+.ali .a{width:8px;height:8px;border-top:1.5px solid #c7c7c7;border-right:1.5px solid #c7c7c7;transform:rotate(45deg);margin-left:8px}
+/* 新版：.manageCard 宫格 */
+.mc{border-radius:6px;background:#fff;margin:12px 12px 0;padding:12px 0}
+.mc .ct{color:#666;font-size:13px;padding:0 12px}
+.mc .cc{display:flex;flex-wrap:wrap}
+.mc .it{width:25%;margin-top:24px;display:flex;flex-direction:column;align-items:center}
+.mc .it .ig{width:35px;height:35px;color:#13c2c2;display:grid;place-items:center}
+.mc .it .ig svg{width:32px;height:32px}
+.mc .it span{color:#333;font-size:14px;max-width:80%;margin-top:2px}
+
+.lst{display:flex;flex-direction:column;gap:3px;width:15px}
+.lst i{display:block;height:2px;border-radius:1px;background:currentColor}
+
+/* ===== 闪屏 main/index ===== */
+.splash{height:100%;background:#fff;display:flex;align-items:center;justify-content:center}
+.splash .lg{width:50%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.splash .mk{width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#4ed1d1,#13c2c2);display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700}
+.splash .tx{font-size:20px;font-weight:600;color:#13c2c2;letter-spacing:2px}
+.wx-toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:rgba(17,17,17,.7);color:#fff;border-radius:8px;padding:12px 18px;font-size:15px;z-index:7;max-width:240px;text-align:center}
+.wx-modal .t{font-size:17px;font-weight:600;color:#000;padding:32px 24px 0}
+.wx-modal .t+.c{padding-top:12px;color:rgba(0,0,0,.6)}
+/* ===== 添加附件 / 批量下载桌台码（AtInput、AtListItem、AtButton） ===== */
+.pg{padding:10px 10px 20px}
+.ac{margin-top:10px;padding:0 12.5px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed}
+.ai2{display:flex;align-items:center;padding:16px 0;font-size:16px;color:#333;position:relative}
+.ai2+.ai2:before,.ai2+.up:before,.up+.ai2:before,.ai2+.sw:before,.up+.sw:before{content:"";position:absolute;left:0;right:0;top:0;height:.5px;background:#e5e5e5}
+.ai2 .lb{width:86px;flex:none;position:relative}
+.ai2 .lb.req:before{content:"*";color:#ff4949;position:absolute;left:-9px;top:0}
+.ai2 .vl{flex:1;color:#333}
+.ai2 .vl.ph{color:#ccc}
+.ai2 .bt{display:flex;gap:8px;margin-left:auto}
+.at-btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;font-size:14px;border-radius:4px;border:1px solid #ccc;color:#333;background:#fff}
+.at-btn.pri{background:#13c2c2;border-color:#13c2c2;color:#fff}
+.up{position:relative;padding:16px 0}
+.up .tt{font-size:16px;color:#333}
+.up .pk{margin-top:8px;height:160px;border:1px dashed #d6e4ef;border-radius:4px;background:#f7f7f7;display:grid;place-items:center}
+.up .pk:before{content:"+";font-size:40px;font-weight:200;color:#ccc;line-height:1}
+.up .img{margin-top:8px;height:160px;border-radius:4px;background:linear-gradient(135deg,#ffe0c4,#9fdede);display:grid;place-items:center;color:#8a5a2b;font-size:12px}
+.sw{display:flex;align-items:center;padding:12px 0;font-size:16px;color:#333;position:relative;border-bottom:1px solid #d6e4ef}
+.sw .switch{margin-left:auto}
+.pbtn{position:absolute;left:16px;right:16px;bottom:45px;height:46px;border-radius:4px;background:#13c2c2;color:#fff;font-size:16px;display:grid;place-items:center}
+.fbtn{position:absolute;left:0;right:0;bottom:0;height:46px;background:#13c2c2;color:#fff;font-size:16px;display:grid;place-items:center;z-index:3}
+/* ===== 模板 ===== */
+.tl-h{height:37px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-size:16px;font-weight:bold;color:#fff;background:#13c2c2;position:relative}
+.tl-h .bk{position:absolute;left:12px;bottom:15px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.tl-h .capsule{top:6px}
+.tlc{padding:12px}
+.tt-blk{background:#fff;margin-bottom:12px}
+.tt-blk:first-child{margin-top:12px}
+.tt-blk .h{padding:8px;border-bottom:1px solid #e5e6e7;color:#999;font-size:14px}
+.tt-blk .g{display:flex;flex-wrap:wrap}
+.tt-blk .gi{width:33.333%;height:100px;padding:12px;text-align:center;border-right:1px solid #e5e6e7;border-bottom:1px solid #e5e6e7}
+.tt-blk .gi .ic{width:44px;height:44px;margin:0 auto;display:grid;place-items:center;color:#13c2c2}
+.tt-blk .gi .ic svg{width:30px;height:30px}
+.tt-blk .gi span{display:block;font-size:13px;color:#000;margin-top:6px}
+.tm{padding:0 12px}
+.tm .ci{margin-top:10px;background:#fff;border-radius:4px}
+.tm .add{display:flex;align-items:center;gap:6px;font-weight:bold;color:#13c2c2;padding:12px;font-size:14px}
+.tm .add:before{content:"+";width:20px;height:20px;border-radius:50%;background:#13c2c2;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:400;line-height:1}
+.tm .ct{font-size:13px;color:#999;padding:8px 12px;border-bottom:1px solid #f0f0f0}
+.tm .cc{padding:0 12px}
+.tm .ti{padding:12px 0;display:flex;align-items:center;border-bottom:1px solid #f0f0f0}
+.tm .ti .ic{width:15px;height:15px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+.tm .ti .ic svg{width:15px;height:15px}
+.tm .ti .n{flex:1;font-size:15px}
+.tm .ti .a{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin-right:4px}
+.tb-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.tb-empty .il{width:112px;height:86px;margin:0 auto 6px;border-radius:10px;background:linear-gradient(180deg,#eef3f6,#fff);border:1px solid #e3e8ec;position:relative}
+.tb-empty .il:after{content:"";position:absolute;left:30px;right:30px;top:26px;height:30px;border-radius:6px;background:#dfe6eb}
+.tb-empty span{font-size:12px;color:#747474}
+/* ===== 成功页 / 二级菜单 ===== */
+.succ{text-align:center;background:#fff;height:100%}
+.succ .ok{padding:40px 0;display:flex;justify-content:center}
+.succ .ok i{width:64px;height:64px;border-radius:50%;border:4px solid #13c2c2;display:grid;place-items:center}
+.succ .ok i:after{content:"";width:22px;height:12px;border-left:4px solid #13c2c2;border-bottom:4px solid #13c2c2;transform:rotate(-45deg) translate(2px,-3px)}
+.succ .ex{font-size:24px}
+.succ .oe{margin-top:12px;font-size:12px;color:#6a6a77}
+.succ .op{display:flex;margin-top:24px;gap:8px;justify-content:center}
+.succ .op span{width:40%;height:46px;border-radius:4px;background:#13c2c2;color:#fff;font-size:16px;display:grid;place-items:center}
+.sm{padding:12px 12px 77px}
+.sm .it{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:center}
+.sm .tx{flex:1;margin-right:12px}
+.sm .nm{font-size:16px;font-weight:600}
+.sm .nd{font-size:13px;color:#999;margin-top:3px}
+.sm .ar{width:8px;height:8px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg)}
+/* ===== 选择海报模版 ===== */
+.pv{background:#f5f6f7;padding:20px 0 0;display:flex;justify-content:center}
+.pv .bg{width:320px;height:430px;background:linear-gradient(170deg,#ffe8cf 0%,#ffcf9c 45%,#ff9f5c 100%);position:relative;border-radius:2px;overflow:hidden}
+.pv .bg .hd{position:absolute;left:0;right:0;top:46px;text-align:center;font-size:26px;font-weight:700;color:#fff;letter-spacing:4px;text-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pv .bg .qr{position:absolute;left:110px;top:150px;width:100px;height:100px;background:#fff;padding:8px}
+.pv .bg .qr i{display:block;width:100%;height:100%;background:repeating-linear-gradient(90deg,#222 0 6px,#fff 6px 10px),repeating-linear-gradient(0deg,#222 0 6px,#fff 6px 10px);background-blend-mode:multiply}
+.pv .bg .no{position:absolute;left:0;right:0;top:270px;text-align:center;font-size:27px;font-weight:bold;color:#ec5f56}
+.pv .bg.edit{outline:1px dashed #13c2c2}
+.tpl{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:32px 12px 75px;box-shadow:0 -10px 10px -10px rgba(51,51,51,.1);z-index:2}
+.tpl .tt{font-size:14px}
+.tpl .ls{display:flex;margin-top:16px;overflow:hidden}
+.tpl .ls>div{flex:none;margin-right:16px}
+.tpl .th{position:relative;width:92px;height:52px;border-radius:4px;border:1px solid #6a6a77;overflow:hidden}
+.tpl .th.on{border-color:#13c2c2}
+.tpl .th .im{position:absolute;inset:0;background:linear-gradient(170deg,#ffe8cf,#ff9f5c)}
+.tpl .th .im.b{background:linear-gradient(170deg,#d7f0ff,#6abcf6)}
+.tpl .th .ed{position:absolute;right:5px;top:5px;width:16px;height:16px;color:#333}
+.tpl .th .ed svg{width:16px;height:16px}
+.tpl .th .cu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#747474;gap:2px}
+.tpl .th .cu i{width:20px;height:16px;border:1.5px solid #9a9a9a;border-radius:2px;display:block}
+.tpl .nm{padding-right:16px;color:#747474;text-align:center;font-size:12px;margin-top:4px}
+.ed-bar{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:6px;z-index:2;font-size:13px}
+.ed-bar .at-btn{height:26px;padding:0 10px;font-size:12px}
+.ed-bar .grp{display:flex;align-items:center;gap:4px}
+.ed-bar .at-tag{margin:0;height:22px;padding:0 7px}
+.at-modal{position:absolute;left:30px;right:30px;top:42%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.at-modal .h{text-align:center;font-size:18px;color:#333;padding:20px 12px 8px}
+.at-modal .c{padding:8px 20px 16px}
+.at-modal .c .in{border-bottom:.5px solid #e5e5e5;padding:10px 0;font-size:15px;color:#ccc}
+.at-modal .f{border-top:.5px solid #e5e5e5;text-align:center;height:46px;line-height:46px;color:#13c2c2;font-size:16px}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 启动 -->
+<div class="board" data-s="launch">
+  <div class="screen" data-cap="闪屏 main/index（pages[0]）|白底默认导航「飞冰互联」，居中一张品牌图（宽 50%）；企业微信内 redirectTo Tab 壳，普通微信 redirectTo 应用商城">
+    <div class="phone" data-head="white" data-title="飞冰互联"><div class="body"><div class="splash"><div class="lg"><span class="mk">飞</span><span class="tx">飞冰互联</span></div></div></div></div>
+  </div>
+  <div class="screen" data-cap="Tab 壳首帧（pages/page-tabBar）|职位未返回前底栏为空（不渲染任何项），首页 Tab 已挂载并 showLoading「加载中」">
+    <div class="phone" data-head="none"><div class="body col"><div class="ph-h head-brand"><span>飞冰互联</span><span class="capsule"><i></i><u></u></span></div><div class="scroll">
+      <div class="u-head"><div class="u-info"><div class="u-ava" style="background:rgba(255,255,255,.25)"></div><div class="u-name"><span></span></div><i class="u-go"></i></div></div>
+      <div class="content"><div class="tc"><div class="corp"><span class="nm">未知企业</span></div></div>
+        <div class="tc"><div class="tc-t"><span>员工数据</span></div><div class="statis"><div><b>0</b><span>客户数</span></div><div><b>-</b><span>客户群数</span></div><div><b>-</b><span>群客户数</span></div></div></div></div>
+    </div></div><div class="wx-loading"><span>加载中</span></div></div>
+  </div>
+  <div class="screen" data-cap="职位返回后|底栏按职位出现（管理员五项）；新版本就绪时 onUpdateReady 直接 applyUpdate 静默重启，无任何提示">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div></div>
+  </div>
+</div>
+
+<!-- 2 请求失败 -->
+<div class="board" data-s="auth">
+  <div class="screen" data-cap="接口返回业务错误|request 封装统一弹 showModal：标题「提示」、正文取接口 message、单按钮「知道了」">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div>
+      <div class="mask" style="top:0"></div>
+      <div class="wx-modal"><div class="t">提示</div><div class="c">员工信息不存在，请联系企业管理员</div><div class="b"><span style="color:#576b95">知道了</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="登录 / 取职位失败|没有错误界面：底栏一直为空，首页停在「加载中」；1023 时 redirectTo 未注册的 /pages/install/index，跳转失败、界面不变">
+    <div class="phone" data-head="none"><div class="body col"><div class="ph-h head-brand"><span>飞冰互联</span><span class="capsule"><i></i><u></u></span></div><div class="scroll">
+      <div class="u-head"><div class="u-info"><div class="u-ava" style="background:rgba(255,255,255,.25)"></div><div class="u-name"><span></span></div><i class="u-go"></i></div></div>
+      <div class="content"><div class="tc"><div class="corp"><span class="nm">未知企业</span></div></div></div>
+    </div></div><div class="wx-loading"><span>加载中</span></div></div>
+  </div>
+  <div class="screen" data-cap="隐藏弹窗的请求出错|调用方传 hideModal 时改为 toast，内容是 JSON.stringify 后的 message（带英文引号）">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div>
+      <div class="wx-toast"><span>"系统繁忙，请稍后再试"</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 Tab 壳 -->
+<div class="board" data-s="tabs">
+  <div class="screen" data-cap="管理员 · 五项底栏|首页 · 互联 · 客户 · 数据 · 管理；白底阴影、图标 25 高、文字 12px #999，选中 #13c2c2；不留底部安全区">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div></div>
+  </div>
+  <div class="screen" data-cap="区域经理 / 店长 / 店员 · 四项底栏|「互联」仅 ADMIN；企业配置了 appletCustom 时改按配置的底栏">
+    <div class="phone" data-head="none" data-tab="home" data-tabs="home,customer,data,manage"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="staff" data-off="0"></div></div></div>
+  </div>
+  <div class="screen" data-cap="切到「管理」|只渲染当前 Tab 的组件，切走即卸载、切回重新挂载并重新请求；各 Tab 自绘顶栏（管理为白底）">
+    <div class="phone wh" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h" style="background:#fff;color:#000"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-mtpl="ADMIN"></div></div></div>
+  </div>
+</div>
+
+<!-- 4 版本切换 -->
+<div class="board" data-s="version">
+  <div class="screen" data-cap="管理 Tab · 版本切换确认|白名单企业管理员；原生确认框「确定要进行版本切换吗?」">
+    <div class="phone wh" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h" style="background:#fff;color:#000"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-mtpl="ADMIN" data-ver="old"></div></div>
+      <div class="mask" style="top:0"></div>
+      <div class="wx-modal"><div class="c">确定要进行版本切换吗?</div><div class="b"><span>取消</span><span>确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="切换中|showLoading「切换中...」固定等 2 秒">
+    <div class="phone wh" data-head="none" data-tab="manage"><div class="body col"><div class="ph-h" style="background:#fff;color:#000"><span>管理</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-mtpl="ADMIN" data-ver="old"></div></div>
+      <div class="wx-loading"><span>切换中...</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="reLaunch 之后|reLaunch('/pages/page-tabBar/index') 不带 key，回到首页 Tab；随后才写 manager-version，要再点「管理」才看到新版">
+    <div class="phone" data-head="none" data-tab="home"><div class="body col"><div class="ph-h head-brand"><span>鲜果时光</span><span class="capsule"><i></i><u></u></span></div><div class="scroll" data-tpl="admin" data-off="0"></div></div></div>
+  </div>
+</div>
+
+<!-- 5 添加附件 -->
+<div class="board" data-s="attach">
+  <div class="screen" data-cap="添加附件 · 图片（默认）|附件类型三个小按钮；封面上传位（AtImagePicker 单张）；发送欢迎语开关默认开；底部「确认」">
+    <div class="phone" data-head="white" data-title="添加附件" data-back><div class="body"><div class="pg"><div class="ac">
+      <div class="ai2"><span class="flex1">附件类型</span><span class="bt"><span class="at-btn pri">图片</span><span class="at-btn">链接</span><span class="at-btn">小程序</span></span></div>
+      <div class="up"><div class="tt">封面</div><div class="pk"></div></div>
+      <div class="sw"><span>发送欢迎语</span><span class="switch on"></span></div>
+    </div></div><div class="pbtn"><span>确认</span></div></div></div>
+  </div>
+  <div class="screen" data-cap="添加附件 · 链接|封面（选填）+ 链接 / 链接标题 / 链接摘要 / 有效期(分) 四项必填，有效期默认 15">
+    <div class="phone" data-head="white" data-title="添加附件" data-back><div class="body"><div class="pg"><div class="ac">
+      <div class="ai2"><span class="flex1">附件类型</span><span class="bt"><span class="at-btn">图片</span><span class="at-btn pri">链接</span><span class="at-btn">小程序</span></span></div>
+      <div class="up"><div class="tt">封面</div><div class="img"><span>已上传封面</span></div></div>
+      <div class="ai2"><span class="lb req">链接</span><span class="vl">https://m.example.com/spring</span></div>
+      <div class="ai2"><span class="lb req">链接标题</span><span class="vl">春季新品尝鲜</span></div>
+      <div class="ai2"><span class="lb req">链接摘要</span><span class="vl">到店出示享第二杯半价</span></div>
+      <div class="ai2"><span class="lb req">有效期(分)</span><span class="vl">15</span></div>
+      <div class="sw"><span>发送欢迎语</span><span class="switch on"></span></div>
+    </div></div><div class="pbtn"><span>确认</span></div></div></div>
+  </div>
+  <div class="screen" data-cap="添加附件 · 小程序 · 校验|标题 / appId / 路径必填，原始ID 选填；按顺序校验，缺项 toast 如「小程序标题不能为空」，封面也必填">
+    <div class="phone" data-head="white" data-title="添加附件" data-back><div class="body"><div class="pg"><div class="ac">
+      <div class="ai2"><span class="flex1">附件类型</span><span class="bt"><span class="at-btn">图片</span><span class="at-btn">链接</span><span class="at-btn pri">小程序</span></span></div>
+      <div class="up"><div class="tt">封面</div><div class="pk"></div></div>
+      <div class="ai2"><span class="lb req">标题</span><span class="vl ph"></span></div>
+      <div class="ai2"><span class="lb req">appId</span><span class="vl">wx0000000000000000</span></div>
+      <div class="ai2"><span class="lb req">路径</span><span class="vl">pages/index/index</span></div>
+      <div class="ai2"><span class="lb">原始ID</span><span class="vl ph"></span></div>
+      <div class="sw"><span>发送欢迎语</span><span class="switch on"></span></div>
+    </div></div><div class="pbtn"><span>确认</span></div>
+      <div class="wx-toast" style="top:52%"><span>小程序标题不能为空</span></div></div></div>
+  </div>
+</div>
+
+<!-- 6 模板 -->
+<div class="board" data-s="template">
+  <div class="screen" data-cap="模板选择 template-list · 创建团队|自绘青色顶栏（返回 + 标题取 title 参数）；平台模板按分组三列宫格；TEAM_TEMPLATE 的「管理团队」组在常量里重复了一次">
+    <div class="phone" data-head="none"><div class="body col"><div class="tl-h head-brand"><i class="bk"></i><span>创建团队</span><span class="capsule"><i></i><u></u></span></div><div class="scroll"><div class="tlc">
+      <div class="tt-blk"><div class="h">门店团队</div><div class="g"><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>主门店</span></div><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>POS门店</span></div><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>小程序门店</span></div></div></div>
+      <div class="tt-blk"><div class="h">管理团队</div><div class="g"><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>京津冀战区</span></div><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>陕甘战区</span></div><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>珠港澳战区</span></div></div></div>
+      <div class="tt-blk"><div class="h">管理团队</div><div class="g"><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>京津冀战区</span></div><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>陕甘战区</span></div><div class="gi"><span class="ic"><i data-i="qr"></i></span><span>珠港澳战区</span></div></div></div>
+    </div></div></div></div>
+  </div>
+  <div class="screen" data-cap="模板管理 template-manage-list|原生青底白字导航「模板管理」；「添加模板」卡 + 按分类分组的模板行；每次 onShow 重拉第一页">
+    <div class="phone" data-head="brand" data-title="模板管理" data-back><div class="body"><div class="tm">
+      <div class="ci"><div class="add"><span>添加模板</span></div></div>
+      <div class="ci"><div class="ct">饮品</div><div class="cc">
+        <div class="ti"><span class="ic"><i data-i="product"></i></span><span class="n">鲜榨果汁模板</span><i class="a"></i></div>
+        <div class="ti"><span class="ic"><i data-i="product"></i></span><span class="n">季节限定饮品</span><i class="a"></i></div>
+      </div></div>
+      <div class="ci"><div class="ct">果切</div><div class="cc">
+        <div class="ti" style="border-bottom:none"><span class="ic"><i data-i="product"></i></span><span class="n">果切盒标准模板</span><i class="a"></i></div>
+      </div></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="模板选择 · 无平台模板|如 PRODUCT_TEMPLATE 平台模板为空：显示 Empty「暂无数据」（标题缺省「添加模板」）；常量表里没有的 type（如 SHOP_TEMPLATE）直接报错白屏">
+    <div class="phone" data-head="none"><div class="body col"><div class="tl-h head-brand"><i class="bk"></i><span>添加模板</span><span class="capsule"><i></i><u></u></span></div><div class="scroll"><div class="tb-empty"><div class="il"></div><span>暂无数据</span></div></div></div></div>
+  </div>
+</div>
+
+<!-- 7 成功页与二级菜单 -->
+<div class="board" data-s="misc">
+  <div class="screen" data-cap="成功页 success?type=pay|导航标题为空；对勾图标 +「支付完成」+「您可能需要以下操作」+ 返回商城 / 查看订单；「返回商城」用 switchTab 跳非 Tab 页，点了无反应">
+    <div class="phone" data-head="white" data-title="" data-back><div class="body"><div class="succ">
+      <div class="ok"><i></i></div><div class="ex">支付完成</div><div class="oe">您可能需要以下操作</div>
+      <div class="op"><span>返回商城</span><span>查看订单</span></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="二级菜单 secondMenu · 团队类型管理|标题由调用方经 acceptDataFromFirstMenu 传入；每行标题 +「描述：…」+ 右箭头；团队页给的描述是同一段占位文案">
+    <div class="phone" data-head="white" data-title="团队类型管理" data-back><div class="body"><div class="sm">
+      <div class="it"><div class="tx"><div class="nm">门店团队</div><div class="nd">描述：使用范围中的成员可使用客户联系和客户群，他们添加的微信客户、创建的客户群都可由企业统一管理</div></div><i class="ar"></i></div>
+      <div class="it"><div class="tx"><div class="nm">管理团队</div><div class="nd">描述：使用范围中的成员可使用客户联系和客户群，他们添加的微信客户、创建的客户群都可由企业统一管理</div></div><i class="ar"></i></div>
+      <div class="it"><div class="tx"><div class="nm">主题团队</div><div class="nd">描述：使用范围中的成员可使用客户联系和客户群，他们添加的微信客户、创建的客户群都可由企业统一管理</div></div><i class="ar"></i></div>
+    </div></div></div>
+  </div>
+  <div class="screen" data-cap="二级菜单 · 计划分组管理|同一页的另一组数据；这些叶子项都没有 url，点击 navigateTo('') 失败、无反应">
+    <div class="phone" data-head="white" data-title="计划分组管理" data-back><div class="body"><div class="sm">
+      <div class="it"><div class="tx"><div class="nm">门店工作项</div><div class="nd">描述：使用范围中的成员可使用客户联系和客户群，他们添加的微信客户、创建的客户群都可由企业统一管理</div></div><i class="ar"></i></div>
+      <div class="it"><div class="tx"><div class="nm">产品工作项</div><div class="nd">描述：使用范围中的成员可使用客户联系和客户群，他们添加的微信客户、创建的客户群都可由企业统一管理</div></div><i class="ar"></i></div>
+    </div></div></div>
+  </div>
+</div>
+
+<!-- 8 桌台码 / 海报模版 -->
+<div class="board" data-s="desk">
+  <div class="screen" data-cap="批量下载桌台码（A17 待定）|公司邮箱（必填，正则校验「请填写正确邮箱地址」）+ 是否携带背景图；确定发送 → 不等接口直接 toast「已发送至邮箱, 请5-10分钟后查收」">
+    <div class="phone" data-head="white" data-title="批量下载桌台码" data-back><div class="body"><div class="pg"><div class="ac">
+      <div class="ai2"><span class="lb req">公司邮箱</span><span class="vl">ops@xianguo.example</span></div>
+      <div class="sw" style="border-bottom:none"><span>是否携带背景图</span><span class="switch"></span></div>
+    </div></div>
+      <div class="wx-toast"><span>已发送至邮箱, 请5-10分钟后查收</span></div>
+      <div class="fbtn"><span>确定发送</span></div></div></div>
+  </div>
+  <div class="screen" data-cap="选择海报模版（A17 待定）|上方海报预览（二维码 + 红色桌号）；底部白色面板「选择样式」横滑：内置「默认样式」、企业自存模板（右上角编辑）、末尾「自定义」上传；通栏「保存」">
+    <div class="phone" data-head="white" data-title="选择海报模版" data-back><div class="body">
+      <div class="pv"><div class="bg"><div class="hd">扫码点单</div><div class="qr"><i></i></div><div class="no">01</div></div></div>
+      <div class="tpl"><div class="tt">选择样式</div><div class="ls">
+        <div><div class="th on"><span class="im"></span></div><div class="nm">默认样式</div></div>
+        <div><div class="th"><span class="im b"></span><span class="ed"><i data-i="edit"></i></span></div><div class="nm">门店海报 A</div></div>
+        <div><div class="th"><span class="cu"><i></i><span>自定义</span></span></div><div class="nm"></div></div>
+      </div></div>
+      <div class="fbtn"><span>保存</span></div>
+    </div></div>
+  </div>
+  <div class="screen" data-cap="海报模版 · 编辑与命名|点「自定义」上传背景后进入编辑：左上「返回」、颜色 / 定位标签，拖动二维码与桌号；保存弹 AtModal「请输入名称」，名称为空 toast「请输入海报名称」">
+    <div class="phone" data-head="white" data-title="选择海报模版" data-back><div class="body">
+      <div class="ed-bar"><span class="at-btn pri">返回</span><span class="flex1"></span><span class="grp"><span>颜色</span><span class="at-tag">白色</span><span class="at-tag act">黑色</span><span class="at-tag">红色</span></span></div>
+      <div class="ed-bar" style="top:42px;justify-content:flex-end"><span class="grp"><span>定位</span><span class="at-tag act">居中</span><span class="at-tag">绝对</span></span></div>
+      <div class="pv" style="padding-top:78px"><div class="bg edit"><div class="hd">扫码点单</div><div class="qr"><i></i></div><div class="no" style="color:#000">01</div></div></div>
+      <div class="mask" style="top:0"></div>
+      <div class="at-modal"><div class="h">请输入名称</div><div class="c"><div class="in"><span>门店海报 B</span></div></div><div class="f"><span>确定</span></div></div>
+      <div class="fbtn"><span>保存</span></div>
+    </div></div>
+  </div>
+</div>
+
+</div>
+
+<template id="tpl-admin">
+  <div class="u-head"><div class="u-info"><div class="u-ava"><span>林</span></div><div class="u-name"><span>林晓</span></div><i class="u-go"></i></div></div>
+  <div class="content">
+    <div class="tc"><div class="corp"><span class="nm">鲜果时光</span><span class="go"><span>查看信息</span><i class="chev"></i></span></div></div>
+    <div class="tc"><div class="tc-t"><span>鲜果时光伙伴招募计划</span><span class="ex"><span>已签约</span><i class="chev"></i></span></div>
+      <div class="statis"><div><b>12</b><span>伙伴数</span></div><div><b>8</b><span>商户数</span></div><div><b>0</b><span>门店数</span></div><div><b>￥0</b><span>采购业绩</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新伙伴数</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="130,134,233"></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">总伙伴数</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="106,188,246"></div></div>
+      <div class="sec2"><span>服务指引</span><span class="x"><span>查看全部</span><i class="chev"></i></span></div>
+      <div class="gl"><span class="n">新伙伴入驻须知</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">门店物料申领流程</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">商品采购与结算说明</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">伙伴群运营规范</span><i class="chev"></i></div>
+      <div class="gl"><span class="n">常见问题</span><i class="chev"></i></div>
+      <div class="sec2"><span>常用工具</span></div>
+      <div class="tl" style="margin-bottom:0"><span class="ti"><i data-i="home"></i></span><span>商品采购</span><i class="chev"></i></div>
+    </div>
+    <div class="tc"><div class="tc-t"><span>品牌数据</span></div>
+      <div class="statis"><div><b>36</b><span>门店数</span></div><div><b>1284</b><span>客户数</span></div><div><b>52</b><span>客户群数</span></div><div><b>2910</b><span>群客户数</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新门店数(开发中)</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="130,134,233"></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">总门店数(开发中)</span></div><div class="ec" data-v="0,0,0,0,0,0,0" data-c="106,188,246"></div></div>
+    </div>
+    <div class="tc"><div class="tc-t"><span>员工数据</span></div>
+      <div class="statis"><div><b>214</b><span>客户数</span></div><div><b>-</b><span>客户群数</span></div><div><b>-</b><span>群客户数</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新客户数</span></div><div class="ec" data-v="3,5,2,6,4,8,7" data-c="130,134,233"></div></div>
+    </div>
+  </div>
+</template>
+<template id="tpl-staff">
+  <div class="u-head"><div class="u-info"><div class="u-ava" style="background:linear-gradient(135deg,#b9d6f2,#5b8fc9)"><span>周</span></div><div class="u-name"><span>周宁</span></div><i class="u-go"></i></div></div>
+  <div class="content">
+    <div class="tc"><div class="corp"><span class="nm">鲜果时光</span></div></div>
+    <div class="tc"><div class="tc-t"><span>员工数据</span></div>
+      <div class="statis"><div><b>214</b><span>客户数</span></div><div><b>-</b><span>客户群数</span></div><div><b>-</b><span>群客户数</span></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag act">近7天</span><span class="at-tag">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">新客户数</span></div><div class="ec" data-v="3,5,2,6,4,8,7" data-c="130,134,233"></div></div>
+      <div class="eb"><div class="eo"><span class="on">日期范围</span><div class="tags"><span class="at-tag">近7天</span><span class="at-tag act">近30天</span></div></div><div class="eo"><span class="on">数据指标</span><span class="pk">总客户数</span></div><div class="ec" data-v="171,173,176,178,180,181,183,185,186,188,189,190,192,193,195,196,197,199,200,201,203,204,205,206,207,209,210,211,213,214" data-c="106,188,246"></div></div>
+    </div>
+  </div>
+</template>
+
+<script>
+/* 管理 Tab 旧版菜单（同 _mockups/50-tab-manage） */
+(function () {
+  const OLD = [
+    { t: '资产', root: ['ADMIN'], c: [{ t: '战区管理', root: ['ADMIN', 'AREA_MANAGER'] }] },
+    { t: '客户', c: [{ t: '客诉列表', root: ['ADMIN', 'MANAGER'] }, { t: '客诉数据', root: ['ADMIN'] }, { t: '批量加好友' }] },
+    { t: '工具', c: [{ t: '员工海报' }, { t: '门店物料' }] },
+    { t: '群运营', root: ['ADMIN'], c: [{ t: '群聊列表' }, { t: '创群模板' }, { t: '裂变群模板' }] },
+  ];
+  const ok = (x, p) => !x.root || x.root.includes(p);
+  document.querySelectorAll('[data-mtpl]').forEach((s) => {
+    const p = s.dataset.mtpl;
+    const ver = s.dataset.ver ? `<div class="ali"><span>版本切换</span><span class="x">体验新版</span><i class="a"></i></div>` : '';
+    s.innerHTML = ver + OLD.filter((m) => ok(m, p)).map((m) => `<div class="pi"><div class="pt">${m.t}</div><div class="pc">${m.c.filter((x) => ok(x, p)).map((x) => `<div class="ai"><span class="ic"><span class="lst"><i></i><i></i><i></i></span></span><div class="tt"><b>${x.t}</b><span></span></div><span class="ar"></span></div>`).join('')}</div></div>`).join('');
+  });
+})();
+</script>
+<script>
+/* 照 taro-base CustomEcharts（ec-canvas 高 250，grid 24/16/32/40，平滑折线 + 渐变面积，无图例）画静态图 */
+(function () {
+  function days(n) { const out = []; for (let i = n; i >= 1; i--) { const d = new Date(2026, 11, 9 - i); out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } return out; }
+  function ec(el) {
+    const v = el.dataset.v.split(',').map(Number); const c = el.dataset.c; const xs = days(v.length);
+    const W = 331, H = 250, L = 40, R = 16, T = 24, B = 32, pw = W - L - R, ph = H - T - B;
+    let max = Math.max(...v), step;
+    if (!max) { max = 1; step = 0.2; } else { const raw = max / 5; const p = Math.pow(10, Math.floor(Math.log10(raw))); step = [1, 2, 5, 10].map((k) => k * p).find((s) => s >= raw); max = Math.ceil(max / step) * step; }
+    const X = (i) => L + pw * (v.length === 1 ? 0 : i / (v.length - 1)), Y = (y) => T + ph * (1 - y / max);
+    let g = '';
+    for (let y = 0; y <= max + 1e-9; y += step) { const yy = Y(y).toFixed(1); g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#E0E6F1"/><text x="${L - 8}" y="${+yy + 4}" font-size="12" fill="#6E7079" text-anchor="end">${+y.toFixed(1)}</text>`; }
+    g += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="#6E7079"/>`;
+    const every = v.length > 7 ? 10 : 2;
+    xs.forEach((x, i) => { g += `<line x1="${X(i)}" x2="${X(i)}" y1="${T + ph}" y2="${T + ph + 5}" stroke="#6E7079"/>`; if (i % every === 0) g += `<text x="${X(i)}" y="${T + ph + 18}" font-size="11" fill="#6E7079" text-anchor="middle">${x}</text>`; });
+    const pts = v.map((y, i) => [X(i), Y(y)]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (x1 - x0) / 2; d += `C${x0 + m} ${y0} ${x1 - m} ${y1} ${x1} ${y1}`; }
+    const gid = 'g' + Math.random().toString(36).slice(2, 8);
+    g += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(${c},0.15)"/><stop offset="1" stop-color="rgba(${c},0.05)"/></linearGradient></defs>`;
+    g += `<path d="${d}L${X(v.length - 1)} ${T + ph}L${L} ${T + ph}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="rgb(${c})" stroke-width="1"/>`;
+    if (v.length <= 7) pts.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="2" fill="#fff" stroke="rgb(${c})" stroke-width="1"/>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  }
+  document.querySelectorAll('.scroll[data-tpl]').forEach((s) => {
+    const t = document.getElementById('tpl-' + s.dataset.tpl);
+    const box = document.createElement('div'); box.style.marginTop = `-${s.dataset.off || 0}px`;
+    box.appendChild(t.content.cloneNode(true)); s.appendChild(box);
+  });
+  document.querySelectorAll('.ec[data-v]').forEach(ec);
+})();
+</script>
+
+<script src="../_kit/mp.js"></script>
+</body></html>

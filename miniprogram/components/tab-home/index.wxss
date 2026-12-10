@@ -1,0 +1,20 @@
+/* 青色头（原 .head：padding 20 50 85，头像 90 圆角 10，姓名 32 白字，右箭头） */
+.head { padding: 20rpx 50rpx 85rpx; background: #13c2c2; color: #fff; }
+.user { display: flex; align-items: center; min-height: 90rpx; border-radius: 12rpx; }
+.user-hover { opacity: .8; }
+.avatar { flex: none; width: 90rpx; height: 90rpx; border-radius: 10rpx; background: rgba(255,255,255,.3); }
+.nick { flex: 1; min-width: 0; margin-left: 24rpx; font-size: 32rpx; color: #fff; line-height: 90rpx; }
+/* 内容上移压住青底（原 .content margin-top -65） */
+.content { margin-top: -65rpx; padding: 0 20rpx 40rpx; }
+.corp { display: flex; align-items: center; min-height: 96rpx; padding: 16rpx 0; }
+.corp-name { flex: 1; min-width: 0; font-weight: bold; font-size: 32rpx; color: #333; }
+.corp-more { flex: none; display: flex; align-items: center; min-height: 64rpx; padding-left: 24rpx; color: #999; font-size: 28rpx; }
+.chev { width: 16rpx; height: 16rpx; border-top: 3rpx solid #c7c7c7; border-right: 3rpx solid #c7c7c7; transform: rotate(45deg); margin: 0 6rpx 0 10rpx; }
+.chev.white { flex: none; width: 20rpx; height: 20rpx; border-color: #fff; }
+.hover-text { opacity: .6; }
+.err-card { margin-top: 20rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+/* 骨架 */
+.sk { border-radius: 6rpx; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+.sk-corp { flex: 1; max-width: 360rpx; height: 40rpx; }
+.sk-nick { width: 160rpx; height: 32rpx; margin-top: 29rpx; background: rgba(255,255,255,.35); animation: none; }
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

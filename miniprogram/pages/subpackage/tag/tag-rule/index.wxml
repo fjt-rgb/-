@@ -1,0 +1,18 @@
+<view wx:if="{{state === 'loading'}}" class="card">
+  <view class="sk title"></view><view class="sk"></view><view class="sk"></view><view class="sk"></view>
+</view>
+<empty wx:elif="{{state === 'error'}}" type="error" bind:action="load" />
+<block wx:else>
+  <view class="card">
+    <view class="title">基础配置</view>
+    <view class="sw-row">
+      <view class="flex-1"><view>线索跟进</view><view class="note">默认开启</view></view>
+      <switch checked="{{isClues}}" disabled color="#13c2c2" />
+    </view>
+    <picker range="{{clueLabels}}" value="{{clueIndex}}" bindchange="onClue">
+      <form-item label="线索类型" required arrow value="{{clueLabels[clueIndex]}}" />
+    </picker>
+    <form-item label="选择标签" required arrow value="{{tagList.length ? '已选择' + tagList.length + '个标签' : ''}}" placeholder="请选择" bind:tap="onPickTags" />
+  </view>
+  <bottom-bar cancel-text="取消" confirm-text="{{ruleId ? '保存规则' : '创建规则'}}" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+</block>

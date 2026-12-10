@@ -1,0 +1,25 @@
+<!-- 原 tag/index：InfoPage「标签 | 管理」；标签页签 = 头卡 + 企业全部标签数 + 标签类型列表 -->
+<info-shell title="标签中心" tabs="{{tabs}}" current="{{current}}" hero="{{current === 0}}" hero-icon="{{heroIcon}}" hero-title="标签" hero-desc="所有的标签可以统一来管理了，无论是门店还是客户等不同类型的标签。" bind:tab="onTab">
+  <view wx:if="{{current === 0}}">
+    <view class="ocard">
+      <view class="ocard-title" hover-class="hover" bindtap="toAll">企业全部标签数<view class="extra"><view class="chev"></view></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view class="statis-lg-num"><text wx:if="{{count !== ''}}">{{count}}</text><view wx:else class="sk"></view><text class="statis-lg-unit">个</text></view>
+          <view class="statis-lg-name">共有标签类型 {{types.length}} 个</view>
+        </view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">标签类型</view>
+      <view wx:for="{{types}}" wx:key="type" class="type" hover-class="hover" data-type="{{item.type}}" bindtap="onType">
+        <image class="type-ic" src="{{item.icon}}" mode="aspectFit" />
+        <text class="type-n">{{item.name}}</text>
+        <view class="chev dark"></view>
+      </view>
+    </view>
+  </view>
+  <view wx:elif="{{current === 1}}" class="manage">
+    <menu-group variant="cards" items="{{menu}}" />
+  </view>
+</info-shell>

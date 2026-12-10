@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "popup": "/components/popup/index", "form-item": "/components/form-item/index" } }

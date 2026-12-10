@@ -1,0 +1,6 @@
+/* 6 位服务码格（原 connect-report-edit .codeList：每格等分、高 120、圆角 16、#f0f0f0 底） */
+.wrap { position: relative; margin: 24rpx 0 32rpx; }
+.cells { display: flex; }
+.cell { flex: 1; height: 120rpx; margin: 0 8rpx; display: flex; align-items: center; justify-content: center; background: #f0f0f0; border-radius: 16rpx; border: 2rpx solid transparent; font-size: 56rpx; font-weight: 600; color: #333; box-sizing: border-box; }
+.cell.active { border-color: var(--color-primary); }
+.input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; color: transparent; }

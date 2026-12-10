@@ -1,0 +1,20 @@
+/* 原 areaCard：白底 12rpx 圆角；格子高 110rpx，内框线 #d6e4ef，文字主色，选中主色底白字 */
+.card { background: #fff; border-radius: 12rpx; margin-bottom: 24rpx; overflow: hidden; }
+.head { padding: 0 24rpx; }
+.row { display: flex; }
+.cell { position: relative; height: 110rpx; box-sizing: border-box; border-right: 1rpx solid #d6e4ef; border-bottom: 1rpx solid #d6e4ef; }
+.cell:last-child { border-right: none; }
+.row.last .cell { border-bottom: none; }
+.txt { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 0 12rpx; font-size: 28rpx; color: var(--color-primary, #13c2c2); text-align: center; overflow: hidden; }
+.txt { flex-direction: column; }
+.label { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* 无第二行时允许两行，长分组名不再一截就省略 */
+.label.two { white-space: normal; word-break: break-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+.sub { margin-top: 4rpx; font-size: 24rpx; color: #999; }
+.txt.on .sub { color: rgba(255,255,255,.85); }
+.txt.on { background: var(--color-primary, #13c2c2); color: #fff; }
+.cell-hover .txt { opacity: .7; }
+.fold { display: flex; align-items: center; justify-content: center; height: 80rpx; font-size: 26rpx; color: #999; }
+.cell-hover.fold { opacity: .7; }
+.arr { width: 10rpx; height: 10rpx; margin: -6rpx 0 0 12rpx; border-right: 3rpx solid #999; border-bottom: 3rpx solid #999; transform: rotate(45deg); }
+.arr.up { margin-top: 6rpx; transform: rotate(-135deg); }

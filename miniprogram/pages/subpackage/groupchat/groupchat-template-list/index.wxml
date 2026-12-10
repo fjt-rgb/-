@@ -1,0 +1,10 @@
+<view wx:if="{{loading && !list.length}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"></view></view>
+<view wx:for="{{list}}" wx:key="id" class="row">
+  <text class="flex-1 ellipsis">{{item.key}}</text>
+  <view class="btn-s del" hover-class="btn-hover" data-i="{{index}}" bindtap="onDelete">删除</view>
+  <view class="btn-s edit" hover-class="btn-hover" data-id="{{item.id}}" bindtap="onEdit">编辑</view>
+</view>
+<empty wx:if="{{empty}}" text="还没有客户群模板" />
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+<view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '')}}</view>
+<bottom-bar confirm-text="新增模板" bind:confirm="onAdd" />

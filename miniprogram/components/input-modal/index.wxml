@@ -1,0 +1,12 @@
+<view wx:if="{{show}}" class="mask" catchtouchmove="noop">
+  <view class="box">
+    <view class="title">{{title}}</view>
+    <view class="body">
+      <input class="input" value="{{text}}" placeholder="{{placeholder}}" maxlength="{{maxlength}}" focus="{{show}}" bindinput="onInput" bindconfirm="onConfirm" />
+    </view>
+    <view class="btns">
+      <view class="btn" bindtap="onCancel">取消</view>
+      <view class="btn ok {{loading ? 'dis' : ''}}" bindtap="onConfirm">{{loading ? '提交中…' : '确定'}}</view>
+    </view>
+  </view>
+</view>

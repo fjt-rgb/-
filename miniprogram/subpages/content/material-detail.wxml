@@ -1,0 +1,66 @@
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{loading}}" class="load-more">加载中…</view>
+
+<!-- 朋友圈式（附件型） -->
+<view wx:elif="{{view === 'moments'}}" class="moments">
+  <view class="user">
+    <image class="avatar" src="{{avatar}}" mode="aspectFill" />
+    <view class="ui">
+      <view class="nick"><ww-open-data wx:if="{{item.creator.nickName}}" type="userName" openid="{{item.creator.nickName}}" corpid="{{sellerId}}" /><text wx:else>-</text></view>
+      <view class="note">{{time}}</view>
+    </view>
+  </view>
+  <view class="mc">
+    <view wx:for="{{texts}}" wx:key="index" class="text" user-select>{{item}}</view>
+    <view wx:if="{{images.length}}" class="grid {{images.length === 1 ? 'one' : ''}}">
+      <image wx:for="{{images}}" wx:key="*this" class="gi" src="{{item}}" mode="aspectFill" lazy-load data-url="{{item}}" bindtap="onImage" />
+    </view>
+    <video wx:for="{{videos}}" wx:key="*this" class="video" src="{{item}}" />
+    <view wx:for="{{links}}" wx:key="index" class="link" data-i="{{index}}" bindtap="onLink">
+      <image class="li" src="{{item.imgUrl}}" mode="aspectFill" />
+      <view class="lt">
+        <view class="ltt ellipsis">{{item.title}}</view>
+        <view wx:if="{{item.desc}}" class="ld ellipsis">{{item.desc}}</view>
+      </view>
+    </view>
+    <view wx:for="{{minis}}" wx:key="index" class="mini">
+      <view class="mt ellipsis">{{item.title}}</view>
+      <image class="mimg" src="{{item.imgUrl}}" mode="aspectFill" />
+      <view class="mtag"><image src="https://fbbc.cdn.bcebos.com/20240814/6cc4c4345b9d4100b9351df5e7d93360.png" />小程序</view>
+    </view>
+    <view wx:if="{{!texts.length && !images.length && !videos.length && !links.length && !minis.length}}" class="none">暂无内容</view>
+  </view>
+</view>
+
+<!-- 长图文（内容块型） -->
+<view wx:elif="{{view === 'blocks'}}" class="blocks">
+  <image class="banner" src="{{cover}}" mode="aspectFill" />
+  <view class="top">
+    <view class="title">{{item.title}}</view>
+    <view wx:if="{{item.description}}" class="desc">{{item.description}}</view>
+    <view class="meta">
+      <view class="nm"><ww-open-data wx:if="{{item.creator.nickName}}" type="userName" openid="{{item.creator.nickName}}" corpid="{{sellerId}}" /><text wx:else>-</text></view>
+      <text>{{modified}}</text>
+    </view>
+  </view>
+  <view class="hr"></view>
+  <scroll-view wx:if="{{blocks.length}}" class="anchors" scroll-x enhanced show-scrollbar="{{false}}" scroll-into-view="tab{{active}}">
+    <view class="ar">
+      <view wx:for="{{blocks}}" wx:key="key" id="tab{{index}}" class="an {{index === active ? 'on' : ''}}" data-i="{{index}}" bindtap="onAnchor">{{item.title}}</view>
+    </view>
+  </scroll-view>
+  <view wx:for="{{blocks}}" wx:key="key" id="blk{{index}}" class="blk" data-i="{{index}}">
+    <view class="bt">{{item.title}}</view>
+    <block-preview blocks="{{item.blocks}}" />
+  </view>
+  <empty wx:if="{{!blocks.length}}" text="暂无内容" />
+</view>
+
+<!-- 视频号（只读，A12） -->
+<view wx:else class="video-form">
+  <view class="card">
+    <view class="ct">基本信息</view>
+    <view class="row"><view class="lb">视频号ID<text class="req">*</text></view><input class="ipt" value="{{item.title}}" placeholder="请输入视频号ID" disabled /></view>
+    <textarea class="ta" value="{{item.description}}" placeholder="视频号链接" disabled />
+  </view>
+</view>

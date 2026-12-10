@@ -1,0 +1,39 @@
+<block wx:if="{{level === 1}}">
+  <view wx:if="{{gLoading}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{gError}}" type="error" text="加载失败，请稍后重试" bind:action="loadGroups" />
+  <view wx:else class="list">
+    <view wx:for="{{groups}}" wx:key="id" class="g-row" hover-class="hover" data-i="{{index}}" bindtap="onGroup">
+      <image class="g-icon" src="{{icon}}" mode="aspectFit" />
+      <view class="g-name ellipsis">{{item.name}}</view>
+      <text class="g-count">{{item.count === '' ? '' : '关联' + item.count + '个'}}</text>
+      <view class="chev"></view>
+    </view>
+    <empty wx:if="{{!groups.length}}" text="暂无分组" />
+  </view>
+  <view class="ph"></view>
+  <view class="foot"><view class="fb" hover-class="fb-hover" bindtap="onAddGroup">添加分组</view></view>
+</block>
+<block wx:else>
+  <view class="head">关联{{kindName}}<text class="t-3">（{{total}}）</text></view>
+  <block wx:if="{{type === 'PLAN'}}">
+    <plan-card wx:for="{{list}}" wx:key="id" item="{{item}}" mode="brief" checkable="{{removing}}" checked="{{removeMap[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+  </block>
+  <block wx:else>
+    <task-card wx:for="{{list}}" wx:key="id" item="{{item}}" mode="brief" checkable="{{removing}}" checked="{{removeMap[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+  </block>
+  <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" />
+  <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>
+  <view class="ph"></view>
+  <view class="foot">
+    <block wx:if="{{removing}}">
+      <view class="fb plain" hover-class="fb-hover" bindtap="onCancelRemove">取消</view>
+      <view class="fb danger" hover-class="fb-hover" bindtap="onRemove">移除({{removeCount}})</view>
+    </block>
+    <block wx:else>
+      <view class="fb" hover-class="fb-hover" bindtap="onAdd">添加{{kindName}}</view>
+      <view class="fb" hover-class="fb-hover" bindtap="onManage">更多管理</view>
+    </block>
+  </view>
+</block>

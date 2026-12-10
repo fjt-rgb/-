@@ -1,0 +1,14 @@
+<view class="card" hover-class="card-hover" bindtap="onTap">
+  <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}">{{checked ? '✓' : ''}}</view>
+  <image wx:if="{{item.logo}}" class="logo" src="{{item.logo}}" mode="aspectFill" lazy-load />
+  <view wx:else class="logo ph"></view>
+  <view class="info">
+    <view class="name-row"><text class="name ellipsis">{{item.name}}</text><text wx:if="{{item.industry}}" class="badge {{item.facilitator ? 'fac' : ''}}">{{item.industry}}</text></view>
+    <view class="desc ellipsis">{{item.desc}}</view>
+    <view class="stats">
+      <view wx:for="{{item.stats}}" wx:key="k" class="stat">{{item.k}}：<text>{{item.v}}</text></view>
+      <view class="stat full">添加时间：<text>{{item.time}}</text></view>
+    </view>
+  </view>
+  <view wx:if="{{extra}}" class="extra-btn" hover-class="btn-hover" hover-stop-propagation catchtap="onExtra">{{extra}}</view>
+</view>

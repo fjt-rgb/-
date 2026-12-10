@@ -1,0 +1,52 @@
+<wxs module="fmt" src="../../fmt.wxs"></wxs>
+<block wx:if="{{mode === 'row'}}">
+  <view class="search-row">
+    <view class="flex-1"><search-bar placeholder="请输入名称" bind:search="onSearch" /></view>
+    <view class="funnel" hover-class="hover" bindtap="onSort"><view class="f-top"></view><view class="f-stem"></view></view>
+  </view>
+  <view class="rows">
+    <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onRow">
+      <image class="logo" src="{{item.logo || 'https://rescdn.qqmail.com/node/wwmng/wwmng/style/images/independent/DefaultAvatar$73ba92b5.png'}}" mode="aspectFill" lazy-load />
+      <view class="info">
+        <view class="nm">
+          <text class="ellipsis">{{item.name || item.description}}</text>
+          <text wx:if="{{item.metadata.corp_sub_industry || item.metadata.corp_industry}}" class="ind {{item.type === 'FACILITATOR' ? 'fac' : ''}}">{{item.metadata.corp_sub_industry || item.metadata.corp_industry}}</text>
+        </view>
+        <view class="note ellipsis">{{item.type === 'FACILITATOR' ? item.name : (item.description || item.name)}}</view>
+        <view wx:if="{{item.type === 'FACILITATOR'}}" class="grid">
+          <view class="half">伙伴数：<text>{{item.facilitatorSellerCount || 0}}</text></view>
+          <view class="half">客户数：<text>{{item.defaultSellerCount || 0}}</text></view>
+          <view class="full">添加时间：<text>{{fmt.time(item.createdTime, 'sec')}}</text></view>
+        </view>
+        <view wx:else class="grid">
+          <view class="half">昨日新增：<text>{{item.corpStatisticsVo.yesterdayIncreaseCustomerCount || 0}}</text></view>
+          <view class="half">7日新增：<text>{{item.corpStatisticsVo.weekIncreaseCustomerCount || 0}}</text></view>
+          <view class="half">现有门店：<text>{{item.shopCount || 0}}</text></view>
+          <view class="half">客户总数：<text>{{item.corpStatisticsVo.lxCustomerCount || 0}}</text></view>
+          <view class="full">添加时间：<text>{{fmt.time(item.createdTime, 'sec')}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:else>
+  <view class="search-card">
+    <search-bar placeholder="请输入名称" bind:search="onSearch" />
+    <view class="count">现有{{unit}}{{total}}家</view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="c-name ellipsis">{{item.name}}</view>
+    <view class="c-body">
+      <view class="c-notes">
+        <view class="c-note">{{type === 'FACILITATOR' ? '服务商id' : '商家id'}}：{{item.id}}</view>
+        <view class="c-note">签约商户：{{item.myFacilitator.name || '—'}}</view>
+        <view class="c-note">签约时间：{{fmt.time(item.corpStatisticsVo.authTime, 'min')}}</view>
+      </view>
+      <view class="c-time">{{fmt.time(item.createdTime, 'min')}}</view>
+    </view>
+  </view>
+</block>
+<view wx:if="{{loading}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" bind:action="reload" />
+<empty wx:elif="{{empty}}" text="{{keyword ? '没有匹配的企业' : '暂无数据'}}" />
+<view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>

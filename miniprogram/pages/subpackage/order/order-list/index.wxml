@@ -1,0 +1,20 @@
+<view wx:for="{{list}}" wx:key="id" class="card" hover-class="card-hover" data-id="{{item.id}}" bindtap="onCopy">
+  <view class="head">
+    <image class="copy" src="https://feibingassets.cdn.bcebos.com/icon/copy.svg" />
+    <text class="no ellipsis">{{item.id}}</text>
+    <text class="time">{{item.time}}</text>
+  </view>
+  <view wx:for="{{item.items}}" wx:for-item="p" wx:key="k" class="row">
+    <image wx:if="{{p.img}}" class="thumb" src="{{p.img}}" mode="aspectFill" lazy-load />
+    <view class="main"><view class="name ellipsis">{{p.name}}</view><view class="note">¥{{p.price}}</view></view>
+    <text class="qty">X{{p.quantity}}</text>
+  </view>
+  <view wx:if="{{item.address}}" class="row">
+    <view class="main"><view class="name">{{item.address.text}}</view><view class="note">{{item.address.who}}</view></view>
+  </view>
+  <view class="foot">总计：¥{{item.total}}</view>
+</view>
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<view wx:elif="{{error && !list.length}}" class="empty-center full"><empty type="error" text="加载失败，请稍后重试" bind:action="reload" /></view>
+<view wx:elif="{{empty}}" class="empty-center full"><empty text="暂无数据" /></view>
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

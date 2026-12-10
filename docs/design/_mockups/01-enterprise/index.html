@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业管理 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* 导航栏：navigationBarBackgroundColor #15c2c0 + 全局 navigationBarTextStyle black */
+.head-teal{background:#15c2c0;color:#000}
+.head-teal .capsule{background:rgba(255,255,255,.6)}
+/* management/index.module.scss：.tagList padding 0 24rpx；.cardItem 白底 8rpx 圆角 margin-top 20rpx */
+.tl{padding:0 12px}
+.tl.flush{padding:0}
+.ci{margin-top:10px;background:#fff;border-radius:4px;overflow:hidden}
+.ci-t{display:flex;align-items:center;color:#999;font-size:14px;padding:8px 12px;border-bottom:.5px solid #f0f0f0}
+.cc{padding:0 12px}
+.ti{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.ti .im{width:15px;height:15px;margin-right:12px;flex:none;display:grid;place-items:center;color:#13c2c2}
+.ti .im svg{width:15px;height:15px}
+.ti .im.blank{color:transparent}
+.ti .im.big{width:22.5px;height:22.5px;border-radius:5px;background:#e7f9f9}
+.ti .im.big svg{width:16px;height:16px}
+.ti .tx{flex:1;font-size:15px;color:#333}
+.ti .dt{color:#a6a6a6;font-size:14px}
+.chev{width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin:0 5px 0 8px;flex:none}
+/* 标题仅 title 的 showModal */
+.modal .mt.only{padding:30px 20px 26px;font-weight:600}
+/* manage-rule：.tagItem 白底 12rpx 圆角、无间距；底部三按钮（原 position:fixed，这里排在机身底部） */
+.mr-item{display:flex;align-items:center;padding:12px;border-radius:6px;background:#fff}
+.mr-item .im{width:18px;height:18px;color:#13c2c2;display:grid;place-items:center}
+.mr-item .im svg{width:18px;height:18px}
+.mr-item .nm{font-size:15px;margin-left:12px;flex:1;color:#333}
+.btm1{flex:none;display:flex;align-items:center;background:#f5f6f7;border-top:.5px solid #e3e3e3}
+.btm1 span{flex:1;text-align:center;font-weight:bold;color:#13c2c2;padding:14px 0 42px;font-size:14px}
+.ptr{height:56px;display:flex;align-items:center;justify-content:center;gap:6px;background:#f6f6f6}
+.ptr i{width:6px;height:6px;border-radius:50%;background:#bbb;display:block}
+.ptr i:nth-child(2){background:#999}
+/* manage-role / addressbook：.managerItem */
+.ml{padding:12px}
+.ml.np{padding:0}
+.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.sc{flex:1}
+.sl{display:flex;align-items:center;gap:0}
+.add{width:56px;height:56px;border-radius:6px;border:.5px dashed #666;display:grid;place-items:center;color:#666;font-size:30px;font-weight:200;line-height:1;margin-left:0}
+.add span{display:block;margin-top:-3px}
+.sl .rs{display:flex;align-items:center;font-size:14px;margin-left:8px}
+.cnt{margin-top:12px;padding-top:12px;border-top:.5px solid #f5f6f7;display:flex;align-items:center;justify-content:space-between}
+.cnt .a{flex:1;font-size:15px}
+.cnt .b{font-size:13px;color:#999;display:flex;align-items:center}
+.mi .it{flex:1;margin-right:12px}
+.mi .it .n{font-size:15px}
+.mi .it .d{font-size:12px;color:#999;margin-top:3px}
+.mi .chev{align-self:center}
+.mi .qr{width:18px;height:18px;margin-right:12px;margin-top:3px;color:#666;flex:none}
+.mi .qr svg{width:18px;height:18px}
+/* addressbook：.cardItem 内 .templateItem 无 cardContent 内边距 */
+.ab .ti{padding:12px 0}
+.ab .ti .tx{margin-left:12px}
+.ab .chev{margin-right:10px}
+/* safty-list：.titleItem margin 20rpx; padding-top 30rpx */
+.tt{margin:10px;padding-top:15px;font-size:14px;color:#333}
+/* 重构后：职位成员 */
+.notice{margin:10px 12px;padding:10px 12px;border-radius:8px;background:var(--c-primary-bg);color:var(--c-primary-d);font-size:12.5px;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.notice svg{width:16px;height:16px;flex:none;margin-top:1px}
+.pos{display:flex;align-items:center;gap:12px;padding:14px;position:relative}
+.pos+.pos:before{content:"";position:absolute;left:62px;right:0;top:0;height:.5px;background:var(--c-line2)}
+.pos .pi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.pos .pi svg{width:20px;height:20px}
+.pos .m{flex:1}
+.pos .t{font-size:15px}
+.pos .d{font-size:12px;color:var(--t3);margin-top:2px}
+.pos .n{font-size:14px;color:var(--t2);white-space:nowrap}
+.me{font-size:11px;color:var(--c-primary-d);background:var(--c-primary-bg);border-radius:4px;padding:1px 5px}
+.swipe{display:flex;overflow:hidden;position:relative}
+.swipe .li{flex:none;width:100%;transform:translateX(-80px);background:#fff}
+.swipe .del{position:absolute;right:0;top:0;bottom:0;width:80px;background:var(--c-danger);color:#fff;display:grid;place-items:center;font-size:15px}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 企业管理首页 subpages/management/index -->
+<div class="board" data-s="ent">
+  <div class="screen" data-cap="企业管理 · 整页|青色导航栏（#15c2c0、黑字）；顶卡写死「飞冰商务中心 · 企业版：2025.09.01」；六张带标题的卡 + 末尾两行，每行都带右箭头">
+    <div class="phone long" data-head="teal" data-title="企业管理" data-back>
+      <div class="body">
+        <div class="tl" style="padding-bottom:30px">
+          <div class="ci"><div class="cc">
+            <div class="ti"><span class="im big"><i data-i="brief"></i></span><span class="tx">飞冰商务中心</span><span class="dt">企业版：2025.09.01</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>组织管理</span></div><div class="cc">
+            <div class="ti" data-go="ent-org"><span class="im"><i data-i="stream"></i></span><span class="tx">设置管理架构</span><span class="chev"></span></div>
+            <div class="ti" data-go="ent-role"><span class="im"><i data-i="user"></i></span><span class="tx">设置管理员</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="chart"></i></span><span class="tx">成员使用分析</span><span class="chev"></span></div>
+            <div class="ti" data-go="ent-sync"><span class="im"><i data-i="users"></i></span><span class="tx">通讯录同步</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>企业微信接口付费</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="link"></i></span><span class="tx">开通企微互通账户</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>企业设置</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="brief"></i></span><span class="tx">企业信息</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="bell"></i></span><span class="tx">消息管理</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="set"></i></span><span class="tx">开放平台密钥Secret</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="star"></i></span><span class="tx">企业权益</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="calendar"></i></span><span class="tx">一周小结</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>企业安全</span></div><div class="cc">
+            <div class="ti" data-go="ent-sync"><span class="im"><i data-i="shield"></i></span><span class="tx">安全管理</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>专属服务</span></div><div class="cc">
+            <div class="ti"><span class="im blank"></span><span class="tx">我的客服</span><span class="chev"></span></div>
+            <div class="ti"><span class="im blank"></span><span class="tx">专属服务</span><span class="chev"></span></div>
+            <div class="ti" data-go="ent-app"><span class="im blank"></span><span class="tx">使用手册</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>应用管理</span></div><div class="cc">
+            <div class="ti" data-go="ent-app"><span class="im blank"></span><span class="tx">飞冰应用管理</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci">
+            <div class="cc"><div class="ti"><span class="im"><i data-i="tag"></i></span><span class="tx">登录web管理后台</span><span class="chev"></span></div></div>
+            <div class="cc"><div class="ti"><span class="im"><i data-i="tag"></i></span><span class="tx">打开服务商助手</span><span class="chev"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="无 url 项 · 开发中|点成员使用分析、我的客服、专属服务，或点「打开服务商助手」文字：showModal 只有标题「此功能正在开发中，尽请期待」（原文「尽」）+ 知道了">
+    <div class="phone" data-head="teal" data-title="企业管理" data-back>
+      <div class="body">
+        <div class="tl">
+          <div class="ci"><div class="cc">
+            <div class="ti"><span class="im big"><i data-i="brief"></i></span><span class="tx">飞冰商务中心</span><span class="dt">企业版：2025.09.01</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>组织管理</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="stream"></i></span><span class="tx">设置管理架构</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="user"></i></span><span class="tx">设置管理员</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="chart"></i></span><span class="tx">成员使用分析</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="users"></i></span><span class="tx">通讯录同步</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>企业微信接口付费</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="link"></i></span><span class="tx">开通企微互通账户</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>企业设置</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="brief"></i></span><span class="tx">企业信息</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="bell"></i></span><span class="tx">消息管理</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="set"></i></span><span class="tx">开放平台密钥Secret</span><span class="chev"></span></div>
+          </div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt only">此功能正在开发中，尽请期待</div><div class="mb"><a>知道了</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="企业设置五项 · 去企业微信后台|同为只有标题的 showModal；「开通企微互通账户」弹「请前往PC端开通互通账户」，点「登录web管理后台」文字弹「请前往PC端进入后台」">
+    <div class="phone" data-head="teal" data-title="企业管理" data-back>
+      <div class="body">
+        <div class="tl">
+          <div class="ci"><div class="ci-t"><span>企业设置</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="brief"></i></span><span class="tx">企业信息</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="bell"></i></span><span class="tx">消息管理</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="set"></i></span><span class="tx">开放平台密钥Secret</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="star"></i></span><span class="tx">企业权益</span><span class="chev"></span></div>
+            <div class="ti"><span class="im"><i data-i="calendar"></i></span><span class="tx">一周小结</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>企业安全</span></div><div class="cc">
+            <div class="ti"><span class="im"><i data-i="shield"></i></span><span class="tx">安全管理</span><span class="chev"></span></div>
+          </div></div>
+          <div class="ci"><div class="ci-t"><span>专属服务</span></div><div class="cc">
+            <div class="ti"><span class="im blank"></span><span class="tx">我的客服</span><span class="chev"></span></div>
+            <div class="ti"><span class="im blank"></span><span class="tx">专属服务</span><span class="chev"></span></div>
+            <div class="ti"><span class="im blank"></span><span class="tx">使用手册</span><span class="chev"></span></div>
+          </div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt only">请前往企业微信管理后台进行配置</div><div class="mb"><a>知道了</a></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 设置管理架构 subpages/management/manage-rule/index -->
+<div class="board" data-s="ent-org">
+  <div class="screen" data-cap="设置管理架构|白色导航栏；写死的四个部门（渠道部、技术部、运营部、运营部），行无点击；底部「添加成员 / 添加子部门 / 更多管理」三个按钮无事件">
+    <div class="phone" data-head="white" data-title="设置管理架构" data-back>
+      <div class="body">
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">渠道部</span><span class="chev"></span></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">技术部</span><span class="chev"></span></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">运营部</span><span class="chev"></span></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">运营部</span><span class="chev"></span></div>
+      </div>
+      <div class="btm1"><span>添加成员</span><span>添加子部门</span><span>更多管理</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="下拉刷新|页面开了下拉刷新，但回调里没有 pid 不请求，也不调用 stopPullDownRefresh，刷新指示停在顶部直到系统超时">
+    <div class="phone" data-head="white" data-title="设置管理架构" data-back>
+      <div class="body">
+        <div class="ptr"><i></i><i></i><i></i></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">渠道部</span><span class="chev"></span></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">技术部</span><span class="chev"></span></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">运营部</span><span class="chev"></span></div>
+        <div class="mr-item"><span class="im"><i data-i="layers"></i></span><span class="nm">运营部</span><span class="chev"></span></div>
+      </div>
+      <div class="btm1"><span>添加成员</span><span>添加子部门</span><span>更多管理</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 设置管理员 subpages/management/manage-role/index -->
+<div class="board" data-s="ent-role">
+  <div class="screen" data-cap="设置管理员|青色导航栏；虚线「+」方块 +「配置超级管理员 0人 ›」（人数写死 0）；「更多管理权限设置 ›」。两张卡都没有点击事件">
+    <div class="phone" data-head="teal" data-title="设置管理员" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mi"><div class="sc">
+            <div class="sl"><div class="add"><span>+</span></div></div>
+            <div class="cnt"><span class="a">配置超级管理员</span><span class="b"><span>0人</span><span class="chev"></span></span></div>
+          </div></div>
+          <div class="mi"><div class="it"><div class="n">更多管理权限设置</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 通讯录同步 · 安全管理 -->
+<div class="board" data-s="ent-sync">
+  <div class="screen" data-cap="通讯录同步（导航标题「通信录」）|顶卡：虚线「+」方块 +「通讯录同步」，下方文字沿用「配置超级管理员」；两张卡四行，均无点击事件">
+    <div class="phone" data-head="teal" data-title="通信录" data-back>
+      <div class="body">
+        <div class="ml np">
+          <div class="mi"><div class="sc">
+            <div class="sl"><div class="add"><span>+</span></div><span class="rs">通讯录同步</span></div>
+            <div class="cnt"><span class="a">配置超级管理员</span></div>
+          </div></div>
+          <div class="ci ab">
+            <div class="ti"><span class="tx">同步方式</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">权限</span><span class="chev"></span></div>
+          </div>
+          <div class="ci ab">
+            <div class="ti"><span class="tx">接收事件服务器URL</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">企业可信IP</span><span class="chev"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="安全管理 · 进入|七组静态项，行无点击；进页 showLoading「加载中」请求标签分组与标签（结果不展示）">
+    <div class="phone" data-head="teal" data-title="安全管理" data-back>
+      <div class="body">
+        <div class="tl">
+          <div class="tt">账号</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">成员加入</span><span class="chev"></span></div><div class="ti"><span class="tx">登录管理</span><span class="chev"></span></div></div></div>
+          <div class="tt">通讯</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">外部沟通管理</span><span class="chev"></span></div></div></div>
+          <div class="tt">信息防泄露</div>
+          <div class="ci"><div class="cc">
+            <div class="ti"><span class="tx">文件防泄露</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">通信录信息防泄露</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">水印设置</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">截屏/录屏管理</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">分享到外部管理</span><span class="chev"></span></div>
+          </div></div>
+          <div class="tt">设备与网络</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">设备管理</span><span class="chev"></span></div><div class="ti"><span class="tx">IP访问限制</span><span class="chev"></span></div></div></div>
+        </div>
+        <div class="toast"><span>加载中</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="安全管理 · 下滑|预警、自主加密、数据资产各一项；点击无反应">
+    <div class="phone" data-head="teal" data-title="安全管理" data-back>
+      <div class="body">
+        <div class="tl">
+          <div class="ci"><div class="cc">
+            <div class="ti"><span class="tx">水印设置</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">截屏/录屏管理</span><span class="chev"></span></div>
+            <div class="ti"><span class="tx">分享到外部管理</span><span class="chev"></span></div>
+          </div></div>
+          <div class="tt">设备与网络</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">设备管理</span><span class="chev"></span></div><div class="ti"><span class="tx">IP访问限制</span><span class="chev"></span></div></div></div>
+          <div class="tt">预警</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">文件敏感行为预警</span><span class="chev"></span></div></div></div>
+          <div class="tt">自主加密</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">企业自主加密</span><span class="chev"></span></div></div></div>
+          <div class="tt">数据资产</div>
+          <div class="ci"><div class="cc"><div class="ti"><span class="tx">数据资产交换</span><span class="chev"></span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 飞冰应用管理 · 使用手册 -->
+<div class="board" data-s="ent-app">
+  <div class="screen" data-cap="飞冰应用管理（导航标题「安全管理」）|一张卡四个应用，图标 + 名称 + 右箭头；进页同样 showLoading「加载中」请求标签">
+    <div class="phone" data-head="teal" data-title="安全管理" data-back>
+      <div class="body">
+        <div class="ci"><div class="cc">
+          <div class="ti"><span class="im"><i data-i="connect"></i></span><span class="tx">飞冰互联</span><span class="chev"></span></div>
+          <div class="ti"><span class="im"><i data-i="poi"></i></span><span class="tx">飞冰星图</span><span class="chev"></span></div>
+          <div class="ti"><span class="im"><i data-i="relay"></i></span><span class="tx">飞冰接龙</span><span class="chev"></span></div>
+          <div class="ti"><span class="im"><i data-i="shop"></i></span><span class="tx">飞冰小店</span><span class="chev"></span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="点应用|showModal 只有标题「请前往企业微信管理后台配置小程序」+ 知道了">
+    <div class="phone" data-head="teal" data-title="安全管理" data-back>
+      <div class="body">
+        <div class="ci"><div class="cc">
+          <div class="ti"><span class="im"><i data-i="connect"></i></span><span class="tx">飞冰互联</span><span class="chev"></span></div>
+          <div class="ti"><span class="im"><i data-i="poi"></i></span><span class="tx">飞冰星图</span><span class="chev"></span></div>
+          <div class="ti"><span class="im"><i data-i="relay"></i></span><span class="tx">飞冰接龙</span><span class="chev"></span></div>
+          <div class="ti"><span class="im"><i data-i="shop"></i></span><span class="tx">飞冰小店</span><span class="chev"></span></div>
+        </div></div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt only">请前往企业微信管理后台配置小程序</div><div class="mb"><a>知道了</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="使用手册|三张卡，默认二维码图标 + 标题 + 灰色说明；点击 navigateTo 空地址，静默失败无提示">
+    <div class="phone" data-head="teal" data-title="使用手册" data-back>
+      <div class="body">
+        <div class="ml">
+          <div class="mi"><span class="qr"><i data-i="qr"></i></span><div class="it"><div class="n">飞冰帮助中心</div><div class="d">飞冰常见问题</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="qr"><i data-i="qr"></i></span><div class="it"><div class="n">企业微信常见问题讲解</div><div class="d">企业微信常见问题</div></div><span class="chev"></span></div>
+          <div class="mi"><span class="qr"><i data-i="qr"></i></span><div class="it"><div class="n">飞冰SCRM常见问题讲解</div><div class="d">常见问题在线解答</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 重构后：设置管理员与职位成员（A4，新增能力，现状无此界面） -->
+<div class="board" data-s="ent-role-new">
+  <div class="screen" data-cap="重构后 · 设置管理员|三种职位与人数，职位决定可见的 Tab 与管理入口（现状为静态「配置超级管理员 0人」）">
+    <div class="phone" data-head="teal" data-title="设置管理员" data-back>
+      <div class="body">
+        <div class="notice"><i data-i="guide"></i><span>未设置职位的员工默认为店员，只看到首页、客户、数据和自己的任务。</span></div>
+        <div class="card">
+          <div class="pos"><span class="pi" style="background:var(--c-primary)"><i data-i="shield"></i></span><div class="m"><div class="t">管理员</div><div class="d">全部 Tab 与管理入口，含管理和安全</div></div><span class="n">3 人</span><span class="chev"></span></div>
+          <div class="pos"><span class="pi" style="background:#4a90e2"><i data-i="poi"></i></span><div class="m"><div class="t">区域经理</div><div class="d">所辖门店的客户、任务、卡券与接龙</div></div><span class="n">5 人</span><span class="chev"></span></div>
+          <div class="pos"><span class="pi" style="background:var(--c-sub)"><i data-i="shop"></i></span><div class="m"><div class="t">店长</div><div class="d">本店客户、任务、门店与商品</div></div><span class="n">12 人</span><span class="chev"></span></div>
+        </div>
+        <div class="cells"><div class="cell link"><span>更多管理权限设置</span><span class="v">安全中心</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="重构后 · 职位成员|企业微信头像与姓名、部门；底部「添加管理员」进公共员工选择页（多选）">
+    <div class="phone" data-head="teal" data-title="管理员" data-back>
+      <div class="body">
+        <div class="sec-t">左滑可移除，移除后职位改为店员</div>
+        <div class="list">
+          <div class="li"><div class="avatar s">林</div><div class="m"><div class="t"><span>林晓</span><span class="me">我</span></div><div class="d">运营中心</div></div></div>
+          <div class="li"><div class="avatar s b">周</div><div class="m"><div class="t"><span>周宁</span></div><div class="d">华东战区</div></div></div>
+          <div class="li"><div class="avatar s g">王</div><div class="m"><div class="t"><span>王芳</span></div><div class="d">市场部</div></div></div>
+        </div>
+      </div>
+      <div class="footer-bar"><span class="btn">添加管理员</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="重构后 · 移除确认|不能移除自己，至少保留一名管理员；确认后回写职位并刷新列表">
+    <div class="phone" data-head="teal" data-title="管理员" data-back>
+      <div class="body">
+        <div class="sec-t">左滑可移除，移除后职位改为店员</div>
+        <div class="list">
+          <div class="li"><div class="avatar s">林</div><div class="m"><div class="t"><span>林晓</span><span class="me">我</span></div><div class="d">运营中心</div></div></div>
+          <div class="swipe"><div class="li"><div class="avatar s b">周</div><div class="m"><div class="t"><span>周宁</span></div><div class="d">华东战区</div></div></div><span class="del">移除</span></div>
+          <div class="li"><div class="avatar s g">王</div><div class="m"><div class="t"><span>王芳</span></div><div class="d">市场部</div></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">移除管理员？</div><div class="mc">周宁的职位将改为店员，看不到管理和安全等入口。</div><div class="mb"><a>取消</a><a style="color:var(--c-danger)">移除</a></div></div>
+      </div>
+      <div class="footer-bar"><span class="btn">添加管理员</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

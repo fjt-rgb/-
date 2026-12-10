@@ -1,0 +1,38 @@
+<view class="card {{mode}}" hover-class="card-hover" hover-stop-propagation bindtap="onTap">
+  <view class="top">
+    <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}"></view>
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    <view class="main">
+      <view class="title">
+        <text class="name ellipsis">{{item.name}}</text>
+        <text wx:if="{{item.typeName}}" class="badge">{{item.typeName}}</text>
+        <text wx:if="{{mode === 'brief' && item.doneText}}" class="done" style="color:{{item.doneColor}}">{{item.doneText}}</text>
+      </view>
+      <view class="line">开始时间：{{item.startText}}</view>
+      <view class="line">结束时间：{{item.endText}}</view>
+      <view wx:if="{{mode === 'list'}}" class="line">任务状态：<text class="{{item.open ? 't-primary' : ''}}">{{item.statusText}}</text></view>
+    </view>
+    <!-- 原 numBox：灰框，绿色「完成/总数」+ 阶段 -->
+    <view wx:if="{{mode === 'list'}}" class="stat">
+      <view class="stat-num"><text class="stat-done">{{item.done}}</text>/{{item.total}}</view>
+      <view class="stat-stage" style="{{item.stageColor ? 'color:' + item.stageColor : ''}}">{{item.stageText}}</view>
+    </view>
+  </view>
+  <view wx:if="{{item.tags.length}}" class="tags">
+    <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+  </view>
+  <view class="foot">
+    <view class="who">
+      <text>{{person === 'exec' ? '任务执行人：' : (mode === 'list' ? '任务创建人：' : '创建人：')}}</text>
+      <ww-open-data wx:if="{{person === 'exec' ? item.execId : item.ownerId}}" type="userName" openid="{{person === 'exec' ? item.execId : item.ownerId}}" corpid="{{item.corpId}}" />
+      <text wx:else>-</text>
+    </view>
+    <text class="time">{{item.createdText}}</text>
+    <slot name="action"></slot>
+  </view>
+  <!-- 原卡片底部操作行：左「…」更多，右「编辑」（B1：导出入口接口确定前隐藏） -->
+  <view wx:if="{{mode === 'list' && !checkable}}" class="acts">
+    <view class="act-more" hover-class="act-hover" hover-stop-propagation catchtap="onMore">···</view>
+    <view class="act" hover-class="act-hover" hover-stop-propagation catchtap="onEdit">编辑</view>
+  </view>
+</view>

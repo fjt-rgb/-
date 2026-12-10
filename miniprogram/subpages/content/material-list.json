@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "素材列表",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f6f7",
+  "usingComponents": {
+    "catalog-grid": "./components/catalog-grid/index",
+    "material-card": "./components/material-card/index",
+    "batch-bar": "./components/batch-bar/index",
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

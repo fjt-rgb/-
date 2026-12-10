@@ -1,0 +1,1 @@
+<seller-list-view wx:if="{{ready}}" id="list" type="{{type}}" facilitator-id="{{facilitatorId}}" />

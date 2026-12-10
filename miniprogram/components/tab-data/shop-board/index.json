@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "search-bar": "/components/search-bar/index", "chart-options": "/components/chart-options/index", "empty": "/components/empty/index" } }

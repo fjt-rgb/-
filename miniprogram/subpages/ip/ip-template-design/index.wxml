@@ -1,0 +1,65 @@
+<view class="wrap">
+  <view class="top" style="padding-top:{{statusH}}px">
+    <view class="x" hover-class="hv-op" bindtap="onClose">×</view>
+    <view class="cur" style="margin-right:{{capR}}px" hover-class="hv-op" bindtap="onSwitchPage">当前展示页: {{page === 'friendConfig' ? '好友' : '非好友'}} ⇄</view>
+  </view>
+  <view class="canvas" style="width:{{cw}}px;height:{{ch}}px;background-color:{{bgColor || '#111'}}" bindtap="onCanvasTap">
+    <image wx:if="{{bg}}" class="bg" src="{{bg}}" style="top:{{bgTop}}px;width:{{cw}}px;height:{{bgH}}px" />
+    <view wx:else class="nobg">请先设置背景图</view>
+    <view wx:for="{{areas}}" wx:key="key" class="area {{sel === index ? 'on' : ''}}"
+      style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px"
+      data-i="{{index}}" catchtap="noop" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
+      <image wx:if="{{item.type === 'qrcode'}}" class="fill" src="{{qrSample}}" />
+      <image wx:elif="{{item.imageUrl}}" class="fill" src="{{item.imageUrl}}" mode="aspectFill" />
+      <!-- 二维码热区不叠名称条，免得盖住码的下沿 -->
+      <view wx:if="{{item.type !== 'qrcode'}}" class="name">{{item.name}}·{{item.label}}</view>
+      <block wx:if="{{sel === index}}">
+        <view class="h tl" data-i="{{index}}" data-h="tl" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd"></view>
+        <view class="h tr" data-i="{{index}}" data-h="tr" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd"></view>
+        <view class="h bl" data-i="{{index}}" data-h="bl" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd"></view>
+        <view class="h br" data-i="{{index}}" data-h="br" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd"></view>
+        <view class="del" catchtap="onDel">×</view>
+      </block>
+    </view>
+  </view>
+  <view wx:if="{{sel >= 0}}" class="ops">
+    <view class="op" hover-class="hv-op" bindtap="onCollapse">⌄</view>
+    <view class="op" hover-class="hv-op" bindtap="onSetting">设置</view>
+    <view class="op" hover-class="hv-op" bindtap="onReplace">替换图片</view>
+    <view class="op" hover-class="hv-op" bindtap="onTune">微调</view>
+    <view class="op" hover-class="hv-op" bindtap="onCenterX">左右居中</view>
+    <view class="op" hover-class="hv-op" bindtap="onCenterY">上下居中</view>
+    <view class="op red" hover-class="hv-op" bindtap="onDel">删除</view>
+  </view>
+  <view wx:else class="tools">
+    <!-- 复刻原 FooterTools：图标 + 小字 -->
+    <view class="tool" hover-class="hv-op" bindtap="onAdd"><image class="tool-i" src="../assets/tool-add.svg" />增加热区</view>
+    <view class="tool" hover-class="hv-op" bindtap="onBg"><image class="tool-i" src="../assets/tool-phone.svg" />设置背景图</view>
+    <view class="tool" hover-class="hv-op" bindtap="onAddQr"><image class="tool-i" src="../assets/tool-image.svg" />设置二维码</view>
+  </view>
+</view>
+
+<popup show="{{setShow}}" title="热区设置" bind:close="onSetClose">
+  <view wx:if="{{setForm}}" class="pf">
+    <view class="f"><view class="lb">热区名称</view><input class="ip" value="{{setForm.name}}" placeholder="填写热区名称" data-k="name" bindinput="onSetInput" /></view>
+    <picker range="{{types}}" range-key="label" value="{{typeIdx}}" bindchange="onSetType">
+      <view class="f"><view class="lb">跳转方式</view><view class="ip">{{types[typeIdx].label}}</view><view class="chev"></view></view>
+    </picker>
+    <block wx:if="{{setForm.type === 'mp'}}">
+      <view class="f"><view class="lb">原始Id</view><input class="ip" value="{{setForm.mpOriginalId}}" placeholder="请填写" data-k="mpOriginalId" bindinput="onSetInput" /></view>
+      <view class="f"><view class="lb">路径</view><input class="ip" value="{{setForm.mpPath}}" placeholder="请填写" data-k="mpPath" bindinput="onSetInput" /></view>
+    </block>
+    <view wx:if="{{setForm.type === 'link'}}" class="f"><view class="lb">链接地址</view><input class="ip" value="{{setForm.linkAddress}}" placeholder="请填写，包括http://等协议头" data-k="linkAddress" bindinput="onSetInput" /></view>
+  </view>
+  <view slot="footer" class="ok" hover-class="hv-op" bindtap="onSetOk">确定</view>
+</popup>
+
+<popup show="{{tuneShow}}" title="微调" bind:close="onTuneClose">
+  <view wx:if="{{tune}}" class="pf">
+    <view class="tn"><text class="tl-l">宽度</text><input class="tn-i" type="number" value="{{tune.width}}" data-k="width" bindblur="onTuneVal" /><slider class="tn-s" min="0" max="375" value="{{tune.width}}" activeColor="#13c2c2" block-size="20" data-k="width" bindchange="onTuneVal" /></view>
+    <view class="tn"><text class="tl-l">高度</text><input class="tn-i" type="number" value="{{tune.height}}" data-k="height" bindblur="onTuneVal" /><slider class="tn-s" min="0" max="667" value="{{tune.height}}" activeColor="#13c2c2" block-size="20" data-k="height" bindchange="onTuneVal" /></view>
+    <view class="tn"><text class="tl-l">X轴</text><input class="tn-i" type="number" value="{{tune.x}}" data-k="x" bindblur="onTuneVal" /><slider class="tn-s" min="0" max="500" value="{{tune.x}}" activeColor="#13c2c2" block-size="20" data-k="x" bindchange="onTuneVal" /></view>
+    <view class="tn"><text class="tl-l">Y轴</text><input class="tn-i" type="number" value="{{tune.y}}" data-k="y" bindblur="onTuneVal" /><slider class="tn-s" min="0" max="900" value="{{tune.y}}" activeColor="#13c2c2" block-size="20" data-k="y" bindchange="onTuneVal" /></view>
+  </view>
+  <view slot="footer" class="ok" hover-class="hv-op" bindtap="onTuneClose">完成</view>
+</popup>

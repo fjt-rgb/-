@@ -1,0 +1,29 @@
+.card { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.card-hover { background: #fafafa; }
+.main { display: flex; align-items: center; }
+.ck { width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #ccc; margin-right: 16rpx; flex-shrink: 0; color: #fff; font-size: 22rpx; display: flex; align-items: center; justify-content: center; background: #fff; }
+.ck.on { background: var(--color-primary); border-color: var(--color-primary); }
+.cover { width: 140rpx; height: 140rpx; border-radius: 8rpx; flex-shrink: 0; }
+.cover.ph, .lg-cover.ph { background: #f1f1f1; }
+.info { flex: 1; min-width: 0; margin-left: 24rpx; }
+.title { display: flex; align-items: center; font-size: 30rpx; font-weight: bold; color: #333; }
+.name { flex: 0 1 auto; min-width: 0; }
+.badge { flex-shrink: 0; margin-left: 12rpx; padding: 0 12rpx; line-height: 34rpx; background: #eda150; color: #fff; font-size: 20rpx; font-weight: 500; border-radius: 0 12rpx 0 12rpx; }
+.des { margin-top: 8rpx; font-size: 24rpx; color: #999; }
+.meta { display: flex; justify-content: space-between; margin-top: 8rpx; font-size: 24rpx; color: #999; }
+.creator { display: flex; min-width: 0; overflow: hidden; white-space: nowrap; }
+.extra-btn { flex-shrink: 0; margin-left: 12rpx; padding: 0 24rpx; height: 56rpx; line-height: 54rpx; border-radius: 12rpx; border: 1rpx solid var(--color-primary); color: var(--color-primary); font-size: 26rpx; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 16rpx; }
+.tag { max-width: 180rpx; margin: 0 12rpx 8rpx 0; padding: 2rpx 12rpx; border-radius: 6rpx; background: var(--color-primary); color: #fff; font-size: 22rpx; }
+/* 原卡底：左灰底「…」、右灰底「编辑」 */
+.foot { display: flex; justify-content: space-between; align-items: center; margin-top: 20rpx; }
+.more { width: 56rpx; height: 56rpx; line-height: 44rpx; text-align: center; border-radius: 8rpx; background: #f2f2f2; font-size: 28rpx; font-weight: 600; color: #333; }
+.edit { height: 56rpx; line-height: 56rpx; padding: 0 36rpx; border-radius: 8rpx; background: #f2f2f2; color: #333; font-size: 28rpx; }
+.btn-hover { opacity: .7; }
+/* large */
+.lg-wrap { position: relative; }
+.lg-cover { display: block; width: 100%; height: 330rpx; border-radius: 8rpx; }
+.lg-ck { position: absolute; left: 16rpx; top: 16rpx; z-index: 1; margin: 0; }
+.lg-title { margin-top: 24rpx; }
+.lg-des { margin-top: 16rpx; font-size: 26rpx; color: #999; }
+.lg-meta { margin-top: 16rpx; }

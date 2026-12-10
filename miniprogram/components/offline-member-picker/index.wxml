@@ -1,0 +1,15 @@
+<import src="../offline-group/card.wxml" />
+<view class="wrap">
+  <search-bar placeholder="搜索" value="{{keyword}}" bind:search="onSearch" />
+  <view class="list">
+    <view wx:for="{{cards}}" wx:key="id" class="row">
+      <view class="flex-1" data-i="{{index}}" bindtap="onCard"><template is="member-card" data="{{c: item, qy, corpid}}" /></view>
+      <view class="op {{added[item.id] ? 'done' : ''}} {{busyId === item.id ? 'busy' : ''}}" data-i="{{index}}" catchtap="onToggle">{{added[item.id] ? '已添加' : '加' + label}}</view>
+    </view>
+    <view wx:if="{{loading && !cards.length}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{error && !cards.length}}" type="error" text="{{error}}" action="重新加载" bind:action="reload" />
+    <empty wx:elif="{{empty}}" text="{{keyword ? '没有匹配的' + label : '暂无' + label}}" />
+    <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  </view>
+</view>

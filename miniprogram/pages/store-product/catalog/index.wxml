@@ -1,0 +1,21 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<block wx:else>
+  <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+  <view wx:elif="{{state === 'empty'}}" class="blank">
+    <image class="blank-img" src="https://feibingassets.cdn.bcebos.com/default/%E6%90%9C%E7%B4%A2%E7%BB%93%E6%9E%9C%E7%A9%BA.svg" />
+    <text>类目在哪里</text>
+  </view>
+  <view wx:else class="list">
+    <view wx:for="{{rows}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onRow">
+      <image wx:if="{{item.icon}}" class="icon" src="{{item.icon}}" mode="aspectFill" />
+      <view class="flex-1">
+        <view class="name ellipsis">{{item.name}}</view>
+        <view wx:if="{{item.desc}}" class="desc ellipsis">{{item.desc}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+  <bottom-bar confirm-text="新建类目" bind:confirm="onAdd" />
+  <input-modal show="{{modal}}" title="{{modalTitle}}" value="{{modalValue}}" placeholder="请输入类目名称" empty-tip="请输入类目名称" loading="{{saving}}" bind:confirm="onConfirm" bind:cancel="onCancel" />
+</block>

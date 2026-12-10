@@ -1,0 +1,162 @@
+/**
+ * 接龙列表（合并原 activitys-list-two 与 activitys-list，D3 统一 mc/v1/activities）
+ * ?type=&shopId=&catalogId=&status=PUBLISHED
+ * 重构：始终保留「全部 / 默认分组」；搜索与无搜索同一分支；浏览人数取 metadata.view_num；加载锁在 paged-list；
+ *       批量编辑标签只开一次、按项追加到 metadata.tagList（C8）；回收全部完成再刷新并汇总；不显示新增（接龙在 C 端创建）；
+ *       参与人摘要（原另一套列表）保留前 5 位；页面内校验管理员 / 区域经理
+ * 版式复刻原版：filter-grid「筛选类型 · 分组」、白底搜索 + 类型 / 标签下拉、原卡片（类型角标、右上状态）、
+ *       bottom-bar tool 页脚（批量操作；批量态 编辑标签 / 回收 / 取消编辑）；浏览人数取真实 view_num（原写死 100）
+ */
+const pagedList = require('../../../behaviors/paged-list');
+const svc = require('../../../services/relay');
+const product = require('../../../services/product');
+const { go, openPage } = require('../../../utils/nav');
+const { toast, confirm } = require('../../../utils/util');
+const { getStaffPosition } = require('../../../utils/seller');
+
+const TAG_URL = `/compon/tag-picker/index?mode=flat&categoryCode=ACTIVITY_TAG&title=${encodeURIComponent('选择接龙标签')}`;
+const TYPE_LIST = [{ name: '全部类型', type: '' }].concat(svc.TYPES);
+const BATCH_ICON = 'https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png';
+/** 原卡片右下时间：YYYY-MM-DD HH:mm */
+const dashTime = (t) => (t ? t.replace(/\//g, '-') : '');
+
+Page({
+  behaviors: [pagedList],
+  data: {
+    allowed: true,
+    // filter-grid 选项：再点已选项取消 = 全部
+    catalogItems: [{ label: svc.DEFAULT_GROUP.name, value: svc.DEFAULT_GROUP.id }],
+    catalogId: '',
+    batchIcon: BATCH_ICON,
+    nameLike: '',
+    typeNames: TYPE_LIST.map((t) => t.name),
+    typeIdx: 0,
+    tagText: '不限标签',
+    statusText: '',
+    batch: false,
+    checked: {},
+    checkedCount: 0,
+  },
+
+  async onLoad(q) {
+    this.pageSize = 20;
+    this.shopId = q.shopId || '';
+    this.status = q.status || '';
+    this.tags = [];
+    const typeIdx = Math.max(0, TYPE_LIST.findIndex((t) => t.type && t.type === q.type));
+    this.setData({ typeIdx, catalogId: q.catalogId || '', statusText: this.status === 'PUBLISHED' ? '进行中' : '' });
+    const pos = await getStaffPosition().catch(() => '');
+    if (!['ADMIN', 'AREA_MANAGER'].includes(pos)) { this.setData({ allowed: false }); return; }
+    this.loadCatalogs();
+    this.reload();
+  },
+  onShow() { if (this.needRefresh) { this.needRefresh = false; this.reload(); } },
+  onPullDownRefresh() { if (this.data.allowed) this.reload(); else wx.stopPullDownRefresh(); },
+  onReachBottom() { if (this.data.allowed) this.loadMore(); },
+
+  async loadCatalogs() {
+    const cats = await product.catalogs.all({ type: 'ACTIVITYS_GROUP' }, { silent: true }).then((r) => r.data || []).catch(() => []);
+    this.setData({ catalogItems: [{ label: svc.DEFAULT_GROUP.name, value: svc.DEFAULT_GROUP.id }].concat(cats.filter((c) => c.id !== 'default').map((c) => ({ label: c.name || '未命名分组', value: c.id }))) });
+  },
+  async fetchPage({ pageNum, pageSize }) {
+    const { nameLike, catalogId, typeIdx } = this.data;
+    const params = { pageNum, pageSize };
+    const type = TYPE_LIST[typeIdx].type;
+    if (type) params.type = type;
+    if (nameLike) params.nameLike = nameLike;
+    if (catalogId) params.catalogId = catalogId;
+    if (this.shopId) params.shopId = this.shopId;
+    if (this.status) params.status = this.status;
+    if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
+    const res = await svc.list(params, { silent: true });
+    if (pageNum === 1 || !this.raws) this.raws = {};
+    (res.data || []).forEach((a) => { this.raws[a.id] = a; });
+    return {
+      data: (res.data || []).map((a) => {
+        const d = svc.decorate(a);
+        delete d.raw; // 原始对象留在 this.raws，不进 setData
+        return {
+          ...d,
+          timeDash: dashTime(d.time),
+          tags: d.tags.map((t) => t.name).filter(Boolean),
+          actorTop: (a.actors || []).slice(0, 5).map((p, i) => ({ k: i, name: p.nickName || '匿名' })),
+          actorMore: Math.max(0, (a.actors || []).length - 5),
+        };
+      }),
+      total: res.total || 0,
+    };
+  },
+
+  /* ---------- 筛选 ---------- */
+  onCatalog(e) { this.setData({ catalogId: e.detail.value || '' }); this.reload(); },
+  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  onType(e) { this.setData({ typeIdx: Number(e.detail.value) }); this.reload(); },
+  onClearStatus() { this.status = ''; this.setData({ statusText: '' }); this.reload(); },
+  async onTags() {
+    const r = await openPage(TAG_URL, { selected: this.tags }).catch(() => null);
+    if (!r) return;
+    this.tags = r.list || [];
+    const n = this.tags.length;
+    this.setData({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
+    this.reload();
+  },
+
+  /* ---------- 卡片 ---------- */
+  onOpen(e) {
+    const { id } = e.currentTarget.dataset;
+    if (this.data.batch) { this.toggle(id); return; }
+    this.needRefresh = true;
+    go(`/subpages/activitys/activitys-detail/index?id=${id}`);
+  },
+
+  /* ---------- 批量 ---------- */
+  onBatch() { this.setData({ batch: true, checked: {}, checkedCount: 0 }); },
+  onCancelBatch() { this.setData({ batch: false, checked: {}, checkedCount: 0 }); },
+  toggle(id) {
+    const checked = { ...this.data.checked };
+    if (checked[id]) delete checked[id]; else checked[id] = true;
+    this.setData({ checked, checkedCount: Object.keys(checked).length });
+  },
+  onCheckAll() {
+    const all = this.data.checkedCount === this.data.list.length;
+    const checked = {};
+    if (!all) this.data.list.forEach((i) => { checked[i.id] = true; });
+    this.setData({ checked, checkedCount: Object.keys(checked).length });
+  },
+  onClearCheck() { this.setData({ checked: {}, checkedCount: 0 }); },
+  async onBatchTags() {
+    const ids = Object.keys(this.data.checked);
+    if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
+    if (!(await confirm(`确定要编辑${ids.length}条接龙标签吗?`, '编辑标签提示'))) return;
+    const r = await openPage(TAG_URL, { selected: [] }).catch(() => null);
+    if (!r || !(r.list || []).length) return;
+    const add = r.list.map((t) => ({ id: t.id, name: t.name, code: t.code, metadata: { ...(t.metadata || {}), code: 'ACTIVITY_TAG' } }));
+    wx.showLoading({ title: '请稍后', mask: true });
+    // C8：追加到 metadata.tagList，按 id 去重
+    const res = await Promise.allSettled(ids.map((id) => {
+      const a = this.raws[id];
+      const old = svc.tagsOf(a);
+      const merged = old.concat(add.filter((t) => !old.some((o) => o.id === t.id)));
+      return svc.update({ ...a, metadata: { ...(a.metadata || {}), tagList: JSON.stringify(merged) } }, { silent: true });
+    }));
+    wx.hideLoading();
+    const fail = res.filter((x) => x.status === 'rejected').length;
+    if (fail) wx.showModal({ title: '提示', content: `成功${ids.length - fail}条，失败${fail}条`, showCancel: false });
+    else toast('编辑标签成功', 'success');
+    this.onCancelBatch();
+    this.reload();
+  },
+  async onRecycle() {
+    const ids = Object.keys(this.data.checked);
+    if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
+    if (!(await confirm(`确定要回收${ids.length}条接龙活动吗?`, '回收提示'))) return;
+    wx.showLoading({ title: '请稍后', mask: true });
+    const res = await Promise.allSettled(ids.map((id) => svc.remove(id, { silent: true })));
+    wx.hideLoading();
+    const fail = res.filter((x) => x.status === 'rejected').length;
+    if (fail) wx.showModal({ title: '提示', content: `成功${ids.length - fail}条，失败${fail}条`, showCancel: false });
+    else toast('回收成功', 'success');
+    this.onCancelBatch();
+    this.reload();
+  },
+});

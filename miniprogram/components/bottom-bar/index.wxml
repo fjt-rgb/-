@@ -1,0 +1,23 @@
+<view class="placeholder {{variant}}"></view>
+<view wx:if="{{variant === 'tool' && items.length}}" class="bar tool">
+  <view wx:for="{{items}}" wx:key="key" class="t {{item.danger ? 'danger' : ''}} {{item.disabled ? 'dis' : ''}}" hover-class="t-hover" data-i="{{index}}" bindtap="onItem">
+    <image wx:if="{{item.icon}}" class="t-icon" src="{{item.icon}}" mode="aspectFit" />
+    <text>{{item.text}}</text>
+  </view>
+</view>
+<view wx:elif="{{variant === 'tool'}}" class="bar tool">
+  <view class="t {{loading || disabled ? 'dis' : ''}}" hover-class="t-hover" bindtap="onConfirm">
+    <image wx:if="{{confirmIcon}}" class="t-icon" src="{{confirmIcon}}" mode="aspectFit" />
+    <text>{{loading ? '提交中…' : confirmText}}</text>
+  </view>
+  <view wx:if="{{cancelText}}" class="t" hover-class="t-hover" bindtap="onCancel">
+    <image wx:if="{{cancelIcon}}" class="t-icon" src="{{cancelIcon}}" mode="aspectFit" />
+    <text>{{cancelText}}</text>
+  </view>
+  <slot></slot>
+</view>
+<view wx:else class="bar">
+  <slot></slot>
+  <view wx:if="{{cancelText}}" class="b cancel" hover-class="b-hover" bindtap="onCancel">{{cancelText}}</view>
+  <view class="b ok {{loading || disabled ? 'dis' : ''}}" hover-class="b-hover" bindtap="onConfirm">{{loading ? '提交中…' : confirmText}}</view>
+</view>

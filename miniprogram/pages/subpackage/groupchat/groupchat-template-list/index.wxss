@@ -1,0 +1,7 @@
+/* 原版：白卡 + 右侧红「删除」青「编辑」实心小按钮 */
+.row { display: flex; align-items: center; min-height: 112rpx; margin: 20rpx 24rpx 0; padding: 0 24rpx; background: #fff; border-radius: 12rpx; font-size: 30rpx; color: #333; box-sizing: border-box; }
+.btn-s { flex: none; height: 56rpx; line-height: 56rpx; padding: 0 22rpx; margin-left: 16rpx; border-radius: 6rpx; font-size: 26rpx; color: #fff; }
+.del { margin-left: 24rpx; background: #ff3c32; }
+.edit { background: #13c2c2; }
+.btn-hover { opacity: .8; }
+.sk { height: 112rpx; margin: 20rpx 24rpx 0; background: #fff; border-radius: 12rpx; }

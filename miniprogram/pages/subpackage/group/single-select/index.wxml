@@ -1,0 +1,15 @@
+<view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<empty wx:elif="{{state === 'empty'}}" text="暂无数据" />
+<view wx:else class="list">
+  <view wx:for="{{rows}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onPick">
+    <image class="icon" src="{{icon}}" mode="aspectFit" />
+    <text class="flex-1 ellipsis">{{item.name}}</text>
+    <view wx:if="{{item.id === checkId}}" class="tick"></view>
+  </view>
+  <view wx:if="{{source === 'shop' && !finished}}" class="load-more">{{loadingMore ? '加载中…' : '上拉加载更多'}}</view>
+  <view wx:if="{{none}}" class="row none" hover-class="hover" bindtap="onNone">
+    <text class="flex-1">{{noneText}}</text>
+    <view wx:if="{{!checkId}}" class="tick"></view>
+  </view>
+</view>

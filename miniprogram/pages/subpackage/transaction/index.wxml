@@ -1,0 +1,49 @@
+<block wx:if="{{!allowed}}">
+  <nav-header title="交易" back theme="sub" />
+  <empty text="暂无权限，请联系管理员" />
+</block>
+<info-shell wx:else title="交易" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="交易"
+  hero-desc="交易是双方或多方之间进行的价值交换行为，通常涉及商品、服务、货币或资产的转移。" bind:tab="onTab">
+  <view wx:if="{{tab === 0}}">
+    <view class="card">
+      <view class="card-head" hover-class="hover" bindtap="onList">企业今日订单额<view class="chev"></view></view>
+      <view class="count">
+        <!-- B1：今日金额接口确定前显示「—」 -->
+        <view class="big">{{dash}}<text class="unit">元</text></view>
+        <view class="count-sub">订单总数量<text class="count-sub-num">{{total}}</text>单<text class="count-sep">·</text>已支付<text class="count-sub-num">{{paid}}</text>单</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">交易数据</view>
+      <view class="card-body">
+        <view class="statis-box">
+          <view class="statis-cell"><view class="statis-data">{{total}}</view><view class="statis-name">交易总数</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">本月新增</view></view>
+          <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">活跃交易数</view></view>
+        </view>
+        <chart-options title="日期范围" items="{{dates}}" current="{{dateIdx}}" bind:change="onDate" />
+        <chart-options title="数据指标" type="options" items="{{targets}}" current="{{targetIdx}}" bind:change="onTarget" />
+        <view class="chart-ph">暂无数据</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">常用工具</view>
+      <view class="tools">
+        <view wx:for="{{tools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+          <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" /><text class="ellipsis">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+  <view wx:else class="manage">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1"><view class="menu-title">{{item.title}}</view><view class="menu-desc">{{item.desc}}</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

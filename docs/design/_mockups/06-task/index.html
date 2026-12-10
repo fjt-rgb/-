@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+/* ===== 自绘头（navigationStyle:custom，高 10vh）与 InfoPage ===== */
+.cus>.head-none{background:#ff7007;color:#fff}
+.cus.tl>.head-none{background:#13c2c2}
+.iph{height:37px;flex:none;position:relative;background:#ff7007;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:11px}
+.tl .iph{background:#13c2c2}
+.iph .bk{position:absolute;left:12px;bottom:13px;width:11px;height:11px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.iph .t{font-size:16px;font-weight:700}
+.iph .r{position:absolute;right:12px;bottom:8px;font-size:26px;font-weight:700;line-height:1;letter-spacing:1px;z-index:2}
+.iph .capsule{top:2px;background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.iph .capsule i{background:rgba(255,255,255,.35)}
+.ihead{background:#ff7007;color:#fff;display:flex;align-items:center;padding:20px 25px 42px;gap:12px}
+.tl .ihead{background:#13c2c2;align-items:flex-start;padding-bottom:32px}
+.ihead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.25);display:grid;place-items:center;flex:none}
+.ihead .ic svg{width:20px;height:20px}
+.ihead .m{flex:1;min-width:0}
+.ihead .n{font-size:15px;font-weight:700}
+.ihead .d{font-size:12px;line-height:1.4;margin-top:2px;opacity:.95}
+.ihead .qr{width:22px;height:22px;flex:none;border:2px solid #fff;border-radius:3px;position:relative}
+.ihead .qr:before,.ihead .qr:after{content:"";position:absolute;width:6px;height:6px;background:#fff;left:2px;top:2px}
+.ihead .qr:after{left:auto;right:2px;top:auto;bottom:2px}
+.ipc{padding:0 12px 12px;margin-top:-25px;position:relative}
+.tl .ipc{margin-top:-20px}
+.ifn{background:#fff;border-radius:4px;padding:14px;display:flex;align-items:center;gap:6px}
+.ifn .fi{width:21px;height:21px;color:#ff7007;flex:none}
+.ifn .fi svg{width:21px;height:21px}
+.ifn b{font-size:15px}
+.ipbar{height:81px;flex:none;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:7px}
+.ipbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
+.ipbar a svg{width:24px;height:24px;color:#999}
+.phone .ipbar a.on,.phone .ttb .bar a.on{color:#6190E8}
+.ipbar a.on svg{color:#13c2c2}
+/* 卡片（cardItem / cardTitle）*/
+.ci{background:#fff;border-radius:4px;box-shadow:0 0 1px 1px #ededed;margin-top:10px;overflow:hidden}
+.ct{display:flex;align-items:center;justify-content:space-between;padding:12px;font-weight:700;font-size:14px}
+.ct .x{font-size:13px;color:#999;font-weight:400;display:flex;align-items:center;gap:2px}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid #999;border-right:1.5px solid #999;transform:rotate(45deg);margin:0 4px 0 3px;flex:none}
+.chev.dn{transform:rotate(135deg);margin-top:-4px}
+.chev.up{transform:rotate(-45deg);margin-top:4px}
+.plus{font-size:20px;color:#999;font-weight:300;line-height:1}
+/* 首页 */
+.cnt{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cnt .big{display:flex;align-items:baseline;font-size:27px;font-weight:700}
+.cnt .big small{font-size:12px;font-weight:400;margin-left:6px}
+.cnt .sm{display:flex;align-items:baseline;font-size:12px;margin-top:3px;gap:2px}
+.stl{background:#f7f7f7;padding:12px 0;border-radius:4px;display:flex;text-align:center;margin:0 12px 12px}
+.stl div{flex:1;border-right:1px solid #e0e0e0}
+.stl div:last-child{border-right:none}
+.stl b{display:block;font-size:16px;font-weight:500;color:#333}
+.stl span{font-size:14px;color:#999}
+.eo{display:flex;align-items:center;padding:0 12px}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;flex:none}
+.eo .tg{display:flex;gap:6px;padding:8px 0}
+.atag{height:24px;padding:0 10px;border-radius:12px;border:1px solid #f7f7f7;background:#f7f7f7;font-size:12px;color:#333;display:flex;align-items:center;white-space:nowrap}
+.atag.on{border-color:#13c2c2;color:#13c2c2;background:#fff}
+.seg2{display:flex;background:#efefef;padding:3px;border-radius:6px;margin:0 12px 15px}
+.seg2 span{flex:1;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#000;border-radius:4px}
+.seg2 span.on{background:#fff;font-weight:600}
+.tyi{display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2;font-size:14px}
+.tyi:last-child{border-bottom:0}
+.tyi .ti{width:18px;height:18px;margin-right:12px;color:#13c2c2;flex:none}
+.tyi .ti svg{width:18px;height:18px}
+.tyi .m{flex:1}
+.lookbtn{color:#13c2c2;border:1px solid #13c2c2;text-align:center;font-size:12px;margin:9px 30% 12px;padding:5px 0;border-radius:25px;display:flex;justify-content:center;align-items:center}
+.lookbtn .chev{border-color:#13c2c2}
+.opl{display:flex;flex-wrap:wrap;border-top:1px solid #f2f2f2;position:relative}
+.opl:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#f2f2f2}
+.opl div{width:50%;display:flex;align-items:center;padding:15px 12px;border-bottom:1px solid #f2f2f2;font-size:14px}
+.opl div .oi{width:15px;height:15px;margin:0 12px 0 6px;color:#13c2c2;flex:none}
+.opl div .oi svg{width:15px;height:15px}
+.trd{padding:12px}
+.trd .y{font-size:16px}
+.trd .mo{color:#13c2c2;padding:12px 0}
+.trd .dy{display:flex;margin-bottom:12px}
+.trd .dt{width:15%;padding-top:12px;flex:none}
+.trd .dt b{display:block;font-size:20px;font-weight:400}
+.trd .dt span{font-size:12px;color:#333}
+.trd .il{flex:1;min-width:0;background:#f5f6f7;border-radius:6px;padding:0 12px}
+.trd .it{padding:12px 0;border-bottom:1px solid #e3e3e3}
+.trd .it:last-child{border-bottom:none}
+.trd .it .a{font-size:14px;color:#999;display:flex;align-items:center;gap:4px}
+.trd .it .a .ok{width:14px;height:14px;border-radius:50%;background:#52c41a;flex:none;position:relative}
+.trd .it .a .ok:after{content:"";position:absolute;left:4px;top:3px;width:5px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
+.trd .it .b{font-size:16px;font-weight:700;display:flex;gap:8px}
+.trd .it .c{font-size:14px;color:#333;margin-top:3px}
+.trd-empty{padding:12px;text-align:center;color:#999;font-size:14px}
+.mgl{padding:12px 12px 20px}
+.mgi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.mgi .gi2{width:18px;height:18px;margin:3px 12px 0 0;color:#13c2c2;flex:none}
+.mgi .gi2 svg{width:18px;height:18px}
+.mgi .m{flex:1;margin-right:12px}
+.mgi .m .n{font-size:15px}
+.mgi .m .d{font-size:12px;color:#999;margin-top:3px}
+.mgi .chev{margin-top:7px}
+.mgi .rv{font-size:12px;color:#999;flex:none;margin-top:2px;display:flex;align-items:center;max-width:125px}
+.mgi .rv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* AtEmpty（taro-base Empty）*/
+.emp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 0;color:#999;font-size:12px}
+.emp i{display:block;width:110px;height:72px;border-radius:8px;background:linear-gradient(180deg,#eef9f9,#fff);border:1px dashed #bfe6e6}
+/* 浮层：AtFloatLayout / AtActionSheet / AtModal / 微信 showModal */
+.fl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:0}
+.fl .flh{height:44px;display:flex;align-items:center;padding:0 16px;background:#f8f8f8;font-size:16px;color:#333}
+.fl .flh .x{margin-left:auto;color:#999;font-size:20px;font-weight:300}
+.as a{font-size:16px;height:50px;line-height:50px}
+.as a.red{color:#ff7875}
+.as a.g{color:#999}
+.as .ast{text-align:center;font-size:13px;color:#999;padding:14px 20px}
+.as .ck{position:relative}
+.as .ck:after{content:"";position:absolute;right:24px;top:20px;width:10px;height:5px;border-left:2px solid #13c2c2;border-bottom:2px solid #13c2c2;transform:rotate(-45deg)}
+.modal .mb a.dg{color:#ff7875}
+.modal .mb a.k{color:#000}
+.atm{position:absolute;left:44px;right:44px;top:50%;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.atm .mt2{text-align:center;font-size:16px;font-weight:600;padding:20px 0 12px}
+.atm .in{margin:0 20px 12px;height:36px;border:1px solid #e3e3e3;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:14px;color:#ccc}
+.atm .in.v{color:#333}
+.atm .in.ta{height:50px;align-items:flex-start;padding-top:8px}
+.atm .ft{display:flex;border-top:1px solid #e5e5e5;margin-top:8px}
+.atm .ft span{flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#333}
+.atm .ft span+span{border-left:1px solid #e5e5e5;color:#13c2c2}
+/* 列表（task-list / plan-list：Filter + Picker + Table）*/
+.pg{background:#f6f6f6}
+.cp{padding:12px 12px 0}
+.area{background:#fff;border-radius:6px;margin-bottom:12px;overflow:hidden}
+.gridck{display:grid;grid-template-columns:repeat(3,1fr)}
+.gridck span{height:55px;display:flex;align-items:center;justify-content:center;color:#13c2c2;font-size:14px;border-right:1px solid #d6e4ef;border-bottom:1px solid #d6e4ef}
+.gridck span:nth-child(3n){border-right:none}
+.gridck span.last{border-bottom:none}
+.gridck span.on{background:#13c2c2;color:#fff}
+.cc{background:#fff;border-radius:6px 6px 0 0;padding:6px}
+.flt{height:50px;background:#f6f6f6;padding:12px;display:flex;align-items:center}
+.flt .sb2{flex:1;height:34px;background:#fff;border-radius:4px;display:flex;align-items:center;padding:0 12px;gap:10px;color:#9b9b9b;font-size:13px}
+.flt .sb2:before{content:"";width:11px;height:11px;border:1.5px solid #9b9b9b;border-radius:50%;flex:none}
+.pkr{display:flex;padding:12px 0;border-bottom:1px solid #e3e3e3;position:relative}
+.pkr:after{content:"";position:absolute;left:50%;top:35%;height:30%;width:1px;background:#e3e3e3}
+.pkr div{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#999}
+.pkr .chev{border-color:#999;margin-left:6px}
+.hc{padding:12px 12px 0;font-size:17px}
+.tcard{display:flex;align-items:center;margin-bottom:12px}
+.tcard .ckc{width:22px;height:20px;border-radius:50%;background:#fff;margin-right:12px;flex:none;display:grid;place-items:center}
+.tcard .ckc.on{background:#13c2c2}
+.tcard .ckc.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.li2{flex:1;min-width:0;background:#fff;border-radius:6px;padding:12px 8px;position:relative}
+.li2.first{border-radius:0 0 6px 6px}
+.li2 .top{display:flex;padding-bottom:5px}
+.li2 .cov{width:90px;height:70px;border-radius:6px;margin-right:12px;flex:none;background:linear-gradient(135deg,#ffe2c6,#ff9d52)}
+.li2 .cov.b{background:linear-gradient(135deg,#cfe4fb,#4a90e2)}
+.li2 .cov.g{background:linear-gradient(135deg,#bfeeee,#13c2c2)}
+.li2 .cov.p{background:linear-gradient(135deg,#dcdcf8,#8286e9)}
+.li2 .rt{flex:1;min-width:0}
+.li2 .tt{display:flex;align-items:center;font-weight:700;width:161px}
+.li2 .tt .ov{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:5px;min-width:0}
+.li2 .tt.w{width:auto}
+.stb{padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;margin-right:6px;flex:none;white-space:nowrap;line-height:16px}
+.li2 .ln{font-size:12px;color:#999;margin-top:5px}
+.li2 .st{font-size:12px;flex:1;text-align:right;min-width:40px;font-weight:400}
+.numbox{position:absolute;top:13px;left:282px;width:52px;height:52px;border:2px solid #e3e3e3;padding-top:4px;font-weight:700;text-align:center}
+.numbox .a{color:green;font-size:13px;line-height:20px;display:flex;justify-content:center;align-items:baseline}
+.numbox .a b{font-size:19px}
+.numbox .s{font-size:12px;color:#999;font-weight:500;margin-top:1px}
+.tg2{display:flex;flex-wrap:wrap;margin-top:2px}
+.tg2 span{font-size:11px;margin:0 6px 6px 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.bt{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#999;margin-top:1px}
+.bt .tm{margin-right:9px}
+.ftr{display:flex;align-items:center;margin-top:5px;gap:10px}
+.ftr .dots{width:25px;height:25px;border-radius:4px;background:#f2f2f2;font-size:13.5px;font-weight:500;text-align:center;line-height:17px;color:#000}
+.ftr .pill{background:#f2f2f2;padding:5px 17px;border-radius:4px;font-size:13.5px}
+.ftr .sp{flex:1}
+.ttb{flex:none;background:#fff}
+.ttb .bar{display:flex;height:56px;padding-top:5px}
+.ttb .bar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
+.ttb .bar a svg{width:24px;height:24px}
+.ttb .bar a.on{color:#6190E8}
+.ttb .safe{height:22px}
+.ttb .chk{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999;display:flex;justify-content:center;gap:4px}
+.ttb .chk .p{color:#13c2c2}
+.ttb .chk b{color:#000;font-weight:400;padding:0 4px}
+/* 计划卡（plan-list / plan-task-list）*/
+.pl{background:#fff;border-radius:6px;padding:12px;margin-bottom:12px;box-shadow:0 0 1px 1px #ededed}
+.pl .img{height:175px;width:100%;border-radius:0;background:linear-gradient(135deg,#d6f3f3,#13c2c2)}
+.pl .img.o{background:linear-gradient(135deg,#ffe2c6,#ff9d52)}
+.pl .ti3{font-size:14px;font-weight:600;margin-top:10px;display:flex;align-items:center;gap:6px}
+.pl .ty3{font-size:11px;color:#13c2c2;font-weight:400}
+.pl .ds3{font-size:11px;color:#999;margin-top:10px}
+.pl .bm{display:flex;margin-top:10px;align-items:center}
+.pl .bm .l{flex:1;min-width:0;padding-right:12px}
+.pl .bm .tm2{font-size:11px;color:#999;display:flex;gap:50px}
+.pl .bm .tgs{display:flex;flex-wrap:wrap;border-right:1px solid #ccc;margin-top:10px}
+.pl .bm .tgs span{font-size:11px;margin-right:6px;padding:1px 6px;background:#f1f1f1;color:#6e6b6b}
+.pl .bm .r{width:90px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 5px;flex:none}
+.pl .bm .r .nt{font-size:11px;color:#999}
+.pl .bm .r .nv{font-size:11px;font-weight:600;display:flex;align-items:baseline}
+.pl .bm .r .nv b{font-size:14px;color:red}
+.pl .bm .r .ri{width:35px;height:35px;border-radius:6px;background:linear-gradient(135deg,#ffe8d4,#ff7007)}
+/* 详情 */
+.st3{display:flex}
+.st3 div{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.st3 b{font-size:27px;font-weight:700}
+.st3 span{font-size:12px;margin-top:3px}
+.cf{padding:12px}
+.cf .tx{font-size:14px;line-height:1.6}
+.cf .g9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.cf .g9 i{display:block;aspect-ratio:1;background:linear-gradient(135deg,#d6f3f3,#9fe0e0)}
+.cf .g9 i:nth-child(2n){background:linear-gradient(135deg,#ffe8d4,#ffc69a)}
+.newst{padding:12px;font-size:14px}
+.tgl{display:flex;flex-wrap:wrap;padding:0 12px;margin-bottom:12px}
+.tgl span{font-size:11px;margin:6px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.tgl .no{font-size:13px;color:#999;background:none;padding:0;margin-top:0}
+.evc{padding:12px;border-top:1px solid #f5f6f7;border-bottom:1px solid #f5f6f7}
+.evn{display:flex;align-items:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #f0f0f0}
+.evn:last-of-type{border-bottom:none}
+.evn .iw{width:40px;height:40px;border-radius:6px;flex:none;background:linear-gradient(135deg,#cfe4fb,#4a90e2);display:grid;place-items:center;color:#fff}
+.evn .iw svg{width:22px;height:22px}
+.evn .m{margin-left:12px;min-width:0}
+.evn .m .n{font-size:14.5px;color:#333}
+.evn .m .d{font-size:12px;color:#999}
+.alld{color:#999;text-align:center;font-size:14px;padding-top:9px;border-top:1px solid #f0f0f0;display:flex;justify-content:center;align-items:center}
+.emev{padding:12px;text-align:center;color:#999;font-size:14px}
+.fc{padding:0 12px}
+.attab{margin:15px 12px;display:flex;background:#efefef;padding:3px;border-radius:6px;justify-content:space-between}
+.attab span{flex:1;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#000;border-radius:4px}
+.attab span.on{background:#fff;font-weight:600}
+.flr{display:flex;justify-content:center;padding:12px 0;border-bottom:1px solid #e3e3e3;font-size:14px;color:#999;align-items:center}
+.flr .chev{border-color:#999}
+.exl{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #f1f1f1;background:#fff}
+.exl .l{display:flex;align-items:center;min-width:0}
+.exl .av{width:35px;height:35px;border-radius:4px;margin-right:12px;flex:none;background:linear-gradient(135deg,#d8dde2,#b5bec7)}
+.exl .nm{font-size:14px}
+.exl .sh{font-size:10px;color:#999}
+.exl .ss{font-size:12px}
+.exl .note{font-size:12px;display:flex;align-items:center;flex:none}
+.exl .tb{padding:3px 6px;font-size:12px;margin-left:6px;background:#13c2c2;color:#fff}
+.exl .tb.gr{background:green}.exl .tb.rd{background:red}
+.exl .md{width:22px;height:22px;border-radius:50%;margin-right:12px;flex:none;background:#f2b84b}
+.exl .md.s2{background:#b8c0c8}.exl .md.s3{background:#d39a6a}
+.exl .nu{width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#13c2c2;color:#fff;margin-right:12px;font-size:12px;flex:none}
+.nomore{text-align:center;font-size:12px;color:#999;padding:12px 0}
+.sbox{display:flex;flex-wrap:wrap;padding:6px}
+.sbox div{width:46%;margin:2%;background:#f0f0f0;padding:10px 12px;border-radius:4px}
+.sbox div span{display:block;font-size:12px;color:#999}
+.sbox div b{display:block;font-size:18px;font-weight:400}
+.cbox{padding:12px;margin-top:12px;background:#fff;border-radius:6px;box-shadow:0 0 1px 1px #ededed}
+.cbox .cn{font-weight:700;margin:12px 12px 0}
+.cbox .chart{padding:0 4px}
+.stf{padding:12px;margin:12px 0;border-radius:6px;background:#fff}
+.stf .row3{display:flex;flex-wrap:wrap;margin:0 -2%}
+.stf .row3 div{width:16%;margin:0 2%;text-align:center}
+.stf .row3 i{display:block;aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,#d8dde2,#b5bec7)}
+.stf .row3 span{display:block;font-size:13px;color:#999;margin:2px 0 12px}
+.stf .row3 .add{aspect-ratio:1;border:1px dashed #666;border-radius:6px;display:grid;place-items:center;font-size:24px;color:#666;font-weight:300}
+.stf .cnt2{padding-top:12px;border-top:1px solid #f5f6f7;display:flex;align-items:center}
+.stf .cnt2 .a{flex:1;font-size:15px}
+.stf .cnt2 .b{font-size:13px;color:#999;display:flex;align-items:center}
+.drw{position:absolute;inset:0;background:#fff;z-index:6;display:flex;flex-direction:column}
+.drw .hb{height:44px;flex:none;background:#13c2c2;color:#fff;text-align:center;line-height:44px;font-size:14px}
+.drw .di{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e3e3;padding:6px 12px}
+.drw .di .l{display:flex;align-items:center}
+.drw .di .av{width:35px;height:35px;border-radius:12px;margin-right:12px;background:linear-gradient(135deg,#d8dde2,#b5bec7)}
+.drw .di .n{font-size:14px}
+.drw .di .s{font-size:10px;color:#999}
+.drw .di .r{font-size:12px}
+.drw2{position:absolute;inset:0;background:#f5f6f7;z-index:6;display:flex;flex-direction:column}
+.drw2 .hd2{height:44px;flex:none;display:flex;align-items:center;justify-content:center;position:relative}
+.drw2 .hd2 .bk{position:absolute;left:14px;top:16px;width:11px;height:11px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
+.drw2 .hd2 .t{font-size:16px;font-weight:700;color:#000}
+.drw2 .itm{display:flex;justify-content:space-between;align-items:center;height:54px;background:#fff;margin-bottom:2.5px;font-size:14px;color:#333;padding:0 16px;border-bottom:1px solid #f1f1f1}
+.drw2 .itm .chev{border-color:#000}
+.drw2 .itm .pic{display:inline-block;width:23px;height:23px;vertical-align:middle;background:linear-gradient(135deg,#ffe8d4,#ffc69a)}
+/* 表单（task-addAndEdit / task-form / inspection / plan-addAndEdit）*/
+.attabs{display:flex;background:#fff;height:45px;border-bottom:1px solid #f5f6f7;flex:none}
+.attabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:#333;position:relative}
+.attabs span.on{color:#13c2c2}
+.attabs span.on:after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:2px;background:#13c2c2}
+.fcard{margin:12px;padding:0 12px;background:#fff;border-radius:6px;overflow:hidden}
+.fcard .fct{padding:12px;margin:0 -12px;font-weight:700;border-bottom:1px solid #f0f0f0}
+.ir{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.ir .k{display:flex;margin-right:6px;flex:none}
+.ir .k i{font-style:normal;color:#f00}
+.ir .v{flex:1;text-align:right;color:#999;min-width:0}
+.ir .v.d{color:#333}
+.ir .chev{margin-left:6px}
+.ir.nb{border-bottom:none}
+.ta{padding:12px 0;border-bottom:1px solid #f0f0f0;min-height:120px;font-size:14px;line-height:1.55;color:#999;white-space:pre-line}
+.ta.v{color:#333}
+.up{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.up .k{display:flex}
+.up .k i{font-style:normal;color:red}
+.up .ub{width:60px;height:60px;background:#f5f6f7;display:grid;place-items:center;color:#acacac;font-size:26px;font-weight:200;flex:none}
+.up .ub.img{background:linear-gradient(135deg,#ffe2c6,#ff9d52)}
+.dl{display:flex;align-items:center;padding:12px 0 8px;font-size:14px;flex-wrap:wrap;gap:6px}
+.dl .k{display:flex;margin-right:6px}
+.dl .k i{font-style:normal;color:#f00}
+.dtag{display:flex;align-items:center;gap:3px;height:30px;padding:0 6px;font-size:12px;border:1px solid #d6e4ef;border-radius:3px;color:#333;background:#fff;white-space:nowrap}
+.dtag .cal{width:16px;height:16px;border:1.5px solid #ff7007;border-radius:3px;position:relative;flex:none}
+.dtag .cal:before{content:"";position:absolute;left:2px;right:2px;top:3px;height:1.5px;background:#ff7007}
+.dtag .ico2{width:14px;height:14px;border:1.5px solid #666;border-radius:50% 50% 3px 3px;flex:none}
+.dtag .xx{font-size:15px;color:#666;line-height:1}
+.red{color:red;font-size:12px;padding:0 0 12px;border-bottom:1px solid #f0f0f0}
+.att{padding:12px 0 0}
+.att .ta{border-bottom:1px solid #f0f0f0;min-height:90px}
+.att .lst{display:flex;align-items:center;padding:12px 0;gap:16px}
+.att .lst .it{width:40px;height:40px;border-radius:4px;position:relative;overflow:hidden;flex:none;background:linear-gradient(135deg,#cfe4fb,#4a90e2)}
+.att .lst .it span{position:absolute;left:0;right:0;bottom:0;height:12px;line-height:12px;font-size:8px;color:#fff;background:rgba(0,0,0,.4);padding:0 2px;white-space:nowrap;overflow:hidden}
+.att .lst .ad{width:40px;height:40px;border-radius:4px;border:1px solid #acacac;display:grid;place-items:center;color:#acacac;font-size:22px;font-weight:300;flex:none}
+.att .lst .tip{font-size:15px;color:#acacac}
+.att .grid9{display:flex;flex-wrap:wrap;gap:9px;padding:12px 0 0}
+.att .grid9 i{width:90px;height:90px;display:block;background:linear-gradient(135deg,#d6f3f3,#9fe0e0)}
+.att .grid9 i:nth-child(2n){background:linear-gradient(135deg,#ffe8d4,#ffc69a)}
+.att .grid9 .ad{width:90px;height:90px;background:#ededed;display:grid;place-items:center;color:#acacac;font-size:28px;font-weight:200}
+.opf{background:#f0f0f0;padding:16px;display:flex;flex-wrap:wrap}
+.opf div{text-align:center;margin:0 12px 12px;font-size:13px;color:#333}
+.opf div i{display:grid;place-items:center;width:60px;height:60px;background:#fff;border-radius:8px;margin-bottom:6px;color:#13c2c2}
+.opf div i svg{width:28px;height:28px}
+.opc{border-top:1px solid #acacac;line-height:45px;text-align:center;color:#acacac;background:#f0f0f0;padding-bottom:34px}
+.mlist{padding:12px}
+.mli{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:center}
+.mli .gi2{width:18px;height:18px;margin-right:12px;color:#13c2c2;flex:none}
+.mli .gi2 svg{width:18px;height:18px}
+.mli .m{flex:1;margin-right:12px}
+.mli .m .n{font-size:15px}
+.mli .m .d{font-size:12px;color:#999;margin-top:3px}
+.bbg{flex:none;background:#fff;padding:14px 5px 30px;box-shadow:0 -1px 10px rgba(0,0,0,.1);display:flex;position:relative;z-index:7}
+.bbg .r{margin-left:50%;flex:1;display:flex;gap:9px;padding-right:9px}
+.bbg .r span{flex:1;max-width:100px;padding:7px 0;border-radius:6px;text-align:center;font-weight:700;font-size:16px}
+.bbg .r .c{background:#fafafa;color:#4ed1d1}
+.bbg .r .s{background:#4ed1d1;color:#fff}
+.sbt{flex:none;display:flex;position:relative;z-index:7}
+.sbt span{flex:1;padding:12px 0 30px;text-align:center;color:#fff;font-size:14px}
+.sbt .c{background:#343545}.sbt .s{background:#13c2c2}
+.pbb{flex:none;padding:10px 16px 30px;background:#fff}
+.pbb span{display:block;height:42px;line-height:42px;text-align:center;background:#13c2c2;color:#fff;border-radius:21px;font-size:14px}
+.rdo{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.rdo .k{flex:1;display:flex}
+.rdo .k i{font-style:normal;color:red;margin-left:6px}
+.rdo .ops{display:flex;gap:12px;font-size:14px;color:#999}
+.rdo .ops span{display:flex;align-items:center;gap:4px}
+.rdo .ops .cb{width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid #ccc;flex:none}
+.rdo .ops .cb.on{background:#13c2c2;border-color:#13c2c2}
+.rdo .ops .on2{color:#13c2c2}
+.desc2{padding:12px 0}
+.desc2 .h{display:flex;justify-content:space-between;font-size:14px}
+.desc2 .h .x{color:#999;display:flex;align-items:center}
+.desc2 .n2{font-size:12px;color:#999;margin-top:6px}
+.acc{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.acc .m{flex:1}
+.acc .m .t{font-size:15px}
+.acc .m .d{font-size:12px;color:#999}
+.sel{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.sel .k{flex:1}
+.sel .v{color:#999}
+.sel .v.d{color:#333}
+.mny{padding:12px 0;border-bottom:1px solid #f0f0f0}
+.mny .h{display:flex;align-items:center;margin-bottom:6px;font-size:14px}
+.mny .h i{font-style:normal;color:red;margin-left:6px}
+.mny .ip{display:flex;justify-content:flex-end;align-items:center;font-size:14px}
+.mny .ip em{font-style:normal;margin:0 6px 0 2px}
+.mny .ip span.in{margin:6px 3px;width:60px;height:30px;border-radius:6px;border:1px solid #e3e3e3;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px}
+.mny .ip span.wd{width:90px}
+.mny .ip span.v{color:#333}
+.bal{display:flex;align-items:center;padding:12px 0;border-radius:6px;background:#f7f7f7;box-shadow:0 0 1px 1px #ededed;margin:17px 0;position:relative}
+.bal.on{border:1px solid rgba(19,194,194,.8);background:rgba(19,194,194,.6)}
+.bal .bn{width:50px;height:50px;margin:0 12px;flex:none;border-radius:8px;background:linear-gradient(135deg,#fff3e6,#ffb36b)}
+.bal .bn.b2{background:linear-gradient(135deg,#e6f6ff,#6abcf6)}.bal .bn.b3{background:linear-gradient(135deg,#efefef,#bdbdbd)}
+.bal .ct2{flex:1;padding-right:10px}
+.bal .ct2 .t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.bal .ct2 .t small{font-size:10px;font-weight:400;background:#13c2c2;color:#fff;padding:0 4px;border-radius:3px}
+.bal .ct2 .n{font-size:11px;color:#666;margin-top:3px;line-height:1.4}
+.bal .ld{position:absolute;right:0;top:-12px;background:linear-gradient(to right,rgba(19,194,194,.4),rgba(19,194,194,.8));color:#fff;padding:3px 12px;font-size:13px;font-style:italic}
+.calc{flex:none;background:#fff;border-radius:12px 12px 0 0;padding:12px 12px 0;box-shadow:0 -1px 10px rgba(0,0,0,.08);position:relative;z-index:7}
+.calc .ag{display:flex;align-items:center;font-size:13px;gap:6px}
+.calc .ag .ck2{width:18px;height:18px;border-radius:50%;background:#13c2c2;flex:none}
+.calc .ag .pri2{color:#13c2c2}
+.calc .pay{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+.calc .pay b{color:#FD2B54;font-size:18px}
+.calc .pay .dt3{color:#999;font-size:13px}
+.calc .nt{font-size:11px;color:#999;margin-top:4px}
+.chipsel{display:flex;flex-wrap:wrap}
+.chipsel span{padding:6px 12px;background:#f3f3f3;margin:12px 12px 0 0;border-radius:3px;font-size:11px;font-weight:500;color:#000;position:relative;overflow:hidden}
+.chipsel span.on{border:1px solid #13c2c2;background:rgba(19,194,194,.2)}
+.chipsel span.dis{border:1px solid #999;background:rgba(153,153,153,.2)}
+.chipsel span.on:after,.chipsel span.dis:after{content:"";position:absolute;right:0;bottom:0;border-left:14px solid transparent;border-bottom:14px solid #13c2c2}
+.chipsel span.dis:after{border-bottom-color:#999}
+.fi2{background:#f7f7f7;padding:0 12px;border-radius:6px;margin-top:12px;box-shadow:0 0 1px 1px #ededed}
+.fi2 .h,.fi2 .f{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:14px}
+.fi2 .h{border-bottom:1px solid #e3e3e3}
+.fi2 .rq{display:flex;align-items:center;gap:5px}
+.fi2 .rq i{width:13px;height:13px;border-radius:1px;border:1px solid #999;display:block}
+.fi2 .rq.on i{background:#13c2c2;border-color:#13c2c2}
+.fi2 .rq.dis{color:#999}
+.fi2 .rq.dis i{background:#999}
+.fi2 .f .g{display:flex;gap:12px}
+.fi2 .f .g span{padding:4px 9px;font-size:12px;border-radius:3px;border:1px solid #e3e3e3}
+.fi2 .f .g span.no{color:#999}
+.addb{background:#fff;box-shadow:0 0 1px 1px #ededed;border:1px solid #13c2c2;padding:12px;margin:12px 24px;border-radius:6px;text-align:center;color:#13c2c2;font-size:14px}
+.lbl{font-size:14px;margin:12px 0 0 16px;display:flex}
+.lbl i{font-style:normal;color:red;margin-left:4px}
+.fin{margin:8px 16px 0;height:36px;border:1px solid #e3e3e3;border-radius:6px;display:flex;align-items:center;padding:0 10px;color:#999;font-size:13px;gap:8px}
+.fin .del{margin-left:auto;color:#999}
+.rbl{display:flex;gap:14px;padding:10px 16px 0;font-size:14px}
+.rbl span{display:flex;align-items:center;gap:4px;color:#333}
+.rbl span i{width:17px;height:17px;border-radius:50%;border:1px solid #ccc;display:block}
+.rbl span.on{color:#13c2c2}
+.rbl span.on i{background:#13c2c2;border-color:#13c2c2}
+.addr2{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:12px;margin:0 12px 12px;border-radius:6px;font-size:14px}
+.addr2 .n{flex:1;margin-right:12px;line-height:1.5}
+.addr2 .o{display:flex;gap:12px;color:#13c2c2;flex:none}
+.atr{display:flex;flex-direction:column}
+.atr div{display:flex;align-items:center;padding:13px 20px;border-bottom:1px solid #eee;font-size:15px}
+.atr div .rd{margin-left:auto;width:8px;height:14px;border-right:2px solid #13c2c2;border-bottom:2px solid #13c2c2;transform:rotate(45deg)}
+.alist .row4{display:flex;align-items:center;padding:16px 0;border-bottom:1px solid #eee;font-size:15px}
+.alist .row4 .v{margin-left:auto;color:#333;font-size:14px}
+.alist .row4 .chev{margin-left:10px;transform:rotate(135deg);border-color:#666}
+.cal2{padding:4px 0 8px}
+.cal2 .hd{display:flex;align-items:center;justify-content:center;gap:40px;font-size:15px;padding:8px 0;color:#333}
+.cal2 .wk,.cal2 .dd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px}
+.cal2 .wk span{color:#999;padding:6px 0}
+.cal2 .dd span{padding:9px 0;color:#333}
+.cal2 .dd span.g{color:#ccc}
+.cal2 .dd span.on{background:#13c2c2;color:#fff;border-radius:50%;width:32px;height:32px;padding:0;line-height:32px;margin:auto}
+.cal2 .dd span.rg{background:#e7f9f9}
+/* 组件：成员行 / 分组行 / 选择 */
+.stl2{background:#fff}
+.stl2 .row5{display:flex;align-items:center;padding:0 12px}
+.stl2 .row5 .sel3{width:20px;height:20px;border-radius:50%;border:1px solid #e3e3e3;background:#f7f7f7;margin-right:12px;flex:none;display:grid;place-items:center}
+.stl2 .row5 .sel3.on{background:#13c2c2;border-color:#13c2c2}
+.stl2 .row5 .sel3.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.stl2 .row5 .av{width:30px;height:30px;border-radius:6px;margin-right:12px;flex:none;background:linear-gradient(135deg,#d8dde2,#b5bec7)}
+.stl2 .row5 .n{flex:1;padding:12px 0;border-bottom:1px solid #f5f6f7;font-size:14px}
+.rmf{flex:none;height:81px;background:#f5f6f7;border-top:1px solid #e3e3e3}
+.rmf span{display:block;margin:12px auto 0;width:90%;padding:9px 0;text-align:center;font-size:16px;color:#13c2c2;background:#e9ebec;border-radius:4px}
+.gl{padding:12px}
+.gli{padding:12px;border-radius:6px;background:#fff;display:flex;align-items:center;margin-bottom:12px}
+.gli .gi2{width:18px;height:18px;color:#13c2c2;flex:none}
+.gli .gi2 svg{width:18px;height:18px}
+.gli .n{font-size:15px;margin-left:12px;flex:1;color:#333}
+.gli .ck3{width:20px;height:20px;border-radius:50%;background:#13c2c2;flex:none;display:grid;place-items:center}
+.gli .ck3:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.gli.big{padding:20px;margin:0 12px 12px;border-bottom:1px solid #f0f0f0;border-radius:5px}
+.gli.big .n{font-size:14px;font-weight:700;margin-left:15px}
+.b1{flex:none;display:flex;background:#fff}
+.b1 span{flex:1;padding:18px 0 34px;text-align:center;font-weight:700;color:#13c2c2;font-size:14px}
+.doch{padding:12px 4px 8px;font-size:13px;color:#999}
+.lst2{background:#fff;border-radius:6px;padding:12px;margin-bottom:12px}
+.lst2 .bt2{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#999;margin-top:4px}
+.lst2 .btn2{background:#13c2c2;color:#fff;padding:3px 10px;border-radius:4px;font-size:12px}
+.lst2 .btn2.no{background:#f2f2f2;color:#999}
+.srch{display:flex;align-items:center;background:#fff;padding:8px 12px;gap:8px;flex:none}
+.srch .ib{flex:1;height:30px;background:#f5f5f5;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:6px;color:#ccc;font-size:14px}
+.srch .ib:before{content:"";width:11px;height:11px;border:1.5px solid #ccc;border-radius:50%}
+.ipt{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.ipt .k{width:84px;flex:none}
+.ipt .v{flex:1;color:#ccc}
+.ipt .v.d{color:#333}
+.ttl{padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.swr{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.swr .switch{margin-left:auto;transform:scale(.85)}
+.alr{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.alr .th{width:40px;height:40px;flex:none;background:linear-gradient(135deg,#cfe4fb,#4a90e2)}
+.alr .th.g{background:linear-gradient(135deg,#bfe3cd,#79b090)}
+.alr .m{flex:1;min-width:0}
+.alr .m .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alr .m .d{font-size:12px;color:#999}
+.alr .x{font-size:13px;color:#999;display:flex;align-items:center}
+.addit{margin:12px 0;height:40px;border:1px solid #d6e4ef;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#13c2c2}
+.icos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:16px 20px 30px}
+.icos span{aspect-ratio:1;border-radius:10px;background:#f5f6f7;display:grid;place-items:center;color:#13c2c2;position:relative}
+.icos span svg{width:26px;height:26px}
+.icos span.on:after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#13c2c2;border:2px solid #fff}
+.pv{display:flex;justify-content:space-between;padding:16px 24px 8px;font-size:15px}
+.pv .c{color:#13c2c2}
+.dbs{display:flex;gap:12px;padding:12px 20px 34px}
+.dbs span{flex:1;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid #13c2c2;color:#13c2c2}
+.dbs span.p{background:#13c2c2;color:#fff}
+.sm2{font-size:12px;color:#999}
+.note-real{margin:0 12px 12px;padding:8px 10px;border-radius:6px;background:#fff7e6;color:#ad6800;font-size:11.5px;line-height:1.5}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- ================= 01 任务首页 · 三 Tab ================= -->
+<div class="board" data-s="home">
+  <div class="screen" data-cap="任务 Tab（长屏）|橙色自绘头 + 头卡 + 「创建一个任务」；企业全部任务数下写死「目前暂未完成任务数 22 个」；任务数据卡折线为写死数据">
+    <div class="phone long cus" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="task"></i></span><div class="m"><div class="n">任务</div><div class="d">任务是协同执行的基本单元，我们通过一个任务安排一组人完成一件事情</div></div></div>
+        <div class="ipc">
+          <div class="ifn" data-go="list"><span class="fi"><i data-i="task"></i></span><b>创建一个任务</b></div>
+          <div class="ci"><div class="ct" data-go="list"><span>企业全部任务数</span><span class="chev"></span></div>
+            <div class="cnt"><div class="big"><span>128</span><small>个</small></div><div class="sm"><span>目前暂未完成任务数</span><span>22</span><span>个</span></div></div></div>
+          <div class="ci"><div class="ct"><span>任务数据</span></div>
+            <div class="stl"><div><b>3</b><span>今日新增</span></div><div><b>27</b><span>本月新增</span></div><div><b>128</b><span>任务总数</span></div></div>
+            <div class="eo"><span class="on2">日期范围</span><div class="tg"><span class="atag on">近7天</span><span class="atag">近30天</span><span class="atag">自定义</span></div></div>
+            <div class="eo"><span class="on2">数据指标</span><div class="tg"><span class="atag on">新增任务</span><span class="atag">任务总数</span></div></div>
+            <div class="chart" data-c="4" data-line="10,13,22,46,32,25,28" data-x="12-02,12-03,12-04,12-05,12-06,12-07,12-08"></div>
+          </div>
+          <div class="ci"><div class="ct"><span>任务类型</span></div>
+            <div class="seg2"><span class="on">企微</span><span>抖音</span><span>媒体</span><span>项目</span></div>
+            <div class="tyi" data-go="list"><span class="ti"><i data-i="star"></i></span><span class="m">企微朋友圈</span><span class="chev"></span></div>
+            <div class="tyi"><span class="ti"><i data-i="chat"></i></span><span class="m">企微私聊群发</span><span class="chev"></span></div>
+            <div class="tyi"><span class="ti"><i data-i="group"></i></span><span class="m">企微群聊群发</span><span class="chev"></span></div>
+            <div class="tyi"><span class="ti"><i data-i="group"></i></span><span class="m">企微巡检</span><span class="chev"></span></div>
+          </div>
+          <div class="ci"><div class="ct"><span>任务类型</span></div>
+            <div class="tyi"><span class="ti"><i data-i="tag"></i></span><span class="m">门店卫生检查</span><span class="chev"></span></div>
+            <div class="tyi"><span class="ti"><i data-i="tag"></i></span><span class="m">新品试吃反馈</span><span class="chev"></span></div>
+            <div class="lookbtn"><span>查看全部</span><span class="chev"></span></div>
+          </div>
+          <div class="ci"><div class="ct"><span>任务工具</span></div>
+            <div class="opl"><div data-go="group"><span class="oi"><i data-i="layers"></i></span><span>任务分组</span></div><div><span class="oi"><i data-i="tag"></i></span><span>任务标签</span></div><div data-go="home-state"><span class="oi"><i data-i="star"></i></span><span>任务优先级</span></div><div><span class="oi"><i data-i="shield"></i></span><span>任务风险级</span></div></div>
+          </div>
+          <div class="ci"><div class="ct"><span>最新动态</span><span class="x"><span>查看全部</span><span class="chev"></span></span></div>
+            <div class="trd"><div class="y">2026年</div><div class="mo">12月</div>
+              <div class="dy"><div class="dt"><b>09</b><span>今天</span></div><div class="il">
+                <div class="it"><div class="a"><span class="ok"></span><span>周末朋友圈推广</span></div><div class="b"><span>林晓</span><span>周末朋友圈推广</span></div><div class="c">10:24</div></div>
+                <div class="it"><div class="a"><span class="ok"></span><span>门店早班巡检</span></div><div class="b"><span>周敏</span><span>门店早班巡检</span></div><div class="c">09:05</div></div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="task"></i><span>任务</span></a><a data-go="home"><i data-i="calendar"></i><span>计划</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="计划 Tab|同一 InfoPage 的第二页：企业全部计划数、计划类型（与任务 Tab 共用页签下标）、计划工具、最新动态">
+    <div class="phone cus" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="calendar"></i></span><div class="m"><div class="n">计划</div><div class="d">计划是一个为了一个目标形成的执行分解序列， 由多项基本任务组成的工作清单</div></div></div>
+        <div class="ipc">
+          <div class="ifn"><span class="fi"><i data-i="calendar"></i></span><b>创建一个计划</b></div>
+          <div class="ci"><div class="ct" data-go="plan-list"><span>企业全部计划数</span><span class="chev"></span></div>
+            <div class="cnt"><div class="big"><span>36</span><small>个</small></div></div></div>
+          <div class="ci"><div class="ct"><span>计划类型</span></div>
+            <div class="seg2"><span class="on">招商</span><span>营销</span><span>店务</span><span>培训</span><span>OKR</span></div>
+            <div class="tyi" data-go="plan-list"><span class="ti"><i data-i="shop"></i></span><span class="m">品牌招商计划</span><span class="chev"></span></div>
+          </div>
+          <div class="ci"><div class="ct"><span>计划工具</span></div>
+            <div class="opl"><div data-go="group"><span class="oi"><i data-i="layers"></i></span><span>计划分组</span></div><div><span class="oi"><i data-i="tag"></i></span><span>计划标签</span></div></div>
+          </div>
+          <div class="ci"><div class="ct"><span>最新动态</span><span class="x"><span>查看全部</span><span class="chev"></span></span></div>
+            <div class="trd"><div class="y">2026年</div><div class="mo">12月</div>
+              <div class="dy"><div class="dt"><b>08</b><span>周二</span></div><div class="il">
+                <div class="it"><div class="a"><span class="ok"></span><span>冬季新品招商</span></div><div class="b"><span>王磊</span><span>冬季新品招商</span></div><div class="c">16:40</div></div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a class="on"><i data-i="calendar"></i><span>计划</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="管理 Tab|无头卡，八个管理入口；优先级 / 风险级管理进分级页，类型管理进公共类型管理页">
+    <div class="phone cus" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="mgl">
+          <div class="mgi"><span class="gi2"><i data-i="layers"></i></span><div class="m"><div class="n">任务类型管理</div><div class="d">通过定义不同任务的类型，我们可以根据使用场景使用对应类型的任务。</div></div><span class="chev"></span></div>
+          <div class="mgi" data-go="group"><span class="gi2"><i data-i="group"></i></span><div class="m"><div class="n">任务分组管理</div><div class="d">通过定义不同的场景分组，我们可以结合任务的场景对任务进行分组管理。</div></div><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="tag"></i></span><div class="m"><div class="n">任务标签管理</div><div class="d">通过定义任务标签，我们可以更加细分的管理任务。</div></div><span class="chev"></span></div>
+          <div class="mgi" data-go="pick"><span class="gi2"><i data-i="star"></i></span><div class="m"><div class="n">任务优先级管理</div><div class="d">通过自定义任务优先级，我们可以对任务进行优先级管理。</div></div><span class="chev"></span></div>
+          <div class="mgi" data-go="pick"><span class="gi2"><i data-i="shield"></i></span><div class="m"><div class="n">任务风险级管理</div><div class="d">通过定义不同的任务风险级，我们可以对不同任务完成的风险进行分类管理。</div></div><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="layers"></i></span><div class="m"><div class="n">计划类型管理</div><div class="d">通过定义不同的计划类型，我们可以对特定主题的任务模式进行分类管理。</div></div><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="group"></i></span><div class="m"><div class="n">计划分组管理</div><div class="d">通过定义不同的场景分组，我们可以结合任务的场景对任务进行分组管理。</div></div><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="tag"></i></span><div class="m"><div class="n">计划标签管理</div><div class="d">通过定义任务标签，我们可以更加细分的管理任务。</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a><i data-i="calendar"></i><span>计划</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 02 首页状态 ================= -->
+<div class="board" data-s="home-state">
+  <div class="screen" data-cap="首屏数据未返回|统计先显示 0，「22」照常显示；自定义类型为空显示「暂无数据」；动态为空显示「暂无相关动态信息」">
+    <div class="phone cus" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="task"></i></span><div class="m"><div class="n">任务</div><div class="d">任务是协同执行的基本单元，我们通过一个任务安排一组人完成一件事情</div></div></div>
+        <div class="ipc">
+          <div class="ifn"><span class="fi"><i data-i="task"></i></span><b>创建一个任务</b></div>
+          <div class="ci"><div class="ct"><span>企业全部任务数</span><span class="chev"></span></div>
+            <div class="cnt"><div class="big"><span>0</span><small>个</small></div><div class="sm"><span>目前暂未完成任务数</span><span>22</span><span>个</span></div></div></div>
+          <div class="ci"><div class="ct"><span>任务数据</span></div>
+            <div class="stl"><div><b>0</b><span>今日新增</span></div><div><b>0</b><span>本月新增</span></div><div><b>0</b><span>任务总数</span></div></div>
+            <div class="eo"><span class="on2">日期范围</span><div class="tg"><span class="atag on">近7天</span><span class="atag">近30天</span><span class="atag">自定义</span></div></div>
+          </div>
+          <div class="ci"><div class="ct"><span>任务类型</span></div><div class="emp"><i></i><span>暂无数据</span></div></div>
+          <div class="ci"><div class="ct"><span>最新动态</span></div><div class="trd-empty">暂无相关动态信息</div></div>
+        </div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="task"></i><span>任务</span></a><a><i data-i="calendar"></i><span>计划</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="日期范围 · 自定义|AtFloatLayout + 多选日历，右上「确定」；未选提示「请选择时间范围」，不足 1 天提示「请至少选择1天」">
+    <div class="phone cus" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="task"></i></span><div class="m"><div class="n">任务</div><div class="d">任务是协同执行的基本单元，我们通过一个任务安排一组人完成一件事情</div></div></div>
+        <div class="ipc"><div class="ifn"><span class="fi"><i data-i="task"></i></span><b>创建一个任务</b></div></div>
+        <div class="mask"></div>
+        <div class="fl" style="border-radius:0">
+          <div class="pv"><span></span><span class="c">确定</span></div>
+          <div class="cal2"><div class="hd"><span>‹</span><span>2026年12月</span><span>›</span></div>
+            <div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+            <div class="dd"><span class="g">29</span><span class="g">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="g">10</span><span class="g">11</span><span class="g">12</span><span class="g">13</span><span class="g">14</span><span class="g">15</span><span class="g">16</span><span class="g">17</span><span class="g">18</span><span class="g">19</span></div>
+            <div class="dd"><span class="on">1</span><span class="rg">2</span><span class="rg">3</span><span class="rg">4</span><span class="rg">5</span><span class="rg">6</span><span class="on">7</span></div>
+          </div>
+          <div style="height:30px"></div>
+        </div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="task"></i><span>任务</span></a><a><i data-i="calendar"></i><span>计划</span></a><a><i data-i="manage"></i><span>管理</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="任务优先级（任务工具）|工具宫格的优先级 / 风险级进公共二级菜单，展示写死的三档 / 四档说明，与管理 Tab 的分级页不是同一数据">
+    <div class="phone" data-head="white" data-title="任务优先级" data-back>
+      <div class="body">
+        <div class="mgl">
+          <div class="mgi" style="align-items:center"><div class="m"><div class="n" style="font-size:16px;font-weight:600">优先</div><div class="d" style="font-size:13px">描述：该任务为企业当前季度主要任务</div><div class="d" style="font-size:13px">适用范围：全企业可用</div></div><span class="chev"></span></div>
+          <div class="mgi" style="align-items:center"><div class="m"><div class="n" style="font-size:16px;font-weight:600">中等</div><div class="d" style="font-size:13px">描述：该任务为企业当前年度主要任务</div><div class="d" style="font-size:13px">适用范围：全企业可用</div></div><span class="chev"></span></div>
+          <div class="mgi" style="align-items:center"><div class="m"><div class="n" style="font-size:16px;font-weight:600">滞后</div><div class="d" style="font-size:13px">描述：该任务为企业规划任务</div><div class="d" style="font-size:13px">适用范围：全企业可用</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 03 任务列表 ================= -->
+<div class="board" data-s="list">
+  <div class="screen" data-cap="任务列表|分组格（筛选类型只有「分组」）+ 搜索 + 类型 / 标签 + 卡片；底部 AtTabBar「新增任务 / 批量操作」">
+    <div class="phone pg" data-head="white" data-title="任务列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="area"><div class="eo"><span class="on2">筛选类型</span><div class="tg"><span class="atag on">分组</span></div></div>
+            <div class="gridck"><span class="on">默认分组</span><span>门店运营</span><span class="">社群营销</span><span class="last">新品推广</span><span class="last">节日活动</span><span class="last"></span></div></div>
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc">现有任务128个</div></div>
+          <div class="tcard"><div class="li2 first" data-go="detail"><div class="top"><span class="cov"></span><div class="rt"><div class="tt"><span class="ov">周末朋友圈推广</span><span class="stb">企微朋友圈</span></div><div class="ln">开始时间：2026.12.05 09:00</div><div class="ln">结束时间：2026.12.20 23:59</div><div class="ln">任务状态：开启</div></div></div>
+            <div class="numbox"><div class="a"><b>3</b><span>/12</span></div><div class="s" style="color:#13c2c2">进行中</div></div>
+            <div class="tg2"><span>冬季</span><span>新品</span></div>
+            <div class="bt"><span>任务创建人：林晓</span><span class="tm">2026-12-05 08:40:12</span></div>
+            <div class="ftr"><span class="dots">...</span><span class="sp"></span><span class="pill">导出</span><span class="pill">编辑</span></div></div></div>
+          <div class="tcard"><div class="li2"><div class="top"><span class="cov b"></span><div class="rt"><div class="tt"><span class="ov">探店短视频招募</span><span class="stb">抖音实探</span></div><div class="ln">开始时间：2026.12.01 10:00</div><div class="ln">结束时间：2026.12.31 23:59</div><div class="ln">任务状态：开启</div></div></div>
+            <div class="numbox"><div class="a"><b>5</b><span>/20</span></div><div class="s">报名</div></div>
+            <div class="bt"><span>任务创建人：周敏</span><span class="tm">2026-12-01 09:12:30</span></div>
+            <div class="ftr"><span class="dots">...</span><span class="sp"></span><span class="pill">导出</span><span class="pill">编辑</span></div></div></div>
+        </div>
+      </div>
+      <div class="ttb"><div class="bar"><a class="on"><i data-i="plus"></i><span>新增任务</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="卡片「...」|AtActionSheet：按状态显示「关闭 / 开启」+ 红色「删除」；确认弹窗确认色 #ff7875，成功 toast「操作成功」">
+    <div class="phone pg" data-head="white" data-title="任务列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc">现有任务128个</div></div>
+          <div class="tcard"><div class="li2 first"><div class="top"><span class="cov"></span><div class="rt"><div class="tt"><span class="ov">周末朋友圈推广</span><span class="stb">企微朋友圈</span></div><div class="ln">开始时间：2026.12.05 09:00</div><div class="ln">结束时间：2026.12.20 23:59</div><div class="ln">任务状态：开启</div></div></div>
+            <div class="numbox"><div class="a"><b>3</b><span>/12</span></div><div class="s" style="color:#13c2c2">进行中</div></div>
+            <div class="bt"><span>任务创建人：林晓</span><span class="tm">2026-12-05 08:40:12</span></div>
+            <div class="ftr"><span class="dots">...</span><span class="sp"></span><span class="pill">导出</span><span class="pill">编辑</span></div></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="sheet as"><a>关闭</a><a class="red" style="color:red">删除</a><a class="cancel">取消</a></div>
+      </div>
+      <div class="ttb"><div class="bar"><a class="on"><i data-i="plus"></i><span>新增任务</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="批量操作|卡片左侧出现勾选圈，底栏换成「编辑标签 / 回收 / 取消编辑」，勾选后上方显示「全选 已选择 N 条数据 取消选择」">
+    <div class="phone pg" data-head="white" data-title="任务列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc">现有任务128个</div></div>
+          <div class="tcard"><span class="ckc on"></span><div class="li2 first"><div class="top"><span class="cov"></span><div class="rt"><div class="tt" style="width:130px"><span class="ov">周末朋友圈推广</span></div><div class="ln">开始时间：2026.12.05 09:00</div><div class="ln">结束时间：2026.12.20 23:59</div></div></div>
+            <div class="bt"><span>任务创建人：林晓</span></div></div></div>
+          <div class="tcard"><span class="ckc on"></span><div class="li2"><div class="top"><span class="cov b"></span><div class="rt"><div class="tt" style="width:130px"><span class="ov">探店短视频招募</span></div><div class="ln">开始时间：2026.12.01 10:00</div><div class="ln">结束时间：2026.12.31 23:59</div></div></div>
+            <div class="bt"><span>任务创建人：周敏</span></div></div></div>
+          <div class="tcard"><span class="ckc"></span><div class="li2"><div class="top"><span class="cov g"></span><div class="rt"><div class="tt" style="width:130px"><span class="ov">门店早班巡检</span></div><div class="ln">开始时间：2026.12.08 07:00</div><div class="ln">结束时间：2026.12.15 10:00</div></div></div>
+            <div class="bt"><span>任务创建人：王磊</span></div></div></div>
+        </div>
+      </div>
+      <div class="ttb"><div class="chk"><span class="p">全选</span><span>已选择</span><b>2</b><span>条数据</span><span class="p" style="margin-left:12px">取消选择</span></div><div class="bar"><a class="on"><i data-i="filter"></i><span>编辑标签</span></a><a><i data-i="copy"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="回收确认|未勾选时 toast「请勾选要批量操作的数据」；确认后逐条延时 500ms 删除并逐条刷新">
+    <div class="phone pg" data-head="white" data-title="任务列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc">现有任务128个</div></div>
+          <div class="tcard"><span class="ckc on"></span><div class="li2 first"><div class="top"><span class="cov"></span><div class="rt"><div class="tt" style="width:130px"><span class="ov">周末朋友圈推广</span></div><div class="ln">开始时间：2026.12.05 09:00</div></div></div></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">回收提示</div><div class="mc">确定要回收2条任务吗?</div><div class="mb"><a>取消</a><a style="color:#576b95">确定</a></div></div>
+      </div>
+      <div class="ttb"><div class="chk"><span class="p">全选</span><span>已选择</span><b>2</b><span>条数据</span><span class="p" style="margin-left:12px">取消选择</span></div><div class="bar"><a class="on"><i data-i="filter"></i><span>编辑标签</span></a><a><i data-i="copy"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 04 任务详情（企微 / 项目：task-detail-b）· 任务 Tab ================= -->
+<div class="board" data-s="detail">
+  <div class="screen" data-cap="任务 Tab（企微朋友圈，长屏）|青色自绘头，标题「任务」+「...」；头卡：任务名、描述、二维码；任务数据、任务内容、任务标签、子任务（+）、任务计划（+）、任务动态">
+    <div class="phone long cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">任务</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="shop"></i></span><div class="m"><div class="n">周末朋友圈推广</div><div class="d">本周六、周日各发一条朋友圈，配图用门店新品海报。</div></div><span class="qr"></span></div>
+        <div class="ipc">
+          <div class="ci" style="margin-top:0"><div class="ct"><span>任务数据</span></div>
+            <div class="st3"><div><b>12</b><span>执行总数</span></div><div><b>3</b><span>已完成</span></div><div><b>9</b><span>未完成</span></div></div></div>
+          <div class="ci"><div class="ct"><span>任务内容</span></div>
+            <div class="cf"><div class="tx">鲜果时光冬季新品「热饮果茶」上市，周末到店第二杯半价～</div><div class="g9"><i></i><i></i><i></i><i></i></div></div>
+            <div class="newst">12月20日 23:59:59 周日</div></div>
+          <div class="ci"><div class="ct"><span>任务标签</span><span class="chev"></span></div><div class="tgl"><span>冬季</span><span>新品</span></div></div>
+          <div class="ci"><div class="ct"><span>子任务</span><span class="plus">+</span></div>
+            <div class="evc"><div class="evn"><span class="iw"><i data-i="shop"></i></span><div class="m"><div class="n">城南店朋友圈</div><div class="d">创建时间：2026-12-05 08:45</div></div></div>
+              <div class="evn"><span class="iw"><i data-i="shop"></i></span><div class="m"><div class="n">城北店朋友圈</div><div class="d">创建时间：2026-12-05 08:46</div></div></div>
+              <div class="alld" data-go="sub"><span>查看全部子任务</span><span class="chev"></span></div></div></div>
+          <div class="ci"><div class="ct"><span>任务计划</span><span class="plus">+</span></div>
+            <div class="evc"><div class="emev">暂无协作计划</div></div></div>
+          <div class="ci"><div class="ct"><span>任务动态</span><span class="chev"></span></div>
+            <div class="trd"><div class="y">2026年</div><div class="mo">12月</div>
+              <div class="dy"><div class="dt"><b>05</b><span>周六</span></div><div class="il"><div class="it"><div class="a"><span class="ok"></span><span>周末朋友圈推广</span></div><div class="b"><span>林晓</span><span>周末朋友圈推广</span></div><div class="c">08:40</div></div></div></div></div></div>
+        </div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="task"></i><span>任务</span></a><a data-go="detail-exec"><i data-i="users"></i><span>执行</span></a><a data-go="detail-data"><i data-i="chart"></i><span>数据</span></a><a data-go="detail-data"><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="导航「...」|四个 Tab 都显示「...」（与胶囊重叠）；AtActionSheet：关闭 / 导出 / 编辑 / 删除（删除为 redItem 红色）；编辑固定进通用表单">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">任务</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="shop"></i></span><div class="m"><div class="n">周末朋友圈推广</div><div class="d">本周六、周日各发一条朋友圈，配图用门店新品海报。</div></div><span class="qr"></span></div>
+        <div class="ipc"><div class="ci" style="margin-top:0"><div class="ct"><span>任务数据</span></div>
+            <div class="st3"><div><b>12</b><span>执行总数</span></div><div><b>3</b><span>已完成</span></div><div><b>9</b><span>未完成</span></div></div></div></div>
+        <div class="mask"></div>
+        <div class="sheet as"><a>关闭</a><a data-go="sub">导出</a><a data-go="create-qw">编辑</a><a class="red">删除</a><a class="cancel">取消</a></div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="task"></i><span>任务</span></a><a><i data-i="users"></i><span>执行</span></a><a><i data-i="chart"></i><span>数据</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="删除确认|微信 showModal；确认后 toast「操作成功」，1 秒后返回">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">任务</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="shop"></i></span><div class="m"><div class="n">周末朋友圈推广</div><div class="d">本周六、周日各发一条朋友圈，配图用门店新品海报。</div></div><span class="qr"></span></div>
+        <div class="ipc"><div class="ci" style="margin-top:0"><div class="ct"><span>任务数据</span></div>
+            <div class="st3"><div><b>12</b><span>执行总数</span></div><div><b>3</b><span>已完成</span></div><div><b>9</b><span>未完成</span></div></div></div></div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">确认删除此任务？</div><div class="mc">删除后相应任务将会永久失效</div><div class="mb"><a>取消</a><a class="dg">确认删除</a></div></div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="task"></i><span>任务</span></a><a><i data-i="users"></i><span>执行</span></a><a><i data-i="chart"></i><span>数据</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 05 执行 Tab 与报名审核 ================= -->
+<div class="board" data-s="detail-exec">
+  <div class="screen" data-cap="执行 Tab（企微 / 项目类）|标题取任务名；页签「执行 / 奖励 / 排行」，默认执行；任务状态筛选；派发子任务行显示未完成 / 已完成 / 已关闭">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">周末朋友圈推广</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="fc"><div class="ci"><div class="ct" style="padding:6px"></div>
+          <div class="attab"><span class="on">执行</span><span>奖励</span><span>排行</span></div>
+          <div class="flr"><span>任务状态：全部</span><span class="chev dn"></span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">林晓</div><div class="sh">鲜果时光（城南店）</div></div></div><span class="note" style="color:green">已完成</span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">周敏</div><div class="sh">鲜果时光（城北店）</div></div></div><span class="note" style="color:red">未完成</span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">王磊</div><div class="sh">鲜果时光（万象店）</div></div></div><span class="note" style="color:red">未完成</span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">陈静</div><div class="sh">鲜果时光（高新店）</div></div></div><span class="note" style="color:#999">已关闭</span></div>
+          <div class="nomore">我是有底线的哦～</div>
+        </div></div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a class="on"><i data-i="users"></i><span>执行</span></a><a><i data-i="chart"></i><span>数据</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="执行 Tab · 报名（达人类 task-detail）|页签「报名 / 执行 / 奖励 / 排行」；行内显示子状态与按钮：报名详情、笔记详情、通过、驳回、审核通过">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">探店短视频招募</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="fc"><div class="ci"><div class="ct" style="padding:6px"></div>
+          <div class="attab"><span class="on">报名</span><span>执行</span><span>奖励</span><span>排行</span></div>
+          <div class="flr"><span>任务状态：全部</span><span class="chev dn"></span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">小鹿爱探店</div><div class="sh">-</div><div class="ss" style="color:#13c2c2">已报名</div></div></div><span class="note"><span class="tb">报名详情</span><span class="tb gr">通过</span><span class="tb rd">驳回</span></span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">吃货阿杰</div><div class="sh">-</div><div class="ss" style="color:green">已完成</div></div></div><span class="note"><span class="tb">笔记详情</span><span class="tb rd">驳回</span><span class="tb gr">审核通过</span></span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">城南美食记</div><div class="sh">-</div><div class="ss" style="color:#ff7007">进行中</div></div></div><span class="note"><span class="tb">报名详情</span></span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">一只橙子</div><div class="sh">-</div><div class="ss" style="color:red">未通过</div></div></div><span class="note"><span class="tb">报名详情</span></span></div>
+        </div></div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a class="on"><i data-i="users"></i><span>执行</span></a><a><i data-i="chart"></i><span>数据</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="报名详情抽屉|全屏 AtDrawer，透明头 + 黑色返回；逐项「标题：值」，图片显示缩略图；笔记详情同一抽屉，标题换「笔记详情」">
+    <div class="phone" data-head="none">
+      <div class="body">
+        <div class="drw2">
+          <div class="hd2"><span class="bk"></span><span class="t">报名详情</span></div>
+          <div class="itm" style="border-top:1px solid #f1f1f1"><span>抖音账号：xiaolu_tandian</span><span class="chev"></span></div>
+          <div class="itm"><span>抖音昵称：小鹿爱探店</span><span class="chev"></span></div>
+          <div class="itm"><span>达人等级：LV4</span><span class="chev"></span></div>
+          <div class="itm"><span>粉丝数：12800</span><span class="chev"></span></div>
+          <div class="itm"><span>探店时间：12月13日下午</span><span class="chev"></span></div>
+          <div class="itm"><span>主页截图：</span><span style="flex:1;padding-left:6px"><span class="pic"></span></span><span class="chev"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="审核确认|通过、驳回、审核通过共用一个 showModal，标题固定「驳回提示」，正文按操作写「通过 / 驳回」">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">探店短视频招募</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="fc"><div class="ci"><div class="ct" style="padding:6px"></div>
+          <div class="attab"><span class="on">报名</span><span>执行</span><span>奖励</span><span>排行</span></div>
+          <div class="flr"><span>任务状态：全部</span><span class="chev dn"></span></div>
+          <div class="exl"><div class="l"><span class="av"></span><div><div class="nm">小鹿爱探店</div><div class="sh">-</div><div class="ss" style="color:#13c2c2">已报名</div></div></div><span class="note"><span class="tb">报名详情</span><span class="tb gr">通过</span><span class="tb rd">驳回</span></span></div>
+        </div></div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">驳回提示</div><div class="mc">确定要通过吗？</div><div class="mb"><a>取消</a><a style="color:#576b95">确定</a></div></div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a class="on"><i data-i="users"></i><span>执行</span></a><a><i data-i="chart"></i><span>数据</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 06 数据 Tab 与设置 Tab ================= -->
+<div class="board" data-s="detail-data">
+  <div class="screen" data-cap="数据 Tab（企微 / 项目类）|任务执行卡（同一组页签）+ 统计格；下方「任务执行总数 / 未完成总数」与写死「新增数」折线（数据全 0）">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">数据</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="fc"><div class="ci"><div class="ct"><span>任务执行</span></div>
+          <div class="attab"><span class="on">执行</span><span>奖励</span><span>排行</span></div>
+          <div class="sbox"><div><span>派发人数</span><b>12</b></div><div><span>已完成</span><b>3</b></div><div><span>未完成</span><b>9</b></div></div></div>
+          <div class="cbox" style="padding:6px"><div class="sbox" style="padding:0"><div><span>任务执行总数</span><b>12</b></div><div><span>未完成总数</span><b>9</b></div></div>
+            <div class="cn">新增数</div>
+            <div class="eo"><span class="on2">日期范围</span><div class="tg"><span class="atag on">今日完成</span><span class="atag">昨日完成</span><span class="atag">近7天</span><span class="atag">近30天</span></div></div>
+            <div class="chart" data-c="4" data-line="0,0,0,0,0,0,0" data-x="12-02,12-03,12-04,12-05,12-06,12-07,12-08"></div></div>
+        </div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a><i data-i="users"></i><span>执行</span></a><a class="on"><i data-i="chart"></i><span>数据</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置 Tab|执行人头像 + 「查看全部任务执行人」；执行方式 / 执行时间点击 toast「暂不支持修改…」，执行时间显示的是创建时间">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">设置</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body">
+        <div class="mgl" style="padding-bottom:0">
+          <div class="stf" style="margin-top:0"><div class="row3"><div><i></i><span>林晓</span></div><div><i></i><span>周敏</span></div><div><i></i><span>王磊</span></div><div><i></i><span>陈静</span></div><div><i></i><span>李娜</span></div></div>
+            <div class="cnt2" data-go="detail-data"><span class="a">查看全部任务执行人</span><span class="b"><span>12人</span><span class="chev"></span></span></div></div>
+          <div class="mgi"><span class="gi2"><i data-i="star"></i></span><div class="m"><div class="n">任务执行方式</div><div class="d">设置任务执行方式更好管理任务</div></div><span class="rv"><span>人员执行方式</span></span><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="calendar"></i></span><div class="m"><div class="n">任务执行时间</div><div class="d">设置任务执行时间更好管理任务</div></div><span class="rv"><span>12月05日 08:40:12</span></span><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="layers"></i></span><div class="m"><div class="n">任务计划关联</div><div class="d">任务所属计划设置</div></div><span class="rv"><span>未关联</span></span><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="users"></i></span><div class="m"><div class="n">任务关注人设置</div><div class="d">设置任务关注人更好管理任务</div></div><span class="rv"><span>12人</span></span><span class="chev"></span></div>
+          <div class="mgi" data-go="pick"><span class="gi2"><i data-i="group"></i></span><div class="m"><div class="n">任务分组</div><div class="d">设置任务分组更好细分任务</div></div><span class="rv"><span>社群营销</span></span><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="tag"></i></span><div class="m"><div class="n">任务标签</div><div class="d">设置任务标签更好细分任务</div></div><span class="rv"><span>冬季,新品</span></span><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="ipbar"><a><i data-i="task"></i><span>任务</span></a><a><i data-i="users"></i><span>执行</span></a><a><i data-i="chart"></i><span>数据</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="任务执行人员抽屉|执行人卡与「任务关注人设置」都打开同一抽屉：头像、姓名、所在企业 / 门店，右侧未完成（红）/ 已完成（绿）；底部「关闭」">
+    <div class="phone" data-head="none">
+      <div class="body" style="display:flex;flex-direction:column">
+        <div class="drw">
+          <div class="hb">任务执行人员</div>
+          <div class="di"><div class="l"><span class="av"></span><div><div class="n">林晓</div><div class="s">鲜果时光</div></div></div><span class="r" style="color:green">已完成</span></div>
+          <div class="di"><div class="l"><span class="av"></span><div><div class="n">周敏</div><div class="s">鲜果时光</div></div></div><span class="r" style="color:red">未完成</span></div>
+          <div class="di"><div class="l"><span class="av"></span><div><div class="n">王磊</div><div class="s">鲜果时光</div></div></div><span class="r" style="color:red">未完成</span></div>
+          <div class="di"><div class="l"><span class="av"></span><div><div class="n">陈静</div><div class="s">鲜果时光</div></div></div><span class="r" style="color:green">已完成</span></div>
+          <div style="flex:1"></div>
+          <div class="bbg"><div class="r"><span class="s">关闭</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 07 子任务 · 计划任务 · 导出任务 ================= -->
+<div class="board" data-s="sub">
+  <div class="screen" data-cap="子任务（task-sublist）|标题「任务列表」；「现有子任务 N 个」；卡片显示执行人与状态（企微 / 项目类：未完成 / 已完成；达人类：已报名 / 进行中 / 已完成 / 未通过）">
+    <div class="phone pg" data-head="white" data-title="任务列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="cc"><div class="hc" style="padding:6px 12px">现有子任务12个</div></div>
+          <div class="tcard"><div class="li2 first"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">城南店朋友圈</span><span class="stb">企微朋友圈</span><span class="st" style="color:green">已完成</span></div><div class="ln">开始：2026.12.05 09:00</div><div class="ln">任务结束：2026.12.20 23:59</div></div></div>
+            <div class="bt"><span>任务执行人：林晓</span><span class="tm">2026-12-05 08:45:02</span></div></div></div>
+          <div class="tcard"><div class="li2"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">城北店朋友圈</span><span class="stb">企微朋友圈</span><span class="st" style="color:red">未完成</span></div><div class="ln">开始：2026.12.05 09:00</div><div class="ln">任务结束：2026.12.20 23:59</div></div></div>
+            <div class="bt"><span>任务执行人：周敏</span><span class="tm">2026-12-05 08:46:10</span></div></div></div>
+          <div class="tcard"><div class="li2"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">万象店朋友圈</span><span class="stb">企微朋友圈</span><span class="st" style="color:red">未完成</span></div><div class="ln">开始：2026.12.05 09:00</div><div class="ln">任务结束：2026.12.20 23:59</div></div></div>
+            <div class="bt"><span>任务执行人：王磊</span><span class="tm">2026-12-05 08:46:31</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="计划任务（plan-task-list）|由「查看全部协作计划 / 任务计划关联」进入，计划数组 JSON 拼在 URL 里；任务数恒为 0/0">
+    <div class="phone pg" data-head="white" data-title="计划任务" data-back>
+      <div class="body" style="padding:12px">
+        <div class="hc" style="padding:0 0 10px">现有计划2个</div>
+        <div class="pl" data-go="plan-detail"><div class="img"></div><div class="ti3"><span>冬季新品招商</span><span class="ty3">品牌招商计划</span></div><div class="ds3">面向城区加盟商的冬季新品招商计划</div>
+          <div class="bm"><div class="l"><div class="tm2"><span>2026.12.08 16:40</span><span>创建人:王磊</span></div><div class="tgs"><span>招商</span></div></div><div class="r"><div><div class="nt">任务数</div><div class="nv"><b>0</b><span>/0</span></div></div><span class="ri"></span></div></div></div>
+        <div class="pl"><div class="img o"></div><div class="ti3"><span>社群月度运营</span><span class="ty3">社群运营计划</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="导出任务（task-export）|两组字段；第二组两行都写「结束时间」（第一行实际是开始时间）；「导出任务」只 toast「导出成功」，不调接口">
+    <div class="phone pg" data-head="white" data-title="导出任务" data-back>
+      <div class="body">
+        <div class="fcard" style="padding:0 0 0 12px;margin:12px 12px 0">
+          <div class="ir" style="padding-right:12px"><span class="k">导出数据</span><span class="v d" style="display:flex;justify-content:flex-end;gap:10px"><span class="rbl" style="padding:0;gap:10px"><span class="on"><i></i><span>已执行</span></span><span><i></i><span>未执行</span></span></span></span></div>
+          <div class="ir" style="padding-right:12px"><span class="k">任务类型</span><span class="v">请选择</span><span class="chev"></span></div>
+          <div class="ir nb" style="padding-right:12px"><span class="k">任务状态</span><span class="v">请选择</span><span class="chev"></span></div>
+        </div>
+        <div class="fcard" style="padding:0 0 0 12px;margin:12px 12px 0">
+          <div class="ir" style="padding-right:12px"><span class="k">结束时间</span><span class="v d">2026-12-01</span><span class="chev"></span></div>
+          <div class="ir" style="padding-right:12px"><span class="k">结束时间</span><span class="v">请选择</span><span class="chev"></span></div>
+          <div class="ir nb" style="padding-right:12px"><span class="k">包含90天内离职的成员</span><span class="v">请选择</span><span class="chev"></span></div>
+        </div>
+        <div class="toast">导出成功</div>
+      </div>
+      <div class="bbg"><div class="r"><span class="s">导出任务</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 08 创建 / 编辑任务（task-addAndEdit）================= -->
+<div class="board" data-s="create-qw">
+  <div class="screen" data-cap="创建企微朋友圈任务 · 任务 Tab（长屏）|青色自绘头「创建企微朋友圈任务」；任务 / 设置两个 AtTabs；基本信息 + 任务内容（朋友圈：文本 + 九宫格）">
+    <div class="phone long cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建企微朋友圈任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="attabs"><span class="on">任务</span><span>设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div>
+          <div class="ir"><span class="k">任务标题<i>*</i></span><span class="v d">周末朋友圈推广</span></div>
+          <div class="ta">商家名称:企业名称(南坪万达店)
+时间:4.25~5.6
+拍摄要求:真人出镜+口播，视频30S以上。
+发布要求:三个月内不允许删除作品</div>
+          <div class="up"><span class="k">封面</span><span class="ub">+</span></div>
+          <div class="dl" style="border-bottom:none"><span class="k">任务截止时间 <i>*</i></span><span class="dtag"><span class="cal"></span><span>今天</span></span><span class="dtag"><span class="cal"></span><span>明天</span></span><span class="dtag"><span class="cal"></span><span>其他时间</span></span></div>
+          <div class="red">任务截止时间为整个任务周期，结束后无法回传执行结果</div>
+          <div class="ir nb"><span class="k">任务执行方式<i>*</i></span><span class="v">请选择</span><span class="chev"></span></div>
+        </div>
+        <div class="fcard"><div class="fct">任务内容</div>
+          <div class="att"><div class="ta v" style="min-height:70px">鲜果时光冬季新品「热饮果茶」上市，周末到店第二杯半价～</div>
+            <div class="grid9" style="padding-bottom:12px"><i></i><i></i><span class="ad">+</span></div></div>
+        </div>
+
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="私聊群发 · 选好截止与执行人后|截止时间变成一个标签（铃铛 + 关闭）；执行人显示「共 N 位员工」；附件横排缩略图 +「添加图片等附件」">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建企微私聊群发任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="attabs"><span class="on">任务</span><span>设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div>
+          <div class="ir"><span class="k">任务标题<i>*</i></span><span class="v d">会员日私聊提醒</span></div>
+          <div class="up"><span class="k">封面</span><span class="ub img"></span></div>
+          <div class="dl" style="border-bottom:none"><span class="k">任务截止时间 <i>*</i></span><span class="dtag"><span>2026-12-12 23:59</span><span class="ico2"></span><span class="xx">×</span></span></div>
+          <div class="red">任务截止时间为整个任务周期，结束后无法回传执行结果</div>
+          <div class="ir nb"><span class="k">任务执行方式<i>*</i></span><span class="v d">共18位员工</span><span class="chev"></span></div>
+        </div>
+        <div class="fcard"><div class="fct">任务内容</div>
+          <div class="att"><div class="ta v" style="min-height:60px">本周五会员日全场 8.8 折，记得提醒老客到店～</div>
+            <div class="lst"><span class="it"><span>会员日活动页</span></span><span class="ad">+</span></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="fl" style="border-radius:12px 12px 0 0;overflow:hidden"><div class="opf"><div><i><i data-i="image"></i></i><span>图片</span></div><div><i><i data-i="device"></i></i><span>视频</span></div><div><i><i data-i="link"></i></i><span>网页</span></div><div data-go="time"><i><i data-i="layers"></i></i><span>小程序</span></div></div><div class="opc">取消</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置 Tab|通用分类、关键词（任务标签）、优先级、风险等级四行；风险等级写死「无风险 / 低风险 / 高风险」">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建企微朋友圈任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="attabs"><span>任务</span><span class="on">设置</span></div>
+      <div class="body">
+        <div class="mlist">
+          <div class="mli"><span class="gi2"><i data-i="layers"></i></span><div class="m"><div class="n">通用分类</div><div class="d">社群营销</div></div><span class="chev"></span></div>
+          <div class="mli"><span class="gi2"><i data-i="star"></i></span><div class="m"><div class="n">关键词</div><div class="d">请选择</div></div><span class="chev"></span></div>
+          <div class="mli"><span class="gi2"><i data-i="sort"></i></span><div class="m"><div class="n">优先级</div><div class="d">请选择</div></div><span class="chev"></span></div>
+          <div class="mli"><span class="gi2"><i data-i="shield"></i></span><div class="m"><div class="n">风险等级</div><div class="d">无风险</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="保存校验|先校验名称（「请输入任务名称」），再校验执行人；执行人缺失时 toast「请选择任务负责人」；截止时间不校验">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建企微朋友圈任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="attabs"><span class="on">任务</span><span>设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div>
+          <div class="ir"><span class="k">任务标题<i>*</i></span><span class="v d">周末朋友圈推广</span></div>
+          <div class="ta v" style="min-height:70px">本周六、周日各发一条朋友圈。</div>
+          <div class="up"><span class="k">封面</span><span class="ub">+</span></div>
+          <div class="dl" style="border-bottom:none"><span class="k">任务截止时间 <i>*</i></span><span class="dtag"><span class="cal"></span><span>今天</span></span><span class="dtag"><span class="cal"></span><span>明天</span></span><span class="dtag"><span class="cal"></span><span>其他时间</span></span></div>
+          <div class="red">任务截止时间为整个任务周期，结束后无法回传执行结果</div>
+          <div class="ir nb"><span class="k">任务执行方式<i>*</i></span><span class="v">请选择</span><span class="chev"></span></div>
+        </div>
+        <div class="toast">请选择任务负责人</div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 09 时间设置 · 附件项 ================= -->
+<div class="board" data-s="time">
+  <div class="screen" data-cap="时间设置（addTime）|整月日历 + 截止时间、提醒时间、设置重复、开始日期 / 开始时间（选填）；底部圆角「确定」，回传后延迟 1 秒返回">
+    <div class="phone" data-head="white" data-title="时间设置" data-back>
+      <div class="body" style="background:#fff;padding:0 16px">
+        <div class="cal2"><div class="hd"><span>‹</span><span>2026-12</span><span>›</span></div>
+          <div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+          <div class="dd"><span class="g">29</span><span class="g">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="on">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="g">1</span><span class="g">2</span></div></div>
+        <div class="alist"><div class="row4"><span>截止时间</span><span class="v">23:59</span><span class="chev"></span></div>
+          <div class="row4"><span>提醒时间</span><span class="v">截止前1小时</span><span class="chev"></span></div>
+          <div class="row4"><span>设置重复</span><span class="v">不重复</span><span class="chev"></span></div>
+          <div class="row4"><span>开始日期（选填）</span><span class="v">2026/12/09</span><span class="chev"></span></div>
+          <div class="row4"><span>开始时间（选填）</span><span class="v">10:30</span><span class="chev"></span></div></div>
+      </div>
+      <div class="pbb"><span>确定</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置重复|AtFloatLayout + AtRadio 六档；底部「取消 / 确定」两个按钮都只关闭浮层（取消不还原）">
+    <div class="phone" data-head="white" data-title="时间设置" data-back>
+      <div class="body" style="background:#fff;padding:0 16px">
+        <div class="alist"><div class="row4"><span>截止时间</span><span class="v">23:59</span><span class="chev"></span></div><div class="row4"><span>提醒时间</span><span class="v">截止前1小时</span><span class="chev"></span></div></div>
+        <div class="mask" style="left:0;right:0"></div>
+        <div class="fl"><div class="atr"><div><span>不重复</span></div><div><span>每天重复</span></div><div><span>每周重复</span><span class="rd"></span></div><div><span>每月重复</span></div><div><span>每年重复</span></div><div><span>每周工作日重复</span></div></div>
+          <div class="dbs" style="padding-bottom:60px"><span>取消</span><span>确定</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="附件项 · 网页（star-maps addItem?type=link）|页面标题固定「添加任务」；图片、名称、链接、简介；校验文案「请填写链接」等">
+    <div class="phone" data-head="white" data-title="添加任务" data-back>
+      <div class="body" style="padding-top:16px">
+        <div class="fcard" style="margin:0 0 0;border-radius:4px;padding:0 12px">
+          <div class="ir"><span class="k">图片</span><span class="v" style="color:#999">点击上传</span></div>
+          <div class="ipt"><span class="k">名称</span><span class="v d">会员日活动页</span></div>
+          <div class="ipt"><span class="k">链接</span><span class="v d">https://example.com/vip-day</span></div>
+          <div class="ta" style="border:none;min-height:100px">请输入简介</div>
+        </div>
+      </div>
+      <div class="pbb"><span>确定</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="附件项 · 小程序（type=miniprogram）|图片、名称、链接（页面路径）、APPID；标题同样是「添加任务」">
+    <div class="phone" data-head="white" data-title="添加任务" data-back>
+      <div class="body" style="padding-top:16px">
+        <div class="fcard" style="margin:0 0 0;border-radius:4px;padding:0 12px">
+          <div class="ir"><span class="k">图片</span><span class="v" style="color:#999">点击上传</span></div>
+          <div class="ipt"><span class="k">名称</span><span class="v d">鲜果时光点单</span></div>
+          <div class="ipt"><span class="k">链接</span><span class="v d">pages/index/index</span></div>
+          <div class="ipt" style="border-bottom:none"><span class="k">APPID</span><span class="v">（示例 AppID）</span></div>
+        </div>
+        <div class="toast">请填写APPID</div>
+      </div>
+      <div class="pbb"><span>确定</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 10 达人任务（task-form）================= -->
+<div class="board" data-s="talent">
+  <div class="screen" data-cap="基本信息 Tab（长屏）|青色原生导航「创建抖音实探」；报名后是否反选（禁用，默认需要）；报名表单「达人报名信息 已设置 N 项」；其他设置折叠项（展开）">
+    <div class="phone long" data-head="brand" data-title="创建抖音实探" data-back>
+      <div class="attabs"><span class="on">基本信息</span><span>设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div>
+          <div class="ir"><span class="k">任务名称<i>*</i></span><span class="v d">探店短视频招募</span></div>
+          <div class="ta">商家名称:xxx商家
+时间:4.25~5.6
+拍摄要求:真人出镜+口播，视频30S以上。
+发布要求:三个月内不允许删除作品</div>
+          <div class="dl" style="border-bottom:none"><span class="k">任务截止时间 <i>*</i></span><span class="dtag"><span>2026-12-31 23:59</span><span class="ico2"></span><span class="xx">×</span></span></div>
+          <div class="red">任务截止时间为整个任务周期，结束后无法回传成果和审批</div>
+          <div class="rdo" style="border-bottom:none"><span class="k">报名后是否反选<i>*</i></span><span class="ops"><span class="on2"><i class="cb on"></i><span>需要</span></span><span><i class="cb"></i><span>不需要</span></span></span></div>
+        </div>
+        <div class="fcard"><div class="fct">报名表单</div>
+          <div class="desc2" data-go="fields"><div class="h"><span>达人报名信息</span><span class="x"><span>已设置4项</span><span class="chev"></span></span></div><div class="n2">抖音账号/抖音昵称/达人等级/粉丝数</div></div></div>
+        <div class="fcard">
+          <div class="acc"><div class="m"><div class="t">其他设置</div><div class="d">联系二维码/分享设置/达人IP要求/门店地址/封面图</div></div><span class="chev up"></span></div>
+          <div class="up"><span class="k">联系二维码</span><span class="ub">+</span></div>
+          <div class="sel"><span class="k">分享设置</span><span class="v">请选择</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">达人IP要求</span><span class="v">请选择省市区</span><span class="chev"></span></div>
+          <div class="sel" data-go="fields"><span class="k">门店地址</span><span class="v d">已填写2个</span><span class="chev"></span></div>
+          <div class="up" style="border-bottom:0"><span class="k">封面图</span><span class="ub img"></span></div>
+        </div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置 Tab · 线上预付|佣金模式灰显不可改（常规佣金）；任务金 × 人数；三种结算方式卡；选预付后底部出现须知勾选 + 预付款">
+    <div class="phone" data-head="brand" data-title="创建抖音实探" data-back>
+      <div class="attabs"><span>基本信息</span><span class="on">设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">佣金设置</div>
+          <div class="sel"><span class="k" style="color:#999">佣金模式<i style="font-style:normal;color:red;margin-left:6px">*</i></span><span class="v">常规佣金</span><span class="chev"></span></div>
+          <div class="mny" style="border-bottom:none"><div class="h"><span>设置金额与人数</span><i>*</i></div><div class="ip"><span class="in wd v">50</span><em>元</em><span class="in v">20</span><em>人</em></div></div></div>
+        <div class="fcard"><div class="fct">结算方式</div>
+          <div class="bal on"><span class="bn"></span><div class="ct2"><div class="t"><span>线上预付结算</span><small>招募员加速招募</small></div><div class="n">预付商单款项，任务执行后平台自动分账结算，未使用金额可退款(可开发票)</div></div><span class="ld">高效·省心·保障</span></div>
+          <div class="bal"><span class="bn b2"></span><div class="ct2"><div class="t"><span>线上后付结算</span><small>平台协助招募</small></div><div class="n">任务执行后，发单者通过平台批量为达人结算（可开发票）</div></div><span class="ld">快捷·安全</span></div>
+        </div>
+      </div>
+      <div class="calc"><div class="ag"><span class="ck2"></span><span>点击创建即代表阅读同意</span><span class="pri2">《任务发布须知》</span></div>
+        <div class="pay"><span>预付款 <b>¥1000</b></span><span class="dt3">展开明细</span></div>
+        <div class="nt">*自报价模式下，会以最大自报价金额来进行预支付结算，任务结束后可进行退款</div></div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="余额不足|预付且余额小于总额：showModal 标题「提示」、内容「余额不足」，确认按钮「充值」进充值页">
+    <div class="phone" data-head="brand" data-title="创建抖音实探" data-back>
+      <div class="attabs"><span>基本信息</span><span class="on">设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">佣金设置</div>
+          <div class="sel"><span class="k" style="color:#999">佣金模式</span><span class="v">常规佣金</span><span class="chev"></span></div></div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">提示</div><div class="mc">余额不足</div><div class="mb"><a>取消</a><a style="color:#576b95">充值</a></div></div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="分享设置|AtFloatLayout「分享权限」+ AtRadio 两项；底部「取消 / 确定」">
+    <div class="phone" data-head="brand" data-title="创建抖音实探" data-back>
+      <div class="attabs"><span class="on">基本信息</span><span>设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div><div class="ir"><span class="k">任务名称<i>*</i></span><span class="v d">探店短视频招募</span></div></div>
+        <div class="mask"></div>
+        <div class="fl"><div class="flh"><span>分享权限</span><span class="x">×</span></div>
+          <div class="atr"><div style="flex-direction:column;align-items:flex-start"><span>所有人</span></div><div><span>仅允许创建者/管理员分享</span><span class="rd"></span></div></div>
+          <div class="bbg" style="box-shadow:none"><div class="r"><span class="c">取消</span><span class="s">确定</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 11 达人报名信息 · 门店地址 ================= -->
+<div class="board" data-s="fields">
+  <div class="screen" data-cap="达人报名信息|「点击选择报名项」标签（达人等级、粉丝数灰色锁定）；已选项卡：必填勾、上移 / 下移、编辑 / 删除；底部 SubmitButton「取消 / 确定」">
+    <div class="phone" data-head="brand" data-title="达人报名信息" data-back>
+      <div class="body" style="padding-top:12px">
+        <div class="fcard" style="margin-top:0;padding-bottom:12px"><div class="fct">点击选择报名项</div>
+          <div class="chipsel"><span class="on">抖音账号</span><span class="on">抖音昵称</span><span class="dis">达人等级</span><span class="dis">粉丝数</span><span>探店时间</span><span>联系方式</span><span>微信昵称</span></div></div>
+        <div class="fcard" style="padding-bottom:12px"><div class="fct">达人报名时需填写的信息</div>
+          <div class="fi2"><div class="h"><span>抖音账号</span><span class="rq on"><i></i><span>必填</span></span></div><div class="f"><div class="g"><span class="no">上移</span><span>下移</span></div><div class="g"><span>编辑</span><span>删除</span></div></div></div>
+          <div class="fi2"><div class="h"><span>达人等级</span><span class="rq dis"><i></i><span>必填</span></span></div><div class="f"><div class="g"><span>上移</span><span>下移</span></div><div class="g"><span class="no">编辑</span><span class="no">删除</span></div></div></div>
+        </div>
+        <div class="addb">没找到合适的? 请添加</div>
+      </div>
+      <div class="sbt"><span class="c">取消</span><span class="s">确定</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="自定义报名选项|报名类型 文本 / 图片 / 单选 / 多选；单选 / 多选出现选项输入与「+ 添加更多报名选项」；空项提示「请先填写空缺项」，少于两项提示「至少保留两项」">
+    <div class="phone" data-head="brand" data-title="达人报名信息" data-back>
+      <div class="body">
+        <div class="mask"></div>
+        <div class="fl"><div class="flh"><span>自定义报名选项</span><span class="x">×</span></div>
+          <div class="lbl"><span>报名类型</span><i>*</i></div>
+          <div class="rbl"><span><i></i><span>文本</span></span><span><i></i><span>图片</span></span><span class="on"><i></i><span>单选</span></span><span><i></i><span>多选</span></span></div>
+          <div class="lbl"><span>报名项名称</span><i>*</i></div><div class="fin" style="color:#333">是否有车</div>
+          <div class="lbl"><span>报名项描述</span></div><div class="fin">请输入报名项描述</div>
+          <div class="lbl"><span>报名选项</span><i>*</i></div><div class="fin" style="color:#333"><span>有</span><span class="del">🗑</span></div><div class="fin"><span>请输入选项名称</span><span class="del">🗑</span></div>
+          <div class="addb" style="margin:12px 16px">+ 添加更多报名选项</div>
+          <div class="sbt"><span class="c">取消</span><span class="s">确定</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="门店地址|地址行 + 编辑 / 删除；底部 BottomBtnGroup 左「保存」（灰底）右「新增」（主色）；空时「暂无门店数据」">
+    <div class="phone" data-head="brand" data-title="门店地址" data-back>
+      <div class="body" style="padding-top:12px">
+        <div class="addr2"><span class="n">成都市高新区天府大道 188 号鲜果时光（天府店）</span><span class="o"><span>编辑</span><span>删除</span></span></div>
+        <div class="addr2"><span class="n">成都市锦江区春熙路 66 号鲜果时光（春熙店）</span><span class="o"><span>编辑</span><span>删除</span></span></div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">保存</span><span class="s">新增</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="门店地址 · 新增 / 编辑|AtFloatLayout「门店地址」+ 多行输入；空输入提示「请输入门店信息」">
+    <div class="phone" data-head="brand" data-title="门店地址" data-back>
+      <div class="body" style="padding-top:12px">
+        <div class="addr2"><span class="n">成都市高新区天府大道 188 号鲜果时光（天府店）</span><span class="o"><span>编辑</span><span>删除</span></span></div>
+        <div class="mask"></div>
+        <div class="fl"><div class="flh"><span>门店地址</span><span class="x">×</span></div>
+          <div class="ta" style="margin:0 16px;border:none;min-height:140px">请输入门店详细地址如:成都市高新区天府大道188号天府大厦8栋808室</div>
+          <div class="bbg" style="box-shadow:none"><div class="r"><span class="c">取消</span><span class="s">确定</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 12 巡检 ================= -->
+<div class="board" data-s="inspection">
+  <div class="screen" data-cap="创建巡检任务|青色原生导航，标题「创建巡检任务」；基本信息（名称、描述、截止时间、任务负责人）+ 巡检表单「巡检内容项」">
+    <div class="phone" data-head="brand" data-title="创建巡检任务" data-back>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div>
+          <div class="ir"><span class="k">任务名称<i>*</i></span><span class="v d">门店早班巡检</span></div>
+          <div class="ta">任务描述：
+例：拍摄要求:如实拍摄门店物料
+时间:4.25~5.6</div>
+          <div class="dl" style="border-bottom:none"><span class="k">任务截止时间 <i>*</i></span><span class="dtag"><span class="cal"></span><span>今天</span></span><span class="dtag"><span class="cal"></span><span>明天</span></span><span class="dtag"><span class="cal"></span><span>其他时间</span></span></div>
+          <div class="red">任务截止时间为整个任务周期，结束后无法回传成果和审批</div>
+          <div class="ir nb"><span class="k">任务负责人<i>*</i></span><span class="v d">6位员工</span><span class="chev"></span></div>
+        </div>
+        <div class="fcard"><div class="fct">巡检表单</div>
+          <div class="desc2" data-go="inspection"><div class="h"><span>巡检内容项</span><span class="x"><span>已设置3项</span><span class="chev"></span></span></div><div class="n2">门头照片/冷柜温度/地面卫生</div></div></div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="任务负责人范围（StaffSelector）|AtFloatLayout「请选择」：全部 / 组织架构 / 战区标签 / 分组标签，底部「取消 / 保存」">
+    <div class="phone" data-head="brand" data-title="创建巡检任务" data-back>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div><div class="ir"><span class="k">任务名称<i>*</i></span><span class="v d">门店早班巡检</span></div></div>
+        <div class="mask"></div>
+        <div class="fl"><div class="flh"><span>请选择</span><span class="x">×</span></div>
+          <div class="atr">
+            <div style="gap:12px"><span style="color:#ccc">✓</span><span><span style="display:block">全部</span><span class="sm2">企业全部员工</span></span></div>
+            <div style="gap:12px"><span style="color:#ccc">✓</span><span>组织架构</span><span class="sm2" style="margin-left:auto">›</span></div>
+            <div style="gap:12px"><span style="color:#13c2c2">✓</span><span>战区标签</span><span class="sm2" style="margin-left:auto">成都一区 ›</span></div>
+            <div style="gap:12px"><span style="color:#ccc">✓</span><span>分组标签</span><span class="sm2" style="margin-left:auto">›</span></div></div>
+          <div class="dbs"><span>取消</span><span class="p">保存</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="巡检任务项|标题「巡检任务项」；「点击选择巡检项」+「门店执行任务时需填写的信息」；浮层标题仍是「自定义报名选项」；底部 BottomBtnGroup「取消 / 确定」">
+    <div class="phone" data-head="brand" data-title="巡检任务项" data-back>
+      <div class="body" style="padding-top:12px">
+        <div class="fcard" style="margin-top:0;padding-bottom:12px"><div class="fct">点击选择巡检项</div>
+          <div class="chipsel"><span class="on">门头照片</span><span class="on">冷柜温度</span><span class="on">地面卫生</span><span>员工着装</span><span>物料陈列</span></div></div>
+        <div class="fcard" style="padding-bottom:12px"><div class="fct">门店执行任务时需填写的信息</div>
+          <div class="fi2"><div class="h"><span>门头照片</span><span class="rq on"><i></i><span>必填</span></span></div><div class="f"><div class="g"><span class="no">上移</span><span>下移</span></div><div class="g"><span>编辑</span><span>删除</span></div></div></div>
+          <div class="fi2"><div class="h"><span>冷柜温度</span><span class="rq on"><i></i><span>必填</span></span></div><div class="f"><div class="g"><span>上移</span><span>下移</span></div><div class="g"><span>编辑</span><span>删除</span></div></div></div>
+        </div>
+        <div class="addb">没找到合适的? 请添加</div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">确定</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="巡检任务项 · 未选任何项|已选卡里显示「暂无数据」空状态">
+    <div class="phone" data-head="brand" data-title="巡检任务项" data-back>
+      <div class="body" style="padding-top:12px">
+        <div class="fcard" style="margin-top:0;padding-bottom:12px"><div class="fct">点击选择巡检项</div>
+          <div class="chipsel"><span>门头照片</span><span>冷柜温度</span><span>地面卫生</span><span>员工着装</span><span>物料陈列</span></div></div>
+        <div class="fcard" style="padding-bottom:12px"><div class="fct">门店执行任务时需填写的信息</div><div class="emp" style="padding:20px 0"><i></i><span>暂无数据</span></div></div>
+        <div class="addb">没找到合适的? 请添加</div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">确定</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 13 计划列表 ================= -->
+<div class="board" data-s="plan-list">
+  <div class="screen" data-cap="计划列表|筛选类型「分组 / 状态」；搜索 + 类型 / 标签；大封面计划卡，任务数恒为 0/0；底部「新增计划 / 批量操作」">
+    <div class="phone pg" data-head="white" data-title="计划列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="area"><div class="eo"><span class="on2">筛选类型</span><div class="tg"><span class="atag on">分组</span><span class="atag">状态</span></div></div>
+            <div class="gridck"><span class="on">默认分组</span><span class="last">年度计划</span><span class="last">季度计划</span></div></div>
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc" style="padding-bottom:6px">现有计划36个</div></div>
+          <div class="pl" data-go="plan-detail" style="border-radius:0 0 6px 6px"><div class="img"></div><div class="ti3"><span>冬季新品招商</span><span class="ty3">品牌招商计划</span></div><div class="ds3">面向城区加盟商的冬季新品招商计划</div>
+            <div class="bm"><div class="l"><div class="tm2"><span>2026.12.08 16:40</span><span>创建人:王磊</span></div><div class="tgs"><span>招商</span><span>冬季</span></div></div><div class="r"><div><div class="nt">任务数</div><div class="nv"><b>0</b><span>/0</span></div></div><span class="ri"></span></div></div></div>
+        </div>
+      </div>
+      <div class="ttb"><div class="bar"><a class="on"><i data-i="plus"></i><span>新增计划</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="筛选「状态」|分组格换成「开启 / 关闭」；选中后重查，为空显示「暂无数据」">
+    <div class="phone pg" data-head="white" data-title="计划列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="area"><div class="eo"><span class="on2">筛选类型</span><div class="tg"><span class="atag">分组</span><span class="atag on">状态</span></div></div>
+            <div class="gridck"><span class="last">开启</span><span class="last on">关闭</span><span class="last"></span></div></div>
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc">现有计划0个</div>
+            <div class="emp" style="padding:70px 0"><i></i><span>暂无数据</span></div></div>
+        </div>
+      </div>
+      <div class="ttb"><div class="bar"><a class="on"><i data-i="plus"></i><span>新增计划</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="批量回收|与任务列表同一套 Table：勾选 + 「编辑标签 / 回收 / 取消编辑」；回收确认「确定要回收N条计划吗?」">
+    <div class="phone pg" data-head="white" data-title="计划列表" data-back>
+      <div class="body">
+        <div class="cp">
+          <div class="cc"><div class="flt"><div class="sb2"><span>请输入名称</span></div></div>
+            <div class="pkr"><div><span>全部类型</span><span class="chev dn"></span></div><div><span>不限标签</span><span class="chev dn"></span></div></div>
+            <div class="hc" style="padding-bottom:6px">现有计划36个</div></div>
+          <div class="tcard"><span class="ckc on"></span><div class="pl" style="flex:1;margin:0"><div class="img" style="height:120px"></div><div class="ti3"><span>冬季新品招商</span><span class="ty3">品牌招商计划</span></div></div></div>
+        </div>
+        <div class="mask"></div>
+        <div class="modal"><div class="mt">回收提示</div><div class="mc">确定要回收1条计划吗?</div><div class="mb"><a>取消</a><a style="color:#576b95">确定</a></div></div>
+      </div>
+      <div class="ttb"><div class="chk"><span class="p">全选</span><span>已选择</span><b>1</b><span>条数据</span><span class="p" style="margin-left:12px">取消选择</span></div><div class="bar"><a class="on"><i data-i="filter"></i><span>编辑标签</span></a><a><i data-i="copy"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div><div class="safe"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 14 计划详情 ================= -->
+<div class="board" data-s="plan-detail">
+  <div class="screen" data-cap="计划 Tab|青色 InfoPage，自绘头无标题、无「...」；头卡：名称、分组 + 创建时间、二维码；计划负责人（前 10）、计划标签、计划动态">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="ihead"><span class="ic"><i data-i="calendar"></i></span><div class="m"><div class="n">冬季新品招商</div><div class="d" style="display:flex;gap:12px"><span>年度计划</span><span>2026-12-08 16:40</span></div></div><span class="qr"></span></div>
+        <div class="ipc">
+          <div class="stf" style="margin:0;box-shadow:0 0 1px 1px #ededed"><div class="ct" style="padding:0 0 12px"><span>计划负责人</span></div>
+            <div class="row3"><div><i></i><span>王磊</span></div><div><i></i><span>林晓</span></div><div><i></i><span>周敏</span></div></div>
+            <div class="cnt2" data-go="plan-member"><span class="a">查看全部负责人</span><span class="b"><span>3人</span><span class="chev"></span></span></div></div>
+          <div class="ci"><div class="ct"><span>计划标签</span><span class="chev"></span></div><div class="tgl"><span>招商</span><span>冬季</span></div></div>
+          <div class="ci"><div class="ct"><span>计划动态</span><span class="chev"></span></div>
+            <div class="trd"><div class="y">2026年</div><div class="mo">12月</div><div class="dy"><div class="dt"><b>08</b><span>周二</span></div><div class="il"><div class="it"><div class="a"><span class="ok"></span><span>冬季新品招商</span></div><div class="b"><span>王磊</span><span>冬季新品招商</span></div><div class="c">16:40</div></div></div></div></div></div>
+        </div>
+      </div>
+      <div class="ipbar"><a class="on"><i data-i="calendar"></i><span>计划</span></a><a><i data-i="task"></i><span>任务</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="任务 Tab|「添加任务组」卡 + 各计划内分组卡（前 3 条，「展开更多」共用一个状态）；组标题进计划内分组页">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body" style="padding:0 12px">
+        <div class="ci"><div class="ct" style="justify-content:flex-start;gap:6px;color:#13c2c2"><span style="font-size:20px;line-height:1">⊕</span><span>添加任务组</span></div></div>
+        <div class="ci"><div class="ct" data-go="plan-form"><span>第一阶段</span><span class="chev"></span></div>
+          <div style="padding:0 12px">
+            <div class="li2" style="padding:12px 0;border-bottom:1px solid #f1f1f1;border-radius:0"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">加盟商意向摸底</span><span class="stb">任务</span></div><div class="ln">开始时间：2026.12.08 09:00</div><div class="ln">结束时间：2026.12.15 18:00</div></div></div>
+              <div class="bt"><span>创建人：王磊</span><span class="tm">2026-12-08 16:42:10</span></div></div>
+            <div class="li2" style="padding:12px 0;border-radius:0"><div class="top"><span class="cov b"></span><div class="rt"><div class="tt w"><span class="ov">招商会场地确认</span><span class="stb">工单</span></div><div class="ln">开始时间：2026.12.09 09:00</div><div class="ln">结束时间：2026.12.18 18:00</div></div></div>
+              <div class="bt"><span>创建人：林晓</span><span class="tm">2026-12-08 16:45:22</span></div></div>
+          </div></div>
+        <div class="ci"><div class="ct"><span>第二阶段</span><span class="chev"></span></div><div class="emev">暂无任务</div></div>
+      </div>
+      <div class="ipbar"><a><i data-i="calendar"></i><span>计划</span></a><a class="on"><i data-i="task"></i><span>任务</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置 Tab|成员头像 + 「+」「−」+「查看全部计划成员」；计划分组（选择分组页）、计划标签、计划模版（toast「暂不支持修改计划模版」）">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="mgl">
+          <div class="stf" style="margin-top:0"><div class="row3"><div><i></i><span>王磊</span></div><div><i></i><span>林晓</span></div><div><i></i><span>周敏</span></div><div><span class="add">+</span></div><div><span class="add">−</span></div></div>
+            <div class="cnt2"><span class="a">查看全部计划成员</span><span class="b"><span>3人</span><span class="chev"></span></span></div></div>
+          <div class="mgi" data-go="pick"><span class="gi2"><i data-i="group"></i></span><div class="m"><div class="n">计划分组</div><div class="d">可以进行设置计划内分组进行管理任务</div></div><span class="rv"><span>年度计划</span><span class="chev"></span></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="tag"></i></span><div class="m"><div class="n">计划标签</div><div class="d">设置计划标签更好细分任务</div></div><span class="rv"><span>招商,冬季</span></span><span class="chev"></span></div>
+          <div class="mgi"><span class="gi2"><i data-i="layers"></i></span><div class="m"><div class="n">计划模版</div><div class="d">设置计划模版信息</div></div><span class="rv"><span>品牌招商计划</span><span class="chev"></span></span></div>
+        </div>
+      </div>
+      <div class="ipbar"><a><i data-i="calendar"></i><span>计划</span></a><a><i data-i="task"></i><span>任务</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="添加任务组|AtModal「添加分组」+ 输入框，底部「取消 / 确定」">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body" style="padding:0 12px">
+        <div class="ci"><div class="ct" style="justify-content:flex-start;gap:6px;color:#13c2c2"><span style="font-size:20px;line-height:1">⊕</span><span>添加任务组</span></div></div>
+        <div class="ci"><div class="ct"><span>第一阶段</span><span class="chev"></span></div></div>
+        <div class="mask"></div>
+        <div class="atm"><div class="mt2">添加分组</div><div class="in v">第三阶段</div><div class="ft"><span>取消</span><span>确定</span></div></div>
+      </div>
+      <div class="ipbar"><a><i data-i="calendar"></i><span>计划</span></a><a class="on"><i data-i="task"></i><span>任务</span></a><a><i data-i="set"></i><span>设置</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 15 创建计划 · 计划内分组 ================= -->
+<div class="board" data-s="plan-form">
+  <div class="screen" data-cap="创建计划 · 计划 Tab|青色自绘头「创建计划」；AtTabs 计划 / 设置；基本信息（名称 + 图标、简介、封面、计划类型、所属分组）+ 计划执行（负责人、开始 / 结束日期与时间）">
+    <div class="phone long cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建计划</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="attabs"><span class="on">计划</span><span>设置</span></div>
+      <div class="body">
+        <div class="fcard"><div class="fct">基本信息</div>
+          <div class="ir"><span class="k">名称<i>*</i></span><span class="ico" style="width:20px;height:20px;border-radius:4px;margin:0 8px"><i data-i="star"></i></span><span class="v d">冬季新品招商</span></div>
+          <div class="ta">计划简介：描述计划的场景等信息</div>
+          <div class="up"><span class="k">封面 <i>*</i></span><span class="ub img"></span></div>
+          <div class="sel"><span class="k">计划类型</span><span class="v d">品牌招商计划</span></div>
+          <div class="sel" style="border-bottom:none"><span class="k">所属分组<i style="font-style:normal;color:#f00">*</i></span><span class="v d">年度计划</span><span class="chev"></span></div>
+        </div>
+        <div class="fcard"><div class="fct">计划执行</div>
+          <div class="ir"><span class="k">计划负责人<i>*</i></span><span class="v d">3人</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">开始日期<i style="font-style:normal;color:#f00">*</i></span><span class="v d">2026-12-08</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">开始时间<i style="font-style:normal;color:#f00">*</i></span><span class="v d">09:00</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">结束日期<i style="font-style:normal;color:#f00">*</i></span><span class="v">请选择</span><span class="chev"></span></div>
+          <div class="sel" style="border-bottom:none"><span class="k">结束时间<i style="font-style:normal;color:#f00">*</i></span><span class="v">请选择</span><span class="chev"></span></div>
+        </div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="设置 Tab · 选择图标|设置 Tab 只有「计划标签」一行；名称旁图标打开图标浮层，点选即关闭">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建计划</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="attabs"><span>计划</span><span class="on">设置</span></div>
+      <div class="body">
+        <div class="mlist"><div class="mli"><span class="gi2"><i data-i="tag"></i></span><div class="m"><div class="n">计划标签</div><div class="d">未设置</div></div><span class="chev"></span></div></div>
+        <div class="mask"></div>
+        <div class="fl"><div class="flh"><span>请选择图标</span><span class="x">×</span></div>
+          <div class="icos"><span class="on"><i data-i="star"></i></span><span><i data-i="shop"></i></span><span><i data-i="task"></i></span><span><i data-i="calendar"></i></span><span><i data-i="chart"></i></span><span><i data-i="users"></i></span><span><i data-i="bell"></i></span><span><i data-i="guide"></i></span><span><i data-i="coupon"></i></span><span><i data-i="product"></i></span></div></div>
+      </div>
+      <div class="bbg"><div class="r"><span class="c">取消</span><span class="s">保存</span></div></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="计划内分组（plan-group，level=2）|「对应任务」列表；底部「添加任务 / 更多管理」">
+    <div class="phone pg" data-head="white" data-title="计划内分组" data-back>
+      <div class="body" style="padding:0 12px">
+        <div class="doch">对应任务</div>
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">加盟商意向摸底</span><span class="stb">任务</span></div><div class="ln">开始时间：2026.12.08 09:00</div><div class="ln">结束时间：2026.12.15 18:00</div></div></div></div>
+          <div class="bt2"><span>创建人：王磊</span><span>2026-12-08 16:42:10</span></div></div>
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov b"></span><div class="rt"><div class="tt w"><span class="ov">招商会场地确认</span><span class="stb">工单</span></div><div class="ln">开始时间：2026.12.09 09:00</div><div class="ln">结束时间：2026.12.18 18:00</div></div></div></div>
+          <div class="bt2"><span>创建人：林晓</span><span>2026-12-08 16:45:22</span></div></div>
+      </div>
+      <div class="b1"><span>添加任务</span><span>更多管理</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="更多管理|AtActionSheet：移除任务（有任务时文字置灰但可点）、删除该分组；「编辑当前分组」已注释">
+    <div class="phone pg" data-head="white" data-title="计划内分组" data-back>
+      <div class="body" style="padding:0 12px">
+        <div class="doch">对应任务</div>
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">加盟商意向摸底</span><span class="stb">任务</span></div><div class="ln">开始时间：2026.12.08 09:00</div></div></div></div></div>
+        <div class="mask" style="left:-12px;right:-12px"></div>
+        <div class="sheet as" style="left:-12px;right:-12px"><a class="g">移除任务</a><a>删除该分组</a><a class="cancel">取消</a></div>
+      </div>
+      <div class="b1"><span>添加任务</span><span>更多管理</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 16 计划 / 任务负责人 ================= -->
+<div class="board" data-s="plan-member">
+  <div class="screen" data-cap="计划负责人（plan-staff-list）|青色自绘头，标题按 type「计划负责人 / 任务负责人」，右侧「...」；白底成员行">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">计划负责人</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body" style="background:#fff">
+        <div class="stl2"><div class="row5"><span class="av"></span><span class="n">王磊</span></div><div class="row5"><span class="av"></span><span class="n">林晓</span></div><div class="row5"><span class="av"></span><span class="n">周敏</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="「...」菜单|AtActionSheet：新增成员（企微通讯录选人）、删除成员（红色）">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">计划负责人</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body" style="background:#fff">
+        <div class="stl2"><div class="row5"><span class="av"></span><span class="n">王磊</span></div><div class="row5"><span class="av"></span><span class="n">林晓</span></div><div class="row5"><span class="av"></span><span class="n">周敏</span></div></div>
+        <div class="mask"></div>
+        <div class="sheet as"><a>新增成员</a><a class="red">删除成员</a><a class="cancel">取消</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="删除成员|行首出现勾选圈，只能单选；底部「确认移除」，删除后 toast「删除成功」并返回">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">计划负责人</span><span class="capsule"><i></i><u></u></span><span class="r">...</span></div>
+      <div class="body" style="background:#fff">
+        <div class="stl2"><div class="row5"><span class="sel3"></span><span class="av"></span><span class="n">王磊</span></div><div class="row5"><span class="sel3 on"></span><span class="av"></span><span class="n">林晓</span></div><div class="row5"><span class="sel3"></span><span class="av"></span><span class="n">周敏</span></div></div>
+      </div>
+      <div class="rmf"><span>确认移除</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 17 任务分组 · 选择任务 ================= -->
+<div class="board" data-s="group">
+  <div class="screen" data-cap="任务分组（template-group-list，一级）|分组行只有图标 + 名称 + 箭头；底部「添加分组」">
+    <div class="phone pg" data-head="white" data-title="任务分组" data-back>
+      <div class="body"><div class="gl">
+        <div class="gli"><span class="gi2"><i data-i="group"></i></span><span class="n">门店运营</span><span class="chev"></span></div>
+        <div class="gli"><span class="gi2"><i data-i="group"></i></span><span class="n">社群营销</span><span class="chev"></span></div>
+        <div class="gli"><span class="gi2"><i data-i="group"></i></span><span class="n">新品推广</span><span class="chev"></span></div>
+        <div class="gli"><span class="gi2"><i data-i="group"></i></span><span class="n">节日活动</span><span class="chev"></span></div>
+      </div></div>
+      <div class="b1"><span>添加分组</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="添加分组|AtModal「添加分组」+ 输入「请输入分组名称」，底部「取消 / 确定」">
+    <div class="phone pg" data-head="white" data-title="任务分组" data-back>
+      <div class="body"><div class="gl">
+        <div class="gli"><span class="gi2"><i data-i="group"></i></span><span class="n">门店运营</span><span class="chev"></span></div>
+        <div class="gli"><span class="gi2"><i data-i="group"></i></span><span class="n">社群营销</span><span class="chev"></span></div></div>
+        <div class="mask"></div>
+        <div class="atm"><div class="mt2">添加分组</div><div class="in">请输入分组名称</div><div class="ft"><span>取消</span><span>确定</span></div></div>
+      </div>
+      <div class="b1"><span>添加分组</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="分组二级（level=2）|「关联任务」列表，卡片右上按类型显示状态；底部「添加任务 / 更多管理」（更多管理：编辑当前分组 / 移除任务 / 删除该分组）">
+    <div class="phone pg" data-head="white" data-title="任务分组" data-back>
+      <div class="body" style="padding:0 12px">
+        <div class="doch">关联任务</div>
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">周末朋友圈推广</span><span class="stb">企微朋友圈</span><span class="st" style="color:red">未完成</span></div><div class="ln">开始时间：2026.12.05 09:00</div><div class="ln">结束时间：2026.12.20 23:59</div></div></div></div>
+          <div class="bt2"><span>创建人：林晓</span><span>2026-12-05 08:40:12</span></div></div>
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov b"></span><div class="rt"><div class="tt w"><span class="ov">探店短视频招募</span><span class="stb">抖音实探</span><span class="st" style="color:#13c2c2">已报名</span></div><div class="ln">开始时间：2026.12.01 10:00</div><div class="ln">结束时间：2026.12.31 23:59</div></div></div></div>
+          <div class="bt2"><span>创建人：周敏</span><span>2026-12-01 09:12:30</span></div></div>
+      </div>
+      <div class="b1"><span>添加任务</span><span>更多管理</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="选择任务（task-select-list）|青色自绘头「选择任务」；AtSearchBar；卡片右下「加任务 / 已添加」，点「已添加」弹「移除后，该任务将不会展示」">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">选择任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="srch"><div class="ib"><span>搜索</span></div></div>
+      <div class="body" style="padding:12px">
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov"></span><div class="rt"><div class="tt w"><span class="ov">周末朋友圈推广</span><span class="stb">企微朋友圈</span><span class="st" style="color:red">未完成</span></div><div class="ln">开始时间：2026.12.05 09:00</div><div class="ln">结束时间：2026.12.20 23:59</div></div></div></div>
+          <div class="bt2"><span>创建人：林晓</span><span>2026-12-05 08:40:12</span><span class="btn2 no">已添加</span></div></div>
+        <div class="lst2"><div class="li2" style="padding:0"><div class="top"><span class="cov g"></span><div class="rt"><div class="tt w"><span class="ov">门店早班巡检</span><span class="stb">企微巡检</span><span class="st" style="color:red">未完成</span></div><div class="ln">开始时间：2026.12.08 07:00</div><div class="ln">结束时间：2026.12.15 10:00</div></div></div></div>
+          <div class="bt2"><span>创建人：王磊</span><span>2026-12-08 06:50:00</span><span class="btn2">加任务</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 18 选择分组 · 风险级 / 优先级 ================= -->
+<div class="board" data-s="pick">
+  <div class="screen" data-cap="分组列表（group-select-list）|当前分组右侧打勾，末尾「不选择分组」；点选即回传返回">
+    <div class="phone pg" data-head="white" data-title="分组列表" data-back>
+      <div class="body" style="padding-top:20px">
+        <div class="gli big"><span class="gi2"><i data-i="layers"></i></span><span class="n">门店运营</span></div>
+        <div class="gli big"><span class="gi2"><i data-i="layers"></i></span><span class="n">社群营销</span><span class="ck3"></span></div>
+        <div class="gli big"><span class="gi2"><i data-i="layers"></i></span><span class="n">新品推广</span></div>
+        <div class="gli big"><span class="n" style="margin-left:0">不选择分组</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="任务风险级（task-risk-list）|名称 + 简介，行不可点、无编辑删除；底部「添加风险级」（优先级页为「添加优先级」）">
+    <div class="phone pg" data-head="white" data-title="任务风险级" data-back>
+      <div class="body"><div class="mgl">
+        <div class="mgi" style="align-items:center"><span class="gi2" style="margin-top:0"><i data-i="shield"></i></span><div class="m"><div class="n">高风险</div><div class="d">涉及用电、刀具等操作，需店长复核</div></div></div>
+        <div class="mgi" style="align-items:center"><span class="gi2" style="margin-top:0"><i data-i="shield"></i></span><div class="m"><div class="n">中风险</div><div class="d">涉及顾客信息，需按规范执行</div></div></div>
+        <div class="mgi" style="align-items:center"><span class="gi2" style="margin-top:0"><i data-i="shield"></i></span><div class="m"><div class="n">低风险</div><div class="d">日常运营，店员可独立完成</div></div></div>
+      </div></div>
+      <div class="b1"><span>添加风险级</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="添加|AtModal 标题「添加」，名称 + 简介两个输入；名称为空 toast「请输入名称」">
+    <div class="phone pg" data-head="white" data-title="任务风险级" data-back>
+      <div class="body"><div class="mgl">
+        <div class="mgi" style="align-items:center"><span class="gi2" style="margin-top:0"><i data-i="shield"></i></span><div class="m"><div class="n">高风险</div><div class="d">涉及用电、刀具等操作，需店长复核</div></div></div></div>
+        <div class="mask"></div>
+        <div class="atm"><div class="mt2">添加</div><div class="in v">无风险</div><div class="in ta">请输入简介</div><div class="ft"><span>取消</span><span>确定</span></div></div>
+      </div>
+      <div class="b1"><span>添加风险级</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 19 新增动作（action-edit）================= -->
+<div class="board" data-s="action">
+  <div class="screen" data-cap="创建任务（action-edit，长屏）|青色自绘头「创建任务」；任务名称、针对人群、任务类型、开始日期、执行时间；群发文案 + 附件列表 +「添加欢迎语附件」；是否重复；底部「发布」">
+    <div class="phone long cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="ir"><span class="k" style="width:84px">任务名称</span><span class="v d" style="text-align:left">新客 7 日回访</span></div>
+          <div class="sel"><span class="k">针对人群</span><span class="v d">近 7 天新客</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">任务类型</span><span class="v d">企微私聊群发</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">开始日期</span><span class="v d">2026-12-10</span><span class="chev"></span></div>
+          <div class="sel" style="border-bottom:none"><span class="k">执行时间</span><span class="v d">10:00</span><span class="chev"></span></div></div>
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="ttl">群发文案</div><div class="ta v" style="border:none;min-height:80px">感谢光临鲜果时光～这是您的专属回访券，下次到店可用。</div>
+          <div class="alr"><span class="th"></span><div class="m"><div class="t">新客回访券</div><div class="d">网页</div></div><span class="x"><span>操作</span><span class="chev"></span></span></div>
+          <div class="addit">添加欢迎语附件</div></div>
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="swr"><span>是否重复</span><span class="switch on"></span></div>
+          <div class="sel"><span class="k">重复频率</span><span class="v d">每周</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">每周星期</span><span class="v d">3</span><span class="chev"></span></div>
+          <div class="sel"><span class="k">结束重复</span><span class="v d">次数</span><span class="chev"></span></div>
+          <div class="ir nb"><span class="k" style="width:84px">结束次数</span><span class="v d" style="text-align:left">4</span></div></div>
+      </div>
+      <div class="pbb" style="padding:14px 32px 42px"><span style="border-radius:4px;font-weight:700;font-size:15px">发布</span></div>
+    </div>
+  </div>
+  <div class="screen" data-cap="附件「操作」|AtActionSheet：上移 / 下移 / 编辑 / 删除">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="ttl">群发文案</div><div class="ta v" style="border:none;min-height:80px">感谢光临鲜果时光～这是您的专属回访券，下次到店可用。</div>
+          <div class="alr"><span class="th"></span><div class="m"><div class="t">新客回访券</div><div class="d">网页</div></div><span class="x"><span>操作</span><span class="chev"></span></span></div>
+          <div class="alr"><span class="th g"></span><div class="m"><div class="t">鲜果时光点单</div><div class="d">小程序</div></div><span class="x"><span>操作</span><span class="chev"></span></span></div>
+          <div class="addit">添加欢迎语附件</div></div>
+        <div class="mask"></div>
+        <div class="sheet as"><a>上移</a><a>下移</a><a>编辑</a><a>删除</a><a class="cancel">取消</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" data-cap="发布校验|依次校验名称、人群、日期、时间、文案；名称为空 toast「请输入动作名称」">
+    <div class="phone cus tl" data-head="none">
+      <div class="iph"><span class="bk"></span><span class="t">创建任务</span><span class="capsule"><i></i><u></u></span></div>
+      <div class="body">
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="ir"><span class="k" style="width:84px">任务名称</span><span class="v" style="text-align:left">请填写任务名称</span></div>
+          <div class="sel"><span class="k">针对人群</span><span class="v"></span><span class="chev"></span></div>
+          <div class="sel"><span class="k">任务类型</span><span class="v"></span><span class="chev"></span></div>
+          <div class="sel"><span class="k">开始日期</span><span class="v"></span><span class="chev"></span></div>
+          <div class="sel" style="border-bottom:none"><span class="k">执行时间</span><span class="v"></span><span class="chev"></span></div></div>
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="ttl">群发文案</div><div class="ta" style="border:none;min-height:80px">请填写群发文案</div><div class="addit">添加欢迎语附件</div></div>
+        <div class="fcard" style="margin:12px 0;border-radius:0"><div class="swr" style="border:none"><span>是否重复</span><span class="switch"></span></div></div>
+        <div class="toast">请输入动作名称</div>
+      </div>
+      <div class="pbb" style="padding:14px 32px 42px"><span style="border-radius:4px;font-weight:700;font-size:15px">发布</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

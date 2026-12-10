@@ -1,0 +1,30 @@
+.wrap { padding: 20rpx 24rpx; }
+card { display: block; margin-bottom: 20rpx; }
+.pool { display: flex; flex-wrap: wrap; }
+.chip { position: relative; margin: 0 16rpx 16rpx 0; padding: 0 24rpx; line-height: 60rpx; border-radius: 8rpx; font-size: 26rpx; border: 2rpx solid var(--color-border); color: var(--color-text-2); overflow: hidden; }
+.chip.on { border-color: var(--color-primary); color: var(--color-primary); }
+.chip.lock { border-color: var(--color-border); color: var(--color-text-4); background: var(--color-bg-block); }
+.mark { position: absolute; right: 0; bottom: 0; width: 28rpx; height: 24rpx; line-height: 24rpx; text-align: center; font-size: 18rpx; color: #fff; background: var(--color-primary); border-top-left-radius: 8rpx; }
+.none { font-size: 24rpx; color: var(--color-text-3); }
+.row { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid var(--color-border-light); }
+.r-main { flex: 1; min-width: 0; }
+.r-title { font-size: 28rpx; }
+.r-note { font-size: 22rpx; color: var(--color-text-3); }
+.req { padding: 0 16rpx; line-height: 44rpx; border-radius: 22rpx; font-size: 22rpx; color: var(--color-text-3); background: var(--color-bg-page); }
+.req.on { color: #fff; background: var(--color-primary); }
+.req.dis { opacity: .5; }
+.op { padding: 0 8rpx 0 24rpx; font-size: 32rpx; font-weight: 600; color: var(--color-text-2); }
+.add { padding: 24rpx 0 4rpx; text-align: center; font-size: 26rpx; color: var(--color-text-3); }
+.pf { padding: 24rpx 32rpx; }
+.pf-label { margin: 16rpx 0 12rpx; font-size: 28rpx; font-weight: 600; }
+.pf-in { height: 72rpx; padding: 0 20rpx; border-radius: 8rpx; background: var(--color-bg-page); font-size: 28rpx; }
+.radios { display: flex; flex-wrap: wrap; }
+.radio { display: flex; align-items: center; margin: 0 28rpx 12rpx 0; font-size: 26rpx; }
+.dot { width: 30rpx; height: 30rpx; margin-right: 8rpx; border-radius: 50%; border: 2rpx solid #ccc; }
+.radio.on .dot { border-color: var(--color-primary); background: var(--color-primary); box-shadow: inset 0 0 0 5rpx #fff; }
+.opt { display: flex; align-items: center; margin-top: 16rpx; }
+.del { margin-left: 16rpx; font-size: 26rpx; color: var(--color-danger); }
+.more { margin-top: 20rpx; font-size: 26rpx; }
+.pop-foot { display: flex; gap: 24rpx; padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom)); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

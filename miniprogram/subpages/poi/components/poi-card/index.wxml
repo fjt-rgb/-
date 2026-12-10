@@ -1,0 +1,29 @@
+<view class="card" hover-class="hover">
+  <view wx:if="{{selectable}}" class="check {{checked ? 'on' : ''}}"></view>
+  <view class="body">
+    <image wx:if="{{item._img}}" class="img" src="{{item._img}}" mode="aspectFill" lazy-load />
+    <view class="head">
+      <text class="name ellipsis">{{item.name || '未命名'}}</text>
+      <text wx:if="{{item._typeName}}" class="badge">{{item._typeName}}</text>
+    </view>
+    <block wx:if="{{kind === 'poi'}}">
+      <view class="line">
+        <text>租金:{{item.rent || '-'}}</text><text>租期:{{item.leaseTerm || '-'}}</text><text>管理费:{{item.adminFee || '-'}}</text><text>递增:{{item.increment || '-'}}</text><text>是否建议直营:{{item.reportIssued ? '是' : '否'}}</text>
+      </view>
+      <view class="line between">
+        <view><text>堂食业绩预估:{{item.dinelnPE || '-'}}</text><text>外卖业绩预估:{{item.takeawayPE || '-'}}</text></view>
+      </view>
+      <view class="time">{{item._time}}</view>
+    </block>
+    <block wx:else>
+      <view class="line">分组:{{item._catalog}}</view>
+      <view class="line between">
+        <view class="owner">创建人：<ww-open-data wx:if="{{qy && item._owner}}" type="userName" openid="{{item._owner}}" corpid="{{item._corp}}" /><text wx:else>{{item._owner || '-'}}</text></view>
+        <text class="time">{{item._time}}</text>
+      </view>
+    </block>
+    <view wx:if="{{item._tags.length}}" class="tags">
+      <text wx:for="{{item._tags}}" wx:key="*this" wx:for-item="t" class="tag">{{t}}</text>
+    </view>
+  </view>
+</view>

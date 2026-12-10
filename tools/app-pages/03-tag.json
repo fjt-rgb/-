@@ -1,0 +1,15 @@
+{
+  "subpackages": [
+    {
+      "root": "pages/subpackage/tag",
+      "name": "tag",
+      "pages": [
+        "index",
+        "tag-list/index",
+        "tag-group-edit/index",
+        "tag-info/index",
+        "tag-rule/index"
+      ]
+    }
+  ]
+}

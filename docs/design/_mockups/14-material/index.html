@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材 · 高保真原型</title>
+<link rel="stylesheet" href="../_kit/mp.css">
+<style>
+
+/* —— taro-base InfoPage（自定义头 10vh + 彩色信息头 + AtTabBar 底栏）：1 CSS px = 2 rpx —— */
+.phone .head-brand{background:var(--ipc,#ff7007)}
+.ih{background:var(--ipc,#ff7007);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ih .ii{width:30px;height:30px;border-radius:4px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.ih .ii svg{width:22px;height:22px}
+.ih .in{margin-left:12px;flex:1;min-width:0}
+.ih .nm{font-size:15px;font-weight:700;display:flex;align-items:center;gap:2px;word-break:break-all}
+.ih .ex{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ih .iq{width:22.5px;height:22.5px;flex:none;display:grid;place-items:center}
+.ih .iq svg{width:22px;height:22px}
+.ipc{padding:0 12px 12px;margin-top:-25px;position:relative}
+.mf{padding:14px;display:flex;align-items:center;background:#fff;border-radius:4px}
+.mf .fi{width:21px;height:21px;margin-right:6px;color:var(--c-primary);display:grid;place-items:center}
+.mf .fi svg{width:21px;height:21px}
+.mf .fn{font-weight:700;font-size:15px;flex:1}
+.atb{height:81px;flex:none;background:#fff;display:flex;padding-top:6px;border-top:.5px solid #eee}
+.atb a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#333}
+.atb a svg{width:25px;height:25px;color:#999}
+.atb a.on{color:#13c2c2}.atb a.on svg{color:#13c2c2}
+/* 卡片（.cardItem）：白底 8rpx 圆角 + 1px 阴影；标题行 24rpx 内边距、加粗 */
+.ci{margin-top:10px;background:#fff;border-radius:4px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:12px;font-weight:700;font-size:14px}
+.ct .mo{font-size:13px;color:#999;font-weight:400;display:flex;align-items:center}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 0 4px}
+.chev.dn{transform:rotate(135deg);margin-top:-4px}
+/* 管理页签 .managerList */
+.ml{padding:12px 12px 77px}
+.mi{padding:12px;margin-bottom:12px;border-radius:6px;background:#fff;display:flex;align-items:flex-start}
+.mi .mic{margin-right:12px;padding-top:3px;width:18px;height:20px;color:#13c2c2;flex:none}
+.mi .mic svg{width:18px;height:18px}
+.mi .mt2{flex:1;margin-right:12px}
+.mi .mn{font-size:15px}
+.mi .md{font-size:12px;color:#999;margin-top:3px;line-height:1.45}
+.mi .chev{color:#999;margin-top:8px;flex:none}
+/* EchartsOptions */
+.eo{display:flex;align-items:center}
+.eo .on2{font-size:12px;color:#999;margin-right:12px;white-space:nowrap}
+.eo .tl2{flex:1;display:flex;white-space:nowrap;overflow:hidden}
+.eo .tg{font-size:12px;height:24px;line-height:22px;margin:8px 6px 8px 0;padding:0 12px;border-radius:12px;border:1px solid #f7f7f7;background:#f7f7f7;color:#666}
+.eo .tg.on{border-color:#4ed1d1;color:#4ed1d1;background:#fff}
+.eo .op{color:#666;font-size:12px;padding:14px 0;display:flex;align-items:center}
+/* Trends（最新动态） */
+.trd{padding:12px;background:#fff}
+.trd .yr{font-size:16px}
+.trd .mo2{color:#13c2c2;padding:12px 0;font-size:14px}
+.trd .dy{display:flex;margin-bottom:12px}
+.trd .tt{width:15%;padding-top:12px}
+.trd .dn2{font-size:20px}
+.trd .wk{font-size:12px;color:#333}
+.trd .il{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7}
+.trd .it{padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.trd .it:last-child{border-bottom:none}
+.trd .t1{font-size:14px;color:#999;display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.trd .t1 .ok{width:14px;height:14px;border-radius:50%;background:#52c41a;flex:none;display:grid;place-items:center}
+.trd .t1 .ok:after{content:"";width:6px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.trd .t2{font-size:16px;font-weight:700;display:flex;gap:8px}
+.trd .t3{margin-top:3px;color:#333;font-size:14px}
+.trd .emp{text-align:center;color:#999;font-size:14px}
+/* AtFloatLayout 二维码浮层（InfoPage 自带） */
+.qfl{position:absolute;inset:0;background:#fff;border-radius:12px;z-index:6;overflow:hidden}
+.qfl .qh{height:81px;padding-bottom:12px;display:flex;align-items:flex-end;position:relative}
+.qfl .qh .x{position:absolute;left:12px;bottom:10px;font-size:25px;font-weight:700;line-height:1}
+.qfl .qh .tt3{flex:1;text-align:center;font-size:16px}
+.qfl .qb{padding:36px 27px}
+.qfl .qc{border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 3px rgba(0,0,0,.04)}
+.qfl .qch{padding:27px 19px;background:#13c3c3;color:#fff}
+.qfl .qct{font-weight:700;font-size:14px}
+.qfl .qcn{font-size:23px;font-weight:700;margin-top:18px;word-break:break-all}
+.qfl .qcc{padding:43px 0 22px;text-align:center}
+.qfl .qr2{margin:auto;width:60%;padding:6px;border:.5px solid #f5f6f7;border-radius:2px}
+.qfl .qr2 i{display:block;aspect-ratio:1;background:conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0) 0 0/18px 18px}
+.qfl .qn{margin-top:18px;color:#999;font-size:14px}
+.qfl .sv{width:90%;margin:38px auto 0;text-align:center;font-size:16px;color:#fff;background:#13c2c2;border-radius:6px;padding:12px 0}
+/* 系统 toast（showToast icon:none） */
+.wtoast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(17,17,17,.75);color:#fff;border-radius:6px;padding:10px 16px;font-size:14px;z-index:7;white-space:nowrap}
+.wload{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);color:#fff;border-radius:8px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px}
+.wload .sp3{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff}
+.wsucc{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:120px;height:120px;background:rgba(17,17,17,.75);color:#fff;border-radius:8px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.wsucc .ck2{width:34px;height:18px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg);margin-top:-8px}
+/* 系统 showModal */
+.wm{position:absolute;left:38px;right:38px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;z-index:6;text-align:center;overflow:hidden}
+.wm .wt{font-size:17px;font-weight:600;padding:28px 20px 8px}
+.wm .wc{font-size:15px;color:#666;padding:0 22px 26px;line-height:1.5}
+.wm .wb{display:flex;border-top:.5px solid #e3e3e3}
+.wm .wb span{flex:1;height:52px;line-height:52px;font-size:17px;font-weight:600;color:#000}
+.wm .wb span+span{border-left:.5px solid #e3e3e3;color:#576b95}
+/* 系统 Picker（底部滚轮） */
+.wpk{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;border-radius:12px 12px 0 0;padding-bottom:34px}
+.wpk .pkh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.wpk .pkh span{font-size:17px;color:#000}
+.wpk .pkh b{font-size:15px;font-weight:600;color:#fff;background:#07c160;border-radius:4px;padding:6px 18px}
+.wpk .pkw{position:relative;height:238px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.wpk .pkw span{height:34px;line-height:34px;font-size:17px;color:#000;opacity:.35}
+.wpk .pkw span.on{opacity:1}
+.wpk .pkw:before{content:"";position:absolute;left:0;right:0;top:102px;height:34px;border-top:.5px solid #e3e3e3;border-bottom:.5px solid #e3e3e3}
+/* AtActionSheet */
+.aas{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:34px;border-radius:4px 4px 0 0;overflow:hidden}
+.aas span{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:14px;border-top:.5px solid #eee}
+.aas span:first-child{border-top:none}
+.aas span.cc{border-top:6px solid #f7f7f7}
+/* taro-base Empty */
+.tbe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tbe .ei2{width:30%;aspect-ratio:1.25;border-radius:10px;background:linear-gradient(180deg,#eef6f6,#fff);border:1px dashed #cfe5e5;display:grid;place-items:center;color:#c8dede}
+.tbe .ei2 svg{width:38px;height:38px}
+.tbe .ex2{font-size:12px;color:#999}
+/* taro-base Filter */
+.tfl{height:50px;padding:12px;background:#f6f6f6;display:flex;align-items:center}
+.tfl .fs{flex:1;display:flex;align-items:center;background:#fff;border-radius:4px;color:#9b9b9b;height:34px;padding:0 12px}
+.tfl .fs .mg{width:12px;height:12px;border:1.6px solid #9b9b9b;border-radius:50%;flex:none}
+.tfl .fs span{font-size:13px;padding:0 12px;color:#9b9b9b}
+.tfl .fo{color:#b4b4b4;margin-left:12px;display:flex;gap:12px}
+.tfl .fo svg{width:18px;height:18px}
+
+/* —— 列表 / 详情通用（与交易节点同源） —— */
+.pg{padding:0 0 12px}
+.cs{display:flex;flex-direction:column;align-items:center;padding:6px 12px 17px}
+.cs .sc{display:flex;font-size:27px;font-weight:700;align-items:baseline;line-height:1.2}
+.cs .sc span{font-size:12px;font-weight:400;margin-left:6px}
+.cs .st{margin-top:3px;display:flex;align-items:baseline;font-size:12px;gap:2px}
+.cc{padding:12px}
+.sl{background:#f7f7f7;padding:12px 0;margin-bottom:12px;text-align:center;border-radius:4px;display:flex;align-items:center}
+.sl .si{flex:1;padding:0 12px;border-right:.5px solid #e0e0e0}
+.sl .si:last-child{border-right:none}
+.sl .sd{font-size:16px;color:#333;font-weight:500}
+.sl .sn{font-size:14px;color:#999}
+.ech{height:150px}
+.ech svg{width:100%;height:100%}
+.ol{display:flex;flex-wrap:wrap;position:relative;border-top:.5px solid #f2f2f2}
+.ol:after{content:"";position:absolute;width:.5px;height:100%;background:#f2f2f2;top:0;left:50%}
+.ol .oi{display:flex;align-items:center;width:50%;padding:15px 12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.ol .oi svg{width:15px;height:15px;margin:0 12px 0 6px;color:#333}
+/* 订单列表 new-list */
+.cp{padding:6px;background:#f6f6f6;min-height:100%}
+.tb{background:#fff;padding:6px}
+.pkr{position:relative;display:flex;padding:12px 0;border-bottom:.5px solid #e3e3e3}
+.pkr:after{content:"";position:absolute;width:.5px;height:30%;background:#e3e3e3;top:35%;left:50%}
+.pkr .pk{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#999;gap:6px}
+.nv{margin-bottom:12px;display:flex;align-items:center}
+.nv .ck3{margin-right:12px;width:22px;height:20px;border-radius:50%;background:#fff;flex:none}
+.nv .ck3.on{background:#13c2c2;display:grid;place-items:center}
+.nv .ck3.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.si2{width:96%;margin:7.5px auto 0;border-radius:10px;overflow:hidden;padding:7px 12px 12px;background:#fff}
+.nv .si2{width:100%;margin:7.5px 0 0}
+.si2 .rw{display:flex;margin-top:15px;align-items:flex-start}
+.si2 .hl2{display:flex;flex:1;min-width:0}
+.si2 .av{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffd27a,#ff9a3c)}
+.si2 .ht2{flex:1;margin-left:7px;font-weight:700}
+.si2 .ht2 .x1{font-size:13px;color:#202020}
+.si2 .ht2 .x2{font-size:11px;color:#9b9b9b}
+.si2 .sts{width:16.6%;text-align:right;font-weight:700;font-size:13px;color:#0fb9a8;white-space:nowrap}
+.si2 .gp{width:56px;height:56px;border-radius:8px;flex:none;background:linear-gradient(135deg,#ffe0b8,#f6a04d)}
+.si2 .gn{margin-left:11px;font-size:13px;font-weight:700;color:#202020;flex:1}
+.si2 .gr{text-align:right;width:16.6%}
+.si2 .gr .pr{font-size:13px;color:#202020}
+.si2 .gr .nm2{font-size:11px;color:#9b9b9b}
+.si2 .tg2{font-size:11px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.si2 .fl{flex:1;font-size:11px;color:#9b9b9b}
+.si2 .fr{flex:1;text-align:right;font-size:13px;color:#202020}
+.tft{flex:none;background:#fff}
+.tft .cd{text-align:center;padding:6px;background:#f6f6f6;font-size:12px;color:#999;display:flex;justify-content:center;gap:0}
+.tft .cd .p{color:#13c2c2;margin-right:12px}.tft .cd .n{color:#000;padding:0 6px}.tft .cd .c{color:#13c2c2;margin-left:12px}
+.tft .bar{display:flex;padding:8px 0 30px}
+.tft .bar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#999}
+.tft .bar a svg{width:22px;height:22px}
+/* 订单详情 */
+.tsh{background:#fff;margin-top:10px;font-size:12px;border-radius:4px}
+.tsh .inf{padding:10px 0 0 10px;font-weight:700;font-size:14px}
+.ttb{margin:10px 10px 0;border:.5px solid #e8e8e8;font-size:13px}
+.ttb .tr{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.ttb .tr span{padding:9px 4px;border-bottom:.5px solid #e8e8e8}
+.ttb .tr:last-child span{border-bottom:none}
+.ttb .th span{background:#fafafa;font-weight:600;color:#333}
+.sg{display:flex;align-items:baseline;justify-content:center;padding:10px;color:#333;font-size:12px}
+.sg .tot{color:#13c2c2}
+.tt2{display:flex}
+.tt2 .col{padding:5px 45px 10px 10px;line-height:30px}
+.tt2 .col span{display:block;font-size:13px;color:#333;white-space:nowrap}
+.tgl{display:flex;flex-wrap:wrap;padding:0 12px;margin-bottom:12px}
+.tgl .tg3{font-size:11px;margin-top:6px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.tgl .nt{font-size:13px;color:#999}
+/* 订单中心 AtCard */
+.acd{margin-top:12px;background:#fff;border-radius:5px;border:.5px solid #e5e5e5;overflow:hidden}
+.acd .ah{display:flex;align-items:center;padding:9px 12px;border-bottom:.5px solid #e5e5e5;margin:0}
+.acd .ah .th3{width:16px;height:16px;color:#999;margin-right:8px;display:grid;place-items:center}
+.acd .ah .th3 svg{width:16px;height:16px}
+.acd .ah .at{flex:1;font-size:16px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acd .ah .ae{max-width:125px;font-size:14px;color:#13c2c2;white-space:nowrap}
+.acd .ab{padding:0 12px}
+.ali{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #eee}
+.ali .lt{width:37.5px;height:37.5px;border-radius:4px;background:#f0f0f0;flex:none;margin-right:12px}
+.ali .lc{flex:1;min-width:0}
+.ali .lc .l1{font-size:16px;color:#333}
+.ali .lc .l2{font-size:13px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ali .le{font-size:16px;color:#999}
+.afe{display:flex;justify-content:flex-end;padding:12px;color:#13c2c2;font-size:14px}
+/* 退款申请（transaction-refund） */
+.rcard{background:#fff;border-radius:6px;overflow:hidden}
+.rch{padding:12px 12px 0;font-size:17px}
+.rlist{padding:0 0 0 12px}
+.ritem{padding:12px 12px 12px 0;border-bottom:.5px solid #e3e3e3;position:relative}
+.ritem .rt{display:flex;align-items:center;justify-content:space-between}
+.ritem .rn{font-size:16px}
+.ritem .rr{font-size:12px;text-align:right}
+.ritem .rnote{margin-top:2px;display:flex;align-items:center;color:#333;font-size:13px}
+.ritem .rtime{font-size:12px;color:#999}
+.ritem .chev{position:absolute;right:10px;top:46%;color:#999}
+.cs3{display:flex;justify-content:space-between}
+.cs3 .cs{flex:1}
+
+
+
+/* —— 铺位节点私有 —— */
+.mf .fi{color:#ff7007}
+.tyl .tab3{margin:0 12px 15px;display:flex;background:#efefef;padding:3px;border-radius:6px}
+.tyl .tab3 span{flex:1;text-align:center;font-size:13px;height:30px;line-height:30px;border-radius:15px;color:#000;background:#eeeff1}
+.tyl .tab3 span.on{background:#fff;font-weight:600}
+.tyl .ty{display:flex;align-items:center;padding:12px;border-bottom:.5px solid #f2f2f2;font-size:14px}
+.tyl .ty:last-child{border-bottom:0}
+.tyl .ty svg{width:17.5px;height:17.5px;margin-right:12px;color:#13c2c2}
+.tyl .ty span{flex:1}
+.tyl .ty .chev{color:#999}
+/* 列表页 poi-list / pob-list */
+.lp{padding:12px;overflow:hidden}
+.ac{background:#fff;border-radius:6px;margin-bottom:12px}
+.ac .eo{padding:0 12px}
+.cgr{display:flex}
+.cgr .gi2{flex:0 0 33.33%;height:55px;display:flex;align-items:center;justify-content:center;color:#13c2c2;font-size:14px;border-right:.5px solid #d6e4ef}
+.cgr .gi2:last-child{border-right:none}
+.cgr .gi2.on{background:#13c2c2;color:#fff}
+.sc2{background:#fff;border-radius:6px;padding:6px;margin-bottom:12px}
+.sc2 .tfl{background:#f6f6f6}
+.sc2 .hd2{padding:12px 12px 0;font-size:17px}
+.tbl .nv{margin-bottom:12px;display:flex;align-items:center}
+.tbl .cd3{width:100%;background:#fff;border-radius:6px;padding:12px;box-shadow:0 0 .5px .5px #ededed}
+.dt .im{width:100%;height:125px;border-radius:2px;background:linear-gradient(135deg,#d9ebe0,#9cc7ad)}
+.dt .ti{font-size:14px;font-weight:600;margin-top:10px;display:flex;align-items:center}
+.dt .ti .sb2{padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;margin-left:6px;line-height:16px}
+.dt .ds{font-size:11px;color:#999;margin-top:10px}
+.dt .ds .ct2{display:flex;flex-wrap:wrap;gap:0 8px}
+.dt .ds .bx{display:flex;justify-content:space-between;margin-top:10px}
+.dt .ds .bx .nm3{display:flex;gap:8px}
+.dt .bt{margin-top:10px;display:flex;flex-wrap:wrap}
+.dt .bt .tg4{font-size:11px;margin:0 6px 6px 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+/* 详情 */
+.st3{display:flex}
+.st3 .cs{flex:1}
+.tgl .tg3{font-size:11px;margin-top:6px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.ali2{display:flex;align-items:flex-start;padding:12px;background:#fff;border-bottom:.5px solid #eee}
+.ali2 .lt{width:28px;height:28px;border-radius:4px;background:linear-gradient(135deg,#d9ebe0,#9cc7ad);flex:none;margin-right:12px}
+.ali2 .l1{font-size:16px;color:#333}
+.ali2 .l2{font-size:13px;color:#999;line-height:1.5}
+.ats{height:1px;background:#fff;border-bottom:.5px solid #eee}
+.pct{background:#fff;padding:12px}
+.pct .tl3{display:flex;background:#efefef;padding:3px;border-radius:6px;margin-bottom:12px}
+.pct .tl3 span{flex:1;text-align:center;font-size:13px;height:28px;line-height:28px;border-radius:14px;color:#000}
+.pct .tl3 span.on{background:#fff;font-weight:600}
+.cnt{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.cnt .sti{width:48.5%;background:#f0f0f0;padding:10px 12px;border-radius:4px}
+.cnt .sti .dn3{color:#999;font-size:12px}
+.cnt .sti .dv{font-size:18px}
+.mi .mv{font-size:11px;color:#999;margin-top:6px;flex:none;display:flex;gap:4px;align-items:center}
+.mi .tgt{font-size:11px;color:#fff;background:#13c2c2;border-radius:4px;padding:0 5px}
+.wbtn{margin:6px 0 0;height:46px;border-radius:5px;background:#f8f8f8;color:#e64340;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;border:.5px solid rgba(0,0,0,.1)}
+/* 自定义头表单 poi-edit / pob-from / cert-from */
+.fh .head-brand{background:#13c2c2}
+.att{display:flex;background:#fff;border-bottom:.5px solid #eee}
+.att span{flex:1;text-align:center;height:45px;line-height:45px;font-size:14px;color:#333;position:relative}
+.att span.on{color:#13c2c2}
+.att span.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#13c2c2}
+.fc{margin:12px 0;padding:0 12px;background:#fff}
+.fc .ft{padding:12px 0;font-weight:700;font-size:14px}
+.fc .sd{font-size:13px;color:#999;padding-top:12px}
+.fi2{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.fi2 .fl2{width:40%;margin-right:12px}
+.fi2 .fv{flex:1;text-align:right}
+.fi2 .fv.ph{color:#999}
+.fi2 .fx{position:relative;margin-left:12px;padding-left:12px;display:grid;place-items:center;color:#13c2c2;border-left:.5px solid #e3e3e3}
+.fi2 .fx svg{width:18px;height:18px}
+.fi2 .sn2{margin-right:6px}
+.fi2 .chev{color:#999;margin-left:6px}
+.fi2 .upl{width:50px;height:50px;border:.5px dashed #ccc;border-radius:4px;display:grid;place-items:center;color:#ccc;font-size:24px;font-weight:200}
+.sbt{display:flex;flex:none}
+.sbt span{flex:1;padding:12px 0 30px;color:#fff;text-align:center;font-size:14px}
+.sbt .c1{background:#343545}.sbt .c2{background:#13c2c2}
+.ml .mi .mn2{font-size:15px}
+.ml .mi .nd{font-size:12px;color:#999;margin-top:3px}
+/* 系统选点页（wx.chooseLocation） */
+.cl{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:3}
+.cl .map{height:390px;position:relative;background:linear-gradient(0deg,rgba(255,255,255,.0),rgba(255,255,255,0)),repeating-linear-gradient(0deg,#eef1ec 0 38px,#e3e8e0 38px 40px),repeating-linear-gradient(90deg,#eef1ec 0 52px,#e3e8e0 52px 54px);background-blend-mode:multiply}
+.cl .map .rd{position:absolute;background:#fff;box-shadow:0 0 0 1px #e2e2d8}
+.cl .map .pin{position:absolute;left:50%;top:45%;transform:translate(-50%,-100%);color:#07c160}
+.cl .map .pin svg{width:36px;height:36px}
+.cl .tb3{position:absolute;left:0;right:0;top:44px;display:flex;justify-content:space-between;padding:10px 14px;z-index:2}
+.cl .tb3 span{font-size:16px;color:#000}
+.cl .tb3 b{font-size:14px;color:#fff;background:#07c160;padding:6px 14px;border-radius:4px;font-weight:500}
+.cl .srch{margin:10px 14px;height:36px;border-radius:6px;background:#f2f2f2;display:flex;align-items:center;padding:0 12px;gap:8px;color:#999;font-size:14px}
+.cl .srch .mg{width:12px;height:12px;border:1.6px solid #999;border-radius:50%}
+.cl .pl{padding:0 14px}
+.cl .pi{padding:12px 0;border-bottom:.5px solid #eee;display:flex;align-items:center}
+.cl .pi .pn{font-size:15px;color:#000}
+.cl .pi .pa{font-size:12px;color:#999;margin-top:2px}
+.cl .pi .ok3{margin-left:auto;color:#07c160;font-size:18px}
+/* 分组 template-group-list */
+.dtl{padding:12px}
+.dtl .tgi{padding:12px;border-radius:6px;background:#fff;display:flex;align-items:center;margin-bottom:12px}
+.dtl .gw{width:25px;height:25px;color:#13c2c2;display:grid;place-items:center;flex:none}.dtl .gw svg{width:22px;height:22px}
+.dtl .tgi .gn,.dtl .shi .gn{font-size:15px;margin-left:12px;flex:1;color:#333}
+.dtl .chev{color:#999}
+.dh{padding:0 30px}
+.dh .dht{margin-top:12px;font-size:20px;font-weight:700;color:#333}
+.dh .dhe{font-size:14px;color:#999;margin-top:6px;padding-bottom:6px}
+.dtl .shi{padding:12px 0;display:flex;align-items:center;border-bottom:.5px solid #e3e3e3}
+.bb1{flex:none;border-top:.5px solid #e3e3e3;display:flex;background:#fff}
+.bb1 span{font-weight:700;flex:1;padding:14px 0 42px;text-align:center;color:#13c2c2;font-size:14px}
+.atm{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:270px;background:#fff;border-radius:8px;z-index:6;overflow:hidden}
+.atm .amc{padding:22px 20px}
+.atm .amt2{text-align:center;font-size:15px;font-weight:700}
+.atm .ami{margin-top:25px;background:#f5f6f7;padding:7px 6px;font-size:15px;border-radius:4px;color:#999}
+.atm .amf{display:flex;border-top:.5px solid #e5e5e5}
+.atm .amf span{flex:1;text-align:center;height:44px;line-height:44px;font-size:14px;color:#333}
+.atm .amf span+span{border-left:.5px solid #e5e5e5;color:#13c2c2}
+/* 选择类型 select-type-list */
+.stl{padding:0 12px 12px}
+.stl .tt4{background:#fff;margin-bottom:12px;border-radius:6px;box-shadow:0 0 .5px .5px #ededed;overflow:hidden}
+.stl .tth{padding:8px;border-bottom:.5px solid #e5e6e7;color:#999;font-size:14px}
+.stl .tyw{display:flex;flex-wrap:wrap}
+.stl .tyi{height:100px;width:33.333%;padding:12px;text-align:center;border-right:.5px solid #e5e6e7;border-bottom:.5px solid #e5e6e7;position:relative}
+.stl .tyi .tic{width:42px;height:42px;margin:6px auto 4px;border-radius:6px;display:grid;place-items:center;color:#13c2c2}
+.stl .tyi .tic svg{width:32px;height:32px}
+.stl .tyi .tyn{font-size:13px;color:#000}
+.stl .tyi .sys{position:absolute;right:0;top:0;font-size:8px;background:#f5f6f7;padding:3px;border-radius:0 0 0 4px}
+/* AtCalendar 浮层 */
+.cal{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding-bottom:30px}
+.cal .ck4{text-align:right;padding:12px 16px;color:#13c2c2;font-size:15px;border-bottom:.5px solid #eee}
+.cal .cmh{display:flex;justify-content:center;align-items:center;gap:22px;padding:12px 0;font-size:16px}
+.cal .cmh i{color:#999;font-style:normal}
+.cal .wk2,.cal .dg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal .wk2 span{font-size:12px;color:#999;padding:6px 0}
+.cal .dg span{font-size:15px;height:40px;line-height:40px;color:#333}
+.cal .dg span.mu{color:#ccc}
+.cal .dg span.se{background:#13c2c2;color:#fff;border-radius:20px}
+.cal .dg span.rg{background:#e7f9f9}
+
+/* —— 素材节点私有 —— */
+.phone.nn>.head-white{background:transparent;position:absolute;top:0;left:0;right:0;z-index:4}
+.phone.nn>.head-white .nav span:not(.capsule){display:none}
+.fold{text-align:center;font-size:12px;color:#999;padding:8px 0 4px;display:flex;justify-content:center;align-items:center;gap:2px}
+.ci .ci{margin:0 0 0;box-shadow:0 0 .5px .5px #ededed}
+.tyl .ty .tim{flex:none;width:17.5px;height:17.5px;margin-right:12px;color:#13c2c2;display:grid;place-items:center}
+/* 素材卡（source-list .listItem） */
+.sli{background:#fff;border-radius:6px;padding:12px;border-bottom:.5px solid #e3e3e3;width:100%}
+.sli .tp{display:flex;padding-bottom:12px}
+.sli .lim{width:90px;height:70px;border-radius:6px;margin-right:12px;flex:none;background:linear-gradient(135deg,#dff3f3,#a8dede)}
+.sli .rt{flex:1;min-width:0}
+.sli .tt5{display:flex;align-items:center;font-size:14px}
+.sli .tt5 .ov{max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:5px}
+.sli .tt5 .stg{padding:0 6px;background:#eda150;color:#fff;font-size:10px;border-radius:0 6px 0 6px;line-height:16px;white-space:nowrap}
+.sli .tt5 .stg.tl{background:#13c2c2}
+.sli .nts{display:flex;flex-wrap:wrap;font-size:12px;color:#999;margin-top:4px}
+.sli .nts .tg5{font-size:11px;margin:2px 6px 0 0;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.sli .ln{display:flex;justify-content:space-between;font-size:12px;color:#999}
+.sli .ft5{display:flex;justify-content:flex-end;margin-top:10px;align-items:center}
+.sli .ft5 .dt3{flex:1}
+.sli .ft5 .dt3 span{display:inline-block;background:#f2f2f2;width:25px;height:25px;border-radius:4px;text-align:center;line-height:18px;font-size:13px;font-weight:600}
+.sli .ft5 .b5{background:#f2f2f2;padding:5px 17px;border-radius:4px;font-size:13px;margin-left:10px}
+/* 内容库卡（content-depot-list .detail） */
+.dpc{background:#fff;padding:12px;width:100%}
+.dpc .cv{height:120px;border-radius:4px;background:linear-gradient(135deg,#f4e6d4,#e1bf93)}
+.dpc .t6{font-size:15px;font-weight:600;margin-top:10px;display:flex;align-items:center;gap:6px}
+.dpc .t6 .sb6{padding:0 6px;background:#eda150;color:#fff;font-size:10px;font-weight:500;border-radius:0 6px 0 6px;line-height:16px}
+.dpc .ds6{font-size:12px;color:#999;margin-top:4px}
+.dpc .bt6{display:flex;margin-top:10px;align-items:center}
+.dpc .bt6 .lf{flex:1;border-right:.5px solid #ccc;margin-right:10px}
+.dpc .bt6 .tm{font-size:11px;color:#999;display:flex;gap:50px}
+.dpc .bt6 .tgs{display:flex;flex-wrap:wrap;margin-top:8px}
+.dpc .bt6 .tgs span{font-size:11px;margin-right:6px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.dpc .bt6 .rr{display:flex;align-items:center;gap:6px;font-size:11px;color:#999;text-align:center}
+.dpc .bt6 .rr b{color:#13c2c2;font-weight:600}
+.dpc .bt6 .rr .eye{width:22px;height:22px;color:#13c2c2}
+.dpc .bt6 .rr .eye svg{width:22px;height:22px}
+/* 自定义青色头 + 表单（source-qw2-create / source-create / content-create / channel-create） */
+.fm{padding:0 12px}
+.fm .fc2{background:#fff;border-radius:6px;padding:0 12px;margin-top:12px}
+.fm .fc2 .ft{padding:12px 0;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.fm .fc2 .ft .ai{font-weight:400;color:#999;font-size:13px;display:flex;align-items:center}
+.fr{display:flex;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.fr .fl3{display:flex;align-items:center;gap:2px;margin-right:12px;white-space:nowrap}
+.fr .fl3 .rq{color:#f5222d}
+.fr .fl3 .lg{width:20px;height:20px;margin-left:6px;color:#13c2c2;display:grid;place-items:center}
+.fr .fl3 .lg svg{width:18px;height:18px}
+.fr .fv3{flex:1;text-align:right;color:#333}
+.fr .fv3.ph{color:#999}
+.fr .chev{color:#999}
+.fta{height:90px;padding:12px 0;color:#ccc;font-size:14px;border-bottom:.5px solid #f0f0f0}
+.fta.v{color:#333}
+.fup{display:flex;align-items:flex-start;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.fup .ul{width:30%}
+.fup .ub{width:62px;height:62px;border:.5px dashed #ccc;border-radius:4px;display:grid;place-items:center;color:#ccc;font-size:26px;font-weight:200}
+.fup .ub.im{border:none;background:linear-gradient(135deg,#dff3f3,#a8dede)}
+.bbg{flex:none;background:#fff;box-shadow:0 -1px 10px rgba(0,0,0,.1);padding:14px 5px 30px;display:flex;justify-content:flex-end}
+.bbg span{width:100px;text-align:center;padding:7px 0;border-radius:6px;font-weight:700;font-size:15px;margin-right:9px}
+.bbg .k1{background:#fafafa;color:#4ed1d1}.bbg .k2{background:#4ed1d1;color:#fff}
+/* 附件（taro-base attachment） */
+.atc{padding:0 0 12px}
+.atc .tx{background:#fff;border:.5px solid #e5e5e5;border-radius:4px;padding:8px;font-size:14px;height:110px;position:relative;color:#333;line-height:1.5}
+.atc .tx.ph{color:#ccc}
+.atc .tx .cnt2{position:absolute;right:8px;bottom:6px;font-size:12px;color:#ccc}
+.atc .al{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px}
+.atc .al .itm{width:60px;height:60px;border-radius:4px;background:linear-gradient(135deg,#dff3f3,#a8dede)}
+.atc .al .add{width:60px;height:60px;border:.5px solid #acacac;border-radius:4px;display:grid;place-items:center;color:#acacac;font-size:28px;font-weight:200}
+.atc .al .at2{font-size:15px;color:#acacac;margin-left:4px}
+.afl{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6}
+.afl .ol2{display:flex;flex-wrap:wrap;padding:24px 0 0}
+.afl .oi2{text-align:center;margin:0 12px 12px;font-size:13px;color:#333;width:60px}
+.afl .oi2 .ib{width:60px;height:60px;border-radius:10px;background:#f5f6f7;display:grid;place-items:center;color:#13c2c2;margin-bottom:4px}
+.afl .oi2 .ib svg{width:28px;height:28px}
+.afl .cn2{border-top:.5px solid #acacac;line-height:45px;text-align:center;color:#acacac;padding-bottom:34px}
+/* describe（内容块） */
+.blk{background:#fff;border-radius:6px;margin-top:12px;padding:0 12px 12px}
+.blk .bh{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:.5px solid #f0f0f0;font-size:14px;font-weight:700}
+.blk .bh .br{font-weight:400;color:#999;display:flex;align-items:center;font-size:13px}
+.dsc .mit{background:#f7f7f7;border-radius:4px;padding:8px;margin-top:12px}
+.dsc .mit .mh{display:flex;justify-content:space-between;font-size:13px;color:#333}
+.dsc .mit .mh .op3{display:flex;gap:12px;color:#999}
+.dsc .mit .mh .op3 svg{width:15px;height:15px}
+.dsc .mit .mc{background:#fff;border-radius:4px;margin-top:8px;padding:8px;height:64px;color:#ccc;font-size:13px}
+.dsc .mit .mc.v{color:#333}
+.dsc .mtl{display:flex;justify-content:space-around;margin-top:12px}
+.dsc .mtl span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#666;gap:3px}
+.dsc .mtl span svg{width:22px;height:22px;color:#13c2c2}
+.addb{margin:12px 0;height:44px;line-height:44px;text-align:center;border:.5px dashed #13c2c2;color:#13c2c2;border-radius:6px;background:#fff;font-size:14px}
+/* 设置页签（managerList 单行） */
+.sti3{background:#fff;border-radius:6px;padding:12px;margin:12px;display:flex;align-items:center}
+.sti3 .ic3{width:22px;height:22px;color:#13c2c2;margin-right:12px;display:grid;place-items:center;flex:none}
+.sti3 .ic3 svg{width:20px;height:20px}
+.sti3 .tx3{flex:1}
+.sti3 .tx3 .n3{font-size:15px}
+.sti3 .tx3 .d3{font-size:12px;color:#999;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px}
+.sti3 .tx3 .d3 .tg5{font-size:11px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.sti3 .chev{color:#999}
+/* 素材详情 · 朋友圈式（source-detail-yxdt） */
+.mom{background:#fff;padding:16px;min-height:100%}
+.mom .us{display:flex;align-items:center}
+.mom .av{width:40px;height:40px;border-radius:6px;background:#13c2c2;color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+.mom .un{margin-left:10px}
+.mom .un .nk{font-size:15px;color:#576b95;font-weight:600}
+.mom .un .nt{font-size:12px;color:#999;min-height:16px}
+.mom .cn3{margin:12px 0 0 50px;font-size:14px;line-height:1.6;color:#333}
+.mom .gi3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+.mom .gi3 span{aspect-ratio:1;background:linear-gradient(135deg,#dff3f3,#9fd8d8)}
+.mom .gi3 span:nth-child(2n){background:linear-gradient(135deg,#f4e6d4,#e1bf93)}
+/* 素材详情 · 内容块（source-detail-two） */
+.d2 .bn{height:270px;background:linear-gradient(135deg,#cfeeee,#7fcfcf);position:relative}
+.d2 .bn .bk{position:absolute;left:18px;top:60px;width:12px;height:12px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg)}
+.d2 .tb4{background:#fff;padding:14px 16px}
+.d2 .tb4 .tt6{font-size:18px;font-weight:700}
+.d2 .tb4 .de{font-size:13px;color:#666;margin-top:6px}
+.d2 .tb4 .ib2{display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:10px}
+.d2 .hr{height:10px;background:#f5f6f7}
+.d2 .tbs{display:flex;gap:20px;padding:12px 16px;background:#fff;font-size:14px;color:#666;border-bottom:.5px solid #eee}
+.d2 .tbs span.on{color:#13c2c2;font-weight:600;border-bottom:2px solid #13c2c2;padding-bottom:4px}
+.d2 .cb{background:#fff;padding:12px 16px}
+.d2 .cb .cbt{font-size:15px;font-weight:700;margin-bottom:8px}
+.d2 .cb .cbx{font-size:14px;color:#333;line-height:1.6}
+.d2 .cb .cbi{height:110px;border-radius:4px;margin-top:8px;background:linear-gradient(135deg,#f4e6d4,#e1bf93)}
+/* 内容库详情 */
+.ih .hr4{position:absolute;right:14px;top:-4px;color:#fff;font-size:22px;font-weight:700;line-height:1}
+.hr3{position:absolute;right:24px;top:96px;color:#fff;font-size:24px;font-weight:700;letter-spacing:1px;z-index:3;line-height:1}
+.ih .nm .sb7{font-size:10px;font-weight:500;background:#eda150;color:#fff;border-radius:0 6px 0 6px;padding:0 6px;margin-left:6px;line-height:16px}
+.kb{display:flex}
+.kb .cs{flex:1}
+.tgl2{display:flex;flex-wrap:wrap;padding:0 12px 12px;gap:6px}
+.tgl2 .tg3{font-size:11px;padding:1px 6px;background:#13c2c2;border-radius:4px;color:#fff}
+.tgl2 .nt3{font-size:13px;color:#999}
+.addf{position:absolute;right:16px;bottom:96px;width:48px;height:48px;border-radius:50%;background:#13c2c2;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:200;box-shadow:0 2px 8px rgba(19,194,194,.4);z-index:3}
+/* 成员宫格（设置页签） */
+.stf{background:#fff;border-radius:6px;margin:12px;padding:12px}
+.stf .sg{display:flex;flex-wrap:wrap;gap:10px 0}
+.stf .sgi{width:25%;text-align:center;font-size:12px}
+.stf .sgi .sa{width:40px;height:40px;border-radius:50%;margin:0 auto 4px;background:#e6e6e6;display:grid;place-items:center;color:#bbb}
+.stf .sgi .sa svg{width:24px;height:24px}
+.stf .sgi .ss{font-size:11px}
+.stf .sgi .ad{width:40px;height:40px;border-radius:4px;margin:0 auto;border:.5px solid #ccc;display:grid;place-items:center;color:#999;font-size:22px;font-weight:200}
+.stf .scn{display:flex;justify-content:space-between;align-items:center;border-top:.5px solid #f0f0f0;margin-top:12px;padding-top:12px;font-size:14px}
+/* 门店成员（content-staff-list） */
+.sfl{padding:12px}
+.sfl .sr{display:flex;align-items:center;background:#fff;padding:12px;border-bottom:.5px solid #f0f0f0;font-size:14px}
+.sfl .sr .ck5{width:18px;height:18px;border-radius:50%;border:1px solid #ccc;margin-right:10px;flex:none}
+.sfl .sr .ck5.on{background:#13c2c2;border-color:#13c2c2}
+.sfl .sr .sa{width:36px;height:36px;border-radius:50%;background:#e6e6e6;margin-right:10px;flex:none}
+.sfl .sr .snm{flex:1;display:flex;align-items:center;gap:6px}
+.sfl .sr .sty{font-size:12px}
+.sfl .sr .sm{font-size:10px;color:#424141;margin-right:6px}
+.sw{width:44px;height:26px;border-radius:13px;background:#e5e5e5;position:relative;flex:none}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:#13c2c2}.sw.on:after{left:20px}
+.pf2{flex:none;display:flex;background:#fff;border-top:.5px solid #e3e3e3}
+.pf2 span{flex:1;text-align:center;padding:14px 0 34px;font-size:15px;color:#13c2c2;font-weight:600}
+/* 选择素材（source-select-list） */
+.ssr{margin:0 0 12px;background:#fff;padding:8px 12px}
+.ssr .sbx{height:32px;border-radius:16px;background:#f5f6f7;display:flex;align-items:center;gap:8px;padding:0 12px;color:#999;font-size:13px}
+.ssr .sbx .mg{width:12px;height:12px;border:1.6px solid #999;border-radius:50%}
+.ssl{padding:0 12px}
+.ssl .sli{margin-bottom:12px;border-bottom:none}
+.ssl .bb2{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#999;border-top:.5px solid #f1f1f1;padding-top:10px}
+.ssl .bb2 .bn2{padding:4px 14px;border-radius:14px;font-size:13px}
+.ssl .bb2 .bn2.ck{background:#13c2c2;color:#fff}
+.ssl .bb2 .bn2.no{background:#f2f2f2;color:#999}
+/* 频道列表 / 频道节点 / 分组（definedTagList） */
+.dtl2{padding:12px 12px 0}
+.dtl2 .gt{font-size:14px;color:#999;margin:6px 0 10px}
+.dtl2 .ti2{padding:12px;border-radius:6px;background:#fff;display:flex;align-items:center;margin-bottom:12px}
+.dtl2 .ti2 .gw{width:25px;height:25px;color:#13c2c2;display:grid;place-items:center;flex:none}
+.dtl2 .ti2 .gw svg{width:22px;height:22px}
+.dtl2 .ti2 .nm4{flex:1;margin-left:12px;min-width:0}
+.dtl2 .ti2 .nm4 .n4{font-size:15px;color:#333;display:flex;align-items:center}
+.dtl2 .ti2 .nm4 .n4 .sy{font-size:11px;background:#f1f1f1;color:#666;border-radius:4px;padding:0 6px;margin-left:10px}
+.dtl2 .ti2 .nm4 .d4{font-size:12px;color:#999;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtl2 .ti2 .chev{color:#999}
+.dtl2 .dh{padding:0 6px}
+.dtl2 .sli{margin-bottom:12px}
+
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 素材首页 subpages/source/index：InfoPage 四页签，backColor 未设 → 橙 -->
+<div class="board" data-s="portal">
+  <div class="screen" data-cap="素材首页 · 内容库页签|橙色头 + 创建一个内容库；「共有内容素材」取 SHOUTING 类型条数；内容库类型前 3 个 + 展开更多；指标标签写「新增商家 / 商家总数」">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="stream"></i></span><div class="in"><div class="nm"><span>内容库</span></div><div class="ex">通过内容库把内容素材更好的组织起来。</div></div></div><div class="ipc"><div class="mf" data-go="space-form"><span class="fi"><i data-i="stream"></i></span><span class="fn">创建一个内容库</span></div><div class="pg"><div class="ci" data-go="space"><div class="ct"><span>企业全部内容库</span><span class="mo"><i class="chev"></i></span></div><div class="cs"><div class="sc"><b>6</b><span>个</span></div><div class="st"><span>共有内容素材0个</span></div></div></div><div class="ci"><div class="ct"><span>内容库类型</span></div><div class="tyl" style="padding:0 12px 12px"><div class="ty"><span class="tim"><i data-i="image"></i></span><span>图片库</span><i class="chev"></i></div><div class="ty"><span class="tim"><i data-i="layers"></i></span><span>知识库</span><i class="chev"></i></div><div class="ty"><span class="tim"><i data-i="stream"></i></span><span>门店培训</span><i class="chev"></i></div><div class="fold"><i class="chev dn"></i><span>展开更多</span></div></div></div><div class="ci"><div class="ct"><span>内容库数据</span></div><div class="cc"><div class="sl"><div class="si"><div class="sd">6</div><div class="sn">内容库总数</div></div><div class="si"><div class="sd">0</div><div class="sn">本月新增</div></div></div><div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div><div class="eo"><span class="on2">选择指标</span><div class="tl2"><span class="tg on">新增商家</span><span class="tg">商家总数</span></div></div><div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="yr">2026年</div><div class="mo2">12月</div><div class="dy"><div class="tt"><div class="dn2">08</div><div class="wk">今天</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>门店培训手册</span></div><div class="t2"><span>陈晓</span><span>新建内容库</span></div><div class="t3"><span>10:21</span></div></div></div></div><div class="dy"><div class="tt"><div class="dn2">05</div><div class="wk">周六</div></div><div class="il"><div class="it"><div class="t1"><span class="ok"></span><span>新品上市素材</span></div><div class="t2"><span>陈晓</span><span>修改内容库</span></div><div class="t3"><span>16:40</span></div></div></div></div></div></div></div></div></div><div class="atb"><a class="on"><i data-i="stream"></i><span>内容库</span></a><a class=""><i data-i="material"></i><span>素材</span></a><a class=""><i data-i="relay"></i><span>频道</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="素材首页 · 素材页签|企业全部素材数（卡片里又套一层卡片）；常用素材类型六个分段（名称截两字）；素材数据「本月新增」写死 0">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="material"></i></span><div class="in"><div class="nm"><span>素材</span></div><div class="ex">一站式创建和管理不同类型的内容素材。</div></div></div><div class="ipc"><div class="mf" data-go="create"><span class="fi"><i data-i="material"></i></span><span class="fn">创建一个素材</span></div><div class="pg"><div class="ci" data-go="list" style="padding:0"><div class="ci"><div class="ct"><span>企业全部素材数</span><span class="mo"><i class="chev"></i></span></div><div class="cs"><div class="sc"><b>128</b><span>个</span></div></div></div></div><div class="ci"><div class="ct"><span>常用素材类型</span></div><div class="tyl" style="padding:0 12px 12px"><div class="tab3" style="margin:0 0 12px"><span class="on">文案</span><span>AI</span><span>知识</span><span>场景</span><span>文件</span><span>模板</span></div><div class="ty"><span class="tim"><i data-i="image"></i></span><span>朋友圈文案</span><i class="chev"></i></div><div class="ty"><span class="tim"><i data-i="users"></i></span><span>社群群发文案</span><i class="chev"></i></div><div class="ty"><span class="tim"><i data-i="chat"></i></span><span>私聊群发文案</span><i class="chev"></i></div><div class="fold"><i class="chev dn"></i><span>展开更多</span></div></div></div><div class="ci"><div class="ct"><span>素材数据</span></div><div class="cc"><div class="sl"><div class="si"><div class="sd">128</div><div class="sn">素材总数</div></div><div class="si"><div class="sd">0</div><div class="sn">本月新增</div></div></div><div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div><div class="eo"><span class="on2">数据指标</span><span class="op"><span>新增内容</span><i class="chev dn"></i></span></div><div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div></div></div></div><div class="atb"><a class=""><i data-i="stream"></i><span>内容库</span></a><a class="on"><i data-i="material"></i><span>素材</span></a><a class=""><i data-i="relay"></i><span>频道</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="素材首页 · 频道页签|企业全部频道数；频道数据三格，「本月新增」「活跃客户数」写死 0；无最新动态">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ih"><span class="ii"><i data-i="relay"></i></span><div class="in"><div class="nm"><span>频道</span></div><div class="ex">通过频道作为内容的输出窗口</div></div></div><div class="ipc"><div class="mf" data-go="channel"><span class="fi"><i data-i="relay"></i></span><span class="fn">创建一个频道</span></div><div class="pg"><div class="ci" data-go="channel"><div class="ct"><span>企业全部频道数</span><span class="mo"><i class="chev"></i></span></div><div class="cs"><div class="sc"><b>13</b><span>个</span></div></div></div><div class="ci"><div class="ct"><span>频道数据</span></div><div class="cc"><div class="sl"><div class="si"><div class="sd">13</div><div class="sn">频道总数</div></div><div class="si"><div class="sd">0</div><div class="sn">本月新增</div></div><div class="si"><div class="sd">0</div><div class="sn">活跃客户数</div></div></div><div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div><div class="eo"><span class="on2">数据指标</span><span class="op"><span>新增内容</span><i class="chev dn"></i></span></div><div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div></div></div></div><div class="atb"><a class=""><i data-i="stream"></i><span>内容库</span></a><a class=""><i data-i="material"></i><span>素材</span></a><a class="on"><i data-i="relay"></i><span>频道</span></a><a class=""><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="素材首页 · 管理页签|七项：内容库类型 / 分组 / 标签，素材类型 / 分组 / 标签，频道分组">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#ff7007"><div class="body"><div class="ml"><div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">内容库类型管理</div><div class="md">通过定义不同的内容库的类型，我们可以根据使用场景使用对应类型的内容库。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">内容库分组管理</div><div class="md">通过定义不同的内容库场景分组，我们可以结合内容的使用场景对内容库进行分组管理。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">内容库标签管理</div><div class="md">通过定义内容库标签，我们可以更细分的管理内容库。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="layers"></i></span><div class="mt2"><div class="mn">素材类型管理</div><div class="md">通过定义不同的素材的类型，我们可以根据使用场景使用对应类型的素材。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">素材分组管理</div><div class="md">通过定义不同的素材场景分组，我们可以结合内容的使用场景对素材进行分组管理。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="tag"></i></span><div class="mt2"><div class="mn">素材标签管理</div><div class="md">通过定义素材标签，我们可以更细分的管理素材。</div></div><i class="chev"></i></div><div class="mi"><span class="mic"><i data-i="group"></i></span><div class="mt2"><div class="mn">频道分组管理</div><div class="md">通过定义不同的频道场景分组，我们可以结合内容的使用场景对频道进行分组管理。</div></div><i class="chev"></i></div></div></div><div class="atb"><a class=""><i data-i="stream"></i><span>内容库</span></a><a class=""><i data-i="material"></i><span>素材</span></a><a class=""><i data-i="relay"></i><span>频道</span></a><a class="on"><i data-i="manage"></i><span>管理</span></a></div></div>
+  </div>
+</div>
+
+<!-- 2 素材列表 source-list：自定义导航但头部已注释 → 无导航栏、无返回键 -->
+<div class="board" data-s="list">
+  <div class="screen" data-cap="素材列表 · source-list|无导航栏与返回键；分组宫格、「请输入名称」、全部类型 / 不限标签；卡片「...」/ 预览 / 编辑">
+    <div class="phone nn" data-head="white"><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">新品推广</span><span class="gi2">节日营销</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有内容素材128个</span></div></div><div class="tbl"><div class="nv"><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">朋友圈文案</span></div><div class="nts"><span class="tg5">新品</span><span class="tg5">冬季</span></div><div class="nts"><span>门店朋友圈统一发布</span></div></div></div>
+<div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div><div class="nv"><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">到店核销话术</span><span class="stg">话术</span></div><div class="nts"><span>暂无描述</span></div></div></div>
+<div class="ln"><span>创建人：李娜</span><span>2026-12-06 15:40</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div><div class="nv"><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#e4e6f7,#b6bbe6)"></span><div class="rt"><div class="tt5"><span class="ov">门店点评码</span><span class="stg">点评码</span></div><div class="nts"><span class="tg5">门店</span></div><div class="nts"><span>暂无描述</span></div></div></div>
+<div class="ln"><span>创建人：王磊</span><span>2026-12-03 09:05</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div></div></div></div><div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增素材</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div></div>
+  </div>
+  <div class="screen" data-cap="批量操作 · 编辑标签|勾选后底栏换「编辑标签 / 回收 / 取消编辑」；编辑标签先弹确认">
+    <div class="phone nn" data-head="white"><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">新品推广</span><span class="gi2">节日营销</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有内容素材128个</span></div></div><div class="tbl"><div class="nv"><span class="ck3 on"></span><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">朋友圈文案</span></div><div class="nts"><span class="tg5">新品</span><span class="tg5">冬季</span></div><div class="nts"><span>门店朋友圈统一发布</span></div></div></div>
+<div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div><div class="nv"><span class="ck3"></span><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">到店核销话术</span><span class="stg">话术</span></div><div class="nts"><span>暂无描述</span></div></div></div>
+<div class="ln"><span>创建人：李娜</span><span>2026-12-06 15:40</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div><div class="nv"><span class="ck3 on"></span><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#e4e6f7,#b6bbe6)"></span><div class="rt"><div class="tt5"><span class="ov">门店点评码</span><span class="stg">点评码</span></div><div class="nts"><span class="tg5">门店</span></div><div class="nts"><span>暂无描述</span></div></div></div>
+<div class="ln"><span>创建人：王磊</span><span>2026-12-03 09:05</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div></div></div><div class="mask"></div><div class="wm"><div class="wt">编辑标签提示</div><div class="wc">确定要编辑2条素材标签吗?</div><div class="wb"><span>取消</span><span>确定</span></div></div></div><div class="tft"><div class="cd"><span class="p">全选</span><span>已选择</span><span class="n">2</span><span>条数据</span><span class="c">取消选择</span></div><div class="bar"><a><i data-i="tag"></i><span>编辑标签</span></a><a><i data-i="more"></i><span>回收</span></a><a><i data-i="edit"></i><span>取消编辑</span></a></div></div></div>
+  </div>
+  <div class="screen" data-cap="单条「...」→ 回收|动作面板只有红色「回收」；确认框「确认回收此素材？」，成功「操作成功」">
+    <div class="phone nn" data-head="white"><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">新品推广</span><span class="gi2">节日营销</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有内容素材128个</span></div></div><div class="tbl"><div class="nv"><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">朋友圈文案</span></div><div class="nts"><span class="tg5">新品</span><span class="tg5">冬季</span></div><div class="nts"><span>门店朋友圈统一发布</span></div></div></div>
+<div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div><div class="nv"><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">到店核销话术</span><span class="stg">话术</span></div><div class="nts"><span>暂无描述</span></div></div></div>
+<div class="ln"><span>创建人：李娜</span><span>2026-12-06 15:40</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div><div class="nv"><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#e4e6f7,#b6bbe6)"></span><div class="rt"><div class="tt5"><span class="ov">门店点评码</span><span class="stg">点评码</span></div><div class="nts"><span class="tg5">门店</span></div><div class="nts"><span>暂无描述</span></div></div></div>
+<div class="ln"><span>创建人：王磊</span><span>2026-12-03 09:05</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div></div></div><div class="mask"></div><div class="wm"><div class="wt">确认回收此素材？</div><div class="wc">删除后素材将会删除</div><div class="wb"><span>取消</span><span style="color:#ff7875">确认回收</span></div></div></div><div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增素材</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div></div>
+  </div>
+</div>
+
+<!-- 3 创建素材：选择类型 → source-qw2-create（附件型） -->
+<div class="board" data-s="create">
+  <div class="screen" data-cap="创建一个素材 · 选择类型|公共选择类型页（FILE_TYPETWO_MANAGE）：文案 / AI / 知识内容 / 场景二维码 / 文件素材 / 模板六组">
+    <div class="phone" data-head="brand" data-title="选择类型" data-back style="--ipc:#13c2c2"><div class="body" style="padding-top:12px"><div class="stl"><div class="tt4"><div class="tth">文案</div><div class="tyw"><div class="tyi"><span class="tic"><i data-i="image"></i></span><div class="tyn">朋友圈文案</div></div><div class="tyi"><span class="tic"><i data-i="users"></i></span><div class="tyn">社群群发文案</div></div><div class="tyi"><span class="tic"><i data-i="chat"></i></span><div class="tyn">私聊群发文案</div></div><div class="tyi"><span class="tic"><i data-i="star"></i></span><div class="tyn">小红书笔记</div></div><div class="tyi"><span class="tic"><i data-i="star"></i></span><div class="tyn">大众点评评价</div></div><div class="tyi"><span class="tic"><i data-i="stream"></i></span><div class="tyn">公众号文章</div></div><div class="tyi"><span class="tic"><i data-i="stream"></i></span><div class="tyn">短视频脚本</div></div><div class="tyi"><span class="tic"><i data-i="shop"></i></span><div class="tyn">达人探店文案</div></div></div></div><div class="tt4"><div class="tth">AI</div><div class="tyw"><div class="tyi"><span class="tic"><i data-i="layers"></i></span><div class="tyn">快捷指令</div></div><div class="tyi"><span class="tic"><i data-i="layers"></i></span><div class="tyn">提示词</div></div><div class="tyi"><span class="tic"><i data-i="layers"></i></span><div class="tyn">助手库</div></div><div class="tyi"><span class="tic"><i data-i="layers"></i></span><div class="tyn">使用案例</div></div></div></div><div class="tt4"><div class="tth">知识内容</div><div class="tyw"><div class="tyi"><span class="tic"><i data-i="layers"></i></span><div class="tyn">专题</div></div><div class="tyi"><span class="tic"><i data-i="guide"></i></span><div class="tyn">知识</div></div><div class="tyi"><span class="tic"><i data-i="bell"></i></span><div class="tyn">公告</div></div></div></div></div></div></div>
+  </div>
+  <div class="screen" data-cap="创建素材 · source-qw2-create|青色自定义头；素材 / 设置；基本信息 + 内容信息（文本 ≤500 字 +「添加图片等附件」）；底部「取消 / 保存」">
+    <div class="phone fh" data-head="brand" data-title="创建素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">素材</span><span>设置</span></div><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span></span><span class="fv3 ph">请输入文案标题</span></div><div class="fta"><span>素材简介：描述素材的场景等信息</span></div><div class="fup"><span class="ul">封面</span><span class="ub">+</span></div><div class="fr"><span class="fl3"><span>关联门店</span></span><span class="fv3 ph">请选择</span><i class="chev"></i></div><div class="fr"><span class="fl3"><span>分组</span></span><span class="fv3 ph">请选择</span><i class="chev"></i></div></div><div class="fc2"><div class="ft"><span>内容信息</span><span class="ai"><span>AI助手</span><i class="chev"></i></span></div><div class="atc"><div class="tx ph"><span>可发送产品、活动、节日关怀等信息</span><span class="cnt2">0/500</span></div><div class="al"><span class="add">+</span><span class="at2">添加图片等附件</span></div></div></div></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+  <div class="screen" data-cap="已填写 · 附件宫格|附件逐个排在「+」前，最多 9 个；提交校验只有「请输入文案标题」">
+    <div class="phone fh" data-head="brand" data-title="创建素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">素材</span><span>设置</span></div><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span></span><span class="fv3">冬季热饮上新</span></div><div class="fta v"><span>门店朋友圈统一发布，配图 3 张</span></div><div class="fup"><span class="ul">封面</span><span class="ub im"></span></div><div class="fr"><span class="fl3"><span>关联门店</span></span><span class="fv3">鲜果时光静安店</span><i class="chev"></i></div><div class="fr"><span class="fl3"><span>分组</span></span><span class="fv3">新品推广</span><i class="chev"></i></div></div><div class="fc2"><div class="ft"><span>内容信息</span><span class="ai"><span>AI助手</span><i class="chev"></i></span></div><div class="atc"><div class="tx"><span>冬日限定热饮上新，到店出示朋友圈立减 3 元。</span><span class="cnt2">21/500</span></div><div class="al"><span class="itm"></span><span class="itm" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><span class="add">+</span></div></div></div></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+  <div class="screen" data-cap="添加附件浮层|图片 · 视频 · 网页 · 小程序；网页 / 小程序跳任务模块的附件项页">
+    <div class="phone fh" data-head="brand" data-title="创建素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">素材</span><span>设置</span></div><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span></span><span class="fv3">冬季热饮上新</span></div><div class="fta v"><span>门店朋友圈统一发布，配图 3 张</span></div><div class="fup"><span class="ul">封面</span><span class="ub im"></span></div><div class="fr"><span class="fl3"><span>关联门店</span></span><span class="fv3">鲜果时光静安店</span><i class="chev"></i></div><div class="fr"><span class="fl3"><span>分组</span></span><span class="fv3">新品推广</span><i class="chev"></i></div></div><div class="fc2"><div class="ft"><span>内容信息</span><span class="ai"><span>AI助手</span><i class="chev"></i></span></div><div class="atc"><div class="tx"><span>冬日限定热饮上新，到店出示朋友圈立减 3 元。</span><span class="cnt2">21/500</span></div><div class="al"><span class="itm"></span><span class="itm" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><span class="add">+</span></div></div></div></div><div class="mask"></div><div class="afl"><div class="ol2"><div class="oi2"><span class="ib"><i data-i="image"></i></span><span>图片</span></div><div class="oi2"><span class="ib"><i data-i="stream"></i></span><span>视频</span></div><div class="oi2"><span class="ib"><i data-i="link"></i></span><span>网页</span></div><div class="oi2"><span class="ib"><i data-i="phone"></i></span><span>小程序</span></div></div><div class="cn2"><span>取消</span></div></div></div></div>
+  </div>
+</div>
+
+<!-- 4 内容块型 source-create、设置页签、选品 source-product-update -->
+<div class="board" data-s="create-more">
+  <div class="screen" data-cap="创建素材 · source-create（专题 / 知识 / 公告 / 话术 / 点评码）· 下滑|标题旁可选图标；内容块：文字 / 大图 / 视频 / 更多；底部「新增内容块」">
+    <div class="phone fh" data-head="brand" data-title="创建素材" data-back style="--ipc:#13c2c2"><div class="body"><div style="margin-top:-300px"><div class="att"><span class="on">素材</span><span>设置</span></div><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span><span class="lg"><i data-i="relay"></i></span></span><span class="fv3">冬季新品知识</span></div><div class="fta"><span>素材简介：描述素材库的场景等信息</span></div><div class="fup"><span class="ul">封面</span><span class="ub im"></span></div><div class="fr"><span class="fl3"><span>关联门店</span></span><span class="fv3 ph">请选择</span><i class="chev"></i></div><div class="fr"><span class="fl3"><span>分组</span></span><span class="fv3">新品推广</span><i class="chev"></i></div><div class="fr"><span class="fl3"><span>内容信息</span></span><span class="fv3">AI助手</span><i class="chev"></i></div></div><div class="blk"><div class="bh"><span>内容块</span><span class="br"><span>产品介绍</span><i class="chev"></i></span></div><div class="dsc"><div class="mit"><div class="mh"><span>文字</span><span class="op3"><i data-i="right" style="transform:rotate(-90deg)"></i><i data-i="right" style="transform:rotate(90deg)"></i><i data-i="more"></i></span></div><div class="mc v"><span>新品冬季热饮共 4 款，建议门店早班完成试饮。</span></div></div><div class="mtl"><span><i data-i="image"></i><em style="font-style:normal">大图</em></span><span><i data-i="edit"></i><em style="font-style:normal">文字</em></span><span><i data-i="stream"></i><em style="font-style:normal">视频</em></span><span><i data-i="more"></i><em style="font-style:normal">更多</em></span></div></div></div><div class="addb"><span>新增内容块</span></div></div></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+  <div class="screen" data-cap="设置页签|只有「素材标签」一项，未选显示「未设置」">
+    <div class="phone fh" data-head="brand" data-title="创建素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span>素材</span><span class="on">设置</span></div><div class="sti3"><span class="ic3"><i data-i="tag"></i></span><div class="tx3"><div class="n3">素材标签</div><div class="d3"><span class="tg5">新品</span><span class="tg5">冬季</span></div></div><i class="chev"></i></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+  <div class="screen" data-cap="选品素材 · source-product-update|标题、简介、封面、绑定商品；无页签">
+    <div class="phone fh" data-head="brand" data-title="编辑素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span></span><span class="fv3">鲜榨橙汁 500ml</span></div><div class="fta v"><span>门店爆款，社群推荐</span></div><div class="fup"><span class="ul">封面</span><span class="ub im"></span></div><div class="fr"><span class="fl3"><span>绑定商品</span></span><span class="fv3">鲜榨橙汁 500ml</span><i class="chev"></i></div></div></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+</div>
+
+<!-- 5 素材详情 -->
+<div class="board" data-s="detail">
+  <div class="screen" data-cap="素材详情 · source-detail-yxdt（文案类）|默认白色导航，标题设为素材名；头像 + 昵称，时间字段不存在显示为空；正文与九宫格">
+    <div class="phone" data-head="white" data-title="冬季热饮上新" data-back><div class="body"><div class="mom"><div class="us"><span class="av">陈晓</span><div class="un"><div class="nk">陈晓</div><div class="nt"></div></div></div><div class="cn3">冬日限定热饮上新，到店出示朋友圈立减 3 元。<div class="gi3"><span></span><span></span><span></span></div></div></div></div></div>
+  </div>
+  <div class="screen" data-cap="素材详情 · source-detail-two（其余类型）|透明导航压在封面上；标题、简介、修改人与时间；内容块锚点页签，下滑吸顶">
+    <div class="phone nn" data-head="white"><div class="body"><div class="d2"><div class="bn"><span class="bk"></span></div><div class="tb4"><div class="tt6">冬季新品知识</div><div class="de">新品冬季热饮的配方、口感与推荐话术</div><div class="ib2"><span>陈晓</span><span>2026.12.08 10:12:30</span></div></div><div class="hr"></div><div class="tbs"><span class="on">产品介绍</span><span>推荐话术</span><span>注意事项</span></div><div class="cb"><div class="cbt">产品介绍</div><div class="cbx">新品冬季热饮共 4 款，建议门店早班完成试饮。</div><div class="cbi"></div></div></div></div></div>
+  </div>
+  <div class="screen" data-cap="视频号素材 · source-wxVideo|青色自定义头；视频号 ID 与链接两项只读">
+    <div class="phone fh" data-head="brand" data-title="视频号素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>视频号ID</span><span class="rq">*</span></span><span class="fv3">sph1a2b3c4d</span></div><div class="fta v"><span>https://channels.weixin.qq.com/…</span></div></div></div></div></div>
+  </div>
+</div>
+
+<!-- 6 内容库列表 content-depot-list、内容库详情 source-detailXin -->
+<div class="board" data-s="space">
+  <div class="screen" data-cap="内容库列表 · content-depot-list|无导航栏与返回键；分组宫格先显示写死的 6 个，接口回来再换；卡片浏览数「0/N」">
+    <div class="phone nn" data-head="white"><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">门店运营</span><span class="gi2">招商加盟</span><span class="gi2">采购管理</span></div></div><div class="sc2"><div class="tfl"><div class="fs"><em class="mg"></em><span>请输入名称</span></div><div class="fo"></div></div><div class="pkr"><div class="pk"><span>全部类型</span><i class="chev dn"></i></div><div class="pk"><span>不限标签</span><i class="chev dn"></i></div></div><div class="hd2"><span>现有内容库6个</span></div></div><div class="tbl"><div class="nv"><div class="dpc"><div class="cv"></div><div class="t6"><span>门店培训手册</span><span class="sb6">知识库</span></div><div class="ds6">新员工上岗必读</div>
+<div class="bt6"><div class="lf"><div class="tm"><span>2026.12.08</span><span>门店运营</span></div><div class="tgs"><span>培训</span></div></div><div class="rr"><div><div>浏览数</div><div><b>0</b>/86</div></div><span class="eye"><i data-i="chart"></i></span></div></div>
+<div class="sli" style="padding:0;border:none"><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">编辑</span></div></div></div></div><div class="nv"><div class="dpc"><div class="cv" style="background:linear-gradient(135deg,#dff3f3,#9fd8d8)"></div><div class="t6"><span>新品上市素材</span><span class="sb6">图片库</span></div><div class="ds6">冬季新品海报合集</div>
+<div class="bt6"><div class="lf"><div class="tm"><span>2026.12.05</span><span>市场营销</span></div><div class="tgs"></div></div><div class="rr"><div><div>浏览数</div><div><b>0</b>/40</div></div><span class="eye"><i data-i="chart"></i></span></div></div>
+<div class="sli" style="padding:0;border:none"><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">编辑</span></div></div></div></div></div></div></div><div class="tft"><div class="bar"><a><i data-i="plus"></i><span>新增内容库</span></a><a><i data-i="edit"></i><span>批量操作</span></a></div></div></div>
+  </div>
+  <div class="screen" data-cap="内容库详情 · 内容库页签|青色 InfoPage；头右「...」开编辑 / 删除；内容库看板、数据（指标仍写「新增商家」）、标签、最新动态">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="ih" style="position:relative"><span class="hr4">...</span><span class="ii"><i data-i="stream"></i></span><div class="in"><div class="nm"><span>门店培训手册</span><span class="sb7">知识库</span></div><div class="ex">新员工上岗必读</div></div><span class=iq><i data-i=qr></i></span></div><div class="ipc"><div class="pg"><div class="ci"><div class="ct"><span>内容库看板</span></div><div class="kb"><div class="cs"><div class="sc"><b>3</b></div><div class="st"><span>素材数</span></div></div><div class="cs"><div class="sc"><b>4</b></div><div class="st"><span>成员数</span></div></div></div></div><div class="ci"><div class="ct"><span>内容库数据</span></div><div class="cc"><div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div><div class="eo"><span class="on2">选择指标</span><div class="tl2"><span class="tg on">新增商家</span><span class="tg">商家总数</span></div></div><div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>内容库标签</span><span class="mo"><i class="chev"></i></span></div><div class="tgl2"><span class="tg3">培训</span></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="emp">暂无相关动态信息</div></div></div></div></div></div><div class="atb"><a class="on"><i data-i="stream"></i><span>内容库</span></a><a class=""><i data-i="material"></i><span>素材</span></a><a class=""><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="内容库详情 · 素材页签|分组宫格 + 「现有内容素材N个」；卡片角标固定写「类型字段」；右下「+」进选择素材">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="lp"><div class="ac"><div class="eo"><span class="on2">筛选类型</span><div class="tl2"><span class="tg on">分组</span></div></div><div class="cgr"><span class="gi2">默认分组</span><span class="gi2">门店运营</span><span class="gi2">招商加盟</span></div></div><div class="sc2"><div class="hd2" style="padding-bottom:12px"><span>现有内容素材3个</span></div></div><div class="tbl"><div class="nv"><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季新品知识</span><span class="stg">类型字段</span></div><div class="nts"><span class="tg5">新品</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div></div></div><div class="nv"><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">到店核销话术</span><span class="stg">类型字段</span></div></div></div><div class="ln"><span>创建人：李娜</span><span>2026-12-06 15:40</span></div></div></div><div class="nv"><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#e4e6f7,#b6bbe6)"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">类型字段</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-05 09:30</span></div></div></div></div></div><span class="addf">+</span></div><div class="atb"><a class=""><i data-i="stream"></i><span>内容库</span></a><a class="on"><i data-i="material"></i><span>素材</span></a><a class=""><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="头右「...」|编辑（进 content-create）· 删除（红）；删除确认「确认删除此内容库？」">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="ih" style="position:relative"><span class="hr4">...</span><span class="ii"><i data-i="stream"></i></span><div class="in"><div class="nm"><span>门店培训手册</span><span class="sb7">知识库</span></div><div class="ex">新员工上岗必读</div></div><span class=iq><i data-i=qr></i></span></div><div class="ipc"><div class="pg"><div class="ci"><div class="ct"><span>内容库看板</span></div><div class="kb"><div class="cs"><div class="sc"><b>3</b></div><div class="st"><span>素材数</span></div></div><div class="cs"><div class="sc"><b>4</b></div><div class="st"><span>成员数</span></div></div></div></div><div class="ci"><div class="ct"><span>内容库数据</span></div><div class="cc"><div class="eo"><span class="on2">日期范围</span><div class="tl2"><span class="tg on">近7天</span><span class="tg">近30天</span><span class="tg">自定义</span></div></div><div class="eo"><span class="on2">选择指标</span><div class="tl2"><span class="tg on">新增商家</span><span class="tg">商家总数</span></div></div><div class="ech"><svg viewBox="0 0 320 150"><line x1="30" x2="314" y1="8.0" y2="8.0" stroke="#eee"/><text x="24" y="11.5" font-size="9" fill="#999" text-anchor="end">1</text><line x1="30" x2="314" y1="32.0" y2="32.0" stroke="#eee"/><text x="24" y="35.5" font-size="9" fill="#999" text-anchor="end">0.8</text><line x1="30" x2="314" y1="56.0" y2="56.0" stroke="#eee"/><text x="24" y="59.5" font-size="9" fill="#999" text-anchor="end">0.6</text><line x1="30" x2="314" y1="80.0" y2="80.0" stroke="#eee"/><text x="24" y="83.5" font-size="9" fill="#999" text-anchor="end">0.4</text><line x1="30" x2="314" y1="104.0" y2="104.0" stroke="#eee"/><text x="24" y="107.5" font-size="9" fill="#999" text-anchor="end">0.2</text><line x1="30" x2="314" y1="128.0" y2="128.0" stroke="#eee"/><text x="24" y="131.5" font-size="9" fill="#999" text-anchor="end">0</text><text x="30.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-02</text><text x="76.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-03</text><text x="122.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-04</text><text x="169.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-05</text><text x="215.3" y="144" font-size="9" fill="#999" text-anchor="middle">12-06</text><text x="261.7" y="144" font-size="9" fill="#999" text-anchor="middle">12-07</text><text x="308.0" y="144" font-size="9" fill="#999" text-anchor="middle">12-08</text><path d="M30.0 128.0 L76.3 128.0 L122.7 128.0 L169.0 128.0 L215.3 128.0 L261.7 128.0 L308.0 128.0" fill="none" stroke="rgb(130,134,233)" stroke-width="1.2"/><circle cx="30.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="76.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="122.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="169.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="215.3" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="261.7" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/><circle cx="308.0" cy="128.0" r="2" fill="#fff" stroke="rgb(130,134,233)"/></svg></div></div></div><div class="ci"><div class="ct"><span>内容库标签</span><span class="mo"><i class="chev"></i></span></div><div class="tgl2"><span class="tg3">培训</span></div></div><div class="ci"><div class="ct"><span>最新动态</span><span class="mo"><span>查看全部</span><i class="chev"></i></span></div><div class="trd"><div class="emp">暂无相关动态信息</div></div></div></div></div><div class="mask"></div><div class="aas"><span>编辑</span><span style="color:red">删除</span><span class="cc">取消</span></div></div><div class="atb"><a class="on"><i data-i="stream"></i><span>内容库</span></a><a class=""><i data-i="material"></i><span>素材</span></a><a class=""><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+</div>
+
+<!-- 7 内容库设置、创建内容库、门店成员、选择素材 -->
+<div class="board" data-s="space-form">
+  <div class="screen" data-cap="内容库详情 · 设置页签|成员宫格（管理员绿字、店员黄字）+ (+)(−)；门店成员 N 人；内容库分组、内容库标签">
+    <div class="phone" data-head="brand" data-title="" data-back style="--ipc:#13c2c2"><div class="body"><div class="stf"><div class="sg"><div class="sgi"><span class="sa"><i data-i="user"></i></span><div>陈晓</div><div class="ss" style="color:#57f709">管理员</div></div><div class="sgi"><span class="sa"><i data-i="user"></i></span><div>李娜</div><div class="ss" style="color:#eeff05">店员</div></div><div class="sgi"><span class="sa"><i data-i="user"></i></span><div>王磊</div><div class="ss" style="color:#eeff05">店员</div></div><div class="sgi"><span class="sa"><i data-i="user"></i></span><div>赵敏</div><div class="ss" style="color:#eeff05">店员</div></div><div class="sgi"><span class="ad">+</span></div><div class="sgi"><span class="ad">−</span></div></div><div class="scn"><span>门店成员</span><span>4人<i class="chev" style="color:#000"></i></span></div></div><div class="sti3"><span class="ic3"><i data-i="group"></i></span><div class="tx3"><div class="n3">内容库分组</div><div class="d3"><span>门店运营</span></div></div><i class="chev"></i></div><div class="sti3"><span class="ic3"><i data-i="tag"></i></span><div class="tx3"><div class="n3">内容库标签</div><div class="d3"><span>培训</span></div></div><i class="chev"></i></div></div><div class="atb"><a class=""><i data-i="stream"></i><span>内容库</span></a><a class=""><i data-i="material"></i><span>素材</span></a><a class="on"><i data-i="set"></i><span>设置</span></a></div></div>
+  </div>
+  <div class="screen" data-cap="创建内容库 · content-create|青色自定义头；内容库 / 设置；标题旁可选图标、简介、封面、分组；底部「取消 / 保存」">
+    <div class="phone fh" data-head="brand" data-title="创建内容库" data-back style="--ipc:#13c2c2"><div class="body"><div class="att"><span class="on">内容库</span><span>设置</span></div><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span><span class="lg"><i data-i="relay"></i></span></span><span class="fv3 ph">请输入内容库标题</span></div><div class="fta"><span>内容库简介：描述内容库的场景等信息</span></div><div class="fup"><span class="ul">封面</span><span class="ub">+</span></div><div class="fr"><span class="fl3"><span>分组</span></span><span class="fv3 ph">请选择</span><i class="chev"></i></div></div></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+  <div class="screen" data-cap="门店成员 · content-staff-list|头右「...」：新增成员 / 删除成员；每行 @管理员 / @店员 +「设为管理」开关；删除态勾选后「确认移除」">
+    <div class="phone fh" data-head="brand" data-title="门店成员" data-back style="--ipc:#13c2c2"><div class="body"><div class="sfl"><div class="sr"><span class="ck5"></span><span class="sa"></span><span class="snm"><span>陈晓</span><span class="sty" style="color:#67C23A">@管理员</span></span><span class="sm">设为管理</span><span class="sw on"></span></div><div class="sr"><span class="ck5"></span><span class="sa"></span><span class="snm"><span>李娜</span><span class="sty" style="color:#E6A23C">@店员</span></span><span class="sm">设为管理</span><span class="sw"></span></div><div class="sr"><span class="ck5 on"></span><span class="sa"></span><span class="snm"><span>王磊</span><span class="sty" style="color:#E6A23C">@店员</span></span><span class="sm">设为管理</span><span class="sw"></span></div><div class="sr"><span class="ck5"></span><span class="sa"></span><span class="snm"><span>赵敏</span><span class="sty" style="color:#E6A23C">@店员</span></span><span class="sm">设为管理</span><span class="sw"></span></div></div></div><div class="pf2"><span>取消</span><span>确认移除</span></div></div>
+  </div>
+  <div class="screen" data-cap="选择素材 · source-select-list|标题「选择素材」；搜索 + 素材卡；「加素材」即写回内容库，「已添加」点开「移除内素材」">
+    <div class="phone fh" data-head="brand" data-title="选择素材" data-back style="--ipc:#13c2c2"><div class="body"><div class="ssr"><div class="sbx"><em class="mg"></em><span>搜索</span></div></div><div class="ssl"><div class="sli"><div class="tp" style="padding-bottom:5px"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季新品知识</span><span class="stg">知识</span></div><div class="nts"><span>描述：新品冬季热饮介绍</span></div></div></div><div class="bb2"><span>创建人: 陈晓</span><span>2026-12-08</span><span class="bn2 no">已添加</span></div></div><div class="sli"><div class="tp" style="padding-bottom:5px"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">到店核销话术</span><span class="stg">话术</span></div><div class="nts"><span>描述：暂无描述</span></div></div></div><div class="bb2"><span>创建人: 李娜</span><span>2026-12-06</span><span class="bn2 no">已添加</span></div></div><div class="sli"><div class="tp" style="padding-bottom:5px"><span class="lim" style="background:linear-gradient(135deg,#e4e6f7,#b6bbe6)"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">朋友圈文案</span></div><div class="nts"><span>描述：门店朋友圈统一发布</span></div></div></div><div class="bb2"><span>创建人: 陈晓</span><span>2026-12-05</span><span class="bn2 ck">加素材</span></div></div></div></div></div>
+  </div>
+</div>
+
+<!-- 8 频道 -->
+<div class="board" data-s="channel">
+  <div class="screen" data-cap="频道列表 · channel-two-list|无导航栏与返回键；按频道分组列出（首次为空时自动建「飞冰星图」一组）+ 未分组；底部「添加频道」">
+    <div class="phone nn" data-head="white"><div class="body"><div class="dtl2" style="padding-top:56px"><div class="gt">飞冰星图</div><div class="ti2"><span class="gw"><i data-i="relay"></i></span><div class="nm4"><div class="n4"><span>热销商品</span></div><div class="d4">飞冰星图-推客-商品-热销商品</div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="relay"></i></span><div class="nm4"><div class="n4"><span>高佣商品</span></div><div class="d4">飞冰星图-推客-商品-高佣商品</div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="relay"></i></span><div class="nm4"><div class="n4"><span>企业专题</span></div><div class="d4">飞冰星图-企业专题</div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="relay"></i></span><div class="nm4"><div class="n4"><span>最新资讯</span></div><div class="d4">飞冰星图-广场-星图任务-最新资讯</div></div><i class="chev"></i></div><div class="gt">未分组</div><div class="ti2"><span class="gw"><i data-i="relay"></i></span><div class="nm4"><div class="n4"><span>门店公告</span></div><div class="d4">鲜果时光门店公告</div></div><i class="chev"></i></div></div></div><div class="bb1"><span>添加频道</span></div></div>
+  </div>
+  <div class="screen" data-cap="频道节点 · channel-group-list|仍无导航栏；子频道 + 关联内容；「编辑」一律进选品编辑页；底部「添加子频道 / 添加内容 / 更多管理」">
+    <div class="phone nn" data-head="white"><div class="body"><div class="dtl2" style="padding-top:56px"><div class="dh"><div class="dhe">子频道</div></div><div class="ti2"><span class="gw"><i data-i="relay"></i></span><div class="nm4"><div class="n4"><span>冬季饮品</span></div><div class="d4">热销商品-冬季饮品</div></div><i class="chev"></i></div><div class="dh"><div class="dhe">关联内容</div></div><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">鲜榨橙汁 500ml</span></div><div class="nts"><span>描述：门店爆款，社群推荐</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span></div><div class="nts"><span>描述：暂无描述</span></div></div></div><div class="ln"><span>创建人：李娜</span><span>2026-12-05 09:30</span></div><div class="ft5"><div class="dt3"><span>...</span></div><span class="b5">预览</span><span class="b5">编辑</span></div></div></div></div><div class="bb1"><span>添加子频道</span><span>添加内容</span><span>更多管理</span></div></div>
+  </div>
+  <div class="screen" data-cap="创建频道 · channel-create|青色自定义头；标题、简介、封面、频道 ID；无页签；底部「取消 / 保存」">
+    <div class="phone fh" data-head="brand" data-title="创建频道" data-back style="--ipc:#13c2c2"><div class="body"><div class="fm"><div class="fc2"><div class="ft"><span>基本信息</span></div><div class="fr"><span class="fl3"><span>标题</span><span class="rq">*</span></span><span class="fv3">门店公告</span></div><div class="fta"><span>频道简介：描述频道的场景概要</span></div><div class="fup"><span class="ul">设置封面</span><span class="ub">+</span></div><div class="fr"><span class="fl3"><span>设置频道ID</span></span><span class="fv3 ph">请输入频道ID</span></div></div></div></div><div class="bbg"><span class="k1">取消</span><span class="k2">保存</span></div></div>
+  </div>
+</div>
+
+<!-- 9 分组管理（素材分组 content-groupsc-list） -->
+<div class="board" data-s="group">
+  <div class="screen" data-cap="素材分组 · 一级|默认白色导航「素材分组」；分组行；底部「添加分组」">
+    <div class="phone" data-head="white" data-title="素材分组" data-back><div class="body"><div class="dtl2"><div class="ti2"><span class="gw"><i data-i="group"></i></span><div class="nm4"><div class="n4"><span>新品推广</span></div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="group"></i></span><div class="nm4"><div class="n4"><span>节日营销</span></div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="group"></i></span><div class="nm4"><div class="n4"><span>门店日常</span></div></div><i class="chev"></i></div></div></div><div class="bb1"><span>添加分组</span></div></div>
+  </div>
+  <div class="screen" data-cap="添加分组|AtModal「添加分组」+「请输入分组名称」">
+    <div class="phone" data-head="white" data-title="素材分组" data-back><div class="body"><div class="dtl2"><div class="ti2"><span class="gw"><i data-i="group"></i></span><div class="nm4"><div class="n4"><span>新品推广</span></div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="group"></i></span><div class="nm4"><div class="n4"><span>节日营销</span></div></div><i class="chev"></i></div><div class="ti2"><span class="gw"><i data-i="group"></i></span><div class="nm4"><div class="n4"><span>门店日常</span></div></div><i class="chev"></i></div></div><div class="mask"></div><div class="atm"><div class="amc"><div class="amt2">添加分组</div><div class="ami">请输入分组名称</div></div><div class="amf"><span>取消</span><span>确定</span></div></div></div><div class="bb1"><span>添加分组</span></div></div>
+  </div>
+  <div class="screen" data-cap="分组二级 · 关联内容|导航改为分组名；素材卡；底部「添加素材 / 更多管理」">
+    <div class="phone" data-head="white" data-title="新品推广" data-back><div class="body"><div class="dtl2"><div class="dh"><div class="dhe">关联内容</div></div><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">朋友圈文案</span></div><div class="nts"><span>描述：门店朋友圈统一发布</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div></div><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">冬季新品知识</span><span class="stg">知识</span></div><div class="nts"><span>描述：新品冬季热饮介绍</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-05 09:30</span></div></div></div></div><div class="bb1"><span>添加素材</span><span>更多管理</span></div></div>
+  </div>
+  <div class="screen" data-cap="更多管理|编辑当前分组 · 移除素材 · 删除该分组；移除只把素材移出本组">
+    <div class="phone" data-head="white" data-title="新品推广" data-back><div class="body"><div class="dtl2"><div class="dh"><div class="dhe">关联内容</div></div><div class="sli"><div class="tp"><span class="lim"></span><div class="rt"><div class="tt5"><span class="ov">冬季热饮上新</span><span class="stg">朋友圈文案</span></div><div class="nts"><span>描述：门店朋友圈统一发布</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-08 10:12</span></div></div><div class="sli"><div class="tp"><span class="lim" style="background:linear-gradient(135deg,#f4e6d4,#e1bf93)"></span><div class="rt"><div class="tt5"><span class="ov">冬季新品知识</span><span class="stg">知识</span></div><div class="nts"><span>描述：新品冬季热饮介绍</span></div></div></div><div class="ln"><span>创建人：陈晓</span><span>2026-12-05 09:30</span></div></div></div><div class="mask"></div><div class="aas"><span>编辑当前分组</span><span>移除素材</span><span>删除该分组</span><span class="cc">取消</span></div></div><div class="bb1"><span>添加素材</span><span>更多管理</span></div></div>
+  </div>
+</div>
+
+</div>
+<script src="../_kit/mp.js"></script>
+</body></html>

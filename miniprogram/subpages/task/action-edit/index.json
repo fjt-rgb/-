@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "创建任务",
+  "navigationBarBackgroundColor": "#13c2c2",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "card": "/components/card/index",
+    "form-item": "/components/form-item/index",
+    "bottom-bar": "/components/bottom-bar/index"
+  }
+}

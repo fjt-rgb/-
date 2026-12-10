@@ -1,0 +1,16 @@
+{
+  "subpackages": [
+    {
+      "root": "pages/subpackage/safety-center",
+      "name": "safety-center",
+      "pages": [
+        "index",
+        "role-rule/index",
+        "rule-list/index",
+        "role-list/index",
+        "app-manage/index",
+        "author-manage/index"
+      ]
+    }
+  ]
+}

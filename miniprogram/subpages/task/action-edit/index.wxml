@@ -1,0 +1,31 @@
+<view class="wrap">
+  <card>
+    <view class="field"><view class="label">任务名称</view><input class="input" placeholder="请填写任务名称" value="{{form.planName}}" data-k="planName" bindinput="onInput" /></view>
+    <picker range="{{crowds}}" range-key="crowdName" value="{{crowdIdx < 0 ? 0 : crowdIdx}}" bindchange="onCrowd"><form-item label="针对人群" value="{{crowds[crowdIdx].crowdName}}" placeholder="请选择" arrow /></picker>
+    <picker range="{{taskTypes}}" range-key="name" value="{{typeIdx < 0 ? 0 : typeIdx}}" bindchange="onType"><form-item label="任务类型" value="{{taskTypes[typeIdx].name}}" placeholder="请选择" arrow /></picker>
+    <picker mode="date" value="{{form.date}}" data-k="date" bindchange="onInput"><form-item label="开始日期" value="{{form.date}}" placeholder="请选择" arrow /></picker>
+    <picker mode="time" value="{{form.time}}" data-k="time" bindchange="onInput"><form-item label="执行时间" value="{{form.time}}" placeholder="请选择" arrow /></picker>
+  </card>
+  <card title="群发文案">
+    <textarea class="ta" placeholder="请填写群发文案" value="{{form.content}}" data-k="content" bindinput="onInput" maxlength="-1" />
+    <view hover-class="hover" wx:for="{{atts}}" wx:key="index" class="att" data-i="{{index}}" bindtap="onAtt">
+      <image wx:if="{{item.thumb}}" class="att-img" src="{{item.thumb}}" mode="aspectFill" />
+      <view class="att-main"><view class="ellipsis">{{item.title || item.typeName}}</view><view class="att-note">{{item.typeName}}</view></view>
+      <text class="t-3">操作</text>
+    </view>
+    <view hover-class="hover" class="add-att" bindtap="onAddAttTap">添加欢迎语附件</view>
+  </card>
+  <card>
+    <view class="field"><view class="label">是否重复</view><view class="flex-1"></view><switch color="#13c2c2" checked="{{!!form.repeat}}" bindchange="onRepeat" /></view>
+    <block wx:if="{{form.repeat}}">
+      <picker range="{{repeatTypes}}" range-key="label" value="{{form.repeatType}}" bindchange="onRepeatType"><form-item label="重复频率" value="{{repeatTypes[form.repeatType].label}}" arrow /></picker>
+      <picker wx:if="{{form.repeatType}}" range="{{form.repeatType === 1 ? weekdays : monthdays}}" value="{{form.repeatValue ? form.repeatValue - 1 : 0}}" bindchange="onRepeatValue">
+        <form-item label="{{form.repeatType === 1 ? '每周星期' : '每月'}}" value="{{form.repeatValue ? form.repeatValue + (form.repeatType === 1 ? '' : '号') : ''}}" placeholder="请选择" arrow />
+      </picker>
+      <picker range="{{stopOptions}}" value="{{form.stopRepeat - 1}}" bindchange="onStop"><form-item label="结束重复" value="{{form.stopRepeat === 1 ? '次数' : '日期'}}" arrow /></picker>
+      <view wx:if="{{form.stopRepeat === 1}}" class="field"><view class="label">结束次数</view><input class="input" type="number" placeholder="请填写结束次数" value="{{form.stopTimes}}" data-k="stopTimes" bindinput="onInput" /></view>
+      <picker wx:else mode="date" value="{{form.stopDate}}" data-k="stopDate" bindchange="onInput"><form-item label="结束日期" value="{{form.stopDate}}" placeholder="请选择" arrow /></picker>
+    </block>
+  </card>
+</view>
+<bottom-bar confirm-text="发布" loading="{{saving}}" bind:confirm="onSubmit" />

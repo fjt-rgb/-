@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "客户群详情",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "popup": "/components/popup/index",
+    "empty": "/components/empty/index",
+    "trends-feed": "/components/trends-feed/index"
+  }
+}

@@ -1,0 +1,7 @@
+<view class="placeholder"></view>
+<view class="bar">
+  <view wx:for="{{list}}" wx:key="key" class="item" hover-class="item-hover" hover-stay-time="80" data-key="{{item.key}}" bindtap="onTap">
+    <image class="icon" src="{{item.key === current ? item.selectedIcon : item.icon}}" mode="heightFix" />
+    <view class="text {{item.key === current ? 'on' : ''}}">{{item.title}}</view>
+  </view>
+</view>

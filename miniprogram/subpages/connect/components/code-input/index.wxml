@@ -1,0 +1,6 @@
+<view class="wrap">
+  <view class="cells">
+    <view wx:for="{{cells}}" wx:key="index" class="cell {{focus && index === value.length ? 'active' : ''}}">{{item}}</view>
+  </view>
+  <input class="input" type="text" value="{{value}}" maxlength="{{length}}" disabled="{{disabled}}" bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" />
+</view>

@@ -1,0 +1,55 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<view wx:else class="wrapper">
+  <!-- 原 areaCard：「筛选类型 · 分组」+ 分组格子（再点取消 = 全部） -->
+  <filter-grid tabs="{{['分组']}}" items="{{catalogItems}}" value="{{catalogId}}" bind:change="onCatalog" />
+  <view class="top-back">
+    <search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <view class="pickers">
+      <picker class="pk" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
+        <view class="drop" hover-class="drop-hover"><text class="ellipsis">{{typeNames[typeIdx]}}</text><view class="down"></view></view>
+      </picker>
+      <view class="pk drop" hover-class="drop-hover" bindtap="onTags"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view>
+    </view>
+  </view>
+  <view wx:if="{{statusText}}" class="status-chip" hover-class="chip-hover" bindtap="onClearStatus">仅看{{statusText}} ×</view>
+  <view wx:if="{{batch}}" class="batch-head">
+    <view class="b-all" hover-class="b-hover" bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</view>
+    <text>已选择{{checkedCount}}条数据</text>
+    <view class="b-clear" hover-class="b-hover" bindtap="onClearCheck">取消选择</view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="rc" hover-class="hover" data-id="{{item.id}}" bindtap="onOpen">
+    <view class="rc-top">
+      <view wx:if="{{batch}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+      <image class="rc-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <view class="flex-1">
+        <view class="rc-title">
+          <text class="rc-name ellipsis">{{item.name || '未命名接龙'}}</text>
+          <text wx:if="{{item.typeName}}" class="type-badge">{{item.typeName}}</text>
+          <text class="rc-status {{item.published ? 'on' : ''}}">{{item.published ? '已发布' : '未发布'}}</text>
+        </view>
+        <view wx:if="{{item.tags.length}}" class="rc-tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="rc-tag ellipsis">{{t}}</text></view>
+        <view class="rc-line">浏览人数({{item.views}}) 参与人数({{item.actors}})</view>
+        <view class="rc-line">接龙时间：{{item.day || '暂无开始时间'}}</view>
+      </view>
+    </view>
+    <view wx:if="{{item.actorTop.length}}" class="actors">
+      <view wx:for="{{item.actorTop}}" wx:for-item="p" wx:key="k" class="actor ellipsis">{{p.k + 1}} {{p.name}} 参与活动</view>
+      <view wx:if="{{item.actorMore}}" class="actor more-n">+{{item.actorMore}}</view>
+    </view>
+    <view class="rc-note"><text class="flex-1 ellipsis">接龙创建人：{{item.owner || '-'}}</text><text class="rc-time">{{item.timeDash}}</text></view>
+  </view>
+  <view wx:if="{{loading && !list.length}}"><view class="sk"></view><view class="sk"></view></view>
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="暂无数据" />
+  <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+
+  <!-- 原 List 页脚：图标 + 文字；批量态「编辑标签 / 回收 / 取消编辑」 -->
+  <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="批量操作" confirm-icon="{{batchIcon}}" bind:confirm="onBatch" />
+  <bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="/subpages/activitys/icons/tag-edit.svg"
+    cancel-text="回收" cancel-icon="/subpages/activitys/icons/trash.svg" bind:confirm="onBatchTags" bind:cancel="onRecycle">
+    <view class="tb-item" hover-class="tb-hover" bindtap="onCancelBatch">
+      <image class="tb-icon" src="{{batchIcon}}" mode="aspectFit" />
+      <text>取消编辑</text>
+    </view>
+  </bottom-bar>
+</view>

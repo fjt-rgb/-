@@ -1,0 +1,22 @@
+<!-- 复刻原版：主色自定义头「选择计划 / 选择任务」+ AtSearchBar（未聚焦时「搜索」居中） -->
+<nav-header theme="brand" back title="选择{{kindName}}" />
+<view class="sb">
+  <view class="sb-box">
+    <view wx:if="{{focus || kw}}" class="sb-ic"></view>
+    <input class="sb-in" value="{{kw}}" confirm-type="search" bindfocus="onFocus" bindblur="onBlur" bindinput="onInput" bindconfirm="onConfirm" />
+    <view wx:if="{{!focus && !kw}}" class="sb-ph"><view class="sb-ic"></view>搜索</view>
+    <view wx:if="{{kw}}" class="sb-clear" hover-class="hv-op" bindtap="onClear">×</view>
+  </view>
+</view>
+<block wx:for="{{list}}" wx:key="id">
+  <task-card wx:if="{{type === 'TASK'}}" item="{{item}}" mode="brief">
+    <view slot="action" class="act {{selectedMap[item.id] ? 'added' : ''}}" data-i="{{index}}" catchtap="onAct">{{selectedMap[item.id] ? '已添加' : '加任务'}}</view>
+  </task-card>
+  <plan-card wx:else item="{{item}}" mode="brief">
+    <view slot="action" class="act {{selectedMap[item.id] ? 'added' : ''}}" data-i="{{index}}" catchtap="onAct">{{selectedMap[item.id] ? '已添加' : '加计划'}}</view>
+  </plan-card>
+</block>
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>

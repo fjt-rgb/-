@@ -1,0 +1,35 @@
+<view class="banner">
+  <image class="bg" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/champion.png" mode="widthFix" />
+  <view class="filters">
+    <picker range="{{FIELDS}}" value="{{field}}" bindchange="onField"><view class="f">{{FIELDS[field]}}<view class="down"></view></view></picker>
+    <picker wx:if="{{!area && !water}}" range="{{TYPES}}" value="{{type}}" bindchange="onType"><view class="f">{{TYPES[type]}}<view class="down"></view></view></picker>
+    <picker wx:if="{{!area && !water && type === 0}}" range="{{SHOP_TYPES}}" range-key="name" value="{{typeIndex}}" bindchange="onShopType"><view class="f">{{SHOP_TYPES[typeIndex].name}}<view class="down"></view></view></picker>
+    <picker wx:if="{{!area && (type === 0 || water)}}" mode="region" custom-item="全部" bindchange="onRegion"><view class="f">{{regionText}}<view class="down"></view></view></picker>
+    <picker wx:if="{{!area && !water && type === 1}}" range="{{LEVELS}}" value="{{level}}" bindchange="onLevel"><view class="f">{{LEVELS[level]}}<view class="down"></view></view></picker>
+    <picker range="{{SORTS}}" value="{{sortIdx}}" bindchange="onSortIdx"><view class="f">{{SORTS[sortIdx]}}<view class="down"></view></view></picker>
+  </view>
+  <view wx:if="{{shown.length && (championStaff || champion)}}" class="champ">
+    <ww-open-data wx:if="{{championStaff}}" type="userName" openid="{{championStaff}}" corpid="{{sellerId}}" /><text wx:else>{{champion}}</text> 占领了封面
+  </view>
+</view>
+
+<view class="list">
+  <view wx:if="{{self}}" class="item self" hover-class="{{self.eid ? 'item-hover' : 'none'}}" data-id="{{self.eid}}" bindtap="onRow">
+    <text class="no">{{self.rank}}</text>
+    <view class="nm"><text class="me">我的排名</text><ww-open-data wx:if="{{self.staff}}" type="userName" openid="{{self.staff}}" corpid="{{sellerId}}" /><text wx:else class="ellipsis">{{self.name}}</text></view>
+    <text class="val">{{self.value}}</text>
+  </view>
+  <view wx:if="{{state === 'loading'}}"><view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="item sk"></view></view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="refresh" />
+  <empty wx:elif="{{!shown.length}}" text="无人上榜" />
+  <view wx:for="{{shown}}" wx:key="id" class="item" hover-class="{{item.eid ? 'item-hover' : 'none'}}" data-id="{{item.eid}}" bindtap="onRow">
+    <text class="no {{item.rank <= 3 ? 'top' : ''}}">{{item.rank}}</text>
+    <view class="nm">
+      <ww-open-data wx:if="{{item.staff}}" type="userName" openid="{{item.staff}}" corpid="{{sellerId}}" />
+      <text wx:else class="ellipsis">{{item.name || '—'}}</text>
+      <view class="bar"><view class="bar-in" style="width: {{item.pct}}%"></view></view>
+    </view>
+    <text class="val">{{item.value}}</text>
+  </view>
+  <view wx:if="{{state === 'ready' && shown.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>
+</view>

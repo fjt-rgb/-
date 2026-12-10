@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "trends-feed": "/components/trends-feed/index",
+    "empty": "/components/empty/index"
+  }
+}

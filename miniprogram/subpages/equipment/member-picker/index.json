@@ -1,0 +1,1 @@
+{ "navigationBarTitleText": "选择", "enablePullDownRefresh": true, "usingComponents": { "offline-member-picker": "/components/offline-member-picker/index" } }

@@ -1,0 +1,11 @@
+[
+ {"src":"docs/design/_mockups/50-tab-manage/index.html","slug":"ui-tab-manage-01","hash":"#s=manage","selector":".board:not([hidden])","width":1440,
+  "title":"管理 · 新版宫格（唯一菜单）","sub":"四组宫格，只按职位过滤；不做版本切换（A19 已定）",
+  "caption":"左：管理员，管理和安全 / 组织和协同 / 线下零售网络 / 线上客户网络四组；中：区域经理只有客户、卡券、接龙；右：店长只有客户，店员等其他职位四组都不满足。示意数据，不是运行截图。"},
+ {"src":"docs/design/_mockups/50-tab-manage/index.html","slug":"ui-tab-manage-02","hash":"#s=manage-old","selector":".board:not([hidden])","width":1440,
+  "title":"旧版，不实现 · 原默认列表式菜单","sub":"原 manager-version 缺省 oldVersion 时的六组列表，仅作需求存档",
+  "caption":"左：管理员，资产 / 客户 / 工具 / 群运营 / 接口付费 / 管理六组 13 项；中：店长；右：区域经理、店员或职位未返回。业主已定只实现新版，本组不实现。示意数据，不是运行截图。"},
+ {"src":"docs/design/_mockups/50-tab-manage/index.html","slug":"ui-tab-manage-03","hash":"#s=manage-switch","selector":".board:not([hidden])","width":1440,
+  "title":"旧版，不实现 · 版本切换","sub":"原白名单企业管理员的新旧切换；重构不做版本切换",
+  "caption":"左：白名单企业管理员顶部的「版本切换 · 体验新版」；中：确认框「确定要进行版本切换吗?」；右：「切换中...」2 秒后 reLaunch。业主已定不做版本切换，本组不实现。示意数据，不是运行截图。"}
+]

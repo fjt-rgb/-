@@ -1,0 +1,62 @@
+[
+ {
+  "src": "docs/design/_mockups/01-enterprise/index.html",
+  "slug": "ui-ent-01",
+  "hash": "#s=ent",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "企业管理 · 整页与提示弹窗",
+  "sub": "青色导航栏；写死的版本卡；六组卡片 + 两行；无地址项弹只有标题的提示",
+  "caption": "左：整页，顶卡写死「飞冰商务中心 · 企业版：2025.09.01」、无点击，每行都带右箭头；中：成员使用分析、我的客服、专属服务、打开服务商助手弹「此功能正在开发中，尽请期待」；右：企业设置五项弹「请前往企业微信管理后台进行配置」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/01-enterprise/index.html",
+  "slug": "ui-ent-02",
+  "hash": "#s=ent-org",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "设置管理架构",
+  "sub": "写死四个部门；底部三个按钮无事件",
+  "caption": "左：渠道部、技术部、运营部、运营部四行为常量，部门接口结果只打印，行与底部按钮都没有点击事件；右：下拉刷新不请求也不收起。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/01-enterprise/index.html",
+  "slug": "ui-ent-03",
+  "hash": "#s=ent-role",
+  "selector": ".board:not([hidden])",
+  "width": 520,
+  "title": "设置管理员",
+  "sub": "静态「配置超级管理员 0人」与「更多管理权限设置」",
+  "caption": "虚线加号方块与写死的 0 人；两张卡都没有点击事件，新版没有写职位的界面。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/01-enterprise/index.html",
+  "slug": "ui-ent-04",
+  "hash": "#s=ent-sync",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "通讯录同步 · 安全管理",
+  "sub": "两页静态菜单，行无点击",
+  "caption": "左：通讯录同步，导航标题是「通信录」，顶卡文字沿用「配置超级管理员」；中：安全管理前四组，进页 showLoading「加载中」；右：下滑后预警、自主加密、数据资产。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/01-enterprise/index.html",
+  "slug": "ui-ent-05",
+  "hash": "#s=ent-app",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "飞冰应用管理 · 使用手册",
+  "sub": "应用列表弹提示；使用手册点击无反应",
+  "caption": "左：飞冰应用管理，导航标题仍是「安全管理」；中：点应用弹「请前往企业微信管理后台配置小程序」；右：使用手册三张卡，navigateTo 空地址静默失败。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/01-enterprise/index.html",
+  "slug": "ui-ent-06",
+  "hash": "#s=ent-role-new",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "重构后 · 设置管理员与职位成员",
+  "sub": "A4 建议默认：三种职位 + 成员页，添加 / 移除即写职位",
+  "caption": "重构后样子，现状无此界面。左：三种职位与人数；中：职位成员列表与添加；右：移除确认，不能移除自己、至少保留一名管理员。示意数据，不是运行截图。"
+ }
+]

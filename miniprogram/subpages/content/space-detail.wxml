@@ -1,0 +1,62 @@
+<portal-head nav-title="{{space.title || '内容库'}}" color="#13c2c2" show-info="{{current === 0}}" more
+  title="{{space.title}}" badge="{{typeName}}" desc="{{space.description}}" icon="{{space.metadata.cover || space.metadata.logo}}" qrcode
+  bind:more="onMore" bind:qrcode="onQrcode">
+  <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
+  <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+
+  <!-- 内容库 -->
+  <block wx:elif="{{current === 0}}">
+    <view class="card">
+      <view class="ct">内容库看板</view>
+      <view class="board">
+        <view class="bi"><view class="bn">{{contents.length}}</view><view class="bl">素材数</view></view>
+        <view class="bi"><view class="bn">{{employees.length}}</view><view class="bl">成员数</view></view>
+      </view>
+    </view>
+    <!-- B1：「内容库数据」折线在统计接口确定前隐藏 -->
+    <view class="card" hover-class="hover" bindtap="onTags">
+      <view class="ct">内容库标签<view class="chev"></view></view>
+      <view class="tags">
+        <text wx:for="{{space.tags}}" wx:key="id" class="tag">{{item.name}}</text>
+        <text wx:if="{{!space.tags.length}}" class="none">暂无标签</text>
+      </view>
+    </view>
+    <view class="card">
+      <view class="ct">最新动态<view class="link" hover-class="link-hover" bindtap="toTrends">查看全部<view class="chev"></view></view></view>
+      <view class="feed"><trends-feed list="{{trends}}" loading="{{trendState === 'loading'}}" error="{{trendState === 'error'}}" bind:retry="loadTrends" /></view>
+    </view>
+  </block>
+
+  <!-- 素材 -->
+  <block wx:elif="{{current === 1}}">
+    <view class="gap"></view>
+    <catalog-grid items="{{groups}}" value="{{groupId}}" loading="{{groupsLoading}}" bind:change="onGroup" />
+    <view class="list">
+      <view class="total">现有内容素材{{shown.length}}个</view>
+      <material-card wx:for="{{shown}}" wx:key="id" item="{{item}}" type-name="{{item._type}}" seller-id="{{sellerId}}" bind:open="onOpenMaterial" />
+      <empty wx:if="{{!shown.length}}" />
+    </view>
+    <view class="fab" hover-class="fab-hover" bindtap="onAddMaterial"><image src="https://feibingassets.cdn.bcebos.com/common/%E6%96%B0%E5%A2%9E.svg" /></view>
+  </block>
+
+  <!-- 设置 -->
+  <block wx:else>
+    <view class="gap"></view>
+    <staff-grid employees="{{employees}}" staffs="{{staffs}}" seller-id="{{sellerId}}" bind:add="onAddStaff" bind:remove="onRemoveStaff" bind:list="onStaffList" />
+    <view class="menu">
+      <view class="mi" hover-class="hover" bindtap="onSpaceGroup">
+        <image class="mic" src="{{'https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E5%88%86%E7%BB%84.png'}}" />
+        <view class="mt"><view class="mn">内容库分组</view><view class="md">{{groupName || '设置内容库内分组更好管理素材'}}</view></view>
+        <view class="chev"></view>
+      </view>
+      <view class="mi" hover-class="hover" bindtap="onTags">
+        <image class="mic" src="{{'https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png'}}" />
+        <view class="mt"><view class="mn">内容库标签</view><view class="md">{{tagText || '设置内容库标签更好细分内容库'}}</view></view>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </block>
+</portal-head>
+
+<portal-tabbar items="{{tabs}}" current="{{current}}" bind:change="onTab" />
+<qrcode-popup show="{{qrShow}}" kind="内容库" name="{{space.title}}" path="{{qrPath}}" bind:close="closeQr" />

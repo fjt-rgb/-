@@ -1,0 +1,19 @@
+<view wx:if="{{state === 'loading'}}"><view class="sk cover-sk"></view><view class="sk card-sk"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="互联活动不存在或加载失败" bind:action="onRetry" />
+<view wx:else class="page">
+  <!-- 原版：封面铺顶，头像 + 活动名压在封面上，下方白卡放日期与图文介绍 -->
+  <image wx:if="{{cover}}" class="cover" src="{{cover}}" mode="aspectFill" />
+  <view wx:else class="cover"></view>
+  <view class="intro">
+    <view class="owner">
+      <image wx:if="{{logo}}" class="avatar" src="{{logo}}" mode="aspectFill" />
+      <view wx:else class="avatar ph"></view>
+      <text class="name ellipsis-2">{{info.name || '未命名活动'}}</text>
+    </view>
+    <view class="card">
+      <view wx:if="{{created}}" class="date"><image class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg" />{{created}}</view>
+      <media-view blocks="{{blocks}}" />
+      <view wx:if="{{!blocks.length}}" class="none">暂无介绍</view>
+    </view>
+  </view>
+</view>

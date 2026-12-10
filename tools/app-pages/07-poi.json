@@ -1,0 +1,9 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/poi",
+      "name": "poi",
+      "pages": ["index", "list", "detail", "form"]
+    }
+  ]
+}

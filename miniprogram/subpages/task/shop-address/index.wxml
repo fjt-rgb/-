@@ -1,0 +1,13 @@
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="row">
+    <view class="addr">{{item.name}}</view>
+    <view class="ops"><text class="t-primary" data-i="{{index}}" bindtap="onEdit">编辑</text><text class="t-danger" data-i="{{index}}" bindtap="onDel">删除</text></view>
+  </view>
+  <empty wx:if="{{!list.length}}" text="暂无门店数据" />
+  <view hover-class="hover" class="row add t-primary" bindtap="onAdd">+ 新增门店地址</view>
+</view>
+<bottom-bar confirm-text="保存" bind:confirm="onSave" />
+<popup show="{{show}}" title="门店地址" round bind:close="close">
+  <view class="pf"><textarea class="ta" placeholder="请输入门店详细地址如:成都市高新区天府大道188号天府大厦8栋808室" value="{{text}}" bindinput="onInput" /></view>
+  <view slot="footer" class="pop-foot"><view hover-class="hover" class="btn plain flex-1" bindtap="close">取消</view><view hover-class="hover" class="btn flex-1" bindtap="confirmEdit">确定</view></view>
+</popup>

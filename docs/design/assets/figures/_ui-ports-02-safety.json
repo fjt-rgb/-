@@ -1,0 +1,42 @@
+[
+ {
+  "src": "docs/design/_mockups/02-safety/index.html",
+  "slug": "ui-safety-01",
+  "hash": "#s=safety",
+  "selector": ".board:not([hidden])",
+  "width": 900,
+  "title": "安全中心 · 安全与管理页签",
+  "sub": "InfoPage：橙色自定义头 + 两个底部页签",
+  "caption": "左：安全页签，「企业全部账号」实为任务总数、「200」写死，任务数据三格取任务计数，折线恒为 0；右：管理页签，「配置超级管理员 0人」写死，8 项菜单中后 5 项点击无反应。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/02-safety/index.html",
+  "slug": "ui-safety-02",
+  "hash": "#s=safety-role",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "角色管理 · 角色成员 · 角色列表",
+  "sub": "三页均为静态或拷贝遗留界面",
+  "caption": "左：角色管理，店长、加盟商两行；中：角色成员页，标题「设置管理规则」、角色名固定「店长」，按钮都是空函数；右：角色列表，系统角色依赖内容分组接口才显示，底部三按钮沿用内容分组页。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/02-safety/index.html",
+  "slug": "ui-safety-03",
+  "hash": "#s=safety-app",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "应用管理 · 管理权限",
+  "sub": "整卡一个点击；开关可拨动不保存",
+  "caption": "左：应用管理，点击绑在整张卡上；右：管理权限四组，「已开启」灰字或开关（初始全关，拨动不保存），「导出用户列表」重复。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/02-safety/index.html",
+  "slug": "ui-safety-04",
+  "hash": "#s=safety-rolelist",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "角色列表 · 空分组与弹层",
+  "sub": "系统角色随内容分组显示；添加角色实为新建内容分组",
+  "caption": "左：CONTENT_CHANNEL_MANAGE 分组为空时系统角色整段不显示；中：「添加角色」弹「添加分组」输入框；右：「更多管理」动作面板（编辑当前分组 / 移除素材 / 删除该分组）。示意数据，不是运行截图。"
+ }
+]

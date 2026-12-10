@@ -1,0 +1,17 @@
+<view class="box">
+  <view class="lb">{{type === '0' ? '本次跟进内容' : '下次跟进计划'}}<text class="req">*</text></view>
+  <view class="ta-box">
+    <textarea class="ta" value="{{explain}}" maxlength="1000" placeholder="请输入{{type === '0' ? '跟进内容' : '跟进计划'}}" placeholder-class="ph" bindinput="onInput" />
+    <text class="cnt">{{explain.length}}/1000</text>
+  </view>
+</view>
+<view class="box flat">
+  <picker mode="date" value="{{date}}" start="{{type === '1' ? today : ''}}" end="{{type === '0' ? today : ''}}" bindchange="onDate">
+    <form-item label="{{type === '0' ? '跟进完成日期' : '计划跟进日期'}}" required arrow value="{{date}}" placeholder="请选择日期" />
+  </picker>
+</view>
+<view class="box">
+  <view class="lb">附件</view>
+  <image-upload value="{{imgs}}" max="9" bind:change="onImgs" />
+</view>
+<bottom-bar confirm-text="保存" cancel-text="取消" loading="{{saving}}" bind:confirm="onSave" bind:cancel="onCancel" />

@@ -1,0 +1,89 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<!-- 菜单视图（原 product-shop-list）：一张白卡内搜索、筛选、计数与行列表 -->
+<view wx:elif="{{view === 'menu'}}" class="page">
+  <view class="panel">
+    <search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <view class="drops">
+      <picker class="drop-wrap" range="{{shopTypeNames}}" value="{{shopTypeIdx}}" bindchange="onShopType">
+        <view class="drop"><text class="ellipsis">{{shopTypeNames[shopTypeIdx]}}</text><view class="down"></view></view>
+      </picker>
+      <view class="drop-wrap" hover-class="hover-op" bindtap="onTags"><view class="drop"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
+    </view>
+    <view class="m-count">现有商品{{total}}件</view>
+    <view wx:for="{{list}}" wx:key="id" class="m-row" hover-class="hover" data-id="{{item.id}}" bindtap="onOpen">
+      <view class="flex-1">
+        <view class="m-top"><text class="flex-1 ellipsis">{{item.name}}</text><text class="m-price">售价{{item.price}}</text></view>
+        <view class="m-line ellipsis">描述：{{item.description}}</view>
+        <view class="m-src ellipsis">商品来源：{{item.shopName}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</view>
+<!-- 企业商品库 -->
+<view wx:else class="page">
+  <filter-grid wx:if="{{gridMode === 'type'}}" tabs="{{['商品类型']}}" items="{{typeItems}}" value="{{typeValue}}" collapse="{{2}}" bind:change="onTypeGrid" />
+  <filter-grid wx:else items="{{catalogItems}}" value="{{catalogId}}" bind:change="onCatalog" />
+  <view class="panel">
+    <search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <view class="drops">
+      <picker class="drop-wrap" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
+        <view class="drop"><text class="ellipsis">{{typeNames[typeIdx]}}</text><view class="down"></view></view>
+      </picker>
+      <view class="drop-wrap" hover-class="hover-op" bindtap="onTags"><view class="drop"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
+    </view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="pc-wrap" data-id="{{item.id}}" bindtap="onOpen">
+    <view wx:if="{{batch}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+    <view class="pc" hover-class="{{batch ? '' : 'pc-hover'}}">
+      <view class="pc-head">
+        <text class="flex-1 ellipsis">商品ID:{{item.id}}</text>
+        <text class="pc-status">{{item.statusName}}</text>
+      </view>
+      <view class="pc-body">
+        <image class="pc-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
+        <view class="flex-1">
+          <view class="pc-title">
+            <text class="pc-name ellipsis">{{item.name}}</text>
+            <text class="pc-type">{{item.typeName}}</text>
+            <text class="pc-price">¥{{item.price}}</text>
+          </view>
+          <view wx:if="{{item.description}}" class="pc-desc ellipsis-2">{{item.description}}</view>
+          <view wx:if="{{item.tags.length}}" class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag">{{t}}</text></view>
+        </view>
+      </view>
+      <view class="pc-note"><text class="flex-1 ellipsis">所属门店：{{item.shopName}}</text><text class="pc-time">{{item.time}}</text></view>
+      <view wx:if="{{!batch}}" class="pc-foot">
+        <view class="pc-dots" hover-class="btn-hover" hover-stop-propagation data-i="{{index}}" catchtap="onMore">···</view>
+        <view class="pc-btn" hover-class="btn-hover" hover-stop-propagation data-i="{{index}}" catchtap="onToggleStatus">{{item.status === 'OFF' ? '上架' : '下架'}}</view>
+        <view class="pc-btn" hover-class="btn-hover" hover-stop-propagation data-id="{{item.id}}" catchtap="onEdit">编辑</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<block wx:if="{{allowed}}">
+  <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="{{nameLike || catalogId || typeIdx || shopTypeIdx || tagText !== '不限标签' ? '没有符合条件的商品' : '暂无商品'}}" />
+  <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+</block>
+
+<!-- 底栏（原 Table 页脚 AtTabBar） -->
+<block wx:if="{{allowed && view === 'all'}}">
+  <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增商品" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
+  <block wx:else>
+    <view class="strip-ph"></view>
+    <view class="check-strip">
+      <text class="strip-act" hover-class="hover-op" bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</text>
+      已选择<text class="strip-num">{{checkedCount}}</text>条数据
+      <text class="strip-act" hover-class="hover-op" bindtap="onClearCheck">取消选择</text>
+    </view>
+    <bottom-bar variant="tool" confirm-text="编辑标签" confirm-icon="{{icons.tag}}" cancel-text="回收" cancel-icon="{{icons.trash}}" bind:confirm="onBatchTags" bind:cancel="onRecycle">
+      <view class="t-extra" hover-class="t-extra-hover" bindtap="onCancelBatch">
+        <image class="t-extra-icon" src="{{icons.batch}}" mode="aspectFit" />
+        <text>取消编辑</text>
+      </view>
+    </bottom-bar>
+  </block>
+</block>

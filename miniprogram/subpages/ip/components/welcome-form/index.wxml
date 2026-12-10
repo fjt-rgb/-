@@ -1,0 +1,59 @@
+<view class="wf">
+  <view class="f {{errors.welcomeMsgContent ? 'err' : ''}}" id="wf-welcomeMsgContent">
+    <view class="lb">欢迎语内容</view>
+    <textarea class="ta" maxlength="1000" value="{{value.welcomeMsgContent}}" placeholder="请输入欢迎语" data-k="welcomeMsgContent" bindinput="onInput" auto-height />
+    <view class="nick" bindtap="onNick">[插入用户昵称]</view>
+  </view>
+  <view class="f row {{errors.tableUrlTitle ? 'err' : ''}}" id="wf-tableUrlTitle"><view class="lb">标题<text class="req">*</text></view><input class="ip" value="{{value.tableUrlTitle}}" placeholder="请输入标题" data-k="tableUrlTitle" bindinput="onInput" /></view>
+  <view class="f row"><view class="lb">摘要</view><input class="ip" value="{{value.tableUrlDesc}}" placeholder="请输入摘要" data-k="tableUrlDesc" bindinput="onInput" /></view>
+  <view class="f row"><view class="lb">有效期</view><input class="ip" type="number" value="{{value.tableLinkExpire}}" placeholder="请输入有效期(分钟)" data-k="tableLinkExpire" bindinput="onInput" /></view>
+  <view class="f">
+    <view class="lb">封面</view>
+    <image-upload value="{{covers.length ? covers : []}}" max="{{1}}" bind:change="onCover" />
+    <view wx:if="{{!covers.length}}" class="hint">未上传时使用默认封面</view>
+  </view>
+  <view class="f row"><view class="lb">消息提醒</view><view class="flex-1"></view><switch checked="{{!value.noticeType}}" color="#13c2c2" bindchange="onNotice" /></view>
+  <picker range="{{tableTypes}}" range-key="label" value="{{typeIdx}}" bindchange="onType">
+    <view class="f row"><view class="lb">链接类型</view><view class="ip v">{{tableTypes[typeIdx].label}}</view><view class="chev"></view></view>
+  </picker>
+  <block wx:if="{{value.tableType === 'platformWeapp'}}">
+    <view class="f row {{errors.tableAppId ? 'err' : ''}}" id="wf-tableAppId"><view class="lb">小程序ID<text class="req">*</text></view><input class="ip" value="{{value.tableAppId}}" placeholder="请输入小程序ID" data-k="tableAppId" bindinput="onInput" /></view>
+    <view class="f row {{errors.tableOriginalId ? 'err' : ''}}" id="wf-tableOriginalId"><view class="lb">原始ID<text class="req">*</text></view><input class="ip" value="{{value.tableOriginalId}}" placeholder="请输入小程序原始ID" data-k="tableOriginalId" bindinput="onInput" /></view>
+    <view class="f row {{errors.tablePath ? 'err' : ''}}" id="wf-tablePath"><view class="lb">路径<text class="req">*</text></view><input class="ip" value="{{value.tablePath}}" placeholder="请输入小程序路径" data-k="tablePath" bindinput="onInput" /></view>
+  </block>
+  <view wx:else class="f row {{errors.tableLink ? 'err' : ''}}" id="wf-tableLink"><view class="lb">链接<text class="req">*</text></view><input class="ip" value="{{value.tableLink}}" placeholder="请输入地址" data-k="tableLink" bindinput="onInput" /></view>
+  <view class="f row"><view class="lb">支付宝链接</view><input class="ip" value="{{value.zfbRedirect}}" placeholder="请输入支付宝链接" data-k="zfbRedirect" bindinput="onInput" /></view>
+
+  <view wx:for="{{atts}}" wx:key="k" class="att">
+    <image class="att-pic" src="{{item.pic}}" mode="aspectFill" />
+    <view class="flex-1"><view class="att-t">{{item.label}}</view><view wx:if="{{item.title}}" class="att-d ellipsis">{{item.title}}</view></view>
+    <view class="att-op" data-i="{{index}}" bindtap="onAttEdit">编辑</view>
+    <view class="att-op" data-i="{{index}}" data-d="-1" bindtap="onAttMove">上移</view>
+    <view class="att-op" data-i="{{index}}" data-d="1" bindtap="onAttMove">下移</view>
+    <view class="att-op del" data-i="{{index}}" bindtap="onAttDel">删除</view>
+  </view>
+  <view class="add" bindtap="onAttAdd">+ 新增欢迎语附件</view>
+</view>
+
+<popup show="{{!!edit}}" title="{{editIdx < 0 ? '新增附件' : '编辑附件'}}" bind:close="onEditClose">
+  <view wx:if="{{edit}}" class="pe">
+    <block wx:if="{{edit.type === 'image'}}">
+      <view class="f"><view class="lb">图片</view><image class="pe-pic" src="{{edit.imageUrl || defaultCover}}" mode="aspectFill" data-k="imageUrl" bindtap="onEditPic" /></view>
+    </block>
+    <block wx:elif="{{edit.type === 'link'}}">
+      <view class="f row"><view class="lb">标题</view><input class="ip" value="{{edit.linkTrackConfig.urlTitle}}" placeholder="请输入标题" data-k="linkTrackConfig.urlTitle" bindinput="onEditInput" /></view>
+      <view class="f row"><view class="lb">摘要</view><input class="ip" value="{{edit.linkTrackConfig.urlDesc}}" placeholder="请输入摘要" data-k="linkTrackConfig.urlDesc" bindinput="onEditInput" /></view>
+      <view class="f row"><view class="lb">链接</view><input class="ip" value="{{edit.link}}" placeholder="请输入地址" data-k="link" bindinput="onEditInput" /></view>
+      <view class="f row"><view class="lb">有效期</view><input class="ip" type="number" value="{{edit.linkExpire}}" placeholder="请输入有效期(分钟)" data-k="linkExpire" bindinput="onEditInput" /></view>
+      <view class="f"><view class="lb">封面</view><image class="pe-pic" src="{{edit.linkTrackConfig.urlPic || defaultCover}}" mode="aspectFill" data-k="linkTrackConfig.urlPic" bindtap="onEditPic" /></view>
+    </block>
+    <block wx:else>
+      <view class="f row"><view class="lb">标题</view><input class="ip" value="{{edit.miniprogram.title}}" placeholder="请输入小程序标题" data-k="miniprogram.title" bindinput="onEditInput" /></view>
+      <view class="f row"><view class="lb">小程序ID</view><input class="ip" value="{{edit.miniprogram.appId}}" placeholder="请输入小程序ID" data-k="miniprogram.appId" bindinput="onEditInput" /></view>
+      <view class="f row"><view class="lb">原始ID</view><input class="ip" value="{{edit.originalId}}" placeholder="请输入小程序原始ID" data-k="originalId" bindinput="onEditInput" /></view>
+      <view class="f row"><view class="lb">路径</view><input class="ip" value="{{edit.miniprogram.page}}" placeholder="请输入小程序路径" data-k="miniprogram.page" bindinput="onEditInput" /></view>
+      <view class="f"><view class="lb">封面</view><image class="pe-pic" src="{{edit.miniprogram.picUrl || defaultCover}}" mode="aspectFill" data-k="miniprogram.picUrl" bindtap="onEditPic" /></view>
+    </block>
+  </view>
+  <view slot="footer" class="pe-ok" bindtap="onEditOk">确定</view>
+</popup>

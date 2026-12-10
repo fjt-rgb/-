@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "新建标签组",
+  "usingComponents": { "bottom-bar": "/components/bottom-bar/index", "empty": "/components/empty/index" }
+}

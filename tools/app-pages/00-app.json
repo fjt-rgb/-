@@ -1,0 +1,8 @@
+{
+  "subpackages": [
+    { "root": "pages/subpackage/attachment", "name": "pkg-app-attach", "pages": ["attachment-edit/index"] },
+    { "root": "pages/subpackage/success", "name": "pkg-app-success", "pages": ["index"] },
+    { "root": "pages/subpackage/template", "name": "pkg-app-template", "pages": ["index"] },
+    { "root": "pages/subpackage/secondMenu", "name": "pkg-app-menu", "pages": ["index"] }
+  ]
+}

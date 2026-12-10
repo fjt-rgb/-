@@ -1,0 +1,192 @@
+[
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-01",
+  "hash": "#s=home",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务首页 · 任务 / 计划 / 管理三 Tab",
+  "sub": "橙色 InfoPage：头卡创建入口、统计、类型、工具、最新动态；管理 Tab 八个入口",
+  "caption": "左：任务 Tab，「目前暂未完成任务数 22 个」与折线数据都是代码写死的；中：计划 Tab，计划类型与任务类型共用页签下标；右：管理 Tab，无头卡。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-02",
+  "hash": "#s=home-state",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务首页 · 首屏、自定义日期与工具二级页",
+  "sub": "统计先显示 0；日期范围自定义浮层；任务优先级二级菜单",
+  "caption": "左：首屏数据未返回时统计为 0、「22」照常显示、自定义类型为「暂无数据」、动态为「暂无相关动态信息」；中：日期范围「自定义」的多选日历浮层；右：任务工具「任务优先级」进公共二级菜单，三档说明写死。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-03",
+  "hash": "#s=list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务列表 · 筛选、操作与批量",
+  "sub": "分组格、搜索、类型 / 标签；「...」菜单；批量编辑标签与回收",
+  "caption": "左：主屏，筛选类型只有「分组」，数字框显示完成数 / 总数与阶段；左二：「...」只有关闭 / 开启与删除；右二：批量模式与「已选择 N 条数据」；右：回收确认「确定要回收N条任务吗?」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-04",
+  "hash": "#s=detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务详情（企微 / 项目类）· 任务 Tab",
+  "sub": "青色 InfoPage，标题「任务」+「...」；导航菜单与删除确认",
+  "caption": "左：任务 Tab 长屏：任务数据、任务内容、任务标签、子任务、任务计划、任务动态；中：「...」菜单关闭 / 导出 / 编辑 / 删除；右：删除确认「确认删除此任务？」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-05",
+  "hash": "#s=detail-exec",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务详情 · 执行 Tab 与报名审核",
+  "sub": "企微 / 项目类执行列表；达人类报名列表、报名详情、审核确认",
+  "caption": "左：企微 / 项目类执行 Tab，页签执行 / 奖励 / 排行；左二：达人类报名列表，行内按钮报名详情、笔记详情、通过、驳回、审核通过；右二：报名详情全屏抽屉；右：审核确认标题固定为「驳回提示」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-06",
+  "hash": "#s=detail-data",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务详情 · 数据 Tab 与设置 Tab",
+  "sub": "执行统计与写死折线；设置项；任务执行人员抽屉",
+  "caption": "左：数据 Tab，「新增数」折线数据全为 0；中：设置 Tab，执行时间一行显示的是创建时间，执行方式 / 时间都不可改；右：任务执行人员抽屉。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-07",
+  "hash": "#s=sub",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "子任务、计划任务与导出任务",
+  "sub": "task-sublist、plan-task-list、task-export",
+  "caption": "左：子任务列表（标题仍是「任务列表」）；中：计划任务，任务数恒为 0/0；右：导出任务，第二组两行都写「结束时间」，导出只弹「导出成功」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-08",
+  "hash": "#s=create-qw",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "创建 / 编辑任务（通用表单）",
+  "sub": "任务 / 设置两个 Tab；附件浮层；保存校验",
+  "caption": "左：创建企微朋友圈任务长屏；左二：私聊群发选好截止时间与执行人后，附件浮层图片 / 视频 / 网页 / 小程序；右二：设置 Tab 四行；右：保存时缺执行人 toast「请选择任务负责人」，截止时间不校验。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-09",
+  "hash": "#s=time",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "时间设置与附件项",
+  "sub": "addTime 日历与选项；设置重复浮层；添加网页 / 小程序附件",
+  "caption": "左：时间设置；左二：设置重复浮层，取消与确定都只是关闭；右二：网页附件，页标题固定「添加任务」；右：小程序附件，缺 APPID 时提示「请填写APPID」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-10",
+  "hash": "#s=talent",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "达人任务表单（task-form）",
+  "sub": "基本信息 / 设置两 Tab；结算方式；余额不足；分享权限",
+  "caption": "左：基本信息长屏，其他设置折叠项展开；左二：设置 Tab 选线上预付，底部出现须知与预付款；右二：余额不足弹窗「充值」；右：分享权限浮层。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-11",
+  "hash": "#s=fields",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "达人报名信息与门店地址",
+  "sub": "选项标签与已选卡；自定义报名选项；门店地址列表与输入",
+  "caption": "左：达人报名信息，达人等级、粉丝数锁定；左二：自定义报名选项浮层；右二：门店地址，底部左「保存」右「新增」；右：新增 / 编辑地址浮层。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-12",
+  "hash": "#s=inspection",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "巡检任务",
+  "sub": "创建巡检任务；任务负责人范围；巡检任务项",
+  "caption": "左：创建巡检任务；左二：StaffSelector「请选择」浮层；右二：巡检任务项（浮层标题仍为「自定义报名选项」）；右：未选任何项时的空状态。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-13",
+  "hash": "#s=plan-list",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "计划列表",
+  "sub": "分组 / 状态筛选；大封面计划卡；批量回收",
+  "caption": "左：主屏，计划卡任务数恒为 0/0；中：筛选「状态」开启 / 关闭，空列表显示「暂无数据」；右：批量回收确认「确定要回收N条计划吗?」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-14",
+  "hash": "#s=plan-detail",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "计划详情",
+  "sub": "计划 / 任务 / 设置三 Tab；添加任务组",
+  "caption": "左：计划 Tab，自绘头无标题、无「...」；左二：任务 Tab，按计划内分组列任务；右二：设置 Tab，成员加减与计划分组 / 标签 / 模版；右：添加任务组弹窗「添加分组」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-15",
+  "hash": "#s=plan-form",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "创建计划与计划内分组",
+  "sub": "plan-addAndEdit 两 Tab；图标浮层；plan-group 二级与更多管理",
+  "caption": "左：创建计划长屏；左二：设置 Tab 只有计划标签，叠加图标浮层；右二：计划内分组「对应任务」；右：更多管理菜单移除任务 / 删除该分组。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-16",
+  "hash": "#s=plan-member",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "计划 / 任务负责人",
+  "sub": "plan-staff-list 列表、菜单与删除模式",
+  "caption": "左：成员列表，标题按类型显示；中：「...」菜单新增成员 / 删除成员；右：删除模式单选 +「确认移除」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-17",
+  "hash": "#s=group",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "任务分组与选择任务",
+  "sub": "template-group-list 一级 / 二级；task-select-list",
+  "caption": "左：一级分组，行内无数量；左二：添加分组弹窗；右二：二级「关联任务」，底部添加任务 / 更多管理；右：选择任务，「加任务 / 已添加」。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-18",
+  "hash": "#s=pick",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "选择分组与风险级 / 优先级",
+  "sub": "group-select-list；task-risk-list；添加弹窗",
+  "caption": "左：分组列表，当前分组打勾，末尾「不选择分组」；中：任务风险级，行不可点；右：添加弹窗，名称 + 简介。示意数据，不是运行截图。"
+ },
+ {
+  "src": "docs/design/_mockups/06-task/index.html",
+  "slug": "ui-task-19",
+  "hash": "#s=action",
+  "selector": ".board:not([hidden])",
+  "width": 1440,
+  "title": "新增动作（action-edit）",
+  "sub": "旧版日历动作表单：基础信息、群发文案与附件、重复",
+  "caption": "左：创建任务长屏，开启重复；中：附件「操作」菜单上移 / 下移 / 编辑 / 删除；右：名称为空 toast「请输入动作名称」。当前没有入口能打开此页。示意数据，不是运行截图。"
+ }
+]

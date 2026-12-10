@@ -1,0 +1,14 @@
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.card { margin: 24rpx; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.head { display: flex; align-items: center; padding: 20rpx 24rpx; border-bottom: 1rpx solid #f2f2f2; }
+.copy { width: 36rpx; height: 36rpx; margin-right: 12rpx; flex: none; }
+.no { flex: 1; min-width: 0; font-size: 28rpx; color: #333; }
+.time { flex: none; margin-left: 12rpx; font-size: 24rpx; color: #13c2c2; }
+.row { display: flex; align-items: center; padding: 20rpx 24rpx; border-bottom: 1rpx solid #f7f7f7; }
+.thumb { width: 88rpx; height: 88rpx; margin-right: 16rpx; border-radius: 8rpx; flex: none; }
+.main { flex: 1; min-width: 0; }
+.name { font-size: 28rpx; color: #333; }
+.note { margin-top: 4rpx; font-size: 24rpx; color: var(--color-text-3); }
+.qty { flex: none; margin-left: 12rpx; font-size: 26rpx; color: var(--color-text-2); }
+.foot { padding: 24rpx; text-align: right; font-size: 28rpx; color: #13c2c2; }
+.card-hover { background: #fafafa; }

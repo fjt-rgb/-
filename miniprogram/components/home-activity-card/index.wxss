@@ -1,0 +1,20 @@
+/* 灰底统计条（原 .statis：#f7f7f7 底、竖分隔、数字 32 / 名称 28 → 打磨为 34 粗 / 24 次要色） */
+.statis { display: flex; align-items: center; background: #f7f7f7; padding: 24rpx 0; margin: 32rpx 0 16rpx; border-radius: 8rpx; text-align: center; }
+.item { flex: 1; min-width: 0; padding: 0 12rpx; border-right: 1rpx solid rgba(0,0,0,.07); }
+.item:last-child { border-right: none; }
+.num { font-size: 34rpx; line-height: 1.4; color: #333; font-weight: 600; }
+.num.na { color: #ccc; font-weight: normal; }
+.name { margin-top: 4rpx; font-size: 24rpx; color: #999; }
+/* 服务指引 / 常用工具 */
+.sec { color: #333; }
+.sec-title { display: flex; justify-content: space-between; align-items: center; padding-top: 24rpx; font-size: 28rpx; font-weight: 600; }
+.sec-extra { display: flex; align-items: center; font-size: 26rpx; font-weight: normal; color: #999; }
+.row { display: flex; align-items: center; min-height: 88rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 28rpx; }
+.row:last-child { border-bottom: none; }
+.guide-name { flex: 1; min-width: 0; color: #4690ff; }
+.tool-icon { width: 40rpx; height: 40rpx; margin-right: 12rpx; flex: none; }
+.tool-name { flex: 1; }
+.chev { flex: none; width: 14rpx; height: 14rpx; border-top: 3rpx solid #ccc; border-right: 3rpx solid #ccc; transform: rotate(45deg); margin: 0 6rpx 0 8rpx; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hover { background: #f7f7f7; }
+.hover-text { opacity: .6; }

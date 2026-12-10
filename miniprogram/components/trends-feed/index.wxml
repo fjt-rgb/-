@@ -1,0 +1,34 @@
+<view class="trends">
+  <view wx:for="{{years}}" wx:key="y" wx:for-item="Y">
+    <view class="year">{{Y.y}}年</view>
+    <view wx:for="{{Y.months}}" wx:key="m" wx:for-item="M">
+      <view class="month">{{M.m}}月</view>
+      <view wx:for="{{M.days}}" wx:key="d" wx:for-item="D" class="day">
+        <view class="dt"><view class="dn">{{D.d}}</view><view class="dw">{{D.week}}</view></view>
+        <view class="items">
+          <view wx:for="{{D.items}}" wx:key="key" class="it" hover-class="hover" data-link="{{item.link}}" data-idx="{{item.idx}}" bindtap="onItem">
+            <view class="main">
+              <view class="tt">
+                <image class="ok" src="https://feibingassets.su.bcebos.com/common/%E6%AD%A3%E7%A1%AE.svg" />
+                <text class="ellipsis">{{item.title}}</text>
+              </view>
+              <view class="op">
+                <ww-open-data wx:if="{{qy && item.operator}}" type="userName" openid="{{item.operator}}" corpid="{{item.sellerId}}" />
+                <text wx:elif="{{item.operator}}">{{item.operator}}</text>
+                <text class="act">{{item.action}}</text>
+                <text wx:if="{{item.sub}}" class="sub">{{item.sub}}</text>
+              </view>
+              <view class="tm">{{item.time}}</view>
+            </view>
+            <view wx:if="{{item.link}}" class="chev"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!years.length}}" class="none">
+    <text wx:if="{{loading}}">加载中…</text>
+    <text wx:elif="{{error}}" class="retry" bindtap="onRetry">加载失败，点击重试</text>
+    <text wx:else>{{emptyText}}</text>
+  </view>
+</view>

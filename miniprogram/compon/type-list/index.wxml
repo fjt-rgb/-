@@ -1,0 +1,32 @@
+<!-- 类型列表：manage（分组列表 + 新增分类 / 新增类型）/ pick（分组宫格） -->
+<view class="page">
+  <block wx:if="{{mode === 'manage'}}">
+    <view class="card add" hover-class="hover" bindtap="onAddCatalog"><view class="plus">+</view>新增分类</view>
+    <view wx:for="{{groups}}" wx:key="id" wx:for-item="g" wx:for-index="gi" class="card">
+      <view class="card-h">{{g.name}}</view>
+      <view wx:for="{{g.items}}" wx:key="id" class="row" hover-class="hover" data-g="{{gi}}" data-i="{{index}}" bindtap="onView">
+        <image class="ic" src="{{item.logo}}" mode="aspectFit" lazy-load />
+        <view class="nm ellipsis">{{item.title}}</view>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view wx:for="{{groups}}" wx:key="id" wx:for-item="g" wx:for-index="gi" class="card">
+      <view class="card-h">{{g.name}}</view>
+      <view class="grid">
+        <view wx:for="{{g.items}}" wx:key="id" class="cell {{item.disabled ? 'off' : ''}}" hover-class="hover" data-g="{{gi}}" data-i="{{index}}" bindtap="onPick">
+          <image class="gi" src="{{item.logo}}" mode="aspectFit" lazy-load />
+          <view class="gn ellipsis">{{item.title || '-'}}</view>
+          <view wx:if="{{g.sys}}" class="sys">系统</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+  <empty wx:elif="{{state === 'empty'}}" text="{{mode === 'pick' ? '暂无可用类型' : '暂无类型'}}" />
+
+  <bottom-bar wx:if="{{mode === 'manage'}}" cancel-text="取消" confirm-text="新增类型" bind:cancel="onCancel" bind:confirm="onAddType" />
+</view>

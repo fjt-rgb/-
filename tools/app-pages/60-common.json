@@ -1,0 +1,16 @@
+{
+  "subpackages": [
+    {
+      "root": "compon",
+      "name": "pkg-comp",
+      "pages": [
+        "staff-picker/index",
+        "tag-picker/index",
+        "type-list/index",
+        "type-form/index",
+        "catalog-list/index",
+        "trends-list/index"
+      ]
+    }
+  ]
+}

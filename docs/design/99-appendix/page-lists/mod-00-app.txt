@@ -1,0 +1,19 @@
+pages/index/guide/index	服务指引
+pages/index/me/index	我
+pages/me/index	我的
+subpages/search-city/index	SOP
+pages/subpackage/attachment/attachment-edit/index	添加附件
+pages/subpackage/success/index	
+pages/subpackage/template/template-list/index	模板管理
+pages/subpackage/template/template-manage-list/index	模板管理
+pages/subpackage/secondMenu/index	
+pages/subpackage/sidebar/bind-desk/batch-add/index	批量下载桌台码
+pages/subpackage/sidebar/bind-desk/poster/index	选择海报模版
+native/page/commonpage/navigator/navigator	
+native/page/workspace/productAdd/productAdd	堂食设置
+native/page/workspace/assistantShopList/index	
+native/page/workspace/product/product	
+native/page/workspace/takeaway/catalogs_ta/catalogs_ta	
+native/page/workspace/takeaway/productAdd_ta/productAdd_ta	外卖设置
+native/page/workspace/couponActivity/couponList/couponList	优惠券
+native/page/workspace/couponActivity/createCoupon/createCoupon	

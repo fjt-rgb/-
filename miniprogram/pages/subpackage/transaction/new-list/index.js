@@ -1,0 +1,83 @@
+/**
+ * 订单列表（原 pages/subpackage/transaction/new-list）：?shopId=
+ * 重构：走统一请求层，失败显示错误态；搜索（订单号 / 商品名）、排序、交易标签 TRANSACTION_TAG 都进请求；
+ *       数量显示 quantity、商品图取 goodsPic、金额统一 ¥0.00；批量能力未做前隐藏「批量操作」；
+ *       空状态「暂无 X 的订单」+「查看全部状态」；页面内校验管理员
+ */
+const pagedList = require('../../../../behaviors/paged-list');
+const svc = require('../../../../services/trade');
+const { go, openPage } = require('../../../../utils/nav');
+const { formatDate } = require('../../../../utils/util');
+const { getStaffPosition } = require('../../../../utils/seller');
+
+const GOODS_IMG = 'https://fbbc.cdn.bcebos.com/20250208/f1e7aaeb3fd34848abc9c0e34a71fc09.jpg';
+const SHOP_IMG = 'https://fbbc.cdn.bcebos.com/20241203/2b136c0303d54a66ad395214ce50d75f.png';
+
+Page({
+  behaviors: [pagedList],
+  data: {
+    allowed: true,
+    nameLike: '',
+    statusNames: svc.STATUS.map((s) => s.name),
+    statusIdx: 0,
+    sortAsc: false,
+    tagText: '不限标签',
+    shopImg: SHOP_IMG,
+  },
+
+  async onLoad(q) {
+    this.shopId = q.shopId || '';
+    this.tags = [];
+    const pos = await getStaffPosition().catch(() => '');
+    if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
+    this.reload();
+  },
+  onPullDownRefresh() { if (this.data.allowed) this.reload(); else wx.stopPullDownRefresh(); },
+  onReachBottom() { if (this.data.allowed) this.loadMore(); },
+
+  async fetchPage({ pageNum, pageSize }) {
+    const params = { pageNum, pageSize, sort: `createdTime,${this.data.sortAsc ? 'asc' : 'desc'}` };
+    const status = svc.STATUS[this.data.statusIdx].value;
+    if (status !== '') params.status = status;
+    if (this.shopId) params.shopId = this.shopId;
+    if (this.data.nameLike) params.nameLike = this.data.nameLike;
+    if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
+    const res = await svc.list(params, { silent: true });
+    return { data: (res.data || []).map(this.decorate), total: res.total || 0 };
+  },
+  decorate(o) {
+    const meta = svc.parseJSON(o.metadata, {}) || {};
+    const tagList = svc.parseJSON(meta.tagList, []) || [];
+    return {
+      id: o.id,
+      shopName: o.shopName || '-',
+      statusName: o.statusName || svc.statusName(o.status),
+      items: (o.items || []).map((it, i) => ({
+        k: `${it.productId || ''}${i}`, name: it.productName || '--', img: it.goodsPic || GOODS_IMG,
+        price: svc.yuan(it.unitPrice), quantity: it.quantity || 1,
+      })),
+      tags: (o.tags && o.tags.length ? o.tags : tagList).map((t) => t.name).filter(Boolean),
+      time: formatDate(o.createdTime, 'YYYY/MM/DD HH:mm'),
+      total: svc.yuan(o.totalFee),
+    };
+  },
+
+  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  onSort() {
+    wx.showActionSheet({
+      itemList: [`创建时间${this.data.sortAsc ? '（升序）' : '（降序）'}`, '切换为' + (this.data.sortAsc ? '降序' : '升序')],
+      success: ({ tapIndex }) => { if (tapIndex === 1) { this.setData({ sortAsc: !this.data.sortAsc }); this.reload(); } },
+    });
+  },
+  onStatus(e) { this.setData({ statusIdx: Number(e.detail.value) }); this.reload(); },
+  onAllStatus() { this.setData({ statusIdx: 0 }); this.reload(); },
+  async onTags() {
+    const r = await openPage(`/compon/tag-picker/index?mode=flat&categoryCode=TRANSACTION_TAG&title=${encodeURIComponent('选择交易标签')}`, { selected: this.tags }).catch(() => null);
+    if (!r) return;
+    this.tags = r.list || [];
+    const n = this.tags.length;
+    this.setData({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
+    this.reload();
+  },
+  onOpen(e) { go(`/pages/subpackage/transaction/transaction-detail/index?id=${e.currentTarget.dataset.id}`); },
+});

@@ -1,0 +1,16 @@
+<view class="wp">
+  <view wx:if="{{text}}" class="msg"><view class="av"></view><view class="bubble text">{{text}}</view></view>
+  <view wx:for="{{items}}" wx:key="k" class="msg">
+    <view class="av"></view>
+    <image wx:if="{{item.type === 'image'}}" class="bubble img" src="{{item.pic}}" mode="aspectFill" />
+    <view wx:elif="{{item.type === 'mp'}}" class="bubble mp">
+      <view class="mp-t ellipsis">{{item.title}}</view>
+      <image class="mp-pic" src="{{item.pic}}" mode="aspectFill" />
+      <view class="mp-f">小程序</view>
+    </view>
+    <view wx:else class="bubble link">
+      <view class="l-t ellipsis-2">{{item.title}}</view>
+      <view class="l-b"><text class="l-d ellipsis-2">{{item.desc}}</text><image wx:if="{{item.pic}}" class="l-pic" src="{{item.pic}}" mode="aspectFill" /></view>
+    </view>
+  </view>
+</view>

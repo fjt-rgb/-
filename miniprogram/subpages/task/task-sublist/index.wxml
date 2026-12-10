@@ -1,0 +1,6 @@
+<view class="count">现有子任务{{total}}个</view>
+<task-card wx:for="{{list}}" wx:key="id" item="{{item}}" mode="brief" person="exec" bind:open="onOpen" />
+<view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+<empty wx:elif="{{empty}}" />
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>

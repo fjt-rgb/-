@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "选择",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "stream-card": "../components/stream-card/index",
+    "seller-card": "../components/seller-card/index"
+  }
+}

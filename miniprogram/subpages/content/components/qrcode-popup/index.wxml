@@ -1,0 +1,13 @@
+<popup show="{{show}}" title="{{kind}}码" bind:close="onClose">
+  <view class="body">
+    <view class="card">
+      <view class="ch"><view class="ct">{{kind}}码</view><view class="cn ellipsis">{{name}}</view></view>
+      <view class="qr">
+        <image wx:if="{{url}}" src="{{url}}" mode="widthFix" show-menu-by-longpress />
+        <view wx:else class="ld">{{loading ? '生成中…' : '生成失败'}}</view>
+      </view>
+      <view class="note">扫{{kind}}码·分享{{kind}}</view>
+    </view>
+    <view class="save {{url ? '' : 'dis'}}" bindtap="onSave">保存到相册</view>
+  </view>
+</popup>

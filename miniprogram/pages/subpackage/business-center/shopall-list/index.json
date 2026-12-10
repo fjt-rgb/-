@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "企业列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tabs": "/components/tabs/index",
+    "seller-list-view": "../components/seller-list-view/index"
+  }
+}

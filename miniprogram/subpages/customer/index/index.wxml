@@ -1,0 +1,116 @@
+<!-- 客户首页（复刻原 InfoPage：橙色头 + 头卡；客户 / 客户群 / 管理 底部图片 Tab） -->
+<info-shell title="客户" tabs="{{tabs}}" current="{{tab}}" hero="{{tab < 2}}"
+  hero-icon="{{HEROES[tab].icon}}" hero-title="{{HEROES[tab].title}}" hero-desc="{{HEROES[tab].desc}}" bind:tab="onTab">
+
+  <!-- 客户 -->
+  <block wx:if="{{tab === 0}}">
+    <view class="ocard" hover-class="hover" bindtap="onAllCustomers">
+      <view class="ocard-title"><text>企业全部客户数</text><view class="chev"></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view wx:if="{{first}}" class="sk sk-num"></view>
+          <view wx:else class="statis-lg-num">{{cust.total}}<text class="statis-lg-unit">个</text></view>
+          <view class="statis-lg-name">今日新增<text class="side-num">{{cust.today}}</text>位</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>客户数据</text></view>
+      <empty wx:if="{{tilesErr}}" type="error" text="加载失败" action="重试" bind:action="loadCustomer" />
+      <view wx:else class="tiles">
+        <view wx:for="{{tiles}}" wx:key="name" class="tile">
+          <view class="tile-k">{{item.name}}</view>
+          <view wx:if="{{first}}" class="sk sk-v"></view>
+          <view wx:else class="tile-v">{{item.value}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>客户类型</text></view>
+      <view wx:if="{{typesState === 'loading'}}" class="ocard-body"><view class="sk sk-line"></view><view class="sk sk-line"></view></view>
+      <empty wx:elif="{{typesState === 'error'}}" type="error" text="加载失败" action="重试" bind:action="loadTypes" />
+      <empty wx:elif="{{!types.length}}" text="暂无客户类型" />
+      <block wx:else>
+        <view wx:for="{{types}}" wx:key="id" class="type" hover-class="hover" data-id="{{item.id}}" bindtap="onType">
+          <image class="type-ic" src="{{item.logo}}" mode="aspectFit" />
+          <text class="type-t ellipsis">{{item.name}}</text>
+          <view class="chev"></view>
+        </view>
+        <view class="look" hover-class="hover" bindtap="onAllCustomers">查看全部<view class="chev sm"></view></view>
+      </block>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>客户基础</text></view>
+      <view class="ops">
+        <view class="op" hover-class="hover" bindtap="onCustTag"><image class="op-ic" src="{{CUST_TAG_ICON}}" /><text>客户标签</text></view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>最新动态</text><view class="extra" hover-class="hover-t" data-t="sellerMember" bindtap="onAllTrends">查看全部<view class="chev sm"></view></view></view>
+      <view class="ocard-body">
+        <trends-feed list="{{custTrends}}" loading="{{custTrendState === 'loading'}}" error="{{custTrendState === 'error'}}" bind:itemtap="onTrend" bind:retry="retryCustTrends" />
+      </view>
+    </view>
+  </block>
+
+  <!-- 客户群 -->
+  <block wx:elif="{{tab === 1}}">
+    <view class="ocard" hover-class="hover" bindtap="onAllGroups">
+      <view class="ocard-title"><text>企业全部客户群</text><view class="chev"></view></view>
+      <view class="statis-lg">
+        <view class="statis-lg-item">
+          <view wx:if="{{groupFirst}}" class="sk sk-num"></view>
+          <view wx:else class="statis-lg-num">{{group.total}}<text class="statis-lg-unit">个</text></view>
+          <!-- B1：共有群客户数无接口，显示「—」 -->
+          <view class="statis-lg-name">共有群客户<text class="side-num">—</text>位</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>客户群数据</text></view>
+      <empty wx:if="{{groupErr}}" type="error" text="加载失败" action="重试" bind:action="loadGroup" />
+      <view wx:else class="statis-list">
+        <view class="statis-cell"><view class="statis-data">{{group.total}}</view><view class="statis-name">客户群总数</view></view>
+        <view class="statis-cell"><view class="statis-data">{{group.month}}</view><view class="statis-name">本月新增</view></view>
+        <!-- B1：活跃客户群数无接口（原写死 26），显示「—」 -->
+        <view class="statis-cell"><view class="statis-data">—</view><view class="statis-name">活跃客户群数</view></view>
+      </view>
+      <view class="ocard-body">
+        <chart-options title="日期范围" items="{{['近7天', '近30天', rangeLabel]}}" current="{{range}}" bind:change="onRange" />
+        <chart-options title="选择指标" items="{{GROUP_METRICS}}" current="{{metric}}" bind:change="onMetric" />
+        <view wx:if="{{chartState === 'loading'}}" class="chart-ph">加载中…</view>
+        <empty wx:elif="{{chartState === 'error'}}" type="error" text="加载失败" action="重试" bind:action="loadChart" />
+        <line-chart wx:else x="{{x}}" series="{{series}}" legend="{{false}}" />
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>常用工具</text></view>
+      <view class="ops">
+        <view wx:for="{{TOOLS}}" wx:key="title" class="op" hover-class="hover" data-url="{{item.url}}" bindtap="onTool"><image class="op-ic" src="{{item.icon}}" /><text>{{item.title}}</text></view>
+      </view>
+    </view>
+
+    <view class="ocard">
+      <view class="ocard-title"><text>最新动态</text><view class="extra" hover-class="hover-t" data-t="selllerGroupChat" bindtap="onAllTrends">查看全部<view class="chev sm"></view></view></view>
+      <view class="ocard-body">
+        <trends-feed list="{{groupTrends}}" loading="{{groupTrendState === 'loading'}}" error="{{groupTrendState === 'error'}}" bind:itemtap="onTrend" bind:retry="retryGroupTrends" />
+      </view>
+    </view>
+  </block>
+
+  <!-- 管理（原 managerList：独立白卡） -->
+  <view wx:else class="manage">
+    <view wx:for="{{MENUS}}" wx:key="key" class="manage-item" hover-class="hover" data-i="{{index}}" bindtap="onMenu">
+      <image class="manage-icon" src="{{item.icon}}" mode="aspectFit" />
+      <view class="manage-text"><view class="manage-title">{{item.title}}</view><view class="manage-desc">{{item.desc}}</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>
+<date-range show="{{showRange}}" start="{{start}}" end="{{end}}" bind:close="onRangeClose" bind:confirm="onRangeOk" />

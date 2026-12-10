@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index"
+  }
+}

@@ -1,0 +1,35 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<view wx:elif="{{state === 'loading'}}"><view class="sk"></view><view class="sk tall"></view></view>
+<empty wx:elif="{{state === 'missing'}}" text="接龙不存在或已被删除" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="load" />
+<view wx:else class="page">
+  <!-- A32：接龙维度数据（原页拷贝自门店数据、恒为 0），只做浏览 / 参与人数与参与人列表 -->
+  <view class="ocard">
+    <!-- 标题行：「接龙」标识 + 名称（名称很短时不再像孤立的数字） -->
+    <view class="ocard-title"><text class="kind">接龙</text><text class="flex-1 ellipsis">{{name}}</text></view>
+    <view class="statis-lg">
+      <view class="statis-lg-item"><view class="statis-lg-num">{{views}}</view><view class="statis-lg-name">浏览人数</view></view>
+      <view class="statis-lg-item"><view class="statis-lg-num">{{actors}}</view><view class="statis-lg-name">参与人数</view></view>
+    </view>
+  </view>
+
+  <!-- 复刻原版 Tab「客户数据 / 渠道数据 / 群数据」+ 两列灰格；接龙维度无统计接口（A32），数值显示「—」 -->
+  <view class="ocard">
+    <tabs items="{{tabs}}" current="{{tab}}" bind:change="onTab" />
+    <view wx:if="{{tab === 0}}" class="grid">
+      <view wx:for="{{custFields}}" wx:key="*this" class="gi"><view class="gi-n">{{item}}</view><view class="gi-v">—</view></view>
+    </view>
+    <view wx:else class="none-row">暂无{{tabs[tab]}}</view>
+  </view>
+  <view class="ocard">
+    <view class="ocard-title">参与人<text wx:if="{{actors}}" class="extra">共 {{actors}} 人</text></view>
+    <view wx:for="{{list}}" wx:key="k" class="p-row">
+      <text class="idx">{{index + 1}}</text>
+      <image class="avatar" src="{{item.avatar}}" mode="aspectFill" lazy-load />
+      <text class="flex-1 ellipsis">{{item.name}}</text>
+      <text class="time">{{item.time}}</text>
+    </view>
+    <view wx:if="{{!list.length}}" class="none-row">暂无参与人</view>
+  </view>
+  <view wx:if="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>
+</view>

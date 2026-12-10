@@ -1,0 +1,84 @@
+<!-- 页签（原 AtTabs）：总览 / 使用统计 / 收入统计 / 画像统计 -->
+<view class="subtabs"><tabs items="{{subs}}" current="{{sub}}" bind:change="onSub" /></view>
+
+<block wx:if="{{sub === 0}}">
+  <yday-card id="yd" seller-id="{{sellerId}}" />
+  <realtime-card id="rt" seller-id="{{sellerId}}" />
+</block>
+
+<block wx:elif="{{sub === 1}}">
+  <view class="btns">
+    <view wx:for="{{usages}}" wx:key="*this" class="btn-u {{usage === index ? 'on' : ''}}" hover-class="btn-u-hover" data-i="{{index}}" bindtap="onUsage">{{item}}</view>
+  </view>
+  <block wx:if="{{usage === 0}}">
+    <card title="行为数据对比">
+      <chart-options title="日期范围" items="{{['近7天', '近30天']}}" current="{{cmpRange}}" bind:change="onCmpRange" />
+      <chart-options title="对比指标" items="{{['扫码次数', '扫码人数']}}" current="{{cmpMetric}}" bind:change="onCmpMetric" />
+      <view wx:if="{{st.cmp !== 'ready'}}" class="ph" hover-class="dph-hover" data-k="cmp" bindtap="onRetry">{{st.cmp === 'error' ? '加载失败，点击重试' : '加载中…'}}</view>
+      <line-chart wx:else x="{{cmp.x}}" series="{{cmp.series}}" legend="{{false}}" />
+    </card>
+    <card title="每日新增好友">
+      <chart-options title="日期范围" items="{{['近7天', '近30天']}}" current="{{addRange}}" bind:change="onAddRange" />
+      <view wx:if="{{st.add !== 'ready'}}" class="ph" hover-class="dph-hover" data-k="add" bindtap="onRetry">{{st.add === 'error' ? '加载失败，点击重试' : '加载中…'}}</view>
+      <line-chart wx:else x="{{add.x}}" series="{{add.series}}" legend="{{false}}" />
+    </card>
+    <card title="到店次数分布">
+      <view wx:if="{{st.shop !== 'ready'}}" class="ph" hover-class="dph-hover" data-k="shop" bindtap="onRetry">{{st.shop === 'error' ? '加载失败，点击重试' : '加载中…'}}</view>
+      <line-chart wx:else x="{{shop.x}}" series="{{shop.series}}" legend="{{false}}" />
+    </card>
+  </block>
+  <block wx:elif="{{usage === 1}}">
+    <!-- B1：来源分布无接口 -->
+    <card title="整体来源分布">
+      <view class="tr th"><text class="td2">场景</text><text class="td2">打开次数</text><text class="td2">占比</text></view>
+      <view class="dph small">暂无来源数据</view>
+    </card>
+  </block>
+  <block wx:elif="{{usage === 2}}">
+    <card title="留存趋势">
+      <chart-options title="日期范围" items="{{['近7天', '近30天']}}" current="{{retRange}}" bind:change="onRetRange" />
+      <view wx:if="{{st.ret !== 'ready'}}" class="ph" hover-class="dph-hover" data-k="ret" bindtap="onRetry">{{st.ret === 'error' ? '加载失败，点击重试' : '加载中…'}}</view>
+      <line-chart wx:else x="{{ret.x}}" series="{{ret.series}}" legend="{{false}}" />
+    </card>
+    <card title="留存数据">
+      <scroll-view scroll-x class="tbl-wrap">
+        <view class="tbl">
+          <view class="tr th"><text class="td date">日期</text><text class="td">用户数</text><text wx:for="{{RET_HEAD}}" wx:key="*this" class="td">{{item}}</text></view>
+          <view wx:for="{{retRows}}" wx:key="date" class="tr"><text class="td date">{{item.date}}</text><text class="td">{{item.users}}</text><text wx:for="{{item.cells}}" wx:for-item="c" wx:for-index="ci" wx:key="ci" class="td">{{c}}</text></view>
+        </view>
+      </scroll-view>
+      <view wx:if="{{st.ret === 'ready' && !retRows.length}}" class="ph small">暂无数据</view>
+    </card>
+  </block>
+  <block wx:else>
+    <card title="拉新评分 · 各省战区">
+      <view class="lx-std">评分标准：小于20 不及格 · 20–50 及格 · 50–80 良好 · 大于80 优秀</view>
+      <view wx:if="{{st.lx !== 'ready'}}" class="ph" hover-class="dph-hover" data-k="lx" bindtap="onRetry">{{st.lx === 'error' ? '加载失败，点击重试' : '加载中…'}}</view>
+      <view wx:for="{{lxRows}}" wx:key="title" class="lx">
+        <view class="lx-t">{{item.title}}</view>
+        <view wx:for="{{item.grades}}" wx:for-item="g" wx:key="grade" class="lx-g"><text class="lx-gn">{{g.grade}}</text><text class="lx-s">{{g.shops || '—'}}</text></view>
+      </view>
+      <view wx:if="{{st.lx === 'ready' && !lxRows.length}}" class="ph small">暂无数据</view>
+    </card>
+  </block>
+</block>
+
+<block wx:elif="{{sub === 2}}">
+  <!-- B1：收入统计原请求已注释、恒为 0 -->
+  <card title="整体数据">
+    <empty text="收入统计暂未开放" />
+  </card>
+</block>
+
+<block wx:else>
+  <card title="性别分布">
+    <chart-options title="日期范围" items="{{['昨日', '近7天', '近30天']}}" current="{{gRange}}" bind:change="onGRange" />
+    <view wx:if="{{st.g !== 'ready'}}" class="ph" hover-class="dph-hover" data-k="g" bindtap="onRetry">{{st.g === 'error' ? '加载失败，点击重试' : '加载中…'}}</view>
+    <block wx:else>
+      <view class="g-bar"><view wx:for="{{genders}}" wx:key="name" class="g-seg c{{index % 3}}" style="width: {{item.pct}}%"></view></view>
+      <view class="tr th"><text class="td2">性别</text><text class="td2">用户量</text><text class="td2">占比</text></view>
+      <view wx:for="{{genders}}" wx:key="name" class="tr"><text class="td2"><text class="dot c{{index % 3}}"></text>{{item.name}}</text><text class="td2">{{item.size}}</text><text class="td2">{{item.pct}}%</text></view>
+      <view wx:if="{{!genders.length}}" class="ph small">暂无数据</view>
+    </block>
+  </card>
+</block>

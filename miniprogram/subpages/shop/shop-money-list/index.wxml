@@ -1,0 +1,33 @@
+<!-- 第三方平台绑定（复刻原页：「已绑定门店」白卡内平台色卡 + 底部解绑条；「你还可以绑定」浅蓝卡 + 白底「立即绑定」） -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:elif="{{state === 'loading'}}" class="sk-wrap"><view class="sk sk-card"></view><view class="sk sk-card"></view></view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<view wx:else class="page">
+  <view wx:if="{{name}}" class="shop-name ellipsis">{{name}}</view>
+  <view class="card">
+    <view class="header">已绑定门店</view>
+    <view wx:if="{{!bound.length}}" class="none">暂未绑定第三方平台门店</view>
+    <view wx:for="{{bound}}" wx:key="code" class="child" style="background: {{item.background || '#13c2c2'}}">
+      <view class="top">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <text class="title ellipsis">{{item.name || '第三方门店'}}</text>
+        <view class="right" hover-class="t-hover" data-i="{{index}}" bindtap="onEditCode">
+          <view class="right-t">正常</view>
+          <view class="right-d ellipsis">{{item.thirdCode || '未填写 Code'}} ✎</view>
+        </view>
+      </view>
+      <view class="bottom" hover-class="bottom-hover" data-i="{{index}}" bindtap="onUnbind">解绑</view>
+    </view>
+  </view>
+
+  <view wx:if="{{rest.length}}" class="card">
+    <view class="header">你还可以绑定</view>
+    <view wx:for="{{rest}}" wx:key="code" class="child light">
+      <view class="top">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" lazy-load />
+        <text class="title dark ellipsis">{{item.name}}</text>
+        <view class="bind" hover-class="t-hover" data-i="{{index}}" bindtap="onBind">立即绑定</view>
+      </view>
+    </view>
+  </view>
+</view>

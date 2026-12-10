@@ -1,0 +1,68 @@
+/* 复刻原 pages/space（新版）+ pages/index/index.module.scss；按企业微信规范打磨圆角 / 反馈 / 骨架 */
+.head { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: #fff; box-shadow: 0 2rpx 12rpx 0 rgba(0, 0, 0, .1); padding-left: 40rpx; }
+.subs { display: flex; align-items: stretch; }
+/* 原 .topTab：粗体灰字，首项无左内边距，选中黑字 + 青色短下划线 */
+.sub { position: relative; display: flex; align-items: center; padding: 0 15rpx; font-size: 28rpx; font-weight: bold; color: #999; }
+.sub:first-child { padding-left: 0; }
+.sub.on { color: #333; }
+.sub.on::after { content: ''; position: absolute; left: calc(50% - 25rpx); bottom: 12rpx; width: 50rpx; height: 6rpx; border-radius: 3rpx; background: var(--color-primary); }
+.sub.on:first-child::after { left: calc(50% - 32rpx); }
+.tab-hover { opacity: .7; }
+.body { padding: 12rpx 24rpx 40rpx; }
+.hover { opacity: .85; }
+
+/* 合作广场五个入口块（原 .start） */
+.start { height: 600rpx; padding: 24rpx; background: #fff; border-radius: 8rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.start-top { height: 65%; display: flex; justify-content: space-between; }
+.big { width: 49%; background: #f1f1f1; border-radius: 8rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.big-img { width: 100rpx; height: 100rpx; margin-bottom: 30rpx; }
+.big .d { margin-top: 16rpx; }
+.right-col { width: 49%; display: flex; flex-direction: column; justify-content: space-between; }
+.block { height: 48%; padding: 24rpx; background: #f1f1f1; border-radius: 8rpx; display: flex; align-items: center; justify-content: space-between; }
+.start-bottom { height: 32%; display: flex; justify-content: space-between; }
+.block.half { width: 49%; height: 100%; }
+.block-img { width: 70rpx; height: 70rpx; flex-shrink: 0; margin-left: 12rpx; }
+.t { font-size: 28rpx; font-weight: 600; color: #333; }
+.d { font-size: 22rpx; color: #999; margin-top: 10rpx; }
+
+/* 类型 Tab（原 .mainTab） */
+.type-tabs { margin-top: 20rpx; white-space: nowrap; }
+.type-row { display: inline-flex; padding: 0 12rpx; }
+.type-tab { position: relative; padding: 32rpx 15rpx; font-size: 26rpx; line-height: 26rpx; font-weight: bold; color: #999; }
+.type-tab:first-child { padding-left: 0; }
+.type-tab.on { color: #333; }
+.type-tab.on::after { content: ''; position: absolute; left: calc(50% - 25rpx); bottom: 16rpx; width: 50rpx; height: 6rpx; border-radius: 3rpx; background: var(--color-primary); }
+.type-tab.on:first-child::after { left: calc(50% - 32rpx); }
+
+/* 联盟子页分段（原 .cardItem + taro-base AtTab：灰底、白色选中块、黑字） */
+.seg-card { margin-top: 12rpx; height: 120rpx; display: flex; align-items: center; padding: 0 24rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+.seg { flex: 1; display: flex; padding: 6rpx; background: #efefef; border-radius: 12rpx; }
+.seg-item { flex: 1; height: 60rpx; display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #000; border-radius: 8rpx; }
+.seg-item.on { background: #fff; font-weight: 600; }
+
+.empty-box { min-height: 40vh; display: flex; align-items: center; justify-content: center; }
+
+/* 企业主页（原 .corporateTab 等分三栏 + .companyOverview / .contactInformation 卡） */
+.corp-tabs { display: flex; margin: 26rpx 0; padding: 0 12rpx; }
+.corp-tab { position: relative; flex: 1; text-align: center; padding: 32rpx 15rpx; font-size: 26rpx; line-height: 26rpx; font-weight: bold; color: #999; }
+.corp-tab.on { color: #333; }
+.corp-tab.on::after { content: ''; position: absolute; left: calc(50% - 25rpx); bottom: 16rpx; width: 50rpx; height: 6rpx; border-radius: 3rpx; background: var(--color-primary); }
+.corp { background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; padding: 30rpx; margin-bottom: 50rpx; font-size: 28rpx; }
+.corp-title { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40rpx; }
+.corp-t { font-size: 34rpx; font-weight: bold; display: flex; align-items: center; color: #333; }
+.corp-t::before { content: ''; width: 6rpx; height: 28rpx; background: #000; margin-right: 16rpx; border-radius: 2rpx; }
+.corp-more { display: flex; align-items: center; color: #666; font-size: 28rpx; min-height: 44rpx; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin-left: 8rpx; }
+.corp-item { display: flex; margin: 20rpx 0; }
+.corp-label { width: 120rpx; color: #999; margin-right: 30rpx; flex-shrink: 0; }
+.corp-value { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; color: #333; word-break: break-all; }
+.corp-value.none { color: #ccc; }
+.copy { color: var(--color-primary); }
+.copy::before { content: '|'; margin: 0 18rpx; color: #999; }
+
+/* 骨架 */
+.sk-card { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 8rpx; }
+.sk-cover { height: 250rpx; background: #f2f2f2; border-radius: 8rpx; }
+.sk-l { height: 28rpx; width: 70%; margin-top: 20rpx; background: #f2f2f2; border-radius: 6rpx; }
+.sk-l.short { width: 40%; }
+.sk-corp { padding-top: 10rpx; }

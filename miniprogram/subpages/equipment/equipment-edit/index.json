@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "创建设备",
+  "usingComponents": {
+    "tabs": "/components/tabs/index",
+    "form-item": "/components/form-item/index",
+    "image-upload": "/components/image-upload/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "nav-header": "/components/nav-header/index"
+  },
+  "navigationStyle": "custom"
+}

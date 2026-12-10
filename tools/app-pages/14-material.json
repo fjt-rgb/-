@@ -1,0 +1,10 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/content",
+      "name": "content",
+      "pages": ["index", "material-list", "material-form", "material-detail", "space-list", "space-detail", "space-form", "staff-list",
+        "channel-list", "channel-form", "channel-node", "group-manage", "picker", "product-picker"]
+    }
+  ]
+}

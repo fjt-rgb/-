@@ -1,0 +1,35 @@
+<view class="card {{large ? 'large' : ''}}" hover-class="card-hover" bindtap="onTap">
+  <!-- large：原 stream-list 大图卡（封面通栏 → 名称 + 类型角标 → 简介 → 创建人 / 时间 → 「…」「编辑」） -->
+  <block wx:if="{{large}}">
+    <view class="lg-wrap">
+      <view wx:if="{{checkable}}" class="ck lg-ck {{checked ? 'on' : ''}}">{{checked ? '✓' : ''}}</view>
+      <image wx:if="{{item.cover}}" class="lg-cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <view wx:else class="lg-cover ph"></view>
+    </view>
+    <view class="title lg-title"><text class="ellipsis name">{{item.name}}</text><text wx:if="{{item.typeName}}" class="badge">{{item.typeName}}</text></view>
+    <view wx:if="{{item.brief}}" class="lg-des ellipsis">{{item.brief}}</view>
+    <view class="meta lg-meta">
+      <view class="creator">创建人：<ww-open-data wx:if="{{item.owner}}" type="userName" openid="{{item.owner}}" corpid="{{item.corpid}}" /><text wx:else>-</text></view>
+      <text>{{item.time}}</text>
+    </view>
+  </block>
+  <view wx:else class="main">
+    <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}">{{checked ? '✓' : ''}}</view>
+    <image wx:if="{{item.cover}}" class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    <view wx:else class="cover ph"></view>
+    <view class="info">
+      <view class="title"><text class="ellipsis name">{{item.name}}</text><text wx:if="{{item.typeName}}" class="badge">{{item.typeName}}</text></view>
+      <view class="des ellipsis">{{item.brief}}</view>
+      <view class="meta">
+        <view class="creator">创建人：<ww-open-data wx:if="{{item.owner}}" type="userName" openid="{{item.owner}}" corpid="{{item.corpid}}" /><text wx:else>-</text></view>
+        <text>{{item.time}}</text>
+      </view>
+    </view>
+    <view wx:if="{{extra}}" class="extra-btn" hover-class="btn-hover" hover-stop-propagation catchtap="onExtra">{{extra}}</view>
+  </view>
+  <view wx:if="{{item.tags.length}}" class="tags"><text wx:for="{{item.tags}}" wx:key="*this" class="tag ellipsis">{{item}}</text></view>
+  <view wx:if="{{footer && !checkable}}" class="foot">
+    <view class="more" hover-class="btn-hover" hover-stop-propagation catchtap="onMore">···</view>
+    <view class="edit" hover-class="btn-hover" hover-stop-propagation catchtap="onEdit">编辑</view>
+  </view>
+</view>

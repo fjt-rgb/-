@@ -1,0 +1,13 @@
+@import "./common.wxss";
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; padding: 20rpx 24rpx; background: #fff; font-size: 26rpx; }
+.crumb { color: var(--color-primary); }
+.crumb.cur { color: var(--color-text); font-weight: bold; }
+.crumb-sep { margin: 0 10rpx; color: var(--color-text-4); }
+.staffs { display: flex; flex-wrap: wrap; gap: 16rpx; padding: 20rpx 24rpx; background: #fff; }
+.staff { padding: 6rpx 20rpx; border-radius: 40rpx; background: var(--color-bg-block); font-size: 24rpx; }
+.nodes { margin: 0 24rpx; background: #fff; border-radius: 8rpx; overflow: hidden; }
+.section-title + .nodes { margin-top: 0; }
+.page > .nodes:first-child { margin-top: 24rpx; }
+.node { display: flex; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
+.node-icon { width: 44rpx; height: 44rpx; margin-right: 16rpx; }
+.obj { display: flex; align-items: center; margin: 0 24rpx 16rpx; padding: 24rpx; background: #fff; border-radius: 8rpx; font-size: 28rpx; }

@@ -1,0 +1,12 @@
+<view class="box">
+  <view class="head"><text class="name">筛选类型</text><text class="tag">分组</text></view>
+  <view class="grid">
+    <block wx:if="{{loading}}">
+      <view wx:for="{{skeleton}}" wx:key="*this" class="cell sk"></view>
+    </block>
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="id" class="cell ellipsis {{item.id === value ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onTap">{{item.name}}</view>
+      <view wx:if="{{!items.length}}" class="none">暂无分组</view>
+    </block>
+  </view>
+</view>

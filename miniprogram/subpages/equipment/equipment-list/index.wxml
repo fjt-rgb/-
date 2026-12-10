@@ -1,0 +1,66 @@
+<view class="page {{batch ? 'in-batch' : ''}}">
+  <!-- 原 areaCard：筛选类型 + 分组格子 -->
+  <filter-grid class="fg" items="{{groupItems}}" value="{{groupId}}" bind:change="onGroup" />
+
+  <view class="box">
+    <search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
+    <view class="pickers">
+      <picker class="pk" range="{{types}}" range-key="name" value="{{typeIdx}}" bindchange="onType">
+        <view class="pk-in"><text class="ellipsis">{{types[typeIdx].name}}</text><view class="down"></view></view>
+      </picker>
+      <view class="pk" hover-class="hv-op" bindtap="onTags"><view class="pk-in"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
+    </view>
+    <view class="total">现有设备{{total}}个</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{cards}}" wx:key="id" class="row">
+      <view wx:if="{{batch}}" class="ck {{checked[item.id] ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onCheck"></view>
+      <view class="dcard" hover-class="hv-card" hover-stop-propagation data-i="{{index}}" bindtap="onCard">
+        <image class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+        <view class="title"><text class="ellipsis">{{item.name}}</text><text wx:if="{{item.typeName}}" class="type">{{item.typeName}}</text></view>
+        <view class="bt">
+          <view class="lf">
+            <view class="tm">
+              <view class="clk"></view>{{item.createdText}}<text class="gap"></text>管理员：
+              <ww-open-data wx:if="{{qy && item.creator.name}}" class="who" type="userName" openid="{{item.creator.name}}" corpid="{{corpid}}" />
+              <text wx:else class="who">{{item.creator.name || '-'}}</text>
+            </view>
+            <view class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="id" class="tag">{{t.name}}</text></view>
+          </view>
+          <view class="rt">
+            <view class="rl"><text class="rl-t">巡检状态</text><text class="rl-v {{item.bad ? 'bad' : ''}}">{{item.bad ? '异常' : '正常'}}</text></view>
+            <image class="st" src="{{item.bad ? icons.abnormity : icons.normal}}" />
+          </view>
+        </view>
+        <view wx:if="{{!batch}}" class="ft">
+          <view class="dots" hover-class="hv-bg" hover-stop-propagation data-i="{{index}}" catchtap="onMore">...</view>
+          <view class="flex-1"></view>
+          <view class="go" hover-class="hv-bg" hover-stop-propagation data-i="{{index}}" catchtap="onInspect">填写巡检</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading && !cards.length}}">
+      <view wx:for="{{2}}" wx:key="*this" class="sk"></view>
+    </view>
+    <empty wx:elif="{{error && !cards.length}}" type="error" text="加载失败，请稍后重试" action="重新加载" bind:action="reload" />
+    <empty wx:elif="{{empty && hasFilter}}" text="没有符合条件的设备" action="清除筛选" bind:action="onClear" />
+    <empty wx:elif="{{empty}}" text="暂无设备" action="新增设备" bind:action="onAdd" />
+    <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+  </view>
+</view>
+
+<!-- 底栏：常态「⊕ 新增设备 / 批量操作」（原 List FooterOptions）；批量态为操作条 -->
+<bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增设备" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
+<view wx:else class="foot">
+  <view wx:if="{{checkedN}}" class="sel">
+    <text class="a" bindtap="onAll">{{allChecked ? '取消全选' : '全选'}}</text>已选择<text class="n">{{checkedN}}</text>条数据<text class="c" bindtap="onUncheck">取消选择</text>
+  </view>
+  <view class="acts">
+    <view class="act" hover-class="hv-bg" bindtap="onBatchTags">编辑标签</view>
+    <view class="act danger" hover-class="hv-bg" bindtap="onBatchRemove">回收</view>
+    <view class="act" hover-class="hv-bg" bindtap="onBatchExit">取消编辑</view>
+  </view>
+</view>

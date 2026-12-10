@@ -1,0 +1,137 @@
+<!-- 类型预览（view）/ 添加·编辑类型（edit） -->
+<view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<empty wx:elif="{{state === 'missing'}}" text="未找到该类型" />
+
+<!-- ================= view ================= -->
+<view wx:elif="{{mode === 'view'}}" class="view">
+  <view class="head">
+    <image class="logo" src="{{form.body.logo || defaultLogo}}" mode="aspectFit" />
+    <view class="flex-1">
+      <view class="h-name ellipsis">{{form.title || '-'}}</view>
+      <view class="h-note">{{form.status === 'PUBLISHED' ? '已启用' : '已停用'}}</view>
+    </view>
+    <view wx:if="{{canEdit}}" class="more" hover-class="op-hover" bindtap="onMore">···</view>
+  </view>
+  <tabs items="{{['类型', '规则']}}" current="{{tab}}" bind:change="onTab" />
+
+  <view wx:if="{{tab === 0}}" class="pane">
+    <view wx:for="{{basicForm}}" wx:key="cardTitle" wx:for-item="card" class="card">
+      <view class="card-title">{{card.cardTitle}}</view>
+      <block wx:for="{{card.control_list}}" wx:key="title" wx:for-item="c">
+        <view wx:if="{{c.type === 'text'}}" class="frow">
+          <view class="fl">{{c.title}}<text wx:if="{{c.required}}" class="req">*</text></view>
+          <input class="fi" disabled placeholder="{{c.placeholder || '请输入' + c.title}}" placeholder-class="ph" />
+        </view>
+        <view wx:elif="{{c.type === 'image'}}" class="frow col">
+          <view class="fl">{{c.title}}<text wx:if="{{c.required}}" class="req">*</text></view>
+          <view class="up">+</view>
+        </view>
+        <view wx:elif="{{c.type === 'date' || c.type === 'select'}}" class="frow">
+          <view class="fl">{{c.title}}<text wx:if="{{c.required}}" class="req">*</text></view>
+          <view class="fv ph">请选择</view><view class="chev"></view>
+        </view>
+        <view wx:elif="{{c.type === 'dataRange'}}" class="frow col">
+          <view class="fl">任务截止时间<text wx:if="{{c.required}}" class="req">*</text></view>
+          <view class="tags"><text class="tag">今天</text><text class="tag">明天</text><text class="tag">其他时间</text></view>
+        </view>
+        <view wx:elif="{{c.type === 'multiline' || c.type === 'video'}}" class="frow">
+          <view class="area ph">{{c.placeholder || '请输入' + c.title}}</view>
+        </view>
+      </block>
+    </view>
+    <view wx:if="{{form.body.control_list.length}}" class="card">
+      <view class="card-title">其他配置</view>
+      <block wx:for="{{form.body.control_list}}" wx:for-item="c">
+        <view wx:if="{{c.type === 'image'}}" class="frow col">
+          <view class="fl">{{c.name}}<text wx:if="{{c.required}}" class="req">*</text></view>
+          <view class="up">+</view>
+        </view>
+        <view wx:else class="frow">
+          <view class="fl">{{c.name}}<text wx:if="{{c.required}}" class="req">*</text></view>
+          <input class="fi" disabled value="{{c.form_value}}" placeholder="{{'请输入' + c.name}}" placeholder-class="ph" />
+        </view>
+      </block>
+    </view>
+    <empty wx:if="{{!basicForm.length && !form.body.control_list.length}}" text="暂无配置信息" />
+  </view>
+
+  <view wx:else class="pane rules">
+    <block wx:for="{{ruleForm}}" wx:for-item="r">
+      <view wx:for="{{r.control_list}}" wx:key="title" class="rule">
+        <image class="rule-ic" src="{{ruleIcon}}" />
+        <view class="flex-1">
+          <view class="rule-t">{{item.title}}</view>
+          <view wx:if="{{item.note}}" class="rule-n">{{item.note}}</view>
+        </view>
+      </view>
+    </block>
+    <empty wx:if="{{!ruleForm.length}}" text="暂无规则" />
+  </view>
+
+  <bottom-bar cancel-text="取消" confirm-text="编辑" disabled="{{!canEdit}}" bind:cancel="onBack" bind:confirm="onEdit" />
+</view>
+
+<!-- ================= edit ================= -->
+<view wx:else class="edit">
+  <view class="card">
+    <view class="card-title">基本信息</view>
+    <view class="frow">
+      <view class="fl">类型名称<text class="req">*</text></view>
+      <input class="fi" maxlength="6" placeholder="请输入类型名称" placeholder-class="ph" value="{{form.title}}" bindinput="onTitle" />
+    </view>
+    <view class="frow" hover-class="hover" bindtap="onIconPop">
+      <view class="fl">类型图标<text class="req">*</text></view>
+      <view class="fv"><image wx:if="{{form.body.logo}}" class="pick-ic" src="{{form.body.logo}}" mode="aspectFit" /><text wx:else class="ph">请选择</text></view>
+      <view class="chev"></view>
+    </view>
+    <view wx:if="{{form.type === 'EQUIPMENT_TEMPLATE_TYPE'}}" class="frow" hover-class="hover" bindtap="onInspection">
+      <view class="fl">巡检模板<text class="req">*</text></view>
+      <view class="fv"><text wx:if="{{inspectionTitle}}">{{inspectionTitle}}</text><text wx:else class="ph">请选择</text></view>
+      <view class="chev"></view>
+    </view>
+    <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx < 0 ? 0 : catalogIdx}}" bindchange="onCatalog">
+      <view class="frow last">
+        <view class="fl">类型分类</view>
+        <view class="fv"><text wx:if="{{catalogIdx > -1}}">{{catalogs[catalogIdx].name}}</text><text wx:else class="ph">请选择</text></view>
+        <view class="chev"></view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 原版：「控件配置」标题卡 + 每个控件一张卡（第一张与标题卡相接） -->
+  <view class="card ctl-head"><view class="card-title">控件配置</view></view>
+  <view wx:for="{{form.body.control_list}}" wx:key="title" class="ctl {{index === 0 ? 'first' : ''}}">
+    <view class="ctl-top">
+      <input class="ctl-name" placeholder="请输入控件标题" placeholder-class="ph" value="{{item.name}}" data-i="{{index}}" bindinput="onCtrlName" />
+      <view class="ctl-desc">{{item.desc}}</view>
+    </view>
+    <view class="ctl-bottom">
+      <view class="ctl-del" hover-class="op-hover" data-i="{{index}}" data-op="del" bindtap="onCtrlOp"><view class="minus"></view>{{item.attribute}}</view>
+      <view class="ctl-ops">
+        <view class="arr up {{index === 0 ? 'off' : ''}}" hover-class="op-hover" data-i="{{index}}" data-op="up" bindtap="onCtrlOp"></view>
+        <view class="arr down {{index === form.body.control_list.length - 1 ? 'off' : ''}}" hover-class="op-hover" data-i="{{index}}" data-op="down" bindtap="onCtrlOp"></view>
+        <view class="set" hover-class="op-hover" bindtap="onCtrlSetting">设置</view>
+      </view>
+    </view>
+  </view>
+  <view class="add-ctl" hover-class="op-hover" bindtap="onAddCtrl">新增控件</view>
+
+  <bottom-bar cancel-text="取消" confirm-text="{{form.id ? '保存' : '创建'}}" loading="{{saving}}" bind:cancel="onBack" bind:confirm="onSave" />
+
+  <popup show="{{iconPop}}" title="类型图标" bind:close="onIconClose">
+    <view class="ic-grid">
+      <view wx:for="{{icons}}" wx:key="*this" class="ic-cell {{form.body.logo === item ? 'on' : ''}}" hover-class="cell-hover" data-i="{{index}}" bindtap="onIcon">
+        <image src="{{item}}" mode="aspectFit" lazy-load />
+      </view>
+    </view>
+  </popup>
+  <popup show="{{ctrlPop}}" title="控件库" bind:close="onCtrlClose">
+    <view class="lib">
+      <view wx:for="{{controls}}" wx:key="type" class="lib-cell {{item.disabled ? 'off' : ''}}" hover-class="cell-hover" data-i="{{index}}" bindtap="onPickCtrl">
+        <image src="{{item.icon}}" mode="aspectFit" lazy-load />
+        <view>{{item.name}}</view>
+      </view>
+    </view>
+  </popup>
+</view>

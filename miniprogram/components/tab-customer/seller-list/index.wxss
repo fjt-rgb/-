@@ -1,0 +1,22 @@
+/* 复刻原 seller-list：.sellerItem 白卡（间距 24rpx）、AtAvatar 100rpx、名称 30rpx + 行业实心胶囊、说明 28rpx 灰字 */
+.filter { display: flex; align-items: center; background: #fff; }
+.sort-btn { width: 88rpx; height: 88rpx; display: flex; align-items: center; justify-content: center; margin-left: -16rpx; }
+.sort-hover { opacity: .6; }
+.sort { width: 40rpx; height: 40rpx; }
+.seller { display: flex; margin-top: 24rpx; padding: 24rpx; background: #fff; }
+.seller-hover { background: #f7f7f7; }
+.logo { width: 100rpx; height: 100rpx; border-radius: 8rpx; margin-right: 24rpx; background: #f2f2f2; flex: none; }
+.info { flex: 1; min-width: 0; }
+.name-row { display: flex; align-items: center; min-width: 0; }
+.name { min-width: 0; font-size: 30rpx; font-weight: 500; color: #333; line-height: 40rpx; }
+.ind { flex: none; margin-left: 12rpx; padding: 0 16rpx; height: 40rpx; line-height: 40rpx; border-radius: 20rpx; font-size: 24rpx; color: #fff; background: var(--color-primary); }
+.ind.fac { background: #eda150; }
+.note { margin-top: 8rpx; font-size: 28rpx; color: #999; line-height: 1.6; }
+.grid { display: flex; flex-wrap: wrap; }
+.g { width: 50%; white-space: nowrap; }
+.g.full { width: 100%; }
+.v { color: #333; }
+.sk { display: flex; margin-top: 24rpx; padding: 24rpx; background: #fff; }
+.sk-logo { width: 100rpx; height: 100rpx; border-radius: 8rpx; background: #f2f2f2; margin-right: 24rpx; flex: none; }
+.sk-l { height: 28rpx; width: 70%; background: #f2f2f2; margin: 10rpx 0 16rpx; border-radius: 6rpx; }
+.sk-l.short { width: 40%; }

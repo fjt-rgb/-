@@ -1,0 +1,24 @@
+<!-- 页签（原 AtTabs 透明头）：总览 / 使用统计 / 收入统计 / 合作统计 -->
+<tabs items="{{tabs}}" current="{{tab}}" bind:change="onTab" />
+<view class="pad">
+  <view hidden="{{tab !== 0}}">
+    <empty wx:if="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="refresh" />
+    <block wx:elif="{{state === 'loading'}}"><view class="sk"></view><view class="sk"></view></block>
+    <block wx:else>
+      <card wx:for="{{cards}}" wx:key="title" title="{{item.title}}">
+        <view class="dratio gap">
+          <view wx:for="{{item.items}}" wx:for-item="c" wx:key="name" class="dratio-c">
+            <view class="dratio-k">{{c.name}}</view>
+            <view class="dratio-v">{{c.value}}</view>
+            <view wx:for="{{c.r}}" wx:for-item="r" wx:for-index="ri" wx:key="ri" class="dratio-r">
+              <text>{{ri === 0 ? '日' : (ri === 1 ? '周' : '月')}}</text><text class="{{r.none ? '' : (r.up ? 'up' : 'down')}}">{{r.text}}</text>
+            </view>
+          </view>
+        </view>
+      </card>
+    </block>
+    <realtime-card id="rt" seller-id="{{sellerId}}" />
+  </view>
+  <!-- B1：使用 / 收入 / 合作统计接口未确定 -->
+  <empty wx:if="{{tab !== 0}}" text="{{tabs[tab]}}暂未开放" />
+</view>

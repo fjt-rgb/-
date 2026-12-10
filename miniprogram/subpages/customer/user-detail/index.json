@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "客户画像",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "empty": "/components/empty/index",
+    "popup": "/components/popup/index",
+    "service-chat": "../components/service-chat/index"
+  }
+}

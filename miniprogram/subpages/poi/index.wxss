@@ -1,0 +1,25 @@
+@import "./common.wxss";
+.side-num { margin: 0 6rpx; }
+.sk-num { width: 160rpx; height: 70rpx; margin-bottom: 8rpx; }
+.t-hover { opacity: .6; }
+/* 原 tabList：灰底胶囊，选中白底 */
+.seg { display: flex; margin: 0 24rpx 30rpx; padding: 6rpx; background: #efefef; border-radius: 12rpx; }
+.seg-item { flex: 1; text-align: center; padding: 12rpx 0; font-size: 26rpx; color: #333; border-radius: 8rpx; }
+.seg-item.on { background: #fff; font-weight: bold; }
+/* 原 typeItem：行 + 图标 + › */
+.type-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; font-size: 28rpx; color: #333; border-top: 1rpx solid rgba(0,0,0,.07); }
+.type-icon { width: 40rpx; height: 40rpx; margin-right: 24rpx; flex: none; }
+.type-none { padding: 24rpx; text-align: center; font-size: 26rpx; color: #999; }
+.more { text-align: center; line-height: 88rpx; font-size: 26rpx; color: var(--color-primary); border-top: 1rpx solid rgba(0,0,0,.07); }
+/* 原 operationList：两列，十字细线 */
+.ops { display: flex; flex-wrap: wrap; border-top: 1rpx solid #f2f2f2; }
+.op { box-sizing: border-box; width: 50%; display: flex; align-items: center; min-height: 100rpx; padding: 0 24rpx; font-size: 28rpx; color: #333; border-bottom: 1rpx solid #f2f2f2; }
+.op:nth-child(odd) { border-right: 1rpx solid #f2f2f2; }
+.op-icon { width: 36rpx; height: 36rpx; margin: 0 24rpx 0 12rpx; flex: none; }
+/* 管理：原 managerItem 独立白卡 */
+.manage { padding: 24rpx; }
+.manage-item { display: flex; align-items: flex-start; padding: 24rpx; margin-bottom: 24rpx; background: #fff; border-radius: 12rpx; }
+.manage-icon { width: 40rpx; height: 40rpx; margin: 4rpx 24rpx 0 0; flex: none; }
+.manage-title { font-size: 30rpx; color: #333; }
+.manage-desc { font-size: 24rpx; color: #999; margin-top: 6rpx; line-height: 1.5; }
+.manage-item .chev { margin-top: 14rpx; }

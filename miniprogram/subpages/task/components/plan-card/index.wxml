@@ -1,0 +1,55 @@
+<view class="card {{mode}}" hover-class="card-hover" bindtap="onTap">
+  <block wx:if="{{mode === 'large'}}">
+    <view class="lg-wrap">
+      <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}"></view>
+      <image class="lg-cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    </view>
+    <view class="title">
+      <text class="name ellipsis">{{item.name}}</text>
+      <text wx:if="{{item.typeName}}" class="badge">{{item.typeName}}</text>
+    </view>
+    <rich-text wx:if="{{item.description}}" class="desc" nodes="{{item.description}}"></rich-text>
+    <!-- 原计划列表卡底部：左 时间 · 创建人 + 灰标签；右 任务数（原写死 0/0，B1 接口确定前显示「—」）+ 环形图 -->
+    <view class="lg-bottom">
+      <view class="lg-left">
+        <view class="lg-meta">
+          <text class="lg-time">{{item.timeText}}</text>
+          <text>创建人:</text>
+          <ww-open-data wx:if="{{item.ownerId}}" type="userName" openid="{{item.ownerId}}" corpid="{{item.corpId}}" />
+          <text wx:else>-</text>
+        </view>
+        <view wx:if="{{item.tags.length}}" class="lg-tags"><text wx:for="{{item.tags}}" wx:key="*this" class="lg-tag ellipsis">{{item}}</text></view>
+      </view>
+      <view class="lg-right">
+        <view class="lg-num-box">
+          <view class="lg-num-title">任务数</view>
+          <view><text class="lg-num">—</text>/<text class="lg-all">—</text></view>
+        </view>
+        <image class="lg-ring" src="https://fbbc.cdn.bcebos.com/20241018/364d5a50471e4b488fa15a42c6e78fcb.png" mode="aspectFill" />
+      </view>
+    </view>
+  </block>
+  <view wx:else class="top">
+    <view wx:if="{{checkable}}" class="ck {{checked ? 'on' : ''}}"></view>
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    <view class="main">
+      <view class="title">
+        <text class="name ellipsis">{{item.name}}</text>
+        <text wx:if="{{item.typeName}}" class="badge">{{item.typeName}}</text>
+      </view>
+      <view class="desc3">描述：{{item.description || '--'}}</view>
+    </view>
+  </view>
+  <view wx:if="{{mode !== 'large' && item.tags.length}}" class="tags">
+    <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+  </view>
+  <view wx:if="{{mode !== 'large'}}" class="foot">
+    <view class="who">
+      <text>创建人：</text>
+      <ww-open-data wx:if="{{item.ownerId}}" type="userName" openid="{{item.ownerId}}" corpid="{{item.corpId}}" />
+      <text wx:else>-</text>
+    </view>
+    <text class="time">{{item.timeText}}</text>
+    <slot name="action"></slot>
+  </view>
+</view>

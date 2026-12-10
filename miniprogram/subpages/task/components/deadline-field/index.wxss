@@ -1,0 +1,13 @@
+.df { padding: 24rpx 0; border-bottom: 1rpx solid var(--color-border-light); }
+.label { font-size: 28rpx; }
+.req { color: var(--color-danger); margin-left: 4rpx; }
+.chips { display: flex; margin-top: 20rpx; }
+.chip { display: flex; align-items: center; margin-right: 20rpx; padding: 0 24rpx; height: 56rpx; border-radius: 28rpx; background: var(--color-bg-page); font-size: 26rpx; color: var(--color-text-2); }
+.cal { width: 28rpx; height: 28rpx; margin-right: 8rpx; }
+.set { display: flex; align-items: center; margin-top: 20rpx; }
+.set-tag { display: flex; align-items: center; padding: 0 20rpx; height: 56rpx; border-radius: 28rpx; background: var(--color-primary-bg); color: var(--color-primary); font-size: 26rpx; }
+.bell { margin-left: 12rpx; font-size: 22rpx; }
+.x { margin-left: 16rpx; padding: 0 12rpx; font-size: 36rpx; color: var(--color-text-3); }
+.tip { margin-top: 12rpx; font-size: 24rpx; color: var(--color-danger); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

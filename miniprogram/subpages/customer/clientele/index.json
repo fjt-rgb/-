@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "群聊列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "filter-grid": "/components/filter-grid/index",
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "group-card": "../components/group-card/index"
+  }
+}

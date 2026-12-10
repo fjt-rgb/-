@@ -1,0 +1,49 @@
+<view class="att">
+  <textarea wx:if="{{!disabled}}" class="text" maxlength="500" placeholder="可发送产品、活动、节日关怀等信息" placeholder-class="ph" value="{{list[0].text.content}}" bindinput="onText" />
+  <view wx:else class="text-ro">{{list[0].text.content}}</view>
+  <view class="list">
+    <block wx:for="{{list}}" wx:key="index">
+      <view wx:if="{{index > 0}}" class="item" data-i="{{index}}" bindtap="onItem">
+        <image wx:if="{{item.msgtype === 'image'}}" class="thumb" src="{{item.image.imgUrl}}" mode="aspectFill" />
+        <view wx:elif="{{item.msgtype === 'video'}}" class="thumb video">
+          <video class="vd" src="{{item.video.url}}" controls="{{false}}" show-center-play-btn="{{false}}" object-fit="cover" />
+          <image class="play" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/play.png" />
+        </view>
+        <view wx:else class="thumb card">
+          <image class="ci" src="{{item.msgtype === 'link' ? item.link.imgUrl : item.miniprogram.imgUrl}}" mode="aspectFill" />
+          <view class="cn ellipsis">
+            <image wx:if="{{item.msgtype === 'miniprogram'}}" class="mi" src="https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/miniApp.png" />{{item.msgtype === 'link' ? item.link.title : item.miniprogram.title}}
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:if="{{!disabled && list.length < max}}">
+      <view class="item add" bindtap="openAdd"><text wx:if="{{uploading}}" class="up">上传中</text><text wx:else class="plus">+</text></view>
+      <view wx:if="{{list.length < 2}}" class="hint" bindtap="openAdd">添加图片等附件</view>
+    </block>
+  </view>
+
+  <popup show="{{addShow}}" bind:close="closeAdd">
+    <view class="ops">
+      <view class="op" bindtap="addImage"><image src="{{icon.image}}" />图片</view>
+      <view class="op" bindtap="addVideo"><image src="{{icon.video}}" />视频</view>
+      <view class="op" bindtap="addLink"><image src="{{icon.link}}" />网页</view>
+      <view class="op" bindtap="addMini"><image src="{{icon.miniprogram}}" />小程序</view>
+    </view>
+    <view slot="footer" class="cancel" bindtap="closeAdd">取消</view>
+  </popup>
+
+  <popup show="{{entryShow}}" title="{{entryType === 'link' ? '添加网页' : '添加小程序'}}" bind:close="closeEntry">
+    <view class="entry">
+      <view class="row"><view class="lb">图片</view><image-upload value="{{entryImg}}" max="{{1}}" bind:change="onEntryImg" /></view>
+      <view class="row"><view class="lb">名称</view><input class="ipt" value="{{entry.title}}" data-k="title" placeholder="请输入名称" bindinput="onEntryInput" /></view>
+      <view wx:if="{{entryType === 'link'}}" class="row"><view class="lb">链接</view><input class="ipt" value="{{entry.url}}" data-k="url" placeholder="https://" bindinput="onEntryInput" /></view>
+      <block wx:else>
+        <view class="row"><view class="lb">链接</view><input class="ipt" value="{{entry.page}}" data-k="page" placeholder="小程序页面路径" bindinput="onEntryInput" /></view>
+        <view class="row"><view class="lb">APPID</view><input class="ipt" value="{{entry.appid}}" data-k="appid" placeholder="请输入APPID" bindinput="onEntryInput" /></view>
+      </block>
+      <textarea wx:if="{{entryType === 'link'}}" class="desc" value="{{entry.desc}}" data-k="desc" placeholder="请输入简介" bindinput="onEntryInput" />
+    </view>
+    <view slot="footer" class="okbar"><view class="ok" bindtap="saveEntry">确定</view></view>
+  </popup>
+</view>

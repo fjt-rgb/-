@@ -1,0 +1,40 @@
+<view class="wrap">
+  <view wx:if="{{loading}}" class="load-more">加载中…</view>
+  <card title="基本信息">
+    <view class="field">
+      <view class="label">任务标题<text class="req">*</text></view>
+      <input class="input" placeholder="请输入任务名称" value="{{form.name}}" data-k="name" bindinput="onInput" maxlength="50" />
+    </view>
+    <textarea class="ta" placeholder="{{descPh}}" value="{{form.description}}" data-k="description" bindinput="onInput" maxlength="-1" />
+    <view class="field col">
+      <view class="label">封面</view>
+      <image-upload value="{{form.cover}}" max="{{1}}" bind:change="onCover" />
+    </view>
+    <deadline-field end-time="{{form.endTime}}" start-time="{{form.startTime}}" remind="{{form.remind}}" repeat="{{form.repeat}}" tip="任务截止时间为整个任务周期，结束后无法回传执行结果" bind:change="onTime" />
+    <form-item label="任务执行方式" required value="{{scopeText}}" arrow bind:tap="onScope" />
+  </card>
+  <card wx:if="{{showContent}}" title="任务内容">
+    <attachment-editor value="{{form.attachments}}" moments="{{moments}}" bind:change="onAttach" />
+  </card>
+  <card wx:if="{{form.controlList.length}}" title="任务拓展">
+    <view wx:for="{{form.controlList}}" wx:key="index" class="field {{item.type === 'image' ? 'col' : ''}}">
+      <view class="label">{{item.name}}</view>
+      <input wx:if="{{item.type === 'text'}}" class="input" placeholder="请输入{{item.name}}" value="{{item.value}}" data-i="{{index}}" bindinput="onControl" />
+      <image-upload wx:elif="{{item.type === 'image'}}" value="{{item.value ? [item.value] : []}}" max="{{1}}" data-i="{{index}}" bind:change="onControlImg" />
+    </view>
+  </card>
+  <view hover-class="hover" class="more-h" bindtap="toggleMore">更多设置<view class="chev {{moreOpen ? 'up' : ''}}"></view></view>
+  <card wx:if="{{moreOpen}}">
+    <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx}}" bindchange="onCatalog">
+      <form-item label="通用分类" value="{{form.catalog.name}}" arrow />
+    </picker>
+    <form-item label="关键词" value="{{tagsText}}" placeholder="请选择" arrow bind:tap="onTags" />
+    <picker range="{{priorities}}" range-key="name" value="{{priorityIdx}}" bindchange="onPriority">
+      <form-item label="优先级" value="{{priorities[priorityIdx].name}}" arrow />
+    </picker>
+    <picker range="{{risks}}" range-key="name" value="{{riskIdx}}" bindchange="onRisk">
+      <form-item label="风险等级" value="{{risks[riskIdx].name}}" arrow />
+    </picker>
+  </card>
+</view>
+<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="{{isEdit ? '保存' : '创建'}}" loading="{{saving}}" bind:confirm="onSubmit" />

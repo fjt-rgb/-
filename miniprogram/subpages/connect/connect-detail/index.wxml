@@ -1,0 +1,58 @@
+<view wx:if="{{state === 'loading'}}"><view class="sk cover-sk"></view><view class="sk line-sk"></view><view class="sk list-sk"></view></view>
+<view wx:elif="{{state === 'error'}}" class="err">
+  <empty text="{{errorText}}" action="返回首页" bind:action="onBackHome" />
+</view>
+<view wx:else class="page">
+  <view class="preview">
+    <!-- 封面多为 logo：放进 120rpx 圆角方框完整显示（原 320rpx 通栏 aspectFill 会放大裁切），点击看大图 -->
+    <view class="head-center">
+      <image wx:if="{{cover}}" class="cover" mode="aspectFit" src="{{cover}}" bindtap="onCoverTap" />
+      <view class="flex-1">
+        <view class="title ellipsis-2">{{info.name || '未命名活动'}}</view>
+        <view class="date"><image class="ic" src="https://feibingassets.cdn.bcebos.com/icon/%E6%97%B6%E9%97%B4.svg" />{{created}}</view>
+      </view>
+      <picker wx:if="{{role === 'owner'}}" mode="selector" range="{{statusOptions}}" range-key="name" bindchange="onStatus">
+        <view class="status" hover-class="status-hover">{{statusText}}<view class="down"></view></view>
+      </picker>
+      <view wx:else class="status">{{statusText}}</view>
+    </view>
+    <!-- 身份提示 -->
+    <view wx:if="{{(role === 'partner' || role === 'customer') && myRole}}" class="identity">我是：{{myRole}}</view>
+    <view wx:elif="{{role === 'intender' && inviterName}}" class="identity">{{inviterName}} 邀请你加入</view>
+  </view>
+
+  <view class="menus">
+    <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hover" data-key="{{item.key}}" bindtap="onMenu">
+      <image class="menu-ic" src="{{item.icon}}" mode="aspectFit" />
+      <view class="flex-1">{{item.title}}</view>
+      <text wx:if="{{item.badge}}" class="badge">{{item.badge}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+
+  <!-- 申请表单（意向方未加入） -->
+  <view wx:if="{{role === 'intender' && stage === 'nojoin'}}" class="join-form">
+    <picker wx:if="{{!codeRole && !demo}}" mode="selector" range="{{roleList}}" bindchange="onPickRole">
+      <view class="row" hover-class="row-hover"><view class="label">加入角色<text class="req">*</text></view><view class="val {{form.role ? '' : 'ph'}}">{{form.role || '请选择角色'}}</view><view class="chev"></view></view>
+    </picker>
+    <view wx:elif="{{demo}}" class="row"><view class="label">加入角色<text class="req">*</text></view><view class="val ph">合作人员</view></view>
+    <view class="row"><view class="label">联系人<text class="req">*</text></view>
+      <input class="val" disabled="{{demo}}" placeholder="请填写联系人昵称" placeholder-class="ph" value="{{form.contactName}}" data-key="contactName" bindinput="onInput" />
+    </view>
+    <view class="row"><view class="label">联系电话<text class="req">*</text></view>
+      <input class="val" type="number" maxlength="11" disabled="{{demo}}" placeholder="请填写联系电话" placeholder-class="ph" value="{{form.contactPhone}}" data-key="contactPhone" bindinput="onInput" />
+    </view>
+  </view>
+  <view wx:if="{{role === 'intender' && stage === 'applying'}}" class="tip">已提交申请，等待发起方审核</view>
+
+  <view wx:if="{{role && role !== 'owner'}}" class="bottom safe-bottom">
+    <button class="btn block" disabled="{{stage !== 'nojoin' || submitting}}" loading="{{submitting}}" bindtap="onApply">{{stage === 'nojoin' ? '申请加入' : stage === 'applying' ? '申请中' : '已加入'}}</button>
+  </view>
+</view>
+
+<popup show="{{inviteVisible}}" title="选择加入角色" bind:close="closeInvite">
+  <view wx:for="{{roleList}}" wx:key="*this" class="menu" hover-class="hover" data-role="{{item}}" bindtap="onInviteRole">
+    <view class="flex-1">{{item}}</view><view class="chev"></view>
+  </view>
+  <empty wx:if="{{!roleList.length}}" text="未配置角色" />
+</popup>

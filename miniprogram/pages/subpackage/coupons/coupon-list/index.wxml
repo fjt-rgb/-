@@ -1,0 +1,20 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<block wx:else>
+  <!-- 原 couponList：搜索 + 类型 / 标签两栏 -->
+  <view class="panel">
+    <search-bar placeholder="请输入卡券名称" value="{{name}}" bind:search="onSearch" />
+    <view class="drops">
+      <picker class="drop-wrap" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
+        <view class="drop"><text class="ellipsis">{{typeIdx ? typeNames[typeIdx] : '卡券类型'}}</text><view class="down"></view></view>
+      </picker>
+      <view class="drop-wrap" hover-class="hover-op" bindtap="onTags"><view class="drop"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view></view>
+    </view>
+  </view>
+  <coupon-card wx:for="{{list}}" wx:key="id" item="{{item}}" selectable="{{choose}}" brief="{{choose}}" checked="{{checked[item.id]}}" bind:open="onOpen" bind:check="onCheck" />
+  <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{empty}}" text="{{name || typeIdx || tagText !== '不限标签' ? '没有符合条件的优惠券' : '暂无优惠券'}}" />
+  <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+  <bottom-bar wx:if="{{choose}}" confirm-text="确定{{checkedCount ? '(' + checkedCount + ')' : ''}}" bind:confirm="onConfirm" />
+  <bottom-bar wx:else confirm-text="新建优惠券" bind:confirm="onAdd" />
+</block>

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "chart-options": "/components/chart-options/index",
+    "line-chart": "/components/line-chart/index",
+    "popup": "/components/popup/index"
+  }
+}

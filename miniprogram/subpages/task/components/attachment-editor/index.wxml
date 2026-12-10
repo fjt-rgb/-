@@ -1,0 +1,19 @@
+<view class="att">
+  <textarea class="ta" placeholder="可发送产品、活动、节日关怀等信息" value="{{text}}" maxlength="500" auto-height bindinput="onText" />
+  <view wx:if="{{moments}}" class="grid">
+    <view hover-class="hover" wx:for="{{items}}" wx:key="index" class="g-item" data-i="{{index}}" bindtap="onItem">
+      <image wx:if="{{item.type === 'image'}}" src="{{item.thumb}}" mode="aspectFill" />
+      <video wx:elif="{{item.type === 'video'}}" src="{{item.url}}" controls="{{false}}" show-center-play-btn="{{false}}" object-fit="cover" />
+      <view wx:else class="g-link"><image src="{{item.thumb}}" mode="aspectFill" /><text class="ellipsis-2">{{item.title}}</text></view>
+    </view>
+    <view hover-class="hover" wx:if="{{canAdd}}" class="g-item add" bindtap="onAdd">+</view>
+  </view>
+  <view wx:else class="list">
+    <view hover-class="hover" wx:for="{{items}}" wx:key="index" class="l-item" data-i="{{index}}" bindtap="onItem">
+      <image wx:if="{{item.type === 'image' || item.thumb}}" src="{{item.thumb}}" mode="aspectFill" />
+      <video wx:elif="{{item.type === 'video'}}" src="{{item.url}}" controls="{{false}}" show-center-play-btn="{{false}}" object-fit="cover" />
+    </view>
+    <view hover-class="hover" wx:if="{{canAdd}}" class="l-item add" bindtap="onAdd">+</view>
+    <view hover-class="hover" wx:if="{{!items.length}}" class="l-tip" bindtap="onAdd">添加图片等附件</view>
+  </view>
+</view>

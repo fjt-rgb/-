@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "门店归类",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "shop-card": "./components/shop-card/index"
+  }
+}

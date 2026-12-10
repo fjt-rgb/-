@@ -1,0 +1,73 @@
+<!-- 商家详情（原 stream-seller-detail）：info-shell 详情青色头，底部 商家 / 设置 -->
+<block wx:if="{{state !== 'ready'}}">
+  <nav-header back theme="brand" title="商家" />
+  <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+  <empty wx:else type="error" text="商家加载失败，请稍后重试" bind:action="onRetry" />
+</block>
+<info-shell wx:else theme="brand" title="{{section === 0 ? '商家' : '设置'}}" tabs="{{sections}}" current="{{section}}" hero="{{section === 0}}"
+  hero-icon="{{info.logo || defaultLogo}}" hero-title="{{info.name}}" hero-desc="{{info.date}}" qr-custom bind:qrtap="onQr" bind:tab="onSection">
+
+  <block wx:if="{{section === 0}}">
+    <view class="ocard first">
+      <view class="line">
+        <text class="lbl">商家管理员：</text>
+        <view class="flex-1 ellipsis"><ww-open-data wx:if="{{owner}}" type="userName" openid="{{owner}}" corpid="{{corpid}}" /><text wx:else class="t-3">未设置</text></view>
+        <view class="pill" hover-class="pill-hover" bindtap="onOwner">切换管理员</view>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">商机阶段</view>
+      <picker mode="selector" range="{{stages}}" range-key="label" value="{{stageIdx < 0 ? 0 : stageIdx}}" bindchange="onStage">
+        <view class="line pad" hover-class="hover">
+          <text class="lbl">当前阶段：</text>
+          <text class="flex-1">{{stageIdx < 0 ? '' : stages[stageIdx].label}}</text>
+          <text class="t-3">{{stageIdx + 1}}/3</text><view class="chev"></view>
+        </view>
+      </picker>
+      <!-- 原箭头进度条 -->
+      <view class="progress">
+        <view wx:for="{{stages}}" wx:key="value" class="seg {{index <= stageIdx ? 'on' : ''}}"><view class="seg-bar"></view><text>{{item.label}}</text></view>
+      </view>
+    </view>
+    <view class="ocard" hover-class="hover" bindtap="onTags">
+      <view class="ocard-title">商家标签<view class="chev"></view></view>
+      <view class="tags">
+        <text wx:for="{{tags}}" wx:key="*this" class="tag ellipsis">{{item}}</text>
+        <text wx:if="{{!tags.length}}" class="t-3">暂无标签</text>
+      </view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">商家门店</view>
+      <view class="tags"><text class="t-3">暂无门店信息<text class="note">（非该企业成员无法查看门店详情）</text></text></view>
+    </view>
+    <view class="ocard">
+      <view class="ocard-title">商户动态</view>
+      <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="subtabs">
+        <view hover-class="hover" wx:for="{{subTabs}}" wx:key="*this" class="st {{index === subIdx ? 'on' : ''}}" data-i="{{index}}" bindtap="onSub">{{item}}</view>
+      </scroll-view>
+      <view class="ocard-body">
+        <block wx:if="{{subIdx === 0}}">
+          <view class="info-title">商户信息</view>
+          <view wx:for="{{basic}}" wx:key="k" class="kv"><text class="kv-k">{{item.k}}</text><text class="kv-v">{{item.v}}</text></view>
+        </block>
+        <block wx:else>
+          <view wx:for="{{related[subIdx]}}" wx:key="id" class="rel">
+            <view class="rel-t ellipsis">{{item.title}}</view>
+            <view wx:if="{{item.a || item.b}}" class="rel-n">{{item.a}}<text wx:if="{{item.b}}"> · {{item.b}}</text></view>
+            <view class="rel-n">创建时间：{{item.time}}</view>
+          </view>
+          <view wx:if="{{!relatedLoaded}}" class="none">加载中…</view>
+          <view wx:elif="{{!related[subIdx].length}}" class="none">{{empties[subIdx]}}</view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="pane">
+    <view class="m-item" hover-class="hover" bindtap="onTags">
+      <image class="m-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE.png" mode="aspectFit" />
+      <view class="m-main"><view class="m-name">商家标签</view><view class="m-desc">设置商家标签更好细分管理</view></view>
+      <view class="chev"></view>
+    </view>
+  </view>
+</info-shell>

@@ -1,0 +1,21 @@
+/* 看板头：与胶囊同一行，左侧看板名 ⇄ + 第二标题 ⇄（原 taro-base pages/data .pageHead） */
+.hd { display: flex; align-items: center; height: 100%; }
+.hd-t { display: flex; align-items: center; height: 64rpx; padding-right: 8rpx; font-size: 32rpx; font-weight: 500; color: #333; border-radius: 8rpx; }
+.hd-2 { max-width: 30vw; margin-left: 32rpx; font-size: 28rpx; font-weight: normal; }
+.hd-hover { opacity: .6; }
+.ex { width: 40rpx; height: 40rpx; margin-left: 4rpx; flex: none; }
+.meta { display: flex; align-items: center; justify-content: space-between; height: 48rpx; padding: 0 24rpx 8rpx; background: #f7f7f7; }
+.meta-corp { flex: 1; min-width: 0; font-size: 24rpx; color: #999; }
+.meta-asof { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
+.sk-t { width: 200rpx; height: 40rpx; background: #e8e8e8; border-radius: 6rpx; }
+.sk-m { width: 240rpx; height: 28rpx; background: #ececec; border-radius: 6rpx; }
+.sk-body { padding: 0 0 24rpx; }
+.sk-tags { height: 104rpx; background: #fff; }
+.sk-card { height: 300rpx; margin: 20rpx 24rpx 0; background: #fff; border-radius: 8rpx; }
+.opt { display: flex; align-items: center; min-height: 96rpx; padding: 0 32rpx; border-bottom: 1rpx solid rgba(0, 0, 0, .07); font-size: 30rpx; color: #333; }
+.opt.on { color: #13c2c2; }
+.opt-hover { background: #f5f5f5; }
+.opt-t { flex: 1; min-width: 0; }
+.chev { width: 14rpx; height: 14rpx; margin-left: 16rpx; border-top: 3rpx solid #ccc; border-right: 3rpx solid #ccc; transform: rotate(45deg); flex: none; }
+.tick { width: 12rpx; height: 24rpx; margin: -8rpx 6rpx 0 16rpx; border-right: 4rpx solid #13c2c2; border-bottom: 4rpx solid #13c2c2; transform: rotate(45deg); flex: none; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

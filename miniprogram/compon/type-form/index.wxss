@@ -1,0 +1,65 @@
+/* view 复刻原 template-preview（白底头部 + 类型 / 规则页签 + 灰底卡片）；edit 复刻原 template-tool（基本信息卡 + 控件卡 + 虚线「新增控件」） */
+.view { min-height: 100vh; background: #fff; }
+.head { position: relative; display: flex; align-items: center; padding: 28rpx; }
+.head::after { content: ''; position: absolute; left: 28rpx; right: 28rpx; bottom: 0; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.logo { flex: none; width: 120rpx; height: 120rpx; margin-right: 24rpx; border-radius: 12rpx; }
+.h-name { font-size: 32rpx; font-weight: bold; color: #333; }
+.h-note { margin-top: 4rpx; font-size: 26rpx; color: #999; }
+.more { flex: none; display: flex; align-items: center; justify-content: center; min-width: 88rpx; height: 88rpx; font-size: 44rpx; font-weight: bold; letter-spacing: 2rpx; color: #666; }
+.op-hover { opacity: .6; }
+.pane { min-height: 60vh; padding: 24rpx 0 1rpx; background: #f5f6f7; }
+.edit { padding-top: 24rpx; }
+.card { margin: 0 24rpx 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
+.card-title { margin: 0 -24rpx; padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.frow { display: flex; align-items: center; min-height: 96rpx; padding: 24rpx 0; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 28rpx; color: #333; }
+.frow.last, .frow:last-child { border-bottom: 0; }
+.frow.col { flex-direction: column; align-items: flex-start; }
+.hover { background: #f7f7f7; }
+.fl { flex: none; max-width: 40%; margin-right: 12rpx; }
+.req { margin-left: 4rpx; color: #ff3c32; }
+.fi { flex: 1; min-width: 0; text-align: right; font-size: 28rpx; }
+.fv { flex: 1; min-width: 0; display: flex; justify-content: flex-end; align-items: center; text-align: right; }
+.ph { color: #c0c7d1; font-size: 28rpx; }
+.chev { flex: none; width: 16rpx; height: 16rpx; margin-left: 12rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); }
+.up { display: flex; align-items: center; justify-content: center; width: 140rpx; height: 140rpx; margin-top: 16rpx; border-radius: 8rpx; background: #f7f7f7; font-size: 56rpx; color: #ccc; }
+.tags { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.tag { padding: 6rpx 20rpx; border: 1rpx solid #e3e3e3; border-radius: 6rpx; font-size: 24rpx; color: #666; }
+.area { width: 100%; min-height: 140rpx; }
+/* 规则页签：原 managerList 卡片行 */
+.rule { display: flex; align-items: center; margin: 0 24rpx 24rpx; padding: 24rpx; border-radius: 12rpx; background: #fff; }
+.rule-ic { flex: none; width: 36rpx; height: 36rpx; margin-right: 24rpx; }
+.rule-t { font-size: 30rpx; font-weight: 600; color: #333; }
+.rule-n { margin-top: 6rpx; font-size: 26rpx; color: #999; }
+.pick-ic { width: 80rpx; height: 80rpx; padding: 12rpx; border: 1rpx solid #e3e3e3; border-radius: 12rpx; }
+/* 控件配置 */
+.ctl-head { margin-bottom: 0; border-radius: 12rpx 12rpx 0 0; }
+.ctl-head .card-title { border-bottom: 0; }
+.ctl { margin: 0 24rpx 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; }
+.ctl.first { border-radius: 0 0 12rpx 12rpx; border-top: 1rpx solid rgba(0,0,0,.07); }
+.ctl-top { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; border-bottom: 1rpx solid rgba(0,0,0,.07); }
+.ctl-name { flex: 1; min-width: 0; font-size: 30rpx; font-weight: 500; color: #333; }
+.ctl-desc { flex: none; margin-left: 16rpx; font-size: 28rpx; color: #999; }
+.ctl-bottom { display: flex; align-items: center; justify-content: space-between; min-height: 88rpx; font-size: 28rpx; color: #999; }
+.ctl-del { display: flex; align-items: center; min-height: 88rpx; }
+.minus { position: relative; width: 32rpx; height: 32rpx; margin-right: 12rpx; border: 2rpx solid #ff3c32; border-radius: 50%; }
+.minus::after { content: ''; position: absolute; left: 7rpx; right: 7rpx; top: 14rpx; height: 2rpx; background: #ff3c32; }
+.ctl-ops { display: flex; align-items: center; }
+.arr { position: relative; width: 64rpx; height: 64rpx; margin-right: 8rpx; }
+.arr::after { content: ''; position: absolute; left: 24rpx; top: 28rpx; width: 14rpx; height: 14rpx; border-top: 3rpx solid #333; border-left: 3rpx solid #333; transform: rotate(45deg); }
+.arr.down::after { top: 18rpx; transform: rotate(225deg); }
+.arr.off::after { border-color: #ccc; }
+.set { padding: 4rpx 16rpx; border: 1rpx solid #999; border-radius: 6rpx; font-size: 26rpx; color: #999; }
+.add-ctl { margin: 0 24rpx 24rpx; height: 88rpx; line-height: 88rpx; text-align: center; border: 1rpx dashed #13c2c2; border-radius: 12rpx; font-size: 28rpx; color: #13c2c2; background: #fff; }
+/* 类型图标弹层：5 列灰底格，选中右上角主色对勾 */
+.ic-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24rpx; padding: 24rpx; }
+.ic-cell { position: relative; display: flex; align-items: center; justify-content: center; height: 100rpx; border-radius: 12rpx; background: #f5f5f5; }
+.ic-cell image { width: 50rpx; height: 50rpx; }
+.ic-cell.on { box-shadow: inset 0 0 0 2rpx #13c2c2; }
+.ic-cell.on::after { content: ''; position: absolute; right: -8rpx; top: -8rpx; width: 28rpx; height: 28rpx; border-radius: 50%; background: #13c2c2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 20rpx no-repeat; }
+.cell-hover { opacity: .7; }
+/* 控件库弹层：4 列 140rpx 灰底格 */
+.lib { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24rpx; padding: 24rpx; }
+.lib-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 140rpx; border-radius: 12rpx; background: #f5f5f5; font-size: 24rpx; color: #333; }
+.lib-cell image { width: 64rpx; height: 64rpx; margin-bottom: 8rpx; }
+.lib-cell.off { color: #ccc; }
+.lib-cell.off image { opacity: .4; }

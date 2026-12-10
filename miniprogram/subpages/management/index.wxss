@@ -1,0 +1,13 @@
+/* 原 management/index.module.scss */
+.page { padding: 0; } /* 老版 .tagList 被全局覆盖为 padding 0，卡片通栏 */
+.card { margin-top: 20rpx; background: #fff; border-radius: 8rpx; }
+.top { display: flex; align-items: center; padding: 24rpx; }
+.hover { background: #f7f7f7; }
+.top-icon { width: 45rpx; height: 45rpx; margin-right: 24rpx; flex: none; }
+.top-name { flex: 1; font-size: 30rpx; min-width: 0; }
+.top-date { color: #a6a6a6; margin-left: 16rpx; font-size: 28rpx; flex: none; }
+.chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin: 0 6rpx 0 12rpx; flex: none; }
+.sk { height: 30rpx; border-radius: 6rpx; background: #f0f0f0; }
+.sk-name { flex: 1; margin-right: 80rpx; }
+.sk-date { width: 200rpx; }
+.gap { height: 60rpx; }

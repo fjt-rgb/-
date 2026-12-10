@@ -1,0 +1,76 @@
+<!-- 归类管理：架构 / 分组 / 网格 / 点位分组 / 商业体分组 -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<view wx:else class="page">
+  <view wx:if="{{path.length}}" class="crumbs">
+    <text class="crumb" data-n="0" hover-class="b-hover" bindtap="onCrumb">全部</text>
+    <block wx:for="{{path}}" wx:key="id">
+      <text class="crumb-sep">›</text>
+      <text class="crumb {{index === path.length - 1 ? 'cur' : ''}}" data-n="{{index + 1}}" hover-class="b-hover" bindtap="onCrumb">{{item.name}}</text>
+    </block>
+  </view>
+
+  <!-- 节点信息：绑定成员（架构） -->
+  <block wx:if="{{node && kind === 'org'}}">
+    <view class="section-title">绑定成员</view>
+    <view class="staffs">
+      <block wx:for="{{node.staffs}}" wx:key="id">
+        <view class="staff"><ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.id}}" corpid="{{node.sellerId}}" /><text wx:else>{{item.nicknName || item.id}}</text></view>
+      </block>
+      <text wx:if="{{!node.staffs.length}}" class="t-3 fs-26">暂无绑定成员</text>
+    </view>
+  </block>
+
+  <!-- 下级节点 -->
+  <block wx:if="{{!node || kind === 'org'}}">
+    <view wx:if="{{node && nodes.length}}" class="section-title">子{{cfg.unit}}</view>
+    <view wx:if="{{nodesState === 'loading'}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{nodesState === 'error'}}" type="error" text="加载失败" bind:action="loadNodes" />
+    <empty wx:elif="{{!node && !nodes.length}}" text="暂无{{cfg.unit}}" action="{{mode === 'manage' ? '添加' + cfg.unit : ''}}" bind:action="onAddNode" />
+    <view wx:if="{{nodes.length}}" class="nodes">
+      <view wx:for="{{nodes}}" wx:key="id" class="node" hover-class="hover" data-i="{{index}}" bindtap="onNode">
+        <view wx:if="{{mode === 'select'}}" class="check {{picked === item.id ? 'on' : ''}}" data-i="{{index}}" catchtap="onPick"></view>
+        <image class="node-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit" />
+        <text class="flex-1 ellipsis">{{item.name}}</text>
+        <view class="chev"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 关联对象 -->
+  <block wx:if="{{node && mode === 'manage'}}">
+    <view class="section-title">关联{{cfg.obj}}（{{total}}）</view>
+    <block wx:if="{{cfg.poi}}">
+      <view wx:for="{{list}}" wx:key="id" class="obj" hover-class="hover" data-i="{{index}}" bindtap="onObj">
+        <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+        <view class="flex-1"><view class="ellipsis">{{item.name}}</view><view class="t-3 fs-24 ellipsis">{{item._addr || '-'}}</view></view>
+        <view wx:if="{{!removing}}" class="chev"></view>
+      </view>
+    </block>
+    <block wx:else><shop-card wx:for="{{list}}" wx:key="id" item="{{item}}" compact selectable="{{removing}}" checked="{{checked[item.id]}}" data-i="{{index}}" bindtap="onObj" /></block>
+    <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+    <empty wx:elif="{{empty}}" text="暂无关联{{cfg.obj}}" />
+    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+    <view wx:elif="{{error}}" class="load-more" hover-class="b-hover" bindtap="loadMore">加载失败，点击重试</view>
+  </block>
+
+  <view class="bar-ph"></view>
+  <view class="bar">
+    <block wx:if="{{mode === 'select'}}">
+      <view wx:if="{{node}}" class="b ghost" hover-class="b-hover" bindtap="onPickCurrent">选当前{{cfg.unit}}</view>
+      <view class="b ghost" hover-class="b-hover" bindtap="onSelectCancel">取消</view>
+      <view class="b ok" hover-class="b-hover" bindtap="onSelectConfirm">确认</view>
+    </block>
+    <block wx:elif="{{removing}}">
+      <view class="b ghost" hover-class="b-hover" bindtap="onRemoveCancel">取消</view>
+      <view class="b danger" hover-class="b-hover" bindtap="onRemoveConfirm">移除{{checkedCount ? '(' + checkedCount + ')' : ''}}</view>
+    </block>
+    <block wx:elif="{{!node}}">
+      <view class="b ok" hover-class="b-hover" bindtap="onAddNode">添加{{cfg.unit}}</view>
+    </block>
+    <block wx:else>
+      <view class="b ok" hover-class="b-hover" bindtap="onAddObj">添加{{cfg.obj}}</view>
+      <view wx:if="{{kind === 'org' && path.length < cfg.maxGrade}}" class="b ok" hover-class="b-hover" bindtap="onAddNode">添加子{{cfg.unit}}</view>
+      <view class="b ghost" hover-class="b-hover" bindtap="onMoreManage">更多管理</view>
+    </block>
+  </view>
+</view>

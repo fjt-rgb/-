@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "客户群分组",
+  "enablePullDownRefresh": true,
+  "usingComponents": { "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index", "group-card": "../components/group-card/index" }
+}

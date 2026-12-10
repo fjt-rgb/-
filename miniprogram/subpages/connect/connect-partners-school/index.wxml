@@ -1,0 +1,14 @@
+<search-bar placeholder="请输入名称" sticky bind:search="onSearch">
+  <view class="sort" hover-class="sort-hover" bindtap="onSort"><image class="sort-ic" src="../assets/filter.svg" mode="aspectFit" /></view>
+</search-bar>
+<view class="list">
+  <view wx:for="{{list}}" wx:key="id" class="item" hover-class="hover" data-id="{{item.id}}" bindtap="onTap">
+    <image wx:if="{{item.preview}}" class="thumb" src="{{item.preview}}" mode="aspectFill" lazy-load />
+    <view class="title flex-1 ellipsis-2">{{item.title || '未命名内容'}}</view>
+    <view class="chev"></view>
+  </view>
+</view>
+<view wx:if="{{loading && !list.length}}"><view class="sk"></view><view class="sk"></view><view class="sk"></view></view>
+<view wx:elif="{{error && !list.length}}" class="empty-center"><empty type="error" text="加载失败，请稍后重试" bind:action="reload" /></view>
+<view wx:elif="{{empty}}" class="empty-center"><empty text="暂无数据" /></view>
+<view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

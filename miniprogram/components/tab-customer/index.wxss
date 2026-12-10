@@ -1,0 +1,14 @@
+/* 白头 + 左对齐分段：复刻原 .pageHead / .topTab（粗体灰字，选中黑字 + 青色短下划线） */
+.head { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: #fff; box-shadow: 0 2rpx 12rpx 0 rgba(0, 0, 0, .1); padding-left: 40rpx; }
+.subs { display: flex; align-items: stretch; }
+.sub { position: relative; display: flex; align-items: center; padding: 0 15rpx; font-size: 28rpx; font-weight: bold; color: #999; }
+.sub:first-child { padding-left: 0; }
+.sub.on { color: #333; }
+.sub.on::after { content: ''; position: absolute; left: calc(50% - 25rpx); bottom: 12rpx; width: 50rpx; height: 6rpx; border-radius: 3rpx; background: var(--color-primary); }
+.sub.on:first-child::after { left: calc(50% - 32rpx); }
+.sub-hover { opacity: .7; }
+.sk-wrap { padding-top: 12rpx; }
+.sk { display: flex; align-items: center; margin-top: 24rpx; padding: 24rpx; background: #fff; }
+.sk-logo { width: 100rpx; height: 100rpx; border-radius: 8rpx; background: #f2f2f2; margin-right: 24rpx; }
+.sk-l { height: 28rpx; width: 70%; background: #f2f2f2; margin: 10rpx 0; border-radius: 6rpx; }
+.sk-l.short { width: 40%; }

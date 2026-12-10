@@ -1,0 +1,71 @@
+<!-- 客户群详情：客户群 / 设置（复刻原 InfoPage 版式） -->
+<info-shell theme="brand" title="客户群详情" tabs="{{tabs}}" current="{{current}}" hero="{{current === 0}}"
+  hero-icon="{{heroIcon}}" hero-title="{{head.name || '客户群详情'}}"
+  qrcode="{{state === 'ready' ? qrcode : ''}}" qr-name="客户群" more="{{state === 'ready' && current === 0 && !readonly}}"
+  bind:tab="onTab" bind:more="onMore">
+
+  <view wx:if="{{state === 'loading'}}" class="ocard sk-card"><view class="sk sk-av"></view><view class="sk sk-line"></view><view class="sk sk-line short"></view></view>
+  <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
+  <empty wx:elif="{{state === 'none'}}" text="客户群不存在或已解散" action="返回" bind:action="onBack" />
+
+  <block wx:else>
+    <!-- 群成员头像卡（两个 Tab 共用版式） -->
+    <view class="{{current === 0 ? '' : 'set-wrap'}}">
+      <view class="ocard">
+        <view class="staff-list">
+          <view wx:for="{{members}}" wx:key="id" wx:if="{{index < 8}}" class="staff">
+            <image class="staff-av" src="{{avatar}}" mode="aspectFill" />
+            <text class="staff-nm ellipsis">{{item.name}}</text>
+          </view>
+          <view wx:if="{{!members.length}}" class="staff-empty">暂无群成员</view>
+        </view>
+        <view class="row" hover-class="hover" bindtap="onAllMembers">
+          <text class="row-t">{{current === 0 ? '查看全部群成员' : '查看全部客户群成员'}}</text>
+          <text class="row-v">{{head.num}}人</text>
+          <view class="chev"></view>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{current === 0}}">
+      <view class="ocard">
+        <view class="ocard-title"><text>群公告</text></view>
+        <view wx:if="{{head.brief}}" class="brief">{{head.brief}}</view>
+        <view wx:else class="none">暂无群公告</view>
+      </view>
+
+      <view class="ocard">
+        <view class="ocard-title">
+          <text>最新动态</text>
+          <view class="extra" hover-class="hover-t" bindtap="onAllTrends">查看全部<view class="chev sm"></view></view>
+        </view>
+        <view class="ocard-body">
+          <trends-feed list="{{trends}}" loading="{{trendState === 'loading'}}" error="{{trendState === 'error'}}" empty-text="暂无相关动态信息" bind:retry="loadTrends" />
+        </view>
+      </view>
+    </block>
+  </block>
+</info-shell>
+
+<!-- 全部群成员（原 customer-base） -->
+<popup show="{{allShow}}" title="群成员（{{members.length}}）" bind:close="onAllClose">
+  <view class="pop-info">
+    <view>群主：<ww-open-data wx:if="{{head.owner}}" type="userName" openid="{{head.owner}}" corpid="{{sellerId}}" /><text wx:else>—</text></view>
+    <view>建群时间：{{head.time}}</view>
+  </view>
+  <view wx:for="{{members}}" wx:key="id" class="mem" hover-class="{{item.type === '2' && !readonly ? 'hover' : 'none'}}" data-i="{{index}}" bindtap="onMember">
+    <image class="mem-av" src="{{avatar}}" mode="aspectFill" />
+    <view class="mem-main">
+      <view class="mem-nm">
+        <text class="ellipsis">{{item.name}}</text>
+        <text wx:if="{{item.type === '1'}}" class="qy">@企业微信</text>
+        <text wx:if="{{item.type === '2'}}" class="wx">@微信</text>
+        <text wx:if="{{item.lost}}" class="lost">流失</text>
+      </view>
+      <view class="mem-note">入群时间：{{item.join}}</view>
+      <view wx:if="{{item.exit}}" class="mem-note">退群时间：{{item.exit}}</view>
+    </view>
+    <view wx:if="{{item.type === '2' && !readonly}}" class="chev"></view>
+  </view>
+  <empty wx:if="{{!members.length}}" text="暂无群成员" />
+</popup>

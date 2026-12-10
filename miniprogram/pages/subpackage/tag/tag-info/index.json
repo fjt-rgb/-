@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "info-shell": "/components/info-shell/index",
+    "nav-header": "/components/nav-header/index",
+    "popup": "/components/popup/index",
+    "empty": "/components/empty/index"
+  }
+}

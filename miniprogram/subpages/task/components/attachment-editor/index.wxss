@@ -1,0 +1,16 @@
+.att { padding: 8rpx 0; }
+.ta { width: 100%; min-height: 160rpx; padding: 16rpx; background: var(--color-bg-page); border-radius: 10rpx; font-size: 28rpx; }
+.grid { display: flex; flex-wrap: wrap; margin-top: 16rpx; }
+.g-item { width: 200rpx; height: 200rpx; margin: 0 12rpx 12rpx 0; border-radius: 8rpx; overflow: hidden; background: var(--color-bg-page); }
+.g-item image, .g-item video { width: 100%; height: 100%; }
+.g-link { display: flex; flex-direction: column; height: 100%; font-size: 22rpx; }
+.g-link image { height: 130rpx; }
+.g-link text { padding: 4rpx 8rpx; }
+.add { display: flex; align-items: center; justify-content: center; font-size: 56rpx; color: var(--color-text-4); border: 1rpx dashed var(--color-border); background: #fff; }
+.list { display: flex; flex-wrap: wrap; align-items: center; margin-top: 16rpx; }
+.l-item { width: 80rpx; height: 80rpx; margin: 0 12rpx 12rpx 0; border-radius: 6rpx; overflow: hidden; background: var(--color-bg-page); }
+.l-item image, .l-item video { width: 100%; height: 100%; }
+.l-item.add { font-size: 40rpx; }
+.l-tip { margin-bottom: 12rpx; font-size: 26rpx; color: var(--color-text-4); }
+/* 点按反馈 */
+.hover { background: #f7f7f7; }

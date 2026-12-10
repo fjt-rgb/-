@@ -1,0 +1,31 @@
+<!-- 编辑模板（原 groupchat-template-edit）：卡 1 模板名称 + 指定客服；卡 2 模板所属人 -->
+<empty wx:if="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
+<view wx:elif="{{state === 'loading'}}" class="sk"></view>
+<view wx:else class="pad">
+  <view class="ocard">
+    <view class="fi"><view class="fi-l">模板名称<text class="fi-req">*</text></view><view class="fi-c"><input class="ipt" value="{{key}}" placeholder="请输入模板名称" placeholder-class="ph" maxlength="30" bindinput="onKey" /></view></view>
+    <view class="ocard-body">
+      <view wx:if="{{staffList.length}}" class="staffs">
+        <view wx:for="{{staffList}}" wx:key="nickName" class="staff">
+          <image class="av" src="{{item.avatar || 'https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%88%91%E7%9A%84%283%29.svg'}}" />
+          <view class="nm"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{sellerId}}" /></view>
+          <text class="x" hover-class="x-hover" data-k="staffList" data-i="{{index}}" bindtap="onRemove">×</text>
+        </view>
+      </view>
+      <view class="add" hover-class="add-hover" data-k="staffList" bindtap="onChoose">＋增加指定客服</view>
+    </view>
+  </view>
+  <view class="ocard">
+    <view class="ocard-body top">
+      <view wx:if="{{ownerList.length}}" class="staffs">
+        <view wx:for="{{ownerList}}" wx:key="nickName" class="staff">
+          <image class="av" src="{{item.avatar || 'https://feibingassets.oss-cn-beijing.aliyuncs.com/icon/%E6%88%91%E7%9A%84%283%29.svg'}}" />
+          <view class="nm"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{sellerId}}" /></view>
+          <text class="x" hover-class="x-hover" data-k="ownerList" data-i="{{index}}" bindtap="onRemove">×</text>
+        </view>
+      </view>
+      <view class="add" hover-class="add-hover" data-k="ownerList" bindtap="onChoose">＋指定模板所属人</view>
+    </view>
+  </view>
+</view>
+<bottom-bar wx:if="{{state === 'ready'}}" confirm-text="保存模板" loading="{{saving}}" bind:confirm="onSave" />

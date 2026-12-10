@@ -1,0 +1,22 @@
+{
+  "subpackages": [
+    {
+      "root": "subpages/shop",
+      "name": "shop",
+      "pages": [
+        "index",
+        "shop-list/index",
+        "shop-detail/index",
+        "shop-edit/index",
+        "shop-staff-list/index",
+        "shop-money-list/index",
+        "classify",
+        "picker",
+        "shop-city-list/index",
+        "shop-group-configuration/index",
+        "shop-group-setup/index",
+        "shop-tag-info/index"
+      ]
+    }
+  ]
+}

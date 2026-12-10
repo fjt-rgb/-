@@ -1,0 +1,84 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<view wx:elif="{{state === 'loading'}}" class="load-more">加载中…</view>
+<empty wx:elif="{{state === 'missing'}}" text="商品不存在或已被删除" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" bind:action="load" />
+<block wx:else>
+  <view class="cover-box">
+    <image-upload value="{{f.cover}}" max="1" bind:change="onCover" />
+    <view class="cover-tip">点 击 更 换 商 品 图 片</view>
+  </view>
+  <view class="sec">
+    <fitem label="名称" required><input class="ipt" value="{{f.name}}" placeholder="必填" maxlength="50" data-key="name" bindinput="onInput" /></fitem>
+    <fitem label="商品横幅" required vertical><image-upload value="{{f.banner}}" max="1" bind:change="onBanner" /></fitem>
+    <fitem label="商品价格（元）" required><input class="ipt" type="digit" value="{{f.price}}" placeholder="必填" data-key="price" bindinput="onInput" /></fitem>
+    <fitem label="商品描述" vertical><textarea class="ta" value="{{f.description}}" placeholder="商品描述" maxlength="-1" data-key="description" bindinput="onInput" /></fitem>
+    <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx < 0 ? 0 : catalogIdx}}" bindchange="onCatalog" disabled="{{!catalogs.length}}">
+      <fitem label="选择分类" arrow value="{{f.catalog ? f.catalog.name : (catalogs.length ? '未选择' : '暂无分类，请先在分类管理中新建')}}" />
+    </picker>
+    <fitem label="排序"><input class="ipt" type="number" value="{{f.order}}" placeholder="排序" data-key="order" bindinput="onInput" /></fitem>
+    <fitem wx:if="{{tagCode === 'coupon_product'}}" label="卡券" required arrow value="{{f.coupon ? f.coupon.name : '请选择卡券'}}" bind:tap="onCoupon" />
+  </view>
+  <view wx:if="{{tagCode !== 'coupon_product'}}" class="sec">
+    <view class="blk">
+      <view class="blk-h"><text>菜品规格</text><text class="edit" hover-class="hover-op" data-key="norm" bindtap="openSheet">编辑</text></view>
+      <view wx:for="{{norms}}" wx:key="sid" class="blk-row"><text class="flex-1">{{item.name}}</text><text>¥{{item.price}}</text></view>
+      <view wx:if="{{!norms.length}}" class="unset">未设置</view>
+    </view>
+    <view class="blk">
+      <view class="blk-h"><text>菜品属性</text><text class="edit" hover-class="hover-op" data-key="attr" bindtap="openSheet">编辑</text></view>
+      <view wx:for="{{attrs}}" wx:key="name" class="blk-row"><text class="flex-1">{{item.name}}</text><text class="vals ellipsis">{{item.values.length ? item.values[0] : ''}}{{item.values.length > 1 ? ' 等' + item.values.length + '项' : ''}}</text></view>
+      <view wx:if="{{!attrs.length}}" class="unset">未设置</view>
+    </view>
+    <fitem label="销售单位" arrow value="{{unit || '未选择'}}" data-key="unit" bind:tap="openSheet" />
+  </view>
+  <view wx:if="{{isEdit}}" class="sec">
+    <fitem label="上下架设置">
+      <radio-group class="rg" bindchange="onStatus">
+        <label class="rd"><radio value="on" checked="{{f.status !== 'OFF'}}" color="#13c2c2" />上架</label>
+        <label class="rd"><radio value="off" checked="{{f.status === 'OFF'}}" color="#13c2c2" />下架</label>
+      </radio-group>
+    </fitem>
+    <fitem wx:if="{{f.status !== 'OFF'}}" label="售罄设置">
+      <radio-group class="rg" bindchange="onStatus">
+        <label class="rd"><radio value="on" checked="{{f.status !== 'SOLD_OUT'}}" color="#13c2c2" />置满</label>
+        <label class="rd"><radio value="sold-out" checked="{{f.status === 'SOLD_OUT'}}" color="#13c2c2" />售罄</label>
+      </radio-group>
+    </fitem>
+  </view>
+  <view wx:if="{{isEdit}}" class="del" hover-class="hover" bindtap="onDelete">删 除</view>
+  <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
+
+  <popup show="{{sheet === 'norm'}}" title="菜品规格" bind:close="closeSheet">
+    <view class="sheet">
+      <view wx:for="{{draftNorms}}" wx:key="sid" class="norm">
+        <input class="s-ipt" value="{{item.name}}" placeholder="规格名 请输入 如:大份" data-i="{{index}}" data-k="name" bindinput="onNormInput" />
+        <input class="s-ipt price" type="digit" value="{{item.price}}" placeholder="价格（元）" data-i="{{index}}" data-k="price" bindinput="onNormInput" />
+        <text class="s-del" hover-class="hover-op" data-i="{{index}}" bindtap="onNormDel">删除该规格</text>
+      </view>
+      <view wx:if="{{!draftNorms.length}}" class="unset">暂无规格</view>
+    </view>
+    <view slot="footer" class="sheet-foot"><view class="fb plain" hover-class="fb-hover" bindtap="onNormAdd">新增规格</view><view class="fb" hover-class="fb-hover" bindtap="saveSheet">保存</view></view>
+  </popup>
+  <popup show="{{sheet === 'attr'}}" title="菜品属性" bind:close="closeSheet">
+    <view class="sheet">
+      <view wx:for="{{draftAttrs}}" wx:for-index="ai" wx:key="ai" class="attr">
+        <view class="attr-h">
+          <input class="s-ipt" value="{{item.name}}" placeholder="属性名称 如:辣度" data-i="{{ai}}" bindinput="onAttrName" />
+          <text class="s-del" hover-class="hover-op" data-i="{{ai}}" bindtap="onAttrDel">删除</text>
+        </view>
+        <view class="vals-row">
+          <view wx:for="{{item.values}}" wx:for-item="v" wx:for-index="vi" wx:key="*this" class="chip" data-i="{{ai}}" data-v="{{vi}}" bindtap="onAttrValueDel">{{v}} ×</view>
+          <input class="chip-ipt" value="{{item.input}}" placeholder="输入属性" confirm-type="done" data-i="{{ai}}" bindinput="onAttrInput" bindconfirm="onAttrValue" bindblur="onAttrValue" />
+        </view>
+      </view>
+      <view wx:if="{{!draftAttrs.length}}" class="unset">暂无属性</view>
+    </view>
+    <view slot="footer" class="sheet-foot"><view class="fb plain" hover-class="fb-hover" bindtap="onAttrAdd">新增属性</view><view class="fb" hover-class="fb-hover" bindtap="saveSheet">保存</view></view>
+  </popup>
+  <popup show="{{sheet === 'unit'}}" title="销售单位" bind:close="closeSheet">
+    <view class="sheet units">
+      <view wx:for="{{units}}" wx:key="*this" class="unit {{draftUnit === item ? 'on' : ''}}" data-u="{{item}}" bindtap="onUnitPick">{{item}}</view>
+    </view>
+    <view slot="footer" class="sheet-foot"><view class="fb" hover-class="fb-hover" bindtap="saveSheet">保存</view></view>
+  </popup>
+</block>

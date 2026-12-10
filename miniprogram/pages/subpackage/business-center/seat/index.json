@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "席位管理",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tabs": "/components/tabs/index",
+    "search-bar": "/components/search-bar/index",
+    "chart-options": "/components/chart-options/index",
+    "empty": "/components/empty/index",
+    "seller-list-view": "../components/seller-list-view/index"
+  }
+}

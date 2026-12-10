@@ -1,0 +1,43 @@
+<empty wx:if="{{!allowed}}" text="暂无权限，请联系管理员" />
+<view wx:elif="{{!types.length}}" class="blank">~暂无门店商品~</view>
+<block wx:else>
+  <tabs wx:if="{{types.length > 1}}" items="{{typeNames}}" current="{{typeIdx}}" bind:change="onType" />
+  <view wx:if="{{loading && !groups.length}}" class="load-more">加载中…</view>
+  <empty wx:elif="{{error && !groups.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <view wx:elif="{{!groups.length}}" class="blank">
+    <image class="blank-img" src="https://feibingassets.cdn.bcebos.com/default/%E6%90%9C%E7%B4%A2%E7%BB%93%E6%9E%9C%E7%A9%BA.svg" />
+    <text>商品在哪里</text>
+  </view>
+  <view wx:else class="body {{types.length > 1 ? 'with-tabs' : ''}}">
+    <scroll-view class="cats" scroll-y>
+      <view wx:for="{{groups}}" wx:key="key" class="cat {{active === item.key ? 'on' : ''}}" hover-class="cat-hover" data-key="{{item.key}}" bindtap="onCatalog">{{item.name}}</view>
+    </scroll-view>
+    <scroll-view class="prods" scroll-y scroll-into-view="{{intoView}}" scroll-with-animation bindscrolltolower="loadMore">
+      <view wx:for="{{groups}}" wx:for-item="g" wx:for-index="gi" wx:key="key" id="{{g.key}}">
+        <view class="cat-name">{{g.name}}</view>
+        <view wx:for="{{g.items}}" wx:key="id" wx:for-index="ii" class="prod">
+          <image class="p-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+          <view class="flex-1">
+            <view class="p-name ellipsis">{{item.name}}</view>
+            <view class="p-price">价格：{{item.price}}</view>
+            <view class="ops">
+              <view class="op" hover-class="op-hover" data-id="{{item.id}}" bindtap="onEdit">编辑</view>
+              <view wx:if="{{item.status === 'ON' || item.status === 'SOLD_OUT'}}" class="op" hover-class="op-hover" data-gi="{{gi}}" data-ii="{{ii}}" data-action="off" bindtap="onAction">下架</view>
+              <view wx:if="{{item.status === 'OFF'}}" class="op" hover-class="op-hover" data-gi="{{gi}}" data-ii="{{ii}}" data-action="on" bindtap="onAction">上架</view>
+              <view wx:if="{{item.status === 'ON'}}" class="op" hover-class="op-hover" data-gi="{{gi}}" data-ii="{{ii}}" data-action="sold-out" bindtap="onAction">售罄</view>
+              <view wx:if="{{item.status === 'SOLD_OUT'}}" class="op" hover-class="op-hover" data-gi="{{gi}}" data-ii="{{ii}}" data-action="on" bindtap="onAction">置满</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>
+    </scroll-view>
+  </view>
+  <!-- 原 bt_add：通栏三段（白底主色框 · 白底主色框 · 主色实底） -->
+  <view class="seg-ph"></view>
+  <view class="seg-foot">
+    <view class="seg plain" hover-class="seg-hover" bindtap="onStatus">{{statusName}}</view>
+    <view class="seg plain" hover-class="seg-hover" bindtap="onCatalogManage">分类管理</view>
+    <view class="seg" hover-class="seg-hover" bindtap="onAdd">新建商品</view>
+  </view>
+</block>

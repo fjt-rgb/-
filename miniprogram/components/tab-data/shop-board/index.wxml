@@ -1,0 +1,75 @@
+<!-- 区域卡（原 ShopRanking .areaCard）：筛选类型 城市 / 战区 + 三列宫格；组件内下钻 + 面包屑 -->
+<view wx:if="{{!area}}" class="region">
+  <view class="r-opt"><chart-options title="筛选类型" items="{{['城市', '战区']}}" current="{{regionType}}" bind:change="onRegionType" /></view>
+  <view wx:if="{{path.length}}" class="crumbs">
+    <text class="crumb" hover-class="crumb-hover" data-n="0" bindtap="onCrumb">全国</text>
+    <block wx:for="{{path}}" wx:key="id"><text class="sep">›</text><text class="crumb {{index === path.length - 1 ? 'cur' : ''}}" hover-class="crumb-hover" data-n="{{index + 1}}" bindtap="onCrumb">{{item.name}}</text></block>
+  </view>
+  <view wx:if="{{regionState === 'loading'}}" class="dph small">加载中…</view>
+  <view wx:elif="{{regionState === 'error'}}" class="dph small" hover-class="dph-hover" bindtap="loadRegions">加载失败，点击重试</view>
+  <view wx:elif="{{!regions.length}}" class="dph small">暂无下级区域</view>
+  <view wx:else class="grid">
+    <view wx:for="{{regions}}" wx:key="id" class="g {{path[2] && path[2].id === item.id ? 'on' : ''}}" hover-class="g-hover" data-i="{{index}}" bindtap="onRegion">
+      <view class="g-n ellipsis">{{item.name}}</view>
+      <view wx:if="{{!(water && path.length === 2)}}" class="g-c">{{item.count}}</view>
+    </view>
+  </view>
+</view>
+
+<!-- 门店卡（原 .shopCard）：搜索 + 排序、「X现有门店N家」+ 复制昨日信息 + 门店类型、灰卡列表 -->
+<view class="shop-card">
+  <view wx:if="{{mode === 'shop'}}" class="search">
+    <search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch">
+      <view class="sort" hover-class="sort-hover" bindtap="onSort">
+        <text>{{sortLabel}}</text><text class="arr">{{sortDir === 'asc' ? '↑' : '↓'}}</text>
+      </view>
+    </search-bar>
+  </view>
+  <view class="count-row">
+    <view class="cnt">
+      <text class="ellipsis cnt-t">{{area ? area.name : (path.length ? path[path.length - 1].name : '全国')}}现有{{mode === 'task' && area ? '未执行' : ''}}门店{{total}}家</text>
+      <view wx:if="{{mode === 'shop' && !area}}" class="copy {{copying ? 'dis' : ''}}" hover-class="copy-hover" bindtap="onCopy">复制昨日信息</view>
+    </view>
+    <picker wx:if="{{mode === 'shop'}}" range="{{SHOP_TYPES}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
+      <view class="type">{{SHOP_TYPES[typeIndex].name}}<view class="down"></view></view>
+    </picker>
+  </view>
+
+  <view class="list">
+    <block wx:if="{{loading && !list.length}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="ditem sk"></view></block>
+    <view wx:for="{{list}}" wx:key="id" class="ditem" hover-class="{{item.eid ? 'ditem-hover' : 'none'}}" data-id="{{item.eid}}" bindtap="onShop">
+      <view class="ditem-nm">{{item.name}}</view>
+      <block wx:if="{{mode === 'task'}}">
+        <view class="ditem-row">
+          <view class="ditem-col"><view class="ditem-k">昨日新增</view><view class="ditem-v">{{item.a[0]}}</view></view>
+          <view class="ditem-col"><view class="ditem-k">7日新增</view><view class="ditem-v">{{item.a[1]}}</view></view>
+          <view class="ditem-col"><view class="ditem-k">30日新增</view><view class="ditem-v">{{item.a[2]}}</view></view>
+        </view>
+        <view class="ditem-row">
+          <view class="ditem-col"><view class="ditem-k">昨日完成任务数</view><view class="ditem-v">{{item.b[0]}}</view></view>
+          <view class="ditem-col"><view class="ditem-k">已完成任务</view><view class="ditem-v">{{item.b[1]}}</view></view>
+          <view class="ditem-col"><view class="ditem-k">总任务数</view><view class="ditem-v">{{item.b[2]}}</view></view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="ditem-row">
+          <view wx:for="{{['昨日', '7日', '30日']}}" wx:for-item="lb" wx:for-index="j" wx:key="*this" class="ditem-col">
+            <view class="ditem-k">{{lb}}新增(扫码)(群)</view>
+            <view class="ditem-v">{{item.add[j]}}<text class="ditem-sub">({{item.visit[j]}})({{item.group[j]}})</text></view>
+          </view>
+        </view>
+        <view class="ditem-row">
+          <view class="ditem-col"><view class="ditem-k">客户数</view><view class="ditem-v">{{item.all}}</view></view>
+          <view class="ditem-col"><view class="ditem-k">群人数</view><view class="ditem-v">{{item.gu}}</view></view>
+          <view class="ditem-col"><view class="ditem-k">群总数</view><view class="ditem-v">{{item.gn}}</view></view>
+        </view>
+      </block>
+    </view>
+    <block wx:if="{{!loading && !list.length}}">
+      <empty wx:if="{{error}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="reloadList" />
+      <empty wx:elif="{{nameLike}}" text="没有找到「{{nameLike}}」相关门店" action="清除搜索" bind:action="onClear" />
+      <empty wx:else text="暂无门店数据" />
+    </block>
+    <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (error ? '加载失败，上拉重试' : (finished ? '没有更多了' : '上拉加载更多'))}}</view>
+  </view>
+</view>

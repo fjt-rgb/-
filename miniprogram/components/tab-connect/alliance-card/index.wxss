@@ -1,0 +1,22 @@
+/* 复刻原 pages/space/Components/Alliance；打磨：卡片 8rpx 圆角、标签 6rpx、数字危险色 */
+.card { padding: 24rpx; background: #fff; margin-top: 20rpx; border-radius: 8rpx; }
+.cover { width: 100%; height: 250rpx; overflow: hidden; border-radius: 6rpx; background: #f2f2f2; }
+.img { width: 100%; height: 250rpx; display: block; }
+.ph { height: 250rpx; display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 24rpx; background: linear-gradient(135deg, #e7f9f9, #f5f6f7 60%, #fdf2e4); }
+.ph-logo { width: 120rpx; height: 120rpx; opacity: .9; }
+.title { font-size: 28rpx; font-weight: 600; color: #333; margin-top: 20rpx; line-height: 1.5; }
+.badge { display: inline-block; padding: 0 12rpx; margin-right: 12rpx; background: #eda150; color: #fff; font-size: 20rpx; font-weight: 500; line-height: 32rpx; vertical-align: 4rpx; border-radius: 0 12rpx 0 12rpx; }
+.des { font-size: 22rpx; color: #999; margin-top: 20rpx; }
+.bottom { margin-top: 20rpx; display: flex; min-height: 100rpx; }
+.left { width: 70%; padding-right: 25rpx; border-right: 1rpx solid var(--color-primary-light); display: flex; flex-direction: column; justify-content: space-between; }
+.time { display: flex; align-items: center; flex-wrap: wrap; font-size: 22rpx; color: #999; }
+.clock { width: 22rpx; height: 22rpx; border: 2rpx solid #999; border-radius: 50%; margin-right: 8rpx; position: relative; }
+.clock::after { content: ''; position: absolute; left: 9rpx; top: 3rpx; width: 6rpx; height: 7rpx; border-left: 2rpx solid #999; border-bottom: 2rpx solid #999; }
+.creator-label { margin-left: 50rpx; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 12rpx; }
+.tag { font-size: 22rpx; margin: 0 12rpx 12rpx 0; padding: 2rpx 12rpx; background: var(--color-primary); border-radius: 6rpx; color: #fff; max-width: 180rpx; }
+.right { width: 30%; padding: 0 20rpx; display: flex; align-items: center; justify-content: space-between; }
+.num-box { height: 70rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.num-title { font-size: 22rpx; color: #999; }
+.num { font-size: 28rpx; color: #ff3c32; font-weight: 600; line-height: 1; }
+.ring { width: 70rpx; height: 70rpx; flex: none; }

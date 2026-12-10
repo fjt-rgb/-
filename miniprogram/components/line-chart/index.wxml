@@ -1,0 +1,9 @@
+<view class="chart">
+  <canvas type="2d" id="c" class="canvas offscreen" style="height:{{height}}rpx;{{cw ? 'width:' + cw + 'px' : ''}}"></canvas>
+  <view wx:if="{{isEmpty}}" class="img empty" style="height:{{height}}rpx">{{emptyText}}</view>
+  <image wx:elif="{{src}}" class="img" src="{{src}}" style="height:{{height}}rpx" mode="scaleToFill" />
+  <view wx:else class="img" style="height:{{height}}rpx"></view>
+  <view wx:if="{{legend && series.length && !isEmpty}}" class="legend">
+    <view wx:for="{{legendItems}}" wx:key="name" class="lg"><view class="dot" style="background:rgb({{item.rgb}})"></view><text>{{item.name}}</text></view>
+  </view>
+</view>

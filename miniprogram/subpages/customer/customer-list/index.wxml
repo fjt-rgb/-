@@ -1,0 +1,1 @@
+<customer-list id="list" scope="manage" query="{{query}}" />
