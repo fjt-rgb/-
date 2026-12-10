@@ -9,3 +9,7 @@
 .load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 24rpx; color: #999; }
 .flex-1 { flex: 1; min-width: 0; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sort { display: flex; align-items: center; justify-content: center; width: 72rpx; height: 64rpx; margin-right: -12rpx; }
+.sort-ic view { width: 30rpx; height: 3rpx; margin: 7rpx 0; background: #999; border-radius: 2rpx; }
+.sort-ic view:nth-child(2) { width: 22rpx; }
+.sort-ic view:nth-child(3) { width: 14rpx; }

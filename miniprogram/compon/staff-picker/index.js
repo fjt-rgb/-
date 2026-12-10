@@ -199,7 +199,7 @@ Page({
 
   /** 门店执行配置：多选门店（门店节点 picker） */
   async onShops() {
-    const picked = await openPage('/subpages/shop/picker?kind=shop&mode=multi', { selected: this.data.form.shops || [] }).catch(() => null);
+    const picked = await openPage('/subpages/shop/picker?kind=shop&mode=multi&filter=area', { selected: this.data.form.shops || [] }).catch(() => null);
     if (!picked) return;
     this.setForm({ ...EMPTY, shops: pickedItems(picked) });
   },

@@ -115,7 +115,7 @@
     <view class="mgr mgr-row" hover-class="hover" bindtap="onMoney">
       <image class="mgr-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%AA%92%E4%BD%93%E7%9F%A9%E9%98%B5.png" mode="aspectFit" />
       <view class="mgr-text">
-        <view class="mgr-title"><text class="mgr-name">第三方平台绑定</text><text class="mgr-v ellipsis">{{platforms.length ? '已绑定' + platforms.length + '个' : (id ? '未绑定' : '保存后可绑定')}}</text></view>
+        <view class="mgr-title"><text class="mgr-name">第三方平台绑定</text><text class="mgr-v ellipsis">{{platforms.length ? '已绑定' + platforms.length + '个' : '未绑定'}}</text></view>
         <view class="mgr-note">门店第三方平台信息绑定</view>
       </view>
       <view class="chev"></view>

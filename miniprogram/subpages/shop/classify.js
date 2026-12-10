@@ -242,7 +242,8 @@ Page({
     const n = this.current();
     const acts = [];
     acts.push({ k: 'rename', t: `编辑当前${this.cfg.unit}` });
-    if (this.kind === 'org') acts.push({ k: 'staff', t: '编辑成员' });
+    // 原 defined-tag-list 架构与分组（CUSTOM_TAG）都有「编辑成员」
+    if (this.kind === 'org' || this.kind === 'group') acts.push({ k: 'staff', t: '编辑成员' });
     // 有对象时才可「移除」（原有门店时反而置灰）
     if (this.data.list.length) acts.push({ k: 'remove', t: `移除${this.cfg.obj}` });
     acts.push({ k: 'delete', t: `删除该${this.cfg.unit}` });
@@ -319,7 +320,11 @@ Page({
   onSelectCancel() { wx.navigateBack(); },
   /** 清空选择（门店不再挂任何架构） */
   onSelectConfirm() {
-    if (!this.pickedNode) { toast(`请选择${this.cfg.unit}`); return; }
+    if (!this.pickedNode) {
+      // 预选项未改动：直接返回（调用方只传了末级节点，回传会丢祖先链）
+      if (this.data.picked) { wx.navigateBack(); return; }
+      toast(`请选择${this.cfg.unit}`); return;
+    }
     emitBack(this, [this.pickedNode]);
   },
   onClearSelect() { emitBack(this, []); },

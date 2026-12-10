@@ -22,7 +22,7 @@
         <view class="filter-txt {{tags.length ? 't-primary' : ''}}"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view>
       </view>
     </view>
-    <view class="count">现有{{label}}{{total}}家<text wx:if="{{batch}}" class="count-sel">已选 {{checkedCount}}</text></view>
+    <view class="count">现有{{label}}{{total}}家<text wx:if="{{batch}}" class="count-sel"><text bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</text> 已选 {{checkedCount}} <text bindtap="onUncheck">取消选择</text></text></view>
   </view>
 
   <view wx:if="{{loading && !list.length}}" class="sk-card"><view class="sk sk-img"></view><view class="sk sk-line"></view><view class="sk sk-line short"></view></view>

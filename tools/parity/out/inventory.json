@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T08:28:31.950Z",
+ "generatedAt": "2026-12-10T09:25:39.921Z",
  "oldSrc": "/Users/neo/git/web-wework-connect-mobile_20260826/src",
  "taroBase": "/Users/neo/git/taro-base_20260826",
  "totals": {
@@ -13,15 +13,15 @@
   ],
   "endpoints": {
    "old": 992,
-   "covered": 643,
-   "missing": 349,
-   "missingMoved": 289,
+   "covered": 651,
+   "missing": 341,
+   "missingMoved": 281,
    "unresolved": 6
   },
   "nav": {
    "old": 649,
-   "covered": 501,
-   "missing": 148
+   "covered": 507,
+   "missing": 142
   }
  },
  "pages": [
@@ -359,8 +359,8 @@
     "subpages/ip/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。门店号 Tab：企业全部门店号（places DESK,SINGLE total）+ 累计引流客户 ✓；门店号数据 总数/添加人数 ✓、扫码次数原版写死 0 → 「—」（B1）；近7天/近30天/自定义（不足 1 天、未选提示）× 选择指标 新增门店/门店总数折线 ✓；最新动态 VINCI_SC_PLACE + 查看全部 ✓；创建一个门店号 → ip-edit?from=index ✓。渠道码 Tab：总数 + 累计引流客户 → ip-all-list?code=qrCode ✓；动态 rpt_shop_contact_data_stat，查看全部 sellerMember ✓（原版两 Tab 共用 taskEvent 互相覆盖，老版缺陷 → 分开存）；渠道码标签/更多工具无动作，隐藏（A15）。管理 Tab：总开关（关闭前确认、失败回弹）✓；分组 / 标签 / 模板 / 桌贴模板四项 ✓；异常扫描/扫码查询/管理日志标「开发中」（A15）。扫描缺失：GET SC:/contents（IP_TYPE_MANAGE，只渲染在注释掉的「门店号类型」卡里）→ 死代码。已修：渠道码检查原为页内弹层，按原版改走公共二级菜单 pages/subpackage/secondMenu（init{title:'渠道码检查', secondMenu}，标题按重构表改「渠道码检查」）subpages/ip/index.js:165；「检查员工接口付费」原版 account/account-list 在老 app.config 已注释（死链），保留项不跳转（待确认 A38）；门店号标签管理原跳不存在的 tag-group-list → pages/subpackage/tag/tag-list?type=IP_TAG（tag-group-list 已并入 tag-list）subpages/ip/index.js:182。运行核：V3 三 Tab 统计有值；V4 自定义区间提示、指标切换、渠道码检查二级菜单 → 好友扩容可达、标签管理页标题「门店号标签」；总开关 V5",
    "endpoints": {
     "old": [
      {
@@ -451,6 +451,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -466,6 +467,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -514,6 +516,8 @@
     ],
     "covered": [
      "compon/list/trends-list/index",
+     "pages/subpackage/secondMenu/index",
+     "pages/subpackage/tag/tag-group-list/index",
      "subpages/customer/customer-limit/index",
      "subpages/ip/ip-all-list/index",
      "subpages/ip/ip-edit/index",
@@ -521,20 +525,7 @@
      "subpages/ip/ip-tableStickers-list/index",
      "subpages/ip/ip-template-list/index"
     ],
-    "missing": [
-     {
-      "target": "pages/subpackage/secondMenu/index",
-      "expect": [
-       "pages/subpackage/secondMenu/index"
-      ]
-     },
-     {
-      "target": "pages/subpackage/tag/tag-group-list/index",
-      "expect": [
-       "pages/subpackage/tag/tag-list/index"
-      ]
-     }
-    ],
+    "missing": [],
     "outOfScope": []
    },
    "labels": {
@@ -561,8 +552,8 @@
     "subpages/ip/ip-all-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。接口 5/5、跳转 5/5 ✓。筛选类型格子、搜索 + 排序、不限门店 / 重新选择门店（门店入口带 shopId 时隐藏）✓；卡片 复制 code ✓、开启/关闭加好友（确认）✓、编辑 ✓、「...」下载桌台码 / 下载桌贴码 / 删除（确认）✓；批量 标签（追加，C8）/ 模板（parseWelcome）/ 删除，结果汇总 ✓；桌贴合成 https（D7/D30）。扫描「? 开启」「: 不限门店」是三元表达式残片，新版有对应文案（假阳性）。运行核：V3 列表/渠道码切换；V4 筛选、搜索、复制、下载桌台码/桌贴码；加好友开关与批量操作 V5",
    "endpoints": {
     "old": [
      {
@@ -665,8 +656,8 @@
     "subpages/ip/ip-detail/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。头卡（码图预览、名称、所属门店、创建时间）✓；码浮层（转发到聊天 + 保存 posterQrCode）✓；所属客服 + 切换客服 ✓；数据卡三项原版写死 0 → 「—」（B1）；备用员工卡 ✓；扫码演示 / 欢迎语演示 ✓；门店号标签卡 → 标签选择 IP_TAG ✓（标题「门店标签」→「门店号标签」）；最新动态 + 查看全部（task_v2 → VINCI_SC_PLACE，D19）✓；管理 Tab 三开关 + 备用员工 ⊕ ⊖ + 标签 / 卡片推送 / 分组 / 模板 / 海报 / 桌贴 ✓（串行 PUT、失败回弹）。扫描缺失归类：本页由客户画像 user-detail-new 拷贝而来，getCustomerInfo 从未被调用、调用方（ip-all-list、ip-group-list）只传 id/code，所以 member.get / member.getList（GET SC:/members{,/{}}）、POST SC:/fb/data（getStageList + FormRecord）、GET SC:/participants（ActivityRecord）、GET SC:/coupons（CouponRecord）、跟进/备注浮层、建群浮层（chooseStaff 的 GET SC:/staffs，quick 恒空）、redirect 群画像 pages/subpackage/groupchat/groupchat-detail（只在 side 参数下，恒不走；新版如需应走 subpages/customer/groupchat-detail）、customer-field（gotoCustomField 需 customerInfo/eid，恒空）、follower-list（staffList 从未赋值）、user-detail-new（只是 qrcode 状态的初值字符串，不是跳转）全部是死代码，不做。GET SC:/contents、GET SC:/catalogs（redux 预取模板/分组列表用来显示标题）→ 新版 contents.get 取当前模板标题、分组/模板列表在 pick-list / template-list 里取（挪到别页）。已修：切换客服原版 navigateTo employee-list?searchValue=owners[0]（eventChannel staffList，取 [0] 写 owners / customerService / staffWxUserid），新版之前改用企微选人（只能在企业微信里用）→ 恢复走 pages/subpackage/employee/employee-list?type=radio&searchValue=，回传 picked subpages/ip/ip-detail/index.js:149；小程序卡片推送未设置时原版显示「未设置」，新版之前默认显示「推送链接」→ 改回「未设置」 subpages/ip/ip-detail/index.js:79。说明：「所属分组」在原版管理 Tab 里已被注释掉（Picker 也没有子节点），新版按设计稿保留；skipRelate 未设置时原版开关显示开、保存却写 0（老版缺陷）→ 新版按实际值显示关。运行核：V3 ip-all-list 取 id 打开，两个 Tab 字段有值、模板/海报/桌贴标题非空；V4 切换客服进员工列表（搜索已预填当前客服）、选完回到详情；码浮层保存相册；查看全部动态；开关、备用员工、各项选择写回 V5",
    "endpoints": {
     "old": [
      {
@@ -905,6 +896,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -920,6 +912,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -1077,18 +1070,13 @@
     "covered": [
      "compon/list/trends-list/index",
      "compon/tag/tag-select-list/index",
+     "pages/subpackage/employee/employee-list/index",
      "subpages/ip/ip-poster-list/index",
      "subpages/ip/ip-select-list/index",
      "subpages/ip/ip-tableStickers-list/index",
      "subpages/ip/ip-template-list/index"
     ],
     "missing": [
-     {
-      "target": "pages/subpackage/employee/employee-list/index",
-      "expect": [
-       "pages/subpackage/employee/employee-list/index"
-      ]
-     },
      {
       "target": "pages/subpackage/groupchat/groupchat-detail/index",
       "expect": [
@@ -1165,8 +1153,8 @@
     "subpages/ip/ip-edit/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。门店号 Tab：名称*、门店号模板（选后回填欢迎语）、关联门店*（shop picker）、员工*（企微选人，同原版 editIpFormSelectServiceAction）、备用员工开关 + ⊕ ⊖、欢迎语表单 + 附件 ✓；设置 Tab：三开关、小程序卡片推送、所属分组、海报 / 桌贴模板、门店号标签 ✓；校验顺序（名称 → 门店 → 客服 → 标题 → 链接）✓；海报/桌贴已删除提示 ✓；创建中/修改中 ✓；from=index 创建后进全部门店号 ✓。扫描缺失：GET SC:/shops（原版预取门店列表，只用来回显名称）→ 挪到门店选择页 subpages/shop/picker；GET SC:/contents / GET SC:/catalogs（redux 预取）→ 挪到 template-list / pick-list。「欢迎语图片」→ 表单里叫「封面」。已修：欢迎语附件新增/编辑原版走 pages/subpackage/attachment/attachment-edit（addItem），新版之前改成组件内弹层，缺单条「发送欢迎语」开关、校验也和原版不一致 → 改回走 attachment-edit 页 subpages/ip/components/welcome-form/index.js:40（与 ip-template-edit 共用）。老版缺陷：创建时 posterVo 恒取默认 → 按所选模板生成；失败弹后端原话 → 通用提示。运行核：V3 编辑回显（门店、客服、模板标题、附件）；V4 选门店/模板/分组/卡片推送回传、新增附件进 attachment-edit 再回填、校验标红；保存 V5",
    "endpoints": {
     "old": [
      {
@@ -1271,6 +1259,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -1286,6 +1275,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -1475,9 +1465,9 @@
    "newRoutes": [
     "subpages/ip/catalog-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。壳页 + components/offline-group（kind=place）。一级「门店号分组」：分组行 → 同页 ?pid=&name= ✓、添加分组弹窗（空名提示、创建成功）✓；组内：卡片 → ip-detail ✓、添加门店号 → member-picker ✓、更多管理 编辑当前分组 / 移除门店号（多选，未选提示，移除成功）/ 删除该分组（确认）✓；下拉刷新 / 触底 ✓。扫描缺失 GET SC:/catalogs、GET SC:/places、PUT SC:/places/{} 以及跳转 ip-detail、ip-group-select-list：都在主包组件 offline-group/kinds.js 里按配置拼出来（扫描器看不到动态 URL，假阴性），已人工核对。已修：组内列表原版按 catalogId 取全部类型（不加 types），新版之前只取 DESK,SINGLE → 有 catalogId 时不加类型过滤 components/offline-group/kinds.js:37；跳详情按类型带 code（渠道码进渠道码详情；原版不带 code，打开后标题显示成「渠道码详情」，老版缺陷）components/offline-group/kinds.js:33。老版缺陷：有门店号时「移除门店号」反而置灰 → 只在有门店号时给这一项。运行核：V3 分组列表、组内卡片；V4 进组、进详情、更多管理菜单；增删改分组、移除 V5",
    "endpoints": {
     "old": [
      {
@@ -1712,9 +1702,9 @@
    "newRoutes": [
     "subpages/ip/member-picker/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。壳页 + components/offline-member-picker（kind=place）：搜索 ✓；places DESK,SINGLE 分页 ✓；卡片「加门店号」/「已添加」✓；点「已添加」弹动作单「移除后，该门店号将不会展示 / 移除门店号」✓；变更经 memberChange 通知分组页刷新 ✓。扫描缺失 GET SC:/places 在 kinds.js 里（假阴性）。老版缺陷：「加入」只 PUT 原对象、没改分组 → 写入当前分组；有数据时「移除门店号」灰字 → 正常色。运行核：V3 列表与搜索；加入 / 移除 V5",
    "endpoints": {
     "old": [
      {
@@ -1982,8 +1972,8 @@
     "subpages/ip/ip-template-design/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态（本页不发请求）。黑色顶栏 ×（保存后返回）、「当前展示页: 非好友/好友」点击切换 ✓；热区拖动、选中手柄、左上删除 ✓；底部 增加热区 / 设置背景图 / 设置二维码 ✓；操作条 设置 / 替换图片 / 微调 / 左右居中 / 上下居中 / 删除 ✓；设置面板七种跳转方式及校验（小程序原始Id和路径、链接必须带协议头）✓；每页只能有一个二维码热区 ✓。扫描「{`当前展示页: $`}」是模板字符串残片（假阳性）。运行核：V4 拖动 / 微调 / 切换展示页后回到编辑页，数据已保留",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -2033,8 +2023,8 @@
     "subpages/ip/ip-template-edit/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。门店号模板 Tab：名称、模板图标面板、模板分组（→ pick-list?kind=templateGroup）、非好友 / 好友页 ① 背景图 ② 前往设置（缺背景时提示）✓；欢迎语 Tab：welcome-form ✓；发布校验顺序 ✓；有 id 时「...」→ 删除（确认）✓；标题按新建 / 编辑区分（重构）。扫描缺失：GET SC:/catalogs → 挪到 pick-list（kinds.templateGroup）；跳转 attachment-edit → 本轮改回公共页（见下）。已修：附件新增/编辑走 pages/subpackage/attachment/attachment-edit（addItem），同原版 subpages/ip/components/welcome-form/index.js:40；模板分组末行原版是「不选择分组」（回传空串，模板 catalogs 会写成空串，老版缺陷），新版之前写成「其他」→ 恢复「不选择分组」文案，作为 clear 处理，落到默认分组「其他」components/offline-group/kinds.js:107。运行核：V3 编辑回显；V4 选分组（含不选择）、新增 / 编辑附件往返、前往设计器；发布 / 删除 V5",
    "endpoints": {
     "old": [
      {
@@ -2155,16 +2145,10 @@
      "subpages/ip/ip-template-group-list/index"
     ],
     "covered": [
+     "pages/subpackage/attachment/attachment-edit/index",
      "subpages/ip/ip-template-group-list/index"
     ],
-    "missing": [
-     {
-      "target": "pages/subpackage/attachment/attachment-edit/index",
-      "expect": [
-       "pages/subpackage/attachment/attachment-edit/index"
-      ]
-     }
-    ],
+    "missing": [],
     "outOfScope": []
    },
    "labels": {
@@ -2200,9 +2184,9 @@
    "newRoutes": [
     "subpages/ip/template-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。template-list?type=SHOP_PAGE：按分组分段 ✓、搜索 titleLike ✓、排序「创建时间」升降（本轮补，subpages/ip/template-list/index.js:59）✓；管理模式点行 → ip-template-preview ✓、「新增模板」→ ip-template-edit ✓；选择模式只列 PUBLISHED、对勾、「选择」未选提示 ✓。老版缺陷：上方空白卡片 → 去掉；pageSize 999 → 50 条一页触底续拉。运行核：V3 列表；V4 搜索、排序、进预览、选择回传详情",
    "endpoints": {
     "old": [
      {
@@ -2254,8 +2238,8 @@
     "subpages/ip/ip-template-preview/index"
    ],
    "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。接口 2/2、跳转 1/1 ✓。图标 + 名称 + 已启用/已停用 + 创建人 ✓；模板 Tab 扫码演示（二维码叠层取模板热区坐标，取不到不画）✓；规则 Tab 只读显示图标与分组（原版两行「请选择」带 › 却没有动作）；「...」停用 / 启用确认后「操作成功」，留在本页刷新（原版直接返回）✓；编辑 → ip-template-edit ✓。运行核：V3 预览叠层；停用 / 启用 V5",
    "endpoints": {
     "old": [
      {
@@ -2318,9 +2302,9 @@
    "newRoutes": [
     "subpages/ip/template-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。template-list?type=TABLE_STICKERS：分组分段 ✓、搜索 ✓、排序（本轮补）✓；管理模式点行 → table-sticker-preview ✓、「新增模板」→ table-sticker-edit ✓；选择模式同海报 ✓。运行核：V3 列表；V4 进预览、排序、选择回传",
    "endpoints": {
     "old": [
      {
@@ -2371,9 +2355,9 @@
    "newRoutes": [
     "subpages/ip/table-sticker-preview/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。接口 2/2、跳转 1/1 ✓。图标 + 名称 + 创建人、模板 / 规则 Tab、按比例叠二维码与「桌台码」✓；「...」→ 删除（确认）✓；编辑 → table-sticker-edit ✓。老版缺陷：「桌贴模版展示」→「桌贴模板展示」。运行核：V3 预览叠层位置；删除 V5",
    "endpoints": {
     "old": [
      {
@@ -2438,9 +2422,9 @@
    "newRoutes": [
     "subpages/ip/table-sticker-edit/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。接口 3/3 ✓。名称、模板图标、背景图（上传 / 删除，叠二维码与「桌台码」）、二维码宽高 / 边距、桌台号字号 / 边距 / 定位方式 / 颜色滑杆（最大值取原图宽高）✓；校验「请输入模板名称」→「请上传背景图片」✓；发布「操作成功」✓；返回时有改动先确认。老版缺陷：新建时数值为空显示「（）」→ 没传背景时 ②③ 置灰。运行核：V3 编辑回显；V4 滑杆预览；发布 V5",
    "endpoints": {
     "old": [
      {
@@ -2505,9 +2489,9 @@
    "newRoutes": [
     "subpages/ip/pick-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。pick-list?kind=pushApp｜placeGroup：推送链接 / 推送小程序 / 不推送 ✓；门店号分组 + 末行「不选择」（clear，写 default）✓；当前项对勾 ✓；点行回传 picked ✓。老版缺陷：卡片推送也带「不选择」，回传空串后写入 pushApp=undefined（已经有「不推送」，语义重复）→ 卡片推送不提供「不选择」。运行核：V4 两种 kind 打开，对勾回显，选择后回传",
    "endpoints": {
     "old": [],
     "infra": [],
@@ -2543,9 +2527,9 @@
    "newRoutes": [
     "subpages/ip/template-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。template-list?type=POSTER：按第一个分组分段 ✓；搜索 titleLike ✓；排序「创建时间」升降（本轮补）✓；选择模式只列 PUBLISHED、勾选、「选择」未选提示「请选择模板」✓；另加「默认样式」行。有意不做：管理模式「新增模板」原版误进桌贴编辑 → 隐藏，只读（A16）。已修：Filter 排序缺失 → subpages/ip/template-list/index.js:59 + wxml 排序图标。运行核：V3 列表；V4 搜索、排序切换、详情选海报回传",
    "endpoints": {
     "old": [
      {
@@ -2633,6 +2617,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -2648,6 +2633,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -2708,9 +2694,9 @@
    "newRoutes": [
     "subpages/ip/pick-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/09-ip/ip-architecture.md 原生路由；50-tab-manage/3-offline/09-ip/ip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。pick-list?kind=templateGroup：catalogs SHOP_PAGE ✓、对勾回显 ✓、末行「不选择分组」（本轮从「其他」改回原文案；clear → 默认分组「其他」，原版回传空串是老版缺陷）components/offline-group/kinds.js:107。扫描缺失 GET SC:/catalogs 在 kinds.js 里（假阴性）。运行核：V4 打开、选择后模板编辑页的分组名回显",
    "endpoints": {
     "old": [
      {
@@ -2936,8 +2922,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "00-app/app-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。唯一调用方 staff-select-list（派发版，role=ADMIN&sleerId=）→ staff-picker?variant=dispatch › onShop 调 picker?kind=shop&mode=single：nameLike 搜索 ✓、分页 ✓、单选回传整条门店（staff-picker 存 metadata.shopListItem）✓。扫描缺失 GET SC:/shops/count：宫格 CustomGrid 在老版已注释掉，不渲染 → 死代码；GET SC:/tags（区域经理战区）：调用方恒传 role=ADMIN，分支走不到 → 死代码（区域经理限定在 filter=area 模式实现）。老版缺陷：标题「SOP」、sleerId 拼写、setBackInfo('shop_info2') + navigateBack(level+1) → picker 标题「选择门店」+ openPage picked；「下一页」按钮手动翻页 → 触底加载。运行核：派发任务 › 选门店 搜索 + 单选回传（V4）",
    "endpoints": {
     "old": [
      {
@@ -2973,56 +2959,16 @@
      "POST UC:/auth/login/feishu/miniapp"
     ],
     "covered": [
-     "GET SC:/shops"
+     "GET SC:/shops",
+     "GET SC:/shops/count",
+     "GET SC:/tags"
     ],
-    "missing": [
-     {
-      "endpoint": "GET SC:/shops/count",
-      "key": "GET /sc/v1/sellers/{sellerId}/shops/count",
-      "via": [
-       "shop.shopsCount"
-      ],
-      "movedTo": [
-       "pages/subpackage/business-center/shop-seatlist/index",
-       "subpages/shop/shop-list/index",
-       "subpages/customer/seller-detail/index",
-       "components/tab-data"
-      ],
-      "approx": [],
-      "inService": [
-       "biz.shopRegions",
-       "data.shopsCount",
-       "shop.count"
-      ]
-     },
-     {
-      "endpoint": "GET SC:/tags",
-      "key": "GET /sc/v1/sellers/{sellerId}/tags",
-      "via": [
-       "tags-sc.getList"
-      ],
-      "movedTo": [
-       "pages/subpackage/tag/index",
-       "pages/subpackage/tag/tag-list/index",
-       "pages/subpackage/tag/tag-group-edit/index",
-       "subpages/shop/classify",
-       "compon/tag-picker/index",
-       "components/tab-data"
-      ],
-      "approx": [],
-      "inService": [
-       "common.listTags",
-       "common.allTags",
-       "data.myAreaTags",
-       "shop.listTags",
-       "shop.listTagsAll",
-       "tag.countTags",
-       "tag.groupTags"
-      ]
-     }
-    ],
+    "missing": [],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -3313,6 +3259,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -3328,6 +3275,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -3668,6 +3616,7 @@
        "configs.get"
       ],
       "movedTo": [
+       "subpages/poi/detail",
        "subpages/shop/shop-detail/index",
        "subpages/connect/connect-detail/index"
       ],
@@ -4576,10 +4525,10 @@
        "contents.getList"
       ],
       "movedTo": [
-       "subpages/shop/shop-list/index",
        "subpages/shop/shop-detail/index",
        "subpages/shop/shop-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "subpages/shop/shop-tag-info/index",
        "subpages/connect/connect-partners-school/index",
        "subpages/connect/connect-report-list/index",
@@ -4649,6 +4598,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -4664,6 +4614,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -6170,6 +6121,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -7661,6 +7613,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -7676,6 +7629,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -8328,6 +8282,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -8701,6 +8656,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -8716,6 +8672,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -9378,6 +9335,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -9393,6 +9351,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -9679,6 +9638,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -9898,6 +9858,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -10531,6 +10492,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -10912,6 +10874,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -10948,6 +10911,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -10963,6 +10927,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -11142,6 +11107,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -11157,6 +11123,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -11194,6 +11161,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -11212,7 +11180,8 @@
       ],
       "movedTo": [
        "subpages/shop/shop-list/index",
-       "subpages/shop/shop-detail/index"
+       "subpages/shop/shop-detail/index",
+       "subpages/customer/seller-detail/index"
       ],
       "approx": [],
       "inService": [
@@ -11396,6 +11365,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -11411,6 +11381,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -11448,6 +11419,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -11466,7 +11438,8 @@
       ],
       "movedTo": [
        "subpages/shop/shop-list/index",
-       "subpages/shop/shop-detail/index"
+       "subpages/shop/shop-detail/index",
+       "subpages/customer/seller-detail/index"
       ],
       "approx": [],
       "inService": [
@@ -11641,6 +11614,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -11656,6 +11630,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -11693,6 +11668,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -11711,7 +11687,8 @@
       ],
       "movedTo": [
        "subpages/shop/shop-list/index",
-       "subpages/shop/shop-detail/index"
+       "subpages/shop/shop-detail/index",
+       "subpages/customer/seller-detail/index"
       ],
       "approx": [],
       "inService": [
@@ -11906,6 +11883,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -11924,7 +11902,8 @@
       ],
       "movedTo": [
        "subpages/shop/shop-list/index",
-       "subpages/shop/shop-detail/index"
+       "subpages/shop/shop-detail/index",
+       "subpages/customer/seller-detail/index"
       ],
       "approx": [],
       "inService": [
@@ -12152,6 +12131,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -12167,6 +12147,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -12203,7 +12184,8 @@
       ],
       "movedTo": [
        "subpages/shop/shop-list/index",
-       "subpages/shop/shop-detail/index"
+       "subpages/shop/shop-detail/index",
+       "subpages/customer/seller-detail/index"
       ],
       "approx": [],
       "inService": [
@@ -12446,6 +12428,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -12461,6 +12444,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -12857,6 +12841,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -12872,6 +12857,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -13320,6 +13306,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -13356,6 +13343,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -13371,6 +13359,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -13721,6 +13710,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -13757,6 +13747,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -13772,6 +13763,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -13879,6 +13871,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -14840,6 +14833,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -15122,6 +15116,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -15137,6 +15132,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -15851,7 +15847,7 @@
    ],
    "mapping": "60-common/comp-architecture.md 原生路由；60-common/comp-architecture.md 原页面去向",
    "status": "已对齐",
-   "note": "V2 静态。tag-picker?mode=flat：init{selected, searchParams} ✓；GET SC:/tags 全量按 catalogs[0]（source=third 按 category）分组 ✓；已选区「暂无已选择标签」✓、点选/取消 ✓、「完成」回传 ✓；标题 ?title= 默认「选择标签」✓。老版把 categoryCode 改名 type 查询，新版传 categoryCode（comp-prototype 定案）→ V3 需核过滤是否生效；无分类标签归「未分组」（老版报错）",
+   "note": "V2 静态。tag-picker?mode=flat：init{selected, searchParams} ✓；GET SC:/tags 全量按 catalogs[0]（source=third 按 category）分组 ✓；已选区「暂无已选择标签」✓、点选/取消 ✓、「完成」回传 ✓；标题 ?title= 默认「选择标签」✓。V3 实测（2026-12-10，tools/verify/r1.js）：GET SC:/tags 带 categoryCode=CUSTOMER_TAG/SHOP_TAG/TASK_TAG 恒返回 0 条，带 type= 分别 23/17/11 条 → comp-prototype 定案「传 categoryCode」作废，改回老版做法（categoryCode 改名 type，compon/tag-picker loadFlat）；树形模式 SELLER_DEFINED/GROUP_TAG 是真分类码，仍传 categoryCode（type= 反而 0 条）；无分类标签归「未分组」（老版报错）",
    "endpoints": {
     "old": [
      {
@@ -16090,15 +16086,18 @@
     "subpages/shop/picker"
    ],
    "mapping": "60-common/comp-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。老页=taro-base/compon/shop-select，调用方 staff-select（执行方式·门店，select=checkbox&backInfo=true）、ip 编辑（取 [0]）。→ picker?kind=shop&mode=multi&filter=area（staff-picker onShops 已带 filter=area）：筛选类型 城市/战区 宫格 GET SC:/shops/count type=0/1 ✓、二级下钻（provinceCode/cityCode · wxTagId）+ 第 3 级点选过滤（areaCode / wxTagIds）✓、面包屑返回 ✓、「XX 现有[名称包含「x」的]门店 N 家」✓、nameLike 搜索 ✓、分页 sort=createdTime,desc ✓、多选「全选」（当前已加载项全选/全取消）✓、已选胶囊点击移除 + 确定(N) ✓、预选回显 ✓；区域经理：GET SC:/tags staffUserId=本人 → wxTagIds=本人战区，隐藏宫格与门店数 ✓。回传整条门店对象（同原 selectedShopList / shopList）。老版缺陷：下钻用多层 navigateTo + 模块级 levelData、navigateBack(level) → 页内面包屑；setBackInfo 全局回传 → openPage picked；区域经理未绑战区时退化为全部门店 → 提示「您未绑定战区无法查询」并空列表（同 search-city）；toolType 批量工具分支（shop-batch/*）死链 → 不做。已修：subpages/shop/picker.js:43,107-200（filter=area 下钻/区域经理/全选）、picker.wxml:3-35、picker.json（filter-grid）、picker.wxss 末尾；compon/staff-picker/index.js:202 加 &filter=area。运行核：任务执行方式→门店打开 picker 显示城市/战区宫格与数量（V3）；下钻两级 + 第 3 级胶囊过滤、门店数随之变化、全选/取消、搜索（V4）；区域经理账号只见本战区且无宫格（V4，需区域经理账号）",
    "endpoints": {
     "old": [],
     "infra": [],
     "covered": [],
     "missing": [],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -16388,8 +16387,8 @@
     "subpages/shop/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。页签 门店 / 门店网格 / 管理 ✓；创建一个门店 → type-list?mode=pick（内置类型 extraGroups，gotoUrl shop-edit?from=index）✓、创建一个网格 → classify?kind=grid&create=1 ✓；企业全部门店 ›（shops total + staffs status=ON total「共N位店员」）→ shop-list ✓；门店数据 门店总数 / 本月新增（PUBLISHED + 本月创建）✓，vinci_seller_shop_count_stat 折线 新增门店 / 门店总数 ✓；企业全部门店网格 ›（catalogs SHOPGRID）→ classify?kind=grid ✓；网格折线 vinci_date_shop_group_data_stat ✓；最新动态 footprints sellerShop / VINCI_SC_SHOP +「查看全部」→ compon/trends-list ✓；管理 6 项：类型管理（type-list?mode=manage + extraGroups disabled，原 template-list + OtherTypeList）/ 分组（classify kind=group）/ 标签（tag-list SHOP_TAG）/ 架构（classify kind=org）/ 城市区域 / 裂变群 ✓；子页返回刷新、下拉刷新、无权限态 ✓。扫描缺失归类：缺失跳转 pages/subpackage/secondMenu 只在 secondList(item)，而 menuList 各项 children 为空或不存在，永不触发（死代码）；template-manage-list 只在 shopOperationList（门店模版），该区块 JSX 已注释（死代码）→ 老版不可达，不加入口；POST vinci_shop_rpt_fb_customer_stat（shopEvent）与 GET SC:/contents SHOP_TYPE_MANAGE（contentList）只给已注释的「门店动态 / 门店类型」卡用（死代码）；GET SC:/tags GROUP_TAG（网格总数 / 活跃网格）→ 重构表：统一按网格目录 catalogs(SHOPGRID) 计数。老版缺陷（重构表已列）：活跃门店数显示在职员工数 → B1「—」；网格本月新增写死 0 → 按创建时间；两 Tab 动态互相覆盖 → 各取各的；门店 Tab 日期范围被注释、网格 Tab 选日期（含自定义）不参与请求 → 近7天 / 近30天重请求、自定义隐藏；「最新动态创建」→「最新动态」。label「确定」是自定义区间日历的按钮（随自定义隐藏）。运行核：三页签切换；计数与两条折线有值、切日期重请求；动态与查看全部；管理 6 项跳转；创建门店走到选择类型页",
    "endpoints": {
     "old": [
      {
@@ -16509,6 +16508,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -16545,6 +16545,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -16560,6 +16561,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -16662,8 +16664,8 @@
     "subpages/shop/shop-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。本轮把列表抽成组件 subpages/shop/components/shop-list（页面只留职位判断、?title 标题、下拉 / 触底转发），商户详情门店页签以只读模式复用。?cityCode / sellerId|fixSellerId / shopId / title ✓；筛选类型 城市 / 战区 / 自定义 宫格（shops/count type=0/1/2，按数量降序）→ 页内面包屑下钻（原跳本页 + eventChannel levelData），第 3 级点选过滤（areaCode / wxTagIds）✓；名称搜索 nameLike、门店类型 picker、门店标签（tag-picker SHOP_TAG → wxTagIds）✓；「现有门店N家」✓；门店卡 名称 / 类型角标 / 上架状态 / 标签 / 地址 / 城市架构 / 管理架构 / 门店管理员 ww-open-data / 创建时间 ✓；点卡 → shop-detail?id&fixSellerId ✓；「…」→ 一店一群（C4）/ 上架·下架（确认）/ 删除（确认）✓；门店号 → ip-all-list?shopId（原 redirectUrl=place-list 不重构，A17）✓；编辑 → shop-edit ✓；页脚 新增门店（type-list pick）/ 批量操作 → 编辑标签 / 回收 / 取消编辑 ✓；下拉、触底、空态区分（无门店给创建 / 筛选无结果给清除）、错误态 ✓。扫描缺失归类：GET SC:/contents = 门店类型下拉（原 contents.getAll SHOP_TYPE_MANAGE，SC），新版原走 svc.types()（CC contents）→ 本轮改回 SC contents（已修）；GET BC:/tags/{} 来自 getParentTag，从未调用（死代码）；cc/device 为拷贝代码。老版缺陷：带 sellerId 时只有宫格计数带企业、列表不带 → 两者都带；批量编辑标签每店各开一次标签页且写回抹掉其它归类 → 只开一次 + merge + 汇总；批量回收逐个 setTimeout 无结果 → 汇总；模块级 levelData/pageConfig 重入不重置 → 组件 data。已修：miniprogram/subpages/shop/components/shop-list/index.js（新；loadTypes 改 SC contents、跨企业带 sellerId）；shop-list/index.js|wxml|json|wxss 改为页壳。运行核：宫格三维度切换与下钻 / 面包屑 / 第 3 级过滤；搜索、类型、标签筛选；自定义类型出现在类型下拉；触底分页；从 shop-city-list 带 cityCode 进入；上下架、删除、批量编辑标签 / 回收（V5）",
    "endpoints": {
     "old": [
      {
@@ -16717,77 +16719,13 @@
     ],
     "infra": [],
     "covered": [
+     "GET SC:/contents",
      "GET SC:/shops/count",
      "GET SC:/shops",
      "PUT SC:/shops/{}",
      "DELETE SC:/shops/{}"
     ],
     "missing": [
-     {
-      "endpoint": "GET SC:/contents",
-      "key": "GET /sc/v1/sellers/{sellerId}/contents",
-      "via": [
-       "contents.getAll"
-      ],
-      "movedTo": [
-       "pages/subpackage/template/index",
-       "pages/subpackage/tag/tag-rule/index",
-       "pages/subpackage/business-center/refund-list/index",
-       "subpages/stream/index",
-       "subpages/stream/stream-list/index",
-       "subpages/stream/group-list/index",
-       "subpages/stream/picker/index",
-       "subpages/task/index/index",
-       "subpages/task/task-list/index",
-       "subpages/task/task-addAndEdit/index",
-       "subpages/task/task-select-list/index",
-       "subpages/task/plan-list/index",
-       "subpages/task/plan-addAndEdit/index",
-       "subpages/poi/list",
-       "subpages/poi/form",
-       "subpages/ip/template-list/index",
-       "subpages/equipment/index",
-       "subpages/equipment/equipment-list/index",
-       "subpages/equipment/inspection-template-list/index",
-       "subpages/product/index",
-       "subpages/product/product-list-new/index",
-       "subpages/product/product-edit-new/index",
-       "subpages/content/index",
-       "subpages/content/material-list",
-       "subpages/content/space-list",
-       "subpages/content/space-detail",
-       "subpages/content/channel-node",
-       "subpages/content/group-manage",
-       "subpages/content/picker",
-       "subpages/content/product-picker",
-       "subpages/customer/index/index",
-       "subpages/customer/customer-list/index",
-       "compon/type-list/index",
-       "components/tab-customer"
-      ],
-      "approx": [],
-      "inService": [
-       "app.listTemplates",
-       "biz.listRefunds",
-       "cnet.listCustomerTypes",
-       "common.allContents",
-       "content.listMaterials",
-       "content.countMaterials",
-       "content.allProductMaterials",
-       "content.listByCatalog",
-       "content.listCustomTypes",
-       "equip.contents.list",
-       "equip.contents.all",
-       "equip.allTypes",
-       "ip.contents.list",
-       "ip.contents.all",
-       "poi.types",
-       "product.customTypes",
-       "stream.listCustomTypes",
-       "tag.getRule",
-       "task.customTypes"
-      ]
-     },
      {
       "endpoint": "GET BC:/tags/{}",
       "key": "GET /bc/v1/tags/{}",
@@ -16806,7 +16744,6 @@
     ],
     "unresolved": [],
     "newOnly": [
-     "GET CC:/contents",
      "GET SC:/shops/{}"
     ]
    },
@@ -17023,8 +16960,8 @@
     "subpages/shop/shop-detail/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。?id&fixSellerId&tab=main|biz|data|set（兼容 tabCurrent=2）&scene（GET BC:/configs/{scene} 解析 id/fixSellerId）✓；GET 带 sellerId ✓；页签 门店 / 经营 / 数据 / 设置 ✓；门店：门店数据（员工数 → shop-staff-list、客户数 → customer-list?shopId、群人数 → groupchat-list；rpt_daily_shop_data_stat，服务站 + 四级节点走 vinci_shop_level4_rpt_fb_customer_stat）、位置卡、门店标签（tag-picker SHOP_TAG）、最新动态 task_v2 + 查看全部、多渠道门店前 3 + 查看全部 → shop-money-list ✓；「…」上下架 / 编辑 / 删除（确认）✓；经营 9 项入口（A15 达人 / 采购隐藏）✓；数据：基础 / 渠道 / 群数据 / 任务 ✓；设置：成员 ⊕（管理员 ∩ 新成员）/ ⊖（成员页删除态）、门店分组（picker shopGroup）、标签、架构（classify org select）、裂变群配置（groupchat-list GROUP_CHAT_JOIN_WAY）、第三方平台绑定 ✓；小程序码、下拉刷新、加载 / 错 / 不存在 / 无权限态 ✓。扫描缺失归类：POST sc/v1:/sellers/wwa0eca081a49d28e9/rpt_shop_task_stat 是数据 › 任务子页签的门店任务统计，老版写死测试企业、shop_eid 与 2024-10-17~11-16 → 本轮实现：企业 = sid(fixSellerId)（门店所属企业，空回落当前企业）、shop_eid = 本门店、近 30 天（-30 ~ -1）、shopStatus=PUBLISHED；卡片 昨日 / 7日 / 30日新增(群)、客户数 / 群人数 / 群总数；原卡片跳回本页 → 去掉点击（重构表）；GET BC:/tags CUSTOM_TAG → 已在 shop/picker（kind=shopGroup）；POST common_seller_stat 来自 corp-tab（数据 · 基础原为企业级）→ 改本门店（重构表），本轮按原 shop-info 补「客户数据」折线（见 shop-info 条）。客户列表入口：shop-detail 传 customer-list?shopId=，与 components/customer-list 读 query.shopId → shopIds 一致；老 shop-grid-detail 传 ?id= 但该页不重构、无调用方，新版没有其它门店侧调用方。老版缺陷：level4 统计取 metadata.grade=4 的节点，新版原取最后一级架构 → 本轮改回 grade=4。已修：shop-detail/index.js:110 增任务子页签、:214 level4 取 grade=4、:478 loadTask、index.wxml 任务块。运行核：四个页签；数据 › 任务有值（字段口径待运行核）；scene 码进入；服务站门店统计；上下架 / 删除 / 设置各项写操作（V5）",
    "endpoints": {
     "old": [
      {
@@ -17159,7 +17096,8 @@
      "POST SC:/ads_shop_qw_group_cust_day/statistics",
      "GET BC:/configs/{}",
      "GET SC:/footprints",
-     "POST SC:/h5visit_stat_instant/statistics"
+     "POST SC:/h5visit_stat_instant/statistics",
+     "POST SC:/common_seller_stat/statistics"
     ],
     "missing": [
      {
@@ -17185,31 +17123,12 @@
       "inService": [
        "shop.listCustomGroups"
       ]
-     },
-     {
-      "endpoint": "POST SC:/common_seller_stat/statistics",
-      "key": "POST /sc/v1/sellers/{sellerId}/common_seller_stat/statistics",
-      "via": [
-       "seller.getStatistics"
-      ],
-      "movedTo": [
-       "subpages/stream/index",
-       "subpages/stream/stream-detail/index",
-       "subpages/customer/seller-detail/index",
-       "subpages/customer/index/index",
-       "components/tab-home",
-       "components/tab-data"
-      ],
-      "approx": [],
-      "inService": [
-       "home.brandStat",
-       "stream.statistics"
-      ]
      }
     ],
     "unresolved": [],
     "newOnly": [
      "GET CC:/contents",
+     "POST SC:/rpt_shop_task_stat/statistics",
      "POST XC:/miniapps/wx457323d79650a0cb/qr-codes/unlimit"
     ]
    },
@@ -17287,8 +17206,8 @@
     "subpages/shop/shop-edit/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。门店页签：店铺名称* / 简介 / 绑定激活码*（新建；老版只取前 5 条 → 可搜索分页）/ 地址+经纬度（location-field；老版前端写着腾讯位置 key → 后端代理）/ 头图*1 + 环境照≤3 / 联系人、联系电话* / 三方门店Code、入群链接 ✓；校验顺序 名称→电话→头图→地址→经度→纬度→激活码 同老版 ✓；A8 自定义类型 control_list 渲染保存 ✓。设置页签：门店成员（+ 选人；⊖ 老版同样调选人；老版「门店成员 ›」进成员页本地模式切管理员 → 新版点头像切换管理员 / 店员，同效；「店长」统一称「管理员」）✓、门店标签管理（tag-picker SHOP_TAG）✓、门店分组管理（picker kind=shopGroup 单选）✓、门店管理架构（classify kind=org select）✓、第三方平台绑定 ✓。提交：编辑走 GET 带 sellerId（老版调不存在的 getWithSellerId）→ merge → PUT，保留 GROUP_TAG ✓；新建 D18 先核销激活码再 POST ✓。扫描缺失归类：GET SC:/tags = 基本信息里「自定义分组」行的名称回显（CUSTOM_TAG 列表），按重构表并入设置页签的「门店分组管理」单选，customTag 自带 name，不再需要；GET CC:/contents/{} = templateId 模板回填，全仓没有调用方传 templateId（门店模板编辑走 shop-template-edit），属死代码；缺失跳转 groupchat-list 来自 onClickChat，它所在的设置项 JSX 已注释，属死代码；shop.getWithSellerId 改为 GET /shops/{id}?sellerId。本轮已修：① 新建门店时可以绑第三方平台了：老版无 id 时绑定页走本地模式、随提交写入；新版原来提示「保存门店后可绑定」，现改为本地模式 init/saved 回传，提交时写入 metadata.thirdBinding；② 新建成功后的去向改回老版：from=index 换成门店列表，其余返回（越过选择类型页）；新版原来是跳新门店详情。运行核：编辑态各字段回显；设置页签四项选择回传；新建态绑定第三方平台后提交（V5）；from=index / from=list 建店后的去向（V5）",
    "endpoints": {
     "old": [
      {
@@ -17385,6 +17304,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -17582,8 +17502,8 @@
     "subpages/shop/shop-tag-info/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET SC:/tags/{} 设标题 ✓；GET SC:/shops wxTagIds 分页 20、触底、下拉 ✓；行：头图 / 名称 / › ✓，点行进 shop-detail?tab=data（原 shop-info）✓；底栏 添加门店 / 移除门店 / 修改标签 ✓；移除态勾选 →「取消」/「移除」，没勾选提示「请选择需要移除的门店」✓；修改标签：名称不能为空，PUT BC:/tags/{} syncWithCpWx:false ✓。老版缺陷：挂 / 摘标签只保留管理架构最后一级 → 用 merge，只改 SHOP_TAG。本轮已修：「添加门店」同老版预勾已关联门店，选择页里取消勾选的门店随即移除本标签（老版 onHandleRemove）；之前只能添加。运行核：标题与列表；选择页预勾；添加 / 取消勾选移除 / 移除态 / 改名（V5）",
    "endpoints": {
     "old": [
      {
@@ -17703,6 +17623,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -17993,6 +17914,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -18054,8 +17976,8 @@
     "subpages/shop/classify"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。classify?kind=org（架构）| group（原 type=CUSTOM_TAG）：一级 GET SC:/tags categoryCode=SELLER_DEFINED onlyTop / type=CUSTOM_TAG ✓、子级 parentId ✓、节点 GET SC:/tags/{} ✓、绑定成员（ww-open-data）✓、关联门店 GET SC:/shops wxTagIds/customTagIds 分页 + shop-card（类型名经 svc.types，扫描缺失 GET SC:/contents 已在 classify 覆盖）✓、点门店 → shop-detail ✓、添加门店 → picker multi（原 shop-select-list）✓、添加架构/子架构 POST BC:/tags（grade、parentId、topLevel）✓、更多管理：编辑架构 PUT / 编辑成员（企微选人 PUT staffs）/ 移除门店（多选）/ 删除 DELETE（确认红色）✓、select 模式（门店详情/编辑）单选回传 [{...节点, path}] ✓。已修：添加子架构只在一级架构内出现（原第 3 级不出现，自建最多两级；classify.wxml:73，原新版允许建第 3 级）；分组也有「编辑成员」并在有成员时显示绑定成员（原两种 type 共用动作单；classify.js:245-246、classify.wxml:13）；select 模式预选未改动点「确认」直接返回，不再提示「请选择架构」（classify.js:322-326，调用方只传末级节点，回传会丢祖先）。老版缺陷：移除门店有门店时置灰 → 有门店才可点；挂门店写 customTags=[GROUP_TAG,SHOP_TAG,本分组]、移除整列清空 → merge 只改本类、只摘本节点；编辑成员写 topLevel:true（子架构被改成顶级）→ 保留原值；文案按 kind。运行核：架构三层下钻与面包屑、二级内无「添加子架构」、分组内编辑成员、门店详情 › 门店架构管理 预选/改选/不改确认（写 V5）",
    "endpoints": {
     "old": [
      {
@@ -18163,6 +18085,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -18178,6 +18101,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -18354,6 +18278,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -18460,6 +18385,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -18796,8 +18722,8 @@
     "subpages/shop/shop-city-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET SC:/shops/count/by/location ✓；按拼音首字母分组「城市（N）」+ 右侧字母索引（原 AtIndexes）✓；点城市 → shop-list?cityCode=&title=城市名 ✓（原 shop-list?id=code&level=2&type=0&cityCode= + eventChannel 伪造省 / 市层级，城市对象无 id，下级宫格取不到 → 直接按 cityCode 过滤列表）。新增城市搜索、空 / 错态、下拉刷新、无权限态。运行核：分组与索引跳转；点城市后列表只含该城市门店",
    "endpoints": {
     "old": [
      {
@@ -18845,8 +18771,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。调用方（isBack 单选：素材 source-create、任务 plan-edit、设备 equipment-edit、客户群 groupchat-detail/clientele；多选：架构/分组添加门店、shop-tag-info、task-dependent、security 等）→ picker?kind=shop&mode=single|multi，逐个核对调用方：均 openPage({selected}) 读 Array 结果取 id/name（product/index 读 type，coupon-edit 读 branchName），picker 回传接口原对象 ✓。GET SC:/shops nameLike 搜索 + 分页 ✓；卡：名称 + 类型角标（扫描缺失 GET SC:/contents → svc.types 内置 + SHOP_TYPE_MANAGE，已补 picker.js:81-83 / wxml:51）、地址 ✓。原「已添加 → 移除门店」→ 各宿主页移除（classify 更多管理、shop-tag-info 移除门店）。老版缺陷：每点一次回传一次 → 确定一次回传；无空态 → 有。门店管理员 / 创建时间 两行未在选择行展示（版式不改）。运行核：各调用方打开后预选回显、单选/多选回传；类型角标显示自定义类型名（V4）",
    "endpoints": {
     "old": [
      {
@@ -18893,6 +18819,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -18908,6 +18835,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -18938,7 +18866,10 @@
      }
     ],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -18997,6 +18928,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -19041,8 +18973,8 @@
     "subpages/shop/shop-staff-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET 带 sellerId（老版调不存在的 getWithSellerId，服务端模式无数据）✓；「…」→ 新增成员 / 删除成员 ✓；删除态勾选 →「取消」/「确认移除」（新增二次确认）✓；「设为管理」开关 ✓；@管理员（绿）/ @店员（橙）✓；ww-open-data 姓名 ✓；空 / 错态、下拉刷新 ✓。老版缺陷：新增成员写 wxStaffs:[] 清空管理员 → 管理员 = 原管理员 ∩ 新成员；老版只列 wxEmployees，只在 wxStaffs 里的管理员不显示 → 两者合并展示。老版本地模式（staffList/employeesList 参数）只在编辑页「门店成员 ›」里用，新版编辑页改为页内切换，因此不再需要。本轮已修：从详情 ⊖ 进入（mode=remove，原 deleteStaff=true）时，移除成功后返回详情，同老版。运行核：列表与角色；开关切管理员、新增、移除（V5）；⊖ 进入移除后返回",
    "endpoints": {
     "old": [
      {
@@ -19210,8 +19142,8 @@
     "subpages/shop/shop-group-configuration/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET SC:/configs type=GROUP_CHAT_JOIN_WAY 分页、nameLike 搜索、按添加时间排序升降 ✓；「门店裂变群链接N个」✓；卡：二维码（点击预览）/ 群名（群链接）/ 复制 metadata.qrCode（「链接已复制」）/ 状态（errCode 有值为关闭）/ 群链接 / 种子群 / 关联门店 / 时间 ✓；「…」→ 删除（确认「确定要删除该群链接吗?」）✓；编辑 → shop-group-setup?id= ✓；页脚 新增群链接 / 批量操作 → 回收 / 取消编辑 ✓；下拉、触底、空 / 错态 ✓。扫描缺失归类：GET SC2:/activities（全量种子群）与 GET SC:/shops（全量门店）只用来匹配名称，老版按页拉 10 条，匹配不到就显示「-」（缺陷）→ 按 id 补查 GET SC2:/activities/{} 与 GET SC:/shops/{}，会话内缓存；GET BC:/tags/{} 来自 getParentTag，从未调用，属死代码。老版批量回收逐个 setTimeout、无结果提示 → 统一确认并汇总结果。运行核：种子群名 / 门店名有值；复制、预览；删除与批量回收（V5）",
    "endpoints": {
     "old": [
      {
@@ -19364,8 +19296,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。picker?kind=joinWay：GET SC:/configs type=GROUP_CHAT_JOIN_WAY 分页 + nameLike 服务端搜索（原新版只筛本页，已修 picker.js:60-63）✓；卡：二维码（点击预览，已补 picker.js:232 / wxml catchtap）、「群名（群链接）」、正常/关闭、群链接 ✓、种子群名称（扫描缺失 GET SC2:/activities：原 type=GROUP_CHAT 全量匹配 → 按 chatId 补查 svc.getActivity，picker.js:90-105）✓；底部「新建裂变群」→ shop-group-setup ✓（跳转 1/1）；空态带新建入口 ✓。调用方核对：老唯一调用方 groupchat-list（isBack）在新版改为页内原生 picker 选链接（pages/subpackage/groupchat/groupchat-list，客户模块），当前无页面打开 kind=joinWay，保留供后续接入；预选按 id（原按 config_id=key）。老版缺陷：非 isBack 「已添加 → 移除群链接」无调用方 → 不做。运行核：直接打开 picker?kind=joinWay 列表、种子群名、搜索、二维码预览（V4）",
    "endpoints": {
     "old": [
      {
@@ -19413,7 +19345,10 @@
      }
     ],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [
@@ -19451,8 +19386,8 @@
     "subpages/shop/shop-group-setup/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。选择已有群* → 客户群选择页 clientele?mode=pick 单选（编辑态带 shopId 过滤，同老版 clientele-select-list?isBack&shopId）→ GET SC2:/activities/{} 带出关联门店（不可改）✓；群聊名称* / 群序号* / 备注 ✓；校验顺序 请选择已有群 → 群聊未关联门店 → 请输入群聊名称 → 请输入群序号 ✓；POST configs/chat/add/join/way，编辑走 chat/{id}/update/join/way 带 configId，参数 autoCreateRoom:1 / scene:2 同老版 ✓；标题「创建 / 编辑门店裂变群链接」✓。扫描缺失归类：GET SC:/shops 全量与 GET SC2:/activities 全量只用来回显名称 → 按 id 补查；编辑数据老版经 eventChannel copyShopPoster 传整条 → GET configs/{id} 自取。老版 loading 在请求返回前就复位 → 提交全程 loading。运行核：编辑态回显群名 / 门店；选群带出门店；保存（V5）",
    "endpoints": {
     "old": [
      {
@@ -19592,8 +19527,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。唯一调用方 ip-all-list（type=radio）→ picker?kind=shop&mode=single，selected=[当前门店] ✓：GET SC:/shops sort=createdTime,desc 分页 ✓、nameLike 搜索 ✓、单选（再点取消）✓、取消/确定 ✓、空态 ✓、回传整条门店。type=checked（多选 + 全选开关 + 已选胶囊）无调用方；多选胶囊与全选能力在 picker multi / filter=area 中已有。重构：标题「门店组」→「选择门店」。运行核：门店号列表 › 按门店筛选 预选高亮、改选后列表刷新（V4）",
    "endpoints": {
     "old": [
      {
@@ -19611,7 +19546,10 @@
     ],
     "missing": [],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -19640,8 +19578,8 @@
     "subpages/shop/shop-money-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。已绑定门店（平台色卡：图标 / 名称 / 正常 / thirdCode + 解绑）✓、你还可以绑定（立即绑定 → 输入三方 Code，空值提示「请输入三方Code」）✓、取消 / 确定改用 wx.showModal editable ✓。老版缺陷：从详情进入时只靠 eventChannel 收数据，页面空白 → 改为 GET 门店读取 thirdBinding；已绑平台仍列在「可绑定」里、可重复绑 → 不再列出，并可改 Code；标题栏「绑定 ›」「更多 ›」无动作 → 去掉；PUT 只带 id/name/metadata → 取全量 merge 后 PUT；只回传 thirdBinding（emit saved）。本轮已修：无 id（新建门店）走本地模式，收 init.thirdBinding，变更只经 saved 回传、不发 PUT，同老版 finishTripartitePlatformSelectList。运行核：详情进入时绑定、改 Code、解绑（V5）；新建门店流程本地绑定后回显",
    "endpoints": {
     "old": [
      {
@@ -19800,6 +19738,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -19864,6 +19803,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -19905,6 +19845,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -19926,6 +19867,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -20059,6 +20001,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -20145,6 +20088,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -20166,6 +20110,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -20224,9 +20169,9 @@
    "newRoutes": [
     "subpages/shop/shop-detail/index"
    ],
-   "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。并入 shop-detail?tab=data（入口 shop-tag-info 等改跳 tab=data）。客户数据格子 vinci_shop_rpt_fb_customer_stat（shopName, PUBLISHED）✓；实时访问 h5visit_stat_instant 今天 / 1天前 / 7天前按小时、扫码次数 / 人数 ✓（原「日期范围」不参与请求 → 不显示）；昨日数据 vinci_connect_operate_data + 日 / 周 / 月环比 ✓；渠道数据 rpt_shop_contact_data_stat ✓；群数据 ads_shop_qw_group_cust_day ✓。扫描缺失：POST common_seller_stat → 本轮补「客户数据」折线（startDate / endDate 近7 / 30天、shopEid=门店，按 stat_date 对齐；指标 新增数 / 流失数 / 客户总数 / 流失总数 / 扫码人数；老版第 5 项误取 lost_nums → 取 h5visit_nums，字段待运行核）；POST rpt_shop_group_relate_stat → 本轮补：服务站且有四级节点时群数据改走它（level4，分页 20，触底续页）。跳转 groupchat-detail：原 pages/subpackage/groupchat/groupchat-detail?id=group_id||id&fixSellerId → 本轮改为 subpages/customer/groupchat-detail?id=group_id||id，有 fixSellerId 时带上（跨企业只读）。老版缺陷：只在 fixSellerId 存在时拉统计（入口都不传，实际不显示）/ 空 fixSellerId 拼 /sellers/undefined → 回落当前企业；群卡「群总人数 / 流失人数」每张卡都是门店合计、「当前人数」取昨日入群 → 按群取值（重构表）。死代码 / 不做：「社区数据」页签（4 项版已注释）；设置页签 7 项无 url、「查看全部任务关注人」url 为空、+/− 只 toast（重构表：设置 7 项无动作）；label「{shopI」为扫描误差。已修：shop-detail/index.js:435 loadRelateGroups + onReachBottom、:453 onGroupCard、:459 loadTrend / paintTrend、index.wxml 客户数据卡。运行核：数据 › 基础 客户数据折线随日期 / 指标变化；服务站门店群数据分页；点群卡进群画像（跨企业带 fixSellerId 时无「…」）",
    "endpoints": {
     "old": [
      {
@@ -20320,50 +20265,20 @@
     "covered": [
      "POST SC:/h5visit_stat_instant/statistics",
      "POST SC:/vinci_connect_operate_data/statistics",
+     "POST SC:/common_seller_stat/statistics",
      "POST SC:/vinci_shop_rpt_fb_customer_stat/statistics",
      "POST SC:/vinci_shop_level4_rpt_fb_customer_stat/statistics",
      "POST SC:/rpt_daily_shop_data_stat/statistics",
      "POST SC:/rpt_shop_contact_data_stat/statistics",
+     "POST SC:/rpt_shop_group_relate_stat/statistics",
      "POST SC:/ads_shop_qw_group_cust_day/statistics",
      "GET SC:/shops/{}"
     ],
-    "missing": [
-     {
-      "endpoint": "POST SC:/common_seller_stat/statistics",
-      "key": "POST /sc/v1/sellers/{sellerId}/common_seller_stat/statistics",
-      "via": [
-       "seller.getStatistics"
-      ],
-      "movedTo": [
-       "subpages/stream/index",
-       "subpages/stream/stream-detail/index",
-       "subpages/customer/seller-detail/index",
-       "subpages/customer/index/index",
-       "components/tab-home",
-       "components/tab-data"
-      ],
-      "approx": [],
-      "inService": [
-       "home.brandStat",
-       "stream.statistics"
-      ]
-     },
-     {
-      "endpoint": "POST SC:/rpt_shop_group_relate_stat/statistics",
-      "key": "POST /sc/v1/sellers/{sellerId}/rpt_shop_group_relate_stat/statistics",
-      "via": [
-       "seller.getStatistics"
-      ],
-      "movedTo": [
-       "components/tab-data"
-      ],
-      "approx": [],
-      "inService": []
-     }
-    ],
+    "missing": [],
     "unresolved": [],
     "newOnly": [
      "GET CC:/contents",
+     "POST SC:/rpt_shop_task_stat/statistics",
      "POST XC:/miniapps/wx457323d79650a0cb/qr-codes/unlimit"
     ]
    },
@@ -20505,6 +20420,7 @@
        "seller.getStatistics"
       ],
       "movedTo": [
+       "subpages/shop/shop-detail/index",
        "components/tab-data"
       ],
       "approx": [],
@@ -20988,6 +20904,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -21054,8 +20971,8 @@
     "subpages/shop/classify"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。classify?kind=grid：GET SC:/catalogs type=SHOPGRID ✓、进网格 GET SC:/catalogs/{} ✓（refreshNode）、网格内门店 GET SC:/shops metadataKey=shopGridId&metadataValue 分页 ✓ + shop-card（类型名经 svc.types，扫描缺失 GET SC:/contents 已覆盖）、点门店 → shop-detail ✓、添加门店 → picker&context=grid:<id>（原 shop-grid-select-list）→ PUT metadata.shopGridId ✓、更多管理：编辑当前网格 PUT / 移除门店（shopGridId=''）/ 删除该网格 DELETE（确认「请确认是否要删除该网格」）✓、添加网格 POST ✓、首页 create=1 直接弹添加 ✓。老版缺陷：网格内标题仍「门店网格列表」→ 网格名；网格内门店不分页、加门店后刷新两次 → 分页、单次刷新；静默改归属 → picker 标注「已属其他网格」。运行核：网格列表 → 进网格 → 门店分页 → 添加/移除/改名/删除（写 V5）",
    "endpoints": {
     "old": [
      {
@@ -21156,6 +21073,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -21171,6 +21089,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -21256,8 +21175,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。调用方 shop-grid-list 添加门店 → classify?kind=grid › onAddObj 打开 picker?kind=shop&mode=multi&context=grid:<id>：GET SC:/shops nameLike 搜索、分页 ✓、门店行显示类型角标（GET CC:/contents SHOP_TYPE_MANAGE 经 svc.types，内置 + 自定义，缺省「未知类型」，picker.js:81-83）✓、地址 ✓、已属其他网格标注 ✓、多选一次回传 ✓。原「已加入 → 移除门店」动作单 → 移除归 classify「更多管理 › 移除门店」。老版缺陷：每点一次「加门店」立即写库、静默改归属 → 确定时一次回传、标注「已属其他网格」。运行核：网格内「添加门店」列表类型角标、其他网格标注、多选回传挂网格（写 V5）",
    "endpoints": {
     "old": [
      {
@@ -21304,6 +21223,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -21319,6 +21239,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -21349,7 +21270,10 @@
      }
     ],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -21383,8 +21307,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由；50-tab-manage/3-offline/08-shop/shop-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。调用方 shop-detail（checkItemType=CUSTOM_TAG）、shop-edit（code=SELLER_DEFINED&pid&type）→ picker?kind=shopGroup&mode=single：GET BC:/tags type=CUSTOM_TAG onlyTop ✓（pageSize 200 不分页，同原一次拉全）、预选当前分组 ✓、单选确定回传 [分组] / 取消选中回传 [] ✓、空态 ✓、名称本地过滤搜索。扫描缺失 GET SC:/tags：shop-edit 传 code=SELLER_DEFINED 走 sc tags getAll，实为一级管理架构 → 架构选择已归 classify?kind=org&mode=select。老版缺陷：shop-edit「自定义分组」入口带 code 实际列出的是一级架构、type=门店类型时 JSON.parse 抛错 → 新版分组统一 CUSTOM_TAG；shop-detail 选分组写回 catalogs → 新版 merge customTags（门店详情归另一 agent）；点行即回传 → 确定时回传。运行核：门店详情/编辑 › 门店分组 预选、改选、清空（详情写 V5）",
    "endpoints": {
     "old": [
      {
@@ -21406,37 +21330,15 @@
     ],
     "infra": [],
     "covered": [
-     "GET BC:/tags"
+     "GET BC:/tags",
+     "GET SC:/tags"
     ],
-    "missing": [
-     {
-      "endpoint": "GET SC:/tags",
-      "key": "GET /sc/v1/sellers/{sellerId}/tags",
-      "via": [
-       "tags-sc.getAll"
-      ],
-      "movedTo": [
-       "pages/subpackage/tag/index",
-       "pages/subpackage/tag/tag-list/index",
-       "pages/subpackage/tag/tag-group-edit/index",
-       "subpages/shop/classify",
-       "compon/tag-picker/index",
-       "components/tab-data"
-      ],
-      "approx": [],
-      "inService": [
-       "common.listTags",
-       "common.allTags",
-       "data.myAreaTags",
-       "shop.listTags",
-       "shop.listTagsAll",
-       "tag.countTags",
-       "tag.groupTags"
-      ]
-     }
-    ],
+    "missing": [],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -21462,8 +21364,8 @@
     "subpages/customer/seller-detail/index"
    ],
    "mapping": "30-tab-customer/customer-architecture.md 原生路由；30-tab-customer/customer-architecture.md 原页面去向",
-   "status": "缺口",
-   "note": "V2 静态。仅 ADMIN 可见（老版 switchTab 到非 Tab 页失败、停在空页 → 新版显示无权限态）✓。商家页签：客户数 / 门店数 / 员工数 ✓；门店总数 / 本月新增 / 活跃门店数（PUBLISHED）✓；折线 vinci_seller_shop_count_stat，新增门店 / 门店总数 ✓（老版固定 dateType:7、区间不参与请求 → 区间参与请求）；私域数据、商家动态老版本就为空，显示空态。数据页签 data-corp（原 TabCorpStatis）✓。头卡标题 / 描述 / 行业 ✓；商户码：老版指向 task-detail（老版缺陷）→ 指向本页，因此缺失跳转 task-detail 有意为之；下拉刷新 ✓；分享为新增。设置页签（qyVersion，即 PUT SC:/metadata/qyVersion）有意不做(A21)。扫描缺失但属死代码、有意不做的：GET sc/v1:/sellers（status=ON 计数没用到）、GET SC:/tags GROUP_TAG（gridStatis 没渲染）、vinci_shop_rpt_fb_customer_stat（shopEvent/shopData 没渲染）、shop-list_1 里的 GET CC:/device 设备列表与 GET SC:/contents EQUIPMENT_TEMPLATE_TYPE（拷贝来的代码，没渲染）、GET BC:/tags/{}（只在独立页下钻时用）；firstIndex/secondIndex/thirdIndex 入参无调用方。缺口（转第 3 轮门店）：老版「门店」页签是该商户的门店列表（ShopRanking=shop-list_1，shop.getList sellerId=id）：城市/战区/自定义宫格下钻、名称搜索、门店类型、门店标签筛选（tag-select-list SHOP_TAG，就是缺失跳转那条）、「现有门店N家」、门店卡（地址/城市架构/管理架构/门店管理员/创建时间），点卡 → shop-detail?fixSellerId=。新版这里放的是 shop-board（数据排行看板，和数据页签的门店子页重复）。要补需把 subpages/shop/shop-list 抽成可嵌入的只读组件（分包页面不能跨包嵌入），涉及门店模块，随第 3 轮做。运行核：非管理员进入显示无权限；三格计数有值；切换区间 / 指标后折线变化；数据页签各子页可用；商户码生成；下拉刷新",
+   "status": "已对齐",
+   "note": "V2 静态。仅 ADMIN 可见（老版 switchTab 到非 Tab 页失败、停在空页 → 新版显示无权限态）✓。商家页签：客户数 / 门店数 / 员工数 ✓；门店总数 / 本月新增 / 活跃门店数（PUBLISHED）✓；折线 vinci_seller_shop_count_stat，新增门店 / 门店总数 ✓（老版固定 dateType:7、区间不参与请求 → 区间参与请求）；私域数据、商家动态老版本就为空，显示空态。数据页签 data-corp（原 TabCorpStatis）✓。头卡标题 / 描述 / 行业 ✓；商户码：老版指向 task-detail（老版缺陷）→ 指向本页，因此缺失跳转 task-detail 有意为之；下拉刷新 ✓；分享为新增。设置页签（qyVersion，即 PUT SC:/metadata/qyVersion）有意不做(A21)。扫描缺失但属死代码、有意不做的：GET sc/v1:/sellers（status=ON 计数没用到）、GET SC:/tags GROUP_TAG（gridStatis 没渲染）、vinci_shop_rpt_fb_customer_stat（shopEvent/shopData 没渲染）、shop-list_1 里的 GET CC:/device 设备列表与 GET SC:/contents EQUIPMENT_TEMPLATE_TYPE（拷贝来的代码，没渲染）、GET BC:/tags/{}（只在独立页下钻时用）；firstIndex/secondIndex/thirdIndex 入参无调用方。门店页签（第 3 轮补齐）：改为该商户的门店列表（原 ShopRanking=shop-list_1），复用门店分包组件 subpages/shop/components/shop-list 的只读模式（分包异步化：usingComponents 跨分包路径 + componentPlaceholder view，不增主包体积），fixSellerId=商户 id：shop.getList / shops/count 都带 sellerId ✓；城市 / 战区 / 自定义宫格下钻 + 面包屑 + 第 3 级过滤 ✓；名称搜索、门店类型（内置 + 该商户 SC 自定义类型）、门店标签筛选（tag-picker SHOP_TAG，即原缺失跳转 tag-select-list）✓；「现有门店N家」✓；门店卡（地址 / 城市架构 / 管理架构 / 门店管理员 / 创建时间）✓；点卡 → shop-detail?id&fixSellerId ✓；下拉、触底由页面转发 ✓；只读：不显示卡片操作行、新增门店、批量操作，空态无「创建门店」，不改导航标题。原卡片工具栏「门店号」无点击（toast「暂无相关调用方法」），「一店一群」拨 metadata.custom.eid（C4 缺陷，且跨企业群无法打开）→ 嵌入不显示（待确认 A39）。原 shop-board 排行看板与数据页签重复，已移除。运行核：切到门店页签，组件异步加载出现（占位期间下拉不报错）；宫格计数与列表都是该商户的数据；筛选 / 下钻 / 触底；点卡进跨企业门店详情；无新增 / 批量 / 操作行；非管理员进入显示无权限",
    "endpoints": {
     "old": [
      {
@@ -21577,6 +21479,7 @@
      "POST SC:/vinci_seller_shop_count_stat/statistics",
      "GET SC:/staffs",
      "GET SC:/shops",
+     "GET SC:/contents",
      "GET SC:/shops/count"
     ],
     "missing": [
@@ -21619,6 +21522,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -21660,71 +21564,6 @@
       ]
      },
      {
-      "endpoint": "GET SC:/contents",
-      "key": "GET /sc/v1/sellers/{sellerId}/contents",
-      "via": [
-       "contents.getAll"
-      ],
-      "movedTo": [
-       "pages/subpackage/template/index",
-       "pages/subpackage/tag/tag-rule/index",
-       "pages/subpackage/business-center/refund-list/index",
-       "subpages/stream/index",
-       "subpages/stream/stream-list/index",
-       "subpages/stream/group-list/index",
-       "subpages/stream/picker/index",
-       "subpages/task/index/index",
-       "subpages/task/task-list/index",
-       "subpages/task/task-addAndEdit/index",
-       "subpages/task/task-select-list/index",
-       "subpages/task/plan-list/index",
-       "subpages/task/plan-addAndEdit/index",
-       "subpages/poi/list",
-       "subpages/poi/form",
-       "subpages/ip/template-list/index",
-       "subpages/equipment/index",
-       "subpages/equipment/equipment-list/index",
-       "subpages/equipment/inspection-template-list/index",
-       "subpages/product/index",
-       "subpages/product/product-list-new/index",
-       "subpages/product/product-edit-new/index",
-       "subpages/content/index",
-       "subpages/content/material-list",
-       "subpages/content/space-list",
-       "subpages/content/space-detail",
-       "subpages/content/channel-node",
-       "subpages/content/group-manage",
-       "subpages/content/picker",
-       "subpages/content/product-picker",
-       "subpages/customer/index/index",
-       "subpages/customer/customer-list/index",
-       "compon/type-list/index",
-       "components/tab-customer"
-      ],
-      "approx": [],
-      "inService": [
-       "app.listTemplates",
-       "biz.listRefunds",
-       "cnet.listCustomerTypes",
-       "common.allContents",
-       "content.listMaterials",
-       "content.countMaterials",
-       "content.allProductMaterials",
-       "content.listByCatalog",
-       "content.listCustomTypes",
-       "equip.contents.list",
-       "equip.contents.all",
-       "equip.allTypes",
-       "ip.contents.list",
-       "ip.contents.all",
-       "poi.types",
-       "product.customTypes",
-       "stream.listCustomTypes",
-       "tag.getRule",
-       "task.customTypes"
-      ]
-     },
-     {
       "endpoint": "GET BC:/tags/{}",
       "key": "GET /bc/v1/tags/{}",
       "via": [
@@ -21743,10 +21582,13 @@
     "unresolved": [],
     "newOnly": [
      "POST XC:/miniapps/wx457323d79650a0cb/qr-codes/unlimit",
-     "POST sc/v1:/rpt/endpoint",
+     "GET SC:/shops/{}",
+     "PUT SC:/shops/{}",
+     "DELETE SC:/shops/{}",
      "POST SC:/common_seller_stat/statistics",
      "POST SC:/vinci_rpt_custome_login_stat/statistics",
      "POST SC:/h5visit_num/statistics",
+     "POST sc/v1:/rpt/endpoint",
      "POST SC:/{}/statistics",
      "POST SC:/rpt_scancode_stat/statistics",
      "POST SC:/shops/province/lx/data",
@@ -21764,16 +21606,11 @@
      "subpages/task/task-detail/index"
     ],
     "covered": [
+     "pages/subpackage/tag/tag-select-list/index",
      "subpages/shop/shop-detail/index",
      "subpages/shop/shop-info/index"
     ],
     "missing": [
-     {
-      "target": "pages/subpackage/tag/tag-select-list/index",
-      "expect": [
-       "compon/tag-picker/index"
-      ]
-     },
      {
       "target": "subpages/task/task-detail/index",
       "expect": [
@@ -21932,6 +21769,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -22157,6 +21995,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -23043,6 +22882,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -23620,6 +23460,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -23780,6 +23621,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -23795,6 +23637,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -25230,6 +25073,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -25245,6 +25089,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -25384,6 +25229,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -25550,6 +25396,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -25565,6 +25412,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -25760,6 +25608,7 @@
        "seller.getStatistics"
       ],
       "movedTo": [
+       "subpages/shop/shop-detail/index",
        "components/tab-data"
       ],
       "approx": [],
@@ -25788,6 +25637,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -25884,6 +25734,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -26822,10 +26673,10 @@
        "contents.getAll"
       ],
       "movedTo": [
-       "subpages/shop/shop-list/index",
        "subpages/shop/shop-detail/index",
        "subpages/shop/shop-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "subpages/shop/shop-tag-info/index",
        "subpages/connect/connect-partners-school/index",
        "subpages/connect/connect-report-list/index",
@@ -27534,6 +27385,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -27549,6 +27401,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -27658,6 +27511,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -27673,6 +27527,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -27858,6 +27713,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -27996,6 +27852,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -28011,6 +27868,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -28208,6 +28066,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -28223,6 +28082,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -30108,6 +29968,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -30553,6 +30414,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -30852,6 +30714,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -31292,6 +31155,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -31568,6 +31432,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -31782,6 +31647,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -31871,6 +31737,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -32222,6 +32089,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -32384,6 +32252,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -32683,6 +32552,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -32714,6 +32584,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -33002,6 +32873,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -33033,6 +32905,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -33455,6 +33328,7 @@
        "seller.getStatistics"
       ],
       "movedTo": [
+       "subpages/shop/shop-detail/index",
        "components/tab-data"
       ],
       "approx": [],
@@ -33483,6 +33357,7 @@
        "subpages/product/product-edit-new/index",
        "pages/subpackage/groupchat/groupchat-list/index",
        "pages/subpackage/coupons/coupon-edit/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index",
        "components/tab-data"
@@ -34946,6 +34821,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -34961,6 +34837,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -36204,8 +36081,8 @@
     "subpages/equipment/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。设备 Tab：设备总数 GET CC:/device pageSize=1 ✓、类型数取真实值（原写死 10，重构表）✓、设备类型前 5 个 GET SC:/contents EQUIPMENT_TEMPLATE_TYPE PUBLISHED ✓（行 → 列表 ?type=，按 type 过滤，D22）、查看全部 ✓、设备工具 2×2 ✓（「设备巡检」改名「巡检模板」，重构表）、最新动态 footprints LOG/VINCI_CC_DEVICE ✓ + 查看全部 → compon/trends-list ✓；管理 Tab 四张卡 ✓；创建一个设备 → compon/type-list mode=pick（extraGroups 生产设备）→ equipment-edit?from=index ✓；设备类型 → type-list mode=manage ✓；设备分组 → equipment/catalog-list?kind=device ✓；仅管理员可用，其他人显示无权限页；回到本页刷新 ✓；下拉刷新 ✓；无类型显示「去添加设备类型」✓；A30 本期不加统计 ✓。扫描缺失：pages/subpackage/secondMenu → 死代码（老 menuList 各项没有 children，secondList 永远走不到）；tag-group-list → 已修：新版跳到并不存在的 /pages/subpackage/tag/tag-group-list，改为 tag-list?type=EQUIPMENT_TAG（index.js:101）。老版缺陷：动态条目跳任务计划详情 → 巡检动态跳巡检记录，其余跳设备详情。运行核：总数/类型/动态渲染（V3）；设备标签入口进标签列表且标题为「设备标签」（V4）；类型行带 type 过滤列表（V4）；创建一个设备走完选类型（V4）",
    "endpoints": {
     "old": [
      {
@@ -36267,6 +36144,7 @@
      "compon/list/select-type-list/index",
      "compon/list/template-list/index",
      "compon/list/trends-list/index",
+     "pages/subpackage/tag/tag-group-list/index",
      "subpages/equipment/equipment-edit/index",
      "subpages/equipment/equipment-group-list/index",
      "subpages/equipment/equipment-list/index",
@@ -36277,12 +36155,6 @@
       "target": "pages/subpackage/secondMenu/index",
       "expect": [
        "pages/subpackage/secondMenu/index"
-      ]
-     },
-     {
-      "target": "pages/subpackage/tag/tag-group-list/index",
-      "expect": [
-       "pages/subpackage/tag/tag-list/index"
       ]
      }
     ],
@@ -36315,8 +36187,8 @@
     "subpages/equipment/equipment-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。分组宫格 GET SC:/catalogs EQUIPMENT_GROU_MANAGE → catalogId ✓；名称搜索 ✓；类型 Picker（首项「全部类型」+ 固定 7 类 + 自定义类型，按 type 过滤，D22）✓；标签筛选 tag-picker EQUIPMENT_TAG（1 个传 tagId，多个传 tagIds）✓；shopId 过滤，标题「<门店>的设备」✓；卡片：封面/类型角标/创建时间/管理员/标签/巡检状态 ✓；点卡片 → 设备详情 ✓；填写巡检 ✓；「...」→ 删除确认 → DELETE CC:/device/{} ✓；新增设备 → type-list pick → equipment-edit?shopId=&from=list ✓；批量：勾选/全选/取消选择 ✓、编辑标签（只开一次选择页，追加 C8，先 GET 再整对象 PUT CC:/devices/{}）✓、回收 ✓，结果汇总成一条，未勾选时提示 ✓；下拉刷新/触底加载/空态/失败重试/筛选空态可清除 ✓。老版缺陷：首页 type 被当成 catalogId → 按 type 过滤；批量标签按条数多次打开选择页且覆盖 → 只开一次并追加；Picker 退不回全部 → 首项「全部类型」。已修：批量追加的标签补上 metadata.code（utils.js:57/63）。运行核：宫格/类型/标签筛选与计数（V4）；从门店进入（V4）；删除、批量编辑标签、回收（V5）",
    "endpoints": {
     "old": [
      {
@@ -36420,8 +36292,8 @@
     "subpages/equipment/equipment-info/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET CC:/devices/{} ✓；GET CC:/scannerdevice deviceId pageSize=20 sort=createdTime,desc（D22）→ 当前状态、最新一条（点击 → 巡检记录）、查看全部 → 检查记录 ✓；巡检项目统计「近20次出现过 n 次异常」✓；设备标签 → tag-picker → PUT CC:/devices/{} ✓；查看设备信息浮层（门店/巡检模板/责任人/自定义字段，图片可预览）✓；设备码 POST XC:/miniapps/{APPID}/qr-codes/unlimit ✓（扫描显示「缺失」只因路径里 appId 已被代入；appId 取自 config/index.js APPID = project.config.json 的 appid，老版取运行时 getAccountInfoSync().miniProgram.appId，二者相同，无写死）；保存到相册（拒绝授权引导 openSetting）✓；「...」删除 → DELETE → 返回 ✓；填写巡检 ✓；下拉刷新 ✓；设备不存在/失败重试 ✓。老版缺陷：码里传 query 扫码拿不到 id → 改传 scene=id，onLoad 解析 scene（D21）；名称读 title 三处空白 → 读 name；执行人读 metadata.executorId → 读 creator.name；单条改标签覆盖其他分类 → 只替换设备标签。删除和改标签只给管理员（架构硬约束，扫码打开的人看不到）。已修：标签写入带 metadata.code（utils.js:57/59）。运行核：渲染与浮层（V3）；设备码生成、保存相册、扫码进入（真机核）；改标签、删除（V5）",
    "endpoints": {
     "old": [
      {
@@ -36539,8 +36411,8 @@
     "subpages/equipment/equipment-edit/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。仅新建：从 type-list 经 init 带入类型（直接打开时按 id 取 GET SC:/contents/{}）→ 其他配置控件 + 巡检模板 ✓；设备名称 ✓；设备类型 → equipment/pick-list?kind=deviceType ✓；所属门店 → subpages/shop/picker 单选（带 shopId 时隐藏）✓；封面单图 ✓；责任人走企业微信通讯录单选 ✓；设置 Tab：分组 pick-list?kind=deviceGroup（含「不选择分组」）✓、标签 tag-picker ✓；保存：校验名称/类型/门店/封面（缺项标红）→ GET SC:/shops/{} → POST CC:/device（catalogs 默认 default/未分类、creator、metadata 各项转 JSON 字符串、status 取门店 status）✓；从首页来 redirectTo 列表，否则返回 ✓；防重复提交 ✓。扫描缺失：GET/PUT CC:/devices/{} → 有意不做（编辑分支入口老版已注释，见架构「原页面去向」）；GET SC:/catalogs（RangeList）→ 死代码（Picker 已注释）；GET SC:/contents 全量 → 挪到 equipment/pick-list（kinds.deviceType）；跳转 subpages/equipment/index → 死代码（扫描把动态的 chooseTemplate `${type}-template-list` 误解析成首页，调用处已注释）。老版缺陷：改类型后 metadata.type 仍是最初类型 → 跟随所选类型；封面校验永远通过（空数组）→ 真正必填；分组预选传 formData.range（恒为空）→ 传当前分组。已修：标签带 metadata.code=EQUIPMENT_TAG（equipment-edit/index.js:121）。运行核：选类型/门店/分组/标签回传（V4）；保存（V5）",
    "endpoints": {
     "old": [
      {
@@ -36627,6 +36499,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -36642,6 +36515,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -36859,6 +36733,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -36874,6 +36749,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -37080,8 +36956,8 @@
     "subpages/equipment/inspection-template-list/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET SC:/contents INSPECTION_TEMPLATE 20 条一页 ✓；titleLike 搜索 ✓；管理模式点行 → 编辑 ✓、底部「新增模板」✓；选择模式（choose=true / checkItemId，type-form 调用）：标题「请选择巡检模板」、当前项带勾、末行「不选择巡检模板」，回传 picked ✓；下拉刷新/触底加载/空态/失败重试 ✓；回来刷新 ✓。已修：补回老版 Filter 的排序（创建时间，再点切换升降，默认 desc）（inspection-template-list/index.js:13/25/30-36，index.wxml:1-3）。「模版」统一写作「模板」（重构表）。运行核：排序切换与搜索（V4）；从类型表单选模板回传（V4）",
    "endpoints": {
     "old": [
      {
@@ -37133,8 +37009,8 @@
     "subpages/equipment/inspection-template-edit/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET SC:/contents/{} 回显 ✓；模板名称 ✓；巡检项：删除、新增，默认一条空项 ✓；保存校验「请输入模板名称」「至少需要一个巡检项」→ POST / PUT SC:/contents（body '-'、TEXT、PUBLISHED、metadata.inspectionList）✓；取消时有未保存内容先确认 ✓。老版缺陷：上移/下移是死图标 → 实现排序；空名称项照样提交 → 过滤掉。copy=true 无调用方，不做（架构）。运行核：渲染（V3）；保存（V5）",
    "endpoints": {
     "old": [
      {
@@ -37198,8 +37074,8 @@
     "subpages/equipment/equipment-inspection/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET CC:/devices/{}，巡检项优先取模板的 inspectionList，否则取设备自带 ✓；逐项 ✓/✕ ✓；上报状态 正常/异常 ✓；POST CC:/scannerdevice（creator、device{eid,etype}、additionalProp1、name=巡检、status/type、tags、catalogs）→ 操作成功 → 返回 ✓；支持 scene 进入 ✓。老版缺陷：备注不提交 → 提交 metadata.remark（D20）；未选完点按钮无反应 → 提示「还有 n 项未检查 / 请选择设备状态」；有 ✕ 却报正常 → 二次确认；顶部读 title 空白 → 读 name。运行核：渲染（V3）；提交（V5）",
    "endpoints": {
     "old": [
      {
@@ -37264,8 +37140,8 @@
     "subpages/equipment/equipment-inspection-record/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET CC:/scannerdevice deviceId sort=createdTime,desc 20 条一页 ✓；月 → 日时间轴，标「今天 / 周几」✓；条目「巡检·正常/异常」、时间、执行人 creator.name ✓；点条目 → 巡检记录 ✓；下拉刷新 ✓。老版缺陷：只取第一页 → 触底分页 +「没有更多了」；无记录整页留白 → 空态「还没有巡检记录」+「填写巡检」。老版附带的 shopId 过滤不再传（按 deviceId 查已足够）。运行核：时间轴分组与分页（V4）",
    "endpoints": {
     "old": [
      {
@@ -37319,8 +37195,8 @@
     "subpages/equipment/equipment-inspection-info/index"
    ],
    "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。GET CC:/scannerdevice/{} ✓；执行人 + 填写的巡检任务、时间、设备名（点击 → 设备详情）、状态、巡检项 ✓/✕ ✓；显示备注（D20）；不存在/失败重试 ✓。老版缺陷：状态判 adnormity，异常显示成正常 → 按 normal/abnormity 判；执行人读 executorId → 读 creator.name。运行核：渲染（V3）",
    "endpoints": {
     "old": [
      {
@@ -37363,9 +37239,9 @@
    "newRoutes": [
     "subpages/equipment/catalog-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。壳页 + components/offline-group kind=device：一级分组 GET SC:/catalogs EQUIPMENT_GROU_MANAGE ✓ + 添加分组 POST（空名提示）✓；组内 GET CC:/device catalogId 分页 ✓，设备卡 → equipment-info ✓（kinds.detailUrl）；添加设备 → equipment/member-picker?kind=device ✓（kinds.pickerUrl）；更多管理：编辑当前分组（GET + PUT catalogs）/ 移除设备（多选 → PUT CC:/devices/{} catalogs=默认分组，结果汇总）/ 删除该分组（确认 → DELETE → 返回）✓；下拉刷新/触底加载/空态/失败重试 ✓。扫描缺失：content-select-listsc → 死代码（只有 type≠EQUIPMENT_GROU_MANAGE 才走，老版所有调用方都传 EQUIPMENT_GROU_MANAGE）；equipment-info、equipment-select-list → 已覆盖（URL 在 kinds.js 里由函数拼出，扫描认不到）。select=true 选择模式无调用方。老版缺陷：有设备时「移除设备」反而灰字 → 无设备时不给此项。运行核：分组进出、组内列表（V4）；增/改/删分组、移除设备（V5）",
    "endpoints": {
     "old": [
      {
@@ -37604,9 +37480,9 @@
    "newRoutes": [
     "subpages/equipment/member-picker/index"
    ],
-   "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。壳页 + components/offline-member-picker kind=device：GET CC:/device name 搜索，20 条一页 ✓（扫描显示缺失是因为调用在组件 kinds.members 里）；按卡片的 catalogs 判断「加设备 / 已添加」✓；点加设备 → PUT CC:/devices/{} 写入当前分组 ✓；点已添加 → 动作单「移除后，该设备将不会展示」→ 移除设备 ✓；经 eventChannel memberChange 让分组页刷新 ✓；下拉刷新/触底加载/空态 ✓。老版缺陷：每次添加都把累计选中的设备全部重写一遍 → 逐条写当前一条。运行核：搜索、分页（V4）；加入/移出（V5）",
    "endpoints": {
     "old": [
      {
@@ -37678,9 +37554,9 @@
    "newRoutes": [
     "subpages/equipment/pick-list/index"
    ],
-   "mapping": "50-tab-manage/3-offline/10-equipment/equip-architecture.md 原生路由；50-tab-manage/3-offline/10-equipment/equip-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。壳页 + components/offline-pick-list：kind=deviceType 固定 7 类 + GET SC:/contents EQUIPMENT_TEMPLATE_TYPE（全量）✓；kind=deviceGroup GET SC:/catalogs EQUIPMENT_GROU_MANAGE + 末行「不选择分组」✓；当前项带勾 ✓；点行回传 picked 并返回 ✓；加载/空/失败重试 ✓。（两个接口扫描显示缺失，都在 kinds.js PICKS 里）。老版缺陷：类型模式末行也叫「不选择分组」→ 类型必填，不给清空项；分组预选传的 range 恒为空 → 传当前分组 id。运行核：两种 kind 的列表与回传（V4）",
    "endpoints": {
     "old": [
      {
@@ -37793,6 +37669,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -37808,6 +37685,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -38117,6 +37995,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -38132,6 +38011,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -38673,6 +38553,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -38688,6 +38569,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -39393,6 +39275,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -39408,6 +39291,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -40952,10 +40836,10 @@
        "contents.getList"
       ],
       "movedTo": [
-       "subpages/shop/shop-list/index",
        "subpages/shop/shop-detail/index",
        "subpages/shop/shop-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "subpages/shop/shop-tag-info/index",
        "subpages/connect/connect-partners-school/index",
        "subpages/connect/connect-report-list/index",
@@ -42076,6 +41960,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -42290,6 +42175,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -42380,6 +42266,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -42736,6 +42623,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -42751,6 +42639,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -44575,6 +44464,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -44590,6 +44480,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -44834,6 +44725,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -44849,6 +44741,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -44946,6 +44839,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -45116,6 +45010,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -45515,6 +45410,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -45551,6 +45447,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -45566,6 +45463,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -46260,6 +46158,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -46275,6 +46174,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -46698,6 +46598,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -46713,6 +46614,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -46878,6 +46780,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -47021,6 +46924,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -47154,6 +47058,7 @@
        "activity.get"
       ],
       "movedTo": [
+       "subpages/shop/picker",
        "subpages/shop/shop-group-configuration/index",
        "subpages/shop/shop-group-setup/index",
        "subpages/connect/connect-edit/index",
@@ -47668,6 +47573,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -48702,6 +48608,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -48717,6 +48624,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -48896,6 +48804,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -48929,6 +48838,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -48944,6 +48854,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -49233,6 +49144,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -49266,6 +49178,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -49281,6 +49194,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -49947,6 +49861,7 @@
        "activity.get"
       ],
       "movedTo": [
+       "subpages/shop/picker",
        "subpages/shop/shop-group-configuration/index",
        "subpages/shop/shop-group-setup/index",
        "subpages/connect/connect-edit/index",
@@ -50842,6 +50757,7 @@
        "activity.get"
       ],
       "movedTo": [
+       "subpages/shop/picker",
        "subpages/shop/shop-group-configuration/index",
        "subpages/shop/shop-group-setup/index",
        "subpages/connect/connect-edit/index",
@@ -51209,6 +51125,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -51224,6 +51141,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -51393,6 +51311,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -51408,6 +51327,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -51744,6 +51664,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -51759,6 +51680,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -52341,6 +52263,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -52374,6 +52297,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -52389,6 +52313,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -52749,6 +52674,7 @@
        "subpages/task/plan-addAndEdit/index",
        "subpages/poi/list",
        "subpages/poi/form",
+       "subpages/shop/shop-list/index",
        "subpages/ip/template-list/index",
        "subpages/equipment/index",
        "subpages/equipment/equipment-list/index",
@@ -52764,6 +52690,7 @@
        "subpages/content/group-manage",
        "subpages/content/picker",
        "subpages/content/product-picker",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "subpages/customer/customer-list/index",
        "compon/type-list/index",
@@ -53141,8 +53068,8 @@
     "subpages/poi/index"
    ],
    "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。仅 ADMIN（页内无权限态）✓；页签 点位 / 商业体 / 管理 ✓（授权页签有意不做(A7)：连带 template-list?type=CERT_TEMPLATE「创建一个授权」、GET SC:/tags GROUP_TAG 授权统计、group-tag-list、trends VINCI_SC_CERT）；创建一个点位/商业体 → compon/type-list?mode=pick + gotoUrl form?kind= ✓（原 setBackInfo → eventChannel）；企业全部点位数/商业体 → list?kind= ✓（标签由模板拼接，扫描漏算）；本月/年度新增/总数按 createdTimeGte 的 total ✓（老版缺陷：本月新增读不存在的 new 字段恒 0 → 按 total）；点位类型分段 + 展开更多 + 类型行 → list?kind=poi&type= ✓（老 poiType 只过滤本地下拉 → 直接作查询条件）；基础 2 列与管理页 6 项：类型管理 type-list?mode=manage、分组 shop/classify?kind=poiGroup|pobGroup、标签 tag/tag-list?type=POI_TAG|POB_TAG ✓；最新动态 + 查看全部 trends-list?targetType=VINCI_SC_POI/VINCI_SC_POB ✓（老版缺陷：三个页签共用 taskEvent、商业体按 sellerMember 查 → 各页签按自身 targetType）；下拉刷新 ✓。扫描缺失归类：pages/subpackage/secondMenu = 死代码（secondList 只在 item.children 非空时调用，shopOperationList/gridOperationList/menuList 没有任何项带 children）；vinci_shop_rpt_fb_customer_stat = 死代码（setShopEvent 后 shopEvent 没渲染）；vinci_seller_shop_count_stat 折线与「近7天/近30天/自定义」日期浮层（标签「确定」）有意不做(B1)；template-list CERT_TEMPLATE 与 GET SC:/tags 有意不做(A7)；POI_TEMPLATE/POB_TEMPLATE 的 template-list 入口在老版已注释。运行核：V3 打开首页三页签，数字与动态有值；V4 页签切换、类型分段/展开更多、创建一个点位 → 选类型 → 表单、类型/分组/标签管理三个入口跳转、下拉刷新",
    "endpoints": {
     "old": [
      {
@@ -53253,6 +53180,7 @@
        "pages/subpackage/tag/tag-list/index",
        "pages/subpackage/tag/tag-group-edit/index",
        "subpages/shop/classify",
+       "subpages/shop/picker",
        "compon/tag-picker/index",
        "components/tab-data"
       ],
@@ -53345,9 +53273,9 @@
    "newRoutes": [
     "subpages/poi/list"
    ],
-   "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。分组格子（重构：可多选）✓；名称搜索 nameLike ✓、类型 Picker（内置 + POI_TYPE_MANAGE 自定义）✓、不限标签 → tag-picker POI_TAG，tagCode ✓；「现有点位N家」✓；点位卡 → detail?kind=poi&id ✓；底栏 新增点位（type-list 选类型）/ 批量操作 ✓；批量态 编辑标签 / 回收（确认「确定要回收N条点位吗?」，删除中… → 删除成功）/ 取消编辑 ✓；未勾选提示「请勾选要批量操作的数据」✓；下拉刷新 / 触底加载 ✓；空态区分「筛选无结果」与「还没有点位」✓。已修：list.wxml:25 + list.js onCheckAll/onUncheck 补原 Table 勾选条「全选 / 取消全选 · 已选 N · 取消选择」；list.js onBatchTags 恢复原版以首个勾选项的本类标签为初值（新版原来传空）。老版缺陷：批量编辑标签整体覆盖 tags（丢掉架构/分组等其他类标签）→ 只替换 POI_TAG；部分失败整体报错 → 提示失败条数。扫描缺失归类：GET BC:/tags/{}（getParentTag 从未调用）与跳 subpages/shop/shop-list（getNodeList 只在 getFilterList 里用，而 getFilterList 调不存在的 poi.shopsCount 抛错）= 死代码；shopId 路由参数（params.id）无调用方。运行核：V3 列表有数据、卡片字段无 undefined；V4 分组/搜索/类型/标签筛选、清除筛选、全选/取消选择、触底分页、下拉刷新；V5 批量编辑标签、批量回收",
    "endpoints": {
     "old": [
      {
@@ -53483,9 +53411,9 @@
    "newRoutes": [
     "subpages/poi/form"
    ],
-   "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。头「创建点位」/ title 参数 ✓；页签 点位 / 设置 ✓；点位基本信息（名称、地理位置 + 地图选点、经纬度、楼层、使用面积）、租赁信息（租金、租期、扣点、管理费、递增、堂食/外卖业绩预估、是否建议直营、现场图片 1 张、评估报告）、点位属性（类型、分组、渠道、阶段）✓；设置：点位标签 POI_TAG、关联门店 ✓（radio-list → shop/picker 单选，只存 shopId）；校验顺序与文案同老版 ✓（重构：滚到首个错误项并标红）；编辑回显 ✓；提交 loading 防重 ✓。老版缺陷：提交一律 navigateBack(2) → 新建 redirect 详情、编辑返回并刷新；手输地址写进 name → 写 location.address；标签整体覆盖 → 只替换 POI_TAG；位置服务 key 在前端 → 后端代理（逆解析 TODO 待后端）。扫描缺失归类：GET CC:/contents/{}（templateId 模板回填）= 死代码（只有 template-list 会带 templateId，而本模块 POI_TEMPLATE 入口已注释）；groupchat-list（onClickChat）、defined-tag-list（onClickDefinedTag）函数定义了但没在 JSX 里用 = 死代码；点位激活码、头图/环境照片、开发负责人 developer、跟进记录、操作日志在老版均已注释。运行核：V3 编辑态回显；V4 地图选点（真机核）、校验定位、选门店回传、选标签回传；V5 新建 / 编辑保存",
    "endpoints": {
     "old": [
      {
@@ -53613,9 +53541,9 @@
    "newRoutes": [
     "subpages/poi/detail"
    ],
-   "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。仅 ADMIN ✓；头卡 名称 + 省/市/区（以「/」连接、过滤 code=-1）+ 点位码 ✓；点位数据卡 员工数 / 客户数 / 群人数（vinci_shop_rpt_fb_customer_stat）✓；点位标签卡 → tag-picker POI_TAG → PUT「操作成功」✓；最新动态 + 查看全部 ✓（老版缺陷：按 sellerSpace / task_v2 查 → VINCI_SC_POI + id）；设置页签：点位分组 Picker 选完即保存「修改分组成功」✓、点位标签 ✓、解散此点位（确认「确认删除此点位吗？/ 回收后相应点位将会永久丢失」）✓；编辑/删除动作面板（老版 InfoPage 不接 openAction、打不开 → 头部「…」：编辑 form?kind=poi&id / 删除）✓。老版缺陷：点位数据 › 跳 shop-info?id=点位id → 关联门店 shop-detail?id=shopId&tab=data；标签 PUT 只带 POI_TAG 覆盖全部 tags → 只替换本类；删除失败也提示成功并返回 → 失败留在详情；数据页签企业子页签依赖从未赋值的 sellerInfo（页签条为空）→ 按原型第九节只保留租赁 / 业绩预估 / 关联门店数据。已修：detail.js onLoad/parseScene 小程序码只带 scene 进入时经 bc configs 换回 kind/id（同门店详情；老版此段被注释，扫码打不开），无 id 显示「不存在」态；detail.js 地区连接符改回「/」并过滤 code=-1。扫描缺失归类（13 接口 / 13 跳转逐条核）：① shopOperationList 九宫格（团队 team-list、员工 shop-staff-list、任务 task-list、计划 plan-list、商品 product-shop-list、设备 equipment-list、客户 customer-list、内容 source-list、卡券 couponList、活动 activitys-list）只在已注释的 JSX 里用 = 死代码；② 管理区 onClickAddStaff（PUT SC:/shops/{} wxEmployees）、onClickDefinedTag（defined-tag-list + PUT shops）、onClickChat（groupchat-list + PUT shops）、全渠道客服修改 allPlaceChangeStaffFn（employee-list + POST SC:/places/{}/batch/update/contact）、shop-money-list、成员 +/- 都在注释块内；changeShopStatus（PUT shops status）无任何引用 = 死代码；③ PUT SC:/metadata/introduction（TabCorpInfo）、GET sc/v1:/sellers 与 seller-detail（SellerList）只在 current==1/2 渲染，而子页签列表因 sellerInfo 未赋值恒为空、current 永远是 0 = 不可达；④ vinci_connect_operate_data / h5visit_stat_instant / common_seller_stat / vinci_rpt_custome_login_stat / scan_gender / GET SC:/shops/count / GET SC:/shops / GET BC:/tags/{} / POST sc/v1:/rpt/endpoint 来自 TabCorpStatis=PageCorp（sellerId 为 undefined 的企业级看板，与点位无关）= 按原型第九节重构移除；labels「基础/门店/排行/运营/任务/行为/来源/留存/拉新/现有门店 家/复制昨日信息/取消/保存」同属 PageCorp。运行核：V3 带 id 打开三页签、位置卡、关联门店数据；V4 点位数据 › 跳门店数据页签、查看全部、「…」菜单、扫点位码进入（真机核）；V5 改标签、改分组、关联门店、编辑保存、解散",
    "endpoints": {
     "old": [
      {
@@ -53804,6 +53732,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -53896,6 +53825,7 @@
       "movedTo": [
        "subpages/stream/index",
        "subpages/stream/stream-detail/index",
+       "subpages/shop/shop-detail/index",
        "subpages/customer/seller-detail/index",
        "subpages/customer/index/index",
        "components/tab-home",
@@ -53943,6 +53873,7 @@
       "movedTo": [
        "pages/subpackage/business-center/shop-seatlist/index",
        "subpages/shop/shop-list/index",
+       "subpages/shop/picker",
        "subpages/customer/seller-detail/index",
        "components/tab-data"
       ],
@@ -54017,6 +53948,7 @@
     ],
     "unresolved": [],
     "newOnly": [
+     "GET BC:/configs/{}",
      "GET SC:/shops/{}",
      "POST XC:/miniapps/wx457323d79650a0cb/qr-codes/unlimit"
     ]
@@ -54196,9 +54128,9 @@
    "newRoutes": [
     "subpages/poi/list"
    ],
-   "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。GET/PUT/DELETE SC:/pobs 经 services/poi.js KIND[kind].svc 动态调用（扫描漏算）✓；分组格子、名称搜索、类型（POB_TYPE + 自定义）、标签筛选 POB_TAG ✓；「现有商业体N家」✓；商业体卡（图片、类型角标、分组/未分组、创建人、创建时间、标签）✓，老版缺陷：JSON.parse(metadata.owner/siteImg) 脏数据整页报错 → 安全解析；卡片 → detail?kind=pob ✓；底栏 新增商业体 / 批量操作，批量态 编辑标签 / 回收 / 取消编辑 ✓；下拉 / 触底 ✓。已修（同 poi-list，共用 list 页）：全选 / 取消选择、批量编辑标签初值取首个勾选项 POB_TAG。扫描缺失归类：pages/subpackage/template/template-list（POB_TEMPLATE）= 死代码（Table 页脚 click 优先于 url，url 永不生效，且路径写成 subpages/pob/pob-from）；subpages/shop/shop-list 与 GET BC:/tags/{} = 死代码（getNodeList/getParentTag 从未调用）。运行核：V3 列表有图/创建人；V4 筛选、全选、分页；V5 批量编辑标签、批量回收",
    "endpoints": {
     "old": [
      {
@@ -54361,9 +54293,9 @@
    "newRoutes": [
     "subpages/poi/detail"
    ],
-   "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。GET/PUT/DELETE SC:/pobs/{} 经 KIND[kind].svc 动态调用（扫描漏算）✓；页签 商业体 / 设置 ✓；头卡 + 商业体码 ✓；商业体标签卡与设置行 → tag-picker POB_TAG ✓；商业体分组 Picker「修改分组成功」✓；最新动态（VINCI_SC_POB）+ 查看全部 ✓；解散此商业体（确认文案同老版）✓；「…」编辑 form?kind=pob&id / 删除 ✓；商业体图片卡（metadata.siteImg 安全解析）为新增。小程序码 scene 进入同 poi-detail 已修。「商业体数据」卡（员工数/客户数/群人数）按 待确认 B2 默认隐藏：老版按商业体名查门店统计表、商业体无成员与 shopId、› 跳 shop-info?id=商业体id，均无有效数据源。扫描缺失归类（5 接口 / 12 跳转）：PUT SC:/shops/{}、POST SC:/places/{}/batch/update/contact、couponList、employee-list、groupchat-list、activitys-list、customer-list、equipment-list、product-shop-list、defined-tag-list、shop-staff-list、source-list、plan-list、task-list 全部来自从 poi-detail 拷贝来的 shopOperationList / onClickAddStaff / onClickDefinedTag / onClickChat / allPlaceChangeStaffFn / changeShopStatus，本页 JSX 未引用 = 死代码。运行核：V3 带 id 打开两页签；V4 查看全部、「…」菜单；V5 改标签、改分组、编辑保存、解散",
    "endpoints": {
     "old": [
      {
@@ -54460,6 +54392,7 @@
        "subpages/shop/classify",
        "subpages/shop/shop-tag-info/index",
        "pages/subpackage/groupchat/groupchat-list/index",
+       "subpages/customer/seller-detail/index",
        "subpages/customer/clientele/index",
        "subpages/customer/groupchat-detail/index"
       ],
@@ -54525,6 +54458,7 @@
     ],
     "unresolved": [],
     "newOnly": [
+     "GET BC:/configs/{}",
      "GET SC:/shops/{}",
      "POST XC:/miniapps/wx457323d79650a0cb/qr-codes/unlimit"
     ]
@@ -54662,8 +54596,8 @@
     "subpages/shop/classify"
    ],
    "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向；50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。classify?kind=poiGroup|pobGroup：GET SC:/catalogs type=POI/POB ✓、进组 GET SC:/catalogs/{} ✓、组内对象 GET SC:/pois|pobs catalogId 分页 ✓、点进 poi/detail?kind= ✓（跳 poi-detail/pob-detail 1:1）、添加点位/商业体 → picker?kind=poi|pob&mode=multi（原 template-select-list）✓ → PUT catalogs=[本组+eid] ✓（商业体 province/city 由 poiSvc.withGeo 补）、更多管理：编辑当前分组 PUT catalogs ✓ / 移除点位（多选 → catalogs=[默认分组]）✓ / 删除该分组 ✓、添加分组 POST catalogs ✓、空名提示、下拉刷新 ✓。老版缺陷：删除分组误调 DELETE BC:/tags → DELETE SC:/catalogs/{}；文案「移除门店」→「移除点位/商业体」；navigateBack 多级 → 面包屑。运行核：点位/商业体分组列表 → 进组 → 对象分页 → 添加/移除/改名/删除（写 V5）",
    "endpoints": {
     "old": [
      {
@@ -54808,8 +54742,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。调用方 poi/template-group-list 添加点位/商业体 → classify?kind=poiGroup|pobGroup › onAddObj 打开 picker?kind=poi|pob&mode=multi：GET SC:/pois / SC:/pobs（poiSvc.list(kind) 动态调用，扫描未识别）nameLike 搜索、分页 ✓、多选 ✓、标题「选择点位/选择商业体」✓、确认回传对象数组（现保留接口原对象，picker.js:72）✓。重构：原 openShopSelectList 预选组内已有项 → 新版传空、classify 侧去掉已在本组的再写入；单选分支（mode=single）无调用方。运行核：点位分组内「添加点位」列表、搜索、多选回传后挂组（写 V5）",
    "endpoints": {
     "old": [
      {
@@ -54875,7 +54809,10 @@
      }
     ],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -54905,8 +54842,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "50-tab-manage/3-offline/08-shop/shop-architecture.md 原生路由",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。唯一调用方 poi-edit（type=shop&id=）→ 铺位 form.js / detail.js 调 picker?kind=shop&mode=single，selected=[{id,name}] 预选回显 ✓、GET SC:/shops 分页 ✓、下拉/触底 ✓、单选后「确定」回传 ✓。扫描缺失 GET sc/v1:/sellers、SC:/opportunity、SC:/members：type=seller/opportunity/member 分支无任何调用方 → 死代码（member 分支还缺 break）。老版缺陷：未选也回传 {id} → 新版单选再点取消、确定回传 []（调用方据此清空）。运行核：点位编辑/详情 › 关联门店 预选高亮、改选回传（V4；详情页写操作 V5）",
    "endpoints": {
     "old": [
      {
@@ -55016,7 +54953,10 @@
      }
     ],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -55041,9 +54981,9 @@
    "newRoutes": [
     "subpages/poi/form"
    ],
-   "mapping": "50-tab-manage/3-offline/07-poi/poi-architecture.md 原生路由；50-tab-manage/3-offline/07-poi/poi-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "mapping": "manual",
+   "status": "已对齐",
+   "note": "V2 静态。GET/POST/PUT SC:/pobs 经 KIND[kind].svc 动态调用（扫描漏算）✓；头「创建商业体」/ title ✓；商业体名称、商业体激活码 couponCode、地理位置、经纬度、商业体图片（metadata.siteImg JSON 串）、类型、分组 ✓；设置：商业体标签 POB_TAG ✓；校验「请输入点位名称…请上传商业体图片」顺序同老版 ✓；新建写 metadata.owner（当前员工 JSON）、createdTime、customTags=[] ✓。老版缺陷：编辑时也覆盖 owner/createdTime → 只在新建时写；navigateBack(2) → 新建 redirect 详情。扫描缺失归类：GET CC:/contents/{}（templateId）= 死代码（同 poi-edit）。运行核：V3 编辑回显图片；V4 选类型/分组/标签；V5 新建 / 编辑保存",
    "endpoints": {
     "old": [
      {
@@ -55870,8 +55810,8 @@
     "subpages/shop/picker"
    ],
    "mapping": "00-app/app-architecture.md 原页面去向",
-   "status": "待核",
-   "note": "",
+   "status": "已对齐",
+   "note": "V2 静态。原生多选门店页（addAssistant / createCoupon / newUserCoupon 调用）→ 卡券 coupon-edit 调 picker?kind=shop&mode=multi：GET SC:/shops 分页 20 ✓、下拉刷新 ✓、触底 ✓、多选勾选 ✓、行显示「名称（branchName）」✓（picker.wxml:51）、回传整条门店对象（branchName 保留，picker.js:83）✓。重构：确定时至少选一项（原可空提交清空，新版在卡券表单逐个删除）；原 prePage.setData 直写上一页 → openPage picked；addAssistant 店助功能不在重构范围（页面映射无新页）。运行核：卡券编辑 › 选门店 多选回传、门店名带分店名（V4）",
    "endpoints": {
     "old": [
      {
@@ -55889,7 +55829,10 @@
     ],
     "missing": [],
     "unresolved": [],
-    "newOnly": []
+    "newOnly": [
+     "GET CC:/contents",
+     "GET SC2:/activities/{}"
+    ]
    },
    "nav": {
     "old": [],
@@ -60885,6 +60828,7 @@
     "subpages/poi/form"
    ],
    "labels": [
+    "取消选择",
     "加载失败，点击重试",
     "回收",
     "取消编辑"
@@ -60942,6 +60886,14 @@
      "endpoint": "PUT SC:/pois/{}",
      "via": [
       "poi.save"
+     ],
+     "file": "subpages/poi/detail.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET BC:/configs/{}",
+     "via": [
+      "shop.sceneQuery"
      ],
      "file": "subpages/poi/detail.js",
      "infra": false
@@ -61197,19 +61149,11 @@
    "node": "管理 › 门店",
    "endpoints": [
     {
-     "endpoint": "GET CC:/contents",
-     "via": [
-      "shop.types"
-     ],
-     "file": "subpages/shop/shop-list/index.js",
-     "infra": false
-    },
-    {
      "endpoint": "GET SC:/shops/count",
      "via": [
       "shop.count"
      ],
-     "file": "subpages/shop/shop-list/index.js",
+     "file": "subpages/shop/components/shop-list/index.js",
      "infra": false
     },
     {
@@ -61217,7 +61161,7 @@
      "via": [
       "shop.list"
      ],
-     "file": "subpages/shop/shop-list/index.js",
+     "file": "subpages/shop/components/shop-list/index.js",
      "infra": false
     },
     {
@@ -61225,7 +61169,7 @@
      "via": [
       "shop.save"
      ],
-     "file": "subpages/shop/shop-list/index.js",
+     "file": "subpages/shop/components/shop-list/index.js",
      "infra": false
     },
     {
@@ -61233,7 +61177,7 @@
      "via": [
       "shop.save"
      ],
-     "file": "subpages/shop/shop-list/index.js",
+     "file": "subpages/shop/components/shop-list/index.js",
      "infra": false
     },
     {
@@ -61241,7 +61185,15 @@
      "via": [
       "shop.remove"
      ],
-     "file": "subpages/shop/shop-list/index.js",
+     "file": "subpages/shop/components/shop-list/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET SC:/contents",
+     "via": [
+      "common.allContents"
+     ],
+     "file": "subpages/shop/components/shop-list/index.js",
      "infra": false
     }
    ],
@@ -61272,10 +61224,10 @@
    ],
    "files": [
     "subpages/shop/shop-list/index.js",
-    "components/search-bar/index.js",
     "components/empty/index.js",
+    "subpages/shop/components/shop-list/index.js",
+    "components/search-bar/index.js",
     "components/filter-grid/index.js",
-    "components/chart-options/index.js",
     "components/bottom-bar/index.js",
     "subpages/shop/components/shop-card/index.js"
    ],
@@ -61385,6 +61337,30 @@
     },
     {
      "endpoint": "POST SC:/ads_shop_qw_group_cust_day/statistics",
+     "via": [
+      "shop.statRows"
+     ],
+     "file": "subpages/shop/shop-detail/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "POST SC:/rpt_shop_group_relate_stat/statistics",
+     "via": [
+      "shop.stat"
+     ],
+     "file": "subpages/shop/shop-detail/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "POST SC:/common_seller_stat/statistics",
+     "via": [
+      "shop.statRows"
+     ],
+     "file": "subpages/shop/shop-detail/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "POST SC:/rpt_shop_task_stat/statistics",
      "via": [
       "shop.statRows"
      ],
@@ -61871,6 +61847,38 @@
      ],
      "file": "subpages/shop/picker.js",
      "infra": false
+    },
+    {
+     "endpoint": "GET CC:/contents",
+     "via": [
+      "shop.types"
+     ],
+     "file": "subpages/shop/picker.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET SC2:/activities/{}",
+     "via": [
+      "shop.getActivity"
+     ],
+     "file": "subpages/shop/picker.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET SC:/tags",
+     "via": [
+      "shop.listTags"
+     ],
+     "file": "subpages/shop/picker.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET SC:/shops/count",
+     "via": [
+      "shop.count"
+     ],
+     "file": "subpages/shop/picker.js",
+     "infra": false
     }
    ],
    "unresolved": [],
@@ -61889,6 +61897,7 @@
     "subpages/shop/shop-tag-info/index"
    ],
    "labels": [
+    "全部",
     "加载失败，点击重试",
     "取消",
     "新建裂变群",
@@ -61898,7 +61907,9 @@
     "subpages/shop/picker.js",
     "components/nav-header/index.js",
     "components/search-bar/index.js",
-    "components/empty/index.js"
+    "components/empty/index.js",
+    "components/filter-grid/index.js",
+    "components/chart-options/index.js"
    ],
    "hostsOld": [
     "subpages/search-city/index",
@@ -62224,6 +62235,8 @@
    "nav": [
     "compon/trends-list/index",
     "pages/page-tabBar/index",
+    "pages/subpackage/secondMenu/index",
+    "pages/subpackage/tag/tag-list/index",
     "subpages/customer/customer-limit/index",
     "subpages/ip/catalog-list/index",
     "subpages/ip/ip-all-list/index",
@@ -62241,8 +62254,6 @@
     "渠道码检查",
     "开发中",
     "确定",
-    "检查员工接口付费",
-    "检查员工好友扩容",
     "创建一个",
     "保存到相册"
    ],
@@ -62387,6 +62398,7 @@
     "compon/tag-picker/index",
     "compon/trends-list/index",
     "pages/page-tabBar/index",
+    "pages/subpackage/employee/employee-list/index",
     "subpages/ip/pick-list/index",
     "subpages/ip/template-list/index",
     "subpages/task/plan-detail/index",
@@ -62465,6 +62477,7 @@
    "nav": [
     "compon/tag-picker/index",
     "pages/page-tabBar/index",
+    "pages/subpackage/attachment/attachment-edit/index",
     "subpages/ip/ip-all-list/index",
     "subpages/ip/pick-list/index",
     "subpages/ip/template-list/index",
@@ -62487,7 +62500,6 @@
     "下移",
     "删除",
     "+ 新增欢迎语附件",
-    "确定",
     "上传中"
    ],
    "files": [
@@ -62496,7 +62508,6 @@
     "components/empty/index.js",
     "subpages/ip/components/welcome-form/index.js",
     "components/image-upload/index.js",
-    "components/popup/index.js",
     "components/nav-header/index.js"
    ],
    "hostsOld": [
@@ -62699,6 +62710,7 @@
    "unresolved": [],
    "nav": [
     "pages/page-tabBar/index",
+    "pages/subpackage/attachment/attachment-edit/index",
     "subpages/ip/ip-template-design/index",
     "subpages/ip/pick-list/index"
    ],
@@ -62714,7 +62726,6 @@
     "上移",
     "下移",
     "+ 新增欢迎语附件",
-    "确定",
     "上传中"
    ],
    "files": [
@@ -62885,6 +62896,7 @@
     "compon/trends-list/index",
     "compon/type-list/index",
     "pages/page-tabBar/index",
+    "pages/subpackage/tag/tag-list/index",
     "subpages/equipment/catalog-list/index",
     "subpages/equipment/equipment-edit/index",
     "subpages/equipment/equipment-info/index",
@@ -66602,9 +66614,10 @@
      "endpoint": "GET SC:/shops",
      "via": [
       "customer.countShops",
+      "shop.list",
       "data.myShops"
      ],
-     "file": "components/tab-data/rank-list/index.js",
+     "file": "subpages/shop/components/shop-list/index.js",
      "infra": false
     },
     {
@@ -66634,9 +66647,66 @@
     {
      "endpoint": "GET SC:/shops/count",
      "via": [
+      "shop.count",
       "data.shopsCount"
      ],
      "file": "components/tab-data/shop-board/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET SC:/shops/{}",
+     "via": [
+      "shop.save"
+     ],
+     "file": "subpages/shop/components/shop-list/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "PUT SC:/shops/{}",
+     "via": [
+      "shop.save"
+     ],
+     "file": "subpages/shop/components/shop-list/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "DELETE SC:/shops/{}",
+     "via": [
+      "shop.remove"
+     ],
+     "file": "subpages/shop/components/shop-list/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "GET SC:/contents",
+     "via": [
+      "common.allContents"
+     ],
+     "file": "subpages/shop/components/shop-list/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "POST SC:/common_seller_stat/statistics",
+     "via": [
+      "data.stat"
+     ],
+     "file": "components/tab-data/shop-board/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "POST SC:/vinci_rpt_custome_login_stat/statistics",
+     "via": [
+      "data.stat"
+     ],
+     "file": "components/tab-data/shop-board/index.js",
+     "infra": false
+    },
+    {
+     "endpoint": "POST SC:/h5visit_num/statistics",
+     "via": [
+      "data.stat"
+     ],
+     "file": "components/tab-data/corp-ops/index.js",
      "infra": false
     },
     {
@@ -66653,30 +66723,6 @@
       "data.shopStat"
      ],
      "file": "components/tab-data/rank-list/index.js",
-     "infra": false
-    },
-    {
-     "endpoint": "POST SC:/common_seller_stat/statistics",
-     "via": [
-      "data.stat"
-     ],
-     "file": "components/tab-data/corp-base/index.js",
-     "infra": false
-    },
-    {
-     "endpoint": "POST SC:/vinci_rpt_custome_login_stat/statistics",
-     "via": [
-      "data.stat"
-     ],
-     "file": "components/tab-data/corp-base/index.js",
-     "infra": false
-    },
-    {
-     "endpoint": "POST SC:/h5visit_num/statistics",
-     "via": [
-      "data.stat"
-     ],
-     "file": "components/tab-data/corp-ops/index.js",
      "infra": false
     },
     {
@@ -66714,15 +66760,34 @@
    ],
    "unresolved": [],
    "nav": [
+    "compon/tag-picker/index",
+    "compon/type-list/index",
     "pages/page-tabBar/index",
-    "subpages/shop/shop-detail/index"
+    "subpages/ip/ip-all-list/index",
+    "subpages/shop/classify",
+    "subpages/shop/index",
+    "subpages/shop/picker",
+    "subpages/shop/shop-city-list/index",
+    "subpages/shop/shop-detail/index",
+    "subpages/shop/shop-edit/index",
+    "subpages/shop/shop-group-configuration/index",
+    "subpages/shop/shop-group-setup/index",
+    "subpages/shop/shop-list/index",
+    "subpages/shop/shop-money-list/index",
+    "subpages/shop/shop-staff-list/index",
+    "subpages/shop/shop-tag-info/index"
    ],
    "labels": [
     "创建一个",
     "保存到相册",
     "确定",
-    "全国",
+    "全部",
     "加载失败，点击重试",
+    "回收",
+    "取消编辑",
+    "门店号",
+    "编辑",
+    "全国",
     "复制昨日信息",
     "我的排名"
    ],
@@ -66734,10 +66799,14 @@
     "components/chart-options/index.js",
     "subpages/customer/components/date-range/index.js",
     "components/popup/index.js",
-    "components/tab-data/shop-board/index.js",
+    "subpages/shop/components/shop-list/index.js",
     "components/search-bar/index.js",
+    "components/filter-grid/index.js",
+    "components/bottom-bar/index.js",
+    "subpages/shop/components/shop-card/index.js",
     "components/tab-data/data-corp/index.js",
     "components/tab-data/corp-base/index.js",
+    "components/tab-data/shop-board/index.js",
     "components/tab-data/rank-list/index.js",
     "components/tab-data/corp-ops/index.js"
    ],

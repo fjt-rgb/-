@@ -4,7 +4,7 @@
  * 无动作项隐藏，三项未实现标「开发中」（A15）；渠道码检查标题改「渠道码检查」；非管理员显示无权限
  */
 const ip = require('../../services/ip');
-const { go } = require('../../utils/nav');
+const { go, openPage } = require('../../utils/nav');
 const { toast, confirm, formatDate } = require('../../utils/util');
 const { getStaffPosition, getSellerInfo } = require('../../utils/seller');
 const { ICONS } = require('./utils');
@@ -35,7 +35,6 @@ Page({
     rangeShow: false, rangeStart: '', rangeEnd: '', today: '',
     placeTrends: [], placeTrendsLoading: true, placeTrendsError: false,
     channelTrends: [], channelTrendsLoading: true, channelTrendsError: false,
-    checkShow: false,
     switchOn: false, switchBusy: false,
     menus: [
       { key: 'group', title: '门店号分组管理', desc: '通过定义不同的场景分组，我们可以结合门店号的场景对门店号进行分组管理', icon: ICONS.group },
@@ -163,16 +162,24 @@ Page({
   onPlaceTrendsAll() { go('/compon/trends-list/index?targetType=VINCI_SC_PLACE'); },
   onChannelTrendsAll() { go('/compon/trends-list/index?targetType=sellerMember'); },
   onPlaceTrend(e) { const t = (e.detail.item || {}).target; if (t && t.id) go(`/subpages/ip/ip-detail/index?id=${t.id}&code=preQrCode`); },
-  onCheck() { this.setData({ checkShow: true }); },
-  onCheckClose() { this.setData({ checkShow: false }); },
-  onCheckPay() { this.setData({ checkShow: false }); go('/pages/subpackage/account/account-list/index'); },
-  onCheckLimit() { this.setData({ checkShow: false }); go('/subpages/customer/customer-limit/index'); },
+  /** 渠道码检查：同原版走公共二级菜单（原 secondList(subMenuList[0])）；标题改「渠道码检查」 */
+  onCheck() {
+    openPage('/pages/subpackage/secondMenu/index', {
+      title: '渠道码检查',
+      secondMenu: [
+        // 待确认 A38：原版 account/account-list 在老 app.config 里已注释（死链），新版无此页 → 保留项、不跳转
+        { title: '检查员工接口付费', desc: '', children: [] },
+        { title: '检查员工好友扩容', desc: '', url: '/subpages/customer/customer-limit/index', children: [] },
+      ],
+    }).catch(() => {});
+  },
   onMenu(e) {
     const m = this.data.menus[e.currentTarget.dataset.i];
     if (m.todo) { toast('功能开发中'); return; }
     const url = {
       group: '/subpages/ip/catalog-list/index?kind=place',
-      tag: '/pages/subpackage/tag/tag-group-list/index?type=IP_TAG',
+      // 原 tag-group-list?type=IP_TAG 已并入 tag-list（标签中心架构）
+      tag: '/pages/subpackage/tag/tag-list/index?type=IP_TAG',
       template: '/subpages/ip/template-list/index?type=SHOP_PAGE&mode=manage',
       sticker: '/subpages/ip/template-list/index?type=TABLE_STICKERS&mode=manage',
     }[m.key];

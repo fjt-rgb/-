@@ -53,12 +53,14 @@ async function pickStaff(selected) {
 
 /** 标签：单条编辑 → 保留其他分类标签 + 所选设备标签；批量 → 追加（C8） */
 const isDeviceTag = (t) => t && t.metadata && t.metadata.code === 'EQUIPMENT_TAG';
+/** 写入设备的标签统一带 metadata.code=EQUIPMENT_TAG（同原创建 / 详情页），否则下次改标签认不出旧设备标签 */
+const markTags = (list) => (list || []).map((t) => ({ ...t, metadata: { code: 'EQUIPMENT_TAG' } }));
 function replaceTags(old, picked) {
-  return (old || []).filter((t) => !isDeviceTag(t)).concat(picked || []);
+  return (old || []).filter((t) => !isDeviceTag(t)).concat(markTags(picked));
 }
 function appendTags(old, picked) {
   const ids = new Set((old || []).map((t) => t.id));
-  return (old || []).concat((picked || []).filter((t) => !ids.has(t.id)));
+  return (old || []).concat(markTags(picked).filter((t) => !ids.has(t.id)));
 }
 
 const TAG_PICKER = '/compon/tag-picker/index?mode=flat&categoryCode=EQUIPMENT_TAG&title=%E9%80%89%E6%8B%A9%E8%AE%BE%E5%A4%87%E6%A0%87%E7%AD%BE';
@@ -91,4 +93,4 @@ function saveImage(url) {
   });
 }
 
-module.exports = { ICONS, statusText, isBad, viewDevice, pickStaff, replaceTags, appendTags, isDeviceTag, TAG_PICKER, saveImage, json, FIXED_DEVICE_TYPES };
+module.exports = { ICONS, statusText, isBad, viewDevice, pickStaff, replaceTags, appendTags, markTags, isDeviceTag, TAG_PICKER, saveImage, json, FIXED_DEVICE_TYPES };

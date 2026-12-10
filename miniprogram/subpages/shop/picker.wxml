@@ -1,32 +1,61 @@
 <!-- 统一选择页 -->
 <nav-header title="{{title}}" theme="brand" back />
+<!-- filter=area：筛选类型 城市 / 战区（原 compon/shop-select areaCard） -->
+<block wx:if="{{drill}}">
+  <view wx:if="{{!path.length}}" class="area">
+    <view wx:if="{{nodesState === 'loading'}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{nodesState === 'error'}}" type="error" text="加载失败" bind:action="loadNodes" />
+    <filter-grid wx:else tabs="{{drillTypes}}" current="{{drillType}}" items="{{gridItems}}" value="" bind:tab="onGridTab" bind:change="onGridItem" />
+  </view>
+  <view wx:else class="area">
+    <view class="crumbs">
+      <text class="crumb" data-n="0" bindtap="onCrumb">全部</text>
+      <block wx:for="{{path}}" wx:key="id">
+        <text class="crumb-sep">›</text>
+        <text class="crumb {{index === path.length - 1 ? 'cur' : ''}}" data-n="{{index + 1}}" bindtap="onCrumb">{{item.name}}</text>
+      </block>
+    </view>
+    <view wx:if="{{nodes.length}}" class="child-area">
+      <view wx:for="{{nodes}}" wx:key="id" class="child {{chip === item.id ? 'on' : ''}}" data-i="{{index}}" bindtap="onNode">
+        <view class="child-name ellipsis">{{item.name}}</view>
+        <view class="child-count">{{item.count}}</view>
+      </view>
+    </view>
+    <view wx:elif="{{nodesState === 'ready'}}" class="sub">暂无下级</view>
+  </view>
+</block>
 <view class="top">
   <search-bar placeholder="{{placeholder}}" value="{{nameLike}}" bind:search="onSearch" />
   <scroll-view wx:if="{{mode === 'multi' && selected.length}}" class="chips" scroll-x enhanced show-scrollbar="{{false}}">
     <view wx:for="{{selected}}" wx:key="id" class="chip" data-i="{{index}}" bindtap="onUnpick">{{item.name || item.id}} ×</view>
   </scroll-view>
+  <view wx:if="{{drill}}" class="area-bar">
+    <text class="flex-1">{{areaText}}现有{{nameLike ? '名称包含「' + nameLike + '」的' : ''}}门店{{total}}家</text>
+    <view wx:if="{{mode === 'multi' && list.length}}" class="all" bindtap="onAll"><view class="check {{allOn ? 'on' : ''}}"></view>全选</view>
+  </view>
 </view>
 
 <view class="list">
   <view wx:for="{{list}}" wx:key="id" class="item {{selectedMap[item.id] ? 'on' : ''}}" hover-class="hover" data-i="{{index}}" bindtap="onItem">
     <view class="{{mode === 'single' ? 'radio' : 'check'}} {{selectedMap[item.id] ? 'on' : ''}}"></view>
     <block wx:if="{{kind === 'joinWay'}}">
-      <image wx:if="{{item.qrCode}}" class="qr" src="{{item.qrCode}}" mode="aspectFit" lazy-load />
+      <image wx:if="{{item.qrCode}}" class="qr" src="{{item.qrCode}}" mode="aspectFit" lazy-load data-u="{{item.qrCode}}" catchtap="onQr" />
       <view class="flex-1">
         <view class="name ellipsis">{{item.name}}（群链接）</view>
         <view class="sub"><text class="{{item.closed ? 't-3' : 'ok'}}">{{item.closed ? '关闭' : '正常'}}</text></view>
         <view class="sub ellipsis">群链接：{{item.link || '-'}}</view>
+        <view class="sub ellipsis">种子群：{{item._seed || '-'}}</view>
       </view>
     </block>
     <view wx:else class="flex-1">
-      <view class="name ellipsis">{{item.name}}</view>
+      <view class="name ellipsis">{{item.name}}{{item.branchName ? '（' + item.branchName + '）' : ''}}<text wx:if="{{item._type}}" class="badge">{{item._type}}</text></view>
       <view wx:if="{{item._addr}}" class="sub ellipsis">{{item._addr}}</view>
       <view wx:if="{{item._note}}" class="note">{{item._note}}</view>
     </view>
   </view>
 </view>
 <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
-<empty wx:elif="{{empty}}" text="{{nameLike ? '没有符合条件的结果' : '暂无可选数据'}}" action="{{kind === 'joinWay' ? '新建裂变群' : ''}}" bind:action="onNewJoinWay" />
+<empty wx:elif="{{empty}}" text="{{denyText || (nameLike ? '没有符合条件的结果' : '暂无可选数据')}}" action="{{kind === 'joinWay' ? '新建裂变群' : ''}}" bind:action="onNewJoinWay" />
 <view wx:elif="{{loading}}" class="load-more">加载中…</view>
 <view wx:elif="{{error}}" class="load-more" hover-class="b-hover" bindtap="loadMore">加载失败，点击重试</view>
 <view wx:elif="{{finished && list.length > 10}}" class="load-more">没有更多了</view>

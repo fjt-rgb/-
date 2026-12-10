@@ -1,4 +1,6 @@
-<search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
+<search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch">
+  <view class="sort" hover-class="hv-op" bindtap="onSort"><view class="sort-ic"><view></view><view></view><view></view></view></view>
+</search-bar>
 <view class="page">
   <view wx:if="{{withDefault && !keyword}}" class="card">
     <view class="card-t">默认</view>

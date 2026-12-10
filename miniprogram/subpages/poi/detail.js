@@ -50,6 +50,8 @@ Page({
   },
 
   async onLoad(q) {
+    // 小程序码进入只带 scene：经 bc configs 换回「kind=…&id=…」（同门店详情；原 poi-detail 此段被注释，扫码打不开）
+    if (q.scene && !q.id) q = { ...q, ...(await this.parseScene(q.scene)) };
     const kind = q.kind === 'pob' ? 'pob' : 'poi';
     const label = svc.KIND[kind].label;
     const keys = kind === 'poi' ? ['main', 'data', 'set'] : ['main', 'set'];
@@ -62,12 +64,21 @@ Page({
     this.id = q.id;
     this.setData({ kind, label, id: q.id, keys, tabs, heroIcon: ICON.white[kind], current: tabIdx, qrcode: `subpages/poi/detail?kind=${kind}&id=${q.id}` });
     if (!(await isAdmin())) { this.setData({ denied: true }); return; }
+    if (!q.id) { this.setData({ state: 'gone' }); return; }
     this.load();
     this.loadTrends();
     this.loadCatalogs();
   },
+  async parseScene(scene) {
+    try {
+      const res = await shopSvc.sceneQuery(decodeURIComponent(scene));
+      const kv = {};
+      String((res.data && res.data.value) || '').split('&').forEach((p) => { const [k, v] = p.split('='); if (k) kv[k] = v; });
+      return kv;
+    } catch (e) { return {}; }
+  },
   onPullDownRefresh() {
-    if (this.data.denied) { wx.stopPullDownRefresh(); return; }
+    if (this.data.denied || !this.id) { wx.stopPullDownRefresh(); return; }
     Promise.all([this.load(), this.loadTrends()]).then(() => wx.stopPullDownRefresh());
   },
 
@@ -81,11 +92,11 @@ Page({
       const tags = (obj.tags || []).filter((t) => !t.metadata || !t.metadata.code || t.metadata.code === code);
       const cat = (obj.catalogs || [])[0];
       // 省市区可能是 {code,name} 对象：统一取 name，防「[object Object]」
-      const nm = (v) => (v && typeof v === 'object' ? v.name : v) || '';
+      const nm = (v) => (v && typeof v === 'object' ? (v.code === '-1' ? '' : v.name) : v) || ''; // 原过滤 code === '-1'
       const province = nm(loc.province); const city = nm(loc.city); const area = nm(loc.area);
       this.setData({
         obj, state: 'ready', tags,
-        region: [province, city, area].filter(Boolean).join('-') || '-',
+        region: [province, city, area].filter(Boolean).join('/') || '-', // 原 InfoPage description 以「/」连接
         loc: { address: loc.address || '', province, city, area, longitude: loc.longitude, latitude: loc.latitude },
         catalogName: (cat && cat.name) || '默认分组',
         staffCount: (obj.wxStaffs || []).length + (obj.wxEmployees || []).length,

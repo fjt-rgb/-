@@ -137,13 +137,24 @@ Page({
   /* ---------- 批量 ---------- */
   onBatch() { this.setData({ batch: true, checked: {}, checkedCount: 0 }); },
   onBatchCancel() { this.setData({ batch: false, checked: {}, checkedCount: 0 }); },
+  /** 原 Table 勾选条「全选 / 取消选择」：全选当前已加载项，再点取消全选 */
+  onCheckAll() {
+    const all = this.data.checkedCount !== this.data.list.length || !this.data.list.length;
+    const checked = {};
+    if (all) this.data.list.forEach((it) => { checked[it.id] = true; });
+    this.setData({ checked, checkedCount: all ? this.data.list.length : 0 });
+  },
+  onUncheck() { this.setData({ checked: {}, checkedCount: 0 }); },
   checkedIds() { return Object.keys(this.data.checked).filter((k) => this.data.checked[k]); },
   async onBatchTags() {
     const ids = this.checkedIds();
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
     const cfg = svc.KIND[this.kind];
+    // 原版：以首个勾选项的本类标签为初值
+    const first = this.data.list.find((it) => it.id === ids[0]) || {};
+    const initial = (first.tags || []).filter((t) => t.metadata && t.metadata.code === cfg.tagCode);
     const res = await openPage(`/compon/tag-picker/index?mode=flat&title=${encodeURIComponent(`编辑${cfg.label}标签`)}`, {
-      selected: [], searchParams: { categoryCode: cfg.tagCode, type: cfg.tagCode },
+      selected: initial, searchParams: { categoryCode: cfg.tagCode, type: cfg.tagCode },
     }).catch(() => null);
     if (!res) return;
     const tags = res.list || [];

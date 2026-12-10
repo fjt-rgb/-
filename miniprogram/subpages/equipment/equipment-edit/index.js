@@ -8,7 +8,7 @@ const equip = require('../../../services/equip');
 const { openPage, onInit } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 const { login, getSellerIdSync } = require('../../../utils/login');
-const { pickStaff, json, FIXED_DEVICE_TYPES } = require('../utils');
+const { pickStaff, json, markTags, FIXED_DEVICE_TYPES } = require('../utils');
 
 const TAG_PICKER = '/compon/tag-picker/index?mode=flat&categoryCode=EQUIPMENT_TAG&title=%E9%80%89%E6%8B%A9%E8%AE%BE%E5%A4%87%E6%A0%87%E7%AD%BE';
 
@@ -118,7 +118,7 @@ Page({
         shopId: shop && shop.id,
         status: shop && shop.status,
         type: (f.type && f.type.id) || this.typeId,
-        tags: f.tags || [],
+        tags: markTags(f.tags), // 同原版带 metadata.code=EQUIPMENT_TAG
       };
       await equip.devices.create(body, { silent: true });
       toast('操作成功');

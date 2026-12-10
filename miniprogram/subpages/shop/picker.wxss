@@ -12,3 +12,18 @@
 .note { font-size: 22rpx; color: var(--color-warn); margin-top: 4rpx; }
 .ok { color: var(--color-ok); }
 .qr { width: 96rpx; height: 96rpx; margin-right: 16rpx; flex: none; }
+/* filter=area：同门店列表 areaCard / childArea */
+.area { margin: 24rpx 24rpx 0; padding: 20rpx 24rpx; background: #fff; border-radius: 12rpx; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; padding: 4rpx 0 12rpx; font-size: 28rpx; }
+.crumb { color: var(--color-primary); line-height: 56rpx; }
+.crumb.cur { color: #333; font-weight: bold; }
+.crumb-sep { margin: 0 10rpx; color: #ccc; }
+.child-area { display: flex; flex-wrap: wrap; margin: 0 -1%; }
+.child { width: 23%; margin: 1%; padding: 12rpx 8rpx; box-sizing: border-box; background: #f0f0f0; border-radius: 12rpx; text-align: center; }
+.child-name { font-size: 26rpx; color: var(--color-primary); }
+.child-count { font-size: 24rpx; color: #999; }
+.child.on { background: var(--color-primary); }
+.child.on .child-name, .child.on .child-count { color: #fff; }
+.area-bar { display: flex; align-items: center; padding: 0 24rpx 16rpx; font-size: 26rpx; color: #333; }
+.all { display: flex; align-items: center; color: var(--color-primary); }
+.all .check { width: 32rpx; height: 32rpx; margin-right: 8rpx; }

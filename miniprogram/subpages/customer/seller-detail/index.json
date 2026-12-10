@@ -8,7 +8,8 @@
     "line-chart": "/components/line-chart/index",
     "chart-options": "/components/chart-options/index",
     "date-range": "../components/date-range/index",
-    "shop-board": "/components/tab-data/shop-board/index",
+    "shop-list": "/subpages/shop/components/shop-list/index",
     "data-corp": "/components/tab-data/data-corp/index"
-  }
+  },
+  "componentPlaceholder": { "shop-list": "view" }
 }

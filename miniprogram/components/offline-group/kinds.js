@@ -30,10 +30,11 @@ const KINDS = {
     rootTitle: '门店号分组',
     groupUrl: '/subpages/ip/catalog-list/index?kind=place',
     pickerUrl: '/subpages/ip/member-picker/index?kind=place',
-    detailUrl: (it) => `/subpages/ip/ip-detail/index?id=${it.id}&code=preQrCode`,
+    detailUrl: (it) => `/subpages/ip/ip-detail/index?id=${it.id}&code=${it.type === 'CHANNEL' ? 'qrCode' : 'preQrCode'}`,
     catalogs: () => ip.catalogs.all('TABLE'),
+    // 同原版：组内列表按 catalogId 取全部类型；选择页（无 catalogId）只列门店号 DESK,SINGLE
     members: ({ catalogId, keyword, pageNum, pageSize }) => ip.places.list({
-      types: ip.PLACE_TYPES.preQrCode, catalogId, keyword, pageNum, pageSize,
+      ...(catalogId ? { catalogId } : { types: ip.PLACE_TYPES.preQrCode }), keyword, pageNum, pageSize,
     }, { silent: true }),
     inGroup: (it, catalogId) => !!(it.catalog && it.catalog.id === catalogId),
     join: (it, c) => ip.places.update({ ...it, catalog: { id: c.id, name: c.name } }, { silent: true }),
@@ -103,7 +104,7 @@ const PICKS = {
     title: '模板分组',
     rows: async () => {
       const { data } = await ip.catalogs.all('SHOP_PAGE');
-      return (data || []).map((c) => ({ id: c.id, name: c.name, icon: GROUP_ICON })).concat([{ id: '64ef050bbf4eab1906590d6e', name: '其他' }]);
+      return (data || []).map((c) => ({ id: c.id, name: c.name, icon: GROUP_ICON })).concat([{ id: '', name: '不选择分组', clear: true }]); // 原版末行「不选择分组」回传空串（老版缺陷）→ clear，由模板编辑页落到默认分组「其他」
     },
   },
   deviceType: {

@@ -10,7 +10,7 @@ const { ICONS } = require('../utils');
 
 Page({
   behaviors: [pagedList],
-  data: { select: false, checkId: '', keyword: '', icon: ICONS.template, check: ICONS.check },
+  data: { select: false, checkId: '', keyword: '', sortDir: 'desc', icon: ICONS.template, check: ICONS.check },
   onLoad(q) {
     const select = q.mode === 'select' || q.choose === 'true';
     this.pageSize = 20;
@@ -22,11 +22,18 @@ Page({
   onPullDownRefresh() { this.reload(); },
   onReachBottom() { this.loadMore(); },
   fetchPage({ pageNum, pageSize }) {
-    const p = { type: 'INSPECTION_TEMPLATE', sort: 'createdTime,desc', pageNum, pageSize };
+    const p = { type: 'INSPECTION_TEMPLATE', sort: `createdTime,${this.data.sortDir}`, pageNum, pageSize };
     if (this.data.keyword) p.titleLike = this.data.keyword;
     return equip.contents.list(p, { silent: true });
   },
   onSearch(e) { this.setData({ keyword: e.detail.value || '' }); this.reload(); },
+  /** 排序（原 Filter filterSortOptions 创建时间，再点切换升降） */
+  onSort() {
+    wx.showActionSheet({
+      itemList: [`创建时间 ${this.data.sortDir === 'desc' ? '↓' : '↑'}`],
+      success: () => { this.setData({ sortDir: this.data.sortDir === 'desc' ? 'asc' : 'desc' }); this.reload(); },
+    });
+  },
   onRow(e) {
     const row = this.data.list[e.currentTarget.dataset.i];
     if (this.data.select) { this.back(row); return; }

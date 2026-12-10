@@ -43,16 +43,26 @@ Page({
   },
   async onAdd() {
     if (!this.data.tag) return;
-    const list = await openPage(`${R.picker}?kind=shop&mode=multi`, { selected: [] }).catch(() => null);
-    if (!list || !list.length) return;
+    // 同原版：预勾已关联门店（已加载的），选择页取消勾选的即移除本标签
+    const cur = this.data.list.map((s) => ({ id: s.id, name: s.name }));
+    const list = await openPage(`${R.picker}?kind=shop&mode=multi`, { selected: cur }).catch(() => null);
+    if (!list) return;
+    const picked = {};
+    list.forEach((x) => { picked[x.id] = true; });
+    const had = {};
+    cur.forEach((x) => { had[x.id] = true; });
+    const added = list.filter((x) => !had[x.id]).map((x) => x.id);
+    const removed = cur.filter((x) => !picked[x.id]).map((x) => x.id);
+    if (!added.length && !removed.length) return;
     const tag = this.slim();
     wx.showLoading({ title: '请稍后', mask: true });
-    const results = await each(list.map((x) => x.id), (id) => svc.save(id, (shop) => {
-      const cur = svc.classify.read(shop).shopTags;
-      return cur.some((t) => t.id === tag.id) ? shop : svc.classify.merge(shop, { shopTags: cur.concat([tag]) });
+    const results = await each(added.map((id) => [id, true]).concat(removed.map((id) => [id, false])), ([id, add]) => svc.save(id, (shop) => {
+      const tags = svc.classify.read(shop).shopTags;
+      if (add) return tags.some((t) => t.id === tag.id) ? shop : svc.classify.merge(shop, { shopTags: tags.concat([tag]) });
+      return svc.classify.merge(shop, { shopTags: tags.filter((t) => t.id !== tag.id) });
     }));
     wx.hideLoading();
-    summary(results, '添加成功');
+    summary(results, '操作成功');
     this.reload();
   },
   onRemoveMode() {

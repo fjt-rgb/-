@@ -14,7 +14,8 @@ Page({
   async onLoad(q) {
     this.shopId = q.shopId || q.id || '';
     this.fixSellerId = q.fixSellerId && q.fixSellerId !== 'undefined' ? q.fixSellerId : '';
-    this.setData({ qy: isQy(), removing: q.mode === 'remove' || q.deleteStaff === 'true' });
+    this.fromRemove = q.mode === 'remove' || q.deleteStaff === 'true';
+    this.setData({ qy: isQy(), removing: this.fromRemove });
     if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     this.load();
   },
@@ -88,7 +89,10 @@ Page({
         if (!r.confirm) return;
         const rest = this.data.members.filter((m) => !checked[m.id]);
         const ok = await this.save(rest, rest.filter((m) => this.data.adminMap[m.id]), '移除成功');
-        if (ok) this.onCancelRemove();
+        if (!ok) return;
+        // 原 deleteStaff=true（详情 ⊖ 进入）移除后返回详情；页内「删除成员」进入则退出删除态
+        if (this.fromRemove) { setTimeout(() => wx.navigateBack(), 800); return; }
+        this.onCancelRemove();
       },
     });
   },

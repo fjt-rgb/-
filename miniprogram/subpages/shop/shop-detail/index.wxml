@@ -118,6 +118,17 @@
             </view>
           </view>
         </view>
+        <!-- 原 shop-info「客户数据」折线（common_seller_stat） -->
+        <view class="ocard">
+          <view class="ocard-title">客户数据</view>
+          <view class="ocard-body">
+            <chart-options title="日期范围" items="{{['近7天', '近30天']}}" current="{{trend.date}}" bind:change="onTrendDate" />
+            <chart-options title="选择指标" items="{{trendNames}}" current="{{trend.target}}" bind:change="onTrendTarget" />
+            <line-chart wx:if="{{trend.state === 'ready'}}" x="{{trend.x}}" series="{{trend.series}}" height="420" />
+            <empty wx:elif="{{trend.state === 'error'}}" type="error" text="加载失败" bind:action="loadTrend" />
+            <view wx:else class="ph">加载中…</view>
+          </view>
+        </view>
       </block>
 
       <block wx:elif="{{dataIndex === 1}}">
@@ -137,7 +148,7 @@
         </view>
       </block>
 
-      <block wx:else>
+      <block wx:elif="{{dataIndex === 2}}">
         <view wx:if="{{groupsState === 'loading'}}" class="ph">加载中…</view>
         <empty wx:elif="{{groupsState === 'error'}}" type="error" text="加载失败" bind:action="retryData" />
         <empty wx:elif="{{groupsState === 'empty'}}" text="暂无群数据" />
@@ -150,6 +161,24 @@
             <view class="six-i"><view class="six-n">昨日流失</view><view class="six-v">{{item.lost_group_user_nums_yd || 0}}</view></view>
             <view class="six-i"><view class="six-n">7日流失</view><view class="six-v">{{item.lost_group_user_nums_wk || 0}}</view></view>
             <view class="six-i"><view class="six-n">30日流失</view><view class="six-v">{{item.lost_group_user_nums_mt || 0}}</view></view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 任务（rpt_shop_task_stat 本门店近 30 天；原卡片跳回本页，去掉点击） -->
+      <block wx:else>
+        <view wx:if="{{taskState === 'loading'}}" class="ph">加载中…</view>
+        <empty wx:elif="{{taskState === 'error'}}" type="error" text="加载失败" bind:action="retryData" />
+        <empty wx:elif="{{taskState === 'empty'}}" text="暂无数据" />
+        <view wx:else class="gray-card">
+          <view class="gray-title"><text class="ellipsis">{{task.shop_name || shop.name}}</text></view>
+          <view class="six">
+            <view class="six-i"><view class="six-n">昨日新增(群)</view><view class="six-v">{{task.lx_add_nums_1 || 0}}({{task.group_customers_news_1 || 0}})</view></view>
+            <view class="six-i"><view class="six-n">7日新增(群)</view><view class="six-v">{{task.lx_add_nums_7 || 0}}({{task.group_customers_news_7 || 0}})</view></view>
+            <view class="six-i"><view class="six-n">30日新增(群)</view><view class="six-v">{{task.lx_add_nums_30 || 0}}({{task.group_customers_news_30 || 0}})</view></view>
+            <view class="six-i"><view class="six-n">客户数</view><view class="six-v">{{task.lx_all_nums || 0}}</view></view>
+            <view class="six-i"><view class="six-n">群人数</view><view class="six-v">{{task.group_retain_custome_nums || 0}}</view></view>
+            <view class="six-i"><view class="six-n">群总数</view><view class="six-v">{{task.group_nums || 0}}</view></view>
           </view>
         </view>
       </block>

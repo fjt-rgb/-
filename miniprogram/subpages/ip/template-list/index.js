@@ -14,7 +14,7 @@ const DEFAULT_ROW = { id: 'default', title: '默认样式' };
 
 Page({
   behaviors: [pagedList],
-  data: { type: 'SHOP_PAGE', select: false, keyword: '', groups: [], selectedId: '', canAdd: true, withDefault: false },
+  data: { type: 'SHOP_PAGE', select: false, keyword: '', sortDir: 'desc', groups: [], selectedId: '', canAdd: true, withDefault: false },
   onLoad(q) {
     const type = NAMES[q.type] ? q.type : 'SHOP_PAGE';
     const select = q.mode === 'select';
@@ -34,7 +34,7 @@ Page({
 
   async fetchPage({ pageNum, pageSize }) {
     const { type, select, keyword } = this.data;
-    const p = { type, pageNum, pageSize, sort: 'createdTime,desc' };
+    const p = { type, pageNum, pageSize, sort: `createdTime,${this.data.sortDir}` };
     if (select) p.status = 'PUBLISHED';
     if (keyword) p.titleLike = keyword;
     const res = await ip.contents.list(p, { silent: true });
@@ -55,6 +55,13 @@ Page({
     this.setData({ groups });
   },
   onSearch(e) { this.setData({ keyword: e.detail.value || '' }); this.reload(); },
+  /** 排序（原 Filter filterSortOptions「创建时间」，再点切换升降） */
+  onSort() {
+    wx.showActionSheet({
+      itemList: [`创建时间 ${this.data.sortDir === 'desc' ? '↓' : '↑'}`],
+      success: () => { this.setData({ sortDir: this.data.sortDir === 'desc' ? 'asc' : 'desc' }); this.reload(); },
+    });
+  },
   onRow(e) {
     const { idx } = e.currentTarget.dataset;
     const r = idx === -1 ? DEFAULT_ROW : this.rows[idx];

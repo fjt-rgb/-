@@ -1,4 +1,6 @@
-<search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch" />
+<search-bar placeholder="请输入名称" value="{{keyword}}" bind:search="onSearch">
+  <view class="sort" hover-class="hv-op" bindtap="onSort"><view class="sort-ic"><view></view><view></view><view></view></view></view>
+</search-bar>
 <view class="list">
   <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-i="{{index}}" bindtap="onRow">
     <image class="ic" src="{{icon}}" mode="aspectFit" />

@@ -76,7 +76,7 @@ Page({
         backups: pf.filterUserIds || [],
         tags: ipTags,
         tagText: ipTags.length ? ipTags.map((t) => t.name).join('、') : '未设置',
-        pushApp: (U.PUSH_APP.find((x) => x.id === c.pushApp) || U.PUSH_APP[0]).name,
+        pushApp: (U.PUSH_APP.find((x) => x.id === c.pushApp) || { name: '未设置' }).name, // 原版未设置时显示「未设置」
         pushAppId: c.pushApp || 0,
         catalog: (p.catalog && p.catalog.id !== 'default' && p.catalog.name) || '未设置',
         catalogId: (p.catalog && p.catalog.id) || '',
@@ -146,12 +146,11 @@ Page({
     return { title: v.name || this.data.label, path: `/subpages/ip/ip-detail/index?id=${this.id}&code=${this.data.code}`, imageUrl: v.posterQr };
   },
 
+  /** 切换客服：同原版进企业员工列表（单选，搜索预填当前客服 owners[0]），回传 staffList / picked */
   async onStaff() {
-    let s;
-    try { s = await U.pickStaff('single', this.data.v.staff ? [this.data.v.staff] : []); } catch (e) {
-      if (!/cancel/.test((e && e.errMsg) || '')) toast('请在企业微信中选择');
-      return;
-    }
+    const owner = ((this.contact && this.contact.owners) || [])[0] || '';
+    const list = await openPage(`/pages/subpackage/employee/employee-list/index?type=radio&searchValue=${encodeURIComponent(owner)}`, []).catch(() => null);
+    const s = Array.isArray(list) ? list[0] : null;
     if (!s) return;
     const uid = s.name || s.nickName;
     this.put({ owners: [uid] }, { customerService: JSON.stringify(s), staffWxUserid: uid });

@@ -10,7 +10,7 @@
   </view>
 
   <!-- 节点信息：绑定成员（架构） -->
-  <block wx:if="{{node && kind === 'org'}}">
+  <block wx:if="{{node && (kind === 'org' || (kind === 'group' && node.staffs.length))}}">
     <view class="section-title">绑定成员</view>
     <view class="staffs">
       <block wx:for="{{node.staffs}}" wx:key="id">
@@ -69,7 +69,8 @@
     </block>
     <block wx:else>
       <view class="b ok" hover-class="b-hover" bindtap="onAddObj">添加{{cfg.obj}}</view>
-      <view wx:if="{{kind === 'org' && path.length < cfg.maxGrade}}" class="b ok" hover-class="b-hover" bindtap="onAddNode">添加子{{cfg.unit}}</view>
+      <!-- 原 defined-tag-list：第 3 级（二级架构内）不出现「添加子架构」，自建架构最多两级 -->
+      <view wx:if="{{kind === 'org' && path.length < cfg.maxGrade - 1}}" class="b ok" hover-class="b-hover" bindtap="onAddNode">添加子{{cfg.unit}}</view>
       <view class="b ghost" hover-class="b-hover" bindtap="onMoreManage">更多管理</view>
     </block>
   </view>

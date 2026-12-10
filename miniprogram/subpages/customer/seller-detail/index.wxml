@@ -46,8 +46,8 @@
       </view>
     </view>
 
-    <!-- 门店 -->
-    <view hidden="{{tab !== 1}}" class="plain-pad"><shop-board wx:if="{{seen[1]}}" id="shops" seller-id="{{id}}" mode="shop" /></view>
+    <!-- 门店：该商户的门店列表（原 ShopRanking = shop-list_1），门店分包组件只读嵌入（分包异步化，占位 view） -->
+    <view hidden="{{tab !== 1}}" class="shops-wrap"><shop-list wx:if="{{seen[1]}}" id="shops" fix-seller-id="{{id}}" readonly /></view>
     <!-- 数据 -->
     <view hidden="{{tab !== 2}}" class="data-wrap"><data-corp wx:if="{{seen[2]}}" id="corp" seller-id="{{id}}" /></view>
   </block>

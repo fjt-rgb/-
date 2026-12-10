@@ -12,7 +12,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 > **② 怎么用** —— 每条看"建议默认"，同意就打 ✅，不同意在"业主决定"栏写结论；拍板后回写到「节点」栏链接的文档。
 > **③ 不在此列** —— 死链、字段写错、回传失效等技术缺陷：已在各节点写成"原行为 → 重构后行为"。
 > **④ 分类** —— A 范围 · B 占位数据 · C 写死的业务口径 · D 需后端给出 · E 环境与联调。
-> **⑤ 现状** —— 共 86 条（A37 · B1 · C16 · D30 · E2），A19 已定，其余待定。
+> **⑤ 现状** —— 共 89 条（A39 · B2 · C16 · D30 · E2），A19 已定，其余待定。
 
 ## A · 范围（做不做）
 
@@ -57,6 +57,8 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | A35 | 标签码 tag-info 是否也限管理员（扫码进入的员工也能看） | 不限，只读查看 | [标签中心](../50-tab-manage/1-security/03-tag/tag-prototype.md) | |
 | A36 | 门店标签点击去标签详情还是门店标签详情（`shop-tag-info`） | 去 `shop-tag-info` | [标签中心](../50-tab-manage/1-security/03-tag/tag-prototype.md) | |
 | A37 | 商务中心「他企门店」列表去掉「新增门店 / 批量操作」底栏（看的是别家企业）；应用管理四个应用的一句话说明需产品确认 | 去掉底栏；说明待产品定稿 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) | |
+| A38 | 门店号「渠道码检查」里「检查员工接口付费」原指向 `pages/subpackage/account/account-list`（老 app.config 已注释，死链），新版无此页 | 保留该项、不可点击；接口付费页确定后再接 | [门店号](../50-tab-manage/3-offline/09-ip/ip-prototype.md) | |
+| A39 | 商户详情「门店」页签内嵌的只读门店列表，是否显示门店卡操作行（门店号 / 一店一群）—— 老版门店号无点击、一店一群拨打 `metadata.custom.eid`（见 C4），且他企群无法打开 | 只读模式隐藏整行操作，仅保留点卡进门店详情（带 fixSellerId） | [门店](../50-tab-manage/3-offline/08-shop/shop-prototype.md) · [客户 Tab](../30-tab-customer/customer-prototype.md) | |
 
 ## B · 占位数据（原为写死或恒为 0）
 
@@ -65,6 +67,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | # | 位置 | 建议默认 | 业主决定 |
 |---|---|---|---|
 | B1 | [首页 Tab](../10-tab-home/home-prototype.md) 互联卡门店数/采购业绩、品牌数据卡、员工卡客户群数；[数据 Tab](../40-tab-data/data-prototype.md) 多数指标；[互联 Tab](../20-tab-connect/connect-prototype.md) 数据雷达；[客户 Tab](../30-tab-customer/customer-prototype.md) 联系人总览与活跃天数；[安全中心](../50-tab-manage/1-security/02-safety/safety-prototype.md) 账号统计；[标签中心](../50-tab-manage/1-security/03-tag/tag-prototype.md) 标签数据；[商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) 账户余额；[上下游](../50-tab-manage/2-collab/05-stream/stream-prototype.md) 统计与折线；[任务](../50-tab-manage/2-collab/06-task/task-prototype.md) 首页统计、折线、导出、计划任务数；[铺位](../50-tab-manage/3-offline/07-poi/poi-prototype.md) 点位折线与商业体活跃；[门店](../50-tab-manage/3-offline/08-shop/shop-prototype.md) 活跃门店数、网格员工/好友数；[门店号](../50-tab-manage/3-offline/09-ip/ip-prototype.md) 扫码统计；[商品](../50-tab-manage/3-offline/11-product/product-prototype.md) · [交易](../50-tab-manage/3-offline/12-trade/trade-prototype.md) · [卡券](../50-tab-manage/4-online/15-coupon/coupon-prototype.md) · [接龙](../50-tab-manage/4-online/16-relay/relay-prototype.md) 首页统计；[管理 › 客户](../50-tab-manage/4-online/13-customer/cnet-prototype.md) 活跃群数等；[素材](../50-tab-manage/4-online/14-material/material-prototype.md) 本月新增、活跃客户、折线 | **统一：接口确定前隐藏**；后端按节点给出统计接口后再逐项打开 | |
+| B2 | [铺位](../50-tab-manage/3-offline/07-poi/poi-prototype.md) 商业体详情「商业体数据」卡（员工数 / 客户数 / 群人数）：老版按商业体名称去查门店统计表，商业体本身无成员与关联门店，› 还以商业体 id 打开 shop-info，无有效数据源 | 隐藏（同 B1），后端给出商业体口径后再加 | |
 
 ## C · 写死的业务口径
 

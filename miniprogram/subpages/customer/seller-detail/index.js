@@ -2,6 +2,7 @@
  * 商户详情（原 taro-base pages/customer/seller-detail，src 页 re-export）
  * 仅管理员；info-shell 主色头 + 底部图片 Tab 商家（默认）/ 门店 / 数据；「设置」页签（版本总开关）不做（A21）
  * 头卡（商家、数据页签）：logo、「名称(状态)」、简称 + 行业、商户码（指向本页）
+ * 门店：该商户门店列表（subpages/shop/components/shop-list 只读模式，分包异步化引用；原 taro-base shop-list_1）
  * 商家：商家数据（客户 / 门店 / 员工）、商家门店数据（总数 / 本月新增 / 活跃）+ 区间参与请求的折线、商家私域数据 / 商家动态（原版即无数据源，显示空态）
  */
 const svc = require('../../../services/customer');
@@ -33,7 +34,9 @@ Page({
     this.load();
   },
   onPullDownRefresh() {
-    const p = this.data.tab === 0 ? this.load() : Promise.resolve(this.board() && this.board().refresh());
+    // 门店页签组件分包异步加载完成前是占位 view，没有 refresh
+    const b = this.board();
+    const p = this.data.tab === 0 ? this.load() : Promise.resolve(b && b.refresh && b.refresh());
     Promise.resolve(p).finally(() => wx.stopPullDownRefresh());
   },
   onReachBottom() { const b = this.board(); if (b && b.loadMore) b.loadMore(); },

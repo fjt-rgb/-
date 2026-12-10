@@ -98,7 +98,7 @@ Page({
     if (key === 'type') {
       openPage(`${TYPE_LIST_URL}&mode=manage`, { extraGroups: EXTRA_GROUPS, basicForm: BASIC_FORM }).catch(() => {});
     } else if (key === 'group') go('/subpages/equipment/catalog-list/index?kind=device');
-    else if (key === 'tag') go('/pages/subpackage/tag/tag-group-list/index?type=EQUIPMENT_TAG');
+    else if (key === 'tag') go('/pages/subpackage/tag/tag-list/index?type=EQUIPMENT_TAG'); // 原 tag-group-list 已并入 tag-list?type=
     else if (key === 'template') go('/subpages/equipment/inspection-template-list/index');
   },
   onAllTrends() { go('/compon/trends-list/index?targetType=VINCI_CC_DEVICE'); },

@@ -3,7 +3,7 @@
  * 页签：门店 / 经营 / 数据 / 设置
  * 界面复刻原 firstChild / typeList / managerList（门店数据大数字、标签实底、多渠道彩卡、设置项独立卡片）
  * 重构：门店页签加位置卡（地址、导航、联系人；省市区对象取 name，修「[object Object]」）；「门店数据 ›」页内切 Tab；数据·基础改本门店统计；群数据按群取值并跳群详情；
- *      任务子页签 B1 隐藏；达人 / 采购按 A15 隐藏；成员 ⊕ 后管理员 = 原管理员 ∩ 新成员，⊖ 进成员页删除态；
+ *      任务子页签：当前企业、本门店、近 30 天（原写死测试企业 wwa0eca081a49d28e9 与 2024 日期），去掉点击；达人 / 采购按 A15 隐藏；成员 ⊕ 后管理员 = 原管理员 ∩ 新成员，⊖ 进成员页删除态；
  *      所有 PUT 取全量 → classify.merge；fixSellerId 为空回落当前企业
  */
 const svc = require('../../../services/shop');
@@ -68,6 +68,13 @@ function dayStr(offset, h, m) {
   const d = new Date(); d.setDate(d.getDate() + offset);
   return `${formatDate(d, 'YYYY-MM-DD')} ${pad(h)}:${pad(m)}`;
 }
+/** YYYY-MM-DD，offset 天后（原 getOffsetDate） */
+function offDay(offset) { const d = new Date(); d.setDate(d.getDate() + offset); return formatDate(d, 'YYYY-MM-DD'); }
+function offDays(from, to) { const a = []; for (let i = from; i <= to; i += 1) a.push(offDay(i)); return a; }
+/** 原 shop-info「客户数据」折线 common_seller_stat 指标（原第 5 项「扫码人数」误取 lost_nums → h5visit_nums） */
+const TREND = [['新增数', 'add_nums'], ['流失数', 'lost_nums'], ['客户总数', 'seller_add_nums'], ['流失总数', 'seller_lost_nums'], ['扫码人数', 'h5visit_nums']];
+/** 服务站门店的四级架构节点（原 tags.find(metadata.grade == '4')） */
+function level4Of(shop) { const t = ((shop && shop.tags) || []).find((x) => x.metadata && String(x.metadata.grade) === '4'); return t ? t.id : ''; }
 function ratio(v) { return v === undefined || v === null || v === '' ? null : Number(v); }
 
 Page({
@@ -100,13 +107,17 @@ Page({
     qrcode: '',
     qy: true,
     // 数据页签
-    dataTabs: ['基础', '渠道', '群数据'], // B1：任务子页签入参未定，隐藏
+    dataTabs: ['基础', '渠道', '群数据', '任务'],
     dataIndex: 0,
     basic: [],
     basicState: 'idle',
     visitType: 0,
     visit: { x: HOURS, series: [], state: 'idle' },
     yesterday: [],
+    trendNames: TREND.map((t) => t[0]),
+    trend: { date: 0, target: 0, x: [], series: [], state: 'idle' },
+    task: null,
+    taskState: 'idle',
     contacts: [],
     contactsState: 'idle',
     groups: [],
@@ -200,8 +211,9 @@ Page({
   /** 门店数据：服务站类型走 level4 统计（原逻辑），其它按 shopId */
   async loadStat(shop, r) {
     try {
-      const rows = shop.type === 'SERVICE_STATION' && r.orgNodes.length
-        ? await svc.statRows('vinci_shop_level4_rpt_fb_customer_stat', { level4: r.orgNodes[r.orgNodes.length - 1].id }, this.fixSellerId)
+      const level4 = shop.type === 'SERVICE_STATION' ? level4Of(shop) : '';
+      const rows = level4
+        ? await svc.statRows('vinci_shop_level4_rpt_fb_customer_stat', { level4 }, this.fixSellerId)
         : await svc.statRows('rpt_daily_shop_data_stat', { shopId: shop.id }, this.fixSellerId);
       this.setData({ stat: rows[0] || {} });
     } catch (e) { this.setData({ stat: {} }); }
@@ -341,9 +353,10 @@ Page({
     const i = this.data.dataIndex;
     if (this.dataLoaded[i]) return Promise.resolve();
     this.dataLoaded[i] = true;
-    if (i === 0) return Promise.all([this.loadBasic(), this.loadVisit(), this.loadYesterday()]);
+    if (i === 0) return Promise.all([this.loadBasic(), this.loadVisit(), this.loadYesterday(), this.loadTrend()]);
     if (i === 1) return this.loadContacts();
-    return this.loadGroups();
+    if (i === 2) return this.loadGroups();
+    return this.loadTask();
   },
   retryData() { this.dataLoaded = {}; this.loadData(); },
   async loadBasic() {
@@ -409,6 +422,8 @@ Page({
   },
   async loadGroups() {
     this.setData({ groupsState: 'loading' });
+    const level4 = this.shop && this.shop.type === 'SERVICE_STATION' ? level4Of(this.shop) : '';
+    if (level4) { this.groupPage = 0; this.groupDone = false; return this.loadRelateGroups(level4, true); }
     try {
       const sid = svc.sid(this.fixSellerId);
       const rows = await svc.statRows('ads_shop_qw_group_cust_day', { statDate: formatDate(Date.now() - 86400000, 'YYYY-MM-DD'), shopId: this.id, fixSellerId: sid }, this.fixSellerId);
@@ -416,9 +431,56 @@ Page({
       this.setData({ groups: rows, groupsState: rows.length ? 'ready' : 'empty' });
     } catch (e) { this.setData({ groupsState: 'error' }); }
   },
-  /** 群卡跳群详情（原跳 undefined 地址） */
+  /** 服务站门店（有四级架构节点）：群关联统计 rpt_shop_group_relate_stat 分页 20，触底续页（原 shop-info getGroupList） */
+  async loadRelateGroups(level4, reset) {
+    if (this.groupBusy || (!reset && this.groupDone)) return;
+    this.groupBusy = true;
+    try {
+      const d = await svc.stat('rpt_shop_group_relate_stat', { level4, ext: { query: { page: { pageNumber: this.groupPage, pageSize: 20 } } } }, this.fixSellerId);
+      const rows = Array.isArray(d) ? d : ((d && d.list) || []);
+      const groups = (reset ? [] : this.data.groups).concat(rows);
+      this.groupPage += 1;
+      this.groupDone = !rows.length || groups.length >= ((d && d.total) || groups.length);
+      this.setData({ groups, groupsState: groups.length ? 'ready' : 'empty' });
+    } catch (e) { if (reset) this.setData({ groupsState: 'error' }); }
+    this.groupBusy = false;
+  },
+  onReachBottom() {
+    const level4 = this.shop && this.shop.type === 'SERVICE_STATION' ? level4Of(this.shop) : '';
+    if (this.data.key === 'data' && this.data.dataIndex === 2 && level4) this.loadRelateGroups(level4, false);
+  },
+  /** 群卡跳群详情（原 shop-info 跳 groupchat-detail?id=&fixSellerId=；shop-detail 原跳 undefined 地址） */
   onGroupCard(e) {
     const g = this.data.groups[e.currentTarget.dataset.i];
-    if (g && g.group_id) go(`/subpages/customer/groupchat-detail/index?id=${g.group_id}`);
+    const gid = g && (g.group_id || g.id);
+    if (gid) go(`/subpages/customer/groupchat-detail/index?id=${gid}${this.fixSellerId ? `&fixSellerId=${this.fixSellerId}` : ''}`);
+  },
+  /** 客户数据折线（原 shop-info getEchartState）：common_seller_stat 近 7 / 30 天、按 stat_date 对齐 */
+  async loadTrend() {
+    this.setData({ 'trend.state': 'loading' });
+    const n = this.data.trend.date ? 30 : 7;
+    try {
+      this.trendRows = await svc.statRows('common_seller_stat', { startDate: offDay(-n), endDate: offDay(-1), shopEid: this.id }, this.fixSellerId);
+      this.paintTrend();
+    } catch (e) { this.setData({ 'trend.state': 'error' }); }
+  },
+  paintTrend() {
+    const n = this.data.trend.date ? 30 : 7;
+    const [name, key] = TREND[this.data.trend.target];
+    const x = offDays(-n, -1);
+    const rows = this.trendRows || [];
+    const data = x.map((day) => { const r = rows.find((it) => it.stat_date === day); return r ? Number(r[key]) || 0 : 0; });
+    this.setData({ 'trend.x': x.map((day) => day.slice(5)), 'trend.series': [{ name, data, color: 0 }], 'trend.state': 'ready' });
+  },
+  onTrendDate(e) { this.setData({ 'trend.date': e.detail.index }); this.loadTrend(); },
+  onTrendTarget(e) { this.setData({ 'trend.target': e.detail.index }); this.paintTrend(); },
+  /** 任务子页签：rpt_shop_task_stat（原写死企业 wwa0eca081a49d28e9、shop_eid 与 2024-10-17~11-16 → 当前 / 跨企业门店所属企业、本门店、近 30 天） */
+  async loadTask() {
+    this.setData({ taskState: 'loading' });
+    try {
+      const rows = await svc.statRows('rpt_shop_task_stat', { startDate: offDay(-30), endDate: offDay(-1), shopStatus: 'PUBLISHED', shop_eid: this.id }, this.fixSellerId);
+      const task = rows[0] || null;
+      this.setData({ task, taskState: task ? 'ready' : 'empty' });
+    } catch (e) { this.setData({ taskState: 'error' }); }
   },
 });

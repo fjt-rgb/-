@@ -5,6 +5,7 @@
  */
 const svc = require('../../../services/shop');
 const { toast } = require('../../../utils/util');
+const { onInit } = require('../../../utils/nav');
 const { isAdmin } = require('../lib');
 
 function prompt(title, value) {
@@ -21,7 +22,11 @@ Page({
     this.id = q.id || '';
     this.fixSellerId = q.fixSellerId && q.fixSellerId !== 'undefined' ? q.fixSellerId : '';
     this.setData({ name: q.name ? decodeURIComponent(q.name) : '' });
+    // 新建门店（无 id）：本地模式，收 init.thirdBinding，变更只经 saved 回传（原 finishTripartitePlatformSelectList）
+    if (!this.id) this.apply([]);
+    onInit(this, (init = {}) => { if (!this.id) this.apply(svc.parseJSON(init.thirdBinding, []) || []); });
     if (!(await isAdmin())) { this.setData({ denied: true }); return; }
+    if (!this.id) { this.setData({ state: 'ready' }); return; }
     this.load();
   },
 
@@ -45,7 +50,7 @@ Page({
     wx.showLoading({ title: '保存中', mask: true });
     const thirdBinding = JSON.stringify(list.map(({ code, name, background, avatar, thirdCode }) => ({ code, name, background, avatar, thirdCode })));
     try {
-      await svc.save(this.id, (shop) => ({ ...shop, metadata: { ...(shop.metadata || {}), thirdBinding } }), this.fixSellerId);
+      if (this.id) await svc.save(this.id, (shop) => ({ ...shop, metadata: { ...(shop.metadata || {}), thirdBinding } }), this.fixSellerId);
       wx.hideLoading();
       toast(okText, 'success');
       this.apply(svc.parseJSON(thirdBinding, []));

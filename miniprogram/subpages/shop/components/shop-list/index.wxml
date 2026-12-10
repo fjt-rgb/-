@@ -1,0 +1,76 @@
+<!-- 门店列表组件：复刻原 shop-list —— 筛选类型格子（areaCard）+ 白卡（搜索 / 类型 / 标签 / 现有门店 N 家）+ 门店卡 + 图标页脚 -->
+<view class="page">
+  <!-- 第 1 级：筛选类型 城市 / 战区 / 自定义 + 格子 -->
+  <block wx:if="{{!path.length}}">
+    <view wx:if="{{nodesState === 'loading'}}" class="area"><view class="sk sk-grid"></view></view>
+    <view wx:elif="{{nodesState === 'error'}}" class="area"><empty type="error" text="加载失败" bind:action="loadNodes" /></view>
+    <view wx:elif="{{!gridItems.length}}" class="area area-none">
+      <view class="drill-types">
+        <text class="drill-label">筛选类型</text>
+        <view wx:for="{{drillTypes}}" wx:key="*this" class="drill-type {{index === drillType ? 'on' : ''}}" hover-class="t-hover" data-i="{{index}}" bindtap="onDrillType">{{item}}</view>
+      </view>
+      <view class="nodes-none">暂无{{drillTypes[drillType]}}数据</view>
+    </view>
+    <view wx:else class="grid-wrap">
+      <filter-grid tabs="{{drillTypes}}" current="{{drillType}}" items="{{gridItems}}" value="" bind:tab="onGridTab" bind:change="onGridItem" />
+    </view>
+  </block>
+  <!-- 第 2、3 级：面包屑 + 原 childArea 灰块（第 3 级点选即过滤） -->
+  <view wx:else class="area">
+    <view class="crumbs">
+      <text class="crumb" hover-class="t-hover" data-n="0" bindtap="onCrumb">全部</text>
+      <block wx:for="{{path}}" wx:key="id">
+        <text class="crumb-sep">›</text>
+        <text class="crumb {{index === path.length - 1 ? 'cur' : ''}}" hover-class="t-hover" data-n="{{index + 1}}" bindtap="onCrumb">{{item.name}}</text>
+      </block>
+    </view>
+    <view wx:if="{{nodesState === 'loading'}}" class="child-area"><view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="child sk sk-child"></view></view>
+    <empty wx:elif="{{nodesState === 'error'}}" type="error" text="加载失败" bind:action="loadNodes" />
+    <view wx:elif="{{nodes.length}}" class="child-area">
+      <view wx:for="{{nodes}}" wx:key="id" class="child {{chip === item.id ? 'on' : ''}}" hover-class="child-hover" data-i="{{index}}" bindtap="onNode">
+        <view class="child-name ellipsis">{{item.name}}</view>
+        <view class="child-count">{{item.count}}</view>
+      </view>
+    </view>
+    <view wx:else class="nodes-none">暂无下级</view>
+  </view>
+
+  <view class="shop-box">
+    <view class="search"><search-bar placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" /></view>
+    <view class="filter-row">
+      <picker class="filter-cell" range="{{types}}" range-key="name" value="{{typeIndex}}" bindchange="onType">
+        <view class="filter-txt {{typeIndex ? 't-primary' : ''}}"><text class="ellipsis">{{types[typeIndex].name || '全部类型'}}</text><view class="down"></view></view>
+      </picker>
+      <view class="filter-sep"></view>
+      <view class="filter-cell" hover-class="t-hover" bindtap="onTags">
+        <view class="filter-txt {{tags.length ? 't-primary' : ''}}"><text class="ellipsis">{{tagText}}</text><view class="down"></view></view>
+      </view>
+    </view>
+    <view class="count">现有门店{{total}}家<text wx:if="{{batch}}" class="count-sel">已选 {{checkedCount}}</text></view>
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="sk-card"><view class="sk sk-line"></view><view class="sk sk-line short"></view><view class="sk sk-box"></view></view>
+
+  <shop-card wx:for="{{list}}" wx:key="id" item="{{item}}" actions="{{!batch && !readonly}}" selectable="{{batch}}" checked="{{checked[item.id]}}"
+    data-i="{{index}}" bindtap="onCard" bind:more="onMore" bind:ip="onIp" bind:edit="onEdit" />
+
+  <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+  <block wx:elif="{{empty}}">
+    <empty wx:if="{{filtered || path.length}}" text="没有符合条件的门店" action="清除筛选" bind:action="onClear" />
+    <empty wx:elif="{{readonly}}" text="暂无门店" />
+    <empty wx:else text="还没有门店" action="创建门店" bind:action="onCreate" />
+  </block>
+  <view wx:elif="{{loading && list.length}}" class="load-more">加载中…</view>
+  <view wx:elif="{{error}}" class="load-more" hover-class="t-hover" bindtap="loadMore">加载失败，点击重试</view>
+  <view wx:elif="{{finished && list.length > 5}}" class="load-more">没有更多了</view>
+
+  <!-- 原 List 页脚：⊕ 新增门店 / 批量操作；批量态：编辑标签 / 回收 / 取消编辑 -->
+  <!-- 嵌入只读（商户详情门店页签）不显示写入口 -->
+  <block wx:if="{{!readonly}}">
+  <bottom-bar wx:if="{{!batch}}" variant="tool" confirm-text="新增门店" cancel-text="批量操作" bind:confirm="onCreate" bind:cancel="onBatch" />
+  <bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="/subpages/shop/assets/equalizer.svg" bind:confirm="onBatchTags">
+    <view class="tool-t" hover-class="tool-hover" bindtap="onBatchRemove"><image class="tool-icon" src="/subpages/shop/assets/trash.svg" mode="aspectFit" /><text>回收</text></view>
+    <view class="tool-t" hover-class="tool-hover" bindtap="onBatchCancel"><image class="tool-icon" src="https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png" mode="aspectFit" /><text>取消编辑</text></view>
+  </bottom-bar>
+  </block>
+</view>

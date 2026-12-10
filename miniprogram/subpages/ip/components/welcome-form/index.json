@@ -1,1 +1,1 @@
-{ "component": true, "usingComponents": { "image-upload": "/components/image-upload/index", "popup": "/components/popup/index" } }
+{ "component": true, "usingComponents": { "image-upload": "/components/image-upload/index" } }

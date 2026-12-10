@@ -44,6 +44,7 @@ Page({
     this.id = q.id || '';
     this.fixSellerId = q.fixSellerId && q.fixSellerId !== 'undefined' ? q.fixSellerId : '';
     this.type = q.type || '';
+    this.from = q.from || '';
     this.setData({ id: this.id, title: this.id ? '编辑门店' : '创建门店', qy: isQy() });
     onInit(this, () => {}); // 类型详情由下方按 type 自取（自定义类型的字段模板）
     if (!(await isAdmin())) { this.setData({ denied: true }); return; }
@@ -148,11 +149,13 @@ Page({
     const n = list[0];
     this.setData({ orgNodes: n ? (n.path || []).concat([n]).map((x) => ({ id: x.id, name: x.name, metadata: x.metadata || {} })) : [] });
   },
+  /** 第三方平台：编辑态由绑定页直接写回；新建态本地模式（原无 id 时经事件回传、随提交写入 metadata.thirdBinding） */
   onMoney() {
-    if (!this.id) { toast('保存门店后可绑定第三方平台'); return; }
+    const thirdBinding = (this.data.form.metadata || {}).thirdBinding || '';
     wx.navigateTo({
-      url: `${R.money}?id=${this.id}&name=${encodeURIComponent(this.data.form.name || '')}${this.fixSellerId ? `&fixSellerId=${this.fixSellerId}` : ''}`,
-      events: { saved: (thirdBinding) => this.setData({ 'form.metadata.thirdBinding': thirdBinding, platforms: (svc.parseJSON(thirdBinding, []) || []).map((b) => ({ ...b, ...(svc.PLATFORMS.find((p) => p.code === String(b.code)) || {}) })) }) },
+      url: `${R.money}?name=${encodeURIComponent(this.data.form.name || '')}${this.id ? `&id=${this.id}` : ''}${this.fixSellerId ? `&fixSellerId=${this.fixSellerId}` : ''}`,
+      events: { saved: (tb) => this.setData({ 'form.metadata.thirdBinding': tb, platforms: (svc.parseJSON(tb, []) || []).map((b) => ({ ...b, ...(svc.PLATFORMS.find((p) => p.code === String(b.code)) || {}) })) }) },
+      success: (res) => { if (!this.id && res.eventChannel) res.eventChannel.emit('init', { thirdBinding }); },
     });
   },
 
@@ -186,7 +189,10 @@ Page({
         control_list: controls,
         statusName: svc.STATUS_NAME[form.status] || undefined,
       },
-      metadata: { thirdShopCode: (form.metadata || {}).thirdShopCode || '', groupLink: (form.metadata || {}).groupLink || '' },
+      metadata: {
+        thirdShopCode: (form.metadata || {}).thirdShopCode || '', groupLink: (form.metadata || {}).groupLink || '',
+        ...((form.metadata || {}).thirdBinding ? { thirdBinding: form.metadata.thirdBinding } : {}),
+      },
       members,
       admins: members.filter((m) => adminMap[m.id]),
     };
@@ -234,19 +240,18 @@ Page({
         return;
       }
       toast('操作成功', 'success');
-      const newId = res && res.data && res.data.id;
-      setTimeout(() => this.toDetail(newId), 600);
+      setTimeout(() => this.afterCreate(), 600);
     } catch (e) {
       this.setData({ saving: false });
     }
   },
-  /** 新建成功：越过选择类型页，替换为新门店详情 */
-  toDetail(newId) {
+  /** 新建成功（同原版）：from=index 换成门店列表，否则返回列表；越过中间的选择类型页 */
+  afterCreate() {
     const pages = getCurrentPages();
     let delta = 1;
     while (delta < pages.length - 1 && /compon\/type-list/.test(pages[pages.length - 1 - delta].route)) delta += 1;
-    if (!newId) { wx.navigateBack({ delta }); return; }
-    const url = `${R.detail}?id=${newId}`;
+    if (this.from !== 'index') { wx.navigateBack({ delta }); return; }
+    const url = `${R.list}?from=index`;
     if (delta === 1) { wx.redirectTo({ url }); return; }
     wx.navigateBack({ delta: delta - 1, success: () => wx.redirectTo({ url }) });
   },

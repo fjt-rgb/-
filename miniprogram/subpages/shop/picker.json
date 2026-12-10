@@ -4,6 +4,7 @@
   "usingComponents": {
     "nav-header": "/components/nav-header/index",
     "search-bar": "/components/search-bar/index",
-    "empty": "/components/empty/index"
+    "empty": "/components/empty/index",
+    "filter-grid": "/components/filter-grid/index"
   }
 }
