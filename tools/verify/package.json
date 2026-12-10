@@ -1,0 +1,7 @@
+{
+  "name": "verify",
+  "private": true,
+  "description": "运行验证（V3/V4）：开发者工具自动化脚本",
+  "scripts": { "r1": "node r1.js" },
+  "dependencies": { "miniprogram-automator": "^0.13.0" }
+}

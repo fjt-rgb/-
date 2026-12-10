@@ -1,0 +1,1846 @@
+[
+ {
+  "page": "pages/page-tabBar/index",
+  "title": "应用壳 · 底栏",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "登录后进入 ready",
+    "ok": true,
+    "evidence": "ready"
+   },
+   {
+    "name": "底栏 Tab 列表（当前账号）",
+    "ok": true,
+    "evidence": "index:首页 / space:互联 / customer:客户 / data:数据 / manager:管理；current=index；职位=未知"
+   },
+   {
+    "name": "首次进入弹窗（若出现只点「跳过」）",
+    "ok": true,
+    "evidence": "未出现（企业 initApp 已含本 appId）"
+   },
+   {
+    "name": "首页 Tab：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "首页 Tab：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 677 字"
+   },
+   {
+    "name": "底栏项数与 tabs 一致",
+    "ok": true,
+    "evidence": "5 项"
+   },
+   {
+    "name": "点「首页」切换并渲染 <tab-home>",
+    "ok": true,
+    "evidence": "current=index"
+   },
+   {
+    "name": "Tab 首页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 首页：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 677 字"
+   },
+   {
+    "name": "点「互联」切换并渲染 <tab-connect>",
+    "ok": true,
+    "evidence": "current=space"
+   },
+   {
+    "name": "Tab 互联：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 互联：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 300 字"
+   },
+   {
+    "name": "点「客户」切换并渲染 <tab-customer>",
+    "ok": true,
+    "evidence": "current=customer"
+   },
+   {
+    "name": "Tab 客户：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 客户：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1176 字"
+   },
+   {
+    "name": "点「数据」切换并渲染 <tab-data>",
+    "ok": true,
+    "evidence": "current=data"
+   },
+   {
+    "name": "Tab 数据：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 数据：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 559 字"
+   },
+   {
+    "name": "点「管理」切换并渲染 <tab-manage>",
+    "ok": true,
+    "evidence": "current=manager"
+   },
+   {
+    "name": "Tab 管理：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "Tab 管理：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 101 字"
+   },
+   {
+    "name": "切 Tab 过程无被拦写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "?key=space → space",
+    "ok": true,
+    "evidence": "current=space"
+   },
+   {
+    "name": "?key=data → data",
+    "ok": true,
+    "evidence": "current=data"
+   },
+   {
+    "name": "?key=bogus → index",
+    "ok": true,
+    "evidence": "current=index"
+   },
+   {
+    "name": "下拉刷新转发给首页并重取",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=0 n=0; GET /cc/v1/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/partners 200 total=2 n=2"
+   },
+   {
+    "name": "触底转发给首页 loadMore",
+    "ok": true,
+    "evidence": "admin=true；请求 GET /sc/v3/partners 200 total=0 n=0；发起 4→4，参与 0→0"
+   },
+   {
+    "name": "首页触底：发起的拉完再拉参与的",
+    "ok": true,
+    "evidence": "发起 4 条，参与 0 条；"
+   },
+   {
+    "name": "首页角色卡片",
+    "ok": true,
+    "evidence": "isAdmin=true；飞冰科技 飞冰科技 查看信息 飞冰超级会员合作计划 已签约 0 伙伴数 0 商户数 — 门店数 — 采购业绩 日期范围 近7天近30天 数据指标 新伙伴数 绘图区域 暂无数据 日期范围 近7天近30天 数据指标 总伙伴数 绘图区域 暂无数据 常用工具 商品采购 飞冰超级会员活动计划 已签约 0 伙伴数 0 商户数 — "
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-index.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-index.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-space.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-customer.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-data.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-tab-manager.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/shell-home-bottom.png"
+  ],
+  "at": "2026-12-10T09:57:12.385Z"
+ },
+ {
+  "page": "[tab] pages/space",
+  "title": "互联 Tab",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "合作广场：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "合作广场：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 300 字"
+   },
+   {
+    "name": "合作广场列表",
+    "ok": true,
+    "evidence": "类型=星图联盟/换量联盟/城市联盟/抖音联盟/采购联盟；第 1 类 3 条"
+   },
+   {
+    "name": "类型页签「换量联盟」",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "类型页签「城市联盟」",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "类型页签「抖音联盟」",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "类型页签「采购联盟」",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "触底分页",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/spaces 200 total=3 n=3"
+   },
+   {
+    "name": "子页「联盟」：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "子页「联盟」：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 48 字"
+   },
+   {
+    "name": "子页 1",
+    "ok": true,
+    "evidence": "0 条"
+   },
+   {
+    "name": "联盟「我发起的」",
+    "ok": true,
+    "evidence": "0 条；参数含 （初始已加载）"
+   },
+   {
+    "name": "联盟「我参与的」",
+    "ok": true,
+    "evidence": "0 条；参数含 memberId"
+   },
+   {
+    "name": "子页「企业主页」：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "子页「企业主页」：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 122 字"
+   },
+   {
+    "name": "子页 2",
+    "ok": true,
+    "evidence": "corpState=ready"
+   },
+   {
+    "name": "企业主页页签 1：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "企业主页页签 1：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 49 字"
+   },
+   {
+    "name": "企业主页页签 2：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "企业主页页签 2：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 73 字"
+   },
+   {
+    "name": "下拉刷新（企业主页子页）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid} 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-square.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-square-types.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-sub1.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-mine.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-sub2.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-corp-tab1.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/connect-corp-tab2.png"
+  ],
+  "at": "2026-12-10T10:00:07.049Z"
+ },
+ {
+  "page": "[tab] pages/data",
+  "title": "数据 Tab",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "看板列表与默认看板",
+    "ok": true,
+    "evidence": "boards=platform/corp/area/owner/shop；默认=corp"
+   },
+   {
+    "name": "看板 corp：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "看板 corp：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 559 字"
+   },
+   {
+    "name": "切到看板 platform",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/connect_platform_data/statistics ?; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200"
+   },
+   {
+    "name": "看板 platform：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "看板 platform：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 169 字"
+   },
+   {
+    "name": "切到看板 area",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "看板 area：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "看板 area：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 89 字"
+   },
+   {
+    "name": "切到看板 owner",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/fb/data 200; POST /sc/v1/sellers/{sid}/fb/data 200; POST /sc/v1/sellers/{sid}/connect_platform_data/statistics ?"
+   },
+   {
+    "name": "看板 owner：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "看板 owner：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 171 字"
+   },
+   {
+    "name": "切到看板 shop",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/shops/67c9555e25056469eece1beb 200; POST /sc/v1/sellers/{sid}/rpt_daily_shop_data_stat/statistics 200"
+   },
+   {
+    "name": "看板 shop：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "看板 shop：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 256 字"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/h5visit_stat_instant/statistics 200; POST /sc/v1/sellers/{sid}/vinci_connect_operate_data/statistics 200; GET /sc/v1/sellers/{sid} 200; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/data-corp.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/data-platform.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/data-area.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/data-owner.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/data-shop.png"
+  ],
+  "at": "2026-12-10T10:02:51.469Z"
+ },
+ {
+  "page": "pages/subpackage/attachment/attachment-edit/index",
+  "title": "添加附件",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "计划列表取 planId",
+    "ok": true,
+    "evidence": "planId=692054aad9176d05e22d9c0d"
+   },
+   {
+    "name": "动作页「添加欢迎语附件」→ 附件页",
+    "ok": true,
+    "evidence": "pages/subpackage/attachment/attachment-edit/index"
+   },
+   {
+    "name": "附件页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "附件页：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 27 字"
+   },
+   {
+    "name": "默认值 linkExpire=15 / noticeType=0 / 图片",
+    "ok": true,
+    "evidence": "{\"type\":\"image\",\"linkExpire\":15,\"noticeType\":0}"
+   },
+   {
+    "name": "类型「图片」空提交校验",
+    "ok": true,
+    "evidence": "errors=imageUrl；toast=封面不能为空"
+   },
+   {
+    "name": "类型「链接」空提交校验",
+    "ok": true,
+    "evidence": "errors=link,urlTitle,urlDesc；toast=链接不能为空"
+   },
+   {
+    "name": "类型「小程序」空提交校验",
+    "ok": true,
+    "evidence": "errors=title,appId,page,imageUrl；toast=小程序标题不能为空"
+   },
+   {
+    "name": "链接有效期 0 → 有效期需大于0",
+    "ok": true,
+    "evidence": "{\"linkExpire\":\"有效期需大于0\"}"
+   },
+   {
+    "name": "确认后回到动作页并带回附件（addItem）",
+    "ok": true,
+    "evidence": "subpages/task/action-edit/index；attachments=[{\"type\":\"link\",\"noticeType\":0,\"link\":\"https://example.com/a\",\"linkExpire\":7,\"linkTrackConfig\":{\"urlTitle\":\"验证标题\",\"urlDesc\":\"验证摘要\",\"saveAsRadarLink\":false,\"advance\":false}}]"
+   },
+   {
+    "name": "编辑附件回显 linkTrackConfig",
+    "ok": true,
+    "evidence": "{\"type\":\"link\",\"linkExpire\":7,\"noticeType\":0,\"link\":\"https://example.com/a\",\"linkTrackConfig\":{\"urlTitle\":\"验证标题\",\"urlDesc\":\"验证摘要\",\"saveAsRadarLink\":false,\"advance\":false},\"urlTitle\":\"验证标题\",\"urlDesc\":\"验证摘要\",\"saveAsRadarLink\":false,\"advance\":false,\"imageUrl\":\"\"}"
+   },
+   {
+    "name": "全程无写请求（未保存任务）",
+    "ok": true,
+    "evidence": "none"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/action-edit.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/attach-err-image.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/attach-err-link.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/attach-err-miniprogram.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/action-edit-with-att.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/attach-echo.png"
+  ],
+  "at": "2026-12-10T10:08:14.892Z"
+ },
+ {
+  "page": "pages/subpackage/secondMenu/index",
+  "title": "二级菜单",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "直接打开（无 init）→ 空态「暂无菜单」",
+    "ok": true,
+    "evidence": "{\"ready\":true,\"n\":0}"
+   },
+   {
+    "name": "二级菜单：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级菜单：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 26 字"
+   },
+   {
+    "name": "init{title, secondMenu} 列出 + 描述/适用范围",
+    "ok": true,
+    "evidence": "有下级/直达叶子"
+   },
+   {
+    "name": "有 children → 再开一级",
+    "ok": true,
+    "evidence": "[\"去我的\",\"无路径叶子\"]"
+   },
+   {
+    "name": "无 url 叶子点击无动作",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "叶子 go(url)",
+    "ok": true,
+    "evidence": "pages/me/index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/secondmenu-empty.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/secondmenu-list.png"
+  ],
+  "at": "2026-12-10T10:08:57.348Z"
+ },
+ {
+  "page": "pages/subpackage/template/template-manage-list/index",
+  "title": "模板管理（template?mode=manage）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "GET SC:/contents?type=SHOP_TEMPLATE 按分类分组",
+    "ok": true,
+    "evidence": "10 条 total=13；分组 实体门店(3)/未分类(7)；GET /sc/v1/sellers/{sid}/contents 200 total=13 n=10"
+   },
+   {
+    "name": "模板管理：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "模板管理：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 63 字"
+   },
+   {
+    "name": "触底分页",
+    "ok": true,
+    "evidence": "finished=false；10→13；GET /sc/v1/sellers/{sid}/contents 200 total=13 n=3"
+   },
+   {
+    "name": "无编辑页 url 时点模板提示「未配置路径信息」",
+    "ok": true,
+    "evidence": "[{\"k\":\"toast\",\"title\":\"有效期需大于0\",\"t\":1796897325125},{\"k\":\"sheet\",\"items\":[\"上移\",\"下移\",\"编辑\",\"删除\"],\"t\":1796897329325},{\"k\":\"toast\",\"title\":\"未配置路径信息\",\"t\":1796897368527}]"
+   },
+   {
+    "name": "空态",
+    "ok": true,
+    "evidence": "empty=true；+ 添加模板 暂无模板"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [
+   "「添加模板」type=TASK_TEMPLATE 跳 /subpages/task/task-edit/index，新老工程都无此页（老版缺陷，新版无调用方；归任务节点轮次）"
+  ],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/template-manage-shop.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/template-manage-empty.png"
+  ],
+  "at": "2026-12-10T10:09:17.397Z"
+ },
+ {
+  "page": "pages/subpackage/template/template-list/index",
+  "title": "添加模板（template?mode=pick）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "平台模板 SHOP_TYPE_MANAGE：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "平台模板 SHOP_TYPE_MANAGE：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 102 字"
+   },
+   {
+    "name": "SHOP_TYPE_MANAGE 宫格",
+    "ok": true,
+    "evidence": "3 组 15 项"
+   },
+   {
+    "name": "平台模板 IP_TEMPLATE：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "平台模板 IP_TEMPLATE：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 52 字"
+   },
+   {
+    "name": "IP_TEMPLATE 宫格",
+    "ok": true,
+    "evidence": "3 组 4 项"
+   },
+   {
+    "name": "平台模板 POI_TEMPLATE：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "平台模板 POI_TEMPLATE：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 76 字"
+   },
+   {
+    "name": "POI_TEMPLATE 宫格",
+    "ok": true,
+    "evidence": "4 组 10 项"
+   },
+   {
+    "name": "点模板：有 url 跳转 / 无则提示「未配置路径信息」",
+    "ok": true,
+    "evidence": "item.url=无 → pages/subpackage/template/index；[{\"k\":\"toast\",\"title\":\"未配置路径信息\",\"t\":1796897399922}]"
+   },
+   {
+    "name": "调用方 url：preview→edit（带 templateId/type，平台项无 id 时省略）",
+    "ok": true,
+    "evidence": "pages/me/index {\"x\":\"edit\"}"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/template-pick-SHOP_TYPE_MANAGE.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/template-pick-IP_TEMPLATE.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/template-pick-POI_TEMPLATE.png"
+  ],
+  "at": "2026-12-10T10:09:39.595Z"
+ },
+ {
+  "page": "compon/staff-select/index",
+  "title": "选员工 · 执行（staff-picker?variant=exec）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "任务表单（新建）打开",
+    "ok": true,
+    "evidence": "subpages/task/task-addAndEdit/index"
+   },
+   {
+    "name": "任务表单「执行人员」→ 选员工",
+    "ok": true,
+    "evidence": "compon/staff-picker/index"
+   },
+   {
+    "name": "选员工：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "选员工：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 85 字"
+   },
+   {
+    "name": "全部人员：GET staffs 全量 + 执行人数统计",
+    "ok": true,
+    "evidence": "员工 14 人，统计人数 14；POST /mc/v2/tasks_user_stat 200; GET /sc/v1/sellers/{sid}/staffs 200 total=14 n=14; POST /mc/v2/tasks_user_stat 200"
+   },
+   {
+    "name": "头像只显示前 5 + 查看更多",
+    "ok": true,
+    "evidence": "5"
+   },
+   {
+    "name": "选战区标签后清空人员/分组（互斥）",
+    "ok": true,
+    "evidence": "战区 1，人员 0，统计人数 0"
+   },
+   {
+    "name": "执行人数随范围重算（POST tasks_user_stat，owner=当前员工）",
+    "ok": true,
+    "evidence": "POST /mc/v2/tasks_user_stat 200"
+   },
+   {
+    "name": "选分组标签后清空战区（互斥）",
+    "ok": true,
+    "evidence": "分组 1，战区 0，统计 0"
+   },
+   {
+    "name": "再选全部人员清空标签（互斥）",
+    "ok": true,
+    "evidence": "人员 14"
+   },
+   {
+    "name": "查看更多抽屉",
+    "ok": true,
+    "evidence": "14 人"
+   },
+   {
+    "name": "抽屉删除（先确认）",
+    "ok": true,
+    "evidence": "14→13"
+   },
+   {
+    "name": "切门店执行方式时确认框点取消 → 不清空",
+    "ok": true,
+    "evidence": "modeIdx=0"
+   },
+   {
+    "name": "保存回传任务表单 targetType=STAFF、execStaffs=staffList",
+    "ok": true,
+    "evidence": "{\"targetType\":\"STAFF\",\"exec\":13,\"staff\":13}"
+   },
+   {
+    "name": "全程无写请求（任务未保存）",
+    "ok": true,
+    "evidence": "none"
+   }
+  ],
+  "issues": [
+   "通讯录选人（wx.qy.selectEnterpriseContact）需企业微信真机：标「真机核」"
+  ],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/staff-empty.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/staff-all.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/staff-defined-tag.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/staff-drawer.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/task-form-with-scope.png"
+  ],
+  "at": "2026-12-10T10:15:30.339Z"
+ },
+ {
+  "page": "compon/staff-selectTwo/index",
+  "title": "选员工 · 派发（staff-picker?variant=dispatch，无调用方，直接打开）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "派发配置：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "派发配置：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 31 字"
+   },
+   {
+    "name": "校验：请选择门店",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "校验：请选择是否企业内派发",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "APPLICATION：请选择门店大小",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "请选择价格方式",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "请输入有效价格",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "Picker 回显绑 task_mode / pricingType",
+    "ok": true,
+    "evidence": "taskModeIdx=1 pricingIdx=0"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/staff-dispatch.png"
+  ],
+  "at": "2026-12-10T10:16:30.268Z"
+ },
+ {
+  "page": "compon/list/trends-list/index",
+  "title": "所有动态（trends-list）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "task_v2：GET footprints type=LOG",
+    "ok": true,
+    "evidence": "2 条 total=2，1 年 2 天；GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "动态 task_v2：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "动态 task_v2：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 79 字"
+   },
+   {
+    "name": "task_v2 触底分页",
+    "ok": true,
+    "evidence": "2→2"
+   },
+   {
+    "name": "task_v2 带 id：GET footprints type=LOG",
+    "ok": true,
+    "evidence": "0 条 total=0，0 年 0 天；GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0"
+   },
+   {
+    "name": "动态 task_v2：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "动态 task_v2：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 8 字"
+   },
+   {
+    "name": "task_v2 空态文案",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "plan：GET footprints type=LOG",
+    "ok": true,
+    "evidence": "2 条 total=2，1 年 2 天；GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "动态 plan：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "动态 plan：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 79 字"
+   },
+   {
+    "name": "plan 触底分页",
+    "ok": true,
+    "evidence": "2→2"
+   },
+   {
+    "name": "VINCI_SC_PRODUCT：GET footprints type=LOG",
+    "ok": true,
+    "evidence": "2 条 total=2，1 年 2 天；GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2"
+   },
+   {
+    "name": "动态 VINCI_SC_PRODUCT：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "动态 VINCI_SC_PRODUCT：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 79 字"
+   },
+   {
+    "name": "VINCI_SC_PRODUCT 触底分页",
+    "ok": true,
+    "evidence": "2→2"
+   },
+   {
+    "name": "任务条目可点 → 任务详情",
+    "ok": true,
+    "evidence": "compon/trends-list/index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/trends-task_v2.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/trends-task_v2-id.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/trends-plan.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/trends-VINCI_SC_PRODUCT.png"
+  ],
+  "at": "2026-12-10T10:16:57.109Z"
+ },
+ {
+  "page": "[tab] pages/customer/customer-list",
+  "title": "客户 Tab",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "分段（按企业类型/职位）",
+    "ok": true,
+    "evidence": "服务商 / 普通商户 / 企微好友"
+   },
+   {
+    "name": "客户首屏：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "客户首屏：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1176 字"
+   },
+   {
+    "name": "分段「服务商」列表",
+    "ok": true,
+    "evidence": "20 条 / total=230；"
+   },
+   {
+    "name": "分段 FACILITATOR：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分段 FACILITATOR：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1176 字"
+   },
+   {
+    "name": "分段 FACILITATOR 触底",
+    "ok": true,
+    "evidence": "20→40；GET /sc/v1/sellers 200 total=230 n=20"
+   },
+   {
+    "name": "分段 FACILITATOR 排序（同项再点切升降）",
+    "ok": true,
+    "evidence": "defaultSellerCount,desc → defaultSellerCount,asc"
+   },
+   {
+    "name": "分段 FACILITATOR 搜索",
+    "ok": true,
+    "evidence": "9 条；GET /sc/v1/sellers 200 total=9 n=9"
+   },
+   {
+    "name": "分段「普通商户」列表",
+    "ok": true,
+    "evidence": "20 条 / total=7346；GET /sc/v1/sellers 200 total=230 n=20; GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "分段 DEFAULT：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分段 DEFAULT：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1463 字"
+   },
+   {
+    "name": "分段 DEFAULT 触底",
+    "ok": true,
+    "evidence": "20→40；GET /sc/v1/sellers 200 total=7346 n=20"
+   },
+   {
+    "name": "分段 DEFAULT 排序（同项再点切升降）",
+    "ok": true,
+    "evidence": "shopCount,desc → shopCount,asc"
+   },
+   {
+    "name": "分段 DEFAULT 搜索",
+    "ok": true,
+    "evidence": "20 条；GET /sc/v1/sellers 200 total=48 n=20"
+   },
+   {
+    "name": "分段「企微好友」列表",
+    "ok": true,
+    "evidence": "18 条 / total=18；GET /sc/v1/sellers 200 total=7346 n=20; GET /sc/v1/sellers/{sid}/members 200 total=18 n=18"
+   },
+   {
+    "name": "分段 friend：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分段 friend：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 845 字"
+   },
+   {
+    "name": "分段 friend 触底",
+    "ok": true,
+    "evidence": "18→18；无请求（已到底）"
+   },
+   {
+    "name": "分段 friend 排序（同项再点切升降）",
+    "ok": true,
+    "evidence": "modifiedTime,desc → modifiedTime,asc"
+   },
+   {
+    "name": "分段 friend 搜索",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "企微好友 近90日",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=18 n=18; GET /sc/v1/sellers/{sid}/members 200 total=64 n=20"
+   },
+   {
+    "name": "僵尸粉 lost=1 + 修改时间排序 + 限本人",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=6 n=6"
+   },
+   {
+    "name": "多选 删除/转让 提示开发中（A14）",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-0.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-seg-FACILITATOR.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-seg-DEFAULT.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-seg-friend.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-friend-ops.png"
+  ],
+  "at": "2026-12-10T10:18:36.309Z"
+ },
+ {
+  "page": "[tab] pages/tool",
+  "title": "管理 Tab",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "宫格分组与入口",
+    "ok": true,
+    "evidence": "4 组 16 个入口"
+   },
+   {
+    "name": "管理宫格：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "管理宫格：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 101 字"
+   },
+   {
+    "name": "入口「管理和安全›企业管理」打开",
+    "ok": true,
+    "evidence": "/subpages/management/index → subpages/management/index"
+   },
+   {
+    "name": "入口「管理和安全›安全中心」打开",
+    "ok": true,
+    "evidence": "/pages/subpackage/safety-center/index → pages/subpackage/safety-center/index"
+   },
+   {
+    "name": "入口「管理和安全›标签中心」打开",
+    "ok": true,
+    "evidence": "/pages/subpackage/tag/index → pages/subpackage/tag/index"
+   },
+   {
+    "name": "入口「管理和安全›商务中心」打开",
+    "ok": true,
+    "evidence": "/pages/subpackage/business-center/index → pages/subpackage/business-center/index"
+   },
+   {
+    "name": "入口「组织和协同›上下游」打开",
+    "ok": true,
+    "evidence": "/subpages/stream/index → subpages/stream/index"
+   },
+   {
+    "name": "入口「组织和协同›任务」打开",
+    "ok": true,
+    "evidence": "/subpages/task/index/index → subpages/task/index/index"
+   },
+   {
+    "name": "入口「线下零售网络›铺位」打开",
+    "ok": true,
+    "evidence": "/subpages/poi/index → subpages/poi/index"
+   },
+   {
+    "name": "入口「线下零售网络›门店」打开",
+    "ok": true,
+    "evidence": "/subpages/shop/index → subpages/shop/index"
+   },
+   {
+    "name": "入口「线下零售网络›门店号」打开",
+    "ok": true,
+    "evidence": "/subpages/ip/index → subpages/ip/index"
+   },
+   {
+    "name": "入口「线下零售网络›设备」打开",
+    "ok": true,
+    "evidence": "/subpages/equipment/index → subpages/equipment/index"
+   },
+   {
+    "name": "入口「线下零售网络›商品」打开",
+    "ok": true,
+    "evidence": "/subpages/product/index → subpages/product/index"
+   },
+   {
+    "name": "入口「线下零售网络›交易」打开",
+    "ok": true,
+    "evidence": "/pages/subpackage/transaction/index → pages/subpackage/transaction/index"
+   },
+   {
+    "name": "入口「线上客户网络›客户」打开",
+    "ok": true,
+    "evidence": "/subpages/customer/index/index → subpages/customer/index/index"
+   },
+   {
+    "name": "入口「线上客户网络›素材」打开",
+    "ok": true,
+    "evidence": "/subpages/content/index → subpages/content/index"
+   },
+   {
+    "name": "入口「线上客户网络›卡券」打开",
+    "ok": true,
+    "evidence": "/pages/subpackage/coupons/index → pages/subpackage/coupons/index"
+   },
+   {
+    "name": "入口「线上客户网络›接龙」打开",
+    "ok": true,
+    "evidence": "/subpages/activitys/index → subpages/activitys/index"
+   },
+   {
+    "name": "入口巡检无写请求",
+    "ok": true,
+    "evidence": "none"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-企业管理.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-安全中心.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-标签中心.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-商务中心.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-上下游.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-任务.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-铺位.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-门店.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-门店号.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-设备.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-商品.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-交易.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-客户.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-素材.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-卡券.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/manage-接龙.png"
+  ],
+  "at": "2026-12-10T10:19:49.322Z"
+ },
+ {
+  "page": "pages/index/guide/index",
+  "title": "服务指引 → pages/guide/index",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "取得真实指引 id",
+    "ok": true,
+    "evidence": "666c04fe040608b6c62177b2（SHOUTING 列表中首个 HTML 正文 total=248）"
+   },
+   {
+    "name": "GET CC:/contents/{id} 并渲染富文本",
+    "ok": true,
+    "evidence": "state=ready html=190 字；GET /cc/v1/contents/666c04fe040608b6c62177b2 200"
+   },
+   {
+    "name": "指引详情：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "指引详情：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 0 字"
+   },
+   {
+    "name": "下拉刷新重取",
+    "ok": true,
+    "evidence": "GET /cc/v1/contents/666c04fe040608b6c62177b2 200"
+   },
+   {
+    "name": "无 id → 空态",
+    "ok": true,
+    "evidence": "empty"
+   },
+   {
+    "name": "不存在 id → 错误/空态而非白屏",
+    "ok": true,
+    "evidence": "state=empty；toast=[]"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/guide-real.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/guide-bad-id.png"
+  ],
+  "at": "2026-12-10T10:22:01.216Z"
+ },
+ {
+  "page": "pages/index/me/index",
+  "title": "我的 → pages/me/index",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "头部头像/昵称",
+    "ok": true,
+    "evidence": "nick=有（已脱敏） avatar=有"
+   },
+   {
+    "name": "我的：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "我的：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 22 字"
+   },
+   {
+    "name": "我的订单 → order-list?type=corp",
+    "ok": true,
+    "evidence": "pages/subpackage/order/order-list/index {\"type\":\"corp\"}"
+   },
+   {
+    "name": "我的订单页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "我的订单页：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 434 字"
+   },
+   {
+    "name": "我的兑换券 → coupon-list",
+    "ok": true,
+    "evidence": "pages/subpackage/coupon/coupon-list/index"
+   },
+   {
+    "name": "我的兑换券页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "我的兑换券页：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 1130 字"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/me.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/me-orders.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/me-coupons.png"
+  ],
+  "at": "2026-12-10T10:22:35.482Z"
+ },
+ {
+  "page": "compon/tag-select/index",
+  "title": "选标签 · 树形（tag-picker?mode=tree）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "首层：GET tags categoryCode=SELLER_DEFINED onlyTop 分页 20",
+    "ok": true,
+    "evidence": "20 条 total=51；GET /sc/v1/sellers/{sid}/tags 200 total=51 n=20"
+   },
+   {
+    "name": "战区标签：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "战区标签：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 142 字"
+   },
+   {
+    "name": "触底分页",
+    "ok": true,
+    "evidence": "20→40；GET /sc/v1/sellers/{sid}/tags 200 total=51 n=20"
+   },
+   {
+    "name": "搜索 nameLike",
+    "ok": true,
+    "evidence": "关键字 1 字；2 条"
+   },
+   {
+    "name": "排序：再点切升序",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=51 n=20; GET /sc/v1/sellers/{sid}/tags 200 total=51 n=20"
+   },
+   {
+    "name": "点行下钻（parentId）",
+    "ok": true,
+    "evidence": "层级 1：1 条"
+   },
+   {
+    "name": "再下钻一级",
+    "ok": true,
+    "evidence": "层级 2：0 条"
+   },
+   {
+    "name": "面包屑显示",
+    "ok": true,
+    "evidence": "5 段"
+   },
+   {
+    "name": "面包屑「全部」回首层",
+    "ok": true,
+    "evidence": "20 条"
+   },
+   {
+    "name": "确定回传 {list, kind=sellerDefinedTagList}",
+    "ok": true,
+    "evidence": "回传 1 条 kind=sellerDefinedTagList"
+   },
+   {
+    "name": "GROUP_TAG 点行即勾选（不下钻）",
+    "ok": true,
+    "evidence": "19 条"
+   },
+   {
+    "name": "回传 kind=groupTagList",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/tag-tree-top.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/tag-tree-drill.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/tag-tree-selected.png"
+  ],
+  "at": "2026-12-10T10:26:57.098Z"
+ },
+ {
+  "page": "compon/tag/tag-select-list/index",
+  "title": "选标签 · 平铺（tag-picker?mode=flat）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "客户「筛选」→ 平铺选标签，请求按 type=CUSTOMER_TAG（已修，原 categoryCode 恒 0 条）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=23 n=23; GET /sc/v1/sellers/{sid}/tags 200 total=23 n=23；分组 9 个共 23 个标签"
+   },
+   {
+    "name": "客户标签平铺：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "客户标签平铺：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 186 字"
+   },
+   {
+    "name": "点选进已选区",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "完成回传 → 好友列表按标签刷新（tagIds）",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "平铺 SHOP_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 测试z(1)/门店等级(4)/门店规模(4)/门店类型(3)/A3(1)/A3(1)/gvb(1)/0922(1)/124(1)；GET /sc/v1/sellers/{sid}/tags 200 total=17 n=17; GET /sc/v1/sellers/{sid}/tags 200 total=17 n=17"
+   },
+   {
+    "name": "平铺 TASK_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 测试(1)/未分类(1)/执行范围(4)/紧急度(3)/任务标签(2)；GET /sc/v1/sellers/{sid}/tags 200 total=11 n=11; GET /sc/v1/sellers/{sid}/tags 200 total=11 n=11"
+   },
+   {
+    "name": "平铺 MATERIALG_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 图片标签(2)/营销(5)；GET /sc/v1/sellers/{sid}/tags 200 total=7 n=7; GET /sc/v1/sellers/{sid}/tags 200 total=7 n=7"
+   },
+   {
+    "name": "平铺 ZZZ_NONE_TAG",
+    "ok": true,
+    "evidence": "state=empty 分组 ；GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/tag-flat-customer.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/customer-friend-tag-filtered.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/tag-flat-empty.png"
+  ],
+  "at": "2026-12-10T10:27:37.776Z"
+ },
+ {
+  "page": "pages/subpackage/tag/tag-select-list/index",
+  "title": "选标签 · 平铺（同 tag-picker?mode=flat，证据见 compon/tag/tag-select-list）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "客户「筛选」→ 平铺选标签，请求按 type=CUSTOMER_TAG（已修，原 categoryCode 恒 0 条）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=23 n=23; GET /sc/v1/sellers/{sid}/tags 200 total=23 n=23；分组 9 个共 23 个标签"
+   },
+   {
+    "name": "客户标签平铺：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "客户标签平铺：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 186 字"
+   },
+   {
+    "name": "点选进已选区",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "完成回传 → 好友列表按标签刷新（tagIds）",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "平铺 SHOP_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 测试z(1)/门店等级(4)/门店规模(4)/门店类型(3)/A3(1)/A3(1)/gvb(1)/0922(1)/124(1)；GET /sc/v1/sellers/{sid}/tags 200 total=17 n=17; GET /sc/v1/sellers/{sid}/tags 200 total=17 n=17"
+   },
+   {
+    "name": "平铺 TASK_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 测试(1)/未分类(1)/执行范围(4)/紧急度(3)/任务标签(2)；GET /sc/v1/sellers/{sid}/tags 200 total=11 n=11; GET /sc/v1/sellers/{sid}/tags 200 total=11 n=11"
+   },
+   {
+    "name": "平铺 MATERIALG_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 图片标签(2)/营销(5)；GET /sc/v1/sellers/{sid}/tags 200 total=7 n=7; GET /sc/v1/sellers/{sid}/tags 200 total=7 n=7"
+   },
+   {
+    "name": "平铺 ZZZ_NONE_TAG",
+    "ok": true,
+    "evidence": "state=empty 分组 ；GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T10:28:49.832Z"
+ },
+ {
+  "page": "subpages/source/source-content-select/index",
+  "title": "选标签 · 平铺（同 tag-picker?mode=flat，证据见 compon/tag/tag-select-list）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "客户「筛选」→ 平铺选标签，请求按 type=CUSTOMER_TAG（已修，原 categoryCode 恒 0 条）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/tags 200 total=23 n=23; GET /sc/v1/sellers/{sid}/tags 200 total=23 n=23；分组 9 个共 23 个标签"
+   },
+   {
+    "name": "客户标签平铺：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "客户标签平铺：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 186 字"
+   },
+   {
+    "name": "点选进已选区",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "完成回传 → 好友列表按标签刷新（tagIds）",
+    "ok": true,
+    "evidence": "0 条；GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "平铺 SHOP_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 测试z(1)/门店等级(4)/门店规模(4)/门店类型(3)/A3(1)/A3(1)/gvb(1)/0922(1)/124(1)；GET /sc/v1/sellers/{sid}/tags 200 total=17 n=17; GET /sc/v1/sellers/{sid}/tags 200 total=17 n=17"
+   },
+   {
+    "name": "平铺 TASK_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 测试(1)/未分类(1)/执行范围(4)/紧急度(3)/任务标签(2)；GET /sc/v1/sellers/{sid}/tags 200 total=11 n=11; GET /sc/v1/sellers/{sid}/tags 200 total=11 n=11"
+   },
+   {
+    "name": "平铺 MATERIALG_TAG",
+    "ok": true,
+    "evidence": "state=ready 分组 图片标签(2)/营销(5)；GET /sc/v1/sellers/{sid}/tags 200 total=7 n=7; GET /sc/v1/sellers/{sid}/tags 200 total=7 n=7"
+   },
+   {
+    "name": "平铺 ZZZ_NONE_TAG",
+    "ok": true,
+    "evidence": "state=empty 分组 ；GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0; GET /sc/v1/sellers/{sid}/tags 200 total=0 n=0"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-10T10:28:49.833Z"
+ },
+ {
+  "page": "compon/list/template-list/index",
+  "title": "类型列表（type-list?mode=manage）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "门店首页「门店类型管理」→ 类型列表",
+    "ok": true,
+    "evidence": "compon/type-list/index state=ready；分组 零售[系统](3) / 电商[系统](6) / 自营(1) / 未分类(1)；GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1"
+   },
+   {
+    "name": "门店类型列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "门店类型列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 81 字"
+   },
+   {
+    "name": "商品首页「商品类型管理」→ 类型列表",
+    "ok": true,
+    "evidence": "compon/type-list/index state=ready；分组 基本商品[系统](3) / 未分类(2)；GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/catalogs 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=0 n=0"
+   },
+   {
+    "name": "商品类型列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "商品类型列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字"
+   },
+   {
+    "name": "计划首页「计划类型管理」→ 类型列表",
+    "ok": true,
+    "evidence": "compon/type-list/index state=ready；分组 招商[系统](1) / 营销[系统](3) / 店务[系统](3) / 培训[系统](2) / OKR[系统](1) / 营销(2) / 未分类(1)；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=0 n=0; GET /sc/v1/sellers/{sid}/contents 200 total=2 n=2; GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1"
+   },
+   {
+    "name": "计划类型列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "计划类型列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 132 字"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-门店.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-商品.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-计划.png"
+  ],
+  "at": "2026-12-10T10:29:16.075Z"
+ },
+ {
+  "page": "compon/add/template-preview/index",
+  "title": "类型预览（type-form?mode=view）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "预置类型 → 预览页渲染",
+    "ok": true,
+    "evidence": "title=实体店铺 canEdit=false 控件 0"
+   },
+   {
+    "name": "预置类型 canEdit=false",
+    "ok": true,
+    "evidence": "canEdit=false"
+   },
+   {
+    "name": "预置类型预览：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "预置类型预览：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 27 字"
+   },
+   {
+    "name": "预置：规则页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "服务端类型 → 预览页渲染",
+    "ok": true,
+    "evidence": "title=自营门店 canEdit=true 控件 1"
+   },
+   {
+    "name": "服务端类型 canEdit=true",
+    "ok": true,
+    "evidence": "canEdit=true"
+   },
+   {
+    "name": "服务端类型预览：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "服务端类型预览：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 43 字"
+   },
+   {
+    "name": "服务端：规则页签",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "「···」菜单只含删除（未执行）",
+    "ok": true,
+    "evidence": "[{\"k\":\"sheet\",\"items\":[\"删除\"],\"t\":1796898596218}]"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-预置.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-预置-rule.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-服务端.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-view-服务端-rule.png"
+  ],
+  "at": "2026-12-10T10:29:40.384Z"
+ },
+ {
+  "page": "compon/add/template-tool/index",
+  "title": "类型编辑（type-form?mode=edit，只看不存）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "预览「编辑」→ 编辑态",
+    "ok": true,
+    "evidence": "title=自营门店；分类 自营/未分类 idx=0；控件 1"
+   },
+   {
+    "name": "类型编辑：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "类型编辑：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 139 字"
+   },
+   {
+    "name": "图标库弹层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "新增控件：弹控件库或提示先命名",
+    "ok": true,
+    "evidence": "ctrlPop=true []"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-edit.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-edit-icons.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typeform-edit-ctrls.png"
+  ],
+  "at": "2026-12-10T10:29:59.755Z"
+ },
+ {
+  "page": "compon/list/catalog-list/index",
+  "title": "分类列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "类型列表「新增分类」→ 分类列表（预置在前只读）",
+    "ok": true,
+    "evidence": "预置 2，自建 1 total=1"
+   },
+   {
+    "name": "分类列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分类列表：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 30 字"
+   },
+   {
+    "name": "下拉刷新 / 触底只读",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/contents/66ab7b77e3442165c8776e8d 200; GET /sc/v1/sellers/{sid}/contents/66ab7b77e3442165c8776e8d 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1; GET /sc/v1/sellers/{sid}/catalogs 200 total=1 n=1"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/catalog-list.png"
+  ],
+  "at": "2026-12-10T10:30:16.236Z"
+ },
+ {
+  "page": "compon/list/select-type-list/index",
+  "title": "选择类型（type-list?mode=pick）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "选择类型宫格",
+    "ok": true,
+    "evidence": "入口=门店首页 onCreate；零售(3) / 电商(6) / 自营(1) / 未分类(1)"
+   },
+   {
+    "name": "选择类型：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "选择类型：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 93 字"
+   },
+   {
+    "name": "点类型 → 调用方创建页（带 type）或提示未配置路径",
+    "ok": true,
+    "evidence": "subpages/shop/shop-edit/index {\"from\":\"index\",\"type\":\"RESTAURANT\"} []"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-pick.png",
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/typelist-pick-next.png"
+  ],
+  "at": "2026-12-10T10:30:50.196Z"
+ },
+ {
+  "page": "main/index/index",
+  "title": "启动页（并入壳页 page-tabBar）",
+  "level": "V3",
+  "checks": [
+   {
+    "name": "启动即壳页：登录中显示「正在进入…」或已就绪",
+    "ok": true,
+    "evidence": "首帧 state=ready"
+   },
+   {
+    "name": "企微环境 → 登录后进入底栏",
+    "ok": true,
+    "evidence": "首页/互联/客户/数据/管理"
+   }
+  ],
+  "issues": [
+   "非企微 → 应用商城 market-list 属 A1（待定），新版提示「请在企业微信中打开」；开发者工具在企业微信模式下运行，非企微分支未运行验证"
+  ],
+  "shots": [],
+  "at": "2026-12-10T10:33:46.745Z"
+ },
+ {
+  "page": "[tab] pages/index",
+  "title": "首页 Tab（tab-home）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "首页 Tab：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "首页 Tab：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 677 字"
+   },
+   {
+    "name": "企业卡 + 头像行",
+    "ok": true,
+    "evidence": "企业=有 avatar=有"
+   },
+   {
+    "name": "职位：管理员显示活动卡 + 品牌数据卡",
+    "ok": true,
+    "evidence": "isAdmin=true 发起活动 4"
+   },
+   {
+    "name": "头像行 → 我的",
+    "ok": true,
+    "evidence": "pages/me/index"
+   },
+   {
+    "name": "管理员「查看信息」→ 商户详情",
+    "ok": true,
+    "evidence": "subpages/customer/seller-detail/index"
+   },
+   {
+    "name": "商户详情：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "商户详情：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 191 字"
+   },
+   {
+    "name": "下拉刷新保留旧数据并重取",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "首次进入引导弹窗",
+    "ok": true,
+    "evidence": "本企业 initApp 已含本 appId，未出现；写入 initApp 只在用户点击后（代码核）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/home-tab.png"
+  ],
+  "at": "2026-12-10T10:33:50.766Z"
+ },
+ {
+  "page": "pages/subpackage/success/index",
+  "title": "成功页（type=pay）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "支付成功页：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "支付成功页：渲染有内容且无 undefined/[object Object]",
+    "ok": true,
+    "evidence": "文字 24 字"
+   },
+   {
+    "name": "按钮「返回商城」「查看订单」",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "查看订单 → redirectTo 订单列表",
+    "ok": true,
+    "evidence": "pages/subpackage/order/order-list/index"
+   },
+   {
+    "name": "返回商城（market-list 未注册，A1）→ 回壳页",
+    "ok": true,
+    "evidence": "pages/page-tabBar/index"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/private/tmp/claude-502/s/776122844882/scratchpad/verify/r1/success-pay.png"
+  ],
+  "at": "2026-12-10T10:34:30.727Z"
+ }
+]
