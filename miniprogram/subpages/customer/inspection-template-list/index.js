@@ -8,20 +8,22 @@ const cnet = require('../../../services/cnet');
 const { getSellerId } = require('../../../utils/seller');
 const { formatDate } = require('../../../utils/util');
 const { go } = require('../../../utils/nav');
+const { canManage } = require('../lib/me');
 
 Page({
   behaviors: [pagedList],
-  data: { nameLike: '', sortDir: 'desc', choose: false, sellerId: '' },
+  data: { denied: false, nameLike: '', sortDir: 'desc', choose: false, sellerId: '' },
   async onLoad(q) {
     this.pageSize = 10;
     this.setData({ choose: q.choose === 'true' });
+    if (!(await canManage())) { this.setData({ denied: true }); return; }
     this.sellerId = await getSellerId().catch(() => '');
     this.setData({ sellerId: this.sellerId });
     this.reload();
   },
-  onShow() { if (this.shown) this.reload(); this.shown = true; },
-  onPullDownRefresh() { this.reload(); },
-  onReachBottom() { this.loadMore(); },
+  onShow() { if (this.shown && !this.data.denied) this.reload(); this.shown = true; },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.reload(); },
+  onReachBottom() { if (!this.data.denied) this.loadMore(); },
   async fetchPage({ pageNum, pageSize }) {
     const p = { pageNum, pageSize, sellerId: this.sellerId, sort: `createdTime,${this.data.sortDir}` };
     if (this.data.nameLike) p.nameLike = this.data.nameLike;

@@ -44,3 +44,4 @@ page { background: #fff; }
 .req { color: #ff4d4f; }
 .ipt { flex: 1; font-size: 28rpx; color: #999; }
 .ta { display: block; width: auto; height: 300rpx; padding: 24rpx; font-size: 28rpx; color: #999; }
+.denied { padding-top: 200rpx; }

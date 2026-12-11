@@ -11,12 +11,14 @@ const { toast } = require('../../utils/util');
 
 Page({
   data: {
+    denied: false,
     id: '', local: false, loading: true, error: '', sellerId: '', avatar: C.DEFAULT_AVATAR,
     employees: [], adminMap: {}, removing: false, checked: {}, saving: false,
   },
 
   async onLoad(query) {
     const local = query.local === '1';
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     this.setData({ id: query.id || '', local, removing: query.remove === '1', sellerId: await H.sellerId() });
     if (local) {
       this.staffs = [];

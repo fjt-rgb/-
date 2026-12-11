@@ -8,6 +8,7 @@
     "staff-grid": "./components/staff-grid/index",
     "trends-feed": "/components/trends-feed/index",
     "qrcode-popup": "./components/qrcode-popup/index",
-    "empty": "/components/empty/index"
+    "empty": "/components/empty/index",
+    "nav-header": "/components/nav-header/index"
   }
 }

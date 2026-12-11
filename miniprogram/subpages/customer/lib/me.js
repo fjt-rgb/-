@@ -15,4 +15,9 @@ async function getMe() {
   };
 }
 
-module.exports = { getMe };
+/** 客户模块管理页可用职位：管理 Tab 宫格「线上客户网络」root（components/tab-manage/menu.js），店员不可用 */
+const MANAGE_ROLES = ['ADMIN', 'AREA_MANAGER', 'MANAGER'];
+/** 页内权限（同门店 lib.isAdmin 做法）：职位读不到按无权限 */
+async function canManage() { return MANAGE_ROLES.includes((await getMe().catch(() => ({}))).position); }
+
+module.exports = { getMe, canManage, MANAGE_ROLES };

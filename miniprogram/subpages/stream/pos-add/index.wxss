@@ -17,3 +17,4 @@
 .x { margin-left: 12rpx; font-size: 30rpx; }
 .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .tag { margin: 6rpx 0 6rpx 10rpx; padding: 2rpx 14rpx; font-size: 22rpx; border-radius: 6rpx; background: var(--color-primary); color: #fff; }
+.denied { padding-top: 200rpx; }

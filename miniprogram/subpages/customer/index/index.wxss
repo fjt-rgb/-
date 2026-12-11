@@ -44,3 +44,4 @@
 .manage-title { font-size: 30rpx; color: #333; }
 .manage-desc { margin-top: 6rpx; font-size: 24rpx; line-height: 1.5; color: #999; }
 .manage-item .chev { margin-top: 14rpx; }
+.denied { padding-top: 200rpx; }

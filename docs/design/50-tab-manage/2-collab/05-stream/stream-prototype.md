@@ -22,7 +22,7 @@ sources: [miniprogram/subpages/stream/index.wxml, miniprogram/subpages/stream/in
 
 | 入口 | 落点 | 条件 |
 |---|---|---|
-| 管理 › 组织和协同 › 上下游 | 中枢 `subpages/stream/index` | 管理员 |
+| 管理 › 组织和协同 › 上下游 | 中枢 `subpages/stream/index` | 管理员；各页页内判 `ADMIN`，否则「仅企业管理员可用」（A47） |
 | 中枢 › 创建一个上下游 / 列表 › 新增上下游 | 公共类型选择页 `compon/type-list?mode=pick&type=STREAM_TYPE_MANAGE` → `space-form?kind=stream&type=&typeName=`（中枢多带 `from=index`） | 内置类型经 eventChannel `extraGroups` 传入 |
 | 中枢 › 企业全部上下游 / 查看全部 / 类型行 | `stream-list`（类型行带 `type=&name=`） | — |
 | 中枢 › 企业全部商家 | `stream-seller-list` | — |

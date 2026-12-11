@@ -6,13 +6,14 @@
  */
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/stream');
-const { loadTypeMap, streamView, batch, batchToast } = require('../utils');
+const { loadTypeMap, streamView, batch, batchToast, isAdmin } = require('../utils');
 const { go, openPage } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 
 Page({
   behaviors: [pagedList],
   data: {
+    denied: false,
     icons: {
       tag: 'https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg',
       trash: 'https://feibingassets.cdn.bcebos.com/iconfont/%E5%88%A0%E9%99%A4.svg',
@@ -26,6 +27,7 @@ Page({
   async onLoad(q) {
     this.kw = '';
     this.raws = {};
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     const t = await loadTypeMap().catch(() => ({ list: [], map: {} }));
     this.typeMap = t.map;
     const types = [{ id: '', name: '全部类型' }].concat(t.list.map((x) => ({ id: x.id, name: x.name })));
@@ -50,9 +52,9 @@ Page({
     return { total: res.total, data: (res.data || []).map((s) => { this.raws[s.id] = s; return streamView(s, this.typeMap); }) };
   },
   /** 原 useDidShow 每次显示都重拉（详情里解散 / 编辑后返回列表即更新） */
-  onShow() { if (this.shown) this.reload(); this.shown = true; },
-  onPullDownRefresh() { this.reload(); },
-  onReachBottom() { this.loadMore(); },
+  onShow() { if (this.shown && !this.data.denied) this.reload(); this.shown = true; },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.reload(); },
+  onReachBottom() { if (!this.data.denied) this.loadMore(); },
 
   /** filter-grid 再点已选项回传 ''（取消筛选） */
   onGroup(e) {

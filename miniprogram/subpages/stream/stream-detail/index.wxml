@@ -1,4 +1,9 @@
 <!-- 上下游详情（原 stream-detail）：info-shell 详情青色头，底部 上下游 / 设置 -->
+<block wx:if="{{denied}}">
+  <nav-header back theme="brand" title="上下游" />
+  <view class="denied"><empty text="仅企业管理员可用" /></view>
+</block>
+<block wx:else>
 <block wx:if="{{state !== 'ready'}}">
   <nav-header back theme="brand" title="上下游" />
   <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
@@ -81,3 +86,4 @@
     <view class="danger" hover-class="hover" bindtap="onDissolve">解散此上下游</view>
   </view>
 </info-shell>
+</block>

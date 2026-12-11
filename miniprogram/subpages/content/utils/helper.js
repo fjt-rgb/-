@@ -4,9 +4,12 @@
  */
 const whitelist = require('../../../config/whitelist');
 const { openPage, go } = require('../../../utils/nav');
-const { getSellerId } = require('../../../utils/seller');
+const { getSellerId, getStaffPosition } = require('../../../utils/seller');
 const { qy } = require('../../../utils/wx');
 const C = require('./const');
+
+/** 页内权限（同门店 lib.isAdmin）：素材只许企业管理员，规则见 components/tab-manage/menu.js 素材 root */
+async function isAdmin() { return (await getStaffPosition().catch(() => '')) === 'ADMIN'; }
 
 /** 素材表单多出「绑定商品 / 商品分类 / 创建人昵称」的企业（原 source-qw2-create SPECIAL_SELLER_ID） */
 const MATERIAL_PRODUCT_SELLERS = whitelist.materialProductSellers || ['wpV3cNDAAAa5pLikCaI4KbhtYUxy9whw'];
@@ -108,6 +111,7 @@ async function selectContacts(selectedUserIds) {
 const sellerId = () => getSellerId().catch(() => '');
 
 module.exports = {
+  isAdmin,
   MATERIAL_PRODUCT_SELLERS, SHOP_PRODUCT_SELLERS, PROMOTE_APPID, SHOP_APPID, PRODUCT_CLASSIFY, ROUTES,
   openMaterialDetail, openMaterialForm, pickType, createMaterial, createSpace, pickTags, toTagPayload, pickShop, openPicker, selectContacts, sellerId,
 };

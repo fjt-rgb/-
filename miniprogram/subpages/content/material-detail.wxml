@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
 <view wx:elif="{{loading}}" class="load-more">加载中…</view>
 
@@ -64,3 +66,4 @@
     <textarea class="ta" value="{{item.description}}" placeholder="视频号链接" disabled />
   </view>
 </view>
+</block>

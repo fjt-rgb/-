@@ -27,3 +27,4 @@ page { background: #eeeeee; }
 .link-hover { opacity: .6; }
 .fab-hover { opacity: .8; }
 .feed { padding: 0 24rpx 24rpx; }
+.denied { padding-top: 200rpx; }

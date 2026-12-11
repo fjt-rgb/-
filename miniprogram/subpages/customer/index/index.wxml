@@ -1,4 +1,6 @@
 <!-- 客户首页（复刻原 InfoPage：橙色头 + 头卡；客户 / 客户群 / 管理 底部图片 Tab） -->
+<view wx:if="{{denied}}" class="denied"><empty text="暂无权限，请联系管理员" /></view>
+<block wx:else>
 <info-shell title="客户" tabs="{{tabs}}" current="{{tab}}" hero="{{tab < 2}}"
   hero-icon="{{HEROES[tab].icon}}" hero-title="{{HEROES[tab].title}}" hero-desc="{{HEROES[tab].desc}}" bind:tab="onTab">
 
@@ -114,3 +116,4 @@
   </view>
 </info-shell>
 <date-range show="{{showRange}}" start="{{start}}" end="{{end}}" bind:close="onRangeClose" bind:confirm="onRangeOk" />
+</block>

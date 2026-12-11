@@ -42,7 +42,7 @@ function view(item, tab) {
 }
 
 Page({
-  data: { mode: 'bind', tabs: ['推广选品', '联盟选品'], tab: 0, keyword: '', list: [], loading: false, finished: false, error: '', added: {}, busy: '' },
+  data: { denied: false, mode: 'bind', tabs: ['推广选品', '联盟选品'], tab: 0, keyword: '', list: [], loading: false, finished: false, error: '', added: {}, busy: '' },
 
   async onLoad(query) {
     this.mode = query.mode === 'channel' ? 'channel' : 'bind';
@@ -50,6 +50,7 @@ Page({
     this.raw = [];
     this.nextKey = 1;
     this.selected = [];
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     const sellerId = await H.sellerId();
     this.appid = H.PROMOTE_APPID[sellerId] || H.PROMOTE_APPID.default;
     const tabs = ['推广选品', '联盟选品'].concat(H.SHOP_PRODUCT_SELLERS.includes(sellerId) ? ['小店选品'] : []);
@@ -61,7 +62,7 @@ Page({
     if (this.mode === 'channel') this.loadLinked();
     this.reload();
   },
-  onReachBottom() { this.load(false); },
+  onReachBottom() { if (!this.data.denied) this.load(false); },
 
   markAdded(ids) { const added = {}; ids.forEach((id) => { added[id] = true; }); this.setData({ added }); },
 

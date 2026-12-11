@@ -29,3 +29,4 @@ page { background: #f5f6f7; }
 .ipt { flex: 1; font-size: 28rpx; }
 .okbar { padding: 20rpx 32rpx; }
 .ok { height: 84rpx; line-height: 84rpx; text-align: center; color: #fff; background: #13c2c2; border-radius: 12rpx; font-size: 30rpx; }
+.denied { padding-top: 200rpx; }

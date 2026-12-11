@@ -1,4 +1,6 @@
 <!-- 上下游首页（原 subpages/stream/index）：InfoPage 三页签 上下游 / 商家 / 管理，橙色模块首页头 -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <info-shell title="{{sections[section].title}}" tabs="{{sections}}" current="{{section}}" hero="{{section < 2}}"
   hero-icon="{{heads[section].icon}}" hero-title="{{heads[section].title}}" hero-desc="{{heads[section].desc}}"
   create-text="{{section === 0 ? '上下游' : ''}}" create-icon="https://feibingassets.cdn.bcebos.com/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg"
@@ -111,3 +113,4 @@
     </view>
   </view>
 </info-shell>
+</block>

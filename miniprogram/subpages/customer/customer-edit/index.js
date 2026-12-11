@@ -4,10 +4,12 @@
  * 按表单顺序校验；发布与附件本期提示「功能开发中」（A13）
  */
 const cnet = require('../../../services/cnet');
+const { canManage } = require('../lib/me');
 
 Page({
-  data: {navTitle: '设置群发',  chatName: '', name: '', description: '', chats: [], chatIndex: -1, content: '#用户昵称#，🔥欢迎光临本店🔥', loading: true },
+  data: { denied: false, navTitle: '设置群发', chatName: '', name: '', description: '', chats: [], chatIndex: -1, content: '#用户昵称#，🔥欢迎光临本店🔥', loading: true },
   async onLoad() {
+    if (!(await canManage())) { this.setData({ denied: true }); return; }
     try {
       const res = await cnet.listGroupChats({ pageNum: 1, pageSize: 100, sort: 'createdTime,desc' }, { silent: true });
       this.setData({ chats: (res.data || []).map((g) => ({ id: g.id, name: g.name || '未命名群聊' })) });

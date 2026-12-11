@@ -14,19 +14,21 @@ const { toast, confirm } = require('../../utils/util');
 Page({
   behaviors: [pagedList],
   data: {
+    denied: false,
     loading0: true, error0: '', root: null, system: false, product: false,
     path: [], children: [], childrenLoading: false, removing: false, sheet: { show: false, edit: false, name: '', cover: [] }, checked: {}, icon: C.CHANNEL_ICON, sellerId: '', customTypes: [],
   },
 
   async onLoad(query) {
     this.rootId = query.id || '';
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     H.sellerId().then((sellerId) => this.setData({ sellerId }));
     svc.listCustomTypes('FILE_TYPETWO_MANAGE').then((t) => this.setData({ customTypes: t.map((x) => ({ id: x.id, title: x.title })) })).catch(() => {});
     this.loadRoot();
   },
-  onShow() { if (this._dirty) { this._dirty = false; this.refresh(); } },
-  onPullDownRefresh() { this.refresh(); },
-  onReachBottom() { if (this.data.path.length) this.loadMore(); },
+  onShow() { if (this._dirty && !this.data.denied) { this._dirty = false; this.refresh(); } },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.refresh(); },
+  onReachBottom() { if (this.data.path.length && !this.data.denied) this.loadMore(); },
 
   async loadRoot() {
     this.setData({ loading0: true, error0: '' });

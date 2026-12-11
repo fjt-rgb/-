@@ -5,20 +5,21 @@
  */
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/stream');
-const { loadTypeMap, streamView, sellerView } = require('../utils');
+const { loadTypeMap, streamView, sellerView, isAdmin } = require('../utils');
 const { onInit, emitBack } = require('../../../utils/nav');
 
 const TITLES = { streamGroup: '选择分组', stream: '选择上下游', seller: '选择商家' };
 
 Page({
   behaviors: [pagedList],
-  data: { title: '选择上下游', kind: 'stream', mode: 'multi', checked: {}, count: 0, groups: [], groupState: 'loading' },
+  data: { denied: false, title: '选择上下游', kind: 'stream', mode: 'multi', checked: {}, count: 0, groups: [], groupState: 'loading' },
   pageSize: 20,
 
   onLoad(q) {
     const kind = TITLES[q.kind] ? q.kind : 'stream';
     const mode = q.mode === 'single' || kind === 'streamGroup' ? 'single' : 'multi';
     this.setData({ kind, mode, title: TITLES[kind] });
+    this.gate = isAdmin().then((ok) => { if (!ok) this.setData({ denied: true }); return ok; });
     this.kw = '';
     this.picked = {};
     this.initialIds = [];
@@ -44,6 +45,7 @@ Page({
   async start() {
     if (this.started) return;
     this.started = true;
+    if (!(await this.gate)) return;
     if (this.data.kind === 'streamGroup') { this.loadGroups(); return; }
     if (this.data.kind === 'stream') this.typeMap = (await loadTypeMap().catch(() => ({ map: {} }))).map;
     this.reload();
@@ -70,8 +72,8 @@ Page({
   cache(s) { this.raws = this.raws || {}; this.raws[s.id] = s; },
 
   onSearch(e) { this.kw = e.detail.value; this.reload(); },
-  onPullDownRefresh() { if (this.data.kind === 'streamGroup') this.loadGroups().finally(() => wx.stopPullDownRefresh()); else this.reload(); },
-  onReachBottom() { if (this.data.kind !== 'streamGroup') this.loadMore(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } if (this.data.kind === 'streamGroup') this.loadGroups().finally(() => wx.stopPullDownRefresh()); else this.reload(); },
+  onReachBottom() { if (this.data.kind !== 'streamGroup' && !this.data.denied) this.loadMore(); },
 
   toggle(id, obj) {
     const checked = { ...this.data.checked };

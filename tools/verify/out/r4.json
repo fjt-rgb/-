@@ -1248,381 +1248,6 @@
   "done": true
  },
  {
-  "page": "stream-seller-list",
-  "title": "商家列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/stream/stream-seller-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/stream-seller-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "subpages/stream/stream-seller-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/stream-seller-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1449 字；GET /sc/v1/sellers 200 total=7576 n=20"
-   },
-   {
-    "name": "[记] 列表",
-    "ok": true,
-    "evidence": "20 条 total=7576"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers 200 total=753 n=20"
-   },
-   {
-    "name": "排序",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers 200 total=753 n=20 · UI sheet:[按添加时间排序 ↓|按门店数排序|按客户总数排序|按昨日新增排序|按7日新增排序]"
-   },
-   {
-    "name": "批量全选",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "点行 → 商户详情",
-    "ok": true,
-    "evidence": "→ subpages/customer/seller-detail/index?id=wpV3cNDAAA7uJTT1veiV3iOB&role=DEFAULT"
-   },
-   {
-    "name": "parentId 入口：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "parentId 入口：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "parentId 入口：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "parentId 入口：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 19 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; POST /sc/v1/sellers/{sid}/vinci_seller_shop_count_stat/statistics 200"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": ""
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T14:05:56.808Z",
-  "keys": [
-   "subpages/stream/stream-seller-list/index"
-  ],
-  "done": true
- },
- {
-  "page": "stream-seller-detail",
-  "title": "商家详情",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/stream/stream-seller-detail/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/stream-seller-detail/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "5 个请求"
-   },
-   {
-    "name": "subpages/stream/stream-seller-detail/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/stream-seller-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 206 字；GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/opportunity 200 total=0 n=0; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0; GET /sc/v1/sellers/{sid}/clues 200 total=0 n=0; GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
-   },
-   {
-    "name": "页签 1",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "页签 2",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "关联子页",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "二维码",
-    "ok": true,
-    "evidence": "UI toast:暂未查询到商户二维码"
-   },
-   {
-    "name": "[记] 切换管理员 / 阶段 / 标签写库",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T14:06:50.245Z",
-  "keys": [
-   "subpages/stream/stream-seller-detail/index"
-  ],
-  "done": true
- },
- {
-  "page": "stream-group-list",
-  "title": "上下游分组",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/stream/group-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/group-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "7 个请求"
-   },
-   {
-    "name": "subpages/stream/group-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=2 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=2 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
-   },
-   {
-    "name": "[记] stream 一级",
-    "ok": true,
-    "evidence": "6 组"
-   },
-   {
-    "name": "进二级",
-    "ok": true,
-    "evidence": "→ subpages/stream/group-list/index?kind=stream&level=2&pid=694c9df31fb74206ab92efa5&name=%E6%B5%8B%E8%AF%952"
-   },
-   {
-    "name": "二级：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "二级：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "二级：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "二级：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 62 字；GET /sc/v1/sellers/{sid}/catalogs/694c9df31fb74206ab92efa5 200; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "点卡进详情",
-    "ok": true,
-    "evidence": "→ subpages/stream/stream-detail/index?id=694bd98bc3242c04b5e6a19c"
-   },
-   {
-    "name": "添加 → 选择页",
-    "ok": true,
-    "evidence": "→ subpages/stream/picker/index?kind=stream&mode=multi"
-   },
-   {
-    "name": "[记] 添加 / 移除 / 改名 / 删组",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T14:09:10.284Z",
-  "keys": [
-   "subpages/stream/stream-group-list/index"
-  ],
-  "done": true
- },
- {
-  "page": "merchant-group-list",
-  "title": "商家分组",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/stream/group-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/group-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "4 个请求"
-   },
-   {
-    "name": "subpages/stream/group-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 26 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3; GET /sc/v1/sellers 200 total=11 n=1; GET /sc/v1/sellers 200 total=0 n=0; GET /sc/v1/sellers 200 total=0 n=0"
-   },
-   {
-    "name": "[记] merchant 一级",
-    "ok": true,
-    "evidence": "3 组"
-   },
-   {
-    "name": "进二级",
-    "ok": true,
-    "evidence": "→ subpages/stream/group-list/index?kind=merchant&level=2&pid=68300b8eb9fa2b79bf1a3c52&name=%E6%B5%8B%E8%AF%95%E5%88"
-   },
-   {
-    "name": "二级：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "二级：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "二级：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "二级：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 823 字；GET /sc/v1/sellers/{sid}/catalogs/68300b8eb9fa2b79bf1a3c52 200; GET /sc/v1/sellers 200 total=11 n=11"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "点卡进详情",
-    "ok": true,
-    "evidence": "→ subpages/customer/seller-detail/index?id=wpV3cNDAAAeJ-vsx5Mef-Fox"
-   },
-   {
-    "name": "添加 → 选择页",
-    "ok": true,
-    "evidence": "→ subpages/stream/picker/index?kind=seller&mode=multi"
-   },
-   {
-    "name": "[记] 添加 / 移除 / 改名 / 删组",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T14:09:47.980Z",
-  "keys": [
-   "subpages/stream/template-group-list-merchant/index"
-  ],
-  "done": true
- },
- {
-  "page": "stream-detail",
-  "title": "上下游详情",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/stream/stream-detail/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/stream-detail/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "3 个请求"
-   },
-   {
-    "name": "subpages/stream/stream-detail/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/stream/stream-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 168 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200"
-   },
-   {
-    "name": "页签 1",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "[记] 动态 / 员工数",
-    "ok": true,
-    "evidence": "动态 0；成员 1"
-   },
-   {
-    "name": "选择已有商家（动作面板第 2 项）",
-    "ok": true,
-    "evidence": "→ subpages/stream/picker/index?kind=seller&mode=multi 预选 0"
-   },
-   {
-    "name": "分组选择",
-    "ok": true,
-    "evidence": "→ subpages/stream/picker/index?kind=streamGroup&mode=single"
-   },
-   {
-    "name": "「…」菜单（取消）",
-    "ok": true,
-    "evidence": "UI sheet:[编辑|删除]"
-   },
-   {
-    "name": "[记] 加 / 移商家、分组 / 标签回写、解散",
-    "ok": true,
-    "evidence": "V5"
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T14:38:14.236Z",
-  "keys": [
-   "subpages/stream/stream-detail/index"
-  ],
-  "done": true
- },
- {
   "page": "task-index",
   "title": "任务首页",
   "level": "V4",
@@ -1831,65 +1456,6 @@
   "at": "2026-12-10T16:40:06.685Z",
   "keys": [
    "subpages/task/plan-detail/index"
-  ],
-  "done": true
- },
- {
-  "page": "stream-group-picker",
-  "title": "上下游分组单选",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "起点：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "起点：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "6 个请求"
-   },
-   {
-    "name": "起点：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
-   },
-   {
-    "name": "分组单选：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "分组单选：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "分组单选：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "分组单选：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
-   },
-   {
-    "name": "不选择分组回传",
-    "ok": true,
-    "evidence": ""
-   }
-  ],
-  "issues": [],
-  "shots": [],
-  "at": "2026-12-10T17:18:18.452Z",
-  "keys": [
-   "subpages/stream/group-select-list/index"
   ],
   "done": true
  },
@@ -2628,7 +2194,7 @@
    {
     "name": "subpages/stream/index：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1"
+    "evidence": "文字 319 字；POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=2 n=2; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers 200 total=67 n=1"
    },
    {
     "name": "页签 1",
@@ -2692,8 +2258,10 @@
    }
   ],
   "issues": [],
-  "shots": [],
-  "at": "2026-12-10T18:10:46.683Z",
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r4/stream-index-stream-index.png"
+  ],
+  "at": "2026-12-11T02:31:38.266Z",
   "keys": [
    "subpages/stream/index"
   ],
@@ -2767,9 +2335,216 @@
   ],
   "issues": [],
   "shots": [],
-  "at": "2026-12-10T18:12:10.615Z",
+  "at": "2026-12-11T02:33:02.197Z",
   "keys": [
    "subpages/stream/stream-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-detail",
+  "title": "上下游详情",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "3 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 168 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 动态 / 员工数",
+    "ok": true,
+    "evidence": "动态 0；成员 1"
+   },
+   {
+    "name": "选择已有商家（动作面板第 2 项）",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=seller&mode=multi 预选 0"
+   },
+   {
+    "name": "分组选择",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=streamGroup&mode=single"
+   },
+   {
+    "name": "「…」菜单（取消）",
+    "ok": true,
+    "evidence": "UI sheet:[编辑|删除]"
+   },
+   {
+    "name": "[记] 加 / 移商家、分组 / 标签回写、解散",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-11T02:33:28.966Z",
+  "keys": [
+   "subpages/stream/stream-detail/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-seller-list",
+  "title": "商家列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-seller-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-seller-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1449 字；GET /sc/v1/sellers 200 total=7576 n=20"
+   },
+   {
+    "name": "[记] 列表",
+    "ok": true,
+    "evidence": "20 条 total=7576"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=753 n=20"
+   },
+   {
+    "name": "排序",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers 200 total=753 n=20 · UI sheet:[按添加时间排序 ↓|按门店数排序|按客户总数排序|按昨日新增排序|按7日新增排序]"
+   },
+   {
+    "name": "批量全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点行 → 商户详情",
+    "ok": true,
+    "evidence": "→ subpages/customer/seller-detail/index?id=wpV3cNDAAA7uJTT1veiV3iOB&role=DEFAULT"
+   },
+   {
+    "name": "parentId 入口：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "parentId 入口：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "parentId 入口：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "parentId 入口：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 19 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-11T02:33:59.647Z",
+  "keys": [
+   "subpages/stream/stream-seller-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-seller-detail",
+  "title": "商家详情",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/stream-seller-detail/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-detail/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "5 个请求"
+   },
+   {
+    "name": "subpages/stream/stream-seller-detail/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/stream-seller-detail/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 206 字；GET /sc/v1/sellers/{sid} 200; GET /sc/v1/sellers/{sid}/opportunity 200 total=0 n=0; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0; GET /sc/v1/sellers/{sid}/clues 200 total=0 n=0; GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "页签 1",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "页签 2",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "关联子页",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "二维码",
+    "ok": true,
+    "evidence": "UI toast:暂未查询到商户二维码"
+   },
+   {
+    "name": "[记] 切换管理员 / 阶段 / 标签写库",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-11T02:34:33.971Z",
+  "keys": [
+   "subpages/stream/stream-seller-detail/index"
   ],
   "done": true
  },
@@ -2796,7 +2571,7 @@
    {
     "name": "编辑回显：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 55 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200"
+    "evidence": "文字 61 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200"
    },
    {
     "name": "新建：无脚本异常",
@@ -2816,7 +2591,7 @@
    {
     "name": "新建：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 71 字；"
+    "evidence": "文字 77 字；"
    },
    {
     "name": "缺项提交 → 切 Tab 提示（不写）",
@@ -2831,7 +2606,7 @@
   ],
   "issues": [],
   "shots": [],
-  "at": "2026-12-10T18:12:38.069Z",
+  "at": "2026-12-11T02:34:49.965Z",
   "keys": [
    "subpages/stream/stream-add/index"
   ],
@@ -2860,7 +2635,7 @@
    {
     "name": "新建联盟：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 48 字；"
+    "evidence": "文字 53 字；"
    },
    {
     "name": "页签切换",
@@ -2880,7 +2655,7 @@
   ],
   "issues": [],
   "shots": [],
-  "at": "2026-12-10T18:12:56.693Z",
+  "at": "2026-12-11T02:35:08.926Z",
   "keys": [
    "subpages/union/union-add/index"
   ],
@@ -2909,7 +2684,7 @@
    {
     "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+    "evidence": "文字 319 字；POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
    },
    {
     "name": "stream 选择：无脚本异常",
@@ -2959,7 +2734,7 @@
    {
     "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 319 字；GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+    "evidence": "文字 319 字；POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
    },
    {
     "name": "seller 选择：无脚本异常",
@@ -2994,9 +2769,68 @@
   ],
   "issues": [],
   "shots": [],
-  "at": "2026-12-10T18:13:10.125Z",
+  "at": "2026-12-11T02:35:22.501Z",
   "keys": [
    "subpages/stream/template-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-group-picker",
+  "title": "上下游分组单选",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "起点：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "6 个请求"
+   },
+   {
+    "name": "起点：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "起点：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 319 字；POST /sc/v1/sellers/{sid}/common_seller_stat/statistics 200; GET /sc/v1/sellers/{sid}/spaces 200 total=8 n=1; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers/{sid}/footprints 200 total=2 n=2; GET /sc/v1/sellers 200 total=67 n=1; GET /sc/v1/sellers 200 total=7576 n=1"
+   },
+   {
+    "name": "分组单选：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分组单选：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "分组单选：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "分组单选：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
+   },
+   {
+    "name": "不选择分组回传",
+    "ok": true,
+    "evidence": ""
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-11T02:35:50.687Z",
+  "keys": [
+   "subpages/stream/group-select-list/index"
   ],
   "done": true
  },
@@ -3023,7 +2857,7 @@
    {
     "name": "subpages/stream/pos-add/index：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 67 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3"
+    "evidence": "文字 72 字；GET /sc/v1/sellers/{sid}/spaces/694c9b5ac3242c04b5e6be9e 200; GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3"
    },
    {
     "name": "页签",
@@ -3048,9 +2882,177 @@
   ],
   "issues": [],
   "shots": [],
-  "at": "2026-12-10T18:13:38.077Z",
+  "at": "2026-12-11T02:36:07.026Z",
   "keys": [
    "subpages/stream/pos-add/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "stream-group-list",
+  "title": "上下游分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/group-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "7 个请求"
+   },
+   {
+    "name": "subpages/stream/group-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 47 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=2 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=2 n=1; GET /sc/v1/sellers/{sid}/spaces 200 total=0 n=0"
+   },
+   {
+    "name": "[记] stream 一级",
+    "ok": true,
+    "evidence": "6 组"
+   },
+   {
+    "name": "进二级",
+    "ok": true,
+    "evidence": "→ subpages/stream/group-list/index?kind=stream&level=2&pid=694c9df31fb74206ab92efa5&name=%E6%B5%8B%E8%AF%952"
+   },
+   {
+    "name": "二级：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "二级：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 62 字；GET /sc/v1/sellers/{sid}/catalogs/694c9df31fb74206ab92efa5 200; GET /sc/v1/sellers/{sid}/spaces 200 total=1 n=1"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡进详情",
+    "ok": true,
+    "evidence": "→ subpages/stream/stream-detail/index?id=694bd98bc3242c04b5e6a19c"
+   },
+   {
+    "name": "添加 → 选择页",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=stream&mode=multi"
+   },
+   {
+    "name": "[记] 添加 / 移除 / 改名 / 删组",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-11T02:36:21.824Z",
+  "keys": [
+   "subpages/stream/stream-group-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "merchant-group-list",
+  "title": "商家分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/stream/group-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "4 个请求"
+   },
+   {
+    "name": "subpages/stream/group-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/stream/group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 26 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=3 n=3; GET /sc/v1/sellers 200 total=11 n=1; GET /sc/v1/sellers 200 total=0 n=0; GET /sc/v1/sellers 200 total=0 n=0"
+   },
+   {
+    "name": "[记] merchant 一级",
+    "ok": true,
+    "evidence": "3 组"
+   },
+   {
+    "name": "进二级",
+    "ok": true,
+    "evidence": "→ subpages/stream/group-list/index?kind=merchant&level=2&pid=68300b8eb9fa2b79bf1a3c52&name=%E6%B5%8B%E8%AF%95%E5%88"
+   },
+   {
+    "name": "二级：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "二级：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "二级：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 823 字；GET /sc/v1/sellers/{sid}/catalogs/68300b8eb9fa2b79bf1a3c52 200; GET /sc/v1/sellers 200 total=11 n=11"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "点卡进详情",
+    "ok": true,
+    "evidence": "→ subpages/customer/seller-detail/index?id=wpV3cNDAAAeJ-vsx5Mef-Fox"
+   },
+   {
+    "name": "添加 → 选择页",
+    "ok": true,
+    "evidence": "→ subpages/stream/picker/index?kind=seller&mode=multi"
+   },
+   {
+    "name": "[记] 添加 / 移除 / 改名 / 删组",
+    "ok": true,
+    "evidence": "V5"
+   }
+  ],
+  "issues": [],
+  "shots": [],
+  "at": "2026-12-11T02:36:56.877Z",
+  "keys": [
+   "subpages/stream/template-group-list-merchant/index"
   ],
   "done": true
  }

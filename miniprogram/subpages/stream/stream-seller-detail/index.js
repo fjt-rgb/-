@@ -5,7 +5,7 @@
  * 外壳用公共 info-shell（theme=brand 青色头 + 底部图片页签，商家图标按原 tabList）；头卡码图标用 info-shell qr-custom，点按走本页 onQr。
  */
 const svc = require('../../../services/stream');
-const { pickStaffs, parse } = require('../utils');
+const { pickStaffs, parse, isAdmin } = require('../utils');
 const { toast, formatDate } = require('../../../utils/util');
 const { openPage } = require('../../../utils/nav');
 const { getSellerId } = require('../../../utils/seller');
@@ -17,6 +17,7 @@ const TAG_CODE = 'MERCHANT_TAG';
 
 Page({
   data: {
+    denied: false,
     id: '', state: 'loading', section: 0, info: {}, owner: '', corpid: '', stages: svc.STAGES, stageIdx: -1,
     tags: [], basic: [], subTabs: ['基础信息', '关联商机', '关联客户', '关联线索', '关联上下游'], subIdx: 0, related: [[], [], [], [], []], relatedLoaded: false,
     sections: [
@@ -28,12 +29,13 @@ Page({
     empties: ['', '暂无关联商机', '暂无关联客户', '暂无关联线索', '暂无关联上下游'],
   },
 
-  onLoad(q) {
+  async onLoad(q) {
     this.setData({ id: q.id });
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     this.load();
     this.loadRelated();
   },
-  onPullDownRefresh() { Promise.all([this.load(), this.loadRelated()]).finally(() => wx.stopPullDownRefresh()); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } Promise.all([this.load(), this.loadRelated()]).finally(() => wx.stopPullDownRefresh()); },
 
   async load() {
     try {

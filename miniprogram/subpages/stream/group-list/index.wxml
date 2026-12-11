@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <block wx:if="{{level === 1}}">
   <view wx:if="{{groupState === 'loading'}}" class="load-more">加载中…</view>
   <empty wx:elif="{{groupState === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="loadGroups" />
@@ -31,4 +33,5 @@
   <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
   <bottom-bar wx:if="{{removeMode}}" cancel-text="取消" confirm-text="移除（{{checkedCount}}）" bind:cancel="cancelRemove" bind:confirm="confirmRemove" />
   <bottom-bar wx:else confirm-text="添加{{noun}}" bind:confirm="onAddItems" />
+</block>
 </block>

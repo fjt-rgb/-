@@ -8,6 +8,7 @@ const cnet = require('../../../services/cnet');
 const { getSellerId } = require('../../../utils/seller');
 const { go, openPage } = require('../../../utils/nav');
 const { ICON } = require('../lib/consts');
+const { canManage } = require('../lib/me');
 
 function askName(title, value = '') {
   return new Promise((resolve) => {
@@ -20,9 +21,11 @@ function askName(title, value = '') {
 
 Page({
   behaviors: [pagedList],
-  data: { level: 1, catalog: null, catalogs: [], cState: 'loading', ICON, sellerId: '', removing: false, checked: {}, checkedCount: 0, busy: false },
+  data: { denied: false, level: 1, catalog: null, catalogs: [], cState: 'loading', ICON, sellerId: '', removing: false, checked: {}, checkedCount: 0, busy: false },
   async onLoad(q) {
     this.pageSize = 20;
+    this.gate = canManage().then((ok) => { if (!ok) this.setData({ denied: true }); return ok; });
+    if (!(await this.gate)) return;
     this.setData({ sellerId: await getSellerId().catch(() => '') });
     if (q.id) {
       this.setData({ level: 2, catalog: { id: q.id, name: decodeURIComponent(q.name || '') } });
@@ -32,9 +35,9 @@ Page({
       wx.setNavigationBarTitle({ title: '客户群分组' });
     }
   },
-  onShow() { if (this.data.level === 1) this.loadCatalogs(); },
-  onPullDownRefresh() { if (this.data.level === 1) this.loadCatalogs().finally(() => wx.stopPullDownRefresh()); else this.reload(); },
-  onReachBottom() { if (this.data.level === 2) this.loadMore(); },
+  async onShow() { if (this.data.level === 1 && await this.gate) this.loadCatalogs(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } if (this.data.level === 1) this.loadCatalogs().finally(() => wx.stopPullDownRefresh()); else this.reload(); },
+  onReachBottom() { if (this.data.level === 2 && !this.data.denied) this.loadMore(); },
 
   /* ---------- 一级 ---------- */
   async loadCatalogs() {

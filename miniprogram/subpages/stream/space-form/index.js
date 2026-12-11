@@ -6,14 +6,14 @@
  */
 const svc = require('../../../services/stream');
 const connectSvc = require('../../../services/connect');
-const { pickStaffs } = require('../utils');
+const { pickStaffs, isAdmin } = require('../utils');
 const { getSellerId, getStaffInfo } = require('../../../utils/seller');
 const { toast } = require('../../../utils/util');
 const { openPage } = require('../../../utils/nav');
 
 Page({
   data: {
-    navTitle: '添加上下游', navH: 0,
+    navTitle: '添加上下游', navH: 0, denied: false,
     kind: 'stream', id: '', type: '', typeName: '', parentId: '', parentName: '', from: '',
     tab: 0, tabs: [], saving: false, state: 'ready', sellerId: '',
     form: { name: '', brief: '', expectNum: '', cover: [], catalog: null, staffs: [], tags: [] },
@@ -24,6 +24,8 @@ Page({
   async onLoad(q) {
     const kind = q.kind === 'union' ? 'union' : 'stream';
     const typeName = decodeURIComponent(q.typeName || '');
+    // 上下游只许企业管理员；联盟（kind=union，互联 Tab 入口）不属上下游模块，不在此门控
+    if (kind === 'stream' && !(await isAdmin())) { this.setData({ denied: true, navTitle: q.id ? '编辑上下游' : '添加上下游' }); return; }
     this.setData({
       kind, id: q.id || '', type: q.type || '', typeName, parentId: q.parentId || '', from: q.from || '',
       tabs: kind === 'union' ? ['联盟', '设置'] : ['基本信息', '设置'],

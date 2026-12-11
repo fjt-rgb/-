@@ -3,7 +3,7 @@ title: 素材 总览
 subtitle: 管理 › 线上客户网络 › 素材（仅管理员）· 内容库 · 素材 · 频道三类内容资产 · 32 个原页面合并为 14 个原生页
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [src/pages/tool/index.tsx, src/subpages/source/index.tsx, src/subpages/source/constants.ts, src/subpages/source/source-list/index.tsx, src/subpages/source/content-depot-list/index.tsx, src/subpages/source/source-detailXin/index.tsx, src/subpages/channel/channel-two-list/index.tsx, src/subpages/channel/channel-group-list/index.tsx, docs/design/99-appendix/page-lists/mod-90-content.txt]
 ---
 
@@ -48,8 +48,8 @@ sources: [src/pages/tool/index.tsx, src/subpages/source/index.tsx, src/subpages/
 
 | 职位 | 看到什么 |
 |---|---|
-| 管理员 | 管理 Tab 的「素材」入口与全部页面；页面内不再做二次角色判断 |
-| 区域经理 / 店长 / 其他 | 无入口；可能作为内容库成员出现在名单里 |
+| 管理员 | 管理 Tab 的「素材」入口与全部页面 |
+| 区域经理 / 店长 / 其他 | 无入口；直达任一页显示「仅企业管理员可用」（A47）；可能作为内容库成员出现在名单里 |
 | 指定企业 | 素材表单多出绑定商品 / 商品分类 / 创建人昵称；商品选择多出「小店选品」页签（名单在 `config/whitelist.js`） |
 
 ## 三 · 核心能力

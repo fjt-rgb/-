@@ -19,3 +19,4 @@ page { background: #f5f6f7; }
 .tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
 .tag { margin: 0 10rpx 6rpx 0; padding: 0 12rpx; font-size: 22rpx; line-height: 36rpx; color: #13c2c2; background: #e7f9f9; border-radius: 6rpx; }
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #999; border-right: 3rpx solid #999; transform: rotate(45deg); margin-left: 8rpx; flex: none; }
+.denied { padding-top: 200rpx; }

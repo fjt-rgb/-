@@ -1,5 +1,7 @@
 <!-- 选择素材 / 内容库 / 频道 / 分组（G5 对齐门店选择页）：nav-header 青色头；行首勾选；底栏「取消 / 确定（N）」一次回传 -->
 <nav-header title="{{meta.title}}" theme="brand" back />
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <search-bar wx:if="{{meta.search}}" placeholder="{{meta.search}}" bind:search="onSearch" />
 <view class="list">
   <view wx:for="{{list}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="onTap">
@@ -16,3 +18,4 @@
   <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
 </view>
 <bottom-bar wx:if="{{mode === 'multi'}}" cancel-text="取消" confirm-text="确定（{{count}}）" bind:cancel="onCancel" bind:confirm="onConfirm" />
+</block>

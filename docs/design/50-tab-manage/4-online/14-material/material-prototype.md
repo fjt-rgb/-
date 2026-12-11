@@ -20,7 +20,7 @@ sources: [miniprogram/components/tab-manage/menu.js, miniprogram/subpages/conten
 
 | 入口 | 落点 | 条件 |
 |---|---|---|
-| 管理 Tab › 线上客户网络 › 素材 | `subpages/content/index` | 菜单 `root: ['ADMIN']`（`components/tab-manage/menu.js`）；页内不判权 |
+| 管理 Tab › 线上客户网络 › 素材 | `subpages/content/index` | 菜单 `root: ['ADMIN']`（`components/tab-manage/menu.js`）；各页页内判 `ADMIN`，否则「仅企业管理员可用」（A47） |
 | 门户「创建一个内容库」/ 内容库列表「+ 新增内容库」 | 公共选择类型页 `/compon/type-list/index?mode=pick&type=CONTENT_TYPE_MANAGE` → `space-form?typeId&typeTitle` | 门户创建成功后进 `space-list` |
 | 门户「创建一个素材」/ 素材列表「+ 新增素材」 | `type-list?mode=pick&type=FILE_TYPETWO_MANAGE` → `material-form?form=attach|block&typeId` | 选视频号不进表单（A12） |
 | 门户「创建一个频道」 | `channel-form`，保存后进 `channel-list` | — |

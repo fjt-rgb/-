@@ -16,3 +16,4 @@ page { background: #f5f6f7; }
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #999; border-right: 3rpx solid #999; transform: rotate(45deg); flex: none; }
 .chev.dn { transform: rotate(135deg); }
 .none { padding: 20rpx 24rpx; font-size: 24rpx; color: #999; border-top: 1rpx solid #f5f6f7; }
+.denied { padding-top: 200rpx; }

@@ -3,7 +3,7 @@ title: 上下游 架构
 subtitle: 原生路由 · 组件组成 · 接口 · 数据对象与枚举 · 存储 · 硬约束 · 原页面去向
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [src/pages/tool/index.tsx, src/subpages/stream/index.tsx, src/subpages/stream/*/index.tsx, src/constants/typeList.ts, src/config/let.ts, taro-base/config/api.ts, taro-base/services/sc/sellerSpace.ts, taro-base/services/sc/seller.ts, taro-base/components/InfoPage/index.tsx, docs/design/_legacy/20-interconnect/ic-architecture.md, docs/design/_legacy/20-interconnect/ic-implementation.md]
 ---
 
@@ -82,7 +82,7 @@ sources: [src/pages/tool/index.tsx, src/subpages/stream/index.tsx, src/subpages/
 
 | 约束 | 内容 |
 |---|---|
-| 职位 | 仅 `ADMIN`（管理 Tab「组织和协同」分组 `root:['ADMIN']`） |
+| 职位 | 仅 `ADMIN`（管理 Tab「组织和协同」分组 `root:['ADMIN']`）；本节点 9 页 `onLoad` 先 `utils.isAdmin()`，非管理员只显示「仅企业管理员可用」、不发业务请求（同门店做法；`space-form` 只门控 `kind=stream`，`kind=union` 属互联 Tab；A47） |
 | 企业微信 | 选人、通讯录名依赖企微能力，企业微信外不进入 |
 | 联盟排除 | 总数、列表、选择页都带 `notTypes=<五种联盟>`（D11） |
 | 白名单 | 商家列表对一个固定企业不带 `facilitatorId`，企业 id 读 `config/whitelist.js` |

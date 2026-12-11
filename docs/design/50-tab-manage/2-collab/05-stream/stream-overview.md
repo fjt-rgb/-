@@ -3,7 +3,7 @@ title: 上下游 总览
 subtitle: 管理 › 组织和协同 › 上下游：上下游空间、商家、两级分组 · 页面树 · 职位差异
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [src/pages/tool/index.tsx, src/subpages/stream/index.tsx, src/subpages/stream/*/index.tsx, taro-base/components/InfoPage/index.tsx, docs/design/_legacy/20-interconnect/ic-overview.md, docs/design/_legacy/20-interconnect/ic-implementation.md]
 ---
 
@@ -47,7 +47,7 @@ sources: [src/pages/tool/index.tsx, src/subpages/stream/index.tsx, src/subpages/
 | 职位 | 看到什么 |
 |---|---|
 | 管理员 | 管理 Tab 有「上下游」入口，全部功能 |
-| 区域经理 / 店长 / 店员 | 管理 Tab 不显示「组织和协同」里的上下游（见 [管理 Tab](../../manage-overview.md)） |
+| 区域经理 / 店长 / 店员 | 管理 Tab 不显示「组织和协同」里的上下游（见 [管理 Tab](../../manage-overview.md)）；直达任一页显示「仅企业管理员可用」（A47） |
 
 ## 三 · 核心能力
 

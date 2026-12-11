@@ -38,3 +38,4 @@
 .m-name { font-size: 30rpx; color: #333; }
 .m-desc { margin-top: 6rpx; font-size: 24rpx; color: #999; }
 .m-item .chev { margin-top: 18rpx; }
+.denied { padding-top: 200rpx; }

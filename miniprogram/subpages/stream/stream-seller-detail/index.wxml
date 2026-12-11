@@ -1,4 +1,9 @@
 <!-- 商家详情（原 stream-seller-detail）：info-shell 详情青色头，底部 商家 / 设置 -->
+<block wx:if="{{denied}}">
+  <nav-header back theme="brand" title="商家" />
+  <view class="denied"><empty text="仅企业管理员可用" /></view>
+</block>
+<block wx:else>
 <block wx:if="{{state !== 'ready'}}">
   <nav-header back theme="brand" title="商家" />
   <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
@@ -71,3 +76,4 @@
     </view>
   </view>
 </info-shell>
+</block>

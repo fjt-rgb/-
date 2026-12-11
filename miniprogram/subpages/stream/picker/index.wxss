@@ -4,3 +4,4 @@
 .hover { background: #f7f7f7; }
 .tick { color: var(--color-primary); font-weight: bold; }
 .list { padding: 0 24rpx; }
+.denied { padding-top: 200rpx; }

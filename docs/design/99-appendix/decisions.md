@@ -12,7 +12,7 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 > **② 怎么用** —— 每条看"建议默认"，同意就打 ✅，不同意在"业主决定"栏写结论；拍板后回写到「节点」栏链接的文档。
 > **③ 不在此列** —— 死链、字段写错、回传失效等技术缺陷：已在各节点写成"原行为 → 重构后行为"。
 > **④ 分类** —— A 范围 · B 占位数据 · C 写死的业务口径 · D 需后端给出 · E 环境与联调。
-> **⑤ 现状** —— 共 99 条（A46 · B2 · C18 · D31 · E2），A19 已定，其余待定。
+> **⑤ 现状** —— 共 101 条（A48 · B2 · C18 · D31 · E2），A19 已定，其余待定。
 
 ## A · 范围（做不做）
 
@@ -66,6 +66,8 @@ sources: [docs/design/00-app/*.md, docs/design/10-tab-home/*.md, docs/design/20-
 | A44 | 旧商品列表（商品类型「查看全部」）下拉「未分类 / 堂食 / 卡券 / 外卖 / 商城商品」按门店商品标签码（`dine-product` 等）传 `tagCode`，合并后是否保留 | 不保留：按合并后的商品类型下拉（`type`）+ 商品标签 `PRODUCT_TAG` 筛选 | [商品](../50-tab-manage/3-offline/11-product/product-prototype.md) | |
 | A45 | 席位页（seat）与跨企业店铺列表（shop-seatlist）底栏「新增门店 / 批量操作」：老版拷贝自门店列表——新增门店走门店类型选择 → 门店表单（建出的门店落在本企业而非目标企业），批量编辑门店号 / 欢迎语把席位 id 当门店 id 传，编辑标签确认后无动作 | 不做；新增门店入口在门店节点 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) | |
 | A46 | 服务商 / 商户列表（seller-list）卡片工具条「下载」（无动作）「关闭加好友」（实为拨打 `metadata.custom.eid`，企业对象无此字段）与顶部本企业门店区域格子（点格子进门店列表下钻）：均拷贝自门店列表 | 不做 | [商务中心](../50-tab-manage/1-security/04-business/biz-prototype.md) | |
+| A47 | 上下游、素材、客户三个模块直达无页内权限判断（职位模拟核 2026-12-10：区域经理 / 店长 / 店员直开上下游、素材首页照常加载企业数据；店员直开客户枢纽看到企业客户统计；老版同样只靠菜单过滤） | 按门店做法补页内判断：`onLoad` 先判职位，不符只显示无权限空态、不发业务请求；允许职位同管理 Tab 宫格 `root`——上下游、素材仅 `ADMIN`（「仅企业管理员可用」），客户 `ADMIN / AREA_MANAGER / MANAGER`（「暂无权限，请联系管理员」）；客户模块只门控全企业数据页，店员从客户 Tab 可达的画像 / 群详情 / 商户详情不动 | [上下游](../50-tab-manage/2-collab/05-stream/stream-architecture.md) · [素材](../50-tab-manage/4-online/14-material/material-architecture.md) · [管理 › 客户](../50-tab-manage/4-online/13-customer/cnet-architecture.md) | **2026-12-10 业主：上下游、素材、客户首页补页内权限判断（按门店做法）** |
+| A48 | 优惠券列表筛选：新版合并原生版优惠券列表带来「卡券类型」「不限标签」两个下拉，比老版多 | 保留两个下拉（任一变化回第 1 页；标签接 `COUPON_TAG`） | [卡券](../50-tab-manage/4-online/15-coupon/coupon-prototype.md) | **2026-12-10 业主：优惠券列表保留「类型 / 标签」两个下拉（比老版多，合并原生版带来）** |
 
 ## B · 占位数据（原为写死或恒为 0）
 

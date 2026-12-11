@@ -13,7 +13,7 @@ const { toast } = require('../../utils/util');
 
 Page({
   data: {
-    navTitle: '创建内容库', navH: 0,
+    navTitle: '创建内容库', navH: 0, denied: false,
     id: '', loading: true, error: '', submitting: false, tab: 0, tabs: ['内容库', '设置'],
     title: '', description: '', cover: [], logo: C.DEFAULT_LOGO, groupId: '', groupName: '', tags: [],
     employees: [], staffs: [], sellerId: '', iconShow: false,
@@ -27,6 +27,7 @@ Page({
     this.typeTitle = query.typeTitle ? decodeURIComponent(query.typeTitle) : '';
     this.raw = null;
     this.setData({ navTitle: id ? '编辑内容库' : '创建内容库' });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     this.setData({ id, sellerId: await H.sellerId() });
     if (id) this.load(); else this.setData({ loading: false });
   },

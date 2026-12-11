@@ -18,3 +18,4 @@
 .fi-req { color: #ff3c32; margin-left: 4rpx; }
 .fi-c { flex: 1; min-width: 0; margin-left: 24rpx; }
 form-item { display: block; margin: 0 -24rpx; }
+.denied { padding-top: 200rpx; }

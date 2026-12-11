@@ -3,7 +3,7 @@ title: 客户 架构
 subtitle: 原生路由 · 组件组成 · 接口 · 数据对象与枚举 · 存储 · 硬约束 · 原页面去向
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [src/pages/tool/index.tsx, src/subpages/customer/index.tsx, src/subpages/customer/customer-list/index.tsx, src/subpages/customer/clientele/index.tsx, src/subpages/customer/clientele-select-list/index.tsx, src/subpages/customer/clientele-group-list/index.tsx, src/subpages/customer/groupchat-detail/index.tsx, src/subpages/customer/customer-base/index.tsx, src/subpages/customer/inspection-template-list/index.tsx, src/subpages/customer/customer-edit/index.tsx, src/subpages/customer/customer-limit/index.tsx, src/pages/subpackage/groupchat/groupchat-list/index.tsx, src/pages/subpackage/groupchat/groupchat-detail/index.tsx, src/pages/subpackage/groupchat/groupchat-template-list/index.tsx, src/pages/subpackage/groupchat/groupchat-template-edit/index.tsx, src/pages/subpackage/employee/employee-list/index.tsx, taro-base/services/sc/seller.ts, taro-base/services/mc/activity.ts, taro-base/services/mc/tasks.ts, taro-base/services/sc/configs.ts, taro-base/services/xc/cps.ts, docs/design/_legacy/30-customer/cus-architecture.md, docs/design/_legacy/30-customer/cus-implementation.md]
 ---
 
@@ -106,7 +106,7 @@ sources: [src/pages/tool/index.tsx, src/subpages/customer/index.tsx, src/subpage
 
 | 约束 | 内容 |
 |---|---|
-| 职位 | 管理菜单「客户」仅 `ADMIN / AREA_MANAGER / MANAGER`；客户列表非管理员强制 `staffWxUserid=自己` |
+| 职位 | 管理菜单「客户」仅 `ADMIN / AREA_MANAGER / MANAGER`；客户列表非管理员强制 `staffWxUserid=自己`。全企业数据页 `onLoad` 先 `lib/me.canManage()`（同上三职位），店员只显示「暂无权限，请联系管理员」、不发业务请求：枢纽 `index`、群聊列表 `clientele`（带 `actorId` 的客户画像入口除外）、客户群分组、客户群群发、设置群发、好友上限（A47）。客户列表（已按本人过滤）、客户画像 / 群详情 / 商户详情等店员从客户 Tab 可达的页不门控 |
 | 企业微信 | 模板编辑选人用 `selectEnterpriseContact`（`mode=multi, type=['user'], fromDepartmentId=0`）；员工姓名只能经插件显示，无法按姓名排序 |
 | 回传 | 一律 `wx.navigateTo({events})` + `getOpenerEventChannel`，不用 `setBackInfo` 等内存全局对象 |
 | 包体 | `ec-chart` 只在客户分包引入 |

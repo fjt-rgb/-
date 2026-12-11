@@ -3,7 +3,7 @@ title: 客户 总览
 subtitle: 管理 › 线上客户网络 › 客户：客户枢纽 · 客户列表 · 客户群 · 分组 · 群发 · 模板 · 被其它节点调用的附属页 · 页面树 · 职位差异
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [src/pages/tool/index.tsx, src/subpages/customer/index.tsx, src/subpages/customer/customer-list/index.tsx, src/subpages/customer/clientele/index.tsx, src/subpages/customer/clientele-select-list/index.tsx, src/subpages/customer/clientele-group-list/index.tsx, src/subpages/customer/groupchat-detail/index.tsx, src/subpages/customer/customer-base/index.tsx, src/subpages/customer/inspection-template-list/index.tsx, src/subpages/customer/customer-edit/index.tsx, src/subpages/customer/customer-limit/index.tsx, src/pages/subpackage/groupchat/groupchat-list/index.tsx, src/pages/subpackage/groupchat/groupchat-detail/index.tsx, src/pages/subpackage/groupchat/groupchat-template-list/index.tsx, src/pages/subpackage/groupchat/groupchat-template-edit/index.tsx, src/pages/subpackage/employee/employee-list/index.tsx, docs/design/_legacy/30-customer/cus-overview.md]
 ---
 
@@ -50,7 +50,7 @@ sources: [src/pages/tool/index.tsx, src/subpages/customer/index.tsx, src/subpage
 |---|---|
 | 管理员（ADMIN） | 管理菜单可见「客户」；客户列表看全企业；模板列表看全部 |
 | 区域经理 / 店长 | 管理菜单可见「客户」；客户列表只看自己添加的客户；建服务群时只能选自己所属的模板 |
-| 店员及其他 | 管理菜单不显示「客户」；直达时显示无权限 |
+| 店员及其他 | 管理菜单不显示「客户」；直达枢纽、群聊列表、客户群分组、群发、好友上限显示「暂无权限，请联系管理员」（A47）；客户 Tab 可达的客户画像、群详情等不受影响 |
 
 ## 三 · 核心能力
 

@@ -1,4 +1,6 @@
 <!-- 群聊列表 / 选择客户群：复刻原 clientele（筛选类型「群分组」宫格卡 + 搜索卡「现有群聊N个」+ 群卡片） -->
+<view wx:if="{{denied}}" class="denied"><empty text="暂无权限，请联系管理员" /></view>
+<block wx:else>
 <view class="page">
   <filter-grid wx:if="{{!actorId}}" tabs="{{gridTabs}}" items="{{catalogs}}" value="{{catalogId}}" bind:change="onCatalog" />
   <view class="s-card">
@@ -22,3 +24,4 @@
   <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
 </view>
 <bottom-bar wx:if="{{pick}}" confirm-text="确认{{checkedCount ? '(' + checkedCount + ')' : ''}}" cancel-text="取消" bind:confirm="onDone" bind:cancel="onCancel" />
+</block>

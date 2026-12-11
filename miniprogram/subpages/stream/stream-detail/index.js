@@ -5,7 +5,7 @@
  * 下游时间只显示加入时间字段（D12）；删多余请求；下拉刷新、从表单 / 新增商家返回刷新；管理员单个增删。
  */
 const svc = require('../../../services/stream');
-const { pickStaffs } = require('../utils');
+const { pickStaffs, isAdmin } = require('../utils');
 const { go, openPage } = require('../../../utils/nav');
 const { toast, formatDate } = require('../../../utils/util');
 
@@ -13,7 +13,7 @@ const A = 'https://feibingassets.cdn.bcebos.com';
 
 Page({
   data: {
-    id: '', state: 'loading', section: 0, info: {}, actors: [], staffTotal: 0, members: [], tags: [], groupName: '',
+    denied: false, id: '', state: 'loading', section: 0, info: {}, actors: [], staffTotal: 0, members: [], tags: [], groupName: '',
     trends: [], corpid: '', showAll: false, avatar: 'https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg',
     sections: [
       { title: '上下游', icon: `${A}/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E6%9C%AA%E6%BF%80%E6%B4%BB.svg`, selectedIcon: `${A}/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg` },
@@ -22,10 +22,14 @@ Page({
     headIcon: `${A}/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E7%BA%AF%E7%99%BD%E8%89%B2.svg`,
   },
 
-  onLoad(q) { this.setData({ id: q.id }); this.load(); },
-  onShow() { if (this.stale) { this.stale = false; this.load(); } },
+  async onLoad(q) {
+    this.setData({ id: q.id });
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
+    this.load();
+  },
+  onShow() { if (this.stale && !this.data.denied) { this.stale = false; this.load(); } },
   onHide() { this.stale = true; },
-  onPullDownRefresh() { this.load(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.load(); },
 
   async load() {
     try {

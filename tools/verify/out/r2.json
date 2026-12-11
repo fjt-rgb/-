@@ -1,77 +1,5 @@
 [
  {
-  "page": "clientele-group-list",
-  "title": "客户群分组",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/clientele-group-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/clientele-group-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "subpages/customer/clientele-group-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/clientele-group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 36 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
-   },
-   {
-    "name": "一级分组列表",
-    "ok": true,
-    "evidence": "6 组"
-   },
-   {
-    "name": "新建分组：输入框按取消不写",
-    "ok": true,
-    "evidence": "UI modal:添加分组"
-   },
-   {
-    "name": "进二级",
-    "ok": true,
-    "evidence": "→ subpages/customer/clientele-group-list/index?id=62bc41722a6df6138d61bae8&name=%E5%BA%9F%E5%BC%83%E7%BE"
-   },
-   {
-    "name": "二级组内群列表",
-    "ok": true,
-    "evidence": "13 条"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "更多管理菜单（取消）",
-    "ok": true,
-    "evidence": "UI sheet:[编辑当前分组|移除客户群|删除该分组]"
-   },
-   {
-    "name": "[记] 添加 / 取消勾选回传入组 / 出组",
-    "ok": true,
-    "evidence": "写操作 V5（clientele-select-list 场景核回传与预勾）"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-group-list-clientele-group-list-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-group-list-level2.png"
-  ],
-  "at": "2026-12-10T12:37:03.948Z",
-  "keys": [
-   "subpages/customer/clientele-group-list/index"
-  ],
-  "done": true
- },
- {
   "page": "groupchat-detail",
   "title": "客户群详情",
   "level": "V4",
@@ -140,115 +68,6 @@
   "at": "2026-12-10T12:38:18.283Z",
   "keys": [
    "subpages/customer/groupchat-detail/index"
-  ],
-  "done": true
- },
- {
-  "page": "groupchat-members",
-  "title": "群画像 / 群人数列表（成员弹层）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "群列表：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "群列表：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "群列表：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "群列表：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1279 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20"
-   },
-   {
-    "name": "群详情：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "群详情：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "群详情：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "群详情：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1080 字；GET /sc/v2/sellers/{sid}/activities/wrV3cNDAAA7s3Xg2-uJnLnt9q5z-DRNQ 200; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0"
-   },
-   {
-    "name": "查看全部群成员弹层",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "弹层三项统计与群标签有值",
-    "ok": true,
-    "evidence": "今日入群 0 退群 0 标签「无」；成员 24"
-   },
-   {
-    "name": "成员多于 8 人时全列",
-    "ok": true,
-    "evidence": "24 人"
-   },
-   {
-    "name": "点 @微信 成员 → 画像或「未找到」提示",
-    "ok": true,
-    "evidence": "落在 subpages/customer/user-detail/index  · GET /sc/v1/sellers/{sid}/members 200 total=2 n=1; GET /sc/v1/sellers/{sid}/members/6aa02ead2505641d715ac932 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=5 n=3"
-   },
-   {
-    "name": "带 fixSellerId：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "带 fixSellerId：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "带 fixSellerId：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "带 fixSellerId：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 82 字；GET /sc/v2/sellers/{sid}/activities/wrV3cNDAAA7s3Xg2-uJnLnt9q5z-DRNQ 200"
-   },
-   {
-    "name": "带 fixSellerId 只读",
-    "ok": true,
-    "evidence": "readonly=true"
-   },
-   {
-    "name": "[记] fixSellerId=他企业",
-    "ok": true,
-    "evidence": "用虚构企业 id 只核只读标志；真实跨企业数据需他企业群 id"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/groupchat-members-群详情.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/groupchat-members-members.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/groupchat-members-带_fixSellerId.png"
-  ],
-  "at": "2026-12-10T12:38:45.319Z",
-  "keys": [
-   "pages/subpackage/groupchat/groupchat-detail/index",
-   "subpages/customer/customer-base/index"
   ],
   "done": true
  },
@@ -572,118 +391,6 @@
   "at": "2026-12-10T12:42:13.597Z",
   "keys": [
    "subpages/customer/follower-list/index"
-  ],
-  "done": true
- },
- {
-  "page": "inspection-template-list",
-  "title": "客户群群发",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/inspection-template-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/inspection-template-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "subpages/customer/inspection-template-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/inspection-template-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 219 字；GET /mc/v1/tasks 200 total=15 n=10"
-   },
-   {
-    "name": "[记] 列表",
-    "ok": true,
-    "evidence": "10 条 total=15"
-   },
-   {
-    "name": "搜索",
-    "ok": true,
-    "evidence": "GET /mc/v1/tasks 200 total=2 n=2"
-   },
-   {
-    "name": "排序",
-    "ok": true,
-    "evidence": "GET /mc/v1/tasks 200 total=15 n=10 · UI sheet:[按创建时间排序 ↓]"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": "GET /mc/v1/tasks 200 total=15 n=5"
-   },
-   {
-    "name": "新增群发跳转",
-    "ok": true,
-    "evidence": "→ subpages/customer/customer-edit/index? 目标页 99 字"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/inspection-template-list-inspection-template-list-index.png"
-  ],
-  "at": "2026-12-10T12:42:28.564Z",
-  "keys": [
-   "subpages/customer/inspection-template-list/index"
-  ],
-  "done": true
- },
- {
-  "page": "customer-limit",
-  "title": "好友上限列表",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/customer-limit/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/customer-limit/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "1 个请求"
-   },
-   {
-    "name": "subpages/customer/customer-limit/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/customer-limit/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 16 字；POST /sc/v1/sellers/{sid}/rpt_employee_customer_limit_stat/statistics 200"
-   },
-   {
-    "name": "列表或空态",
-    "ok": true,
-    "evidence": "0 人 state=empty"
-   },
-   {
-    "name": "[记] 员工名渲染",
-    "ok": true,
-    "evidence": "ww-open-data 真机核"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "POST /sc/v1/sellers/{sid}/rpt_employee_customer_limit_stat/statistics 200"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-limit-customer-limit-index.png"
-  ],
-  "at": "2026-12-10T12:43:01.450Z",
-  "keys": [
-   "subpages/customer/customer-limit/index"
   ],
   "done": true
  },
@@ -1989,6 +1696,123 @@
   "done": true
  },
  {
+  "page": "customer-list",
+  "title": "客户列表（管理）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/customer-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/customer-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "subpages/customer/customer-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/customer-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1110 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "列表有数据",
+    "ok": true,
+    "evidence": "20 条 total=13894"
+   },
+   {
+    "name": "宫格类型筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "宫格类型取消",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "渠道筛选（下拉）",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2897 n=20"
+   },
+   {
+    "name": "排序：同项再点切升降",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "搜索姓名",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2 n=2"
+   },
+   {
+    "name": "清除筛选",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
+   },
+   {
+    "name": "批量模式全选",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "[记] 标签下拉 / 批量编辑标签",
+    "ok": true,
+    "evidence": "批量编辑标签写操作 V5；聊天按钮真机核"
+   },
+   {
+    "name": "带 shopId：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "带 shopId：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "带 shopId：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "带 shopId：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 91 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "带 shopId 请求含 shopIds",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-customer-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-带_shopId.png"
+  ],
+  "at": "2026-12-10T18:00:21.606Z",
+  "keys": [
+   "subpages/customer/customer-list/index"
+  ],
+  "done": true
+ },
+ {
   "page": "customer-index",
   "title": "客户枢纽",
   "level": "V4",
@@ -2110,126 +1934,9 @@
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-group-tab.png",
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-index-manage-tab.png"
   ],
-  "at": "2026-12-10T17:58:50.193Z",
+  "at": "2026-12-11T02:27:06.803Z",
   "keys": [
    "subpages/customer/index"
-  ],
-  "done": true
- },
- {
-  "page": "customer-list",
-  "title": "客户列表（管理）",
-  "level": "V4",
-  "checks": [
-   {
-    "name": "subpages/customer/customer-list/index：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/customer-list/index：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "subpages/customer/customer-list/index：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "subpages/customer/customer-list/index：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 1110 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "列表有数据",
-    "ok": true,
-    "evidence": "20 条 total=13894"
-   },
-   {
-    "name": "宫格类型筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "宫格类型取消",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "渠道筛选（下拉）",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2897 n=20"
-   },
-   {
-    "name": "排序：同项再点切升降",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "搜索姓名",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=2 n=2"
-   },
-   {
-    "name": "清除筛选",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "触底加载",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=13894 n=20"
-   },
-   {
-    "name": "批量模式全选",
-    "ok": true,
-    "evidence": ""
-   },
-   {
-    "name": "[记] 标签下拉 / 批量编辑标签",
-    "ok": true,
-    "evidence": "批量编辑标签写操作 V5；聊天按钮真机核"
-   },
-   {
-    "name": "带 shopId：无脚本异常",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "带 shopId：接口无 4xx/5xx",
-    "ok": true,
-    "evidence": "2 个请求"
-   },
-   {
-    "name": "带 shopId：打开过程无写请求",
-    "ok": true,
-    "evidence": "none"
-   },
-   {
-    "name": "带 shopId：渲染有内容且无 undefined/NaN/[object Object]",
-    "ok": true,
-    "evidence": "文字 91 字；GET /sc/v1/sellers/{sid}/contents 200 total=1 n=1; GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "带 shopId 请求含 shopIds",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   },
-   {
-    "name": "下拉刷新",
-    "ok": true,
-    "evidence": "GET /sc/v1/sellers/{sid}/members 200 total=0 n=0"
-   }
-  ],
-  "issues": [],
-  "shots": [
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-customer-list-index.png",
-   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-list-带_shopId.png"
-  ],
-  "at": "2026-12-10T18:00:21.606Z",
-  "keys": [
-   "subpages/customer/customer-list/index"
   ],
   "done": true
  },
@@ -2316,7 +2023,7 @@
    {
     "name": "actorId 进入：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 18 字；GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0"
+    "evidence": "文字 19 字；GET /sc/v2/sellers/{sid}/activities 200 total=0 n=0"
    },
    {
     "name": "actorId 进入：无宫格、请求带 actorId",
@@ -2329,9 +2036,81 @@
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-clientele-index.png",
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-actorId_进入.png"
   ],
-  "at": "2026-12-10T18:00:55.942Z",
+  "at": "2026-12-11T02:28:38.039Z",
   "keys": [
    "subpages/customer/clientele/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "clientele-group-list",
+  "title": "客户群分组",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/clientele-group-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/clientele-group-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/customer/clientele-group-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/clientele-group-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 36 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6"
+   },
+   {
+    "name": "一级分组列表",
+    "ok": true,
+    "evidence": "6 组"
+   },
+   {
+    "name": "新建分组：输入框按取消不写",
+    "ok": true,
+    "evidence": "UI modal:添加分组"
+   },
+   {
+    "name": "进二级",
+    "ok": true,
+    "evidence": "→ subpages/customer/clientele-group-list/index?id=62bc41722a6df6138d61bae8&name=%E5%BA%9F%E5%BC%83%E7%BE"
+   },
+   {
+    "name": "二级组内群列表",
+    "ok": true,
+    "evidence": "13 条"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "更多管理菜单（取消）",
+    "ok": true,
+    "evidence": "UI sheet:[编辑当前分组|移除客户群|删除该分组]"
+   },
+   {
+    "name": "[记] 添加 / 取消勾选回传入组 / 出组",
+    "ok": true,
+    "evidence": "写操作 V5（clientele-select-list 场景核回传与预勾）"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-group-list-clientele-group-list-index.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/clientele-group-list-level2.png"
+  ],
+  "at": "2026-12-11T02:29:14.866Z",
+  "keys": [
+   "subpages/customer/clientele-group-list/index"
   ],
   "done": true
  },
@@ -2418,9 +2197,179 @@
   ],
   "issues": [],
   "shots": [],
-  "at": "2026-12-10T18:01:32.493Z",
+  "at": "2026-12-11T02:29:36.075Z",
   "keys": [
    "subpages/customer/clientele-select-list/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "groupchat-members",
+  "title": "群画像 / 群人数列表（成员弹层）",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "群列表：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "群列表：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "群列表：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "群列表：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1279 字；GET /sc/v1/sellers/{sid}/catalogs 200 total=6 n=6; GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=20"
+   },
+   {
+    "name": "群详情：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "群详情：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "2 个请求"
+   },
+   {
+    "name": "群详情：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "群详情：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 1080 字；GET /sc/v2/sellers/{sid}/activities/wrV3cNDAAA7s3Xg2-uJnLnt9q5z-DRNQ 200; GET /sc/v1/sellers/{sid}/footprints 200 total=0 n=0"
+   },
+   {
+    "name": "查看全部群成员弹层",
+    "ok": true,
+    "evidence": ""
+   },
+   {
+    "name": "弹层三项统计与群标签有值",
+    "ok": true,
+    "evidence": "今日入群 0 退群 0 标签「无」；成员 24"
+   },
+   {
+    "name": "成员多于 8 人时全列",
+    "ok": true,
+    "evidence": "24 人"
+   },
+   {
+    "name": "点 @微信 成员 → 画像或「未找到」提示",
+    "ok": true,
+    "evidence": "落在 subpages/customer/user-detail/index  · GET /sc/v1/sellers/{sid}/members 200 total=2 n=1; GET /sc/v1/sellers/{sid}/members/6aa02ead2505641d715ac932 200; POST /sc/v1/sellers/{sid}/fb/data 200; GET /tc/v1/orders 200 total=0 n=0; GET /sc/v2/sellers/{sid}/activities 200 total=5 n=3"
+   },
+   {
+    "name": "带 fixSellerId：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "带 fixSellerId：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "带 fixSellerId：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "带 fixSellerId：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 82 字；GET /sc/v2/sellers/{sid}/activities/wrV3cNDAAA7s3Xg2-uJnLnt9q5z-DRNQ 200"
+   },
+   {
+    "name": "带 fixSellerId 只读",
+    "ok": true,
+    "evidence": "readonly=true"
+   },
+   {
+    "name": "[记] fixSellerId=他企业",
+    "ok": true,
+    "evidence": "用虚构企业 id 只核只读标志；真实跨企业数据需他企业群 id"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/groupchat-members-群详情.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/groupchat-members-members.png",
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/groupchat-members-带_fixSellerId.png"
+  ],
+  "at": "2026-12-11T02:30:02.741Z",
+  "keys": [
+   "pages/subpackage/groupchat/groupchat-detail/index",
+   "subpages/customer/customer-base/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "inspection-template-list",
+  "title": "客户群群发",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/inspection-template-list/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/inspection-template-list/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/customer/inspection-template-list/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/inspection-template-list/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 219 字；GET /mc/v1/tasks 200 total=15 n=10"
+   },
+   {
+    "name": "[记] 列表",
+    "ok": true,
+    "evidence": "10 条 total=15"
+   },
+   {
+    "name": "搜索",
+    "ok": true,
+    "evidence": "GET /mc/v1/tasks 200 total=2 n=2"
+   },
+   {
+    "name": "排序",
+    "ok": true,
+    "evidence": "GET /mc/v1/tasks 200 total=15 n=10 · UI sheet:[按创建时间排序 ↓]"
+   },
+   {
+    "name": "触底加载",
+    "ok": true,
+    "evidence": "GET /mc/v1/tasks 200 total=15 n=5"
+   },
+   {
+    "name": "新增群发跳转",
+    "ok": true,
+    "evidence": "→ subpages/customer/customer-edit/index? 目标页 108 字"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/inspection-template-list-inspection-template-list-index.png"
+  ],
+  "at": "2026-12-11T02:30:30.378Z",
+  "keys": [
+   "subpages/customer/inspection-template-list/index"
   ],
   "done": true
  },
@@ -2447,7 +2396,7 @@
    {
     "name": "subpages/customer/customer-edit/index：渲染有内容且无 undefined/NaN/[object Object]",
     "ok": true,
-    "evidence": "文字 99 字；GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=100"
+    "evidence": "文字 108 字；GET /sc/v2/sellers/{sid}/activities 200 total=1591 n=100"
    },
    {
     "name": "门店群选择器有数据",
@@ -2479,9 +2428,60 @@
   "shots": [
    "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-edit-customer-edit-index.png"
   ],
-  "at": "2026-12-10T18:01:58.842Z",
+  "at": "2026-12-11T02:30:56.202Z",
   "keys": [
    "subpages/customer/customer-edit/index"
+  ],
+  "done": true
+ },
+ {
+  "page": "customer-limit",
+  "title": "好友上限列表",
+  "level": "V4",
+  "checks": [
+   {
+    "name": "subpages/customer/customer-limit/index：无脚本异常",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/customer-limit/index：接口无 4xx/5xx",
+    "ok": true,
+    "evidence": "1 个请求"
+   },
+   {
+    "name": "subpages/customer/customer-limit/index：打开过程无写请求",
+    "ok": true,
+    "evidence": "none"
+   },
+   {
+    "name": "subpages/customer/customer-limit/index：渲染有内容且无 undefined/NaN/[object Object]",
+    "ok": true,
+    "evidence": "文字 16 字；POST /sc/v1/sellers/{sid}/rpt_employee_customer_limit_stat/statistics 200"
+   },
+   {
+    "name": "列表或空态",
+    "ok": true,
+    "evidence": "0 人 state=empty"
+   },
+   {
+    "name": "[记] 员工名渲染",
+    "ok": true,
+    "evidence": "ww-open-data 真机核"
+   },
+   {
+    "name": "下拉刷新",
+    "ok": true,
+    "evidence": "POST /sc/v1/sellers/{sid}/rpt_employee_customer_limit_stat/statistics 200"
+   }
+  ],
+  "issues": [],
+  "shots": [
+   "/Users/neo/git/feibing-neo-miniapp-connect_20261208/.shots/r2/customer-limit-customer-limit-index.png"
+  ],
+  "at": "2026-12-11T02:31:12.258Z",
+  "keys": [
+   "subpages/customer/customer-limit/index"
   ],
   "done": true
  }

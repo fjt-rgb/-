@@ -7,7 +7,7 @@
  * 动态为空显示「暂无动态」；类型选择经 eventChannel（不用全局对象）。
  */
 const svc = require('../../services/stream');
-const { loadTypeMap } = require('./utils');
+const { loadTypeMap, isAdmin } = require('./utils');
 const { go, openPage } = require('../../utils/nav');
 
 const A = 'https://feibingassets.cdn.bcebos.com';
@@ -21,6 +21,7 @@ const SELLER_TYPES = [{ name: '商家', children: [['DEFAULT', '普通商户'], 
 
 Page({
   data: {
+    denied: false,
     sections: [
       { title: '上下游', icon: `${A}/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E6%9C%AA%E6%BF%80%E6%B4%BB.svg`, selectedIcon: `${A}/common/%E4%B8%8A%E4%B8%8B%E6%B8%B8%E5%B7%B2%E6%BF%80%E6%B4%BB.svg` },
       { title: '商家', icon: `${A}/common/%E5%95%86%E5%AE%B6%E6%9C%AA%E6%BF%80%E6%B4%BB.svg`, selectedIcon: `${A}/common/%E5%95%86%E5%AE%B6%E5%B7%B2%E6%BF%80%E6%B4%BB.svg` },
@@ -50,10 +51,13 @@ Page({
     ],
   },
 
-  onLoad() { this.loadTypes(); this.loadAll(); this.loaded = true; },
+  async onLoad() {
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
+    this.loadTypes(); this.loadAll(); this.loaded = true;
+  },
   onShow() { if (this.loaded && this.stale) { this.stale = false; this.loadAll(); } },
   onHide() { this.stale = true; },
-  onPullDownRefresh() { Promise.all([this.loadAll(), this.loadTypes(true)]).finally(() => wx.stopPullDownRefresh()); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } Promise.all([this.loadAll(), this.loadTypes(true)]).finally(() => wx.stopPullDownRefresh()); },
 
   async loadAll() {
     const [spaceCount, sellerCount, monthNew, st, sl] = await Promise.all([

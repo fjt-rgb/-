@@ -1,6 +1,8 @@
 <!-- 设置群发：群发基础信息 / 欢迎语设置两张白卡（复刻原版：卡内粗体标题、文本框计数、⊕ 新增附件） -->
 <!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
 <nav-header title="{{navTitle}}" theme="brand" back />
+<view wx:if="{{denied}}" class="denied"><empty text="暂无权限，请联系管理员" /></view>
+<block wx:else>
 <view class="group">
   <view class="g-title">群发基础信息</view>
   <view class="fi"><view class="fi-l">群发名称<text class="fi-req">*</text></view><view class="fi-c"><input class="ipt" value="{{name}}" placeholder="请填写" placeholder-class="ph" maxlength="50" data-k="name" bindinput="onInput" /></view></view>
@@ -24,3 +26,4 @@
   </view>
 </view>
 <bottom-bar confirm-text="发布" bind:confirm="onPublish" />
+</block>

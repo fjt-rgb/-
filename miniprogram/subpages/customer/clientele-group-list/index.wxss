@@ -17,3 +17,4 @@
 .fb + .fb { border-left: 1rpx solid rgba(0,0,0,.07); }
 .fb-hover { background: #f7f7f7; }
 .fb.dis { opacity: .5; }
+.denied { padding-top: 200rpx; }

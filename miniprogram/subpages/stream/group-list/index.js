@@ -6,7 +6,7 @@
  */
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/stream');
-const { loadTypeMap, streamView, sellerView, batch, batchToast } = require('../utils');
+const { loadTypeMap, streamView, sellerView, batch, batchToast, isAdmin } = require('../utils');
 const { go, openPage } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 
@@ -18,7 +18,7 @@ const DEFAULT_CATALOG = { id: 'default', name: '默认分组' };
 
 Page({
   behaviors: [pagedList],
-  data: { kind: 'stream', level: 1, pid: '', noun: '上下游', groups: [], groupState: 'loading', removeMode: false, checked: {}, checkedCount: 0 },
+  data: { denied: false, kind: 'stream', level: 1, pid: '', noun: '上下游', groups: [], groupState: 'loading', removeMode: false, checked: {}, checkedCount: 0 },
   pageSize: 20,
 
   async onLoad(q) {
@@ -28,6 +28,7 @@ Page({
     this.raws = {};
     this.setData({ kind, level, pid: q.pid || '', noun: this.cfg.noun });
     wx.setNavigationBarTitle({ title: level === 2 ? decodeURIComponent(q.name || '') || this.cfg.title : this.cfg.title });
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     if (level === 1) { this.loadGroups(); return; }
     if (kind === 'stream') this.typeMap = (await loadTypeMap().catch(() => ({ map: {} }))).map;
     svc.getCatalog(q.pid).then((r) => { this.catalog = r.data; }).catch(() => {});
@@ -35,7 +36,7 @@ Page({
   },
   /** 原 useDidShow 一、二级都重拉（从详情改了分组 / 解散后返回即更新）；移除勾选中不打断 */
   onShow() {
-    if (this.shown) {
+    if (this.shown && !this.data.denied) {
       if (this.data.level === 1) this.loadGroups();
       else if (!this.data.removeMode) this.reload();
     }
@@ -88,8 +89,8 @@ Page({
     const res = await svc.listSellersPlain(p, { silent: true });
     return { total: res.total, data: (res.data || []).map((s) => { this.raws[s.id] = s; return sellerView(s); }) };
   },
-  onPullDownRefresh() { if (this.data.level === 1) this.loadGroups(); else this.reload(); },
-  onReachBottom() { if (this.data.level === 2) this.loadMore(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } if (this.data.level === 1) this.loadGroups(); else this.reload(); },
+  onReachBottom() { if (this.data.level === 2 && !this.data.denied) this.loadMore(); },
 
   onOpen(e) {
     const id = e.detail.id;

@@ -9,3 +9,4 @@
 .batch-head { display: flex; align-items: center; justify-content: space-between; margin: 20rpx 24rpx 0; font-size: 26rpx; color: #333; }
 .b-link { padding: 8rpx 0; color: var(--color-primary); }
 .list { padding: 0 24rpx 24rpx; }
+.denied { padding-top: 200rpx; }

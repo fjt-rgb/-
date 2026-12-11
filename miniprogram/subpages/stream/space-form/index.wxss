@@ -18,3 +18,4 @@
 .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .tag { margin: 6rpx 0 6rpx 10rpx; padding: 2rpx 14rpx; font-size: 22rpx; border-radius: 6rpx; background: var(--color-primary); color: #fff; }
 .danger { margin: 40rpx 0 20rpx; min-height: 88rpx; line-height: 88rpx; text-align: center; color: #ff3c32; }
+.denied { padding-top: 200rpx; }

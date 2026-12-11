@@ -12,6 +12,7 @@ const { confirm, toast } = require('../../utils/util');
 Page({
   behaviors: [pagedList],
   data: {
+    denied: false,
     groups: [], groupsLoading: true, catalogId: '',
     keyword: '', typeOptions: [{ name: '全部类型', type: '' }], typeIndex: 0, tags: [], tagText: '不限标签',
     customTypes: [], sellerId: '',
@@ -23,15 +24,16 @@ Page({
     this.query = query || {};
     this.titleBase = query.name ? decodeURIComponent(query.name) : '素材';
     if (query.name) wx.setNavigationBarTitle({ title: this.titleBase });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     H.sellerId().then((sellerId) => this.setData({ sellerId }));
     this.loadGroups();
     await this.loadTypes();
     this.reload();
   },
-  onPullDownRefresh() { this.reload(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.reload(); },
   /** G1：总数写进导航标题「素材（12）」（替代卡内计数行），刷新 / 筛选后随第 1 页更新 */
   onListTotal(total) { wx.setNavigationBarTitle({ title: `${this.titleBase}（${total}）` }); },
-  onReachBottom() { this.loadMore(); },
+  onReachBottom() { if (!this.data.denied) this.loadMore(); },
 
   async loadGroups() {
     const res = await svc.listCatalogs('FILE_GROUP_MANAGE').catch(() => null);

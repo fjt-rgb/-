@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
 <view wx:elif="{{loading}}" class="load-more">加载中…</view>
 
@@ -37,4 +39,5 @@
   <empty wx:if="{{!items.length}}" text="暂无数据" />
   <bottom-bar wx:if="{{removing}}" cancel-text="取消" confirm-text="移除" bind:cancel="onCancelRemove" bind:confirm="onConfirmRemove" />
   <bottom-bar wx:else cancel-text="更多管理" confirm-text="添加{{meta.item}}" bind:cancel="onMore" bind:confirm="onAddItems" />
+</block>
 </block>

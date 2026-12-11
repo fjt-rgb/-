@@ -35,3 +35,4 @@
 .set-row .t-3 { margin-left: 16rpx; }
 .val { max-width: 360rpx; }
 .danger { margin: 40rpx 0; min-height: 96rpx; line-height: 96rpx; text-align: center; background: #fff; border-radius: 12rpx; color: #ff3c32; font-size: 30rpx; }
+.denied { padding-top: 200rpx; }

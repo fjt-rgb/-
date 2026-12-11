@@ -4,16 +4,18 @@
  */
 const svc = require('../../services/content');
 const C = require('./utils/const');
+const H = require('./utils/helper');
 const { emitBack } = require('../../utils/nav');
 const { getStaffInfo } = require('../../utils/seller');
 const { toast } = require('../../utils/util');
 
 Page({
-  data: {navTitle: '创建频道',  id: '', loading: false, error: '', submitting: false, name: '', description: '', cover: [], pdId: '' },
+  data: { denied: false, navTitle: '创建频道', id: '', loading: false, error: '', submitting: false, name: '', description: '', cover: [], pdId: '' },
 
-  onLoad(query) {
+  async onLoad(query) {
     const id = query.id || '';
     this.setData({ navTitle: id ? '编辑频道' : '创建频道' });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     this.setData({ id });
     if (id) this.load();
   },

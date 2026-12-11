@@ -4,7 +4,7 @@
  * 成功提示「添加成功」并回传 saved；缺项切到对应 Tab；提交 loading 防重复。
  */
 const svc = require('../../../services/stream');
-const { pickStaffs } = require('../utils');
+const { pickStaffs, isAdmin } = require('../utils');
 const { getSellerId } = require('../../../utils/seller');
 const { toast } = require('../../../utils/util');
 const { openPage } = require('../../../utils/nav');
@@ -13,7 +13,7 @@ const TAG_CODE = 'MERCHANT_TAG';
 
 Page({
   data: {
-    navTitle: '添加商家', navH: 0,
+    navTitle: '添加商家', navH: 0, denied: false,
     parentId: '', parentName: '', tab: 0, tabs: ['商家', '设置'], saving: false, sellerId: '',
     groups: [{ id: 'default', name: '默认分组' }], groupIdx: 0,
     form: { name: '', description: '', logo: [], staffs: [], tags: [] },
@@ -21,6 +21,7 @@ Page({
   /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
   onNavH(e) { this.setData({ navH: e.detail.height }); },
   async onLoad(q) {
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     this.setData({ parentId: q.parentId || '', sellerId: await getSellerId() });
     if (q.parentId) svc.getSpace(q.parentId, { silent: true }).then((r) => this.setData({ parentName: (r.data || {}).name || '' })).catch(() => {});
     svc.listCatalogs('MERCHANT_GROUP', { silent: true })

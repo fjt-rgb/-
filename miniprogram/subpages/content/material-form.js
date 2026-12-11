@@ -29,7 +29,7 @@ function typeCatalogOf(code) {
 
 Page({
   data: {
-    navTitle: '创建素材', navH: 0,
+    navTitle: '创建素材', navH: 0, denied: false,
     form: 'attach', id: '', loading: true, error: '', submitting: false,
     tab: 0, tabs: ['素材', '设置'],
     title: '', description: '', cover: [], logo: '', shopName: '', shopId: '', groupName: '', tags: [],
@@ -50,6 +50,7 @@ Page({
     this.group = null;
     this.goods = null;
     this.setData({ navTitle: id ? '编辑素材' : '创建素材' });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     this.setData({ form, id, hideShopGroup: this.typeCode === 'AI_TSC' });
     const sellerId = await H.sellerId();
     this.setData({ special: form === 'attach' && H.MATERIAL_PRODUCT_SELLERS.includes(sellerId) });

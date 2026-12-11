@@ -5,16 +5,20 @@
  */
 const svc = require('../../services/content');
 const C = require('./utils/const');
+const H = require('./utils/helper');
 const { go, openPage } = require('../../utils/nav');
 
 let initing = false;
 
 Page({
-  data: { loading: true, error: '', groups: [], ungrouped: [], fold: {}, icon: C.CHANNEL_ICON, total: 0 },
+  data: { denied: false, loading: true, error: '', groups: [], ungrouped: [], fold: {}, icon: C.CHANNEL_ICON, total: 0 },
 
-  onLoad() { this.load(); },
-  onShow() { if (this._dirty) { this._dirty = false; this.load(); } },
-  onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()); },
+  async onLoad() {
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
+    this.load();
+  },
+  onShow() { if (this._dirty && !this.data.denied) { this._dirty = false; this.load(); } },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.load().finally(() => wx.stopPullDownRefresh()); },
 
   async fetchAll() {
     const [g, ch] = await Promise.all([svc.listCatalogs('CHANNEL_GROUPING_MANAGE'), svc.listCatalogs('CONTENT_CHANNEL_MANAGE')]);

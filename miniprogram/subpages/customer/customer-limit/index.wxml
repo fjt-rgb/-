@@ -1,4 +1,6 @@
 <!-- 好友上限列表：复刻原 customer-limit（「上限好友」说明 + 员工行 + 关联门店） -->
+<view wx:if="{{denied}}" class="denied"><empty text="暂无权限，请联系管理员" /></view>
+<block wx:else>
 <view class="title">上限好友</view>
 <view wx:if="{{state === 'loading'}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"></view></view>
 <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败" action="重试" bind:action="load" />
@@ -12,3 +14,4 @@
     </view>
   </view>
 </view>
+</block>

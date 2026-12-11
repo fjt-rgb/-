@@ -5,6 +5,10 @@
 const svc = require('../../services/stream');
 const { formatDate } = require('../../utils/util');
 const { qy } = require('../../utils/wx');
+const { getStaffPosition } = require('../../utils/seller');
+
+/** 页内权限（同门店 lib.isAdmin）：上下游只许企业管理员，规则见 components/tab-manage/menu.js 组织和协同 root */
+async function isAdmin() { return (await getStaffPosition().catch(() => '')) === 'ADMIN'; }
 
 function parse(v, fb) {
   if (v == null || v === '') return fb;
@@ -136,4 +140,4 @@ function groupTrends(list) {
   return years;
 }
 
-module.exports = { parse, offsetDate, dateRange, rangeLabel, loadTypeMap, batch, batchToast, pickStaffs, streamView, sellerView, groupTrends };
+module.exports = { isAdmin, parse, offsetDate, dateRange, rangeLabel, loadTypeMap, batch, batchToast, pickStaffs, streamView, sellerView, groupTrends };

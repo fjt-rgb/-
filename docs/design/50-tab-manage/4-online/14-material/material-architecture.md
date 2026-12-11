@@ -3,7 +3,7 @@ title: 素材 架构
 subtitle: 14 个原生页 · 三个服务（sc/contents · cc/spaces · sc/catalogs）· 分流规则 · 数据对象 · 硬约束 · 原页面去向
 audience: internal
 state: 草案
-updated: 2026-12-09
+updated: 2026-12-10
 sources: [src/subpages/source/*/index.tsx, src/subpages/content/*/index.tsx, src/subpages/channel/*/index.tsx, src/subpages/source/constants.ts, src/app.config.ts, taro-base/config/api.ts, taro-base/services/sc/contents.ts, taro-base/services/sc/catalogs.ts, taro-base/services/sc/footprints.ts, taro-base/services/sc/league.ts, taro-base/services/cc/spaces.ts, taro-base/services/xc/cp.ts, taro-base/services/xc/miniapps.ts, taro-base/utils/wx.ts, docs/design/99-appendix/page-lists/mod-90-content.txt]
 ---
 
@@ -108,7 +108,7 @@ sources: [src/subpages/source/*/index.tsx, src/subpages/content/*/index.tsx, src
 
 | 约束 | 内容 |
 |---|---|
-| 职位 | 仅管理员有入口；页面内不再二次校验 |
+| 职位 | 仅管理员有入口；本节点 14 页 `onLoad` 先 `helper.isAdmin()`，非管理员只显示「仅企业管理员可用」、不发业务请求（同门店做法，A47；含可转发的素材详情 / 内容库详情，非管理员打开转发卡片同样无权限） |
 | 企业微信 | 选成员依赖企业微信 JSSDK |
 | 系统频道 | 频道 ID 在系统频道名单内：不可编辑、不可删除；视频类系统频道不可进入 |
 | 商品频道 | 频道 ID 在商品频道名单内（28 个）：添加内容走选择商品 |

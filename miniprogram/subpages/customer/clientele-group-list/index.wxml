@@ -1,4 +1,6 @@
 <!-- 客户群分组：复刻原 clientele-group-list（分组白卡行 + 页脚文字按钮） -->
+<view wx:if="{{denied}}" class="denied"><empty text="暂无权限，请联系管理员" /></view>
+<block wx:else>
 <block wx:if="{{level === 1}}">
   <view class="page">
     <view wx:if="{{cState === 'loading'}}"><view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk"></view></view>
@@ -32,4 +34,5 @@
       <view class="fb" hover-class="fb-hover" bindtap="onMore">更多管理</view>
     </view>
   </block>
+</block>
 </block>

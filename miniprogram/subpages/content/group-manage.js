@@ -15,22 +15,24 @@ const strip = ({ _type, ...it }) => it;
 
 Page({
   data: {
+    denied: false,
     kind: 'material', meta: C.GROUP_KINDS.material, id: '', loading: true, error: '',
     groups: [], group: null, items: [], icon: C.GROUP_ICON, channelIcon: C.CHANNEL_ICON, sellerId: '',
     removing: false, checked: {},
   },
 
-  onLoad(query) {
+  async onLoad(query) {
     const kind = C.GROUP_KINDS[query.kind] ? query.kind : 'material';
     const meta = C.GROUP_KINDS[kind];
     this.setData({ kind, meta, id: query.id || '' });
+    if (!query.id) wx.setNavigationBarTitle({ title: meta.title });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     H.sellerId().then((sellerId) => this.setData({ sellerId }));
     if (kind === 'material') svc.listCustomTypes('FILE_TYPETWO_MANAGE').then((t) => { this.customTypes = t.map((x) => ({ id: x.id, title: x.title })); }).catch(() => {});
-    if (!query.id) wx.setNavigationBarTitle({ title: meta.title });
     this.load();
   },
-  onShow() { if (this._dirty) { this._dirty = false; this.load(); } },
-  onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()); },
+  onShow() { if (this._dirty && !this.data.denied) { this._dirty = false; this.load(); } },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.load().finally(() => wx.stopPullDownRefresh()); },
 
   load() { return this.data.id ? this.loadGroup() : this.loadGroups(); },
 

@@ -1,4 +1,6 @@
 <!-- 客户群群发：复刻原 inspection-template-list（白卡内 灰底搜索 + 分隔行列表） -->
+<view wx:if="{{denied}}" class="denied"><empty text="暂无权限，请联系管理员" /></view>
+<block wx:else>
 <view class="page">
   <view class="card">
     <view class="s-bar">
@@ -28,3 +30,4 @@
   <view wx:if="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
 </view>
 <bottom-bar wx:if="{{!choose}}" confirm-text="新增群发" bind:confirm="onAdd" />
+</block>

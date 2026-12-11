@@ -5,7 +5,7 @@
  */
 const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/stream');
-const { sellerView, batch, batchToast, parse } = require('../utils');
+const { sellerView, batch, batchToast, parse, isAdmin } = require('../utils');
 const { go, openPage } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 
@@ -20,7 +20,7 @@ const SORTS = [
 
 Page({
   behaviors: [pagedList],
-  data: {
+  data: { denied: false,
     icons: {
       tag: 'https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg',
       exit: 'https://fbbc.cdn.bcebos.com/20240312/46e1e5fe08dc4a5faf9107f2376c2b73.png',
@@ -32,6 +32,7 @@ Page({
     this.kw = '';
     this.raws = {};
     this.setData({ parentId: q.parentId || '' });
+    if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     if (q.parentId) {
       wx.setNavigationBarTitle({ title: '下游商家' });
       try {
@@ -41,7 +42,7 @@ Page({
     }
     this.reload();
   },
-  onShow() { if (this.shown) this.reload(); this.shown = true; },
+  onShow() { if (this.shown && !this.data.denied) this.reload(); this.shown = true; },
 
   async fetchPage({ pageNum, pageSize }) {
     if (this.data.parentId) return this.fetchActors(pageNum, pageSize);
@@ -60,8 +61,8 @@ Page({
     const data = rows.filter(Boolean).filter((x) => !kw || (x.name || '').includes(kw)).map((x) => { this.raws[x.id] = x; return sellerView(x); });
     return { total: kw ? data.length : ids.length, data };
   },
-  onPullDownRefresh() { this.reload(); },
-  onReachBottom() { this.loadMore(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.reload(); },
+  onReachBottom() { if (!this.data.denied) this.loadMore(); },
 
   onSearch(e) { this.kw = e.detail.value; this.reload(); },
   onSort() {

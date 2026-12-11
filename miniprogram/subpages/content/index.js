@@ -37,6 +37,7 @@ const DEFAULT_TYPE_LOGO = 'https://dldir1.qq.com/foxmail/icon/oa/10040_100000005
 
 Page({
   data: {
+    denied: false,
     tabs: TABS, current: 0, menu: MENU,
     // G7：info-shell 底部图标 Tab 形状 {title, icon, selectedIcon}
     shellTabs: TABS.map((t) => ({ title: t.title, icon: t.image, selectedIcon: t.selectedImage })),
@@ -47,16 +48,19 @@ Page({
     trends: [], trendState: 'loading', error: '',
   },
 
-  onLoad() {
+  async onLoad() {
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
+    this.loaded = true;
     this.loadCounts();
     this.loadSpaceTypes();
     this.loadTrends();
   },
   onShow() {
-    if (this._shown) { this.loadCounts(); this.loadTrends(); }
+    if (this._shown && this.loaded) { this.loadCounts(); this.loadTrends(); }
     this._shown = true;
   },
   onPullDownRefresh() {
+    if (this.data.denied) { wx.stopPullDownRefresh(); return; } 
     Promise.all([this.loadCounts(), this.loadSpaceTypes(), this.loadTrends()]).finally(() => wx.stopPullDownRefresh());
   },
 

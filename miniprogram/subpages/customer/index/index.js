@@ -10,6 +10,7 @@ const { getSellerId } = require('../../../utils/seller');
 const { go, openPage } = require('../../../utils/nav');
 const { day, days, short, formatDate } = require('../lib/date');
 const { BUILTIN_TYPES } = require('../lib/consts');
+const { canManage } = require('../lib/me');
 
 const IMG = 'https://feibingassets.cdn.bcebos.com/images/connect/';
 const CDN = 'https://fbbc.cdn.bcebos.com';
@@ -42,6 +43,7 @@ const TOOLS = [
 
 Page({
   data: {
+    denied: false,
     tab: 0, tabs: TABS, HEROES, CUST_TAG_ICON, MENUS, TOOLS, GROUP_METRICS,
     first: true, groupFirst: true, sellerId: '',
     cust: { total: '—', today: '—' }, tiles: [], tilesErr: false,
@@ -51,11 +53,13 @@ Page({
     groupTrends: [], groupTrendState: 'loading',
   },
   async onLoad(q) {
+    // 店员不可用（宫格「线上客户网络」root）；onShow 等门控结果再请求
+    this.gate = canManage().then((ok) => { if (!ok) this.setData({ denied: true }); return ok; });
     if (q.tab) this.setData({ tab: Math.min(2, Number(q.tab) || 0) });
     this.setData({ sellerId: await getSellerId().catch(() => '') });
   },
-  onShow() { this.loadTab(); },
-  onPullDownRefresh() { Promise.resolve(this.loadTab()).finally(() => wx.stopPullDownRefresh()); },
+  async onShow() { if (await this.gate) this.loadTab(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } Promise.resolve(this.loadTab()).finally(() => wx.stopPullDownRefresh()); },
   onTab(e) { this.setData({ tab: e.detail.index }); this.loadTab(); },
   loadTab() {
     if (!this.data.sellerId) return getSellerId().then((sid) => { this.setData({ sellerId: sid }); return this.loadTab(); }).catch(() => {});

@@ -1,4 +1,6 @@
 <!-- 商家列表（原 stream-seller-list）：灰底搜索 + 排序图标 → 商家卡；底栏 bottom-bar tool -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <view class="search">
   <search-bar variant="filter" placeholder="请输入名称" sticky bind:search="onSearch">
     <view wx:if="{{!parentId}}" class="sort" hover-class="hover" bindtap="onSort"><view class="sort-ic"><view></view><view></view><view></view></view></view>
@@ -24,3 +26,4 @@
 <!-- 原页脚只剩批量态（编辑标签 / 取消编辑）；入口用 tool 底栏单项「批量操作」 -->
 <bottom-bar wx:if="{{!batchMode}}" variant="tool" confirm-text="批量操作" confirm-icon="{{icons.exit}}" bind:confirm="enterBatch" />
 <bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="{{icons.tag}}" cancel-text="取消编辑" cancel-icon="{{icons.exit}}" bind:confirm="batchTags" bind:cancel="exitBatch" />
+</block>

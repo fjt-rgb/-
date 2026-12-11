@@ -1,5 +1,7 @@
 <!-- 选择分组 / 上下游 / 商家（G5 对齐门店选择页）：nav-header 青色头；卡片行首勾选；底栏「取消 / 确定（N）」一次回传 -->
 <nav-header title="{{title}}" theme="brand" back />
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <block wx:if="{{kind === 'streamGroup'}}">
   <view wx:if="{{groupState === 'loading'}}" class="load-more">加载中…</view>
   <empty wx:elif="{{groupState === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="loadGroups" />
@@ -25,3 +27,4 @@
   <view wx:elif="{{finished && list.length}}" class="load-more">没有更多了</view>
 </block>
 <bottom-bar cancel-text="取消" confirm-text="确定{{mode === 'multi' ? '（' + count + '）' : ''}}" bind:cancel="onCancel" bind:confirm="onConfirm" />
+</block>

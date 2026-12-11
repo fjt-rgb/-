@@ -14,3 +14,4 @@
 .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; padding-bottom: env(safe-area-inset-bottom); background: #f5f6f7; border-top: 1rpx solid #e3e3e3; }
 .fb { flex: 1; height: 104rpx; line-height: 104rpx; text-align: center; font-size: 30rpx; font-weight: bold; color: var(--color-primary); }
 .fb-hover { background: #ebeced; }
+.denied { padding-top: 200rpx; }

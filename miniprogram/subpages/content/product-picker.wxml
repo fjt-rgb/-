@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <tabs items="{{tabs}}" current="{{tab}}" sticky bind:change="onTab" />
 <search-bar wx:if="{{tab !== 2}}" placeholder="请输入商品名称" bind:search="onSearch" />
 <view class="list">
@@ -21,3 +23,4 @@
   <view wx:elif="{{finished}}" class="load-more">没有更多了</view>
 </view>
 <bottom-bar wx:if="{{mode === 'channel'}}" confirm-text="完成" bind:confirm="onDone" />
+</block>

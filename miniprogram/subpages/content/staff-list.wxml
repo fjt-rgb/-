@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="load" />
 <view wx:elif="{{loading}}" class="load-more">加载中…</view>
 <block wx:else>
@@ -19,4 +21,5 @@
     <view wx:if="{{employees.length}}" class="del-btn" bindtap="onStartRemove">删除成员</view>
   </bottom-bar>
   <bottom-bar wx:else cancel-text="删除成员" confirm-text="新增成员" loading="{{saving}}" bind:cancel="onStartRemove" bind:confirm="onAdd" />
+</block>
 </block>

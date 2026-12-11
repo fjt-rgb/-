@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <empty wx:if="{{error0}}" type="error" text="加载失败" action="重试" bind:action="loadRoot" />
 <view wx:elif="{{loading0}}" class="load-more">加载中…</view>
 <block wx:else>
@@ -52,4 +54,5 @@
     </view>
     <view slot="footer" class="okbar"><view class="ok" bindtap="onSheetOk">确定</view></view>
   </popup>
+</block>
 </block>

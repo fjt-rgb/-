@@ -8,3 +8,4 @@
 .nm { font-size: 30rpx; color: #333; }
 .shop { margin-top: 6rpx; font-size: 26rpx; color: #999; }
 .sk { height: 128rpx; margin-bottom: 2rpx; background: #fff; }
+.denied { padding-top: 200rpx; }

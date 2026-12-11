@@ -1,3 +1,8 @@
+<block wx:if="{{denied}}">
+  <nav-header back theme="brand" title="内容库" />
+  <view class="denied"><empty text="仅企业管理员可用" /></view>
+</block>
+<block wx:else>
 <portal-head nav-title="{{space.title || '内容库'}}" color="#13c2c2" show-info="{{current === 0}}" more
   title="{{space.title}}" badge="{{typeName}}" desc="{{space.description}}" icon="{{space.metadata.cover || space.metadata.logo}}" qrcode
   bind:more="onMore" bind:qrcode="onQrcode">
@@ -60,3 +65,4 @@
 
 <portal-tabbar items="{{tabs}}" current="{{current}}" bind:change="onTab" />
 <qrcode-popup show="{{qrShow}}" kind="内容库" name="{{space.title}}" path="{{qrPath}}" bind:close="closeQr" />
+</block>

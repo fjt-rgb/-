@@ -1,3 +1,5 @@
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <view class="page">
   <catalog-grid items="{{groups}}" value="{{catalogId}}" loading="{{groupsLoading}}" bind:change="onGroup" />
   <!-- 门店同款搜索白卡（G1）：搜索 + 类型 / 标签两格；计数改写在导航标题「素材（N）」 -->
@@ -30,3 +32,4 @@
 <!-- 门店同款图标底栏：⊕ 新增素材 / 批量操作；批量态 编辑标签 / 回收 / 取消编辑 -->
 <bottom-bar wx:if="{{!editing}}" variant="tool" confirm-text="新增素材" cancel-text="批量操作" bind:confirm="onAdd" bind:cancel="onBatch" />
 <bottom-bar wx:else variant="tool" items="{{batchItems}}" bind:itemtap="onBatchItem" />
+</block>

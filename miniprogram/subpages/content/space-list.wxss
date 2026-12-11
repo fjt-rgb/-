@@ -21,3 +21,4 @@
 .views { text-align: center; flex: none; margin-left: 20rpx; }
 .vn { font-size: 22rpx; color: #999; }
 .vv { font-size: 30rpx; font-weight: 600; color: #333; }
+.denied { padding-top: 200rpx; }

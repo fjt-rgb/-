@@ -8,6 +8,7 @@
 const pagedList = require('../../behaviors/paged-list');
 const svc = require('../../services/content');
 const C = require('./utils/const');
+const H = require('./utils/helper');
 const { onInit, emitBack } = require('../../utils/nav');
 
 const KINDS = {
@@ -19,7 +20,7 @@ const KINDS = {
 
 Page({
   behaviors: [pagedList],
-  data: { kind: 'material', mode: 'multi', meta: KINDS.material, keyword: '', checked: {}, count: 0, customTypes: [], icon: C.GROUP_ICON },
+  data: { denied: false, kind: 'material', mode: 'multi', meta: KINDS.material, keyword: '', checked: {}, count: 0, customTypes: [], icon: C.GROUP_ICON },
 
   async onLoad(query) {
     const kind = KINDS[query.kind] ? query.kind : 'material';
@@ -35,13 +36,14 @@ Page({
       selected.forEach((id) => { checked[id] = true; });
       this.setData({ checked, count: selected.length });
     });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     if (kind === 'material') {
       const custom = await svc.listCustomTypes('FILE_TYPETWO_MANAGE').catch(() => []);
       this.setData({ customTypes: custom.map((t) => ({ id: t.id, title: t.title })) });
     }
     this.reload();
   },
-  onReachBottom() { this.loadMore(); },
+  onReachBottom() { if (!this.data.denied) this.loadMore(); },
 
   fetchPage({ pageNum, pageSize }) {
     const { kind, keyword } = this.data;

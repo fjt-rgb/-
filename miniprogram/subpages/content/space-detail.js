@@ -16,6 +16,7 @@ const TABS = [
 
 Page({
   data: {
+    denied: false,
     id: '', tabs: TABS, current: 0, loading: true, error: '', space: null, typeName: '', sellerId: '',
     contents: [], shown: [], groups: [], groupsLoading: true, groupId: '',
     employees: [], staffs: [], groupName: '', tagText: '',
@@ -24,6 +25,7 @@ Page({
 
   async onLoad(query) {
     this.setData({ id: query.id || '', qrPath: `subpages/connect/connect-detail/index?id=${query.id || ''}` });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     H.sellerId().then((sellerId) => this.setData({ sellerId }));
     svc.listCustomTypes('FILE_TYPETWO_MANAGE').then((t) => this.setData({ customTypes: t.map((x) => ({ id: x.id, title: x.title })) }, () => this.applyContents())).catch(() => {});
     this.loadGroups();
@@ -31,9 +33,9 @@ Page({
     this.load();
   },
   onShow() {
-    if (this._dirty) { this._dirty = false; this.load(); }
+    if (this._dirty && !this.data.denied) { this._dirty = false; this.load(); }
   },
-  onPullDownRefresh() { Promise.all([this.load(), this.loadTrends()]).finally(() => wx.stopPullDownRefresh()); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } Promise.all([this.load(), this.loadTrends()]).finally(() => wx.stopPullDownRefresh()); },
 
   async load() {
     this.setData({ error: '' });

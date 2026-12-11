@@ -10,15 +10,17 @@ const { formatDate } = require('../../utils/util');
 
 Page({
   data: {
+    denied: false,
     id: '', view: 'moments', loading: true, error: '', item: null, sellerId: '', avatar: C.DEFAULT_AVATAR,
     time: '', modified: '', cover: '',
     texts: [], images: [], videos: [], links: [], minis: [],
     blocks: [], active: 0,
   },
 
-  onLoad(query) {
+  async onLoad(query) {
     this.setData({ id: query.id || '', view: query.view || '' });
     if (query.view === 'video') wx.setNavigationBarTitle({ title: '视频号素材' });
+    if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     H.sellerId().then((sellerId) => this.setData({ sellerId }));
     this.load();
   },

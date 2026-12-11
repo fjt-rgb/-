@@ -1,4 +1,6 @@
 <!-- 上下游列表（原 stream-list）：筛选类型格子 → 列表卡（搜索 + 排序 / 类型 / 标签 / 现有数）→ 大图卡 → 底栏「⊕ 新增上下游 / 批量操作」 -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <view class="page">
   <filter-grid wx:if="{{!parentId}}" items="{{groupItems}}" value="{{groupId}}" bind:change="onGroup" />
   <view class="head-card">
@@ -38,3 +40,4 @@
 <bottom-bar wx:else variant="tool" confirm-text="编辑标签" confirm-icon="{{icons.tag}}" cancel-text="回收" cancel-icon="{{icons.trash}}" bind:confirm="batchTags" bind:cancel="batchRecycle">
   <view class="t" hover-class="t-hover" bindtap="exitBatch"><image class="t-icon" src="{{icons.exit}}" mode="aspectFit" /><text>取消编辑</text></view>
 </bottom-bar>
+</block>

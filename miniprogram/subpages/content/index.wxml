@@ -1,4 +1,6 @@
 <!-- 素材首页（G7 对齐门店首页）：info-shell 橙色头卡 + 白卡「创建一个X ›」+ 底部图标 Tab（内容库 / 素材 / 频道 / 管理）；卡片内容不变 -->
+<view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
+<block wx:else>
 <info-shell title="素材" tabs="{{shellTabs}}" current="{{current}}" hero="{{current !== 3}}"
   hero-icon="{{tabs[current].icon}}" hero-title="{{tabs[current].title}}" hero-desc="{{tabs[current].desc}}"
   create-text="{{current !== 3 ? tabs[current].createX : ''}}" create-icon="{{tabs[current].selectedImage}}"
@@ -103,3 +105,4 @@
     </view>
   </view>
 </info-shell>
+</block>

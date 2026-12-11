@@ -8,11 +8,12 @@ const pagedList = require('../../../behaviors/paged-list');
 const cnet = require('../../../services/cnet');
 const { getSellerId } = require('../../../utils/seller');
 const { go, openPage, onInit } = require('../../../utils/nav');
+const { canManage } = require('../lib/me');
 
 Page({
   behaviors: [pagedList],
   data: {
-    pick: false, single: false, actorId: '', sellerId: '',
+    denied: false, pick: false, single: false, actorId: '', sellerId: '',
     catalogs: [], catalogId: '', nameLike: '', sortDir: 'desc',
     checked: {}, checkedCount: 0,
     gridTabs: ['群分组'],
@@ -36,12 +37,14 @@ Page({
         this.setData({ checked, checkedCount: ids.length, single: init.single != null ? !!init.single : this.data.single });
       });
     }
+    // 全企业群聊列表 / 选群只许管理职位；客户画像「全部群聊」（actorId）店员可用，不门控
+    if (!this.data.actorId && !(await canManage())) { this.setData({ denied: true }); return; }
     this.setData({ sellerId: await getSellerId().catch(() => '') });
     if (!this.data.actorId) this.loadCatalogs();
     this.reload();
   },
-  onPullDownRefresh() { this.reload(); },
-  onReachBottom() { this.loadMore(); },
+  onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.reload(); },
+  onReachBottom() { if (!this.data.denied) this.loadMore(); },
   async loadCatalogs() {
     try {
       const res = await cnet.listCatalogs();
