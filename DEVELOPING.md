@@ -66,7 +66,7 @@ tools/
 | `input-modal` | 输入弹窗（新建 / 改名） |
 | `offline-group` · `offline-member-picker` · `offline-pick-list` | 门店号 / 设备共用的分组管理、成员选择、行单选 |
 
-`nav-header` 支持 `theme=brand｜white｜sub`、`bg` / `color` 自定义与 `slot="left"`；`cell` / `form-item` 点击直接 `bind:tap`（原生冒泡，一次）；`bottom-bar` 禁用时发 `disabledtap`；全局按压态 `hover-class="hv"`（底色）/ `"hv-op"`（半透明）；`utils/upload.js` 另有 `uploadTo(url, filePath, name)` 上传到任意接口。白名单与平台常量统一在 `config/whitelist.js`。
+`nav-header` 支持 `theme=brand｜white｜sub`、`bg` / `color` 自定义与 `slot="left"`，`intercept-back` 时返回键只发 `back` 事件（页面自己确认后再返回）；`cell` / `form-item` 点击直接 `bind:tap`（原生冒泡，一次）；`bottom-bar` 禁用时发 `disabledtap`；全局按压态 `hover-class="hv"`（底色）/ `"hv-op"`（半透明）；`utils/upload.js` 另有 `uploadTo(url, filePath, name)` 上传到任意接口。白名单与平台常量统一在 `config/whitelist.js`。
 
 操作菜单用 `wx.showActionSheet`，确认用 `wx.showModal`，提示用 `wx.showToast`。需要新的**跨节点**通用组件时放 `components/<名称>/` 并在本表登记；只本节点用的放分包内 `components/`。
 
@@ -116,6 +116,8 @@ tools/
 - 全局类 `.ocard` / `.ocard-title` / `.statis-lg*`：详情页的数据卡。
 - 全局类 `.empty-center`（`.full` 无头部筛选区时）：整页空 / 失败态包一层，在剩余区域垂直居中。
 - `trends-feed`：最新动态。
+- 全局类（取自门店，G1–G5 起共用）：`.lf-*` 列表搜索白卡（search-bar + 两格下拉）；`.ca-foot` / `.ca-btn` 卡片灰底操作钮；`.ef-*` 编辑页分组白卡（标签左 · 值右、红星在后）；`.g-check` / `.g-radio` 选择页行首勾选。组件内用需 `addGlobalClass`。
+- 列表总数写导航标题（「素材（12）」）：页面实现 `onListTotal(total)`，`paged-list` 在第 1 页加载成功后调用。
 
 ## 七 · 验证
 
