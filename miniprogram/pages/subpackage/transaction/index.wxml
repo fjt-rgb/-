@@ -11,6 +11,8 @@
         <!-- B1：今日金额接口确定前显示「—」 -->
         <view class="big">{{dash}}<text class="unit">元</text></view>
         <view class="count-sub">订单总数量<text class="count-sub-num">{{total}}</text>单<text class="count-sep">·</text>已支付<text class="count-sub-num">{{paid}}</text>单</view>
+        <view wx:if="{{totalError}}" class="count-sub" data-key="total" catchtap="retryCount">订单总数加载失败，点击重试</view>
+        <view wx:if="{{paidError}}" class="count-sub" data-key="paid" catchtap="retryCount">已支付数量加载失败，点击重试</view>
       </view>
     </view>
     <view class="card">

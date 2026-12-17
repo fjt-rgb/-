@@ -10,11 +10,21 @@ const { request } = require('../../utils/request');
 const { DEFAULT_AVATAR, APPID } = require('../../config/index');
 const { go } = require('../../utils/nav');
 
+const PAGE_SIZE = 5;
+
+function isLastPage(page, count, total) {
+  if (!count) return true;
+  return total == null ? count < PAGE_SIZE : (page - 1) * PAGE_SIZE + count >= total;
+}
+
 /** 视图只用到的字段：企业（id / 名称 / 简称）、活动卡（见 home-activity-card） */
 const slimSeller = (s) => s && { id: s.id, name: s.name, description: s.description };
 const slimAct = (a) => a && {
   id: a.id, name: a.name, sellerId: a.sellerId,
-  metadata: { guideCatalogId: (a.metadata || {}).guideCatalogId, marketShopId: (a.metadata || {}).marketShopId },
+  metadata: {
+    guideCatalogId: (a.metadata || {}).guideCatalogId, marketShopId: (a.metadata || {}).marketShopId,
+    partnerRole: (a.metadata || {}).partnerRole, customerRole: (a.metadata || {}).customerRole,
+  },
 };
 
 Component({
@@ -25,13 +35,18 @@ Component({
   },
   lifetimes: {
     attached() { this.refresh(); this.checkFirstInit(); },
+    detached() { this.cursor = null; },
   },
   methods: {
     async refresh() {
+      const cursor = { connect: 1, joined: 1, loading: true };
+      this.cursor = cursor;
       const [seller, staff] = await Promise.all([getSellerInfo(true).catch(() => null), getStaffInfo().catch(() => null)]);
+      if (this.cursor !== cursor) return;
       if (!seller && !staff) {
         // 旧数据还在就保留（下拉刷新失败不清屏）
-        if (this.data.state !== 'ready') this.setData({ state: 'error' });
+        this.cursor = null;
+        this.setData({ state: this.data.state === 'ready' ? 'ready' : 'error', loadingMore: false });
         return;
       }
       const isAdmin = !!staff && staff.position === 'ADMIN';
@@ -46,44 +61,54 @@ Component({
         if (staffCard) staffCard.refresh();
       }
       this.mounted = true;
-      this.cursor = { connect: 1, joined: 1, connectDone: false, joinedDone: false, fresh: true };
+      cursor.loading = false;
       if (isAdmin) await this.loadMore();
-      else this.setData({ connectList: [], partnerList: [] });
+      else this.setData({ connectList: [], partnerList: [], loadingMore: false });
     },
 
     onRetry() { this.setData({ state: 'loading' }); this.refresh(); },
 
     /** 先分页拉自己发起的活动，拉完再拉参与的活动；刷新后第一页替换旧列表 */
     async loadMore() {
-      if (!this.data.isAdmin || this.data.loadingMore || !this.cursor) return;
-      const c = this.cursor;
-      if (c.connectDone && c.joinedDone) return;
+      const cursor = this.cursor;
+      if (!this.data.isAdmin || !cursor || cursor.loading || cursor.joinedDone) return;
+      cursor.loading = true;
       this.setData({ loadingMore: true });
-      const base = (key) => (c.fresh ? [] : this.data[key]);
       try {
-        if (!c.connectDone) {
-          const res = await home.listConnect(c.connect);
-          const list = base('connectList').concat((res.data || []).map(slimAct));
-          c.connect += 1;
-          c.connectDone = (res.total || 0) <= list.length || !(res.data || []).length;
-          const patch = { connectList: list };
-          if (c.fresh) patch.partnerList = [];
-          c.fresh = false;
-          this.setData(patch);
-        } else {
-          const res = await home.listJoined(c.joined, this.data.seller && this.data.seller.id);
-          const rows = (res.data || []).filter((it) => it.activity
-            && String((it.activity.metadata && it.activity.metadata.partnerRole) || '').includes(it.metadata && it.metadata.role))
+        if (!cursor.connectDone) {
+          const page = cursor.connect;
+          const { data, total } = await home.listConnect(page, PAGE_SIZE);
+          if (this.cursor !== cursor) return;
+          const activities = (data || []).map(slimAct);
+          cursor.connectDone = isLastPage(page, activities.length, total);
+          cursor.connect += 1;
+          if (page === 1) this.setData({ connectList: activities, partnerList: [] });
+          else this.setData({ connectList: this.data.connectList.concat(activities) });
+          if (!cursor.connectDone) return;
+        }
+        const sellerId = this.data.seller && this.data.seller.id;
+        if (!sellerId) return;
+        while (!cursor.joinedDone) {
+          const page = cursor.joined;
+          const { data, total } = await home.listJoined(page, sellerId, PAGE_SIZE);
+          if (this.cursor !== cursor) return;
+          const entries = data || [];
+          cursor.joinedDone = isLastPage(page, entries.length, total);
+          cursor.joined += 1;
+          const rows = entries.filter((it) => it.activity && it.metadata?.role
+            && String(it.activity.metadata?.partnerRole || '').split(',').some((role) => role.trim() === it.metadata.role))
             .map((it) => ({ id: it.id, activity: slimAct(it.activity) }));
-          c.joined += 1;
-          c.joinedDone = (res.total || 0) <= (c.joined - 1) * 5 || !(res.data || []).length;
-          this.setData({ partnerList: this.data.partnerList.concat(rows) });
+          if (rows.length) {
+            this.setData({ partnerList: this.data.partnerList.concat(rows) });
+            break;
+          }
         }
       } catch (e) {
         // 请求层已提示；停止续拉，避免触底反复报错
-        c.connectDone = true; c.joinedDone = true;
+        cursor.joinedDone = true;
       } finally {
-        this.setData({ loadingMore: false });
+        cursor.loading = false;
+        if (this.cursor === cursor) this.setData({ loadingMore: false });
       }
     },
 

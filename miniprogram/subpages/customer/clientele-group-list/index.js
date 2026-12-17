@@ -59,7 +59,12 @@ Page({
   },
 
   /* ---------- 二级 ---------- */
-  fetchPage({ pageNum, pageSize }) { return cnet.listGroupChats({ pageNum, pageSize, catalogId: this.data.catalog.id }, { silent: true }); },
+  async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
+    const result = await cnet.listGroupChats({ pageNum, pageSize, catalogId: this.data.catalog.id }, { silent: true });
+    if (seq === this._seq && pageNum === 1) this.setData({ checked: {}, checkedCount: 0 });
+    return result;
+  },
   onOpen(e) { go(`/subpages/customer/groupchat-detail/index?id=${e.detail.item.id}`); },
   /** 原 clientele-select-list：组内已有群预勾「已添加」，取消勾选 = 移出本组（原 handleRemove），新勾选 = 入组 */
   async onAddChats() {
@@ -122,7 +127,13 @@ Page({
   },
   onRemoveCancel() { this.setData({ removing: false, checked: {}, checkedCount: 0 }); },
   async onRemoveOk() {
+    if (this.data.busy || this.data.loading) return;
     const list = this.data.list.filter((g) => this.data.checked[g.id]);
+    if (list.length !== this.data.checkedCount) {
+      this.onRemoveCancel();
+      wx.showToast({ title: '列表已变化，请重新选择', icon: 'none' });
+      return;
+    }
     if (!list.length) { wx.showToast({ title: '请选择需要移除的客户群', icon: 'none' }); return; }
     this.setData({ removing: false });
     await this.moveChats(list, null);

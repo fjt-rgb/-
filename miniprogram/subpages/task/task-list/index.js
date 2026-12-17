@@ -79,29 +79,45 @@ Page({
 
   /** filter-grid 再点一次已选项会回传 ''（取消筛选） */
   onCatalog(e) {
-    this.setData({ catalogId: e.detail.value || '' });
-    this.reload();
+    const catalogId = e.detail.value || '';
+    if (catalogId !== this.data.catalogId) this.applyFilters({ catalogId });
   },
-  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  onSearch(e) {
+    const nameLike = e.detail.value;
+    if (nameLike !== this.data.nameLike) this.applyFilters({ nameLike });
+  },
   /** G8：清除全部筛选 */
-  onClear() { this.type = ''; this.tags = []; this.setData({ nameLike: '', catalogId: '', typeIdx: 0, tagText: '不限标签' }); this.reload(); },
+  onClear() {
+    this.type = '';
+    this.tags = [];
+    this.applyFilters({ nameLike: '', catalogId: '', typeIdx: 0, tagText: '不限标签' });
+  },
   onType(e) {
     const typeIdx = Number(e.detail.value);
+    if (typeIdx === this.data.typeIdx) return;
     this.type = this.typeList[typeIdx].type;
-    this.setData({ typeIdx });
-    this.reload();
+    this.applyFilters({ typeIdx });
   },
   async onTags() {
     const r = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=TASK_TAG&title=' + encodeURIComponent('选择标签'), { selected: this.tags }).catch(() => null);
     if (!r) return;
     this.tags = r.list || [];
-    this.setData({ tagText: this.tags.length ? this.tags.map((t) => t.name).join('、') : '不限标签' });
-    this.reload();
+    this.applyFilters({ tagText: this.tags.length ? this.tags.map((t) => t.name).join('、') : '不限标签' });
+  },
+  applyFilters(filters) {
+    this.setData({ ...filters, checked: {}, checkedCount: 0, list: [], total: 0 });
+    return this.reload();
   },
 
-  onOpen(e) { go(`/subpages/task/task-detail/index?id=${e.detail.id}`); },
+  onOpen(e) {
+    const { id } = e.detail;
+    if (this.data.list.some((item) => item.id === id)) go(`/subpages/task/task-detail/index?id=${id}`);
+  },
   /** 原卡片「导出」→ task-export?id。按 B1 隐藏入口（业主 2026-12-10 确认），保留处理函数待接口确定后恢复 */
-  onExport(e) { go(`/subpages/task/task-export/index?id=${e.detail.id}`); },
+  onExport(e) {
+    const { id } = e.detail;
+    if (this.data.list.some((item) => item.id === id)) go(`/subpages/task/task-export/index?id=${id}`);
+  },
   onEdit(e) {
     const item = this.data.list.find((i) => i.id === e.detail.id);
     if (item) go(types.formUrl(item.type, `id=${item.id}`));
@@ -147,18 +163,19 @@ Page({
   onCancelBatch() { this.setData({ batch: false, checked: {}, checkedCount: 0 }); },
   onCheck(e) {
     const { id } = e.detail;
+    if (!this.data.list.some((item) => item.id === id)) return;
     const checked = { ...this.data.checked };
     if (checked[id]) delete checked[id]; else checked[id] = true;
     this.setData({ checked, checkedCount: Object.keys(checked).length });
   },
   onCheckAll() {
-    const all = this.data.checkedCount === this.data.list.length;
+    const all = this.data.list.every((item) => this.data.checked[item.id]);
     const checked = {};
     if (!all) this.data.list.forEach((i) => { checked[i.id] = true; });
     this.setData({ checked, checkedCount: Object.keys(checked).length });
   },
   onClearCheck() { this.setData({ checked: {}, checkedCount: 0 }); },
-  selectedIds() { return Object.keys(this.data.checked); },
+  selectedIds() { return this.data.list.filter((item) => this.data.checked[item.id]).map((item) => item.id); },
   async onBatchTags() {
     const ids = this.selectedIds();
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }

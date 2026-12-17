@@ -69,10 +69,20 @@ Page({
       const { data: g } = await svc.getCatalog(this.data.id);
       wx.setNavigationBarTitle({ title: g.name || this.data.meta.title });
       let items = [];
-      if (this.data.kind === 'material') {
-        items = (await svc.listByCatalog(g.id, 1, 500)).data || [];
-      } else if (this.data.kind === 'space') {
-        items = (await svc.listSpaces({ catalogId: g.id, pageNum: 1, pageSize: 500 })).data || [];
+      if (this.data.kind === 'material' || this.data.kind === 'space') {
+        const seen = new Set();
+        for (let pageNum = 1; ; pageNum++) {
+          const result = this.data.kind === 'material' ? await svc.listByCatalog(g.id, pageNum, 500)
+            : await svc.listSpaces({ catalogId: g.id, pageNum, pageSize: 500 });
+          const rows = result.data || [];
+          for (const item of rows) {
+            if (seen.has(item.id)) throw Error('分组数据重复，请刷新');
+            seen.add(item.id);
+            items.push(item);
+          }
+          if (result.total != null ? items.length >= Number(result.total) : rows.length < 500) break;
+          if (!rows.length) throw Error('分组数据不完整，请刷新');
+        }
       } else {
         const md = g.metadata || {};
         items = Object.keys(md).map((k) => C.safeParse(md[k], null)).filter((c) => c && c.id);

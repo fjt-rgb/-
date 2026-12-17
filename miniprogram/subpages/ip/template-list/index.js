@@ -33,12 +33,16 @@ Page({
   onReachBottom() { this.loadMore(); },
 
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     const { type, select, keyword } = this.data;
     const p = { type, pageNum, pageSize, sort: `createdTime,${this.data.sortDir}` };
     if (select) p.status = 'PUBLISHED';
     if (keyword) p.titleLike = keyword;
     const res = await ip.contents.list(p, { silent: true });
+    if (seq !== this._seq) return res;
     const rows = res.data || [];
+    const selected = rows.find((item) => String(item.id) === String(this.data.selectedId));
+    if (selected) this.selectedRow = selected;
     this.rows = pageNum === 1 ? rows : (this.rows || []).concat(rows);
     this.group();
     return res;
@@ -65,7 +69,7 @@ Page({
   onRow(e) {
     const { idx } = e.currentTarget.dataset;
     const r = idx === -1 ? DEFAULT_ROW : this.rows[idx];
-    if (this.data.select) { this.setData({ selectedId: r.id }); return; }
+    if (this.data.select) { this.selectedRow = r; this.setData({ selectedId: r.id }); return; }
     const { type } = this.data;
     if (type === 'POSTER') return; // A16：海报由 PC 端维护，管理模式只读
     this.dirty = true;
@@ -74,7 +78,7 @@ Page({
   onConfirm() {
     if (this.data.select) {
       const id = this.data.selectedId;
-      const r = id === 'default' ? DEFAULT_ROW : (this.rows || []).find((x) => x.id === id);
+      const r = id === 'default' ? DEFAULT_ROW : (this.rows || []).concat(this.selectedRow || []).find((item) => String(item.id) === String(id));
       if (!r) { toast('请选择模板'); return; }
       emitBack(this, r);
       return;

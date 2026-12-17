@@ -13,51 +13,78 @@ const METRICS = ['新增数', '流失数', '客户总数', '流失总数', '扫�
 Component({
   options: { addGlobalClass: true },
   properties: { sellerId: String },
-  data: { state: 'loading', tiles: [], range: 0, metric: 0, METRICS, x: [], series: [], chartState: 'loading' },
+  data: { state: 'loading', tiles: [], tilesError: false, range: 0, metric: 0, METRICS, x: [], series: [], chartState: 'loading' },
   observers: { sellerId(v) { if (v) this.refresh(); } },
+  lifetimes: { detached() { this.disposed = true; } },
   methods: {
     async refresh() {
       const sid = this.data.sellerId;
       if (!sid) return;
-      ['#rt', '#yd'].forEach((s) => { const c = this.selectComponent(s); if (c && this.loaded) c.refresh(); });
-      this.loaded = true;
-      if (!this.data.tiles.length) this.setData({ state: 'loading' });
-      try {
-        const [seller, basic, fbRows] = await Promise.all([
-          data.getSeller(sid),
-          data.stat(sid, 'common_seller_stat', { startDate: day(-1), endDate: day(0) }),
-          data.stat(sid, 'vinci_rpt_custome_login_stat', { startDate: day(-1), endDate: day(-1) }),
-        ]);
-        const v = (seller && seller.corpStatisticsVo) || {};
-        const b = { ...((basic || [])[0] || {}), ...((fbRows || [])[0] || {}) };
+      const children = this.loadedSeller === sid ? ['#rt', '#yd'].map((selector) => {
+        const child = this.selectComponent(selector);
+        return child && child.refresh();
+      }) : [];
+      this.loadedSeller = sid;
+      await Promise.all([this.loadTiles(sid), this.loadChart(), ...children]);
+    },
+    async loadTiles(sid) {
+      const seq = this.tilesSeq = (this.tilesSeq || 0) + 1;
+      const sources = {};
+      let finished = 0;
+      let failed = 0;
+      this.setData({ state: 'loading', tilesError: false });
+      const update = async (name, promise) => {
+        try { sources[name] = (await promise) || {}; } catch (e) { failed += 1; }
+        finished += 1;
+        if (this.disposed || this.tilesSeq !== seq || this.data.sellerId !== sid) return;
+        if (finished === failed) {
+          if (finished === 3) this.setData({ state: 'error' });
+          return;
+        }
+        const value = (source, field) => sources[source] ? num(sources[source][field]) : NONE;
         this.setData({
-          state: 'ready',
+          state: 'ready', tilesError: failed > 0,
           tiles: [
-            ['企微总客户数', v.lxCustomerCount], ['流失总客户数', b.seller_lost_nums],
-            ['客户群人数', v.corpGroupCustomerCount], ['客户群总数', v.corpGroupCount],
-            ['今日新增', v.todayIncreaseCustomerCount], ['今日新增（飞冰）', NONE], // B1：无接口，显示「—」
-            ['昨日新增', b.add_nums], ['昨日新增（飞冰）', b.add_nums_fb],
-            ['7日新增', b.add_nums_7_day], ['7日新增（飞冰）', b.add_nums_fb7],
-            ['30日新增', b.add_nums_30_day], ['30日新增（飞冰）', b.add_nums_fb30],
-          ].map(([name, value]) => ({ name, value: value === NONE ? NONE : num(value) })),
+            ['企微总客户数', value('corp', 'lxCustomerCount')], ['流失总客户数', value('basic', 'seller_lost_nums')],
+            ['客户群人数', value('corp', 'corpGroupCustomerCount')], ['客户群总数', value('corp', 'corpGroupCount')],
+            ['今日新增', value('corp', 'todayIncreaseCustomerCount')], ['今日新增（飞冰）', NONE],
+            ['昨日新增', value('basic', 'add_nums')], ['昨日新增（飞冰）', value('fb', 'add_nums_fb')],
+            ['7日新增', value('basic', 'add_nums_7_day')], ['7日新增（飞冰）', value('fb', 'add_nums_fb7')],
+            ['30日新增', value('basic', 'add_nums_30_day')], ['30日新增（飞冰）', value('fb', 'add_nums_fb30')],
+          ].map(([label, count]) => ({ name: label, value: count })),
         });
-      } catch (e) { this.setData({ state: 'error' }); }
-      this.loadChart();
+      };
+      const yesterday = day(-1);
+      const daily = (rows) => (rows || []).find((row) => String(row.stat_date || row.date || yesterday).slice(0, 10) === yesterday);
+      await Promise.all([
+        update('corp', data.getSeller(sid).then((seller) => seller && seller.corpStatisticsVo)),
+        update('basic', data.stat(sid, 'common_seller_stat', { startDate: yesterday, endDate: yesterday }).then(daily)),
+        update('fb', data.stat(sid, 'vinci_rpt_custome_login_stat', { startDate: yesterday, endDate: yesterday }).then(daily)),
+      ]);
+    },
+    retryTiles() {
+      return this.loadTiles(this.data.sellerId);
     },
     async loadChart() {
       const sid = this.data.sellerId;
-      const from = this.data.range ? -30 : -7;
-      this.setData({ chartState: this.rows ? 'ready' : 'loading' });
+      if (!sid) return;
+      const range = this.data.range;
+      const from = range ? -30 : -7;
+      const seq = this.chartSeq = (this.chartSeq || 0) + 1;
+      this.setData({ chartState: 'loading' });
       try {
         const [rows, visits] = await Promise.all([
           data.stat(sid, 'common_seller_stat', { startDate: day(from), endDate: day(-1) }),
           data.stat(sid, 'h5visit_num', { startDate: day(from), endDate: day(-1) }),
         ]);
+        if (this.disposed || seq !== this.chartSeq || this.data.sellerId !== sid) return;
         this.rows = Array.isArray(rows) ? rows : [];
         this.visits = Array.isArray(visits) ? visits : [];
         this.setData({ chartState: 'ready' });
         this.draw();
-      } catch (e) { this.setData({ chartState: 'error' }); }
+      } catch (e) {
+        if (!this.disposed && seq === this.chartSeq && this.data.sellerId === sid) this.setData({ chartState: 'error' });
+      }
     },
     draw() {
       const dates = days(this.data.range ? -30 : -7, -1);

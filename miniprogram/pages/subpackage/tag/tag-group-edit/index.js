@@ -35,9 +35,22 @@ Page({
         tag.groupTags({ type: this.data.type, catalogId: this.data.catalogId }),
       ]);
       this.catalog = c.data || {};
-      this.origin = (t.data || []).map((x) => ({ id: x.id, name: x.name }));
-      this.setData({ state: 'ready', name: this.catalog.name || '', rows: this.origin.map(row) });
-      this.guard(false);
+      const saved = (t.data || []).map((item) => ({ id: item.id, name: item.name }));
+      const draft = this.pendingForm;
+      const rows = draft ? draft.rows.map((item) => {
+        const match = saved.find((entry) => item.id ? entry.id === item.id : entry.name === item.name);
+        return match ? { ...item, id: match.id } : item;
+      }) : saved.map(row);
+      if (draft) {
+        const previous = new Set((this.origin || []).map((item) => item.id));
+        saved.forEach((item) => {
+          if (!previous.has(item.id) && !rows.some((entry) => entry.id === item.id)) rows.push(row(item));
+        });
+      }
+      this.origin = saved;
+      this.pendingForm = null;
+      this.setData({ state: 'ready', name: draft ? draft.name : this.catalog.name || '', rows });
+      this.guard(!!draft);
     } catch (e) {
       this.setData({ state: 'error' });
     }
@@ -79,7 +92,7 @@ Page({
     return { name, rows };
   },
   async onSubmit() {
-    if (this.data.saving) return;
+    if (this.data.saving || this.pendingForm) return;
     const form = this.validate();
     if (!form) return;
     this.setData({ saving: true });
@@ -88,6 +101,7 @@ Page({
       const failed = this.data.catalogId ? await this.saveEdit(form) : await this.saveNew(form);
       wx.hideLoading();
       if (failed.length) {
+        this.pendingForm = form;
         wx.showModal({ title: '部分标签未保存', content: message(failed[0].e) || '请稍后重试', showCancel: false, confirmText: '知道了' });
         await this.load();
         return;

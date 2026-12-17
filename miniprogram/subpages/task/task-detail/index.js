@@ -88,6 +88,7 @@ Page({
     tags: [],
     subs: [],
     subTotal: 0,
+    subsState: 'loading',
     plans: [],
     trends: [],
     trendsLoading: true,
@@ -180,8 +181,16 @@ Page({
   retry() { this.load(); },
 
   async loadSubs() {
-    const r = await svc.tasks.list({ parentId: this.id, pageNum: 1, pageSize: 3 }, { silent: true }).catch(() => ({ data: [], total: 0 }));
-    this.setData({ subs: (r.data || []).map(codec.decorateTask), subTotal: r.total || 0 });
+    const request = this.subsRequest = {};
+    this.setData({ subsState: 'loading' });
+    try {
+      const r = await svc.tasks.list({ parentId: this.id, pageNum: 1, pageSize: 3 }, { silent: true });
+      if (request !== this.subsRequest) return;
+      const subs = (r.data || []).map(codec.decorateTask);
+      this.setData({ subs, subTotal: r.total == null ? subs.length : r.total, subsState: 'ready' });
+    } catch (error) {
+      if (request === this.subsRequest) this.setData({ subsState: 'error' });
+    }
   },
   async loadPlans(plans) {
     const valid = plans.filter((p) => p && p.id);
@@ -246,25 +255,38 @@ Page({
   onAllPlans() { go(`/subpages/task/plan-task-list/index?taskId=${this.id}`); },
   onTrends() { go(`/compon/trends-list/index?targetType=task_v2&id=${this.id}`); },
 
-  /** 关联计划：选择页逐条加 / 移除，覆盖 plans 并确保计划内分组 */
+  /** 关联计划后继续写入分组，失败时只重试尚未完成的分组。 */
   onAddPlan() {
-    const page = this;
+    let pendingGroups;
+    const saveSelection = async ({ added, removed }) => {
+      if (!pendingGroups) {
+        if (!added.length && !removed.length) return true;
+        const { data: task } = await svc.tasks.get(this.id, { silent: true });
+        const removedIds = new Set(removed.map((item) => item.id));
+        const plans = new Map((task.plans || []).filter((item) => !removedIds.has(item.id)).map((item) => [item.id, item]));
+        added.forEach(({ id, name }) => plans.set(id, { id, name }));
+        await svc.tasks.update({ ...task, plans: Array.from(plans.values()) });
+        pendingGroups = added.slice();
+      }
+      try {
+        while (pendingGroups.length) {
+          const { id } = pendingGroups[0];
+          const { data: plan } = await svc.plans.get(id, { silent: true });
+          const group = (plan.planGroups || [])[0] || '任务分组';
+          if (!(plan.planGroups || []).length) await svc.plans.addGroup(id, group);
+          await svc.tasks.setPlanGroup(this.id, id, group);
+          pendingGroups.shift();
+        }
+      } catch (error) {
+        this.load(true);
+        return false;
+      }
+      this.load(true);
+      return true;
+    };
     wx.navigateTo({
       url: '/subpages/task/task-select-list/index?type=PLAN',
-      events: {
-        async selectChange({ list, item }) {
-          await svc.tasks.update({ ...page.task, plans: list.map((p) => ({ id: p.id, name: p.name })) });
-          let group = (item.planGroups || [])[0];
-          if (!group) { group = '任务分组'; await svc.plans.addGroup(item.id, group).catch(() => {}); }
-          await svc.tasks.setPlanGroup(page.id, item.id, group).catch(() => {});
-          page.load(true);
-        },
-        async selectRemove({ list }) {
-          await svc.tasks.update({ ...page.task, plans: list.map((p) => ({ id: p.id, name: p.name })) });
-          page.load(true);
-        },
-      },
-      success: (res) => res.eventChannel.emit('init', { selected: page.plans || [] }),
+      success: (res) => res.eventChannel.emit('init', { selected: this.plans || [], saveSelection }),
     });
   },
 
@@ -273,9 +295,14 @@ Page({
   onStatus(e) { this.setData({ statusIdx: Number(e.detail.value) }); this.resetRows(); },
   /** 当前子页签：sign / exec / reward / rank */
   kind() { return this.data.execTabs[this.data.execIdx]; },
-  resetRows() { this.rowsPage = 1; this.setData({ rows: [], rowsFinished: false, rowsError: false }); this.loadRows(); },
+  resetRows() {
+    this.rowsPage = 1;
+    this.setData({ rows: [], rowsLoading: false, rowsFinished: false, rowsError: false });
+    return this.loadRows();
+  },
   async loadRows() {
     if (this.data.rowsLoading || this.data.rowsFinished) return;
+    const request = this.rowsRequest = {};
     const kind = this.kind();
     const params = { pageNum: this.rowsPage, pageSize: 20, metadataKey: 'task_mode' };
     // 达人类「报名 / 奖励 / 排行」查报名数据；「执行」查派发数据
@@ -285,14 +312,16 @@ Page({
     this.setData({ rowsLoading: true, rowsError: false });
     try {
       const r = await svc.tasks.subTasks(this.id, params, { silent: true });
+      if (request !== this.rowsRequest) return;
       const start = this.data.rows.length;
       const rows = this.data.rows.concat((r.data || []).map((s, i) => decorateSub(s, start + i)));
       this.rowsPage += 1;
       this.setData({ rows, rowsFinished: rows.length >= (r.total || 0) || (r.data || []).length < 20 });
     } catch (e) {
+      if (request !== this.rowsRequest) return;
       this.setData({ rowsError: true });
       if (this.data.rows.length) toast('加载失败，请稍后重试');
-    } finally { this.setData({ rowsLoading: false }); }
+    } finally { if (request === this.rowsRequest) this.setData({ rowsLoading: false }); }
   },
   onDetail(e) {
     const { i, mode } = e.currentTarget.dataset;
@@ -342,7 +371,18 @@ Page({
     const r = await openPage(`/subpages/task/group-select-list/index?type=TASK&checkId=${cur}`, {}, 'groupChoose').catch(() => null);
     if (!r) return;
     const catalogs = r.item ? [{ id: r.item.id, name: r.item.name }] : [{ id: 'default', name: '未分类' }];
-    await svc.tasks.update({ ...this.task, catalogs });
+    try {
+      const { data: moved } = await svc.tasks.moveToCatalog(this.id, catalogs[0].id);
+      if (!moved) {
+        // 旧任务没有分组时，专用接口返回空。用最新详情补写首个分组。
+        const { data: latest } = await svc.tasks.get(this.id, { silent: true });
+        if (!latest || latest.id !== this.id) throw new Error('任务详情无效');
+        await svc.tasks.update({ ...latest, catalogs });
+      }
+    } catch (error) {
+      toast('修改分组失败，请重试');
+      return;
+    }
     toast('修改分组成功', 'success');
     this.load(true);
   },

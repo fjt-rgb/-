@@ -1,5 +1,6 @@
 /** 巡检任务表单（原 src/subpages/task/inspection + basic-information）：名称、描述、截止、负责人、巡检内容项 */
 const svc = require('../../../services/task');
+const openCreated = require('../utils/open-created');
 const codec = require('../utils/codec');
 const types = require('../utils/types');
 const pools = require('../utils/pools');
@@ -22,17 +23,36 @@ Page({
     saving: false,
   },
   onLoad(q) {
+    this.editId = q.id || '';
+    this.setData({ isEdit: !!this.editId, loadState: this.editId ? 'loading' : 'ready' });
     this.type = q.type ? decodeURIComponent(q.type) : 'TASK_TYPE_WX_INSPECTION';
     this.from = q.from || '';
     this.task = null;
     this.scope = null;
     this.media = codec.initMedia();
     this.setData({ navTitle: q.id ? '编辑巡检任务' : '创建巡检任务' });
-    if (q.id) this.load(q.id);
+    if (this.editId) this.load();
     else this.setData({ 'form.fields': pools.defaults(this.type), fieldsText: pools.defaults(this.type).map((i) => i.title).join('/') });
   },
-  async load(id) {
-    const t = (await svc.tasks.get(id)).data || {};
+  async load() {
+    if (!this.editId || this.loadingTask) return;
+    this.loadingTask = true;
+    this.setData({ loadState: 'loading' });
+    try {
+      const { data: task } = await svc.tasks.get(this.editId, { silent: true });
+      if (!task || task.id !== this.editId) {
+        this.setData({ loadState: 'error' });
+        return;
+      }
+      this.applyTask(task);
+      this.setData({ loadState: 'ready' });
+    } catch (error) {
+      this.setData({ loadState: 'error' });
+    } finally {
+      this.loadingTask = false;
+    }
+  },
+  applyTask(t) {
     this.task = t;
     this.type = t.type || this.type;
     this.media = t.media && t.media.length ? t.media : codec.initMedia();
@@ -86,7 +106,9 @@ Page({
   },
   onCancel() { wx.navigateBack(); },
   async onSubmit() {
+    if (this.editId && this.data.loadState !== 'ready') return;
     if (this.data.saving) return;
+    if (this.retryOpen) return this.retryOpen();
     const { form } = this.data;
     if (!form.name.trim()) { toast('请输入任务名称'); return; }
     if (!form.endTime || form.endTime < C.todayStart()) { toast('任务截止时间不能小于当前时间'); return; }
@@ -112,16 +134,18 @@ Page({
           shopQo: JSON.stringify({ wxTagIds: tagIds, execQuery: !!tagIds.length }),
         },
       });
-      if (base.id) {
-        await svc.tasks.update({ ...body, id: base.id });
+      if (this.editId) {
+        await svc.tasks.update({ ...body, id: this.editId });
         toast('编辑成功', 'success');
       } else {
         const [seller, staff] = await Promise.all([getSellerInfo(), getStaffInfo()]);
         body.seller = { id: seller.id, name: seller.name, logo: seller.logo };
         body.owner = staff;
         const res = await svc.tasks.create(body);
-        if (res && res.data && res.data.id) await svc.tasks.open(res.data.id).catch(() => {});
-        toast('创建成功', 'success');
+        return openCreated(this, svc.tasks, res && res.data && res.data.id, () => {
+          toast('创建成功', 'success');
+          setTimeout(() => types.backAfterSave(this.from, this.type), 600);
+        });
       }
       setTimeout(() => types.backAfterSave(this.from, this.type), 600);
     } catch (e) { this.setData({ saving: false }); }

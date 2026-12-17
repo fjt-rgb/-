@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "答题奖励",
+  "navigationStyle": "custom",
+  "usingComponents": { "empty": "/components/empty/index" }
+}

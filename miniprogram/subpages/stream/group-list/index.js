@@ -45,14 +45,20 @@ Page({
 
   /* ---------- 一级 ---------- */
   async loadGroups() {
+    const request = this.groupsRequest = {};
     try {
       const res = await svc.listCatalogs(this.cfg.catalog);
+      if (request !== this.groupsRequest) return;
       const groups = (res.data || []).filter((g) => !(g.metadata && g.metadata.parentId)).map((g) => ({ id: g.id, name: g.name, count: '-' }));
       this.setData({ groups, groupState: 'ready' });
-      groups.forEach((g, i) => this.countOf(g.id).then((n) => this.setData({ [`groups[${i}].count`]: n })).catch(() => {}));
+      groups.forEach((group) => this.countOf(group.id).then((count) => {
+        if (request !== this.groupsRequest) return;
+        const index = this.data.groups.findIndex((item) => item.id === group.id);
+        if (index >= 0) this.setData({ [`groups[${index}].count`]: count });
+      }).catch(() => {}));
     } catch (e) {
-      this.setData({ groupState: 'error' });
-    } finally { wx.stopPullDownRefresh(); }
+      if (request === this.groupsRequest) this.setData({ groupState: 'error' });
+    } finally { if (request === this.groupsRequest) wx.stopPullDownRefresh(); }
   },
   async countOf(catalogId) {
     const p = { pageNum: 1, pageSize: 1, catalogId };

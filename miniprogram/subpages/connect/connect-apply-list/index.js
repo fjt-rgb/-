@@ -32,8 +32,8 @@ Page({
     try {
       await svc.setPartnerMetadata(id, 'state', state);
       toast('操作成功', 'success');
-      const list = this.data.list.filter((x) => x.id !== id);
-      this.setData({ list, empty: list.length === 0, total: Math.max(0, this.data.total - 1) });
+      this.setData({ list: [], total: 0 });
+      await this.reload();
     } catch (e) { /* 请求层已提示 */ } finally {
       this.setData({ busy: '' });
     }

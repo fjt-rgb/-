@@ -47,6 +47,7 @@ Page({
   onReachBottom() { if (this.data.allowed) this.loadMore(); },
 
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     const params = { pageNum, pageSize, sort: 'createdTime,desc' };
     const type = svc.TYPES[this.data.typeIdx].value;
     if (type) params.type = type;
@@ -54,6 +55,7 @@ Page({
     if (this.shopId) params.shopId = this.shopId;
     if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
     const res = await svc.molds.list(params, { silent: true });
+    if (seq !== this._seq) return res;
     if (pageNum === 1 || !this.raws) this.raws = {};
     (res.data || []).forEach((m) => { this.raws[m.id] = m; });
     return { data: (res.data || []).map(svc.decorate).map((d) => ({ ...d, raw: undefined })), total: res.total || 0 };

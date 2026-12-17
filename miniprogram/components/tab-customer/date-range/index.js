@@ -3,7 +3,7 @@
  * 校验沿用原文案：未选完「请选择时间范围」，结束早于开始「请至少选择1天」
  * 事件 confirm {start, end}（YYYY-MM-DD）、close
  */
-const { formatDate } = require('../../../../utils/util');
+const { formatDate } = require('../../../utils/util');
 
 Component({
   properties: { show: Boolean, start: String, end: String, title: { type: String, value: '选择时间范围' } },

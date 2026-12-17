@@ -56,8 +56,10 @@ Page({
 
   async loadChildren() {
     const cur = this.current();
-    this.setData({ childrenLoading: true });
+    const request = this.childrenRequest = {};
+    this.setData({ childrenLoading: true, children: [] });
     const res = await svc.listCatalogs('FILE_TYPE_MANAGE', { parentId: cur.id }).catch(() => null);
+    if (request !== this.childrenRequest || cur.id !== this.current().id) return;
     const children = ((res && res.data) || []).filter((c) => c.parentId === cur.id).map((c) => ({
       id: c.id, name: c.name, level: Number(c.level || cur.level + 1), cover: (c.metadata && c.metadata.cover) || '',
     }));

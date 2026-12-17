@@ -3,6 +3,7 @@
  * 路由：type id from taskParentId planId stage_name；「设置」Tab 并入可折叠「更多设置」
  */
 const svc = require('../../../services/task');
+const openCreated = require('../utils/open-created');
 const types = require('../utils/types');
 const codec = require('../utils/codec');
 const C = require('../utils/consts');
@@ -218,6 +219,7 @@ Page({
   onCancel() { wx.navigateBack(); },
   async onSubmit() {
     if (this.data.saving) return;
+    if (this.retryOpen) return this.retryOpen();
     const msg = this.validate();
     if (msg) { toast(msg); return; }
     this.setData({ saving: true });
@@ -278,10 +280,12 @@ Page({
       else if (taskParentId) res = await svc.tasks.createSub(taskParentId, body);
       else res = await svc.tasks.create(body);
       const newId = id || (res && res.data && res.data.id);
-      if (!id && newId) await svc.tasks.open(newId).catch(() => {}); // 等开启完成再回跳
-      if (stage && stage !== '全部' && planId && newId) await svc.tasks.setPlanGroup(newId, planId, stage).catch(() => {});
-      toast(id ? '编辑成功' : '创建成功', 'success');
-      setTimeout(() => types.backAfterSave(from, type), 600);
+      const complete = async () => {
+        if (stage && stage !== '全部' && planId && newId) await svc.tasks.setPlanGroup(newId, planId, stage).catch(() => {});
+        toast(id ? '编辑成功' : '创建成功', 'success');
+        setTimeout(() => types.backAfterSave(from, type), 600);
+      };
+      return id ? complete() : openCreated(this, svc.tasks, newId, complete);
     } catch (e) {
       this.setData({ saving: false });
     }

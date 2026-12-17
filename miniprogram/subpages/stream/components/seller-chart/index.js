@@ -22,14 +22,17 @@ Component({
   },
   methods: {
     async load() {
+      const request = this.chartRequest = {};
       this.setData({ state: 'loading' });
       try {
         const [s, e] = this.range;
-        this.rows = await svc.statistics(s, e);
+        const rows = await svc.statistics(s, e);
+        if (request !== this.chartRequest) return;
+        this.rows = rows;
         this.setData({ state: 'ready' });
         this.draw();
       } catch (err) {
-        this.setData({ state: 'error' });
+        if (request === this.chartRequest) this.setData({ state: 'error' });
       }
     },
     draw() {

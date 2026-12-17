@@ -17,4 +17,5 @@
 <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
 <empty wx:elif="{{empty}}" />
 <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : '上拉加载更多'}}</view>
-<bottom-bar cancel-text="取消" confirm-text="确定（{{count}}）" bind:cancel="onCancel" bind:confirm="onOk" />
+<view wx:if="{{groupFailed}}" class="load-more">计划已关联，部分分组写入失败</view>
+<bottom-bar cancel-text="取消" confirm-text="{{groupFailed ? '重试写入分组' : '确定（' + count + '）'}}" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onOk" />

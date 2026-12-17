@@ -33,6 +33,7 @@ const PLAN_TOOLS = [
   { name: '计划标签', icon: `${IMG}%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png`, url: '/pages/subpackage/tag/tag-list/index?type=PLAN_TAG' },
 ];
 const MANAGE = [
+  { name: '任务模板管理', desc: '新增和编辑任务模板，设置执行时间、提醒和重复规则。', icon: `${IMG}%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png`, url: '/pages/subpackage/template/index?mode=manage&type=TASK_TEMPLATE' },
   { name: '任务类型管理', desc: '通过定义不同任务的类型，我们可以根据使用场景使用对应类型的任务。', icon: `${IMG}%E4%BB%BB%E5%8A%A1%E7%B1%BB%E5%9E%8B.png`, url: '/compon/type-list/index?mode=manage&type=TASK_TYPE_MANAGE', kind: 'TASK' },
   { name: '任务分组管理', desc: '通过定义不同的场景分组，我们可以结合任务的场景对任务进行分组管理。', icon: `${IMG}%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png`, url: '/subpages/task/template-group-list/index?type=TASK' },
   { name: '任务标签管理', desc: '通过定义任务标签，我们可以更加细分的管理任务。', icon: `${IMG}%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png`, url: '/pages/subpackage/tag/tag-list/index?type=TASK_TAG' },

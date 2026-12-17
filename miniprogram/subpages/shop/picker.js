@@ -137,6 +137,7 @@ Page({
     }
   },
   async loadNodes() {
+    const request = this.nodesRequest = {};
     const { drillType, path } = this.data;
     const params = { type: drillType };
     if (drillType === 0) {
@@ -148,9 +149,12 @@ Page({
     this.setData({ nodesState: this.data.nodes.length ? 'ready' : 'loading' });
     try {
       const res = await svc.count(params);
+      if (request !== this.nodesRequest) return;
       const nodes = (res.data || []).map((n) => ({ id: n.id, name: n.name, count: (n.metadata && n.metadata.count) || 0 })).sort((a, b) => b.count - a.count);
       this.setData({ nodes, gridItems: nodes.map((n) => ({ label: n.name || '未命名', sub: String(n.count), value: n.id })), nodesState: 'ready' });
-    } catch (e) { this.setData({ nodes: [], gridItems: [], nodesState: 'error' }); }
+    } catch (error) {
+      if (request === this.nodesRequest) this.setData({ nodes: [], gridItems: [], nodesState: 'error' });
+    }
   },
   setPath(path, chip) {
     const names = path.map((x) => x.name);
@@ -228,7 +232,12 @@ Page({
     this.data.list.forEach((x) => { byId[x.id] = x; });
     emitBack(this, selected.map((x) => (x.name ? x : (byId[x.id] || x))));
   },
-  onNewJoinWay() { go(R.joinWayForm); },
+  onNewJoinWay() { this.refreshJoinWays = true; go(R.joinWayForm); },
+  onShow() {
+    if (!this.refreshJoinWays) return;
+    this.refreshJoinWays = false;
+    this.reload();
+  },
   onQr(e) { const u = e.currentTarget.dataset.u; if (u) wx.previewImage({ current: u, urls: [u] }); },
   noop() {},
 });

@@ -60,16 +60,22 @@ Component({
       this.emit(list);
     },
     async onVideo(e) {
-      const i = e.currentTarget.dataset.i;
-      const res = await wx.chooseMedia({ count: 1, mediaType: ['video'], sourceType: ['album', 'camera'] }).catch(() => null);
-      if (!res) return;
-      this.setData({ uploading: i });
+      if (this.videoBusy) return;
+      this.videoBusy = true;
+      this.setData({ uploading: Number(e.currentTarget.dataset.i) });
       try {
+        const res = await wx.chooseMedia({ count: 1, mediaType: ['video'], sourceType: ['album', 'camera'] }).catch(() => null);
+        if (!res || this.data.uploading < 0) return;
         const url = await upload(res.tempFiles[0].tempFilePath);
         const list = this.data.list.slice();
-        list[i] = { ...list[i], url: [url], videoType: 'video' };
+        const index = this.data.uploading;
+        if (!list[index] || list[index].type !== 'VIDEO') return;
+        list[index] = { ...list[index], url: [url], videoType: 'video' };
         this.emit(list);
-      } catch (err) { wx.showToast({ title: '上传失败', icon: 'none' }); } finally { this.setData({ uploading: -1 }); }
+      } catch (err) { wx.showToast({ title: '上传失败', icon: 'none' }); } finally {
+        this.videoBusy = false;
+        this.setData({ uploading: -1 });
+      }
     },
     onMove(e) {
       const { i, dir } = e.currentTarget.dataset;
@@ -77,11 +83,16 @@ Component({
       if (j < 0 || j >= this.data.list.length) return;
       const list = this.data.list.slice();
       [list[i], list[j]] = [list[j], list[i]];
+      if (this.data.uploading === i) this.setData({ uploading: j });
+      else if (this.data.uploading === j) this.setData({ uploading: i });
       this.emit(list);
     },
     onDel(e) {
       const list = this.data.list.slice();
-      list.splice(e.currentTarget.dataset.i, 1);
+      const index = Number(e.currentTarget.dataset.i);
+      const { uploading } = this.data;
+      if (index <= uploading) this.setData({ uploading: index === uploading ? -1 : uploading - 1 });
+      list.splice(index, 1);
       this.emit(list);
     },
   },

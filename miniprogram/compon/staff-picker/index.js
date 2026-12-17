@@ -6,7 +6,7 @@
 const { onInit, emitBack, openPage } = require('../../utils/nav');
 const { toast, confirm } = require('../../utils/util');
 const { isQy } = require('../../utils/env');
-const { qy } = require('../../utils/wx');
+const { pickEnterpriseContacts, isDevTools } = require('../../utils/enterprise-contacts');
 const { getSellerInfo, getStaffInfo } = require('../../utils/seller');
 const svc = require('../../services/common');
 const { pickedItems } = require('../_lib/util');
@@ -54,7 +54,7 @@ Page({
   onLoad(q) {
     const variant = q.variant === 'dispatch' ? 'dispatch' : 'exec';
     this.task = {};
-    const patch = { variant, qy: isQy() };
+    const patch = { variant, qy: isQy(), contactFallback: isDevTools() };
     if (variant === 'dispatch' && q.shopId) {
       const shop = { id: q.shopId, name: decodeURIComponent(q.shopName || '') };
       patch.form = { ...EMPTY, shops: [shop], metadata: { shopListItem: JSON.stringify(shop) } };
@@ -140,27 +140,21 @@ Page({
 
   /** 通讯录（仅企业微信） */
   async onContact() {
-    if (!this.data.qy) { toast('仅企业微信可用'); return; }
     const { form, variant } = this.data;
-    let result;
-    try {
-      await qy.checkSession().catch(() => qy.login());
-      const res = await qy.selectEnterpriseContact({
-        fromDepartmentId: 0,
-        mode: 'multi',
-        type: ['user', 'department'],
-        selectedUserIds: (form.execStaffs || []).map((i) => i.id).filter(Boolean),
-        selectedDepartmentIds: (form.departments || []).map((i) => i.eid),
-      });
-      result = res.result || res;
-    } catch (e) { return; }
+    const result = await pickEnterpriseContacts({
+      type: ['user', 'department'],
+      selectedUserIds: (form.execStaffs || []).map((i) => i.id).filter(Boolean),
+      selectedDepartmentIds: (form.departments || []).map((i) => i.eid),
+    });
+    if (!result) return;
     wx.showLoading({ title: '加载中', mask: true });
     try {
       const users = result.userList || [];
       const depts = result.departmentList || [];
       const list = [];
       const push = (rows) => (rows || []).forEach((s) => { if (!list.find((u) => u.nickName === s.nickName)) list.push(s); });
-      if (users.length) push((await svc.staffsByWxUserIds(users.map((u) => u.id).join(','))).data);
+      if (result.staff) push(result.staff);
+      else if (users.length) push((await svc.staffsByWxUserIds(users.map((u) => u.id).join(','))).data);
       const byDept = await Promise.all(depts.map((d) => svc.staffsByDepartment(d.id)));
       byDept.forEach((r) => push(r.data));
       const patch = {

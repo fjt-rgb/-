@@ -11,10 +11,10 @@
     <block wx:if="{{modeIdx === 0}}">
       <view class="card">
         <view class="card-title">人员执行配置</view>
-        <view wx:if="{{has.departments}}" class="row {{qy ? '' : 'dis'}}" hover-class="hover" bindtap="onContact">
+        <view wx:if="{{has.departments}}" class="row {{qy || contactFallback ? '' : 'dis'}}" hover-class="hover" bindtap="onContact">
           <view class="t">通讯录</view>
           <view class="n">
-            <text wx:if="{{!qy}}" class="ph">仅企业微信可用</text>
+            <text wx:if="{{!qy && !contactFallback}}" class="ph">仅企业微信可用</text>
             <text wx:elif="{{form.staffList.length && form.execStaffs.length}}">共{{form.staffList.length}}人</text>
             <text wx:else class="ph">请选择</text>
             <view class="chev"></view>
@@ -43,7 +43,7 @@
           <view wx:for="{{staffShow}}" wx:key="id" class="person" hover-class="hover" data-id="{{item.id}}" bindtap="onDelStaff">
             <image class="avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" lazy-load />
             <view class="name ellipsis">
-              <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
+              <ww-open-data wx:if="{{qy && !contactFallback}}" type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
               <text wx:else>{{item.name || item.nickName}}</text>
             </view>
           </view>
@@ -95,10 +95,10 @@
     <block wx:if="{{form.task_mode === 'DISTRIBUTE'}}">
       <view class="card">
         <view class="card-title">人员执行配置</view>
-        <view class="row {{qy ? '' : 'dis'}}" hover-class="hover" bindtap="onContact">
+        <view class="row {{qy || contactFallback ? '' : 'dis'}}" hover-class="hover" bindtap="onContact">
           <view class="t">通讯录</view>
           <view class="n">
-            <text wx:if="{{!qy}}" class="ph">仅企业微信可用</text>
+            <text wx:if="{{!qy && !contactFallback}}" class="ph">仅企业微信可用</text>
             <text wx:elif="{{form.staffList.length && form.execStaffs.length}}">共{{form.staffList.length}}人</text>
             <text wx:else class="ph">请选择</text>
             <view class="chev"></view>
@@ -127,7 +127,7 @@
           <view wx:for="{{staffShow}}" wx:key="id" class="person" hover-class="hover" data-id="{{item.id}}" bindtap="onDelStaff">
             <image class="avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" lazy-load />
             <view class="name ellipsis">
-              <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
+              <ww-open-data wx:if="{{qy && !contactFallback}}" type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
               <text wx:else>{{item.name || item.nickName}}</text>
             </view>
           </view>
@@ -165,7 +165,7 @@
       <view class="minus-hit" hover-class="op-hover" data-id="{{item.id}}" bindtap="onDrawerDel"><view class="minus"></view></view>
       <image class="avatar" src="{{(drawer === 'shops' ? item.cover : item.avatar) || defaultAvatar}}" mode="aspectFill" lazy-load />
       <view class="name flex-1 ellipsis">
-        <text wx:if="{{drawer === 'shops' || !qy}}">{{item.name || item.nickName}}</text>
+        <text wx:if="{{drawer === 'shops' || !qy || contactFallback}}">{{item.name || item.nickName}}</text>
         <ww-open-data wx:else type="userName" openid="{{item.nickName || item.name}}" corpid="{{item.seller.id}}" />
       </view>
     </view>

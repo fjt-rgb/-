@@ -6,10 +6,16 @@ function confirm(content, title = '提示') {
 }
 
 const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
+function toDate(value) {
+  if (typeof value !== 'string') return new Date(value);
+  const text = value.trim();
+  if (/^\d{4}-\d{2}-\d{2}T/i.test(text)) return new Date(text);
+  return new Date(text.replace(/^(\d{4})-(\d{1,2})-(\d{1,2})/, '$1/$2/$3'));
+}
 /** formatDate(Date|number|string, 'YYYY-MM-DD HH:mm') */
 function formatDate(v, fmt = 'YYYY-MM-DD') {
   if (!v) return '';
-  const d = v instanceof Date ? v : new Date(typeof v === 'string' ? v.replace(/-/g, '/') : v);
+  const d = v instanceof Date ? v : toDate(v);
   if (Number.isNaN(d.getTime())) return '';
   return fmt.replace('YYYY', d.getFullYear()).replace('MM', pad(d.getMonth() + 1)).replace('DD', pad(d.getDate()))
     .replace('HH', pad(d.getHours())).replace('mm', pad(d.getMinutes())).replace('ss', pad(d.getSeconds()));
@@ -38,4 +44,4 @@ function stripHtml(html) {
     .replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
 }
 
-module.exports = { toast, confirm, formatDate, lastDays, debounce, pad, stripHtml };
+module.exports = { toast, confirm, formatDate, toDate, lastDays, debounce, pad, stripHtml };

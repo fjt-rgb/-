@@ -28,7 +28,7 @@ Page({
       const tpl = Array.isArray(names.data) ? names.data : [];
       const fields = tpl.map((n) => (typeof n === 'string' ? n : (n && n.name))).filter((n) => n && n !== 'serviceChatId').map((name) => {
         const v = vals.find((x) => x.name === name);
-        return { name, value: (v && v.value) || '', id: v && v.id };
+        return { name, value: v && v.value != null ? String(v.value) : '', id: v && v.id };
       });
       this.setData({
         state: 'ready', fields,

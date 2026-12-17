@@ -14,7 +14,14 @@
     "useCompilerPlugins": false,
     "condition": true,
     "ignoreDevUnusedFiles": false,
-    "ignoreUploadUnusedFiles": true
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false
   },
   "compileType": "miniprogram",
   "simulatorPluginLibVersion": {
@@ -24,8 +31,8 @@
   "packOptions": {
     "ignore": [
       {
-        "type": "folder",
-        "value": "docs"
+        "value": "docs",
+        "type": "folder"
       }
     ],
     "include": []

@@ -188,9 +188,17 @@ Page({
       }
       if (!this.data.id) md.scType = this.typeCode;
     } else if (form === 'block') {
-      const blockList = this.data.blockList.map((b, i) => ({ title: b.title, blocks: this.blocks[i] || [] }));
-      Object.keys(md).forEach((k) => { if (!k || k === 'undefined') delete md[k]; });
-      blockList.forEach((b) => { if (b.title) md[b.title] = JSON.stringify(toMedia(b.blocks)); });
+      const blockList = this.data.blockList.map((block, index) => ({ title: (block.title || '').trim(), blocks: this.blocks[index] || [] }));
+      const reserved = new Set(['blockList', 'shopId', 'shopName', 'cover', 'logo', 'typee', 'attachments', 'product', 'createName', 'classify', 'scType', 'undefined']);
+      const original = C.safeParse(md.blockList, []);
+      if (Array.isArray(original)) original.forEach((block) => {
+        if (block && block.title && !reserved.has(block.title)) delete md[block.title];
+      });
+      for (const block of blockList) {
+        if (!block.title) continue;
+        if (reserved.has(block.title) || block.title in md) throw new Error('内容块名称重复或与系统字段冲突，请改名');
+        md[block.title] = JSON.stringify(toMedia(block.blocks));
+      }
       md.blockList = JSON.stringify(blockList);
       md.logo = logo || '';
       if (!this.data.id) md.typee = this.typeCode;
@@ -223,6 +231,7 @@ Page({
       }, 800);
     } catch (err) {
       this.setData({ submitting: false });
+      if (err && err.message && err.message.startsWith('内容块名称')) toast(err.message);
     }
   },
   onCancel() { wx.navigateBack(); },

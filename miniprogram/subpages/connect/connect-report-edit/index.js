@@ -23,7 +23,7 @@ Page({
     code: '', reportSeller: null, applySeller: null, status: '', description: '',
     disabled: false, steps: STEPS.none[0], current: 0,
     result: '', reason: '', resultText: REPORT_STATUS, submitting: false, pending: false,
-    sellerShow: false, sellers: [], sellerLoading: false, sellerDone: false, kw: '',
+    sellerShow: false, sellers: [], sellerLoading: false, sellerDone: false, sellerError: false, kw: '',
   },
 
   async onLoad(q) {
@@ -31,7 +31,10 @@ Page({
     this.mySellerId = await getSellerId();
     this.load();
   },
-  onPullDownRefresh() { this.load(); },
+  onPullDownRefresh() {
+    if (this.data.submitting || this.data.pending) return wx.stopPullDownRefresh();
+    return this.load();
+  },
 
   async load() {
     try {
@@ -77,6 +80,7 @@ Page({
 
   /* ---------- 选择报备企业 ---------- */
   openSellers() {
+    if (this.data.submitting || this.data.disabled) return;
     if (this.data.id) { toast('不可修改报备企业'); return; }
     this.setData({ sellerShow: true, kw: '' });
     this.loadSellers(true);
@@ -88,7 +92,7 @@ Page({
     if (!reset && (this.data.sellerLoading || this.data.sellerDone)) return;
     this.sellerPage = reset ? 1 : (this.sellerPage || 1);
     const seq = (this.sellerSeq = (this.sellerSeq || 0) + (reset ? 1 : 0));
-    this.setData({ sellerLoading: true });
+    this.setData({ sellerLoading: true, sellerError: false, ...(reset ? { sellers: [], sellerDone: false } : {}) });
     try {
       const params = { pageNum: this.sellerPage, pageSize: 20, activityId: CONNECTID, state: 'agreed', append: 'ACTIVITY' };
       if (this.mySellerId !== CORPID) params.inviterSellerId = this.mySellerId;
@@ -103,7 +107,7 @@ Page({
       this.sellerPage += 1;
       this.setData({ sellers, sellerLoading: false, sellerDone: rows.length < 20 || sellers.length >= (res.total || 0) });
     } catch (e) {
-      this.setData({ sellerLoading: false });
+      if (seq === this.sellerSeq) this.setData({ sellerLoading: false, sellerError: true });
     }
   },
   pickSeller(e) {
@@ -116,7 +120,7 @@ Page({
   /* ---------- 提交 / 修改报备 ---------- */
   async onSubmit() {
     const { reportSeller, applySeller, code, id, submitting } = this.data;
-    if (submitting) return;
+    if (submitting || this.data.disabled || this.data.pending) return;
     if (!reportSeller) { toast('请选择报备企业'); return; }
     if (!/^[0-9A-Z]{6}$/.test(code)) { toast('请输入 6 位企业服务码'); return; }
     const data = {
@@ -128,11 +132,12 @@ Page({
     this.setData({ submitting: true });
     try {
       const res = id ? await svc.updateReport({ ...data, id }) : await svc.createReport(data);
-      if (reportSeller.partnerId) await svc.setPartnerMetadataOf(CORPID, reportSeller.partnerId, 'reportStatus', 'apply');
-      toast(id ? '修改成功' : '提交成功', 'success');
       const newId = id || (res && res.data && res.data.id);
-      this.setData({ submitting: false, id: newId || '' });
-      if (newId) this.load();
+      this.setData({ id: newId || '', disabled: true });
+      this.queue = reportSeller.partnerId ? [() => svc.setPartnerMetadataOf(CORPID, reportSeller.partnerId, 'reportStatus', 'apply')] : [];
+      this.queueIdx = 0;
+      this.successText = id ? '修改成功' : '提交成功';
+      await this.continueSteps();
     } catch (e) {
       this.setData({ submitting: false });
     }
@@ -162,9 +167,10 @@ Page({
     return rs.partnerId ? svc.setPartnerMetadataOf(CORPID, rs.partnerId, 'reportStatus', status) : Promise.resolve();
   },
   async runSteps(steps) {
-    if (this.data.submitting) return;
+    if (this.data.submitting || this.data.pending) return;
     this.queue = steps;
     this.queueIdx = 0;
+    this.successText = '修改成功';
     await this.continueSteps();
   },
   async continueSteps() {
@@ -175,14 +181,14 @@ Page({
         this.queueIdx += 1;
       }
       this.queue = null;
-      toast('修改成功', 'success');
+      toast(this.successText, 'success');
       this.setData({ submitting: false });
-      this.load();
+      if (this.data.id) this.load();
     } catch (e) {
       // 停在断点，可重试剩余步骤
       this.setData({ submitting: false, pending: true });
     }
   },
-  onRetrySteps() { if (this.queue) this.continueSteps(); },
+  onRetrySteps() { if (this.queue && !this.data.submitting) return this.continueSteps(); },
   onRetry() { this.setData({ state: 'loading' }); this.load(); },
 });

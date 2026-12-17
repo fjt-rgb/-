@@ -1,5 +1,8 @@
 <!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
 <nav-header title="{{navTitle}}" theme="brand" back bind:height="onNavH" />
+<view wx:if="{{loadState === 'loading'}}" class="wrap">加载中…</view>
+<empty wx:elif="{{loadState === 'error'}}" type="error" text="任务详情加载失败" action="重试" bind:action="load" />
+<block wx:else>
 <tabs items="{{tabs}}" current="{{current}}" sticky top="{{navH}}" bind:change="onTab" />
 <view class="wrap">
   <!-- 基本信息 -->
@@ -87,7 +90,7 @@
       <view class="d-tip">*自报价模式下，会以最大自报价金额来进行预支付结算，任务结束后可进行退款</view>
     </view>
   </block>
-  <view hover-class="hover" class="btn block {{saving ? 'dis' : ''}}" bindtap="onSubmit">{{saving ? '提交中…' : '保存'}}</view>
+  <view hover-class="hover" class="btn block {{saving ? 'dis' : ''}}" bindtap="onSubmit">{{saving ? '提交中…' : (pendingOpen ? '重试开启' : '保存')}}</view>
 </view>
 <popup show="{{shareShow}}" title="分享权限" round bind:close="closeShare">
   <view hover-class="hover" wx:for="{{shareOptions}}" wx:key="value" class="opt" data-v="{{item.value}}" bindtap="onShareTmp">
@@ -99,3 +102,4 @@
     <view hover-class="hover" class="btn flex-1" bindtap="confirmShare">确定</view>
   </view>
 </popup>
+</block>

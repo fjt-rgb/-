@@ -56,3 +56,4 @@ coverage/
 docs/design/dist/
 docs/design/dist-public/
 .shots/
+.site-dist/

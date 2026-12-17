@@ -1,0 +1,84 @@
+<view class="market" style="padding-top: {{statusHeight}}px">
+  <view class="top-space" />
+  <view class="company">
+    <image wx:if="{{company.logo}}" class="company-logo" src="{{company.logo}}" mode="aspectFit" />
+    <view wx:else class="company-logo" />
+    <view class="company-copy">
+      <view class="company-name">{{company.name}}</view>
+      <view class="company-subtitle">{{company.subtitle}}<view class="company-badge" /></view>
+    </view>
+  </view>
+  <view class="card-list">
+    <view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+    <empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" bind:action="load" />
+    <empty wx:elif="{{state === 'empty'}}" />
+    <block wx:else>
+      <view wx:for="{{cards}}" wx:key="id" class="market-card" hover-class="hv-op" data-id="{{item.id}}" bindtap="onCardTap">
+        <image class="card-cover" src="{{item.cover}}" lazy-load />
+        <view class="card-copy">
+          <view class="ellipsis card-title">{{item.title}}</view>
+          <view class="card-description">{{item.description}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+  <tab-bar list="{{tabs}}" current="market" bind:change="onTabChange" />
+</view>
+
+<view wx:if="{{detailState}}" class="detail-panel">
+  <view class="detail-nav" style="top: {{statusHeight}}px; height: {{navHeight}}px">
+    <view class="back-hit" hover-class="hv-op" role="button" aria-label="返回" bindtap="onCloseDetail"><view class="back-arrow" /></view>
+  </view>
+  <view wx:if="{{detailState === 'loading'}}" class="load-more detail-status" style="padding-top: {{statusHeight + navHeight}}px">加载中…</view>
+  <view wx:elif="{{detailState === 'error'}}" style="padding-top: {{statusHeight + navHeight}}px">
+    <empty type="error" text="加载失败，请稍后重试" bind:action="loadDetail" />
+  </view>
+  <scroll-view wx:else class="detail-scroll" scroll-y scroll-with-animation scroll-into-view="{{scrollTarget}}" bindscroll="onDetailScroll">
+    <view class="detail-banner">
+      <image src="{{detail.cover}}" mode="aspectFill" />
+    </view>
+    <view class="detail-heading">
+      <view class="detail-title">{{detail.title}}</view>
+      <view class="detail-description">{{detail.description}}</view>
+      <view class="detail-meta">
+        <ww-open-data wx:if="{{qy && detail.author}}" type="userName" openid="{{detail.author}}" corpid="{{detail.sellerId}}" />
+        <text wx:else>{{detail.authorName || '-'}}</text><text class="detail-time">{{detail.modifiedTime}}</text>
+      </view>
+    </view>
+    <view class="detail-sections">
+      <scroll-view wx:if="{{detail.groups.length}}" class="section-tabs" scroll-x>
+        <view class="section-tab-row">
+          <view wx:for="{{detail.groups}}" wx:key="key" class="section-tab {{current === index ? 'section-active' : ''}}" data-index="{{index}}" bindtap="onSectionTap">{{item.title}}</view>
+        </view>
+      </scroll-view>
+      <view wx:for="{{detail.groups}}" wx:for-item="group" wx:for-index="sectionIndex" wx:key="key" id="market-section-{{sectionIndex}}" class="section">
+        <view class="section-title">{{group.title}}</view>
+        <view class="section-blocks">
+          <view wx:for="{{group.blocks}}" wx:for-item="block" wx:key="key" class="content-block">
+            <text wx:if="{{block.type === 'DOCUMENT'}}" class="block-text">{{block.text}}</text>
+            <image wx:elif="{{block.type === 'BIG_IMG' && block.url[0]}}" class="block-image" mode="widthFix" src="{{block.url[0]}}" data-url="{{block.url[0]}}" bindtap="onImageTap" />
+            <view wx:elif="{{block.type === 'MIN_IMAGE'}}" class="block-gallery">
+              <image wx:for="{{block.url}}" wx:for-item="src" wx:key="*this" class="block-thumbnail" mode="widthFix" src="{{src}}" data-url="{{src}}" bindtap="onImageTap" />
+            </view>
+            <video wx:elif="{{block.type === 'VIDEO' && block.url[0]}}" class="block-video" src="{{block.url[0]}}" />
+            <view wx:elif="{{block.type === 'ADDRESS'}}" class="block-address" data-location="{{block.text}}" bindtap="onAddressTap">{{block.title}}</view>
+            <view wx:elif="{{block.type === 'ADD_FANS'}}" class="block-contact" data-url="{{block.wxType === 0 ? block.url[1] : block.url[0]}}" bindtap="onContactTap">
+              <image class="contact-qr" src="{{block.url[0] || 'https://web-scrm-test.feibing.tech/xcx-static/images/feihualing_address.png'}}" mode="aspectFit" />
+              <view class="contact-info">
+                <ww-open-data wx:if="{{qy && block.customerService.nickName}}" type="userName" openid="{{block.customerService.nickName}}" corpid="{{detail.sellerId}}" />
+                <view wx:else>{{block.title || '微信昵称'}}</view>
+                <view class="contact-guide">{{block.text || '添加我的微信, 直接和我联系'}}</view>
+                <view class="contact-add">点击添加</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+<view wx:if="{{contactImage}}" class="contact-overlay" bindtap="onContactClose">
+  <view class="contact-dialog" catchtap="onContactImageTap">
+    <image class="contact-dialog-image" src="{{contactImage}}" mode="aspectFit" show-menu-by-longpress />
+  </view>
+</view>

@@ -52,7 +52,7 @@
     </view>
     <view class="ef-row">
       <text class="ef-k">库存量/每张<text class="ef-req">*</text></text>
-      <input class="ef-v" type="number" value="{{f.quantity}}" placeholder="请输入优惠券数量" placeholder-class="ef-ph" data-key="quantity" bindinput="onInput" />
+      <input class="ef-v" type="number" disabled="{{saving}}" value="{{f.quantity}}" placeholder="请输入优惠券数量" placeholder-class="ef-ph" data-key="quantity" bindinput="onInput" />
     </view>
   </view>
 
@@ -98,7 +98,9 @@
       <text class="ef-v {{shops.length ? '' : 'ef-ph'}}">{{shops.length ? '已选 ' + shops.length + ' 家' : '请选择'}}</text>
       <view wx:if="{{!isEdit}}" class="ef-chev"></view>
     </view>
-    <view wx:if="{{business.length}}" class="ef-row">
+    <view wx:if="{{businessLoading}}" class="ef-row">正在查询适用业务…</view>
+    <view wx:elif="{{businessError}}" class="ef-row" bindtap="loadBusiness">适用业务加载失败，点击重试</view>
+    <view wx:elif="{{business.length}}" class="ef-row">
       <text class="ef-k">适用业务</text>
       <checkbox-group class="rg" bindchange="onBusiness">
         <label wx:for="{{business}}" wx:key="value" class="rd"><checkbox value="{{item.value}}" checked="{{item.checked}}" disabled="{{isEdit}}" color="#13c2c2" />{{item.name}}</label>

@@ -131,7 +131,14 @@ Component({
     },
     loadMore() {
       if (this.data.finished || this.data.state !== 'ready') return null;
-      if (this.data.area) return this.loadArea(this.seq, false).catch(() => {});
+      if (this.data.area) {
+        const seq = this.seq;
+        if (this.loadingPage === seq) return null;
+        this.loadingPage = seq;
+        return this.loadArea(seq, false).catch(() => {
+          if (seq === this.seq) wx.showToast({ title: '加载失败，上拉重试', icon: 'none' });
+        }).finally(() => { if (this.loadingPage === seq) this.loadingPage = null; });
+      }
       this.page += 1;
       this.render(this.page * 20, this.list.length <= this.page * 20);
       return null;

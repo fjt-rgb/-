@@ -1,25 +1,38 @@
 <!-- 选择员工（G5 对齐门店选择页）：nav-header 青色头；行首勾选；底栏「取消 / 确定（N）」 -->
-<nav-header title="选择员工" theme="brand" back />
+<template name="contact">
+  <view class="contact-avatar">
+    <text>{{item.avatarInitial}}</text>
+    <image wx:if="{{item.avatarUrl || item.avatar}}" src="{{item.avatarUrl || item.avatar}}" mode="aspectFill" />
+  </view>
+  <view class="contact-text flex-1">
+    <view class="contact-name ellipsis">{{item.displayName}}</view>
+    <view wx:if="{{item.positionName}}" class="contact-role">{{item.positionName}}</view>
+  </view>
+</template>
+<nav-header title="{{contactView ? '选择备用员工' : '选择员工'}}" theme="brand" back />
+<view class="{{contactView ? 'contacts' : ''}}">
 <search-bar variant="filter" placeholder="请输入查询" value="{{nameLike}}" bind:search="onSearch" />
 <block wx:if="{{init.length}}">
   <view class="cat">当前员工</view>
   <view wx:for="{{init}}" wx:key="nickName" class="row" hover-class="hover" data-nick="{{item.nickName}}" bindtap="onToggle">
     <view class="ck {{checked[item.nickName] ? 'on' : ''}}"></view>
-    <view class="flex-1"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{sellerId}}" /></view>
-    <text class="pos">{{item.positionName || ''}}</text>
+    <template wx:if="{{contactView}}" is="contact" data="{{item: item}}" />
+    <block wx:else><view class="flex-1"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{sellerId}}" /></view><text class="pos">{{item.positionName || ''}}</text></block>
   </view>
 </block>
 <view class="cat flex items-center justify-between">
-  <text>企业组织架构</text>
+  <text>{{contactView ? '企业通讯录' : '企业组织架构'}}</text>
   <view wx:if="{{type === 'checked'}}" class="flex items-center fs-24">全选<switch class="sw" checked="{{allOn}}" color="#13c2c2" bindchange="onAll" /></view>
 </view>
 <view wx:if="{{loading && !list.length}}"><view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="sk"></view></view>
 <view wx:for="{{list}}" wx:key="nickName" class="row" hover-class="hover" data-nick="{{item.nickName}}" bindtap="onToggle">
   <view class="ck {{checked[item.nickName] ? 'on' : ''}}"></view>
-  <view class="flex-1"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{sellerId}}" /></view>
-  <text class="pos">{{item.positionName || ''}}</text>
+  <template wx:if="{{contactView}}" is="contact" data="{{item: item}}" />
+  <block wx:else><view class="flex-1"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{sellerId}}" /></view><text class="pos">{{item.positionName || ''}}</text></block>
 </view>
-<empty wx:if="{{empty}}" text="{{nameLike ? '没有找到相关员工' : '暂无员工'}}" />
-<empty wx:elif="{{error && !list.length}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+<empty wx:if="{{error}}" type="error" text="加载失败" action="重试" bind:action="reload" />
+<view wx:elif="{{partial}}" class="load-more" bindtap="reload">部分员工档案加载失败，点击重试</view>
+<empty wx:elif="{{empty}}" text="{{nameLike ? '没有找到相关员工' : '暂无员工'}}" />
 <view wx:elif="{{list.length}}" class="load-more">{{loading ? '加载中…' : (finished ? '没有更多了' : '上拉加载更多')}}</view>
 <bottom-bar confirm-text="确定{{checkedCount ? '（' + checkedCount + '）' : ''}}" cancel-text="取消" bind:confirm="onOk" bind:cancel="onCancel" />
+</view>

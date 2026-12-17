@@ -1,0 +1,72 @@
+<view wx:if="{{state === 'loading'}}" class="page-status">加载中…</view>
+<view wx:elif="{{state === 'error'}}" class="page-status">
+  <empty type="error" text="{{error}}" action="重试" bind:action="load" />
+</view>
+<view wx:else class="question-reward" style="--reward-color: {{color}}">
+  <image class="cover" src="{{cover}}" mode="aspectFill" wx:if="{{cover}}" />
+  <view wx:else class="cover cover-empty" />
+  <view class="content">
+    <view class="card">
+      <image class="question-banner" src="{{head}}" mode="widthFix" />
+      <view wx:if="{{question}}" class="question-list">
+        <view class="question-title"><text>{{question.name}}</text><text class="question-step">{{questionIndex + 1}}/{{total}}</text></view>
+        <input wx:if="{{question.type === 'input' || question.type === 'number'}}" class="question-input" type="{{question.type === 'number' ? 'number' : 'text'}}" value="{{question.value}}" disabled="{{submitted || submitting || activityStatus !== 'active'}}" bindinput="onInput" />
+        <view wx:elif="{{question.type === 'radio' || question.type === 'checkbox'}}" class="choice-list">
+          <view wx:for="{{question.options}}" wx:key="index" class="choice" data-index="{{item.index}}" bindtap="onChoice">
+            <text>{{index + 1}}、{{item.label}}</text>
+            <view class="choice-mark {{question.type === 'radio' ? 'radio' : ''}} {{item.selected ? 'selected' : ''}}" />
+          </view>
+        </view>
+        <view wx:if="{{submitted || submitting || activityStatus !== 'active'}}" class="question-lock" />
+      </view>
+      <empty wx:else text="暂无题目" />
+      <view wx:if="{{activityStatus === 'pending'}}" class="submit disabled">活动暂未开始</view>
+      <view wx:elif="{{activityStatus === 'ended'}}" class="submit disabled">活动已结束</view>
+      <view wx:elif="{{submitted}}" class="submit disabled">已提交</view>
+      <button wx:elif="{{question}}" class="submit" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onNext">{{questionIndex + 1 === total ? '提交' : '下一题'}}</button>
+    </view>
+
+    <view class="card">
+      <view class="rule-title">活动规则</view>
+      <view class="rule-content">
+        <view wx:for="{{blocks}}" wx:key="key" class="rule-block">
+          <text wx:if="{{item.kind === 'text'}}" class="rule-text">{{item.text}}</text>
+          <image wx:elif="{{item.kind === 'big'}}" class="rule-image" src="{{item.url}}" mode="widthFix" data-url="{{item.url}}" data-urls="{{item.urls}}" bindtap="onPreview" />
+          <video wx:elif="{{item.kind === 'video'}}" class="rule-video" src="{{item.url}}" />
+          <view wx:elif="{{item.kind === 'grid'}}" class="rule-grid">
+            <image wx:for="{{item.urls}}" wx:for-item="url" wx:key="*this" class="rule-thumb" src="{{url}}" mode="aspectFill" data-url="{{url}}" data-urls="{{item.urls}}" bindtap="onPreview" />
+          </view>
+          <view wx:elif="{{item.kind === 'address'}}" class="rule-address"><image src="https://feibingassets.cdn.bcebos.com/icon/%E5%AE%9A%E4%BD%8D.svg" />{{item.text}}</view>
+        </view>
+      </view>
+      <view class="prizes">
+        <view class="prize-title"><image src="https://feibingassets.cdn.bcebos.com/icon/%E6%83%8A%E5%96%9C.png" mode="aspectFill" /><text>奖品</text></view>
+        <view wx:for="{{prizes}}" wx:key="key" class="coupon">
+          <image wx:if="{{item.type === 'THIRD'}}" class="coupon-image" src="{{item.image}}" mode="aspectFill" />
+          <view wx:else class="coupon-price">
+            <view><text class="face">{{item.value}}</text>{{item.unit}}</view>
+            <view>{{item.threshold}}</view>
+          </view>
+          <view class="coupon-content"><view class="coupon-name ellipsis">{{item.name}}</view><view class="coupon-validity">{{item.validity}}</view></view>
+          <text class="coupon-count">{{item.count}}张</text>
+        </view>
+      </view>
+      <view class="my-coupons" bindtap="onCheckReward">查看卡券<view class="chevron" /></view>
+    </view>
+  </view>
+
+  <view wx:if="{{rewardOpen}}" class="reward-overlay">
+    <view class="reward-box">
+      <image class="reward-background" src="https://fdev.cdn.bcebos.com/20220528/137061aabbcc435ab0743e19d46412c5.png" mode="scaleToFill" />
+      <view class="reward-title">恭喜获得</view>
+      <view class="reward-coupon">
+        <view class="reward-copy"><view class="reward-name ellipsis">{{reward.name}}</view><view wx:if="{{reward.type !== 'THIRD'}}" class="coupon-validity">{{reward.validity}}</view></view>
+        <image wx:if="{{reward.type === 'THIRD'}}" class="reward-image" src="{{reward.image}}" mode="aspectFill" />
+        <view wx:else class="reward-price"><view><text class="face">{{reward.value}}</text>{{reward.unit}}</view><view>{{reward.threshold}}</view></view>
+      </view>
+      <view class="reward-caption">恭喜您获得答题奖励</view>
+      <button class="reward-use" loading="{{claiming}}" disabled="{{claiming}}" bindtap="onUseReward">去使用</button>
+      <button class="reward-close" aria-label="关闭" disabled="{{claiming}}" bindtap="onCloseReward">×</button>
+    </view>
+  </view>
+</view>

@@ -8,6 +8,6 @@
     "line-chart": "/components/line-chart/index",
     "chart-options": "/components/chart-options/index",
     "trends-feed": "/components/trends-feed/index",
-    "date-range": "../components/date-range/index"
+    "date-range": "/components/tab-customer/date-range/index"
   }
 }

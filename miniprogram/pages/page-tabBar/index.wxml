@@ -10,8 +10,8 @@
   <view class="spinner"></view>
   <view class="boot-text">正在进入…</view>
 </view>
-<view wx:elif="{{state === 'notQy'}}" class="boot">
-  <empty text="请在企业微信中打开飞冰互联" />
+<view wx:elif="{{state === 'marketError'}}" class="boot">
+  <empty type="error" text="商城打开失败，请重试" bind:action="onRetry" />
 </view>
 <view wx:else class="boot">
   <empty type="error" text="登录失败，请检查网络后重试" bind:action="onRetry" />

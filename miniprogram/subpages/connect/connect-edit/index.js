@@ -32,7 +32,7 @@ Page({
       const [shopRes, cRes, spaceCatRes] = await Promise.all([
         svc.listShops().catch(() => ({ data: [] })),
         svc.listCatalogs('CONTENT').catch(() => ({ data: [] })),
-        svc.listCatalogs('CONNECT_SPACE').catch(() => ({ data: [] })),
+        svc.listCatalogs('CONNECT_SPACE'),
       ]);
       const catalogOption = (spaceCatRes.data || []).map((c) => ({ id: c.id, name: c.name, active: false }))
         .concat([{ id: 'default', name: '未分类', active: !this.data.id }]);
@@ -43,7 +43,9 @@ Page({
         this.raw = a;
         const md = a.metadata || {};
         const layout = byLayout(a.media);
-        const catIds = (a.catalogs || []).map((c) => c.id);
+        const original = a.catalogs || [];
+        const catIds = original.map((item) => item.id);
+        const missing = original.filter((item) => !catalogOption.some((option) => option.id === item.id));
         this.setData({
           form: {
             name: a.name || '',
@@ -54,7 +56,7 @@ Page({
             customerRoles: splitRoles(md.customerRole),
             introduction: toEditBlocks((layout.INTRODUCTION || []).concat(layout.DETAIL || [])),
           },
-          catalogOption: this.data.catalogOption.map((c) => ({ ...c, active: catIds.includes(c.id) })),
+          catalogOption: catalogOption.concat(missing).map((item) => ({ ...item, active: catIds.includes(item.id) })),
         });
       } else {
         this.setData({ 'form.introduction': [{ type: 'DOCUMENT', text: '', url: [] }] });
@@ -114,7 +116,7 @@ Page({
 
   async onSave() {
     const { form, id, catalogOption, saving, init } = this.data;
-    if (saving) return;
+    if (saving || this.data.state !== 'ready') return;
     if (!/\S/.test(form.name)) { toast('名称不能为空'); return; }
     if (!form.cover.length) { toast('请上传封面'); return; }
     if (!form.partnerRoles.length) { toast('请编辑伙伴角色'); return; }

@@ -45,7 +45,7 @@ module.exports = {
   /** 发起方改状态 */
   changeActivityStatus: (activity, status) => request({ url: `${SC_API.myActivity}/${activity.id}`, method: 'PUT', data: { ...activity, status } }),
   deleteActivity: (id) => request({ url: `${MC_API.activity}/by/${id}`, method: 'DELETE' }),
-  setActivityMetadata: (id, key, value) => request({ url: `${MC_API.activity}/${id}/metadata`, method: 'POST', data: { id, key, value } }),
+  setActivityMetadata: (id, key, value) => request({ url: `${MC_API.activity}/${id}/metadata`, method: 'POST', data: { id, key, value }, retryOnTimeout: false }),
 
   /* ---------- 加入关系（partners） ---------- */
   /** 当前企业名下 */
@@ -62,7 +62,7 @@ module.exports = {
   getContent: (id, opt) => ccContents.get({ id }, opt),
   putContent: (data) => ccContents.put(data),
   setContentMetadata: (id, key, value) => request({ url: `${CC_API.contents}/${id}/metadata`, method: 'POST', data: { key, value } }),
-  createReport: (data) => scContents.post(data),
+  createReport: (data) => scContents.post(data, { retryOnTimeout: false }),
   updateReport: (data) => scContents.put(data),
 
   /* ---------- 其它 ---------- */

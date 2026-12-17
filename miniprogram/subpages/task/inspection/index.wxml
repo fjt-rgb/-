@@ -1,5 +1,8 @@
 <!-- G13：nav-header 青色头（原生青色导航 → 16px 中粗标题，同门店编辑页） -->
 <nav-header title="{{navTitle}}" theme="brand" back />
+<view wx:if="{{loadState === 'loading'}}" class="wrap">加载中…</view>
+<empty wx:elif="{{loadState === 'error'}}" type="error" text="任务详情加载失败" action="重试" bind:action="load" />
+<block wx:else>
 <view class="wrap">
   <card title="基本信息">
     <view class="field">
@@ -15,4 +18,5 @@
     <view wx:if="{{fieldsText}}" class="note">{{fieldsText}}</view>
   </card>
 </view>
-<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="保存" loading="{{saving}}" bind:confirm="onSubmit" />
+<bottom-bar cancel-text="取消" bind:cancel="onCancel" confirm-text="{{pendingOpen ? '重试开启' : '保存'}}" loading="{{saving}}" bind:confirm="onSubmit" />
+</block>

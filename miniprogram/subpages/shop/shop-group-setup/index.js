@@ -25,8 +25,13 @@ Page({
       const jw = svc.parseJoinWay(data || {});
       this.configId = jw.configId;
       this.setData({ form: { chatIdList: jw.chatIdList, shopId: jw.shopId, roomBaseName: jw.roomBaseName === '-' ? '' : jw.roomBaseName, roomBaseId: jw.roomBaseId, remark: jw.remark }, state: 'ready' });
-      if (jw.chatId) svc.getActivity(jw.chatId).then((r) => this.setData({ groupName: (r.data && (r.data.name || r.data.title)) || '' })).catch(() => {});
-      if (jw.shopId) svc.get(jw.shopId, '', { silent: true }).then((r) => this.setData({ shopName: r.data.name })).catch(() => {});
+      const request = this.groupRequest = {};
+      if (jw.chatId) svc.getActivity(jw.chatId).then(({ data }) => {
+        if (request === this.groupRequest) this.setData({ groupName: (data && (data.name || data.title)) || '' });
+      }).catch(() => {});
+      if (jw.shopId) svc.get(jw.shopId, '', { silent: true }).then(({ data }) => {
+        if (request === this.groupRequest) this.setData({ shopName: data.name });
+      }).catch(() => {});
     } catch (e) { this.setData({ state: 'error' }); }
   },
 
@@ -36,17 +41,24 @@ Page({
     }).catch(() => null);
     const g = res && ((res.list || res)[0]);
     if (!g) return;
-    this.setData({ 'form.chatIdList': [g.id], groupName: g.name || '', error: '' });
+    const request = this.groupRequest = {};
+    this.setData({ 'form.chatIdList': [g.id], 'form.shopId': '', shopName: '', shopLoading: true, groupName: g.name || '', error: '' });
     try {
       const { data } = await svc.getActivity(g.id);
+      if (request !== this.groupRequest) return;
       const shop = data && data.shop;
       this.setData({ 'form.shopId': (shop && shop.id) || '', shopName: (shop && shop.name) || '', groupName: g.name || (data && data.name) || '' });
-    } catch (e) { this.setData({ 'form.shopId': '', shopName: '' }); }
+    } catch (error) {
+      if (request === this.groupRequest) toast('门店查询失败，请重新选择群聊');
+    } finally {
+      if (request === this.groupRequest) this.setData({ shopLoading: false });
+    }
   },
   onInput(e) { const { k } = e.currentTarget.dataset; this.setData({ [`form.${k}`]: e.detail.value, error: this.data.error === k ? '' : this.data.error }); },
 
   async onSubmit() {
     if (this.data.saving) return;
+    if (this.data.shopLoading) { toast('正在查询关联门店'); return; }
     const f = this.data.form;
     let err = null;
     if (!f.chatIdList.length) err = ['chat', '请选择已有群'];

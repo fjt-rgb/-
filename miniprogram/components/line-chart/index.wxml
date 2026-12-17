@@ -1,9 +1,18 @@
 <view class="chart">
-  <canvas type="2d" id="c" class="canvas offscreen" style="height:{{height}}rpx;{{cw ? 'width:' + cw + 'px' : ''}}"></canvas>
-  <view wx:if="{{isEmpty}}" class="img empty" style="height:{{height}}rpx">{{emptyText}}</view>
-  <image wx:elif="{{src}}" class="img" src="{{src}}" style="height:{{height}}rpx" mode="scaleToFill" />
-  <view wx:else class="img" style="height:{{height}}rpx"></view>
-  <view wx:if="{{legend && series.length && !isEmpty}}" class="legend">
+  <view class="plot" style="height:{{height}}rpx">
+    <canvas wx:if="{{canvasEnabled}}" type="2d" id="c" class="canvas offscreen" style="height:{{height}}rpx;{{cw ? 'width:' + cw + 'px' : ''}}"></canvas>
+    <view wx:if="{{viewPlot}}" class="view-plot">
+      <block wx:for="{{viewPlot.ticks}}" wx:key="y">
+        <view class="grid-line" style="left:{{viewPlot.left}}px;top:{{item.y}}px;width:{{viewPlot.plotWidth}}px"></view>
+        <text class="tick" style="top:{{item.y}}px;width:{{viewPlot.left - 6}}px">{{item.label}}</text>
+      </block>
+      <view wx:for="{{viewPlot.marks}}" wx:key="id" class="mark {{item.kind}}" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;background:rgb({{item.rgb}});transform:rotate({{item.angle}}deg)"></view>
+      <text wx:for="{{viewPlot.labels}}" wx:key="x" class="label {{item.align}}" style="left:{{item.x}}px;top:{{viewPlot.bottom + 6}}px">{{item.label}}</text>
+    </view>
+    <image wx:elif="{{src}}" class="img" src="{{src}}" data-src="{{src}}" mode="scaleToFill" binderror="onImageError" />
+    <view wx:if="{{isEmpty}}" class="img empty">{{emptyText}}</view>
+  </view>
+  <view wx:if="{{legend && series.length && (!isEmpty || (showEmptyAxes && x.length))}}" class="legend">
     <view wx:for="{{legendItems}}" wx:key="name" class="lg"><view class="dot" style="background:rgb({{item.rgb}})"></view><text>{{item.name}}</text></view>
   </view>
 </view>

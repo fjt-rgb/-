@@ -60,7 +60,14 @@ Component({
   },
   pageLifetimes: {
     show() {
-      if (this.dirty) { this.dirty = false; this.reload(); }
+      if (this.detailChanged) {
+        this.detailChanged = false;
+        this.dirty = false;
+        this.refresh();
+      } else if (this.dirty) {
+        this.dirty = false;
+        this.reload();
+      }
     },
   },
 
@@ -107,7 +114,7 @@ Component({
       if (drillType === this.data.drillType) return;
       this.setData({ drillType, path: [], chip: '', nodes: [], gridItems: [] });
       this.loadNodes();
-      this.reload();
+      this.reloadFiltered();
     },
     onGridTab(e) { this.onDrillType({ currentTarget: { dataset: { i: e.detail.index } } }); },
     /** 第 1 级格子：点击即下钻（不保留选中态） */
@@ -122,13 +129,13 @@ Component({
       if (this.data.path.length >= 2) {
         // 第 3 级：点选即过滤，再点取消
         this.setData({ chip: this.data.chip === n.id ? '' : n.id });
-        this.reload();
+        this.reloadFiltered();
         return;
       }
       this.setData({ path: this.data.path.concat([{ id: n.id, name: n.name }]), chip: '', nodes: [] });
       this.setTitle(n.name);
       this.loadNodes();
-      this.reload();
+      this.reloadFiltered();
     },
     onCrumb(e) {
       const n = Number(e.currentTarget.dataset.n);
@@ -136,7 +143,7 @@ Component({
       this.setData({ path, chip: '', nodes: [] });
       this.setTitle(n ? path[n - 1].name : '门店列表');
       this.loadNodes();
-      this.reload();
+      this.reloadFiltered();
     },
 
     fetchPage({ pageNum, pageSize }) {
@@ -161,10 +168,23 @@ Component({
     setFiltered() {
       const { nameLike, typeIndex, tags } = this.data;
       this.setData({ filtered: !!(nameLike || typeIndex || tags.length || this.cityCode || this.shopId) });
-      this.reload();
+      this.reloadFiltered();
     },
-    onSearch(e) { this.setData({ nameLike: e.detail.value }); this.setFiltered(); },
-    onType(e) { this.setData({ typeIndex: Number(e.detail.value) }); this.setFiltered(); },
+    reloadFiltered() {
+      if (this.data.batch) this.setData({ checked: {}, checkedCount: 0, list: [], total: 0 });
+      return this.reload();
+    },
+    onSearch(e) {
+      if (e.detail.value === this.data.nameLike) return;
+      this.setData({ nameLike: e.detail.value });
+      this.setFiltered();
+    },
+    onType(e) {
+      const typeIndex = Number(e.detail.value);
+      if (typeIndex === this.data.typeIndex) return;
+      this.setData({ typeIndex });
+      this.setFiltered();
+    },
     async onTags() {
       const res = await openPage(`/compon/tag-picker/index?mode=flat&title=${encodeURIComponent('选择门店标签')}`, {
         selected: this.data.tags, searchParams: { categoryCode: 'SHOP_TAG', type: 'SHOP_TAG' },
@@ -192,7 +212,10 @@ Component({
         this.setData({ [`checked.${it.id}`]: on, checkedCount: this.data.checkedCount + (on ? 1 : -1) });
         return;
       }
-      go(`${R.detail}?id=${it.id}${this.sidQuery()}`);
+      wx.navigateTo({
+        url: `${R.detail}?id=${it.id}${this.sidQuery()}`,
+        events: { saved: () => { this.detailChanged = true; } },
+      });
     },
     onIp(e) { go(`/subpages/ip/ip-all-list/index?shopId=${this.item(e).id}`); },
     onEdit(e) {

@@ -3,6 +3,8 @@
     { "root": "pages/subpackage/attachment", "name": "pkg-app-attach", "pages": ["attachment-edit/index"] },
     { "root": "pages/subpackage/success", "name": "pkg-app-success", "pages": ["index"] },
     { "root": "pages/subpackage/template", "name": "pkg-app-template", "pages": ["index"] },
-    { "root": "pages/subpackage/secondMenu", "name": "pkg-app-menu", "pages": ["index"] }
+    { "root": "pages/subpackage/secondMenu", "name": "pkg-app-menu", "pages": ["index"] },
+    { "root": "pages/subpackage/market", "name": "pkg-app-market", "pages": ["market-list/index"] },
+    { "root": "pages/subpackage/activity", "name": "pkg-app-activity", "pages": ["question-reward/index"] }
   ]
 }

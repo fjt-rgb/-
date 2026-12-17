@@ -1,1 +1,1 @@
-{ "navigationBarTitleText": "客户列表", "enablePullDownRefresh": true, "usingComponents": { "customer-list": "../components/customer-list/index" } }
+{ "navigationBarTitleText": "客户列表", "enablePullDownRefresh": true, "usingComponents": { "customer-list": "/components/tab-customer/customer-list/index" } }

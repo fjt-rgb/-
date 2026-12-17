@@ -35,15 +35,18 @@ Page({
   onPullDownRefresh() { this.load(true).finally(() => wx.stopPullDownRefresh()); },
 
   async load(quiet) {
+    const request = this.planRequest = {};
     if (!this.id) { this.setData({ loading: false, error: '未找到该计划' }); return; }
     if (!quiet) this.setData({ loading: true, error: '' });
     try {
       const p = (await svc.plans.get(this.id, { silent: true })).data || {};
+      if (request !== this.planRequest) return;
+      if (!p.id) throw Error('计划不存在');
       this.plan = p;
       const catalogName = ((p.catalogs || [])[0] || {}).name || '默认分组';
       const members = (p.members || []).map((m) => ({ id: m.id || m.eid, openid: m.eid || m.id, name: m.name || '' }));
       this.setData({
-        loading: false,
+        loading: false, error: '',
         plan: { id: p.id, name: p.name, icon: (p.metadata && p.metadata.icon) || '', typeName: types.planTypeName(p.type) },
         desc: `${catalogName}  ${p.createdTime ? formatDate(p.createdTime, 'YYYY-MM-DD HH:mm') : '-'}`,
         qrPath: `subpages/task/plan-detail/index?id=${p.id}`,
@@ -60,20 +63,32 @@ Page({
         .catch(() => this.setData({ trendsLoading: false }));
     } catch (e) {
       // 不弹后端原话
-      this.setData({ loading: false, error: '计划加载失败，请稍后重试' });
+      if (request === this.planRequest) this.setData({ loading: false, error: '计划加载失败，请稍后重试' });
     }
   },
   retry() { this.load(); },
   /** 每个计划内分组拉任务（前 20，展示前 3，各自展开）；类型角标含自定义任务类型（原 TASK_TYPE_MANAGE，只拉一次） */
   async loadGroups(names) {
+    const request = this.groupsRequest = {};
     if (!this.typesP) this.typesP = svc.customTypes('TASK_TYPE_MANAGE', { silent: true }).then((r) => types.setCustom('TASK', r.data)).catch(() => { this.typesP = null; });
     await this.typesP;
     const prev = {};
     this.data.groups.forEach((g) => { prev[g.name] = g.open; });
-    const groups = await Promise.all(names.map((name) => svc.tasks.list({ planId: this.id, metadataKey: 'PlanGroup', metadataValue: name, pageNum: 1, pageSize: 20 }, { silent: true })
-      .then((r) => ({ name, open: !!prev[name], total: r.total || 0, tasks: (r.data || []).map(codec.decorateTask) }))
-      .catch(() => ({ name, open: false, total: 0, tasks: [] }))));
-    this.setData({ groups });
+    const groups = await Promise.all(names.map((name) => this.fetchGroup(name, !!prev[name])));
+    if (request === this.groupsRequest) this.setData({ groups });
+  },
+  async fetchGroup(name, open) {
+    try {
+      const result = await svc.tasks.list({ planId: this.id, metadataKey: 'PlanGroup', metadataValue: name, pageNum: 1, pageSize: 20 }, { silent: true });
+      return { name, open, total: result.total || 0, tasks: (result.data || []).map(codec.decorateTask) };
+    } catch (error) { return { name, open, error: true, tasks: [] }; }
+  },
+  async retryGroup(event) {
+    const index = event.currentTarget.dataset.index;
+    const group = this.data.groups[index];
+    const request = this.groupsRequest;
+    const result = await this.fetchGroup(group.name, group.open);
+    if (request === this.groupsRequest && this.data.groups[index] === group) this.setData({ [`groups[${index}]`]: result });
   },
   onTab(e) { this.setData({ current: e.detail.index }); wx.pageScrollTo({ scrollTop: 0, duration: 0 }); },
 

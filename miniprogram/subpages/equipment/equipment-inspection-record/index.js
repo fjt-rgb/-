@@ -5,13 +5,12 @@
 const pagedList = require('../../../behaviors/paged-list');
 const equip = require('../../../services/equip');
 const { go } = require('../../../utils/nav');
-const { pad } = require('../../../utils/util');
+const { pad, toDate } = require('../../../utils/util');
 const { isQy } = require('../../../utils/env');
 const { getSellerIdSync } = require('../../../utils/login');
 const { statusText, isBad } = require('../utils');
 
 const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-const toDate = (v) => new Date(typeof v === 'string' ? v.replace(/-/g, '/') : v);
 
 /** [{key, year, month, days:[{day, week, items}]}] */
 function timeline(rows) {

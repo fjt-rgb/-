@@ -1,8 +1,8 @@
 /**
- * 轻量折线 / 柱状图（替代 echarts，canvas 2d，无第三方包）
+ * 轻量折线 / 柱状图，优先使用 Canvas 2D，异常时用普通视图绘制。
  * properties:
  *   x: string[]               横轴
- *   series: [{name, data:number[], color?:0..4|string, type?:'line'|'bar'}]
+ *   series: [{name, data:(number|null)[], color?:0..4|string, type?:'line'|'bar'}]
  *   height: number (rpx)
  *   emptyText: string        无数据（x 为空或全部序列无值）时的提示，默认「暂无数据」
  */
@@ -10,6 +10,7 @@ const PALETTE = ['121,176,144', '106,188,246', '243,158,77', '130,134,233', '206
 
 /** 序列颜色：string 为 'r,g,b'；数字为调色板下标（0 也有效）；缺省按序号 */
 const rgbOf = (s, i) => (typeof s.color === 'string' ? s.color : PALETTE[(s.color != null ? s.color : i) % PALETTE.length]);
+const isValue = (v) => (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && Number.isFinite(Number(v));
 
 function niceMax(v) {
   if (v <= 4) return 4;
@@ -19,6 +20,84 @@ function niceMax(v) {
   return step * p;
 }
 
+function chartGeometry(x, series, width, height) {
+  const left = 36;
+  const bottom = height - 24;
+  const plotWidth = width - left - 12;
+  const plotHeight = bottom - 12;
+  const all = series.flatMap((s) => s.data || []).filter(isValue).map(Number);
+  const max = niceMax(Math.max(0, ...all) * 1.1);
+  const n = Math.max(x.length, ...series.map((s) => (s.data || []).length), 1);
+  const hasBar = series.some((s) => s.type === 'bar');
+  const step = hasBar ? plotWidth / n : (n > 1 ? plotWidth / (n - 1) : 0);
+  const px = (i) => left + step * (hasBar ? i + 0.5 : i);
+  const py = (v) => bottom - (plotHeight * Number(v)) / max;
+  const ticks = Array.from({ length: 5 }, (_, i) => ({ y: bottom - plotHeight * i / 4, label: Math.round(max * i / 4) }));
+  const candidates = [];
+  const every = Math.ceil(n / 6);
+  x.forEach((raw, i) => {
+    if (i % every !== 0 && i !== x.length - 1) return;
+    const text = String(raw);
+    const label = /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(5, 10) : text;
+    const align = i === 0 && !hasBar ? 'left' : i === n - 1 && !hasBar ? 'right' : 'center';
+    const anchor = px(i);
+    // 两种绘制方式都使用 10px 字号，按字符估算标签占用范围。
+    const textWidth = Array.from(label).reduce((sum, char) => sum + (char.charCodeAt(0) < 128 ? 6.5 : 10), 0);
+    const start = anchor - (align === 'left' ? 0 : align === 'right' ? textWidth : textWidth / 2);
+    candidates.push({ x: anchor, label, align, start, end: start + textWidth });
+  });
+  const labels = [];
+  const last = candidates.pop();
+  if (last) {
+    let previousEnd = -Infinity;
+    for (const candidate of candidates) {
+      if (candidate.start >= previousEnd + 6 && candidate.end + 6 <= last.start) {
+        labels.push(candidate);
+        previousEnd = candidate.end;
+      }
+    }
+    labels.push(last);
+  }
+  return { left, bottom, plotWidth, step, px, py, ticks, labels };
+}
+
+function viewPlot(x, series, width, height) {
+  const { left, bottom, plotWidth, step, px, py, ticks, labels } = chartGeometry(x, series, width, height);
+  const marks = [];
+  function add(kind, x, y, width, height, rgb, angle = 0) {
+    marks.push({ id: marks.length, kind, x, y, width, height, rgb, angle });
+  }
+  series.forEach((s, si) => {
+    const rgb = rgbOf(s, si);
+    const barWidth = Math.min(16, step * 0.6 / series.length);
+    const values = s.data || [];
+    values.forEach((value, i) => {
+      if (!isValue(value)) return;
+      const x = px(i);
+      const y = py(value);
+      if (s.type === 'bar') {
+        add('bar', x + barWidth * (si - series.length / 2), Math.min(y, bottom), Math.max(1, barWidth - 1), Math.abs(bottom - y), rgb);
+      } else if (i > 0 && isValue(values[i - 1])) {
+        const prevX = px(i - 1);
+        const prevY = py(values[i - 1]);
+        const dx = x - prevX;
+        const dy = y - prevY;
+        add('line', prevX, prevY, Math.hypot(dx, dy), 2, rgb, Math.atan2(dy, dx) * 180 / Math.PI);
+      } else if (!isValue(values[i + 1])) {
+        add('point', x - 3, y - 3, 6, 6, rgb);
+      }
+    });
+  });
+  return { left, bottom, plotWidth, ticks, labels, marks };
+}
+
+function prefersViewPlot() {
+  if (!wx.qy) return false;
+  const device = (wx.getDeviceInfo ? wx.getDeviceInfo() : wx.getSystemInfoSync()) || {};
+  // 企微桌面及开发者工具的 2.27.3 原生 Canvas 尺寸更新可能抛出 _getData 错误。
+  return /^(devtools|win32|windows)$/i.test(device.platform) || /^windows/i.test(device.system);
+}
+
 Component({
   properties: {
     x: { type: Array, value: [] },
@@ -26,100 +105,193 @@ Component({
     height: { type: Number, value: 400 },
     legend: { type: Boolean, value: true },
     emptyText: { type: String, value: '暂无数据' },
+    showEmptyAxes: Boolean,
   },
-  data: { src: '', cw: 0, legendItems: [], isEmpty: true },
+  data: { src: '', cw: 0, legendItems: [], isEmpty: true, canvasEnabled: false, viewPlot: null },
   observers: {
-    'x, series': function (x, series) {
-      const isEmpty = !(x && x.length) || !(series || []).some((s) => (s.data || []).some((v) => v != null && v !== ''));
-      this.setData({ isEmpty, legendItems: (series || []).map((s, i) => ({ name: s.name, rgb: rgbOf(s, i) })) });
-      this.draw();
+    'x, series, height, showEmptyAxes': function (x, series) {
+      this.cancelRender();
+      const isEmpty = !(x && x.length) || !(series || []).some((s) => (s.data || []).some(isValue));
+      this.setData({
+        isEmpty, src: '', viewPlot: null,
+        legendItems: (series || []).map((s, i) => ({ name: s.name, rgb: rgbOf(s, i) })),
+      }, () => this.draw());
     },
   },
   lifetimes: {
-    ready() { this.ready = true; this.draw(); },
-  },
-  methods: {
-    draw() {
-      if (!this.ready) return;
-      // 屏外 canvas 宽度跟随容器，转出的图片不拉伸
-      this.createSelectorQuery().select('.chart').boundingClientRect((box) => {
-        const cw = box && box.width ? box.width : 0;
-        if (cw && cw !== this.data.cw) this.setData({ cw }, () => this.paintNode());
-        else this.paintNode();
-      }).exec();
+    ready() {
+      this.preferView = prefersViewPlot();
+      this.chartReady = true;
+      this.draw();
     },
-    paintNode() {
-      this.createSelectorQuery().select('#c').fields({ node: true, size: true }).exec((res) => {
-        const r = res && res[0];
-        if (!r || !r.node) return;
-        const canvas = r.node;
-        const dpr = (wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()).pixelRatio || 2;
-        canvas.width = r.width * dpr;
-        canvas.height = r.height * dpr;
-        const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
-        this.paint(ctx, r.width, r.height);
-        // 画完转图片显示：canvas 放在屏外，避免原生层在滚动 / 布局变化时错位
-        wx.canvasToTempFilePath({
-          canvas,
-          success: (img) => this.setData({ src: img.tempFilePath }),
-        }, this);
-      });
+    detached() { this.chartReady = false; this.cancelRender(); },
+  },
+  pageLifetimes: { show() { this.draw(); }, resize() { this.draw(); } },
+  methods: {
+    cancelRender() {
+      if (this.currentRender) clearTimeout(this.currentRender.timeout);
+      this.currentRender = null;
+    },
+    draw() {
+      if (!this.chartReady) return;
+      this.cancelRender();
+      const render = this.currentRender = {};
+      if (this.data.isEmpty) {
+        if (this.data.showEmptyAxes && this.data.x.length) return this.drawWithViews(render);
+        if (this.data.canvasEnabled) this.setData({ canvasEnabled: false });
+        return;
+      }
+      if (this.preferView || !wx.canvasToTempFilePath) return this.drawWithViews(render);
+
+      // 原生查询或导出可能没有回调，避免图表一直留白。
+      render.timeout = setTimeout(() => this.drawWithViews(render), 1500);
+      // 屏外 canvas 宽度跟随容器，转出的图片不拉伸
+      try {
+        this.createSelectorQuery().select('.plot').boundingClientRect((box) => {
+          if (this.currentRender !== render || render.usingViews) return;
+          const cw = box && box.width;
+          if (!(cw > 48)) return this.drawWithViews(render);
+          if (!this.data.canvasEnabled || cw !== this.data.cw) {
+            this.setData({ canvasEnabled: true, cw }, () => this.paintNode(render));
+          } else {
+            this.paintNode(render);
+          }
+        }).exec();
+      } catch (error) {
+        this.drawWithViews(render);
+      }
+    },
+    drawWithViews(render) {
+      if (this.currentRender !== render || render.usingViews) return;
+      clearTimeout(render.timeout);
+      render.usingViews = true;
+      // 容器在首次挂载或切 Tab 时可能还没有尺寸，先绘制，再按实测尺寸校正。
+      const win = (wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()) || {};
+      const windowWidth = win.windowWidth || 375;
+      const width = this.plotWidth || windowWidth;
+      const height = Math.max(37, this.data.height * windowWidth / 750);
+      this.setData({
+        canvasEnabled: false, src: '', viewPlot: viewPlot(this.data.x, this.data.series, width, height),
+      }, () => this.measureViewPlot(render, width, height));
+    },
+    measureViewPlot(render, width, height, retries = 2) {
+      if (this.currentRender !== render) return;
+      try {
+        this.createSelectorQuery().select('.plot').boundingClientRect((box) => {
+          if (this.currentRender !== render) return;
+          if (!box || box.width <= 48 || box.height <= 36) {
+            if (retries) render.timeout = setTimeout(() => this.measureViewPlot(render, width, height, retries - 1), 50);
+            return;
+          }
+          this.plotWidth = box.width;
+          if (box.width !== width || box.height !== height) {
+            this.setData({ viewPlot: viewPlot(this.data.x, this.data.series, box.width, box.height) });
+          }
+        }).exec();
+      } catch (error) { /* 保留按窗口尺寸绘制的图表。 */ }
+    },
+    paintNode(render) {
+      if (this.currentRender !== render || render.usingViews) return;
+      const fallback = () => this.drawWithViews(render);
+      try {
+        this.createSelectorQuery().select('#c').fields({ node: true, size: true }).exec((res) => {
+          if (this.currentRender !== render || render.usingViews) return;
+          const result = res && res[0];
+          if (!result || !result.node || !(result.width > 48) || !(result.height > 36)) return fallback();
+          try {
+            const canvas = result.node;
+            const dpr = (wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()).pixelRatio || 2;
+            canvas.width = result.width * dpr;
+            canvas.height = result.height * dpr;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return fallback();
+            ctx.scale(dpr, dpr);
+            this.paint(ctx, result.width, result.height);
+            // 导出图片避免原生 Canvas 在页面滚动时错位。
+            wx.canvasToTempFilePath({
+              canvas,
+              success: (img) => {
+                if (this.currentRender !== render || render.usingViews) return;
+                if (!img || !img.tempFilePath) return fallback();
+                clearTimeout(render.timeout);
+                render.src = img.tempFilePath;
+                this.setData({ src: render.src, viewPlot: null, canvasEnabled: false });
+              },
+              fail: fallback,
+            }, this);
+          } catch (error) {
+            fallback();
+          }
+        });
+      } catch (error) {
+        fallback();
+      }
+    },
+    onImageError(event) {
+      const render = this.currentRender;
+      if (render && render.src && event.currentTarget.dataset.src === render.src) this.drawWithViews(render);
     },
     paint(ctx, W, H) {
       const { x, series } = this.data;
       ctx.clearRect(0, 0, W, H);
-      const L = 36; const R = 12; const T = 12; const B = 24;
-      const all = series.flatMap((s) => s.data || []).map(Number).filter((n) => !Number.isNaN(n));
-      const max = niceMax(Math.max(0, ...all) * 1.1);
-      const pw = W - L - R; const ph = H - T - B;
+      const { left, bottom, plotWidth, step, px, py, ticks, labels } = chartGeometry(x, series, W, H);
       ctx.font = '10px sans-serif';
       ctx.fillStyle = '#999';
       ctx.strokeStyle = '#eee';
       ctx.lineWidth = 1;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      for (let i = 0; i <= 4; i += 1) {
-        const y = T + ph - (ph * i) / 4;
-        ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke();
-        ctx.fillText(String(Math.round((max * i) / 4)), L - 6, y);
-      }
-      const n = Math.max(x.length, ...series.map((s) => (s.data || []).length), 1);
-      const hasBar = series.some((s) => s.type === 'bar');
-      const step = hasBar ? pw / n : (n > 1 ? pw / (n - 1) : 0);
-      const px = (i) => (hasBar ? L + step * (i + 0.5) : L + step * i);
-      const py = (v) => T + ph - (ph * (Number(v) || 0)) / max;
+      ticks.forEach(({ y, label }) => {
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + plotWidth, y); ctx.stroke();
+        ctx.fillText(String(label), left - 6, y);
+      });
       ctx.textBaseline = 'top';
-      const every = Math.ceil(n / 6);
-      x.forEach((raw, i) => {
-        if (i % every !== 0 && i !== n - 1) return;
-        const label = /^\d{4}-\d{2}-\d{2}/.test(String(raw)) ? String(raw).slice(5, 10) : raw;
-        ctx.textAlign = i === 0 && !hasBar ? 'left' : i === n - 1 && !hasBar ? 'right' : 'center';
-        ctx.fillText(String(label), px(i), T + ph + 6);
+      labels.forEach(({ x, label, align }) => {
+        ctx.textAlign = align;
+        ctx.fillText(label, x, bottom + 6);
       });
       series.forEach((s, si) => {
         const rgb = rgbOf(s, si);
-        const data = (s.data || []).map(Number);
+        const data = s.data || [];
         if (s.type === 'bar') {
           const bw = Math.min(16, (step * 0.6) / series.length);
           ctx.fillStyle = `rgb(${rgb})`;
-          data.forEach((v, i) => { const h = T + ph - py(v); ctx.fillRect(px(i) - (bw * series.length) / 2 + bw * si, py(v), bw - 1, h); });
+          data.forEach((v, i) => {
+            if (!isValue(v)) return;
+            const h = bottom - py(v);
+            ctx.fillRect(px(i) - (bw * series.length) / 2 + bw * si, py(v), bw - 1, h);
+          });
           return;
         }
-        if (!data.length) return;
-        const pts = data.map((v, i) => [px(i), py(v)]);
-        const path = () => {
-          ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let i = 1; i < pts.length; i += 1) {
-            const [x0, y0] = pts[i - 1]; const [x1, y1] = pts[i]; const cx = (x0 + x1) / 2;
-            ctx.bezierCurveTo(cx, y0, cx, y1, x1, y1);
-          }
-        };
-        const g = ctx.createLinearGradient(0, T, 0, T + ph);
+        const g = ctx.createLinearGradient(0, 12, 0, bottom);
         g.addColorStop(0, `rgba(${rgb},0.15)`); g.addColorStop(1, `rgba(${rgb},0.05)`);
-        ctx.beginPath(); path(); ctx.lineTo(pts[pts.length - 1][0], T + ph); ctx.lineTo(pts[0][0], T + ph); ctx.closePath();
-        ctx.fillStyle = g; ctx.fill();
-        ctx.beginPath(); path(); ctx.strokeStyle = `rgb(${rgb})`; ctx.lineWidth = 2; ctx.stroke();
+        let points = [];
+        const paintSegment = () => {
+          if (!points.length) return;
+          const first = points[0];
+          if (points.length === 1) {
+            ctx.fillStyle = `rgb(${rgb})`;
+            ctx.beginPath(); ctx.arc(first[0], first[1], 3, 0, 2 * Math.PI); ctx.fill();
+            return;
+          }
+          const curve = () => {
+            ctx.moveTo(first[0], first[1]);
+            for (let i = 1; i < points.length; i += 1) {
+              const [x0, y0] = points[i - 1];
+              const [x1, y1] = points[i];
+              const cx = (x0 + x1) / 2;
+              ctx.bezierCurveTo(cx, y0, cx, y1, x1, y1);
+            }
+          };
+          ctx.beginPath(); curve(); ctx.lineTo(points[points.length - 1][0], bottom); ctx.lineTo(first[0], bottom); ctx.closePath();
+          ctx.fillStyle = g; ctx.fill();
+          ctx.beginPath(); curve(); ctx.strokeStyle = `rgb(${rgb})`; ctx.lineWidth = 2; ctx.stroke();
+        };
+        data.forEach((v, i) => {
+          if (isValue(v)) points.push([px(i), py(v)]);
+          else { paintSegment(); points = []; }
+        });
+        paintSegment();
       });
     },
   },

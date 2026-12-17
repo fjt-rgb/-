@@ -52,7 +52,11 @@ module.exports = {
   catalogs,
   /** 加好友总开关：data 真值为开 */
   getSwitch: () => request({ url: SC_API.getStoreNumberStatusUrl, silent: true }).then((r) => !!(r && r.data)),
-  setSwitch: (open) => request({ url: SC_API.setStoreNumberStatusUrl, method: 'GET', data: { open: !!open }, silent: true }),
+  setSwitch: (open) => request({ url: SC_API.setStoreNumberStatusUrl, method: 'GET', data: { open: !!open }, silent: true, retryOnTimeout: false }),
+  licenseAccounts: (sellerId) => request({
+    url: `${SC_API.sellers}/{sellerId}/licenses/list/active/account`, method: 'POST',
+    data: { sellerId, corpid: sellerId, limit: 1000 }, silent: true,
+  }),
   /** 新增门店趋势：data 为 JSON 字符串 [{month,shopcount,totalshopcount}] */
   shopStat: (sellerId, body) => request({
     url: `${SC_BASE}/sellers/${sellerId}/vinci_seller_shop_count_stat/statistics`, method: 'POST', data: body, silent: true,

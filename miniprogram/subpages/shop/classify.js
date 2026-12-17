@@ -1,6 +1,6 @@
 /**
  * 归类管理（合并原 shop/defined-tag-list 架构 + 分组、shop/shop-grid-list 网格、poi/template-group-list 点位 / 商业体分组）
- * ?kind=org|group|grid|poiGroup|pobGroup&mode=manage|select&create=1
+ * ?kind=org|group|grid|poiGroup|pobGroup&mode=manage|select
  * 第 1 级：节点行 + 「添加 X」；进节点：绑定成员（架构）、子架构（架构 1–2 级）、关联对象（分页）+ 添加对象 / 添加子架构 / 更多管理
  * 重构：页内面包屑下钻、单级返回（原 navigateBack 多级）；标题用节点名；文案按 kind；
  *      挂 / 摘对象经 classify.merge 只改本类（分组 customTags=[本分组]，只摘本节点）；有对象时才可「移除」；
@@ -56,7 +56,6 @@ Page({
     if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     this.types = this.cfg.poi ? [] : await svc.types();
     await this.loadNodes();
-    if (q.create === '1') this.onAddNode();
   },
   onPullDownRefresh() {
     if (this.data.denied) { wx.stopPullDownRefresh(); return; }
@@ -85,12 +84,14 @@ Page({
     return (await poiSvc.listCatalogs(this.cfg.poi, { silent: true })).data || [];
   },
   async loadNodes() {
+    const request = this.nodeRequest = {};
     if (!this.canHaveChildren()) { this.setData({ nodes: [], nodesState: 'ready' }); return; }
     if (!this.data.nodes.length) this.setData({ nodesState: 'loading' });
     try {
       const nodes = await this.fetchNodes();
+      if (request !== this.nodeRequest) return;
       this.setData({ nodes: nodes.filter((x) => x.id !== 'default'), nodesState: 'ready' });
-    } catch (e) { this.setData({ nodesState: 'error' }); }
+    } catch (error) { if (request === this.nodeRequest) this.setData({ nodesState: 'error' }); }
   },
 
   /** 进节点：标题为节点名 */
@@ -110,6 +111,10 @@ Page({
     wx.setNavigationBarTitle({ title: node ? node.name : (this.data.mode === 'select' ? `选择${this.cfg.unit}` : this.cfg.title) });
     this.loadNodes();
     if (node) this.reload();
+    else {
+      this._seq = (this._seq || 0) + 1;
+      this.setData({ loading: false, error: '' });
+    }
   },
   async refreshNode() {
     // 改名 / 改成员后刷新当前节点信息与面包屑

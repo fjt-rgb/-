@@ -4,6 +4,8 @@
     <view class="item"><view class="num na">—</view><view class="name">客户群数</view></view>
     <view class="item"><view class="num na">—</view><view class="name">群客户数</view></view>
   </view>
-  <chart-block names="{{['新客户数']}}" date="{{newDate}}" x="{{newChart.x}}" series="{{newChart.series}}" loading="{{newLoading}}" bind:date="onNewDate" />
-  <chart-block names="{{['总客户数']}}" date="{{allDate}}" x="{{allChart.x}}" series="{{allChart.series}}" loading="{{allLoading}}" last bind:date="onAllDate" />
+  <empty wx:if="{{newError}}" type="error" text="{{newError}}" bind:action="refresh" />
+  <chart-block wx:else names="{{['新客户数']}}" date="{{newDate}}" x="{{newChart.x}}" series="{{newChart.series}}" loading="{{newLoading}}" bind:date="onNewDate" />
+  <empty wx:if="{{allError && allError !== newError}}" type="error" text="{{allError}}" bind:action="refresh" />
+  <chart-block wx:if="{{!allError}}" names="{{['总客户数']}}" date="{{allDate}}" x="{{allChart.x}}" series="{{allChart.series}}" loading="{{allLoading}}" last bind:date="onAllDate" />
 </card>

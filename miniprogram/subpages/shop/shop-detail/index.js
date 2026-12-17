@@ -126,6 +126,7 @@ Page({
 
   async onLoad(q) {
     let { id = '', fixSellerId = '' } = q;
+    let openedFromShopCode = false;
     this.setData({ qy: isQy() });
     if (!(await isAdmin())) { this.setData({ denied: true }); return; }
     if (q.scene) {
@@ -135,6 +136,8 @@ Page({
         const kv = {};
         String((res.data && res.data.value) || '').split('&').forEach((p) => { const [k, v] = p.split('='); if (k) kv[k] = v; });
         id = kv.id || id; fixSellerId = kv.fixSellerId || fixSellerId;
+        const entry = wx.getEnterOptionsSync ? wx.getEnterOptionsSync() : {};
+        openedFromShopCode = !!kv.id && [1047, 1048, 1049].includes(entry.scene);
       } catch (e) { /* 走下方错误态 */ }
     }
     if (fixSellerId === 'undefined') fixSellerId = '';
@@ -144,19 +147,25 @@ Page({
     this.fixSellerId = fixSellerId;
     this.setData({ id, fixSellerId, current, key: KEYS[current], qrcode: `subpages/shop/shop-detail/index?id=${id}${fixSellerId ? `&fixSellerId=${fixSellerId}` : ''}` });
     if (!id) { this.setData({ state: 'gone' }); return; }
-    this.types = await svc.types();
+    svc.types().then((types) => {
+      this.types = types;
+      if (this.shop) this.setData({ typeName: svc.typeName(types, this.shop.type) });
+    });
+    if (openedFromShopCode) svc.recordMiniAppQrVisit(id, fixSellerId).catch(() => {});
     await this.load();
-    this.loadTrends();
-    if (this.data.key === 'data') this.loadData();
   },
   onShow() {
     if (this.dirty) { this.dirty = false; this.load(); }
   },
   onPullDownRefresh() {
     if (this.data.denied || !this.id) { wx.stopPullDownRefresh(); return; }
-    const jobs = [this.load(), this.loadTrends()];
-    if (this.data.key === 'data') { this.dataLoaded = {}; jobs.push(this.loadData()); }
-    Promise.all(jobs).then(() => wx.stopPullDownRefresh());
+    const jobs = [this.load()];
+    if (this.data.key === 'main') jobs.push(this.loadTrends());
+    if (this.data.key === 'data') {
+      this.dataLoaded = {};
+      jobs.push(this.loadData());
+    }
+    Promise.all(jobs).finally(() => wx.stopPullDownRefresh());
   },
 
   async load() {
@@ -201,7 +210,15 @@ Page({
           money: platforms.length ? `已绑定${platforms.length}个` : '未绑定',
         },
       });
-      this.loadStat(shop, r);
+      if (this.data.key === 'main') {
+        this.loadStat(shop);
+        if (!this.mainVisited) {
+          this.mainVisited = true;
+          this.loadTrends();
+        }
+      } else if (this.data.key === 'data') {
+        return this.loadData();
+      }
     } catch (e) {
       if (this.data.state === 'ready') return;
       this.setData({ state: e && e.statusCode === 404 ? 'gone' : 'error' });
@@ -209,7 +226,7 @@ Page({
   },
 
   /** 门店数据：服务站类型走 level4 统计（原逻辑），其它按 shopId */
-  async loadStat(shop, r) {
+  async loadStat(shop) {
     try {
       const level4 = shop.type === 'SERVICE_STATION' ? level4Of(shop) : '';
       const rows = level4
@@ -232,6 +249,11 @@ Page({
     const current = e.detail.index;
     this.setData({ current, key: KEYS[current] });
     if (KEYS[current] === 'data') this.loadData();
+    if (KEYS[current] === 'main' && this.data.state === 'ready' && !this.mainVisited) {
+      this.mainVisited = true;
+      this.loadStat(this.shop);
+      this.loadTrends();
+    }
   },
   /** 「门店数据 ›」页内切 Tab（原 redirectTo 本页） */
   onToData() { this.onTab({ detail: { index: 2 } }); },
@@ -254,14 +276,26 @@ Page({
         wx.showLoading({ title: '处理中', mask: true });
         try {
           await svc.save(this.id, { fields: { status: on ? 'TRASHED' : 'PUBLISHED' } }, this.fixSellerId);
+          this.emitSaved();
           wx.hideLoading(); toast('操作成功', 'success'); this.load();
         } catch (e) { wx.hideLoading(); }
       },
     });
   },
   onEdit() {
-    this.dirty = true;
-    go(`${R.edit}?id=${this.id}${this.fixSellerId ? `&fixSellerId=${this.fixSellerId}` : ''}`);
+    wx.navigateTo({
+      url: `${R.edit}?id=${this.id}${this.fixSellerId ? `&fixSellerId=${this.fixSellerId}` : ''}`,
+      events: {
+        saved: () => {
+          this.dirty = true;
+          this.emitSaved();
+        },
+      },
+    });
+  },
+  emitSaved() {
+    const channel = this.getOpenerEventChannel && this.getOpenerEventChannel();
+    if (channel) channel.emit('saved');
   },
   onRemove() {
     wx.showModal({
@@ -271,6 +305,7 @@ Page({
         wx.showLoading({ title: '删除中...', mask: true });
         try {
           await svc.remove(this.id);
+          this.emitSaved();
           wx.hideLoading(); toast('删除成功', 'success');
           setTimeout(() => wx.navigateBack(), 800);
         } catch (e) { wx.hideLoading(); }
@@ -331,6 +366,7 @@ Page({
     wx.showLoading({ title: '保存中', mask: true });
     try {
       await svc.save(this.id, patch, this.fixSellerId);
+      this.emitSaved();
       wx.hideLoading(); toast('操作成功', 'success'); this.load();
     } catch (e) { wx.hideLoading(); }
   },
@@ -349,11 +385,12 @@ Page({
   /* ---------- 数据 ---------- */
   onDataTab(e) { this.setData({ dataIndex: e.currentTarget.dataset.i }); this.loadData(); },
   loadData() {
+    if (this.data.state !== 'ready') return Promise.resolve();
     this.dataLoaded = this.dataLoaded || {};
     const i = this.data.dataIndex;
     if (this.dataLoaded[i]) return Promise.resolve();
     this.dataLoaded[i] = true;
-    if (i === 0) return Promise.all([this.loadBasic(), this.loadVisit(), this.loadYesterday(), this.loadTrend()]);
+    if (i === 0) return Promise.all([this.loadBasic(), this.loadVisit(), this.loadTrend(), this.loadYesterday()]);
     if (i === 1) return this.loadContacts();
     if (i === 2) return this.loadGroups();
     return this.loadTask();
@@ -370,14 +407,28 @@ Page({
   },
   /** 实时访问：今天 / 1 天前 / 7 天前按小时（统计路径段为门店 id，同原逻辑） */
   async loadVisit() {
-    this.setData({ 'visit.state': 'loading' });
-    try {
-      const q = (off, end) => svc.statRows('h5visit_stat_instant', { startDate: dayStr(off, 0, 0), endDate: end }, this.id);
-      const now = new Date();
-      const [a, b, c] = await Promise.all([q(0, `${formatDate(now, 'YYYY-MM-DD')} ${pad(now.getHours())}:${pad(now.getMinutes())}`), q(-1, dayStr(-1, 23, 59)), q(-7, dayStr(-7, 23, 59))]);
-      this.visitRows = [a, b, c];
+    const rows = this.visitRows = Array(3);
+    this.setData({ 'visit.state': 'loading', 'visit.notice': '', 'visit.canRetry': false });
+    const now = new Date();
+    const periods = [
+      [0, `${formatDate(now, 'YYYY-MM-DD')} ${pad(now.getHours())}:${pad(now.getMinutes())}`],
+      [-1, dayStr(-1, 23, 59)],
+      [-7, dayStr(-7, 23, 59)],
+    ];
+    const results = await Promise.allSettled(periods.map(async ([off, endDate], i) => {
+      const data = await svc.statRows('h5visit_stat_instant', { startDate: dayStr(off, 0, 0), endDate }, this.id);
+      if (rows !== this.visitRows) return;
+      rows[i] = data;
       this.paintVisit();
-    } catch (e) { this.setData({ 'visit.state': 'error' }); }
+      this.setData({ 'visit.notice': '正在加载其余时段' });
+    }));
+    if (rows !== this.visitRows) return;
+    const missing = results.filter((result) => result.status === 'rejected').length;
+    this.setData({
+      'visit.state': missing === periods.length ? 'error' : 'ready',
+      'visit.notice': missing && missing < periods.length ? '部分时段加载失败，点击重试' : '',
+      'visit.canRetry': missing > 0,
+    });
   },
   paintVisit() {
     const key = this.data.visitType ? 'uv' : 'pv';
@@ -386,17 +437,19 @@ Page({
       const r = rows.find((x) => formatDate(x.stat_date, 'HH:mm') === h);
       return r ? Number(r[key]) || 0 : 0;
     });
-    const [a, b, c] = this.visitRows || [[], [], []];
+    const names = ['当前', '1天前', '7天前'];
     this.setData({
-      'visit.series': [
-        { name: '当前', data: byHour(a, nowH + 1), color: 0 },
-        { name: '1天前', data: byHour(b, 24), color: 1 },
-        { name: '7天前', data: byHour(c, 24), color: 2 },
-      ],
+      'visit.series': this.visitRows.flatMap((rows, i) => [
+        { name: names[i], data: byHour(rows, i === 0 ? nowH + 1 : 24), color: i },
+      ]),
       'visit.state': 'ready',
     });
   },
-  onVisitType(e) { this.setData({ visitType: e.detail.index }); this.paintVisit(); },
+  retryVisit() { if (this.data.visit.canRetry) this.loadVisit(); },
+  onVisitType(e) {
+    this.setData({ visitType: e.detail.index });
+    if (this.data.visit.state === 'ready') this.paintVisit();
+  },
   async loadYesterday() {
     try {
       // 原取企业级数据；改为本门店：按 shopId 过滤（字段口径待 B1 确认）
@@ -457,12 +510,17 @@ Page({
   },
   /** 客户数据折线（原 shop-info getEchartState）：common_seller_stat 近 7 / 30 天、按 stat_date 对齐 */
   async loadTrend() {
+    const request = this.trendRequest = {};
     this.setData({ 'trend.state': 'loading' });
     const n = this.data.trend.date ? 30 : 7;
     try {
-      this.trendRows = await svc.statRows('common_seller_stat', { startDate: offDay(-n), endDate: offDay(-1), shopEid: this.id }, this.fixSellerId);
+      const rows = await svc.statRows('common_seller_stat', { startDate: offDay(-n), endDate: offDay(-1), shopEid: this.id }, this.fixSellerId);
+      if (request !== this.trendRequest) return;
+      this.trendRows = rows;
       this.paintTrend();
-    } catch (e) { this.setData({ 'trend.state': 'error' }); }
+    } catch (e) {
+      if (request === this.trendRequest) this.setData({ 'trend.state': 'error' });
+    }
   },
   paintTrend() {
     const n = this.data.trend.date ? 30 : 7;
@@ -473,7 +531,10 @@ Page({
     this.setData({ 'trend.x': x.map((day) => day.slice(5)), 'trend.series': [{ name, data, color: 0 }], 'trend.state': 'ready' });
   },
   onTrendDate(e) { this.setData({ 'trend.date': e.detail.index }); this.loadTrend(); },
-  onTrendTarget(e) { this.setData({ 'trend.target': e.detail.index }); this.paintTrend(); },
+  onTrendTarget(e) {
+    this.setData({ 'trend.target': e.detail.index });
+    if (this.data.trend.state === 'ready') this.paintTrend();
+  },
   /** 任务子页签：rpt_shop_task_stat（原写死企业 wwa0eca081a49d28e9、shop_eid 与 2024-10-17~11-16 → 当前 / 跨企业门店所属企业、本门店、近 30 天） */
   async loadTask() {
     this.setData({ taskState: 'loading' });

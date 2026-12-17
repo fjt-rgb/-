@@ -10,9 +10,9 @@
       <text class="{{reportSeller ? '' : 'ph'}}">{{reportSeller.name || '请选择'}}</text>
       <view class="down"></view>
     </view>
-    <code-input value="{{code}}" disabled="{{disabled}}" bind:change="onCode" />
+    <code-input value="{{code}}" disabled="{{disabled || submitting}}" bind:change="onCode" />
     <button class="btn submit" disabled="{{disabled || code.length < 6 || submitting}}" loading="{{submitting && !disabled}}" bindtap="onSubmit">报备</button>
-    <view wx:if="{{disabled && id && (status === 'apply' || status === 'fail')}}" class="edit-info" hover-class="edit-hover" bindtap="onEditInfo">修改信息</view>
+    <view wx:if="{{disabled && !pending && !submitting && id && (status === 'apply' || status === 'fail')}}" class="edit-info" hover-class="edit-hover" bindtap="onEditInfo">修改信息</view>
   </view>
 
   <steps items="{{steps}}" current="{{current}}" />
@@ -34,7 +34,7 @@
 <popup show="{{sellerShow}}" title="请选择报备企业" bind:close="closeSellers">
   <search-bar placeholder="搜索企业名称" bind:search="onSellerSearch" />
   <scroll-view scroll-y class="sellers" bindscrolltolower="onSellerMore">
-    <view wx:if="{{applySeller.partnerId}}" class="s-item {{applySeller.status === 'none' ? '' : 'off'}}" hover-class="s-hover" data-self="{{true}}" bindtap="pickSeller">
+    <view wx:if="{{!kw && applySeller.partnerId}}" class="s-item {{applySeller.status === 'none' ? '' : 'off'}}" hover-class="s-hover" data-self="{{true}}" bindtap="pickSeller">
       <image wx:if="{{applySeller.logo}}" class="s-logo" src="{{applySeller.logo}}" mode="aspectFill" />
       <view wx:else class="s-logo ph-bg"></view>
       <view class="flex-1 ellipsis">{{applySeller.name}}(本企业)</view>
@@ -47,6 +47,7 @@
       <view class="s-status">{{item.statusText}}</view>
     </view>
     <view wx:if="{{sellerLoading}}" class="load-more">加载中…</view>
-    <view wx:elif="{{!sellers.length && !applySeller.partnerId}}" class="load-more">暂无可报备企业</view>
+    <view wx:elif="{{sellerError}}" class="load-more" bindtap="onSellerMore">加载失败，点击重试</view>
+    <view wx:elif="{{!sellers.length && (kw || !applySeller.partnerId)}}" class="load-more">暂无可报备企业</view>
   </scroll-view>
 </popup>

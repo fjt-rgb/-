@@ -31,7 +31,7 @@
     <view class="oc-foot"><text>{{item.time}}</text><text class="sum-l">共计：<text class="sum">¥{{item.total}}</text></text></view>
   </view>
   <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
-  <empty wx:elif="{{error && !list.length}}" type="error" text="加载失败，请稍后重试" bind:action="reload" />
+  <empty wx:elif="{{error}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="reload" />
   <empty wx:elif="{{empty && statusIdx}}" text="暂无{{statusNames[statusIdx]}}的订单" action="查看全部状态" bind:action="onAllStatus" />
   <empty wx:elif="{{empty}}" text="暂无订单" />
   <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

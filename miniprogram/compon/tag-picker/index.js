@@ -35,14 +35,19 @@ Page({
     const title = q.title ? decodeURIComponent(q.title) : '选择标签';
     wx.setNavigationBarTitle({ title });
     this.title = title;
-    this.searchParams = {};
+    this.searchParams = q.source === 'third' ? { status: 'ON', source: 'third' } : {};
     this.setData({ mode, categoryCode, drillable: DRILL.includes(categoryCode) });
     let inited = false;
     onInit(this, (init = {}) => {
-      this.searchParams = init.searchParams || {};
+      const params = init.searchParams || this.searchParams;
+      const changed = JSON.stringify(params) !== JSON.stringify(this.searchParams);
+      this.searchParams = params;
       this.setSelected(init.selected || []);
       // 平铺模式依赖 searchParams：初值晚到时重拉一次
-      if (inited && mode === 'flat') this.loadFlat();
+      if (inited && changed && mode === 'flat') {
+        this.setData({ groups: [] });
+        this.loadFlat();
+      }
     });
     inited = true;
     this.load();
@@ -96,6 +101,7 @@ Page({
 
   /* ---------- flat ---------- */
   async loadFlat() {
+    const request = this.flatRequest = {};
     this.setData({ state: this.data.groups.length ? 'ready' : 'loading' });
     try {
       const params = { ...this.searchParams };
@@ -106,6 +112,7 @@ Page({
       if (code) params.type = code;
       const third = params.source === 'third';
       const res = await svc.allTags(params);
+      if (request !== this.flatRequest) return;
       const groups = [];
       (res.data || []).forEach((tag) => {
         const cat = third ? (tag.category && { id: tag.category.code, name: tag.category.name }) : (tag.catalogs || [])[0];
@@ -118,8 +125,8 @@ Page({
       groups.sort((a, b) => (a.id === '__none') - (b.id === '__none'));
       this.setData({ groups, state: groups.length ? 'ready' : 'empty' });
     } catch (e) {
-      this.setData({ state: 'error' });
-    } finally { wx.stopPullDownRefresh(); }
+      if (request === this.flatRequest) this.setData({ state: 'error' });
+    } finally { if (request === this.flatRequest) wx.stopPullDownRefresh(); }
   },
   onChip(e) {
     const { g, i } = e.currentTarget.dataset;

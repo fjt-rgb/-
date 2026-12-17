@@ -36,6 +36,7 @@ Page({
     batch: false,
     checked: {},
     checkedCount: 0,
+    allChecked: false,
   },
 
   async onLoad(q) {
@@ -59,6 +60,7 @@ Page({
     this.setData({ catalogItems: [{ label: svc.DEFAULT_GROUP.name, value: svc.DEFAULT_GROUP.id }].concat(cats.filter((c) => c.id !== 'default').map((c) => ({ label: c.name || '未命名分组', value: c.id }))) });
   },
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     const { nameLike, catalogId, typeIdx } = this.data;
     // 原 Filter defaultSort="createdTime,desc" 随 filterConfig 下发
     const params = { pageNum, pageSize, sort: 'createdTime,desc' };
@@ -70,8 +72,17 @@ Page({
     if (this.status) params.status = this.status;
     if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
     const res = await svc.list(params, { silent: true });
-    if (pageNum === 1 || !this.raws) this.raws = {};
+    if (seq !== this._seq) return res;
+    if (pageNum === 1 || !this.raws) {
+      const retained = {};
+      Object.keys(this.data.checked).forEach((id) => {
+        if (this.raws && this.raws[id]) retained[id] = this.raws[id];
+      });
+      this.raws = retained;
+    }
     (res.data || []).forEach((a) => { this.raws[a.id] = a; });
+    const visible = (pageNum === 1 ? [] : this.data.list).concat(res.data || []);
+    this.setData({ allChecked: visible.length > 0 && visible.every((item) => this.data.checked[item.id]) });
     return {
       data: (res.data || []).map((a) => {
         const d = svc.decorate(a);
@@ -120,20 +131,21 @@ Page({
   },
 
   /* ---------- 批量 ---------- */
-  onBatch() { this.setData({ batch: true, checked: {}, checkedCount: 0 }); },
-  onCancelBatch() { this.setData({ batch: false, checked: {}, checkedCount: 0 }); },
+  onBatch() { this.setData({ batch: true, checked: {}, checkedCount: 0, allChecked: false }); },
+  onCancelBatch() { this.setData({ batch: false, checked: {}, checkedCount: 0, allChecked: false }); },
   toggle(id) {
     const checked = { ...this.data.checked };
     if (checked[id]) delete checked[id]; else checked[id] = true;
-    this.setData({ checked, checkedCount: Object.keys(checked).length });
+    this.setData({ checked, checkedCount: Object.keys(checked).length, allChecked: this.data.list.length > 0 && this.data.list.every((item) => checked[item.id]) });
   },
   onCheckAll() {
-    const all = this.data.checkedCount === this.data.list.length;
-    const checked = {};
-    if (!all) this.data.list.forEach((i) => { checked[i.id] = true; });
-    this.setData({ checked, checkedCount: Object.keys(checked).length });
+    const checked = { ...this.data.checked };
+    this.data.list.forEach(({ id }) => {
+      if (this.data.allChecked) delete checked[id]; else checked[id] = true;
+    });
+    this.setData({ checked, checkedCount: Object.keys(checked).length, allChecked: !this.data.allChecked && this.data.list.length > 0 });
   },
-  onClearCheck() { this.setData({ checked: {}, checkedCount: 0 }); },
+  onClearCheck() { this.setData({ checked: {}, checkedCount: 0, allChecked: false }); },
   async onBatchTags() {
     const ids = Object.keys(this.data.checked);
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
@@ -141,15 +153,18 @@ Page({
     const r = await openPage(TAG_URL, { selected: [] }).catch(() => null);
     if (!r || !(r.list || []).length) return;
     const add = r.list.map((t) => ({ id: t.id, name: t.name, code: t.code, metadata: { ...(t.metadata || {}), code: 'ACTIVITY_TAG' } }));
+    const selected = ids.map((id) => this.raws && this.raws[id]);
+    if (selected.some((item) => !item)) { toast('数据已变化，请重新选择'); return; }
     wx.showLoading({ title: '请稍后', mask: true });
     // C8：追加到 metadata.tagList，按 id 去重
-    const res = await Promise.allSettled(ids.map((id) => {
-      const a = this.raws[id];
-      const old = svc.tagsOf(a);
-      const merged = old.concat(add.filter((t) => !old.some((o) => o.id === t.id)));
-      return svc.update({ ...a, metadata: { ...(a.metadata || {}), tagList: JSON.stringify(merged) } }, { silent: true });
-    }));
-    wx.hideLoading();
+    let res;
+    try {
+      res = await Promise.allSettled(selected.map(async (item) => {
+        const old = svc.tagsOf(item);
+        const merged = old.concat(add.filter((tag) => !old.some((existing) => existing.id === tag.id)));
+        return svc.update({ ...item, metadata: { ...(item.metadata || {}), tagList: JSON.stringify(merged) } }, { silent: true });
+      }));
+    } finally { wx.hideLoading(); }
     const fail = res.filter((x) => x.status === 'rejected').length;
     if (fail) wx.showModal({ title: '提示', content: `成功${ids.length - fail}条，失败${fail}条`, showCancel: false });
     else toast('编辑标签成功', 'success');

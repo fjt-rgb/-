@@ -59,7 +59,7 @@ Page({
     return this.loadMore(true);
   },
   async loadMore(reset) {
-    if (!reset && (this.data.loading || this.data.finished)) return;
+    if (reset !== true && (this.data.loading || this.data.finished)) return;
     const seq = this.seq;
     const t = this.cur();
     this.setData({ loading: true });
@@ -79,7 +79,7 @@ Page({
       });
     } catch (e) {
       if (seq === this.seq) this.setData({ loading: false, error: (e && e.message) || '加载失败' });
-    } finally { wx.stopPullDownRefresh(); }
+    } finally { if (seq === this.seq) wx.stopPullDownRefresh(); }
   },
   /** 按商品首个分类分组，分类按 order 倒序 */
   group(items) {
@@ -114,7 +114,12 @@ Page({
       await svc.setStatus(item.id, action);
       const status = { on: 'ON', off: 'OFF', 'sold-out': 'SOLD_OUT' }[action];
       const filter = STATUS_FILTER[this.data.statusIdx].value;
-      if (filter && filter !== status) { this.reload(); } else this.setData({ [`groups[${gi}].items[${ii}].status`]: status });
+      const current = this.items.find((product) => product.id === item.id);
+      if (current) {
+        current.status = status;
+        if (filter && filter !== status) this.reload();
+        else this.setData({ groups: this.group(this.items) });
+      }
       toast('操作成功', 'success');
     } catch (err) { /* 请求层已提示 */ }
   },

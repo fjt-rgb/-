@@ -14,7 +14,7 @@
   </view>
   <view wx:if="{{statusText}}" class="status-chip" hover-class="chip-hover" bindtap="onClearStatus">仅看{{statusText}} ×</view>
   <view wx:if="{{batch}}" class="batch-head">
-    <view class="b-all" hover-class="b-hover" bindtap="onCheckAll">{{checkedCount === list.length && list.length ? '取消全选' : '全选'}}</view>
+    <view class="b-all" hover-class="b-hover" bindtap="onCheckAll">{{allChecked ? '取消全选' : '全选'}}</view>
     <text>已选择{{checkedCount}}条数据</text>
     <view class="b-clear" hover-class="b-hover" bindtap="onClearCheck">取消选择</view>
   </view>

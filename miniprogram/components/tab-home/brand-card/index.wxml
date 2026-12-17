@@ -5,6 +5,9 @@
     <view class="item"><view class="num {{stats[2] === '—' ? 'na' : ''}}">{{stats[2]}}</view><view class="name">客户群数</view></view>
     <view class="item"><view class="num {{stats[3] === '—' ? 'na' : ''}}">{{stats[3]}}</view><view class="name">群客户数</view></view>
   </view>
-  <chart-block names="{{newNames}}" date="{{newDate}}" na bind:date="onNewDate" />
-  <chart-block names="{{allNames}}" date="{{allDate}}" na last bind:date="onAllDate" />
+  <empty wx:if="{{chartState === 'error'}}" type="error" text="品牌趋势加载失败" bind:action="loadCharts" />
+  <view hidden="{{chartState === 'error'}}">
+    <chart-block names="{{newNames}}" date="{{newDate}}" x="{{newChart.x}}" series="{{newChart.series}}" loading="{{chartState === 'loading'}}" bind:date="onNewDate" />
+    <chart-block names="{{allNames}}" date="{{allDate}}" x="{{allChart.x}}" series="{{allChart.series}}" loading="{{chartState === 'loading'}}" last bind:date="onAllDate" bind:target="onMetric" />
+  </view>
 </card>

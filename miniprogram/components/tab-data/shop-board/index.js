@@ -100,23 +100,23 @@ Component({
       this.seq = (this.seq || 0) + 1;
       this.page = 0;
       this.taskRows = null;
-      this.setData({ finished: false, error: false });
+      this.setData({ list: [], total: 0, finished: false, error: false });
       return this.fetch(true);
     },
     async fetch(reset) {
       if (!reset && (this.data.loading || this.data.finished)) return;
       const seq = this.seq;
-      this.setData({ loading: true });
+      this.setData({ loading: true, error: false });
       try {
         let rows; let total;
         if (this.data.mode === 'task') {
           if (!this.taskRows) {
             let all = await data.taskStat(this.params());
+            if (seq !== this.seq) return;
             // 战区任务：只看未执行门店（昨日完成 < 昨日新增）
             if (this.data.area) all = all.filter((r) => Number(r.done_1 || 0) < Number(r.add_1 || 0));
             this.taskRows = all;
           }
-          if (seq !== this.seq) return;
           rows = this.taskRows.slice(this.page * 20, this.page * 20 + 20).map((r, i) => ({
             id: r.shop_eid || r.shopId || `${this.page}-${i}`, eid: r.shop_eid || r.shopId || '', name: r.shop || r.shop_name || '—',
             a: [dash(r.add_1), dash(r.add_7), dash(r.add_30)], b: [dash(r.done_1), dash(r.done), dash(r.total)],

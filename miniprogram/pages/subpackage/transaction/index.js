@@ -53,11 +53,17 @@ Page({
     this.load().then(() => wx.stopPullDownRefresh());
   },
   load() { return Promise.all([this.loadCount(), this.loadTrends()]); },
-  async loadCount() {
+  loadCount() { return Promise.all([this.fetchCount('total'), this.fetchCount('paid')]); },
+  retryCount(event) { return this.fetchCount(event.currentTarget.dataset.key); },
+  async fetchCount(key) {
+    const request = this[`${key}Request`] = {};
+    this.setData({ [`${key}Error`]: false, [key]: DASH });
     try {
-      const [total, paid] = await Promise.all([svc.count({}, { silent: true }), svc.count({ status: 21 }, { silent: true })]);
-      this.setData({ total, paid });
-    } catch (e) { /* 保留占位 */ }
+      const count = await svc.count(key === 'paid' ? { status: 21 } : {}, { silent: true });
+      if (request === this[`${key}Request`]) this.setData({ [key]: count });
+    } catch (error) {
+      if (request === this[`${key}Request`]) this.setData({ [`${key}Error`]: true });
+    }
   },
   async loadTrends() {
     this.setData({ trendsLoading: true, trendsError: false });

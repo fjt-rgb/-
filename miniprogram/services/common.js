@@ -35,7 +35,7 @@ module.exports = {
   /** 类型（contents） */
   allContents: (params, opt) => contents.getAll(params, opt),
   getContent: (id) => contents.get({ id }),
-  addContent: (data) => contents.post(data),
+  addContent: (data) => contents.post(data, data.type === 'TASK_TEMPLATE' ? { retryOnTimeout: false } : {}),
   updateContent: (data) => contents.put(data),
 
   /** 动态（操作日志） */

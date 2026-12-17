@@ -15,3 +15,4 @@
     </view>
   </view>
 </view>
+<tab-bar wx:if="{{publicMode}}" list="{{publicTabs}}" current="me" bind:change="onPublicTabChange" />

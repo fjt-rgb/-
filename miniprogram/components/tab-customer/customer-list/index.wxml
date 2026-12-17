@@ -50,7 +50,7 @@
 
 <view class="{{scope === 'manage' ? 'm-list' : ''}} {{scope === 'manage' && selecting ? 'm-selecting' : ''}}">
 <!-- 首屏骨架 -->
-<view wx:if="{{loading && !list.length}}">
+<view wx:if="{{(!ready || loading) && !list.length}}">
   <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="sk">
     <view class="sk-av"></view>
     <view class="flex-1"><view class="sk-l w60"></view><view class="sk-l w40"></view></view>

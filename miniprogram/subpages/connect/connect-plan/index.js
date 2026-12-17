@@ -8,6 +8,7 @@ const svc = require('../../../services/connect');
 const { parseJSON, tempId } = require('../utils');
 const { toast } = require('../../../utils/util');
 
+const writes = new Map();
 const STEP_TITLES = ['年度计划', '季度计划', '月度计划'];
 const FIELDS = [
   { key: 'planTitle', label: '计划名称', step: -1 },
@@ -33,14 +34,41 @@ Page({
       try {
         const plans = await this.fetchPlans();
         const p = plans.find((x) => x.code === q.code);
-        if (p) this.setData({ form: p, isSwitch: !!p.isSwitch });
+        if (p) {
+          this.original = JSON.stringify(p);
+          this.setData({ form: p, isSwitch: !!p.isSwitch });
+        }
       } catch (e) { toast('计划加载失败，请稍后重试'); }
     }
   },
   async fetchPlans() {
     const res = await svc.getActivity(this.id, { silent: true });
-    const plans = parseJSON(((res.data || {}).metadata || {}).planV, []);
-    return Array.isArray(plans) ? plans : [];
+    if (!res.data) throw new Error('活动不存在');
+    const raw = (res.data.metadata || {}).planV;
+    const plans = raw == null || raw === '' ? [] : parseJSON(raw, null);
+    if (!Array.isArray(plans)) throw new Error('计划数据异常');
+    return plans;
+  },
+  async writePlan(item) {
+    const code = this.data.code || item.code;
+    const write = async () => {
+      const latest = await this.fetchPlans();
+      const index = latest.findIndex((plan) => plan.code === code);
+      if (this.data.code ? index < 0 || JSON.stringify(latest[index]) !== this.original : index >= 0) {
+        throw new Error('计划已变更');
+      }
+      if (!item) latest.splice(index, 1);
+      else if (index >= 0) latest[index] = item;
+      else latest.push(item);
+      await svc.setActivityMetadata(this.id, 'planV', JSON.stringify(latest));
+      const saved = (await this.fetchPlans()).find((plan) => plan.code === code);
+      if (JSON.stringify(saved) !== JSON.stringify(item)) throw new Error('未确认保存结果');
+    };
+    const pending = (writes.get(this.id) || Promise.resolve()).then(write, write);
+    writes.set(this.id, pending);
+    try { await pending; } finally {
+      if (writes.get(this.id) === pending) writes.delete(this.id);
+    }
   },
   setStep(current) {
     const edit = !!this.data.code;
@@ -69,17 +97,16 @@ Page({
     if (bad) { toast(`${bad.label}请填写整数`); this.setStep(bad.step); return; }
     this.setData({ saving: true });
     try {
-      const latest = await this.fetchPlans();
-      const code = this.data.code || tempId();
+      const code = this.data.code || this.newCode || tempId();
+      this.newCode = code;
       const item = { ...form, code, isSwitch: this.data.isSwitch };
-      const idx = latest.findIndex((p) => p.code === code);
-      if (idx > -1) latest[idx] = item; else latest.push(item);
-      await svc.setActivityMetadata(this.id, 'planV', JSON.stringify(latest));
+      await this.writePlan(item);
       toast('保存成功', 'success');
       setTimeout(() => wx.navigateBack(), 800);
     } catch (e) {
       // 读最新计划静默失败时给统一提示（写接口失败请求层已提示）
       if (e && (e.missingParam || e.statusCode === 404)) toast('活动不存在或已删除');
+      else toast('未确认保存结果，请重新打开计划核对');
       this.setData({ saving: false });
     }
   },
@@ -88,15 +115,19 @@ Page({
     wx.showModal({
       title: '删除计划', content: '删除后不可恢复，确定删除该招商计划吗？', confirmText: '删除', confirmColor: '#ff4d4f',
       success: async (r) => {
-        if (!r.confirm) return;
+        if (!r.confirm || this.data.saving || !this.data.code) return;
+        this.setData({ saving: true });
         wx.showLoading({ title: '删除中', mask: true });
         try {
-          const latest = await this.fetchPlans();
-          await svc.setActivityMetadata(this.id, 'planV', JSON.stringify(latest.filter((p) => p.code !== this.data.code)));
+          await this.writePlan();
           wx.hideLoading();
           toast('删除成功', 'success');
           setTimeout(() => wx.navigateBack(), 800);
-        } catch (e) { wx.hideLoading(); if (e && e.missingParam) toast('活动不存在或已删除'); }
+        } catch (error) {
+          wx.hideLoading();
+          this.setData({ saving: false });
+          toast('未确认删除结果，请重新打开计划核对');
+        }
       },
     });
   },

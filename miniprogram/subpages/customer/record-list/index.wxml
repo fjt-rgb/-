@@ -21,7 +21,8 @@
   <view wx:for="{{list}}" wx:key="id" class="box">
     <view class="box-head" hover-class="hover" data-i="{{index}}" bindtap="onDay"><text>{{item.date}}</text><view class="hd-r"><text>扫描了 {{item.count}} 次</text><view class="arr {{open[item.id] ? 'up' : ''}}"></view></view></view>
     <view wx:if="{{open[item.id]}}" class="box-body">
-      <view wx:if="{{!item.detail}}" class="line t-3">加载中…</view>
+      <view wx:if="{{item.detailError}}" class="line t-3">加载失败，请收起后重新展开</view>
+      <view wx:elif="{{!item.detail}}" class="line t-3">加载中…</view>
       <view wx:elif="{{!item.detail.length}}" class="line t-3">暂无明细</view>
       <view wx:for="{{item.detail}}" wx:for-item="d" wx:key="t" class="line">{{d.t}} 扫描了「{{d.name}}」</view>
     </view>

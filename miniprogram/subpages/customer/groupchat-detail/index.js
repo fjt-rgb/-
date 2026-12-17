@@ -9,6 +9,7 @@
  */
 const cnet = require('../../../services/cnet');
 const svc = require('../../../services/customer');
+const { sceneQuery } = require('../../../services/shop');
 const { getSellerId } = require('../../../utils/seller');
 const { formatDate } = require('../../../utils/util');
 const { go, openPage } = require('../../../utils/nav');
@@ -29,17 +30,32 @@ Page({
     sellerId: '', readonly: false, qrcode: '', allShow: false,
   },
   async onLoad(q) {
-    this.id = q.id;
+    this.entry = q;
+    return this.load();
+  },
+  async resolveEntry() {
+    const query = { ...this.entry };
+    if (!query.id && query.scene) {
+      const res = await sceneQuery(decodeURIComponent(query.scene));
+      String((res.data && res.data.value) || '').split('&').forEach((pair) => {
+        const [key, value] = pair.split('=');
+        if (key === 'id' || key === 'fixSellerId') query[key] = decodeURIComponent(value || '');
+      });
+    }
     const own = await getSellerId().catch(() => '');
-    this.fix = q.fixSellerId && q.fixSellerId !== own ? q.fixSellerId : '';
-    this.setData({ sellerId: this.fix || own, readonly: !!this.fix, qrcode: q.id ? `subpages/customer/groupchat-detail/index?id=${q.id}` : '' });
-    this.load();
+    this.id = query.id;
+    this.fix = query.fixSellerId && query.fixSellerId !== own ? query.fixSellerId : '';
+    const sellerId = this.fix || own;
+    const scope = sellerId ? `&fixSellerId=${encodeURIComponent(sellerId)}` : '';
+    const qrcode = this.id ? `subpages/customer/groupchat-detail/index?id=${encodeURIComponent(this.id)}${scope}` : '';
+    this.setData({ sellerId, readonly: !!this.fix, qrcode });
   },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()); },
   async load() {
-    if (!this.id) { this.setData({ state: 'none' }); return; }
     if (!this.data.chat) this.setData({ state: 'loading' });
     try {
+      if (!this.id) await this.resolveEntry();
+      if (!this.id) { this.setData({ state: 'none' }); return; }
       const res = await cnet.getGroupChat(this.id, this.fix);
       const g = res.data;
       if (!g || !g.id) { this.setData({ state: 'none' }); return; }

@@ -9,6 +9,9 @@
 <info-shell wx:else theme="brand" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="{{d.name}}"
   hero-desc="{{d.desc}}" qrcode="subpages/activitys/activitys-detail/index?id={{id}}" qr-name="接龙" bind:tab="onTab">
   <view wx:if="{{tab === 0}}">
+    <view wx:if="{{d.canAnswer}}" class="ocard">
+      <view class="ocard-body"><button class="btn block" bindtap="onAnswer">去答题</button></view>
+    </view>
     <!-- 原版：大数字两栏（浏览人数 / 参与人数），整卡进接龙数据 -->
     <view class="ocard" hover-class="hover" bindtap="onData">
       <view class="ocard-title">接龙数据<view class="extra">{{d.status}}<view class="chev"></view></view></view>

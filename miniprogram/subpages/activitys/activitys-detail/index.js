@@ -53,6 +53,7 @@ Page({
           views: d.views,
           actors: d.actors,
           status: d.published ? '已发布' : '未发布',
+          canAnswer: a.type === 'QUESTION_REWARD',
           tags: d.tags.map((t) => t.name).filter(Boolean),
           group: group ? group.name : svc.DEFAULT_GROUP.name,
         },
@@ -69,6 +70,10 @@ Page({
     } catch (e) { this.setData({ trendsLoading: false, trendsError: true }); }
   },
   onTab(e) { this.setData({ tab: e.detail.index }); },
+  onAnswer() {
+    if (!this.data.allowed || this.data.state !== 'ready' || !this.data.d.canAnswer || !this.raw?.id) return;
+    go(`/pages/subpackage/activity/question-reward/index?id=${encodeURIComponent(this.raw.id)}`);
+  },
   onData() { go(`/subpages/activitys/activitys-info/index?id=${this.data.id}`); },
   async onTags() {
     const r = await openPage(`/compon/tag-picker/index?mode=flat&categoryCode=ACTIVITY_TAG&title=${encodeURIComponent('选择活动标签')}`, { selected: this.tags || [] }).catch(() => null);

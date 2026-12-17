@@ -9,6 +9,7 @@ const { toast, confirm } = require('../../utils/util');
 const svc = require('../../services/common');
 const { parseJSON, withQuery } = require('../_lib/util');
 const { ICONS, CONTROLS, newForm } = require('./controls');
+const taskTemplate = require('./task-template');
 
 const DEFAULT_LOGO = 'https://fdev.cdn.bcebos.com/20220307/91ab7777fbc34083957088b681306a98.png';
 const RULE_ICON = 'https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg';
@@ -40,8 +41,9 @@ Page({
     const mode = q.mode === 'edit' ? 'edit' : 'view';
     this.id = q.id || '';
     this.type = q.type || '';
-    this.setData({ mode });
-    this.setData({ navTitle: mode === 'edit' ? (this.id ? '编辑类型' : '添加类型') : '类型详情' });
+    const label = this.type === 'TASK_TEMPLATE' ? '任务模板' : '类型';
+    const navTitle = mode === 'edit' ? (this.id ? '编辑' : '添加') + label : `${label}详情`;
+    this.setData({ mode, navTitle });
     this.init = {};
     let started = false;
     onInit(this, (init = {}) => {
@@ -51,7 +53,7 @@ Page({
       if (started && init.preset) this.load();
     });
     started = true;
-    this.load();
+    return this.load();
   },
 
   onPullDownRefresh() { this.load(); },
@@ -66,6 +68,10 @@ Page({
       } else if (this.id) {
         this.setData({ state: this.data.form.id ? 'ready' : 'loading' });
         form = (await svc.getContent(this.id)).data || {};
+        if (this.type === 'TASK_TEMPLATE' && (form.id !== this.id || form.type !== this.type)) {
+          this.setData({ state: 'missing' });
+          return;
+        }
       } else if (this.data.mode === 'edit') {
         form = newForm(this.type);
       } else {
@@ -76,11 +82,13 @@ Page({
         }, 1500);
         return;
       }
-      form.body = parseJSON(form.body, {});
+      form.body = parseJSON(form.body, {}) || {};
       form.body.control_list = form.body.control_list || [];
       form.metadata = form.metadata || {};
+      const task = form.type === 'TASK_TEMPLATE' ? taskTemplate.prepare(form) : {};
       if (!this.type) this.type = form.type;
       this.setData({
+        ...task,
         form,
         state: 'ready',
         canEdit: !!form.id && !form.disabled && !preset,
@@ -131,20 +139,38 @@ Page({
 
   /* ================= edit ================= */
   async loadCatalogs() {
+    const request = this.catalogRequest = {};
     try {
-      const { data } = await svc.allCatalogs(this.type);
-      const catalogs = (data || []).concat([{ name: '未分类', id: 'default' }]);
+      const isTask = this.type === 'TASK_TEMPLATE';
+      const selected = isTask && this.data.taskTypes[this.data.taskIndex];
+      const { data } = await svc.allCatalogs(selected ? selected.type : this.type);
+      if (this.catalogRequest !== request) return;
+      const catalogs = (data || []).slice();
+      const fallback = isTask ? taskTemplate.uncategorized : { name: '未分类', id: 'default' };
+      if (!catalogs.some((item) => item.id === fallback.id)) catalogs.push(fallback);
       const cur = (this.data.form.catalogs || [])[0];
+      if (isTask && cur && !catalogs.some((item) => item.id === cur.id)) catalogs.push(cur);
       this.setData({ catalogs, catalogIdx: cur ? catalogs.findIndex((i) => i.id === cur.id) : -1 });
     } catch (e) { /* 请求层已提示 */ }
   },
   onTitle(e) { this.setData({ 'form.title': e.detail.value }); },
+  onTaskType(e) {
+    const taskIndex = Number(e.detail.value);
+    if (taskIndex === this.data.taskIndex) return;
+    this.setData({ taskIndex, catalogs: [], catalogIdx: -1, 'form.catalogs': [taskTemplate.uncategorized] });
+    this.loadCatalogs();
+  },
+  onTaskRule(e) {
+    const key = e.currentTarget.dataset.key;
+    this.setData({ [`taskRules.${key}`]: e.detail.value });
+  },
   onIconPop() { this.setData({ iconPop: true }); },
   onIconClose() { this.setData({ iconPop: false }); },
-  onIcon(e) { this.setData({ 'form.body.logo': ICONS[e.currentTarget.dataset.i], iconPop: false }); },
+  onIcon(e) { this.setData({ 'form.body.logo': this.data.icons[e.currentTarget.dataset.i], iconPop: false }); },
   onCatalog(e) {
     const idx = Number(e.detail.value);
     const c = this.data.catalogs[idx];
+    if (!c) return;
     this.setData({ catalogIdx: idx, 'form.catalogs': [{ id: c.id, name: c.name, metadata: c.metadata || {} }] });
   },
   /** 巡检模板（设备节点的巡检模板列表，选择模式） */
@@ -185,10 +211,15 @@ Page({
   async onSave() {
     if (this.data.saving) return;
     const form = JSON.parse(JSON.stringify(this.data.form));
-    if (!String(form.title || '').trim()) { toast('请输入类型名称'); return; }
+    const isTask = form.type === 'TASK_TEMPLATE';
+    if (!String(form.title || '').trim()) { toast(isTask ? '请输入模板名称' : '请输入类型名称'); return; }
     if (!form.body.logo) { toast('请选择类型图标'); return; }
     if (form.type === 'EQUIPMENT_TEMPLATE_TYPE' && !form.metadata.inspectionTemplate) { toast('请选择巡检模板'); return; }
-    if (form.body.control_list.some((i) => !i.name)) { toast('请输入控件标题'); return; }
+    if (!isTask && form.body.control_list.some((i) => !i.name)) { toast('请输入控件标题'); return; }
+    if (isTask) {
+      const error = taskTemplate.sync(form, this.data);
+      if (error) { toast(error); return; }
+    }
     form.body = JSON.stringify(form.body);
     this.setData({ saving: true });
     try {

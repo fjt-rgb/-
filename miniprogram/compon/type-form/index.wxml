@@ -79,11 +79,17 @@
   <view class="card">
     <view class="card-title">基本信息</view>
     <view class="frow">
-      <view class="fl">类型名称<text class="req">*</text></view>
-      <input class="fi" maxlength="6" placeholder="请输入类型名称" placeholder-class="ph" value="{{form.title}}" bindinput="onTitle" />
+      <view class="fl">{{taskTypes ? '模板名称' : '类型名称'}}<text class="req">*</text></view>
+      <input class="fi" maxlength="{{taskTypes ? 140 : 6}}" placeholder="{{taskTypes ? '请输入模板名称' : '请输入类型名称'}}" placeholder-class="ph" value="{{form.title}}" bindinput="onTitle" />
     </view>
+    <picker wx:if="{{taskTypes}}" range="{{taskTypes}}" range-key="title" value="{{taskIndex < 0 ? 0 : taskIndex}}" bindchange="onTaskType">
+      <view class="frow">
+        <view class="fl">任务子类型<text class="req">*</text></view>
+        <view class="fv">{{taskIndex < 0 ? '请选择' : taskTypes[taskIndex].title}}</view><view class="chev"></view>
+      </view>
+    </picker>
     <view class="frow" hover-class="hover" bindtap="onIconPop">
-      <view class="fl">类型图标<text class="req">*</text></view>
+      <view class="fl">{{taskTypes ? '模板图标' : '类型图标'}}<text class="req">*</text></view>
       <view class="fv"><image wx:if="{{form.body.logo}}" class="pick-ic" src="{{form.body.logo}}" mode="aspectFit" /><text wx:else class="ph">请选择</text></view>
       <view class="chev"></view>
     </view>
@@ -94,14 +100,36 @@
     </view>
     <picker range="{{catalogs}}" range-key="name" value="{{catalogIdx < 0 ? 0 : catalogIdx}}" bindchange="onCatalog">
       <view class="frow last">
-        <view class="fl">类型分类</view>
-        <view class="fv"><text wx:if="{{catalogIdx > -1}}">{{catalogs[catalogIdx].name}}</text><text wx:else class="ph">请选择</text></view>
+        <view class="fl">{{taskTypes ? '模板分组' : '类型分类'}}</view>
+        <view class="fv"><text wx:if="{{taskTypes}}">{{form.catalogs[0].name}}</text><text wx:elif="{{catalogIdx > -1}}">{{catalogs[catalogIdx].name}}</text><text wx:else class="ph">请选择</text></view>
         <view class="chev"></view>
       </view>
     </picker>
   </view>
 
-  <!-- 原版：「控件配置」标题卡 + 每个控件一张卡（第一张与标题卡相接） -->
+  <view wx:if="{{taskTypes}}" class="card">
+    <view class="card-title">执行规则</view>
+    <picker mode="date" value="{{taskRules.startTime}}" data-key="startTime" bindchange="onTaskRule">
+      <view class="frow"><view class="fl">开始日期</view><view class="fv">{{taskRules.startTime || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <picker mode="date" value="{{taskRules.endTime}}" data-key="endTime" bindchange="onTaskRule">
+      <view class="frow"><view class="fl">截止日期</view><view class="fv">{{taskRules.endTime || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <picker mode="time" value="{{taskRules.eTime}}" data-key="eTime" bindchange="onTaskRule">
+      <view class="frow"><view class="fl">截止时间</view><view class="fv">{{taskRules.eTime || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <picker mode="time" value="{{taskRules.triggerTime}}" data-key="triggerTime" bindchange="onTaskRule">
+      <view class="frow"><view class="fl">执行时间</view><view class="fv">{{taskRules.triggerTime || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <picker range="{{reminders}}" value="{{taskRules.remind || 0}}" data-key="remind" bindchange="onTaskRule">
+      <view class="frow"><view class="fl">提醒时间</view><view class="fv">{{reminders[taskRules.remind] || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+    <picker range="{{repeats}}" value="{{taskRules.repeat || 0}}" data-key="repeat" bindchange="onTaskRule">
+      <view class="frow last"><view class="fl">重复设置</view><view class="fv">{{repeats[taskRules.repeat] || '请选择'}}</view><view class="chev"></view></view>
+    </picker>
+  </view>
+
+  <block wx:if="{{!taskTypes || form.body.control_list.length}}">
   <view class="card ctl-head"><view class="card-title">控件配置</view></view>
   <view wx:for="{{form.body.control_list}}" wx:key="title" class="ctl {{index === 0 ? 'first' : ''}}">
     <view class="ctl-top">
@@ -118,10 +146,11 @@
     </view>
   </view>
   <view class="add-ctl" hover-class="op-hover" bindtap="onAddCtrl">新增控件</view>
+  </block>
 
   <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onBack" bind:confirm="onSave" />
 
-  <popup show="{{iconPop}}" title="类型图标" bind:close="onIconClose">
+  <popup show="{{iconPop}}" title="{{taskTypes ? '模板图标' : '类型图标'}}" bind:close="onIconClose">
     <view class="ic-grid">
       <view wx:for="{{icons}}" wx:key="*this" class="ic-cell {{form.body.logo === item ? 'on' : ''}}" hover-class="cell-hover" data-i="{{index}}" bindtap="onIcon">
         <image src="{{item}}" mode="aspectFit" lazy-load />

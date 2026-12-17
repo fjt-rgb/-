@@ -67,7 +67,7 @@ Component({
       try { region = await reverse(loc.latitude, loc.longitude); } catch (e) { region = null; }
       if (!region) region = splitRegion(loc.address);
       if (!region.province) wx.showToast({ title: '未能识别省市区，请核对地址', icon: 'none' });
-      this.emit({ ...base, ...region });
+      this.emit({ ...base, provinceCode: '', cityCode: '', areaCode: '', ...region });
     },
   },
 });

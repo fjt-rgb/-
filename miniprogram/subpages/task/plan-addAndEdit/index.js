@@ -7,7 +7,7 @@
 const svc = require('../../../services/task');
 const types = require('../utils/types');
 const C = require('../utils/consts');
-const ICONS = require('../utils/icons');
+const ICONS = require('../../../utils/task-icons');
 const { openPage, onInit } = require('../../../utils/nav');
 const { toast, formatDate, stripHtml } = require('../../../utils/util');
 const { getSellerInfo } = require('../../../utils/seller');
@@ -47,17 +47,22 @@ Page({
     ]);
     const planTypes = types.PLAN_PICK.concat(custom.map((c) => ({ name: c.name, type: c.type })));
     const catalogs = [{ id: 'default', name: '默认分组' }].concat(cats.map((c) => ({ id: c.id, name: c.name })));
+    const selected = this.data.catalogs[this.data.catalogIdx];
+    if (selected && !catalogs.some((entry) => entry.id === selected.id)) catalogs.push(selected);
     const t = this.data.form.type || type;
     this.setData({
       planTypes, catalogs,
       typeIdx: planTypes.findIndex((p) => p.type === t),
-      catalogIdx: Math.max(0, catalogs.findIndex((c) => c.id === (this.catalogId || 'default'))),
+      catalogIdx: Math.max(0, catalogs.findIndex((entry) => entry.id === selected.id)),
     });
   },
   async load(id) {
     const p = (await svc.plans.get(id)).data || {};
     this.plan = p;
     this.catalogId = ((p.catalogs || [])[0] || {}).id || 'default';
+    if (!this.data.catalogs.some((entry) => entry.id === this.catalogId)) {
+      this.setData({ catalogs: this.data.catalogs.concat(p.catalogs[0]) });
+    }
     this.staff = (p.members || []).map((m) => ({ ...m, id: m.eid || m.id }));
     this.departments = p.departments || [];
     const md = p.metadata || {};

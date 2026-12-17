@@ -52,7 +52,7 @@ Page({
   },
   async onPickTags() {
     const clue = CLUE_TYPES[this.data.clueIndex];
-    const qs = clue.searchParams.categoryCode ? `&categoryCode=${clue.searchParams.categoryCode}` : '';
+    const qs = clue.searchParams.categoryCode ? `&categoryCode=${clue.searchParams.categoryCode}` : '&source=third';
     try {
       const picked = await openPage(`/compon/tag-picker/index?mode=flat&title=${encodeURIComponent('选择标签')}${qs}`, {
         selected: this.data.tagList, searchParams: clue.searchParams,
@@ -80,9 +80,7 @@ Page({
       await tag.saveRule(data);
       wx.showToast({ title: '保存成功', icon: 'success' });
       setTimeout(() => wx.navigateBack(), 800);
-    } catch (e) {
-      /* 请求层已提示原因，留在本页 */
-    } finally {
+    } catch (error) {
       this.setData({ saving: false });
     }
   },

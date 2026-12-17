@@ -30,6 +30,7 @@ Page({
     this.setData({ id: q.id || '' });
     const pos = await getStaffPosition().catch(() => '');
     if (!['ADMIN', 'AREA_MANAGER'].includes(pos)) { this.setData({ allowed: false }); return; }
+    this.authorized = true;
     this.load();
     this.loadTrends();
   },
@@ -37,6 +38,7 @@ Page({
   onPullDownRefresh() { Promise.all([this.load(), this.loadTrends()]).then(() => wx.stopPullDownRefresh()); },
 
   async load() {
+    if (!this.authorized) return;
     if (!this.raw) this.setData({ state: 'loading' });
     try {
       const res = await svc.molds.get(this.data.id, { silent: true });
@@ -64,6 +66,7 @@ Page({
     }
   },
   async loadTrends() {
+    if (!this.authorized) return;
     this.setData({ trendsLoading: true, trendsError: false });
     try {
       const res = await svc.footprints(this.data.id, { silent: true });

@@ -11,6 +11,7 @@ const { getSellerId } = require('../../../utils/seller');
 const { formatDate, toast } = require('../../../utils/util');
 const { isQy } = require('../../../utils/env');
 const { go } = require('../../../utils/nav');
+const { MARKET_URL } = require('../../../utils/public-tabs');
 const KEYS = require('../../../utils/storage-keys');
 const { CONNECTID } = require('../../../config/index');
 
@@ -34,9 +35,8 @@ Page({
   onLoad(q) {
     this.query = { ...q };
     if (!isQy()) {
-      // 企业微信外：提示后回到壳（壳页对非企微显示打开提示；应用商城去向待 A1）
       toast('请使用企业微信打开');
-      setTimeout(() => wx.reLaunch({ url: '/pages/page-tabBar/index' }), 1200);
+      wx.redirectTo({ url: MARKET_URL });
       return;
     }
     this.load();

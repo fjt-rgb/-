@@ -1,4 +1,4 @@
-/** 计划图标（原 src/constants/icons.ts）：{name, url} */
+/** 计划与任务模板共用图标（原 src/constants/icons.ts）：{name, url} */
 module.exports = [
  {
   name: "H",

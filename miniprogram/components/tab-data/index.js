@@ -7,7 +7,6 @@
  */
 const data = require('../../services/data');
 const { getMe } = require('./me');
-const { getSellerInfo } = require('../../utils/seller');
 
 const NAMES = { platform: '飞冰平台数据', corp: '企业数据', area: '战区数据', owner: '个人数据', shop: '门店数据' };
 
@@ -17,41 +16,72 @@ Component({
     sellerId: '', sellerName: '',
     areas: [], areaIndex: 0, area: null, shops: [], shopIndex: 0,
     areasLoaded: false, shopsLoaded: false,
+    areasError: false, shopsError: false,
     showBoards: false, showSecond: false,
   },
-  lifetimes: { attached() { this.init(); } },
+  lifetimes: {
+    attached() { this.init(); },
+    detached() { this.disposed = true; },
+  },
   methods: {
     async init() {
       try {
-        const [me, seller] = await Promise.all([getMe(), getSellerInfo().catch(() => null)]);
-        const sid = me.sellerId || (seller && seller.id) || '';
+        const me = await getMe();
+        if (this.disposed) return;
+        const sid = me.sellerId;
         let boards;
         if (me.position === 'ADMIN') boards = (data.inList('platform', sid) ? ['platform'] : []).concat(['corp', 'area', 'owner', 'shop']);
         else if (me.position === 'AREA_MANAGER') boards = ['area', 'owner'];
         else boards = ['owner', 'shop'];
         const def = me.position === 'ADMIN' ? 'corp' : (me.position === 'AREA_MANAGER' ? 'area' : 'owner');
         this.me = me;
-        this.setData({ ready: true, boards, board: def, [`seen.${def}`]: true, sellerId: sid, sellerName: (seller && seller.name) || me.sellerName || '' });
-        if (boards.includes('area')) this.loadAreas();
-        if (boards.includes('shop')) this.loadShops();
+        this.setData({ ready: true, boards, board: def, [`seen.${def}`]: true, sellerId: sid, sellerName: me.sellerName });
+        this.loadBoardOptions(def);
+        if (sid && !me.sellerName) this.loadSellerName(sid);
       } catch (e) {
+        if (this.disposed) return;
         this.setData({ ready: true, boards: ['owner'], board: 'owner', 'seen.owner': true, areasLoaded: true, shopsLoaded: true });
       }
     },
+    async loadSellerName(sid) {
+      const seller = await data.getSeller(sid).catch(() => null);
+      if (!this.disposed && this.data.sellerId === sid && seller && seller.name) this.setData({ sellerName: seller.name });
+    },
+    loadBoardOptions(board) {
+      if (board === 'area') return this.loadAreas();
+      if (board === 'shop') return this.loadShops();
+    },
     async loadAreas() {
-      const tags = await data.myAreaTags(this.me.openId).catch(() => []);
-      const areas = tags.map((t) => ({ id: t.id, name: t.name, grade: (t.metadata && t.metadata.grade) || 1 }));
-      this.setData({ areas, areaIndex: 0, area: areas[0] || null, areasLoaded: true });
+      if (!this.me || this.areasLoading || this.data.areasLoaded) return;
+      this.areasLoading = true;
+      this.setData({ areasError: false });
+      try {
+        const tags = await data.myAreaTags(this.me.openId);
+        if (this.disposed) return;
+        const areas = tags.map((t) => ({ id: t.id, name: t.name, grade: (t.metadata && t.metadata.grade) || 1 }));
+        this.setData({ areas, areaIndex: 0, area: areas[0] || null, areasLoaded: true });
+      } catch (error) {
+        if (!this.disposed) this.setData({ areasError: true });
+      } finally { this.areasLoading = false; }
     },
     async loadShops() {
-      const shops = await data.myShops(this.me.openId).catch(() => []);
-      this.setData({ shops: shops.map((s) => ({ id: s.id, name: s.name || '未命名门店' })), shopIndex: 0, shopsLoaded: true });
+      if (!this.me || this.shopsLoading || this.data.shopsLoaded) return;
+      this.shopsLoading = true;
+      this.setData({ shopsError: false });
+      try {
+        const shops = await data.myShops(this.me.openId);
+        if (!this.disposed) this.setData({ shops: shops.map((s) => ({ id: s.id, name: s.name || '未命名门店' })), shopIndex: 0, shopsLoaded: true });
+      } catch (error) {
+        if (!this.disposed) this.setData({ shopsError: true });
+      } finally { this.shopsLoading = false; }
     },
     onBoards() { if (this.data.boards.length > 1) this.setData({ showBoards: true }); },
     onBoardsClose() { this.setData({ showBoards: false }); },
     onBoard(e) {
       const b = e.currentTarget.dataset.b;
+      if (!this.data.boards.includes(b)) return;
       this.setData({ board: b, [`seen.${b}`]: true, showBoards: false });
+      this.loadBoardOptions(b);
       wx.pageScrollTo({ scrollTop: 0, duration: 0 });
     },
     onSecond() {
@@ -70,7 +100,7 @@ Component({
     refresh() {
       if (!this.data.ready) return this.init();
       const c = this.cur();
-      return c && c.refresh ? c.refresh() : null;
+      return c && c.refresh ? c.refresh() : this.loadBoardOptions(this.data.board);
     },
     loadMore() { const c = this.cur(); return c && c.loadMore ? c.loadMore() : null; },
   },

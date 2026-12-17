@@ -5,8 +5,9 @@
  */
 const pagedList = require('../../../../behaviors/paged-list');
 const svc = require('../../../../services/coupon');
-const { getStaffPosition } = require('../../../../utils/seller');
 const { login } = require('../../../../utils/login');
+const { isQy } = require('../../../../utils/env');
+const { getPublicSellerId } = require('../../../../services/market');
 
 const TABS = [{ name: '未使用', status: 'NORMAL' }, { name: '已使用', status: 'CONSUMED' }];
 
@@ -14,22 +15,23 @@ Page({
   behaviors: [pagedList],
   data: { tabs: TABS.map((t) => t.name), current: 0 },
 
-  async onLoad() {
+  onLoad(query = {}) {
     this.pageSize = 20;
-    const pos = await getStaffPosition().catch(() => '');
-    if (pos !== 'ADMIN') {
-      // 原版：企微取 account.user.id，非企微取本地 user.id（都是登录用户 id，不是员工 id）
-      const sess = await login().catch(() => null);
-      this.userId = (sess && sess.user && sess.user.id) || '-';
-    }
-    this.reload();
+    this.activitySellerId = typeof query.sid === 'string' && /^[\w-]+$/.test(query.sid) ? query.sid : '';
+    return this.reload();
   },
   onPullDownRefresh() { this.reload(); },
   onReachBottom() { this.loadMore(); },
 
   async fetchPage({ pageNum, pageSize }) {
     const params = { pageNum, pageSize, status: TABS[this.data.current].status };
-    if (this.userId) params.userId = this.userId;
+    const { user, staff } = await login();
+    const personal = this.activitySellerId || !isQy();
+    if (personal || !staff || staff.position !== 'ADMIN') {
+      if (!user || !user.id || !String(user.id).trim()) throw new Error('未获取到微信用户');
+      params.userId = user.id;
+    }
+    if (personal) params.sellerId = this.activitySellerId || getPublicSellerId();
     const res = await svc.listCoupons(params, { silent: true });
     return {
       data: (res.data || []).map((c) => {
@@ -50,6 +52,6 @@ Page({
       total: res.total || 0,
     };
   },
-  onTab(e) { this.setData({ current: e.detail.index }); this.reload(); },
+  onTab(e) { this.setData({ current: e.detail.index, list: [] }); return this.reload(); },
   onCopy(e) { wx.setClipboardData({ data: String(e.currentTarget.dataset.code) }); }, // 系统自带「内容已复制」提示
 });

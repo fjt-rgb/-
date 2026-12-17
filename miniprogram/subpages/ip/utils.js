@@ -3,7 +3,7 @@
  * 来源：subpages/ip/ip-detail、ip-edit/consts、store/Ip/actions/submitIpFormAction、store/IpDesign/{consts,formats/generateHtml}
  */
 const ip = require('../../services/ip');
-const { qy } = require('../../utils/wx');
+const { pickEnterpriseContacts } = require('../../utils/enterprise-contacts');
 const { request } = require('../../utils/request');
 const { SC_API } = require('../../services/api');
 
@@ -235,12 +235,18 @@ function qrOverlay(strangerConfig, renderWidth) {
   return { left: qr.xPercent * k, top: (qr.yPercent - yFix) * k, width: qr.widthPercent * k, height: qr.heightPercent * k };
 }
 
+/** 停用备用员工时保留名单，只清除当前生效的筛选。 */
+function backupFilter(openFilter, filterUserIds, previous) {
+  return { ...previous, openFilter, filterUserIds, $filterUserIds: openFilter && filterUserIds.length ? filterUserIds : false };
+}
+
 /** 企业微信通讯录选员工：single 返回员工档案，multi 返回 userid 数组 */
 async function pickStaff(mode = 'single', selected = []) {
-  await qy.checkSession().catch(() => null);
-  const res = await qy.selectEnterpriseContact({ fromDepartmentId: 0, mode, type: ['user'], selectedUserIds: selected });
-  const users = (res && res.result && res.result.userList) || [];
+  const result = await pickEnterpriseContacts({ mode, selectedUserIds: selected || [] });
+  if (!result) return null;
+  const users = result.userList || [];
   if (mode !== 'single') return users.map((u) => u.id);
+  if (result.staff) return result.staff[0] || null;
   if (!users[0]) return null;
   const r = await request({ url: SC_API.staffs, data: { nickName: users[0].id } });
   return (r.data && r.data[0]) || { nickName: users[0].id, name: users[0].id };
@@ -280,5 +286,5 @@ module.exports = {
   ICONS, QR_SAMPLE, DEMO_BG, DEFAULT_TEMPLATE_CATALOG, PUSH_APP, TABLE_TYPES, TEMPLATE_ICONS, iconUrl, COLORS,
   DEFAULT_POSTER, DEFAULT_STICKER, json, contactOf, parseWelcome, formatAttachments, welcomeFromWelMsg, newWelcome,
   buildPoster, buildSticker, voOf, composePicture, stickerItems, canvasMetrics, toPercent, buildPageHtml, qrOverlay,
-  pickStaff, saveImage, IP_TAG_PICKER, isIpTag, asIpTags,
+  pickStaff, backupFilter, saveImage, IP_TAG_PICKER, isIpTag, asIpTags,
 };

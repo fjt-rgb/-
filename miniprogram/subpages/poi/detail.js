@@ -123,17 +123,20 @@ Page({
 
   /** 关联门店与其客户 / 群统计（点位能力一律经 shopId） */
   async loadShop(shopId) {
-    if (!shopId) { this.setData({ shop: null, shopStat: null }); return; }
+    const seq = this.shopSeq = (this.shopSeq || 0) + 1;
+    this.setData({ shop: null, shopStat: null });
+    if (!shopId) return;
     try {
       const { data: shop } = await shopSvc.get(shopId, '', { silent: true });
+      if (seq !== this.shopSeq) return;
       this.setData({ shop: { id: shop.id, name: shop.name } });
-      const list = await shopSvc.statRows('vinci_shop_rpt_fb_customer_stat', {
-        shopName: shop.name,
-        ext: { query: { page: { orders: [{ field: 'lx_add_nums_1', direction: 'desc' }, { field: 'shop_name', direction: 'desc' }], pageNumber: 0, pageSize: 6 } } },
-      }).catch(() => []);
-      this.setData({ shopStat: list[0] || {} });
+      const list = await shopSvc.statRows('rpt_daily_shop_data_stat', { shopId }).catch(() => []);
+      if (seq !== this.shopSeq) return;
+      const match = list.find((row) => String(row.shop_eid || row.shopId || row.shop_id) === String(shopId));
+      const single = list.length === 1 && !list[0].shop_eid && !list[0].shopId && !list[0].shop_id;
+      this.setData({ shopStat: match || (single ? list[0] : null) });
     } catch (e) {
-      this.setData({ shop: { id: shopId, name: '门店已不存在' }, shopStat: {} });
+      if (seq === this.shopSeq) this.setData({ shop: { id: shopId, name: '门店已不存在' }, shopStat: null });
     }
   },
 

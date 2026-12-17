@@ -5,13 +5,14 @@
  *   白卡列表、页脚「批量操作」→「编辑标签 / 取消编辑」（批量追加标签，C8）
  * 方法：reload() loadMore()（宿主转发下拉 / 触底）
  */
-const pagedList = require('../../../../behaviors/paged-list');
-const svc = require('../../../../services/customer');
-const cnet = require('../../../../services/cnet');
-const { getMe } = require('../../lib/me');
-const { ADD_WAY_GRID, CHANNELS, BUILTIN_TYPES, ICON } = require('../../lib/consts');
-const { dayStart, toTime, short } = require('../../lib/date');
-const { openPage, go } = require('../../../../utils/nav');
+const pagedList = require('../../../behaviors/paged-list');
+const svc = require('../../../services/customer');
+const cnet = require('../../../services/cnet');
+const { getMe } = require('../lib/me');
+const { ADD_WAY_GRID, CHANNELS, BUILTIN_TYPES, ICON } = require('../lib/consts');
+const { dayStart, toTime, short } = require('../lib/date');
+const { TAB_PAGE_SIZE, DEFAULT_SORT_FIELD, DEFAULT_FRIEND_DAYS } = require('../first-page');
+const { openPage, go } = require('../../../utils/nav');
 
 const MANAGE_SORTS = [
   { label: '按添加人排序', value: 'wxCpCustomerFollower.userId' },
@@ -32,7 +33,7 @@ Component({
     nameLike: '',
     // tab
     range: 0, customStart: '', customEnd: '', rangeLabel: '自定义', showRange: false,
-    sortField: 'createdTime', sortDir: 'desc', lost: false, tags: [],
+    sortField: DEFAULT_SORT_FIELD, sortDir: 'desc', lost: false, tags: [],
     // 多选
     selecting: false, checkedMap: {}, checkedCount: 0,
     // manage
@@ -44,32 +45,43 @@ Component({
   },
   lifetimes: {
     async attached() {
-      this.pageSize = 20;
+      this.pageSize = this.data.scope === 'tab' ? TAB_PAGE_SIZE : 20;
+      this.useRecentFirstPage = this.data.scope === 'tab';
       const q = this.data.query || {};
-      this.setData({ memberType: q.memberType || '', sortField: 'createdTime' });
+      this.setData({ memberType: q.memberType || '' });
       try {
         const me = await getMe();
+        if (this.disposed) return;
         this.me = me;
         this.setData({ me: me.openId, sellerId: me.sellerId, ready: true });
-      } catch (e) { this.me = {}; this.setData({ ready: true }); }
+      } catch (e) {
+        if (this.disposed) return;
+        this.me = null;
+        this.setData({ ready: true });
+      }
       if (this.data.scope === 'manage') this.loadTypes();
-      this.reload();
+      return this.reload();
     },
+    detached() { this.disposed = true; },
   },
   methods: {
     /* ---------- 请求 ---------- */
     fetchPage({ pageNum, pageSize }) {
+      if (pageNum === 1 && this.data.checkedCount) this.setData({ checkedMap: {}, checkedCount: 0 });
       const d = this.data;
       const p = { pageNum, pageSize, sort: `${d.sortField},${d.sortDir}` };
       if (d.nameLike) p.realNameLike = d.nameLike;
       if (d.tags.length) p.tagIds = d.tags.map((t) => t.id).join(',');
-      const me = this.me || {};
+      const me = this.me;
+      if (!me || !me.sellerId || ((!me.isAdmin || d.lost) && !me.openId)) {
+        return Promise.reject(new Error('未获取到当前员工身份'));
+      }
       if (d.scope === 'tab') {
         if (d.range === 2 && d.customStart) {
           p.createdTimeGte = toTime(d.customStart);
           p.createdTimeLte = toTime(d.customEnd) + 864e5 - 1;
         } else {
-          p.createdTimeGte = dayStart(d.range === 1 ? -90 : -30);
+          p.createdTimeGte = dayStart(d.range === 1 ? -90 : -DEFAULT_FRIEND_DAYS);
         }
         // 非管理员只看自己添加的；僵尸粉同样只看自己名下
         if (!me.isAdmin || d.lost) p.staffWxUserid = me.openId;
@@ -82,6 +94,11 @@ Component({
         if (!me.isAdmin && me.openId) p.staffWxUserid = me.openId;
       }
       this.setData({ emptyText: this.emptyText() });
+      if (d.scope === 'tab') {
+        const reuse = this.useRecentFirstPage;
+        this.useRecentFirstPage = false;
+        return svc.listTabMembers(p, reuse);
+      }
       return svc.listMembers(p, { silent: true });
     },
     /** 空状态按条件给文案 */
@@ -98,19 +115,30 @@ Component({
     },
     async _loadSafe(fn) {
       await fn.call(this);
-      if (this.data.error) {
+      if (!this.disposed && this.data.error) {
         wx.showToast({ title: '加载失败，下拉重试', icon: 'none' });
         if (this.data.list.length) this.setData({ error: '' }); // 保留已有数据
       }
     },
-    refresh() { return this._loadSafe(this.reload); },
-    more() { return this._loadSafe(this.loadMore); },
+    async refresh() {
+      this.useRecentFirstPage = false;
+      if (!this.data.ready) return;
+      this.me = await getMe().catch(() => null);
+      if (this.disposed) return;
+      if (this.me) this.setData({ me: this.me.openId, sellerId: this.me.sellerId });
+      return this._loadSafe(this.reload);
+    },
+    more() {
+      if (this.data.ready && !this.data.error && !this.data.loading) {
+        return this._loadSafe(this.data.pageNum === 1 ? this.reload : this.loadMore);
+      }
+    },
     async loadTypes() {
       try {
         const res = await cnet.listCustomerTypes();
         // 客户类型是 contents，名称字段为 title（原 typeList 取 item.title）
         const types = (res.data || []).filter((c) => c && (c.title || c.name)).map((c) => ({ label: c.title || c.name, value: c.id }));
-        this.setData({ typeItems: types.concat(BUILTIN_TYPES) });
+        if (!this.disposed) this.setData({ typeItems: types.concat(BUILTIN_TYPES) });
       } catch (e) { /* 保留内置 */ }
     },
 
@@ -219,8 +247,10 @@ Component({
         { selected: [], searchParams: { categoryCode: 'CUSTOMER_TAG' } }).catch(() => null);
       const add = (picked && picked.list) || [];
       if (!add.length) return;
+      const selected = new Set(ids);
+      const rows = this.data.list.filter((member) => selected.has(String(member.id)) && this.data.checkedMap[member.id]);
+      if (rows.length !== ids.length) { wx.showToast({ title: '列表已变化，请重新选择', icon: 'none' }); return; }
       this.setData({ saving: true });
-      const rows = this.data.list.filter((m) => this.data.checkedMap[m.id]);
       let fail = 0;
       for (const m of rows) {
         const tags = (m.tags || []).slice();

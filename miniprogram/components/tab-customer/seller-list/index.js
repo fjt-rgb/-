@@ -7,6 +7,7 @@ const pagedList = require('../../../behaviors/paged-list');
 const svc = require('../../../services/customer');
 const { formatDate } = require('../../../utils/util');
 const { go } = require('../../../utils/nav');
+const { TAB_PAGE_SIZE, DEFAULT_SORT } = require('../first-page');
 
 const SORTS = {
   FACILITATOR: [
@@ -28,7 +29,7 @@ Component({
   // list（接口原始记录，字段很多）只在逻辑层用，不传视图层；视图只渲染精简后的 rows
   options: { addGlobalClass: true, pureDataPattern: /^list$/ },
   properties: { type: { type: String, value: 'FACILITATOR' }, sellerId: String },
-  data: { nameLike: '', sort: 'createdTime,desc', rows: [] },
+  data: { nameLike: '', sort: DEFAULT_SORT, rows: [] },
   observers: {
     // 'list.**'：分页行为按 list[i] 路径追加，普通 list 观察器收不到
     'list.**'(list) {
@@ -44,7 +45,13 @@ Component({
       this.setData(patch);
     },
   },
-  lifetimes: { attached() { this.pageSize = 20; this.reload(); } },
+  lifetimes: {
+    attached() {
+      this.pageSize = TAB_PAGE_SIZE;
+      this.useRecentFirstPage = true;
+      return this.reload();
+    },
+  },
   methods: {
     toRow(s) {
       const md = s.metadata || {};
@@ -75,7 +82,9 @@ Component({
     fetchPage({ pageNum, pageSize }) {
       const p = { pageNum, pageSize, sort: this.data.sort, type: this.data.type };
       if (this.data.nameLike) p.nameLike = this.data.nameLike;
-      return svc.listSellers(p, this.data.sellerId);
+      const reuse = this.useRecentFirstPage;
+      this.useRecentFirstPage = false;
+      return svc.listSellers(p, this.data.sellerId, reuse);
     },
     refresh() { return this.reload(); },
     more() { return this.loadMore(); },

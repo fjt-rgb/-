@@ -1,0 +1,12 @@
+<view wx:if="{{state === 'loading'}}" class="load-more">加载中…</view>
+<empty wx:elif="{{state === 'denied'}}" text="无权限访问，请联系管理员" />
+<empty wx:elif="{{state === 'error'}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="load" />
+<empty wx:elif="{{state === 'empty'}}" text="暂无已开通接口许可的员工账户" />
+<view wx:else class="account-list">
+  <view wx:for="{{list}}" wx:key="userid" class="account-row">
+    <view class="account-name ellipsis">
+      <ww-open-data type="userName" openid="{{item.userid}}" corpid="{{sellerId}}" />
+    </view>
+    <text class="account-type">{{item.typeLabel}}</text>
+  </view>
+</view>

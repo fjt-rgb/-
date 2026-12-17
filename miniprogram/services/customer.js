@@ -5,6 +5,7 @@
 const { request, createService } = require('../utils/request');
 const { SC_API, SC_BASE, TC_API, XC_BASE } = require('./api');
 const { APPID, FB_SELLER_ID } = require('../config/index');
+const { getSession } = require('../utils/login');
 
 const members = createService(SC_API.member);
 const sellers = createService(SC_API.sellers);
@@ -14,6 +15,48 @@ const configs = createService(SC_API.configs);
 const participants = createService(SC_API.participants);
 const coupons = createService(SC_API.coupon);
 const activities = createService(SC_API.activity);
+
+const TAB_LIST_OPTIONS = { silent: true };
+const FIRST_PAGE_TTL = 30000;
+let cachedSession;
+const firstPages = new Map();
+const copy = (body) => body == null ? body : JSON.parse(JSON.stringify(body));
+
+/** 只复用本次登录时刚取过的第一页，下拉、搜索和排序仍然发起请求。 */
+async function loadTabPage(kind, params, reuse, fetch) {
+  if (params.pageNum !== 1) return fetch();
+  const session = getSession();
+  if (cachedSession !== session) {
+    firstPages.clear();
+    cachedSession = session;
+  }
+  if (!session) return fetch();
+  const key = JSON.stringify([kind, params]);
+  const previous = firstPages.get(key);
+  if (reuse && previous && previous.body && Date.now() - previous.savedAt < FIRST_PAGE_TTL) {
+    return copy(previous.body);
+  }
+  if (reuse && previous && previous.pending) return previous.pending.then(copy);
+
+  const entry = {};
+  firstPages.delete(key);
+  firstPages.set(key, entry);
+  if (firstPages.size > 8) firstPages.delete(firstPages.keys().next().value);
+  try {
+    entry.pending = fetch();
+    const body = await entry.pending;
+    if (getSession() === session && firstPages.get(key) === entry && body && Array.isArray(body.data)) {
+      entry.body = copy(body);
+      entry.savedAt = Date.now();
+    }
+    return body;
+  } catch (error) {
+    if (firstPages.get(key) === entry) firstPages.delete(key);
+    throw error;
+  } finally {
+    entry.pending = null;
+  }
+}
 
 /** JSON 字符串安全解析：失败 / 空返回 dft */
 function parse(s, dft) {
@@ -48,9 +91,18 @@ module.exports = {
 
   /* 客户 */
   listMembers: (params, opt) => members.getList(params, opt),
+  listTabMembers: (params, reuse) => loadTabPage('members', params, reuse, () => members.getList(params, TAB_LIST_OPTIONS)),
   getMember: (id, opt) => members.get({ id }, opt),
-  putMember: (member, opt) => members.put(member, opt),
-  deleteMember: (id) => members.delete({ id }),
+  async putMember(member, opt) {
+    const result = await members.put(member, opt);
+    firstPages.clear();
+    return result;
+  },
+  async deleteMember(id) {
+    const result = await members.delete({ id });
+    firstPages.clear();
+    return result;
+  },
 
   /* 画像附属 */
   listGroupChats: (params, opt) => activities.getList({ type: 'GROUP_CHAT', ...params }, opt),
@@ -74,10 +126,10 @@ module.exports = {
 
   /* 商户 */
   /** 服务商 / 普通商户列表；飞冰企业去掉 facilitatorId（看全部） */
-  listSellers(params, facilitatorId) {
+  listSellers(params, facilitatorId, reuse) {
     const data = { wxMiniAppFbContactInstalled: true, append: 'wx_cp_statistics', ...params };
     if (facilitatorId && facilitatorId !== FB_SELLER_ID) data.facilitatorId = facilitatorId;
-    return sellers.getList(data);
+    return loadTabPage('sellers', data, reuse, () => sellers.getList(data, TAB_LIST_OPTIONS));
   },
   getSeller: (id) => request({ url: `${SC_BASE}/sellers/${id}`, data: { append: 'wx_cp_statistics' } }),
   countShops: (sellerId, params = {}) => shops.getList({ sellerId, pageNum: 1, pageSize: 1, ...params }, { silent: true }).then((r) => r.total || 0),

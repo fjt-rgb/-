@@ -124,7 +124,7 @@
 
   <bottom-bar cancel-text="取消" confirm-text="保存" loading="{{saving}}" bind:cancel="onCancel" bind:confirm="onSubmit" />
 
-  <popup show="{{codeShow}}" title="选择激活码" bind:close="onCodeClose">
+  <popup show="{{codeShow && !saving}}" title="选择激活码" bind:close="onCodeClose">
     <search-bar placeholder="搜索激活码" value="{{codeKw}}" bind:search="onCodeSearch" />
     <view class="codes">
       <view wx:for="{{codes}}" wx:key="id" class="code-row" hover-class="hover" data-i="{{index}}" bindtap="onCodePick">

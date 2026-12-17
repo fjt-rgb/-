@@ -6,7 +6,29 @@
  */
 const svc = require('../../../../services/trade');
 const { go, openPage } = require('../../../../utils/nav');
-const { toast, formatDate } = require('../../../../utils/util');
+const { toast, formatDate, toDate } = require('../../../../utils/util');
+
+function paymentOf(order) {
+  if (![20, 21].includes(Number(order.status)) || !Array.isArray(order.payments)) return {};
+  let latest = 0;
+  let selected = {};
+  for (const payment of order.payments) {
+    if (!payment || /^(failed?|cancelled|canceled|closed|pending|unpaid)$/i.test(payment.status)) continue;
+    const time = payment.paidTime || payment.payTime;
+    if (!time) continue;
+    const timestamp = toDate(time).getTime();
+    if (timestamp > latest) {
+      latest = timestamp;
+      selected = payment;
+    }
+  }
+  return selected;
+}
+
+function amount(value) {
+  if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) return null;
+  return Number.isSafeInteger(Number(value)) ? Number(value) : null;
+}
 const { getStaffPosition } = require('../../../../utils/seller');
 
 const ICON_PAID = 'https://feibingassets.cdn.bcebos.com/icon/%E5%B7%B2%E6%94%AF%E4%BB%98.svg';
@@ -31,24 +53,36 @@ Page({
     this.setData({ id: q.id || '' });
     const pos = await getStaffPosition().catch(() => '');
     if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
+    this.authorized = true;
     this.load();
     this.loadTrends();
   },
   onPullDownRefresh() { Promise.all([this.load(), this.loadTrends()]).then(() => wx.stopPullDownRefresh()); },
 
+  showMissing() {
+    this.raw = null;
+    this.tags = [];
+    this.trendsRequest = null;
+    this.setData({ state: 'missing', d: {}, trends: [], trendsLoading: false, trendsError: false });
+  },
   async load() {
+    if (!this.authorized) return;
+    const request = this.detailRequest = {};
     if (!this.raw) this.setData({ state: 'loading' });
     try {
       const res = await svc.get(this.data.id, { silent: true });
+      if (request !== this.detailRequest) return;
       const o = res.data;
-      if (!o || !o.id) { this.setData({ state: 'missing' }); return; }
+      if (!o || !o.id) { this.showMissing(); return; }
       this.raw = o;
       const meta = svc.parseJSON(o.metadata, {}) || {};
       const custom = svc.parseJSON(meta.customField, {}) || {};
-      const pay = (o.payments || []).find((p) => p.paidTime || p.payTime || p.createdTime) || {};
-      const payTime = pay.paidTime || pay.payTime || pay.createdTime;
+      const pay = paymentOf(o);
+      const payTime = pay.paidTime || pay.payTime;
       const hfNo = pay.hfSeqId || pay.outTradeNo || pay.tradeNo || '';
-      const tags = (o.tags || []).filter((t) => !t.metadata || !t.metadata.code || t.metadata.code === 'TRANSACTION_TAG');
+      const tags = svc.orderTags(o).filter(svc.isTradeTag);
+      const total = amount(o.totalFee);
+      const real = amount(o.realFee);
       const items = (o.items || []).map((it, i) => ({ k: i, name: it.productName || '--', quantity: it.quantity || 1, price: svc.yuan(it.unitPrice) }));
       const statusName = o.statusName || svc.statusName(o.status);
       this.setData({
@@ -59,9 +93,9 @@ Page({
           icon: Number(o.status) === 21 || Number(o.status) === 20 ? ICON_PAID : ICON_OTHER,
           items,
           count: items.length,
-          total: svc.yuan(o.totalFee),
-          discount: svc.yuan((Number(o.totalFee) || 0) - (Number(o.realFee) || 0)),
-          real: svc.yuan(o.realFee),
+          total: total === null ? '—' : svc.yuan(total),
+          discount: total === null || real === null ? '—' : svc.yuan(total - real),
+          real: real === null ? '—' : svc.yuan(real),
           buyerName: o.buyerName || '-',
           remark: custom['姓名'] || '-',
           phone: custom['电话'] ? mask(custom['电话']) : '-',
@@ -77,24 +111,31 @@ Page({
       this.tags = tags;
     } catch (e) {
       // 订单不存在：后端回 HTTP 200 + code 20801404（「订单不存在」），也可能是 404 / 403
-      const gone = e && (e.statusCode === 404 || e.statusCode === 403 || /404$/.test(String(e.code || '')));
-      this.setData({ state: this.raw ? 'ready' : (gone ? 'missing' : 'error') });
+      if (request !== this.detailRequest) return;
+      const gone = e && (e.statusCode === 404 || e.statusCode === 403 || String(e.code) === '20801404');
+      if (gone) this.showMissing();
+      else if (this.raw) toast('刷新失败，显示上次订单信息');
+      else this.setData({ state: 'error' });
     }
   },
   async loadTrends() {
+    if (!this.authorized) return;
+    const request = this.trendsRequest = {};
     this.setData({ trendsLoading: true, trendsError: false });
     try {
       const res = await svc.footprints(this.data.id, { silent: true });
+      if (request !== this.trendsRequest) return;
       this.setData({ trends: res.data || [], trendsLoading: false });
-    } catch (e) { this.setData({ trendsLoading: false, trendsError: true }); }
+    } catch (error) { if (request === this.trendsRequest) this.setData({ trendsLoading: false, trendsError: true }); }
   },
   onTab(e) { this.setData({ tab: e.detail.index }); },
   async onTags() {
+    if (!this.raw || this.data.state !== 'ready') return;
     const r = await openPage(`/compon/tag-picker/index?mode=flat&categoryCode=TRANSACTION_TAG&title=${encodeURIComponent('选择交易标签')}`, { selected: this.tags || [] }).catch(() => null);
-    if (!r) return;
+    if (!r || !this.raw || this.data.state !== 'ready') return;
     const picked = (r.list || []).map((t) => ({ ...t, eid: t.eid || t.id, metadata: { ...(t.metadata || {}), code: 'TRANSACTION_TAG' } }));
     // 订单上其它类型的标签原样保留（同老版 onClickOrderTag 保留分级 / GROUP_TAG），只替换交易标签
-    const others = ((this.raw && this.raw.tags) || []).filter((t) => !this.tags.includes(t));
+    const others = svc.orderTags(this.raw).filter((tag) => !svc.isTradeTag(tag));
     const tags = [...others, ...picked];
     try {
       await svc.saveTags(this.raw, tags); // D3：保存接口待确认

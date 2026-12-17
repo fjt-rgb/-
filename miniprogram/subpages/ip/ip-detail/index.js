@@ -149,10 +149,9 @@ Page({
   /** 切换客服：同原版进企业员工列表（单选，搜索预填当前客服 owners[0]），回传 staffList / picked */
   async onStaff() {
     const owner = ((this.contact && this.contact.owners) || [])[0] || '';
-    const list = await openPage(`/pages/subpackage/employee/employee-list/index?type=radio&searchValue=${encodeURIComponent(owner)}`, []).catch(() => null);
-    const s = Array.isArray(list) ? list[0] : null;
+    const s = await U.pickStaff('single', owner ? [owner] : []).catch(() => null);
     if (!s) return;
-    const uid = s.name || s.nickName;
+    const uid = s.nickName || s.name;
     this.put({ owners: [uid] }, { customerService: JSON.stringify(s), staffWxUserid: uid });
   },
 
@@ -164,15 +163,18 @@ Page({
   },
   onFilterSwitch(e) {
     const on = e.detail.value;
-    const list = this.data.v.backups;
-    this.put({ preFilter: { $filterUserIds: on ? list : false, filterUserIds: on ? list : [], openFilter: on } });
+    return this.save((p, c) => {
+      const previous = c.preFilter || {};
+      const preFilter = U.backupFilter(on, previous.filterUserIds || [], previous);
+      return { ...p, contactDTO: { ...c, preFilter } };
+    });
   },
   async onBackupAdd() {
     let ids;
     try { ids = await U.pickStaff('multi', this.data.v.backups); } catch (e) { return; }
     if (!ids) return;
     this.setData({ backupDel: false });
-    this.put({ preFilter: { $filterUserIds: ids, filterUserIds: ids, openFilter: true } });
+    this.put({ preFilter: U.backupFilter(true, ids, this.contact.preFilter) });
   },
   onBackupDelMode() { this.setData({ backupDel: !this.data.backupDel }); },
   async onBackupDel(e) {
@@ -180,7 +182,7 @@ Page({
     const uid = e.currentTarget.dataset.uid;
     if (!(await confirm('确定移除该备用员工吗？'))) return;
     const ids = this.data.v.backups.filter((x) => x !== uid);
-    this.put({ preFilter: { $filterUserIds: ids, filterUserIds: ids, openFilter: true } });
+    this.put({ preFilter: U.backupFilter(true, ids, this.contact.preFilter) });
   },
 
   /* ---------- 设置项 ---------- */

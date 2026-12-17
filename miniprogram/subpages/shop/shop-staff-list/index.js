@@ -35,11 +35,11 @@ Page({
   },
 
   /** 写回：成员与管理员（emit saved 让详情刷新） */
-  async save(members, admins, okText) {
+  async save(patch, okText) {
     this.setData({ saving: true });
     wx.showLoading({ title: '保存中', mask: true });
     try {
-      await svc.save(this.shopId, { members, admins }, this.fixSellerId);
+      await svc.save(this.shopId, patch, this.fixSellerId);
       wx.hideLoading();
       toast(okText || '操作成功', 'success');
       const ch = this.getOpenerEventChannel && this.getOpenerEventChannel();
@@ -48,7 +48,6 @@ Page({
       return true;
     } catch (e) { wx.hideLoading(); return false; } finally { this.setData({ saving: false }); }
   },
-  admins(map) { return this.data.members.filter((m) => map[m.id]); },
 
   onMore() {
     wx.showActionSheet({
@@ -62,14 +61,28 @@ Page({
     // 选人结果即新成员全集；管理员取交集
     const ids = {};
     users.forEach((u) => { ids[u.id] = true; });
-    this.save(users, this.data.members.filter((m) => this.data.adminMap[m.id] && ids[m.id]));
+    this.save({ members: users, admins: this.data.members.filter((m) => this.data.adminMap[m.id] && ids[m.id]) });
   },
   async onSwitch(e) {
     const m = this.data.members[e.currentTarget.dataset.i];
-    const map = { ...this.data.adminMap, [m.id]: e.detail.value };
-    this.setData({ [`adminMap.${m.id}`]: e.detail.value });
-    const ok = await this.save(this.data.members, this.admins(map));
-    if (!ok) this.setData({ [`adminMap.${m.id}`]: !e.detail.value });
+    if (!m || this.data.saving) return;
+    const enabled = e.detail.value;
+    const previous = !!this.data.adminMap[m.id];
+    this.setData({ [`adminMap.${m.id}`]: enabled });
+    const ok = await this.save((shop) => {
+      const admins = shop.wxStaffs || [];
+      const member = (shop.wxEmployees || []).find((item) => item.id === m.id) || admins.find((item) => item.id === m.id);
+      if (!member) {
+        toast('该成员已被移除，正在刷新名单');
+        throw new Error('门店成员已移除');
+      }
+      const otherAdmins = admins.filter((item) => item.id !== m.id);
+      return { ...shop, wxStaffs: enabled ? otherAdmins.concat(member) : otherAdmins };
+    });
+    if (!ok) {
+      this.setData({ [`adminMap.${m.id}`]: previous });
+      await this.load();
+    }
   },
   onCheck(e) {
     if (!this.data.removing) return;
@@ -88,7 +101,7 @@ Page({
       success: async (r) => {
         if (!r.confirm) return;
         const rest = this.data.members.filter((m) => !checked[m.id]);
-        const ok = await this.save(rest, rest.filter((m) => this.data.adminMap[m.id]), '移除成功');
+        const ok = await this.save({ members: rest, admins: rest.filter((m) => this.data.adminMap[m.id]) }, '移除成功');
         if (!ok) return;
         // 原 deleteStaff=true（详情 ⊖ 进入）移除后返回详情；页内「删除成员」进入则退出删除态
         if (this.fromRemove) { setTimeout(() => wx.navigateBack(), 800); return; }

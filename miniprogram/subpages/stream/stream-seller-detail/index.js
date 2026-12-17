@@ -38,22 +38,26 @@ Page({
   onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } Promise.all([this.load(), this.loadRelated()]).finally(() => wx.stopPullDownRefresh()); },
 
   async load() {
+    const request = this.detailRequest = {};
     try {
       const res = await svc.getSeller(this.data.id);
+      if (request !== this.detailRequest) return;
       const s = res.data || {};
-      this.raw = s;
       const md = s.metadata || {};
       const owner = parse(md.owner, null);
       const ownerObj = Array.isArray(owner) ? owner[0] : owner;
       let m = {};
       if (md.members_id) m = ((await svc.getMember(md.members_id).catch(() => null)) || {}).data || {};
       const mmd = m.metadata || {};
+      const corpid = (await getSellerId().catch(() => '')) || s.sellerId || '';
+      if (request !== this.detailRequest) return;
+      this.raw = s;
       this.setData({
         state: 'ready',
         info: { name: s.name || '', logo: s.logo || md.logo || '', date: s.createdTime ? formatDate(s.createdTime, 'YYYY-MM-DD') : '-', qrcode: md.qrcode || md.qrCode || '' },
         // 原版 owner 存企微选人后的员工记录，展示取 .name 作 openid；新写入带 login=userid（同 streamView 的 login || name）
         owner: (ownerObj && (ownerObj.login || ownerObj.name || ownerObj.id)) || '',
-        corpid: (await getSellerId().catch(() => '')) || s.sellerId || '', // 原版 corpid 取当前企业 sellerId（管理员是本企业员工）
+        corpid,
         stageIdx: svc.STAGES.findIndex((x) => x.value === md.stage),
         tags: (parse(md.tags, []) || []).map((t) => t.name).filter(Boolean),
         basic: [
@@ -62,7 +66,7 @@ Page({
         ].map(([k, v]) => ({ k, v: v || '-' })),
       });
     } catch (e) {
-      if (this.data.state === 'loading') this.setData({ state: 'error' });
+      if (request === this.detailRequest && this.data.state === 'loading') this.setData({ state: 'error' });
     }
   },
 
@@ -87,12 +91,17 @@ Page({
     });
   },
 
-  async put(patchMd, msg) {
-    try {
-      await svc.updateSeller({ ...this.raw, id: this.data.id, metadata: { ...(this.raw.metadata || {}), ...patchMd } });
+  put(patchMd, msg) {
+    const save = async () => {
+      const next = { ...this.raw, id: this.data.id, metadata: { ...(this.raw.metadata || {}), ...patchMd } };
+      await svc.updateSeller(next);
+      this.detailRequest = null;
+      this.raw = next;
       toast(msg || '操作成功', 'success');
       this.load();
-    } catch (e) { /* 请求层已提示 */ }
+    };
+    this.pendingSave = (this.pendingSave || Promise.resolve()).then(save).catch(() => {});
+    return this.pendingSave;
   },
 
   onSection(e) { this.setData({ section: e.detail.index }); wx.pageScrollTo({ scrollTop: 0, duration: 0 }); },

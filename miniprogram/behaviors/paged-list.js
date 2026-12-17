@@ -16,12 +16,13 @@ module.exports = Behavior({
     },
     loadMore() {
       if (this.data.loading || this.data.finished) return Promise.resolve();
+      if (this.data.error && this.data.pageNum === 1) return this.reload();
       return this._load(false, this._seq || 0);
     },
     async _load(reset, seq) {
       const pageSize = this.pageSize || PAGE_SIZE;
       const pageNum = reset ? 1 : this.data.pageNum;
-      this.setData({ loading: true });
+      this.setData({ loading: true, error: '' });
       try {
         const res = (await this.fetchPage({ pageNum, pageSize })) || {};
         if (seq !== this._seq && this._seq) return; // 过期请求丢弃（搜索 / 筛选快速切换）
@@ -40,9 +41,10 @@ module.exports = Behavior({
         this.setData(patch);
         if (reset && typeof this.onListTotal === 'function') this.onListTotal(total);
       } catch (e) {
+        if (seq !== (this._seq || 0)) return;
         this.setData({ loading: false, error: '加载失败，请稍后重试' });
       } finally {
-        if (reset && wx.stopPullDownRefresh) wx.stopPullDownRefresh();
+        if (reset && seq === this._seq && wx.stopPullDownRefresh) wx.stopPullDownRefresh();
       }
     },
   },

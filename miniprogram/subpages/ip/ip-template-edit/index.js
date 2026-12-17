@@ -154,7 +154,7 @@ Page({
     this.setData({ saving: true });
     wx.showLoading({ title: '发布中', mask: true });
     try {
-      if (id) await ip.contents.update(body, { silent: true }); else await ip.contents.create(body, { silent: true });
+      if (id) await ip.contents.update(body, { silent: true }); else await ip.contents.create(body, { silent: true, retryOnTimeout: false });
       wx.hideLoading();
       toast('操作成功');
       this.dirty = false;
@@ -162,9 +162,9 @@ Page({
       setTimeout(() => wx.navigateBack(), 600);
     } catch (e) {
       wx.hideLoading();
+      this.setData({ saving: false });
       toast('发布失败，请稍后重试');
     }
-    this.setData({ saving: false });
   },
   async onCancel() {
     if (this.dirty && !(await confirm('修改尚未保存，确定离开吗？'))) return;

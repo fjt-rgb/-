@@ -41,18 +41,24 @@ Page({
 
   /* ---------- 一级 ---------- */
   async loadGroups() {
+    const request = this.groupsRequest = {};
     this.setData({ gLoading: !this.data.groups.length, gError: '' });
     try {
       const { data } = await svc.catalogs.all(this.data.type, { silent: true });
+      if (request !== this.groupsRequest) return;
       const list = (data || []).map((c) => ({ id: c.id, name: c.name, count: '' }));
       this.setData({ groups: list, gLoading: false });
       // 关联数量（重构新增）
       const svcList = this.data.type === 'PLAN' ? svc.plans.list : svc.tasks.list;
-      list.forEach((g, i) => {
-        svcList({ catalogId: g.id, pageNum: 1, pageSize: 1 }, { silent: true }).then((r) => this.setData({ [`groups[${i}].count`]: r.total || 0 })).catch(() => {});
+      list.forEach((group) => {
+        svcList({ catalogId: group.id, pageNum: 1, pageSize: 1 }, { silent: true }).then((result) => {
+          if (request !== this.groupsRequest) return;
+          const index = this.data.groups.findIndex((entry) => entry.id === group.id);
+          if (index >= 0) this.setData({ [`groups[${index}].count`]: result.total || 0 });
+        }).catch(() => {});
       });
     } catch (e) {
-      this.setData({ gLoading: false, gError: (e && e.message) || '加载失败' });
+      if (request === this.groupsRequest) this.setData({ gLoading: false, gError: (e && e.message) || '加载失败' });
     }
   },
   onGroup(e) {
@@ -130,8 +136,16 @@ Page({
     if (!items.length) { toast('请选择需要移除的内容'); return; }
     const isPlan = this.data.type === 'PLAN';
     wx.showLoading({ title: '请稍后', mask: true });
-    await Promise.allSettled(items.map((i) => (isPlan ? svc.plans.update : svc.tasks.update)({ ...i.raw, catalogs: [DEFAULT_CATALOG] })));
+    const results = await Promise.allSettled(items.map(async (item) => (isPlan ? svc.plans.update : svc.tasks.update)({ ...item.raw, catalogs: [DEFAULT_CATALOG] })));
     wx.hideLoading();
+    const failed = items.filter((item, index) => results[index].status === 'rejected');
+    if (failed.length) {
+      const removeMap = {};
+      failed.forEach((item) => { removeMap[item.id] = true; });
+      this.setData({ removeMap, removeCount: failed.length, list: this.data.list.filter((item) => !this.data.removeMap[item.id] || removeMap[item.id]) });
+      toast(`${failed.length}条移除失败，请重试`);
+      return;
+    }
     toast('移除成功', 'success');
     this.onCancelRemove();
     this.reload();

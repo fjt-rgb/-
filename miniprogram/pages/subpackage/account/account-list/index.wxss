@@ -1,0 +1,5 @@
+.account-list { background: #fff; }
+.account-row { display: flex; align-items: center; gap: 24rpx; min-height: 104rpx; padding: 24rpx 32rpx; border-bottom: 1rpx solid var(--color-border-light); }
+.account-row:last-child { border-bottom: none; }
+.account-name { flex: 1; min-width: 0; font-size: 30rpx; }
+.account-type { color: var(--color-text-2); font-size: 26rpx; }

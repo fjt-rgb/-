@@ -14,7 +14,7 @@
         <view class="tr th"><text class="c1">商品</text><text class="c2">数量</text><text class="c3">价格</text></view>
         <view wx:for="{{d.items}}" wx:key="k" class="tr"><text class="c1 ellipsis">{{item.name}}</text><text class="c2">{{item.quantity}}</text><text class="c3">¥{{item.price}}</text></view>
         <view wx:if="{{!d.items.length}}" class="tr-none">暂无数据</view>
-        <view class="sum">共{{d.count}}项，合计：¥{{d.total}}，优惠：¥{{d.discount}}，应付：<text class="real">¥{{d.real}}</text></view>
+        <view class="sum">共{{d.count}}项，合计：{{d.total === '—' ? '—' : '¥' + d.total}}，优惠：{{d.discount === '—' ? '—' : '¥' + d.discount}}，应付：<text class="real">{{d.real === '—' ? '—' : '¥' + d.real}}</text></view>
       </view>
     </view>
     <view class="card">

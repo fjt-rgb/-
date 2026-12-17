@@ -26,15 +26,16 @@ const tasks = {
   /** 列表与计数：pageNum pageSize type catalogId status planId execShopId parentId nameLike tagIds createdTimeGte metadataKey metadataValue */
   list: (params, opt) => taskSvc.getList(params, opt),
   get: (id, opt) => taskSvc.get({ id }, opt),
-  create: (data) => taskSvc.post(data),
+  create: (data) => taskSvc.post(data, { retryOnTimeout: false }),
   update: (data) => taskSvc.put(data),
+  moveToCatalog: (id, catalogId) => request({ url: `${MC_API.task_v2}/${enc(id)}/updateCatalog/${enc(catalogId)}`, method: 'PUT' }),
   remove: (id) => taskSvc.delete({ id }),
   open: (id) => request({ url: `${MC_API.task_v2}/open/${id}`, method: 'PUT' }),
   close: (id) => request({ url: `${MC_API.task_v2}/close/${id}`, method: 'PUT' }),
   /** 结束（审核通过时先 done 再改子状态） */
   done: (id) => request({ url: `${MC_API.task_v2}/done/${id}`, method: 'PUT' }),
   subTasks: (id, params, opt) => taskSvc.at(`/${id}/subTasks`, params, opt),
-  createSub: (parentId, data) => request({ url: `${MC_API.task_v2}/${parentId}/subTasks`, method: 'POST', data }),
+  createSub: (parentId, data) => request({ url: `${MC_API.task_v2}/${parentId}/subTasks`, method: 'POST', data, retryOnTimeout: false }),
   /** 改标签：tags 带 metadata.code=TASK_TAG */
   putTags: (id, tags) => request({ url: `${MC_API.task_v2}/${id}/tags`, method: 'PUT', data: { tags } }),
   addMembers: (id, members) => request({ url: `${MC_API.task_v2}/${id}/members`, method: 'POST', data: members }),
@@ -95,7 +96,7 @@ module.exports = {
   },
   /** fb 代理（新增动作：/crowd/c/list、/plan/c/info、/plan/c/addOrUpdate） */
   fb: async (data) => {
-    const res = await request({ url: SC_API.fb, method: 'POST', data });
+    const res = await request({ url: SC_API.fb, method: 'POST', data, retryOnTimeout: data.api !== '/plan/c/addOrUpdate' });
     try { return typeof res.data === 'string' ? JSON.parse(res.data) : res.data; } catch (e) { return null; }
   },
   /**

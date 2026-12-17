@@ -89,10 +89,15 @@ Page({
 
   setFiltered() {
     const { nameLike, typeIndex, tags, catalogIds } = this.data;
-    this.setData({ filtered: !!(nameLike || typeIndex || tags.length || catalogIds.length) });
-    this.reload();
+    const selection = this.data.batch ? { checked: {}, checkedCount: 0, list: [], total: 0 } : {};
+    this.setData({ filtered: !!(nameLike || typeIndex || tags.length || catalogIds.length), ...selection });
+    return this.reload();
   },
-  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.setFiltered(); },
+  onSearch(e) {
+    if (e.detail.value === this.data.nameLike) return;
+    this.setData({ nameLike: e.detail.value });
+    return this.setFiltered();
+  },
   onType(e) { this.setData({ typeIndex: Number(e.detail.value) }); this.setFiltered(); },
   onCatalog(e) {
     const id = e.currentTarget.dataset.id;
@@ -139,13 +144,13 @@ Page({
   onBatchCancel() { this.setData({ batch: false, checked: {}, checkedCount: 0 }); },
   /** 原 Table 勾选条「全选 / 取消选择」：全选当前已加载项，再点取消全选 */
   onCheckAll() {
-    const all = this.data.checkedCount !== this.data.list.length || !this.data.list.length;
+    const all = !this.data.list.every((item) => this.data.checked[item.id]);
     const checked = {};
     if (all) this.data.list.forEach((it) => { checked[it.id] = true; });
     this.setData({ checked, checkedCount: all ? this.data.list.length : 0 });
   },
   onUncheck() { this.setData({ checked: {}, checkedCount: 0 }); },
-  checkedIds() { return Object.keys(this.data.checked).filter((k) => this.data.checked[k]); },
+  checkedIds() { return this.data.list.filter((item) => this.data.checked[item.id]).map((item) => item.id); },
   async onBatchTags() {
     const ids = this.checkedIds();
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
@@ -171,6 +176,11 @@ Page({
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
     const unit = this.kind === 'poi' ? '条点位' : '个商业体';
     if (!(await confirm(`确定要回收${ids.length}${unit}吗?`, '回收提示'))) return;
+    const current = new Set(this.checkedIds());
+    if (ids.length !== current.size || ids.some((id) => !current.has(id))) {
+      toast('勾选已变化，请重新确认');
+      return;
+    }
     wx.showLoading({ title: '删除中...', mask: true });
     const results = await Promise.all(ids.map((id) => svc.remove(this.kind, id, { silent: true }).then(() => true, () => false)));
     wx.hideLoading();

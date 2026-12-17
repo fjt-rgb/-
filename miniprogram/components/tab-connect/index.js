@@ -76,13 +76,13 @@ Component({
       if (!reset && (this.data.loading || this.data.finished)) return;
       if (reset) { c.seq += 1; c.pageNum = 1; }
       const seq = c.seq;
-      this.setData(reset ? { loading: true, error: '', finished: false } : { loading: true });
+      this.setData({ loading: true, error: '', ...(reset ? { finished: false } : {}) });
       try {
         const params = await this.listParams();
         const res = await svc.listSpaces({ ...params, pageNum: c.pageNum, pageSize: PAGE_SIZE }, { silent: true });
         if (seq !== c.seq) return;
         const rows = res.data || [];
-        const list = reset ? rows : this.data.list.concat(rows);
+        const list = c.pageNum === 1 ? rows : this.data.list.concat(rows);
         c.pageNum += 1;
         this.lastLoad = Date.now();
         this.setData({ list, loading: false, inited: true, finished: rows.length < PAGE_SIZE || list.length >= (res.total || 0) });

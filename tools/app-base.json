@@ -13,7 +13,7 @@
   },
   "permission": {
     "scope.userLocation": {
-      "desc": "您的位置信息将用于添加收货地址"
+      "desc": "您的位置信息将用于添加收货地址或查找附近的活动门店"
     }
   },
   "requiredPrivateInfos": [

@@ -15,6 +15,14 @@ const TYPES = [
 ];
 const MIN = 30;
 
+function fitArea(area, cw, ch) {
+  area.width = Math.min(cw, Math.max(MIN, Math.round(Number(area.width) || 0)));
+  area.height = Math.min(ch, Math.max(MIN, Math.round(Number(area.height) || 0)));
+  area.x = Math.min(cw - area.width, Math.max(0, Math.round(Number(area.x) || 0)));
+  area.y = Math.min(ch - area.height, Math.max(0, Math.round(Number(area.y) || 0)));
+  return area;
+}
+
 Page({
   data: {
     page: 'strangerConfig', statusH: 20, capR: 110, cw: 335, ch: 500, bgTop: 0, bgH: 0, bg: '', bgColor: '',
@@ -35,7 +43,7 @@ Page({
   open(page) {
     const cfg = store.get()[page] || {};
     this.page = page;
-    this.areas = (cfg.hotAreas || []).map((a) => ({ ...a }));
+    this.areas = (cfg.hotAreas || []).map((area) => fitArea({ ...area }, this.data.cw, this.data.ch));
     if (page === 'strangerConfig' && !this.areas.some((a) => a.type === 'qrcode')) this.areas.push(this.newArea('qrcode'));
     const w = +cfg.backgroundImageWidth || 0;
     const h = +cfg.backgroundImageHeight || 0;
@@ -46,11 +54,11 @@ Page({
   newArea(type) {
     const n = this.areas.length + 1;
     const { safe } = this.m;
-    return {
+    return fitArea({
       key: `${Date.now()}${Math.floor(Math.random() * 1000)}`, type, imageUrl: '', name: type === 'qrcode' ? '加好友' : `热区${n}`,
       width: 150, height: 150, x: Math.max(0, (safe.width - 40 - 150) / 2), y: Math.max(0, (safe.height - 150) / 2),
       mpPath: '', mpOriginalId: '', linkAddress: '',
-    };
+    }, this.data.cw, this.data.ch);
   },
   pct(a) {
     const cw = this.m.canvasWidth;
@@ -83,16 +91,21 @@ Page({
     const a = { ...d.a };
     const { cw, ch } = this.data;
     if (d.mode === 'move') {
-      a.x = Math.min(Math.max(0, d.a.x + dx), cw - a.width);
-      a.y = Math.min(Math.max(0, d.a.y + dy), ch - a.height);
+      a.x += dx;
+      a.y += dy;
     } else {
-      if (d.mode.includes('l')) { const w = Math.max(MIN, d.a.width - dx); a.x = d.a.x + d.a.width - w; a.width = w; }
-      if (d.mode.includes('r')) a.width = Math.max(MIN, d.a.width + dx);
-      if (d.mode.includes('t')) { const h = Math.max(MIN, d.a.height - dy); a.y = d.a.y + d.a.height - h; a.height = h; }
-      if (d.mode.includes('b')) a.height = Math.max(MIN, d.a.height + dy);
+      if (d.mode.includes('l')) {
+        const right = a.x + a.width;
+        a.width = Math.min(right, Math.max(MIN, a.width - dx));
+        a.x = right - a.width;
+      } else a.width = Math.min(cw - a.x, a.width + dx);
+      if (d.mode.includes('t')) {
+        const bottom = a.y + a.height;
+        a.height = Math.min(bottom, Math.max(MIN, a.height - dy));
+        a.y = bottom - a.height;
+      } else a.height = Math.min(ch - a.y, a.height + dy);
     }
-    ['x', 'y', 'width', 'height'].forEach((k) => { a[k] = Math.round(a[k]); });
-    this.areas[d.i] = a;
+    this.areas[d.i] = fitArea(a, cw, ch);
     const now = Date.now();
     if (now - (this.lastPaint || 0) > 32) {
       this.lastPaint = now;
@@ -157,8 +170,10 @@ Page({
   onTuneVal(e) {
     const k = e.currentTarget.dataset.k;
     const v = Math.max(0, Math.round(+e.detail.value || 0));
-    this.areas[this.data.sel][k] = k === 'width' || k === 'height' ? Math.max(MIN, v) : v;
-    this.setData({ [`tune.${k}`]: this.areas[this.data.sel][k] });
+    const area = this.areas[this.data.sel];
+    area[k] = v;
+    const { width, height, x, y } = fitArea(area, this.data.cw, this.data.ch);
+    this.setData({ tune: { width, height, x, y } });
     this.paint();
   },
   onTuneClose() { this.setData({ tuneShow: false }); },

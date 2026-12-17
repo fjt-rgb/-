@@ -8,6 +8,7 @@ const { isQy } = require('./env');
 const wxApi = require('./wx');
 
 let loginPromise = null;
+let reloginPromise = null;
 let session = null; // { account, user, staff }
 
 function req(params) {
@@ -51,7 +52,10 @@ async function loadStaff(account) {
       const inter = JSON.parse((pos.data && pos.data.metadata && pos.data.metadata.appletInter) || '{}');
       const check = inter.conectCheckInter || [];
       custom = { custom: check.length > 0, conectCheck: check };
-    } catch (e) { /* 无职位配置按默认 */ }
+    } catch (e) {
+      if (e.statusCode === 401) throw e;
+      // 无职位配置时使用默认值
+    }
   }
   wx.setStorageSync(KEYS.APPLET_CUSTOM, custom);
   return staff || null;
@@ -60,7 +64,8 @@ async function loadStaff(account) {
 async function doLogin() {
   if (!isQy()) {
     const wxResult = await wxLogin();
-    session = { account: null, user: wxResult.user, staff: null };
+    const user = wxResult.user && { ...wxResult.user, wxUser: wxResult.wxUser || wxResult.user.wxUser };
+    session = { account: null, user, staff: null };
     return session;
   }
   // 微信登录与企业微信登录并行（原为先后两段网络往返）；结果合并方式不变
@@ -87,12 +92,16 @@ function ensureLogin() {
 }
 
 /** 401：清 token 重登 */
-function relogin() {
+function relogin(expiredSession = session) {
+  if (reloginPromise) return reloginPromise;
+  // 旧请求迟到的 401 可以直接复用已经更新的会话。
+  if (session && expiredSession !== session) return loginPromise;
   wx.removeStorageSync(KEYS.QW_TOKEN);
   wx.removeStorageSync(KEYS.WX_TOKEN);
   loginPromise = null;
   session = null;
-  return ensureLogin();
+  reloginPromise = ensureLogin().finally(() => { reloginPromise = null; });
+  return reloginPromise;
 }
 
 function getSellerIdSync() {

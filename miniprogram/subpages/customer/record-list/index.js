@@ -105,13 +105,20 @@ Page({
     const key = `open.${row.id}`;
     if (this.data.open[row.id]) { this.setData({ [key]: false }); return; }
     this.setData({ [key]: true });
-    if (row.detail) return;
+    if (row.detail || row.detailLoading) return;
+    const seq = this._seq;
+    this.setData({ [`list[${i}].detailLoading`]: true, [`list[${i}].detailError`]: false });
     const start = new Date(row.day); start.setHours(0, 0, 0, 0);
     const end = new Date(row.day); end.setHours(23, 59, 59, 999);
     try {
       const { data } = await svc.scrm('/statistic/h5visitRecord', { page: 1, pageSize: 999, startDate: start.getTime(), endDate: end.getTime(), ...this.q }, {}, { silent: true });
+      if (seq !== this._seq) return;
       this.setData({ [`list[${i}].detail`]: pickList(data).map((x) => ({ t: formatDate(x.statTime, 'HH:mm:ss'), name: x.contactName || '未命名' })) });
-    } catch (err) { this.setData({ [`list[${i}].detail`]: [] }); }
+    } catch (err) {
+      if (seq === this._seq) this.setData({ [`list[${i}].detailError`]: true });
+    } finally {
+      if (this.data.list[i] === row) this.setData({ [`list[${i}].detailLoading`]: false });
+    }
   },
   onFormToggle(e) { const id = e.currentTarget.dataset.id; this.setData({ [`open.${id}`]: !this.data.open[id] }); },
   onPreview(e) { const { urls, current } = e.currentTarget.dataset; wx.previewImage({ urls, current }); },

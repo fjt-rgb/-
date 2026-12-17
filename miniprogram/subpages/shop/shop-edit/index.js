@@ -6,10 +6,15 @@
  *      A8：自定义类型模板字段（control_list）渲染并保存；D18：先核销激活码再建店，建店失败提示联系管理员
  */
 const svc = require('../../../services/shop');
-const { openPage, onInit } = require('../../../utils/nav');
+const { openPage, onInit, emitBack } = require('../../../utils/nav');
 const { toast } = require('../../../utils/util');
 const { isQy } = require('../../../utils/env');
 const { R, isAdmin, pickStaffs } = require('../lib');
+
+function changedFields(current, initial) {
+  return Object.fromEntries(Object.entries(current).filter(([key, value]) =>
+    JSON.stringify(value) !== JSON.stringify(initial[key])));
+}
 
 Page({
   data: {
@@ -83,6 +88,7 @@ Page({
         platforms: (svc.parseJSON(shop.metadata && shop.metadata.thirdBinding, []) || []).map((b) => ({ ...b, ...(svc.PLATFORMS.find((p) => p.code === String(b.code)) || {}) })),
         state: 'ready',
       });
+      if (this.id) this.initialEdit = JSON.parse(JSON.stringify(this.editValues()));
     } catch (e) { this.setData({ state: 'error' }); }
   },
 
@@ -96,7 +102,11 @@ Page({
   onControl(e) { this.setData({ [`controls[${e.currentTarget.dataset.i}].value`]: e.detail.value }); },
 
   /* ---------- 激活码：可搜索分页 ---------- */
-  onCodeOpen() { this.setData({ codeShow: true }); if (!this.data.codes.length) this.loadCodes(true); },
+  onCodeOpen() {
+    if (this.data.saving) return;
+    this.setData({ codeShow: true });
+    if (!this.data.codes.length) this.loadCodes(true);
+  },
   onCodeClose() { this.setData({ codeShow: false }); },
   onCodeSearch(e) { this.setData({ codeKw: e.detail.value }); this.loadCodes(true); },
   async loadCodes(reset) {
@@ -117,6 +127,7 @@ Page({
   },
   onCodeMore() { this.loadCodes(false); },
   onCodePick(e) {
+    if (this.data.saving) return;
     const c = this.data.codes[e.currentTarget.dataset.i];
     this.setData({ 'form.couponCode': c.code, codeShow: false, error: this.clearErr('couponCode') });
   },
@@ -198,6 +209,15 @@ Page({
     };
   },
 
+  editValues() {
+    return {
+      ...this.fields(),
+      shopTags: this.data.shopTags,
+      orgNodes: this.data.orgNodes,
+      customTag: this.data.customTag,
+    };
+  },
+
   async onSubmit() {
     if (this.data.saving) return;
     const err = this.validate();
@@ -209,29 +229,45 @@ Page({
       wx.nextTick(() => wx.pageScrollTo({ selector: `#f-${anchor}`, offsetTop: -120, duration: 200 }));
       return;
     }
-    this.setData({ saving: true });
-    const { fields, metadata, members, admins } = this.fields();
-    const patch = { fields, members, admins, shopTags: this.data.shopTags, orgNodes: this.data.orgNodes, customTag: this.data.customTag };
+    const couponCode = this.data.form.couponCode;
+    if (!this.id && this.redeemedCodes && this.redeemedCodes.has(couponCode)) {
+      wx.showModal({ title: '请核实上次提交结果', content: '该激活码已提交核销，请联系管理员确认门店创建结果。', showCancel: false });
+      return;
+    }
+    this.setData({ saving: true, codeShow: false });
+    const { fields, metadata, ...classifications } = this.editValues();
+    const initial = this.initialEdit;
+    const fieldPatch = this.id ? changedFields(fields, initial.fields) : fields;
+    const metadataPatch = this.id ? changedFields(metadata, initial.metadata) : metadata;
+    const patch = this.id ? changedFields(classifications, initial) : classifications;
     const withMeta = (shop) => {
-      const next = svc.classify.merge(shop, patch);
-      next.metadata = { ...(shop.metadata || {}), ...metadata };
+      const next = svc.classify.merge(shop, { ...patch, fields: fieldPatch });
+      if (this.id && !('shopTags' in patch) && !('orgNodes' in patch)) next.tags = shop.tags;
+      if (!this.id || Object.keys(metadataPatch).length) next.metadata = { ...(shop.metadata || {}), ...metadataPatch };
       return next;
     };
     try {
       if (this.id) {
         await svc.save(this.id, withMeta, this.fixSellerId);
         toast('操作成功', 'success');
-        setTimeout(() => wx.navigateBack(), 600);
+        setTimeout(() => emitBack(this, undefined, 'saved'), 600);
         return;
       }
       // D18：先核销激活码得 certId 再建店
       let cert;
-      try { cert = await svc.activateCode(this.data.form.couponCode); } catch (e) {
+      try { cert = await svc.activateCode(couponCode); } catch (e) {
         this.setData({ saving: false });
         wx.showModal({ title: '激活码核销失败', content: '请确认激活码可用，或更换激活码后重试', showCancel: false });
         return;
       }
-      const data = withMeta({ type: this.shop.type || this.type, couponCode: this.data.form.couponCode, metadata: { certId: cert.id } });
+      this.redeemedCodes = this.redeemedCodes || new Set();
+      this.redeemedCodes.add(couponCode);
+      if (!cert || typeof cert.id !== 'string' || !cert.id.trim()) {
+        this.setData({ saving: false });
+        wx.showModal({ title: '未获取到核销凭证', content: '请联系管理员核实激活码核销结果。', showCancel: false });
+        return;
+      }
+      const data = withMeta({ type: this.shop.type || this.type, couponCode, metadata: { certId: cert.id } });
       data.metadata.certId = cert.id;
       let res;
       try { res = await svc.create(data); } catch (e) {

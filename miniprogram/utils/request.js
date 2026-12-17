@@ -52,19 +52,23 @@ async function buildHeader(url) {
 }
 
 /**
- * 并发去重：同一时刻发出的相同 GET（url + 参数 + 头 + silent 一致）只走一次网络。
+ * 并发去重：同一时刻发出的相同 GET（地址、参数、请求头和请求设置一致）只走一次网络。
  * 首个调用方拿原响应体，其余拿深拷贝（与各自请求一样互不影响）；请求结束即移除，不做缓存。
  */
 const inflight = new Map();
 function dedupeKey(params) {
   if (params.method && String(params.method).toUpperCase() !== 'GET') return null;
-  try { return JSON.stringify([params.url, params.data || null, params.header || null, !!params.silent, !!params.inLogin, params.timeout || 0]); } catch (e) { return null; }
+  try {
+    return JSON.stringify([params.url, params.data || null, params.header || null, !!params.silent,
+      !!params.inLogin, params.timeout || 0, params.retryOnTimeout !== false]);
+  } catch (e) { return null; }
 }
 const clone = (v) => (v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v);
 
 /**
- * @param {{url:string, method?:string, data?:object, silent?:boolean, header?:object, inLogin?:boolean}} params
+ * @param {{url:string, method?:string, data?:object, silent?:boolean, header?:object, inLogin?:boolean, retryOnTimeout?:boolean}} params
  *   inLogin：登录流程内部请求，不等待登录（避免自锁）
+ *   retryOnTimeout：传 false 禁止超时自动重放
  * @returns {Promise<any>} 响应体（含 data / total 等）
  */
 function request(params, attempt = 0) {
@@ -82,7 +86,8 @@ function request(params, attempt = 0) {
 async function send(params, attempt = 0) {
   const login = require('./login');
   let url = params.url;
-  if (!url.includes('/login') && !params.inLogin) await login.ensureLogin();
+  const canRelogin = !url.includes('/login') && !params.inLogin;
+  const session = canRelogin ? await login.ensureLogin() : null;
   if (url.includes('{sellerId}')) {
     const sellerId = (params.data && params.data.sellerId) || login.getSellerIdSync();
     if (!sellerId) return Promise.reject({ statusCode: 0, code: null, message: '未获取到企业信息' });
@@ -99,7 +104,7 @@ async function send(params, attempt = 0) {
   try {
     res = await raw({ url, method: params.method || 'GET', data: params.data, header, timeout: params.timeout || 20000 });
   } catch (e) {
-    if (e.message === 'timeout' && attempt < 1) return request(params, attempt + 1);
+    if (e.message === 'timeout' && params.retryOnTimeout !== false && attempt < 1) return request(params, attempt + 1);
     if (!params.silent) notify(e);
     throw e;
   }
@@ -120,9 +125,8 @@ async function send(params, attempt = 0) {
     code: res.data && res.data.code,
     message: (res.data && res.data.message) || '',
   };
-  if (res.statusCode === 401 && attempt < 1 && !url.includes('/login')) {
-    await login.relogin();
-    return request(params, attempt + 1);
+  if (res.statusCode === 401 && attempt < 1 && canRelogin) {
+    if (await login.relogin(session)) return request(params, attempt + 1);
   }
   if (res.statusCode === 401) err.message = '登录失效，请重新进入';
   if (!params.silent) notify(err);

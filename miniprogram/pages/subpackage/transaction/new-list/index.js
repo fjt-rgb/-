@@ -35,7 +35,12 @@ Page({
   /** 从详情返回重拉（原 useDidShow 每次重拉；详情里可改交易标签） */
   onShow() { if (this.backFromDetail) { this.backFromDetail = false; this.reload(); } },
   onPullDownRefresh() { if (this.data.allowed) this.reload(); else wx.stopPullDownRefresh(); },
-  onReachBottom() { if (this.data.allowed) this.loadMore(); },
+  onReachBottom() { if (this.data.allowed && !this.data.error) this.loadMore(); },
+  applyFilters(patch) {
+    this.setData({ ...patch, list: [], total: 0 });
+    wx.setNavigationBarTitle({ title: '订单列表' });
+    return this.reload();
+  },
 
   /** G9：总数写进导航标题「订单列表（N）」（不加计数行），随筛选刷新 */
   onListTotal(total) { wx.setNavigationBarTitle({ title: `订单列表（${total}）` }); },
@@ -50,8 +55,6 @@ Page({
     return { data: (res.data || []).map(this.decorate), total: res.total || 0 };
   },
   decorate(o) {
-    const meta = svc.parseJSON(o.metadata, {}) || {};
-    const tagList = svc.parseJSON(meta.tagList, []) || [];
     return {
       id: o.id,
       shopName: o.shopName || '-',
@@ -60,28 +63,27 @@ Page({
         k: `${it.productId || ''}${i}`, name: it.productName || '--', img: it.goodsPic || GOODS_IMG,
         price: svc.yuan(it.unitPrice), quantity: it.quantity || 1,
       })),
-      tags: (o.tags && o.tags.length ? o.tags : tagList).map((t) => t.name).filter(Boolean),
+      tags: svc.orderTags(o).filter(svc.isTradeTag).map((tag) => tag.name).filter(Boolean),
       time: formatDate(o.createdTime, 'YYYY/MM/DD HH:mm'),
       total: svc.yuan(o.totalFee),
     };
   },
 
-  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  onSearch(event) { return this.applyFilters({ nameLike: event.detail.value }); },
   onSort() {
     wx.showActionSheet({
       itemList: [`创建时间${this.data.sortAsc ? '（升序）' : '（降序）'}`, '切换为' + (this.data.sortAsc ? '降序' : '升序')],
-      success: ({ tapIndex }) => { if (tapIndex === 1) { this.setData({ sortAsc: !this.data.sortAsc }); this.reload(); } },
+      success: ({ tapIndex }) => { if (tapIndex === 1) this.applyFilters({ sortAsc: !this.data.sortAsc }); },
     });
   },
-  onStatus(e) { this.setData({ statusIdx: Number(e.detail.value) }); this.reload(); },
-  onAllStatus() { this.setData({ statusIdx: 0 }); this.reload(); },
+  onStatus(event) { return this.applyFilters({ statusIdx: Number(event.detail.value) }); },
+  onAllStatus() { return this.applyFilters({ statusIdx: 0 }); },
   async onTags() {
     const r = await openPage(`/compon/tag-picker/index?mode=flat&categoryCode=TRANSACTION_TAG&title=${encodeURIComponent('选择交易标签')}`, { selected: this.tags }).catch(() => null);
     if (!r) return;
     this.tags = r.list || [];
     const n = this.tags.length;
-    this.setData({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
-    this.reload();
+    return this.applyFilters({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
   },
   onOpen(e) { this.backFromDetail = true; go(`/pages/subpackage/transaction/transaction-detail/index?id=${e.currentTarget.dataset.id}`); },
 });

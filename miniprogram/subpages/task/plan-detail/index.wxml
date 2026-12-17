@@ -41,7 +41,7 @@
     <view class="ocard add-row" hover-class="hover" bindtap="onAddGroup"><image class="add-ic" src="/assets/icons/add-circle.svg" />添加任务组</view>
     <view wx:if="{{isT35}}" class="ocard add-row" hover-class="hover" bindtap="onAction"><image class="add-ic" src="/assets/icons/add-circle.svg" />新增动作</view>
     <view wx:for="{{groups}}" wx:for-item="g" wx:for-index="gi" wx:key="name" class="ocard">
-      <view class="ocard-title" hover-class="hover" data-name="{{g.name}}" bindtap="onGroup"><text class="ellipsis">{{g.name}}</text><view class="extra">{{g.total}}个<view class="chev"></view></view></view>
+      <view class="ocard-title" hover-class="hover" data-name="{{g.name}}" bindtap="onGroup"><text class="ellipsis">{{g.name}}</text><view wx:if="{{g.error}}" class="extra" data-index="{{gi}}" catchtap="retryGroup">加载失败，点击重试</view><view wx:else class="extra">{{g.total}}个<view class="chev"></view></view></view>
       <block wx:for="{{g.tasks}}" wx:key="id">
         <view wx:if="{{g.open || index < 3}}" class="task" hover-class="hover" data-id="{{item.id}}" bindtap="onTask">
           <view class="task-top">

@@ -64,7 +64,8 @@
         <view wx:if="{{!shop}}" class="none">该点位未关联门店，关联后可查看客户与群数据</view>
         <block wx:else>
           <view class="shop-name" hover-class="t-hover" bindtap="onShop">{{shop.name}}</view>
-          <view class="kv-grid">
+          <view wx:if="{{!shopStat}}" class="none">暂无关联门店统计</view>
+          <view wx:else class="kv-grid">
             <view class="kv"><view class="kv-v">{{shopStat.all_nums || 0}}</view><view class="kv-k">企微总客户数</view></view>
             <view class="kv"><view class="kv-v">{{shopStat.user_lost_nums_all || 0}}</view><view class="kv-k">流失总客户数</view></view>
             <view class="kv"><view class="kv-v">{{shopStat.group_customers || 0}}</view><view class="kv-k">客户群人数</view></view>

@@ -33,17 +33,18 @@ Page({
     const cur = this.current();
     this.seq = (this.seq || 0) + 1;
     const seq = this.seq;
-    this.setData({ state: 'loading', depts: [], staffs: [], staffTotal: 0, staffDone: !cur.id });
+    this.staffPage = 1;
+    this.setData({ state: 'loading', depts: [], staffs: [], staffTotal: 0, staffLoading: false, staffDone: true });
     try {
       const res = await ent.listDepartments(cur.wxId);
       if (seq !== this.seq) return;
       const depts = (res.data || []).map((d) => ({ id: d.id, wxId: d.name }));
-      this.setData({ depts, state: depts.length || cur.id ? 'ready' : 'empty' });
-      if (cur.id) { this.staffPage = 1; this.loadStaffs(); }
+      this.setData({ depts, state: depts.length || cur.id ? 'ready' : 'empty', staffDone: !cur.id });
+      if (cur.id) this.loadStaffs();
     } catch (e) {
       if (seq === this.seq) this.setData({ state: 'error' });
     } finally {
-      wx.stopPullDownRefresh();
+      if (seq === this.seq) wx.stopPullDownRefresh();
     }
   },
   async loadStaffs() {
@@ -61,7 +62,7 @@ Page({
     } catch (e) {
       /* 成员列表失败不影响部门浏览 */
     } finally {
-      this.setData({ staffLoading: false });
+      if (seq === this.seq) this.setData({ staffLoading: false });
     }
   },
   onDept(e) {

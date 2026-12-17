@@ -2,7 +2,7 @@
 const svc = require('../../services/shop');
 const { getStaffPosition } = require('../../utils/seller');
 const { formatDate, toast } = require('../../utils/util');
-const { qy } = require('../../utils/wx');
+const { pickEnterpriseContacts } = require('../../utils/enterprise-contacts');
 
 const P = '/subpages/shop';
 const R = {
@@ -52,13 +52,8 @@ function decorate(shop, types) {
 
 /** 企微选人：返回 [{id, name}]；传入已选 id 数组（原传对象数组） */
 async function pickStaffs(selectedIds, multiple = true) {
-  try {
-    const res = await qy.selectEnterpriseContact({ fromDepartmentId: 0, mode: multiple ? 'multi' : 'single', type: ['user'], selectedUserIds: selectedIds || [] });
-    return ((res.result && res.result.userList) || []).map((u) => ({ id: u.id, name: u.name || u.id }));
-  } catch (e) {
-    if (!/cancel/.test((e && e.errMsg) || '')) toast('请在企业微信中选择成员');
-    return null;
-  }
+  const result = await pickEnterpriseContacts({ mode: multiple ? 'multi' : 'single', selectedUserIds: selectedIds || [] });
+  return result && (result.userList || []).map((u) => ({ id: u.id, name: u.name || u.id }));
 }
 
 /** 批量结果汇总提示 */

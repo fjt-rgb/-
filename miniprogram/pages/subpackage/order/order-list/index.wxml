@@ -16,5 +16,6 @@
 </view>
 <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
 <view wx:elif="{{error && !list.length}}" class="empty-center full"><empty type="error" text="加载失败，请稍后重试" bind:action="reload" /></view>
+<view wx:elif="{{error}}" class="load-more" bindtap="loadMore">加载失败，点击重试</view>
 <view wx:elif="{{empty}}" class="empty-center full"><empty text="暂无数据" /></view>
 <view wx:elif="{{list.length}}" class="load-more">{{finished ? '没有更多了' : (loading ? '加载中…' : '上拉加载更多')}}</view>

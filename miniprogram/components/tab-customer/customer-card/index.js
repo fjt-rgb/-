@@ -4,10 +4,10 @@
  * scope=manage 复刻原 customer-list 白卡（无头像、所在群列表 / 添加渠道灰框、聊天 / 跟进计划灰按钮）；tab 为好友行
  * 事件：open（点卡片）、check（多选态点卡片）
  */
-const { ADD_WAY, AVATAR_NONE, ICON } = require('../../lib/consts');
-const { formatDate } = require('../../../../utils/util');
-const { openChat } = require('../../lib/qy');
-const { go } = require('../../../../utils/nav');
+const { ADD_WAY, AVATAR_NONE, ICON } = require('../lib/consts');
+const { formatDate } = require('../../../utils/util');
+const { openChat } = require('../lib/qy');
+const { go } = require('../../../utils/nav');
 
 Component({
   options: { addGlobalClass: true },

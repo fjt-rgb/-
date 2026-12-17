@@ -92,7 +92,7 @@
         <view class="ocard">
           <view class="ocard-title">客户数据</view>
           <view wx:if="{{basicState === 'loading'}}" class="ph">加载中…</view>
-          <empty wx:elif="{{basicState === 'error'}}" type="error" text="加载失败" bind:action="retryData" />
+          <empty wx:elif="{{basicState === 'error'}}" type="error" text="加载失败" bind:action="loadBasic" />
           <view wx:else class="blocks">
             <view wx:for="{{basic}}" wx:key="n" class="block"><view class="block-n">{{item.n}}</view><view class="block-v">{{item.v}}</view></view>
           </view>
@@ -102,8 +102,9 @@
           <view class="ocard-body">
             <chart-options title="数据类型" items="{{['扫码次数', '扫码人数']}}" current="{{visitType}}" bind:change="onVisitType" />
             <line-chart wx:if="{{visit.state === 'ready'}}" x="{{visit.x}}" series="{{visit.series}}" height="420" />
-            <empty wx:elif="{{visit.state === 'error'}}" type="error" text="加载失败" bind:action="retryData" />
+            <empty wx:elif="{{visit.state === 'error'}}" type="error" text="加载失败" bind:action="loadVisit" />
             <view wx:else class="ph">加载中…</view>
+            <view wx:if="{{visit.notice}}" class="block-n" bindtap="retryVisit">{{visit.notice}}</view>
           </view>
         </view>
         <view wx:if="{{yesterday.length}}" class="ocard">

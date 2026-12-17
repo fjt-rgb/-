@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "应用商城",
+  "navigationStyle": "custom",
+  "backgroundColor": "#ffffff",
+  "backgroundColorTop": "#ffffff",
+  "backgroundColorBottom": "#ffffff",
+  "usingComponents": { "tab-bar": "/components/tab-bar/index", "empty": "/components/empty/index" }
+}

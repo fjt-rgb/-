@@ -53,12 +53,14 @@ Page({
     try { const { data } = await ip.catalogs.all('TABLE', { silent: true }); this.setData({ groupItems: (data || []).map((g) => ({ label: g.name, value: g.id })) }); } catch (e) { /* 宫格可缺省 */ }
   },
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     const { code, groupId, keyword, shop, asc } = this.data;
     const p = { types: ip.PLACE_TYPES[code], pageNum, pageSize, sort: `createdTime,${asc ? 'asc' : 'desc'}` };
     if (groupId) p.catalogId = groupId;
     if (keyword) p.keyword = keyword;
     if (shop) p.shopId = shop.id;
     const res = await ip.places.list(p, { silent: true });
+    if (seq !== this._seq) return res;
     const rows = res.data || [];
     this.rows = pageNum === 1 ? rows : (this.rows || []).concat(rows);
     this.setData({ cards: this.rows.map(view), hasFilter: !!(groupId || keyword || (shop && !this.data.fixedShop)) });

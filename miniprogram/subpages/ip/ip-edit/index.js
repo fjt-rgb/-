@@ -77,12 +77,16 @@ Page({
     const probe = async (k) => {
       const v = f[k];
       if (!v || v.id === 'default') return;
+      const id = v.id;
+      const current = () => this.data.form[k] && this.data.form[k].id === id;
       try {
-        const { data } = await ip.contents.get(v.id, { silent: true });
-        if (!data || !data.id) throw new Error('gone');
+        const { data } = await ip.contents.get(id, { silent: true });
+        if (!current() || !data || data.id !== id) return;
         this.setData({ [`form.${k}.title`]: data.title });
-        if (k !== 'template') this[`${k}Gone`] = false;
-      } catch (e) { if (k !== 'template') this[`${k}Gone`] = true; else this.setData({ 'form.template': null }); }
+        this[`${k}Gone`] = false;
+      } catch (error) {
+        if (current() && error && error.statusCode === 404) this[`${k}Gone`] = true;
+      }
     };
     await Promise.all(['template', 'poster', 'sticker'].map(probe));
   },
@@ -102,12 +106,13 @@ Page({
 
   onTab(e) { this.setData({ tab: Number(e.currentTarget.dataset.i) }); },
   onName(e) { this.touch({ 'form.name': e.detail.value }); },
-  onWelcome(e) { this.dirty = true; this.setData({ welcome: e.detail.value, wErrors: {} }); },
+  onWelcome(event) { this.touch({ welcome: event.detail.value, wErrors: {} }); },
 
   async onTemplate() {
     const t = await openPage(`/subpages/ip/template-list/index?type=SHOP_PAGE&mode=select&selected=${(this.data.form.template || {}).id || ''}`).catch(() => null);
     if (!t || !t.id) return;
     const w = U.json(t.metadata && t.metadata.welcomeModel, {}) || {};
+    this.templateGone = false;
     this.touch({ 'form.template': { id: t.id, title: t.title }, welcome: { ...U.newWelcome(), ...w } });
   },
   async onShop() {
@@ -117,7 +122,7 @@ Page({
   },
   async onStaff() {
     let s;
-    try { s = await U.pickStaff('single', this.data.form.staff ? [this.data.form.staff.name || this.data.form.staff.nickName] : []); } catch (e) {
+    try { s = await U.pickStaff('single', this.data.form.staff ? [this.data.form.staff.nickName || this.data.form.staff.name] : []); } catch (e) {
       if (!/cancel/.test((e && e.errMsg) || '')) toast('请在企业微信中选择');
       return;
     }
@@ -195,7 +200,11 @@ Page({
     const m = (this.raw && this.raw.metadata) || {};
     const old = U.json(m.poster, null);
     if (!this.posterTpl && old && old.posterVo && this.raw && this.raw.name === name) return old;
-    const tpl = this.posterTpl || (old && old.id && old.id !== 'default' ? (await ip.contents.get(old.id, { silent: true }).catch(() => ({}))).data : null);
+    let tpl = this.posterTpl;
+    if (!tpl && old && old.id && old.id !== 'default') {
+      tpl = (await ip.contents.get(old.id, { silent: true })).data;
+      if (!tpl || tpl.id !== old.id) throw new Error('海报模板读取失败');
+    }
     const poster = U.buildPoster(tpl, name);
     let background = await U.composePicture(poster.posterVo.backgroundUrl, poster.items);
     if (!background && poster.id === 'default') background = POSTER_DEFAULT_BG;
@@ -209,6 +218,7 @@ Page({
 
   async onSave() {
     if (this.data.saving || !this.validate()) return;
+    if (this.templateGone) { toast('门店号模板已被删除，请重新选择'); return; }
     if (this.posterGone) { toast('海报已被删除，请重新选择'); this.setData({ tab: 1 }); return; }
     if (this.stickerGone) { toast('桌贴已被删除，请重新选择'); this.setData({ tab: 1 }); return; }
     const edit = !!this.data.id;
@@ -220,7 +230,7 @@ Page({
       const name = f.name.trim();
       const weapp = w.tableType === 'platformWeapp';
       const cover = (w.COVER && w.COVER[0] && w.COVER[0].url) || U.ICONS.feibing;
-      const owner = f.staff.name || f.staff.nickName;
+      const owner = f.staff.nickName || f.staff.name;
       const poster = await this.posterOf(name);
       const sticker = this.stickerOf();
       const ids = f.backups;
@@ -233,7 +243,7 @@ Page({
         ...(this.contact || {}),
         aggregateH5Valid: f.aggregateH5Valid, preH5Valid: f.preH5Valid, skipRelate: f.skipRelate,
         isCreateClue: 0, isOpenPreH5: 1, name: `${f.shop.name}_${name}`, owners: [owner], posterVo: poster.posterVo,
-        preFilter: { $filterUserIds: f.openFilter && ids.length > 0 ? ids : false, filterUserIds: f.openFilter ? ids : [], openFilter: f.openFilter },
+        preFilter: U.backupFilter(f.openFilter, ids, (this.contact || {}).preFilter),
         pushApp: f.pushApp, qrcodeAvatar: cover, zfbRedirect: w.zfbRedirect || '',
         welMsg: { content: w.welcomeMsgContent || '', attachments: [first].concat(U.formatAttachments(w.welcomeMsgAttachments)) },
       };
@@ -251,7 +261,7 @@ Page({
         },
         contactDTO,
       };
-      if (edit) await ip.places.update(body, { silent: true }); else await ip.places.create(body, { silent: true });
+      if (edit) await ip.places.update(body, { silent: true }); else await ip.places.create(body, { silent: true, retryOnTimeout: false });
       wx.hideLoading();
       toast(edit ? '修改成功' : '创建成功');
       this.dirty = false;
@@ -263,8 +273,8 @@ Page({
     } catch (e) {
       wx.hideLoading();
       toast(edit ? '修改失败，请稍后重试' : '创建失败，请稍后重试');
+      this.setData({ saving: false });
     }
-    this.setData({ saving: false });
   },
   async onCancel() {
     if (this.dirty && !(await confirm('修改尚未保存，确定离开吗？'))) return;

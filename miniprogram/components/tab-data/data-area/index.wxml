@@ -8,7 +8,7 @@
     <view class="dbox">
       <view class="dtiles">
         <block wx:if="{{state === 'loading'}}"><view wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this" class="dtile sk"></view></block>
-        <view wx:elif="{{state === 'error'}}" class="dph small" style="width:100%" hover-class="dph-hover" bindtap="loadCustomer">加载失败，点击重试</view>
+        <view wx:elif="{{state === 'error'}}" class="dph small" style="width:100%" hover-class="dph-hover" bindtap="loadTiles">加载失败，点击重试</view>
         <block wx:else><view wx:for="{{tiles}}" wx:key="name" class="dtile"><view class="dtile-k">{{item.name}}</view><view class="dtile-v">{{item.value}}</view></view></block>
       </view>
       <view class="dsec">

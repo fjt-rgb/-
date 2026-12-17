@@ -74,11 +74,18 @@ Page({
     return p;
   },
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     const res = await equip.devices.list({ ...this.params(), pageNum, pageSize }, { silent: true });
+    if (seq !== this._seq) return res;
     const rows = (res.data || []).map(viewDevice);
     const base = pageNum === 1 ? 0 : (this.rows || []).length;
     this.rows = pageNum === 1 ? rows : (this.rows || []).concat(rows);
     const patch = { hasFilter: !!(this.data.groupId || this.data.keyword || this.typeId || this.data.tags.length) };
+    if (pageNum === 1) {
+      this.retryRows = [];
+      Object.assign(patch, { checked: {}, checkedN: 0 });
+    }
+    patch.allChecked = pageNum !== 1 && this.rows.length > 0 && this.rows.every((item) => this.data.checked[item.id]);
     // 翻页只传新增卡片（cards[i] 路径）
     // 视图只拿卡片用到的字段（完整设备记录留在 this.rows 供操作用）
     const cards = rows.map(toCard);
@@ -160,7 +167,7 @@ Page({
   onCheck(e) { this.toggle(e.currentTarget.dataset.id); },
   syncChecked(checked) {
     const n = Object.keys(checked).filter((k) => checked[k]).length;
-    this.setData({ checked, checkedN: n, allChecked: n > 0 && n === this.rows.length });
+    this.setData({ checked, checkedN: n, allChecked: this.rows.length > 0 && this.rows.every((item) => checked[item.id]) });
   },
   onAll() {
     const all = !this.data.allChecked;
@@ -169,20 +176,24 @@ Page({
     this.syncChecked(checked);
   },
   onUncheck() { this.syncChecked({}); },
-  selectedRows() { return (this.rows || []).filter((r) => this.data.checked[r.id]); },
+  selectedRows() {
+    const available = new Map([...(this.retryRows || []), ...(this.rows || [])].map((item) => [item.id, item]));
+    return Array.from(available.values()).filter((item) => this.data.checked[item.id]);
+  },
   /** 逐条执行，汇总结果，失败项保持勾选 */
   async runBatch(rows, fn, name) {
     this.setData({ busy: true });
     wx.showLoading({ title: '处理中', mask: true });
-    const res = await Promise.all(rows.map((r) => fn(r).then(() => null, () => r.id)));
+    const res = await Promise.allSettled(rows.map(async (item) => fn(item)));
     wx.hideLoading();
-    const failed = res.filter(Boolean);
+    const failed = rows.filter((item, index) => res[index].status === 'rejected');
     const checked = {};
-    failed.forEach((id) => { checked[id] = true; });
-    this.setData({ busy: false });
+    failed.forEach((item) => { checked[item.id] = true; });
     wx.showModal({ title: `${name}结果`, content: `成功 ${rows.length - failed.length} 条，失败 ${failed.length} 条`, showCancel: false });
     await this.reload();
+    this.retryRows = failed;
     this.syncChecked(checked);
+    this.setData({ busy: false });
   },
   async onBatchTags() {
     const rows = this.selectedRows();

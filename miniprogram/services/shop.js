@@ -145,6 +145,12 @@ const api = {
   list: (params, opt) => shops.getList(params, opt),
   listAll: (params, opt) => shops.getAll(params, opt),
   get: (id, fixSellerId, opt) => request({ url: `${SC_API.shop}/${id}`, data: { sellerId: sid(fixSellerId) }, ...(opt || {}) }),
+  recordMiniAppQrVisit: (id, fixSellerId) => request({
+    url: `${SC_BASE}/sellers/${sid(fixSellerId)}/shops/${id}/miniapp-qr-visits`,
+    method: 'POST',
+    silent: true,
+    retryOnTimeout: false,
+  }),
   create: (data) => shops.post(data),
   update: (data, fixSellerId) => request({ url: `${SC_API.shop}/${data.id}`, method: 'PUT', data: fixSellerId ? { ...data, sellerId: sid(fixSellerId) } : data }),
   remove: (id, opt) => shops.delete({ id }, opt),

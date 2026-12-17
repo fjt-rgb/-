@@ -86,8 +86,11 @@ Page({
     } catch (e) { /* 用路由里的名字 */ }
   },
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     if (pageNum === 1 && this.k.prepare) await this.k.prepare();
     const res = await this.k.list({ pageNum, pageSize, catalogId: this.data.pid }, { silent: true });
+    if (seq !== this._seq) return res;
+    if (pageNum === 1) this.setData({ checked: {}, checkedCount: 0 });
     const rows = res.data || [];
     if (pageNum === 1 || !this.raws) this.raws = {};
     rows.forEach((r) => { this.raws[r.id] = r; });
@@ -130,9 +133,10 @@ Page({
     const ids = Object.keys(this.data.checked);
     if (!ids.length) { toast(`请选择需要移除的${this.data.noun}`); return; }
     if (!(await confirm(`移除后${this.data.noun}将回到默认分组`, `移除${ids.length}个${this.data.noun}？`))) return;
+    const items = ids.map((id) => this.data.checked[id] && this.raws && this.raws[id]);
+    if (items.some((item) => !item)) { this.onCancelRemove(); toast('列表已变化，请重新选择'); return; }
     wx.showLoading({ title: '请稍后', mask: true });
-    const items = ids.map((id) => (this.raws || {})[id]).filter(Boolean);
-    const res = await Promise.allSettled(items.map((it) => this.k.move(it, DEFAULT_GROUP)));
+    const res = await Promise.allSettled(items.map(async (item) => this.k.move(item, DEFAULT_GROUP)));
     wx.hideLoading();
     const fail = res.filter((r) => r.status === 'rejected').length;
     toast(fail ? `移除成功${items.length - fail}个，失败${fail}个` : '移除成功', fail ? 'none' : 'success');
@@ -146,31 +150,49 @@ Page({
     const ok = await new Promise((resolve) => wx.showModal({
       title: '提示', content: tip, confirmText: '确认删除', confirmColor: '#ff4d4f', success: (r) => resolve(!!r.confirm),
     }));
-    if (!ok) return;
+    if (!ok || this.deletingGroup) return;
+    this.deletingGroup = true;
     wx.showLoading({ title: '请稍后', mask: true });
     try {
       const all = [];
-      for (let p = 1; p < 100; p += 1) {
-        const res = await this.k.list({ pageNum: p, pageSize: 100, catalogId: this.data.pid }, { silent: true });
-        const rows = res.data || [];
-        all.push(...rows);
-        if (all.length >= (res.total || 0) || rows.length < 100) break;
+      const seen = new Set();
+      const read = (pageNum) => this.k.list({ pageNum, pageSize: 100, catalogId: this.data.pid }, { silent: true });
+      let expected;
+      for (let pageNum = 1; ; pageNum += 1) {
+        const result = await read(pageNum);
+        if (result.total == null || !Array.isArray(result.data)) throw new Error('无法核对分组');
+        if (pageNum === 1) expected = Number(result.total);
+        if (!Number.isSafeInteger(expected) || Number(result.total) !== expected || all.length + result.data.length > expected) throw new Error('分组数量异常');
+        for (const item of result.data) {
+          if (!item.id || seen.has(item.id)) throw new Error('分组记录异常');
+          seen.add(item.id);
+          all.push(item);
+        }
+        if (all.length === expected) break;
+        if (!result.data.length) throw new Error('分组记录不完整');
       }
-      const moved = await Promise.allSettled(all.map((it) => this.k.move(it, DEFAULT_GROUP)));
-      const fail = moved.filter((r) => r.status === 'rejected').length;
+      let fail = 0;
+      for (let offset = 0; offset < all.length; offset += 8) {
+        const moved = await Promise.allSettled(all.slice(offset, offset + 8).map(async (item) => this.k.move(item, DEFAULT_GROUP)));
+        fail += moved.filter((result) => result.status === 'rejected').length;
+      }
       if (fail) {
         wx.hideLoading();
         wx.showModal({ title: '提示', content: `有${fail}个${noun}未能移回默认分组，分组未删除，请稍后重试`, showCancel: false });
         this.reload();
         return;
       }
+      const remaining = await read(1);
+      if (![0, '0'].includes(remaining.total) || !Array.isArray(remaining.data) || remaining.data.length) throw new Error('未确认分组为空');
       await product.catalogs.remove(this.data.pid);
       wx.hideLoading();
       toast('操作成功', 'success');
       setTimeout(() => wx.navigateBack(), 800);
-    } catch (e) {
+    } catch (error) {
       wx.hideLoading();
-    }
+      toast('未确认删除结果，请刷新核对');
+      this.reload();
+    } finally { this.deletingGroup = false; }
   },
 
   /* ---------- 新建 / 改名 ---------- */

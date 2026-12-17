@@ -11,6 +11,7 @@ const svc = require('../../../services/app');
 const PLATFORM = require('./platform');
 
 const DEFAULT_ICON = 'https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg';
+const TASK_TEMPLATE_EDITOR = '/compon/type-form/index?mode=edit&type=TASK_TEMPLATE';
 
 function withQuery(url, params) {
   const qs = Object.keys(params).filter((k) => params[k] !== undefined && params[k] !== '')
@@ -76,14 +77,21 @@ Page({
   /* ---------- manage ---------- */
   onAdd() {
     const url = this.type === 'TASK_TEMPLATE'
-      ? '/subpages/task/task-edit/index'
+      ? TASK_TEMPLATE_EDITOR
       : withQuery('/pages/subpackage/template/index', { mode: 'pick', type: this.type, url: this.url });
     openPage(url, undefined, 'saved').then(() => this.refresh()).catch(() => {});
   },
   onItem(e) {
     const { g, i } = e.currentTarget.dataset;
     const it = this.data.groups[g].items[i];
-    if (!this.url) { toast('未配置路径信息'); return; }
-    openPage(withQuery(this.url, { id: it.id, type: it.mtype }), undefined, 'saved').then(() => this.refresh()).catch(() => {});
+    let url;
+    if (this.type === 'TASK_TEMPLATE') {
+      if (!it.id) { toast('未找到该模板'); return; }
+      url = withQuery(TASK_TEMPLATE_EDITOR, { id: it.id });
+    } else {
+      if (!this.url) { toast('未配置路径信息'); return; }
+      url = withQuery(this.url, { id: it.id, type: it.mtype });
+    }
+    openPage(url, undefined, 'saved').then(() => this.refresh()).catch(() => {});
   },
 });

@@ -35,7 +35,19 @@ function parseJSON(v, def) {
   try { return JSON.parse(v); } catch (e) { return def; }
 }
 
+function orderTags(order) {
+  const metadata = parseJSON(order.metadata, {}) || {};
+  const tags = order.tags == null ? parseJSON(metadata.tagList, []) : order.tags;
+  return Array.isArray(tags) ? tags.filter(Boolean) : [];
+}
+
+function isTradeTag(tag) {
+  const metadata = parseJSON(tag.metadata, {}) || {};
+  return !metadata.code || metadata.code === 'TRANSACTION_TAG';
+}
+
 module.exports = {
+  orderTags, isTradeTag,
   STATUS, statusName, yuan, parseJSON, PLATFORM_SHOP_ID,
 
   /** 订单列表：status shopId nameLike tagCode sort pageNum pageSize */

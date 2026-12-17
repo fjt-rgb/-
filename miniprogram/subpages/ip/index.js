@@ -167,8 +167,7 @@ Page({
     openPage('/pages/subpackage/secondMenu/index', {
       title: '渠道码检查',
       secondMenu: [
-        // 待确认 A38：原版 account/account-list 在老 app.config 里已注释（死链），新版无此页 → 保留项、不跳转
-        { title: '检查员工接口付费', desc: '', children: [] },
+        { title: '检查员工接口付费', desc: '', url: '/pages/subpackage/account/account-list/index', children: [] },
         { title: '检查员工好友扩容', desc: '', url: '/subpages/customer/customer-limit/index', children: [] },
       ],
     }).catch(() => {});

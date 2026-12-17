@@ -14,9 +14,13 @@ Component({
   methods: {
     async refresh() {
       const { sellerId, shopId } = this.data;
-      this.setData({ 'st.head': 'loading' });
+      const seq = this.shopSeq = (this.shopSeq || 0) + 1;
+      this.tag4 = '';
+      this.groupQuery = null;
+      this.setData({ st: { head: 'loading' }, tiles: [], contacts: [], groups: [], groupFinished: true });
       try {
         const shop = await data.getShop(shopId, sellerId);
+        if (seq !== this.shopSeq) return;
         const t4 = ((shop && shop.tags) || []).find((t) => t && t.metadata && String(t.metadata.grade) === '4');
         this.tag4 = shop && shop.type === 'SERVICE_STATION' && t4 ? t4.id : '';
         this.setData({
@@ -24,23 +28,29 @@ Component({
           tabs: this.tag4 ? ['客户数据', '渠道数据', '群数据', '社区数据'] : ['客户数据', '渠道数据', '群数据'],
           'st.head': 'ready',
         });
-      } catch (e) { this.setData({ 'st.head': 'error' }); }
-      this.loadTab();
+      } catch (e) {
+        if (seq !== this.shopSeq) return;
+        this.setData({ 'st.head': 'error' });
+      }
+      return this.loadTab();
     },
     loadTab() {
+      if (this.data.st.head === 'loading') return;
       if (this.data.tab >= this.data.tabs.length) this.setData({ tab: 0 });
       const fn = [this.loadCustomer, this.loadContact, this.reloadGroups][this.data.tab];
-      if (fn) fn.call(this);
+      if (fn) return fn.call(this);
     },
     onTab(e) { this.setData({ tab: e.detail.index }); this.loadTab(); },
     loadMore() { if (this.data.tab === 2) this.loadGroups(); },
     async loadCustomer() {
+      const seq = this.shopSeq;
       const { sellerId, shopId } = this.data;
       this.setData({ 'st.c': 'loading' });
       try {
         const rows = this.tag4
           ? await data.stat(sellerId, 'vinci_shop_level4_rpt_fb_customer_stat', { level4: this.tag4 })
           : await data.stat(sellerId, 'rpt_daily_shop_data_stat', { shopId });
+        if (seq !== this.shopSeq) return;
         const s = (rows || [])[0] || {};
         const n = (v) => v || 0;
         this.setData({
@@ -51,34 +61,45 @@ Component({
             ['群总流失', n(s.group_customers_lost)], ['昨日好友入群数', n(s.group_friend_customers_news_1)], ['昨日门店好友入群数', n(s.group_shop_friend_customers_news_1)],
           ].map(([name, value]) => ({ name, value })),
         });
-      } catch (e) { this.setData({ 'st.c': 'error' }); }
+      } catch (e) { if (seq === this.shopSeq) this.setData({ 'st.c': 'error' }); }
     },
     async loadContact() {
+      const seq = this.shopSeq;
       this.setData({ 'st.ct': 'loading' });
       try {
         const rows = await data.stat(this.data.sellerId, 'rpt_shop_contact_data_stat', { shopId: this.data.shopId });
+        if (seq !== this.shopSeq) return;
         const list = (Array.isArray(rows) ? rows : []).sort((a, b) => (b.lx_add_nums_1 || 0) - (a.lx_add_nums_1 || 0));
         this.setData({ 'st.ct': 'ready', contacts: list.map((r, i) => ({ id: r.contact_id || i, name: r.desk_name || '未命名渠道', all: r.all_nums || 0, v: [r.visit_num_1, r.visit_num_7, r.visit_num_30].map((x) => x || 0), a: [r.lx_add_nums_1, r.lx_add_nums_7, r.lx_add_nums_30].map((x) => x || 0) })) });
-      } catch (e) { this.setData({ 'st.ct': 'error' }); }
+      } catch (e) { if (seq === this.shopSeq) this.setData({ 'st.ct': 'error' }); }
     },
-    reloadGroups() { this.gPage = 0; this.setData({ groups: [], groupFinished: false }); this.loadGroups(); },
+    reloadGroups() {
+      this.groupQuery = { page: 0, loading: false };
+      this.setData({ groups: [], groupFinished: false });
+      return this.loadGroups();
+    },
     async loadGroups() {
-      if (this.data.groupFinished || this.gLoading) return;
-      this.gLoading = true;
+      const query = this.groupQuery;
+      if (!query || this.data.groupFinished || query.loading) return;
+      query.loading = true;
       this.setData({ 'st.g': 'loading' });
       const mapG = (g) => ({ id: g.group_id || g.id, name: g.group_name || g.name || '未命名群聊', j: [g.lx_group_user_nums_yd, g.lx_group_user_nums_wk, g.lx_group_user_nums_mt].map((x) => x || 0), l: [g.lost_group_user_nums_yd, g.lost_group_user_nums_wk, g.lost_group_user_nums_mt].map((x) => x || 0) });
       try {
         let rows; let finished = true;
         if (this.tag4) {
-          const res = await data.shopStat(this.data.sellerId, { level4: this.tag4 }, this.gPage, 20, 'rpt_shop_group_relate_stat');
-          rows = res.list; this.gPage += 1;
+          const res = await data.shopStat(this.data.sellerId, { level4: this.tag4 }, query.page, 20, 'rpt_shop_group_relate_stat');
+          rows = res.list;
           finished = this.data.groups.length + rows.length >= res.total || !rows.length;
         } else {
           const list = await data.stat(this.data.sellerId, 'ads_shop_qw_group_cust_day', { statDate: day(0), shopId: this.data.shopId, fixSellerId: this.data.sellerId });
           rows = (Array.isArray(list) ? list : []).sort((a, b) => (b.lx_group_user_nums_yd || 0) - (a.lx_group_user_nums_yd || 0));
         }
+        if (query !== this.groupQuery) return;
         this.setData({ 'st.g': 'ready', groups: this.data.groups.concat(rows.map(mapG)), groupFinished: finished });
-      } catch (e) { this.setData({ 'st.g': 'error' }); } finally { this.gLoading = false; }
+        query.page += 1;
+      } catch (e) {
+        if (query === this.groupQuery) this.setData({ 'st.g': 'error' });
+      } finally { query.loading = false; }
     },
     onGroup(e) { go(`/subpages/customer/groupchat-detail/index?id=${e.currentTarget.dataset.id}&fixSellerId=${this.data.sellerId}`); },
   },

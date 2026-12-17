@@ -37,6 +37,7 @@
   <view hidden="{{board !== 'area'}}">
     <block wx:if="{{seen.area}}">
       <data-area wx:if="{{area}}" id="b-area" seller-id="{{sellerId}}" area="{{area}}" />
+      <empty wx:elif="{{areasError}}" type="error" text="战区加载失败" action="重试" bind:action="loadAreas" />
       <empty wx:elif="{{areasLoaded}}" text="您还没有负责的战区" action="看个人数据" bind:action="gotoOwner" />
       <view wx:else class="sk-body"><view class="sk-tags"></view><view class="sk-card"></view></view>
     </block>
@@ -45,6 +46,7 @@
   <view hidden="{{board !== 'shop'}}">
     <block wx:if="{{seen.shop}}">
       <data-shop wx:if="{{shops.length}}" id="b-shop" seller-id="{{sellerId}}" shop-id="{{shops[shopIndex].id}}" />
+      <empty wx:elif="{{shopsError}}" type="error" text="门店加载失败" action="重试" bind:action="loadShops" />
       <empty wx:elif="{{shopsLoaded}}" text="您还没有绑定门店哦" />
       <view wx:else class="sk-body"><view class="sk-card"></view><view class="sk-card"></view></view>
     </block>

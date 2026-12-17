@@ -75,10 +75,10 @@ Page({
 
   reload() { this.nextKey = 1; this.raw = []; this.setData({ list: [], finished: false, error: '' }); return this.load(true); },
   async load(reset) {
-    if (this.data.loading || (!reset && this.data.finished)) return;
+    if (!reset && (this.data.loading || this.data.finished)) return;
     const { tab, keyword } = this.data;
     const seq = (this.seq = (this.seq || 0) + 1);
-    this.setData({ loading: true });
+    this.setData({ loading: true, error: '' });
     try {
       let rows;
       let next;
@@ -105,6 +105,7 @@ Page({
 
   async onTap(e) {
     const i = Number(e.currentTarget.dataset.i);
+    if (!this.raw[i]) return;
     const item = normalize(this.raw[i]);
     const id = String(item.productId);
     if (this.mode === 'bind') {

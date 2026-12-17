@@ -20,7 +20,12 @@ Page({
     this.pageSize = 20;
     this.selected = [];
     this.initial = [];
-    onInit(this, (init = {}) => { this.initial = (init.selected || []).slice(); this.setSelected(this.initial); });
+    onInit(this, (init = {}) => {
+      this.saveSelection = init.saveSelection;
+      this.saveErrorText = init.saveErrorText;
+      this.initial = (init.selected || []).slice();
+      this.setSelected(this.initial);
+    });
     // 类型名只拉一次
     await svc.customTypes(type === 'TASK' ? 'TASK_TYPE_MANAGE' : 'PLAN_TYPE_MANAGE', { silent: true }).then((r) => types.setCustom(type, r.data)).catch(() => {});
     this.reload();
@@ -61,21 +66,40 @@ Page({
   },
   channel() { return this.getOpenerEventChannel && this.getOpenerEventChannel(); },
   onCheck(e) {
+    if (this.data.saving || this.data.groupFailed) return;
     const row = this.data.list.find((r) => r.id === e.detail.id);
     if (!row) return;
     const item = row.raw;
     const on = !this.data.selectedMap[item.id];
     this.setSelected(on ? this.selected.concat([item]) : this.selected.filter((i) => i.id !== item.id));
   },
-  onCancel() { wx.navigateBack(); },
+  onCancel() { if (!this.data.saving) wx.navigateBack(); },
+  async saveAndReturn(added, removed) {
+    if (this.data.saving) return;
+    this.setData({ saving: true });
+    try {
+      const saved = await this.saveSelection({ added, removed });
+      if (saved) {
+        wx.navigateBack();
+      } else if (saved === false) {
+        this.setData({ groupFailed: true });
+      }
+    } catch (error) {
+      wx.showToast({ title: this.saveErrorText || '保存关联计划失败，请重试', icon: 'none' });
+    } finally {
+      this.setData({ saving: false });
+    }
+  },
   /** 确定：已有项被取消勾选时先确认一次，再按差异逐条发事件并返回 */
   onOk() {
+    if (this.data.saving) return;
     const k = this.data.kindName;
     const ids = new Set(this.selected.map((i) => i.id));
     const was = new Set(this.initial.map((i) => i.id));
     const removed = this.initial.filter((i) => !ids.has(i.id));
     const added = this.selected.filter((i) => !was.has(i.id));
     const done = () => {
+      if (this.saveSelection) return this.saveAndReturn(added, removed);
       const ch = this.channel();
       const list = this.selected.slice();
       if (ch && ch.emit) {
@@ -84,7 +108,7 @@ Page({
       }
       wx.navigateBack();
     };
-    if (!removed.length) { done(); return; }
+    if (!removed.length || this.data.groupFailed) { done(); return; }
     wx.showModal({ title: `移除 ${removed.length} 个${k}？`, content: `移除后，该${k}将不会展示`, success: (r) => { if (r.confirm) done(); } });
   },
 });

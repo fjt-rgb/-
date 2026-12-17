@@ -27,6 +27,10 @@ Component({
     },
     emit(patch) {
       const { endTime, startTime, remind, repeat } = this.data;
+      if (patch.endTime && patch.endTime < (patch.startTime == null ? startTime : patch.startTime)) {
+        wx.showToast({ title: '截止时间不能早于开始时间', icon: 'none' });
+        return;
+      }
       this.triggerEvent('change', { endTime, startTime, remind, repeat, ...patch });
     },
     onToday() { this.emit({ endTime: dayEnd(0) }); },

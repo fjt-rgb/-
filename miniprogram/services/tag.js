@@ -46,7 +46,7 @@ module.exports = {
     const res = await contents.getList({ type: RULE_TYPE, pageNum: 1, pageSize: 1 });
     return (res.data || [])[0] || null;
   },
-  saveRule: (data) => (data.id ? contents.put(data) : contents.post(data)),
+  saveRule: (data) => (data.id ? contents.put(data) : contents.post(data, { retryOnTimeout: false })),
   RULE_TYPE,
 
   /** 并发执行，收集失败（不逐个弹提示） */

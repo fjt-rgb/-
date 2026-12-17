@@ -26,6 +26,7 @@ Page({
   onReachBottom() { this.loadMore(); },
 
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     if (pageNum === 1 && this.k.prepare) await this.k.prepare();
     const params = { pageNum, pageSize };
     if (this.data.nameLike) {
@@ -33,6 +34,7 @@ Page({
       if (this.data.kind === 'coupon') params.name = this.data.nameLike; // 券模板按 name 搜
     }
     const res = await this.k.list(params, { silent: true });
+    if (seq !== this._seq) return res;
     const rows = res.data || [];
     if (pageNum === 1 || !this.raws) this.raws = {};
     const added = pageNum === 1 ? {} : { ...this.data.added };

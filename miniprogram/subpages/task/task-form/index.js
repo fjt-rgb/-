@@ -3,6 +3,7 @@
  * 金额前端用元，提交 ×100；C7：预付余额不足提示联系管理员
  */
 const svc = require('../../../services/task');
+const openCreated = require('../utils/open-created');
 const types = require('../utils/types');
 const codec = require('../utils/codec');
 const pools = require('../utils/pools');
@@ -52,6 +53,8 @@ Page({
   /** nav-header 高度：吸顶 tabs 落在自定义导航下 */
   onNavH(e) { this.setData({ navH: e.detail.height }); },
   onLoad(q) {
+    this.editId = q.id || '';
+    this.setData({ isEdit: !!this.editId, loadState: this.editId ? 'loading' : 'ready' });
     this.type = q.type ? decodeURIComponent(q.type) : '';
     this.from = q.from || '';
     this.task = null;
@@ -59,7 +62,7 @@ Page({
     this.requirements = { fans: 0, offer: '0', interval: '0', grade_option: [], fans_options: [], balance: '', commission_model: '0', fans_info: {} };
     this.applyType(this.type);
     this.loadRegions();
-    if (q.id) this.load(q.id);
+    if (this.editId) this.load();
     else this.setData({ 'form.registration': pools.defaults(this.type), 'form.qr': [], 'form.cover': [codec.DEFAULT_COVER] }, () => this.syncTexts());
   },
   applyType(type) {
@@ -68,8 +71,25 @@ Page({
     this.setData({ navTitle: `${this.data.isEdit || this.task ? '编辑' : '创建'}${name}` });
   },
 
-  async load(id) {
-    const t = (await svc.tasks.get(id)).data || {};
+  async load() {
+    if (!this.editId || this.loadingTask) return;
+    this.loadingTask = true;
+    this.setData({ loadState: 'loading' });
+    try {
+      const { data: task } = await svc.tasks.get(this.editId, { silent: true });
+      if (!task || task.id !== this.editId) {
+        this.setData({ loadState: 'error' });
+        return;
+      }
+      this.applyTask(task);
+      this.setData({ loadState: 'ready' });
+    } catch (error) {
+      this.setData({ loadState: 'error' });
+    } finally {
+      this.loadingTask = false;
+    }
+  },
+  applyTask(t) {
     this.task = t;
     this.type = t.type || this.type;
     this.media = t.media && t.media.length ? t.media : codec.initMedia();
@@ -81,7 +101,8 @@ Page({
     this.setData({
       isEdit: true,
       form: {
-        name: t.name || '', description: codec.mediaDoc(this.media), endTime: t.endTime || 0, startTime: t.startTime || 0, remind: 0, repeat: 0,
+        name: t.name || '', description: codec.mediaDoc(this.media), endTime: t.endTime || 0, startTime: t.startTime || 0,
+        remind: Math.max(0, md.remind ? C.REMIND.indexOf(md.remind) : C.REMIND_MIN.indexOf(Number(t.notifyTime))), repeat: t.fixRateType || 0,
         reverse: md.reverse_selection || '0', streaming: md.streaming_type || '0', share: md.setting_share || '0',
         ip: ip && ip.province ? ip : {},
         qr: codec.mediaQr(this.media) ? [codec.mediaQr(this.media)] : [],
@@ -177,7 +198,7 @@ Page({
   onMoney(e) { this.setData({ [`form.${e.currentTarget.dataset.k}`]: e.detail.value }, () => this.calc()); },
   calc() {
     const { taskMoney, needPeople } = this.data.form;
-    this.setData({ total: (Number(taskMoney || 0) * Number(needPeople || 0)).toFixed(2) });
+    this.setData({ total: (codec.toCent(taskMoney) * Number(needPeople || 0) / 100).toFixed(2) });
   },
   onSettle(e) { this.setData({ 'form.balance': e.currentTarget.dataset.id }); },
   toggleAgree() { this.setData({ agree: !this.data.agree }); },
@@ -193,28 +214,35 @@ Page({
     const { form, agree } = this.data;
     if (!form.name.trim()) return '请输入任务名称';
     if (!form.endTime || form.endTime < C.todayStart()) return '任务截止时间不能小于当前时间';
+    if (form.endTime < (form.startTime || (this.task && this.task.startTime) || 0)) return '截止时间不能早于开始时间';
     if (!form.needPeople || !form.taskMoney) return '请补全空缺项';
+    if (!/^\d+(\.\d{1,2})?$/.test(form.taskMoney)) return '任务金最多两位小数';
+    if (!Number.isSafeInteger(Number(form.needPeople)) || Number(form.needPeople) < 1) return '需求人数须为正整数';
+    if (!Number.isSafeInteger(codec.toCent(form.taskMoney) * Number(form.needPeople))) return '任务总额超出范围';
     if (!form.balance) return '请选择结算方式';
     if (form.balance === PREPAID && !agree) return '请勾选任务支付创建任务协议';
     return '';
   },
 
   async onSubmit() {
+    if (this.editId && this.data.loadState !== 'ready') return;
     if (this.data.saving) return;
+    if (this.retryOpen) return this.retryOpen();
     const msg = this.validate();
     if (msg) {
       toast(msg);
       if (this.data.current === 0 && this.data.form.name.trim() && this.data.form.endTime) this.setData({ current: 1 });
       return;
     }
-    const { form, total } = this.data;
+    const form = { ...this.data.form };
+    const totalCents = codec.toCent(form.taskMoney) * Number(form.needPeople);
     this.setData({ saving: true });
     try {
       // C7：预付结算余额不足 → 提示联系管理员（不做充值页）；数值比较
       if (form.balance === PREPAID) {
         const m = await svc.money();
-        const balance = Number((m.data && m.data.balance) || 0) / 100;
-        if (balance < Number(total)) {
+        const balance = Number((m.data && m.data.balance) || 0);
+        if (balance < totalCents) {
           this.setData({ saving: false });
           wx.showModal({ title: '提示', content: '预付余额不足，请联系企业管理员充值后再发布', showCancel: false });
           return;
@@ -229,7 +257,7 @@ Page({
           ...(this.requirements.fans_info || {}),
           task_money: codec.toCent(form.taskMoney),
           need_people: Number(form.needPeople),
-          total_amount: codec.toCent(total),
+          total_amount: totalCents,
         },
       };
       let media = codec.setMedia(this.media, 'doc', form.description);
@@ -239,6 +267,7 @@ Page({
       const md = {
         ...(base.metadata || {}),
         reverse_selection: form.reverse,
+        remind: C.REMIND[form.remind] || '',
         streaming_type: form.streaming,
         registration_form: JSON.stringify(form.registration),
         setting_share: form.share,
@@ -253,19 +282,23 @@ Page({
         type: this.type,
         startTime: form.startTime || base.startTime || new Date().setHours(0, 0, 0, 0),
         endTime: form.endTime,
+        notifyTime: C.REMIND_MIN[form.remind] || 0,
+        fixRateType: form.repeat,
         media,
         metadata: md,
       });
-      if (base.id) {
-        await svc.tasks.update({ ...body, id: base.id });
+      if (this.editId) {
+        await svc.tasks.update({ ...body, id: this.editId });
         toast('编辑成功', 'success');
       } else {
         const [seller, staff] = await Promise.all([getSellerInfo(), getStaffInfo()]);
         body.seller = { id: seller.id, name: seller.name, type: 'VINCI_UC_USER', metadata: {} };
         body.owner = staff;
         const res = await svc.tasks.create(body);
-        if (res && res.data && res.data.id) await svc.tasks.open(res.data.id).catch(() => {});
-        toast('创建成功', 'success');
+        return openCreated(this, svc.tasks, res && res.data && res.data.id, () => {
+          toast('创建成功', 'success');
+          setTimeout(() => types.backAfterSave(this.from, this.type), 600);
+        });
       }
       setTimeout(() => types.backAfterSave(this.from, this.type), 600);
     } catch (e) {

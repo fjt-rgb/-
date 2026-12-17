@@ -5,6 +5,7 @@
  */
 const svc = require('../../services/shop');
 const { openPage, go } = require('../../utils/nav');
+const { lastDays } = require('../../utils/util');
 const { R, isAdmin, extraGroups } = require('./lib');
 
 const F = 'https://fbbc.cdn.bcebos.com';
@@ -29,6 +30,12 @@ const CHART = {
 const DATES = ['近7天', '近30天'];
 
 function monthStart() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); }
+
+function gridCount(value) {
+  if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) return null;
+  const count = Number(value);
+  return Number.isFinite(count) ? count : null;
+}
 
 Page({
   data: {
@@ -78,35 +85,44 @@ Page({
   },
 
   async loadChart(k) {
-    const c = this.data.chart[k];
-    const cfg = CHART[k];
+    const dateType = this.data.chart[k].date === 0 ? 7 : 30;
+    this.chartRequests = this.chartRequests || {};
+    const request = this.chartRequests[k] = {};
     this.setData({ [`chart.${k}.state`]: 'loading' });
     try {
-      const rows = await svc.statRows(cfg.api, { dateType: c.date === 0 ? 7 : 30 });
+      const rows = await svc.statRows(CHART[k].api, { dateType });
+      if (request !== this.chartRequests[k]) return;
       this.rows = this.rows || {};
       this.rows[k] = rows;
-      this.paint(k, 'ready');
-    } catch (e) { this.setData({ [`chart.${k}.state`]: 'error' }); }
+      this.paint(k);
+    } catch (error) {
+      if (request === this.chartRequests[k]) this.setData({ [`chart.${k}.state`]: 'error' });
+    }
   },
-  paint(k, state) {
-    const rows = (this.rows && this.rows[k]) || [];
-    const c = this.data.chart[k];
-    const key = CHART[k].keys[c.target];
+  paint(chartKey) {
+    const rows = ((this.rows && this.rows[chartKey]) || []).filter(Boolean);
+    const { target, date } = this.data.chart[chartKey];
+    const { keys, names } = CHART[chartKey];
+    const field = keys[target];
+    const isGrid = chartKey === 'grid';
+    let labels = rows.map((row) => row.month || row.date || row.stat_date || '');
+    if (isGrid && !labels.length) labels = lastDays(date === 0 ? 7 : 30);
+    const values = rows.map((row) => isGrid ? gridCount(row[field]) : Number(row[field]) || 0);
     this.setData({
-      [`chart.${k}.x`]: rows.map((r) => r.month || r.date || ''),
-      [`chart.${k}.series`]: [{ name: CHART[k].names[c.target], data: rows.map((r) => Number(r[key]) || 0), color: 0 }],
-      [`chart.${k}.state`]: rows.length ? state : 'empty',
+      [`chart.${chartKey}.x`]: labels,
+      [`chart.${chartKey}.series`]: [{ name: names[target], data: values, color: 0 }],
+      [`chart.${chartKey}.state`]: isGrid || rows.length ? 'ready' : 'empty',
     });
   },
   onDate(e) {
     const k = e.currentTarget.dataset.k;
     this.setData({ [`chart.${k}.date`]: e.detail.index });
-    this.loadChart(k);
+    return this.loadChart(k);
   },
   onTarget(e) {
     const k = e.currentTarget.dataset.k;
     this.setData({ [`chart.${k}.target`]: e.detail.index });
-    this.paint(k, 'ready');
+    if (this.data.chart[k].state === 'ready') this.paint(k);
   },
   onRetryChart(e) { this.loadChart(e.currentTarget.dataset.k); },
 
@@ -123,7 +139,7 @@ Page({
   onTab(e) { this.setData({ current: e.detail.index, tab: TABS[e.detail.index] }); },
 
   onCreate() {
-    if (this.data.current === 1) { this.openDirty(`${R.classify}?kind=grid&create=1`); return; }
+    if (this.data.current === 1) { this.onGrids(); return; }
     openPage(`/compon/type-list/index?mode=pick&type=SHOP_TYPE_MANAGE&headTitle=${encodeURIComponent('选择类型')}`, {
       extraGroups: extraGroups(), gotoUrl: `${R.edit}?from=index`,
     }).catch(() => {});

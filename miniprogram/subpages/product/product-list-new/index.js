@@ -90,6 +90,8 @@ Page({
   },
 
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
+    if (pageNum === 1 && this.data.checkedCount) this.onClearCheck();
     const { view, nameLike, catalogId, shopTypeIdx } = this.data;
     const params = { pageNum, pageSize };
     if (nameLike) params.nameLike = nameLike;
@@ -106,6 +108,7 @@ Page({
     if (this.shopId) params.shopId = this.shopId;
     if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
     const res = await svc.listPlatform(params, { silent: true });
+    if (seq !== this._seq) return res;
     if (pageNum === 1 || !this.raws) this.raws = {};
     (res.data || []).forEach((r) => { this.raws[r.id] = r; });
     return { data: (res.data || []).map((p) => this.decorate(p)), total: res.total || 0 };
@@ -139,6 +142,7 @@ Page({
   onListTotal(total) { wx.setNavigationBarTitle({ title: `${this.titleBase}（${total}）` }); },
   /** G8：清除全部筛选 */
   onClear() {
+    this.selectAllComponents('.product-search').forEach((bar) => bar.reset());
     this.type = '';
     this.tags = [];
     this.setData({ catalogId: '', nameLike: '', typeIdx: 0, typeValue: '', shopTypeIdx: 0, tagText: '不限标签' });
@@ -193,7 +197,9 @@ Page({
     try {
       await svc.setStatus(item.id, on ? 'on' : 'off');
       const status = on ? 'ON' : 'OFF';
-      this.setData({ [`list[${i}].status`]: status, [`list[${i}].statusName`]: svc.STATUS[status] });
+      const index = this.data.list.findIndex((row) => row.id === item.id);
+      if (this.raws && this.raws[item.id]) this.raws[item.id].status = status;
+      if (index >= 0) this.setData({ [`list[${index}].status`]: status, [`list[${index}].statusName`]: svc.STATUS[status] });
       toast('操作成功', 'success');
     } catch (err) { /* 请求层已提示 */ }
   },
@@ -249,9 +255,13 @@ Page({
     const r = await openPage(TAG_URL('选择商品标签'), { selected: [] }).catch(() => null);
     if (!r || !(r.list || []).length) return;
     const add = r.list.map((t) => ({ ...t, eid: t.id, metadata: { ...(t.metadata || {}), code: 'PRODUCT_TAG' } }));
+    if (ids.some((id) => !this.data.checked[id] || !this.raws || !this.raws[id])) {
+      toast('列表已变化，请重新选择');
+      return;
+    }
     wx.showLoading({ title: '请稍后', mask: true });
     // C8：追加，按 id 去重
-    const res = await Promise.allSettled(ids.map((id) => {
+    const res = await Promise.allSettled(ids.map(async (id) => {
       const p = this.raws[id];
       const old = p.tags || [];
       const merged = old.concat(add.filter((t) => !old.some((o) => (o.eid || o.id) === t.id || o.id === t.id)));

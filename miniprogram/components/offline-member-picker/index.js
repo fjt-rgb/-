@@ -23,13 +23,20 @@ Component({
   },
   methods: {
     async fetchPage({ pageNum, pageSize }) {
+      const seq = this._seq;
+      const changes = this.pendingGroups = new Map();
       const res = await this.k.members({ keyword: this.data.keyword, pageNum, pageSize });
-      const rows = res.data || [];
+      if (seq !== this._seq) return res;
+      const rows = (res.data || []).map((row) => {
+        const group = changes.get(row.id);
+        return group ? { ...row, catalog: group, catalogs: [group] } : row;
+      });
+      this.pendingGroups = null;
       this.rows = pageNum === 1 ? rows : (this.rows || []).concat(rows);
       const added = pageNum === 1 ? {} : { ...this.data.added };
       rows.forEach((r) => { added[r.id] = this.k.inGroup(r, this.data.pid); });
       this.setData({ cards: this.rows.map(this.k.card), added });
-      return res;
+      return { ...res, data: rows };
     },
     onSearch(e) { this.setData({ keyword: e.detail.value || '' }); this.reload(); },
     async onToggle(e) {
@@ -55,10 +62,14 @@ Component({
       try {
         const g = { id: this.data.pid, name: this.data.name };
         await (join ? this.k.join(row, g) : this.k.leave(row));
-        const idx = this.rows.indexOf(row);
-        const next = join ? { ...row, catalog: g, catalogs: [g] } : { ...row, catalog: { id: 'default', name: '默认分组' }, catalogs: [{ id: 'default', name: '默认分组' }] };
-        this.rows[idx] = next;
-        this.setData({ [`added.${row.id}`]: join });
+        const group = join ? g : { id: 'default', name: '默认分组' };
+        if (this.pendingGroups) this.pendingGroups.set(row.id, group);
+        const idx = this.rows.findIndex((item) => item.id === row.id);
+        if (idx >= 0) {
+          const next = { ...this.rows[idx], catalog: group, catalogs: [group] };
+          this.rows[idx] = next;
+          this.setData({ [`list[${idx}]`]: next, [`cards[${idx}]`]: this.k.card(next), added: { ...this.data.added, [row.id]: join } });
+        }
         toast(join ? '添加成功' : '移除成功');
         this.triggerEvent('change', { id: row.id, join });
       } catch (e) {

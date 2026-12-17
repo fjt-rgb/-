@@ -39,7 +39,9 @@
           <image class="ev-img" src="{{item.cover}}" mode="aspectFill" />
           <view class="ev-main"><view class="ev-name ellipsis">{{item.name}}</view><view class="ev-time">创建时间：{{item.createdText}}</view></view>
         </view>
-        <view wx:if="{{!subs.length}}" class="ev-none">暂无子任务</view>
+        <view wx:if="{{subsState === 'loading'}}" class="ev-none">子任务加载中…</view>
+        <view wx:elif="{{subsState === 'error'}}" class="ev-all" hover-class="hover" bindtap="loadSubs">{{subs.length ? '子任务刷新失败，已保留上次结果' : '子任务加载失败'}}，点击重试</view>
+        <view wx:elif="{{!subs.length}}" class="ev-none">暂无子任务</view>
         <view wx:else class="ev-all" hover-class="hover" bindtap="onAllSubs">查看全部子任务<view class="chev"></view></view>
       </view>
     </view>

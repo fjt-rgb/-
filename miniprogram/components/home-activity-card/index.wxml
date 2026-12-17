@@ -5,8 +5,12 @@
     <view class="item"><view class="num na">—</view><view class="name">门店数</view></view>
     <view class="item"><view class="num na">—</view><view class="name">采购业绩</view></view>
   </view>
-  <chart-block names="{{newNames}}" date="{{newDate}}" na bind:date="onNewDate" />
-  <chart-block names="{{allNames}}" date="{{allDate}}" na bind:date="onAllDate" last="{{!guide.length && !activity.metadata.marketShopId}}" />
+  <empty wx:if="{{partnerState === 'error'}}" type="error" text="合作计划统计加载失败" bind:action="load" />
+  <view hidden="{{partnerState === 'error'}}">
+    <view class="name">按当前已审核通过的合作记录统计，申请日期截至昨日</view>
+    <chart-block names="{{newNames}}" date="{{newDate}}" x="{{newChart.x}}" series="{{newChart.series}}" loading="{{partnerState === 'loading'}}" bind:date="onNewDate" bind:target="onNewMetric" />
+    <chart-block names="{{allNames}}" date="{{allDate}}" x="{{allChart.x}}" series="{{allChart.series}}" loading="{{partnerState === 'loading'}}" bind:date="onAllDate" bind:target="onAllMetric" last="{{!guide.length && !activity.metadata.marketShopId}}" />
+  </view>
   <view wx:if="{{guide.length}}" class="sec">
     <view class="sec-title">
       <text>服务指引</text>

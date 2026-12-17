@@ -1,6 +1,7 @@
 {
   "navigationStyle": "custom",
   "usingComponents": {
+    "empty": "/components/empty/index",
     "nav-header": "/components/nav-header/index",
     "tabs": "/components/tabs/index",
     "card": "/components/card/index",

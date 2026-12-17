@@ -9,6 +9,11 @@ const cnet = require('../../../../services/cnet');
 const { getSellerId } = require('../../../../utils/seller');
 const { onInit } = require('../../../../utils/nav');
 
+function contactRow(staff) {
+  const displayName = staff.realName || staff.name || staff.nickName || '未命名员工';
+  return { ...staff, displayName, avatarInitial: String(displayName).slice(0, 1) };
+}
+
 Page({
   behaviors: [pagedList],
   data: { type: 'radio', nameLike: '', init: [], checked: {}, checkedCount: 0, sellerId: '', allOn: false },
@@ -16,33 +21,47 @@ Page({
     this.pageSize = 20;
     this.pool = {};
     const nameLike = q.search === 'true' && q.searchValue ? decodeURIComponent(q.searchValue) : '';
-    this.setData({ type: q.type === 'checked' ? 'checked' : 'radio', nameLike, sellerId: await getSellerId().catch(() => '') });
+    this.setData({ contactView: q.view === 'contacts', type: q.type === 'checked' ? 'checked' : 'radio', nameLike });
+    this.setData({ sellerId: await getSellerId().catch(() => '') });
     onInit(this, (list) => {
-      const init = Array.isArray(list) ? list : [];
+      const init = Array.isArray(list) ? list.filter(Boolean) : [];
       const checked = {};
       init.forEach((s) => { if (s && s.nickName) { checked[s.nickName] = true; this.pool[s.nickName] = s; } });
-      this.setData({ init, checked, checkedCount: Object.keys(checked).length });
+      this.setData({ init: this.data.contactView ? init.map(contactRow) : init });
+      this.syncChecked(checked);
     });
     this.reload();
   },
   onPullDownRefresh() { this.reload(); },
   onReachBottom() { this.loadMore(); },
   async fetchPage({ pageNum, pageSize }) {
+    const seq = this._seq;
     const name = this.data.nameLike;
+    if (pageNum === 1) this.setData({ partial: false });
     let res;
     if (name) {
       if (pageNum > 1) return { data: [], total: this.data.list.length };
       const ids = await cnet.searchStaffIds(name, this.data.sellerId);
-      if (!ids.length) return { data: [], total: 0 };
-      const parts = await Promise.all(ids.map((id) => cnet.listStaffs({ pageNum: 1, pageSize: 10, wxUserids: id }).catch(() => ({ data: [] }))));
+      if (seq !== this._seq) return;
+      const results = await Promise.allSettled(ids.map((id) => cnet.listStaffs({ pageNum: 1, pageSize: 10, wxUserids: id })));
+      if (seq !== this._seq) return;
+      const parts = results.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+      if (ids.length && !parts.length) throw new Error('员工档案查询失败');
+      this.setData({ partial: parts.length !== ids.length });
       const seen = {}; const data = [];
       parts.forEach((p) => (p.data || []).forEach((s) => { if (!seen[s.nickName]) { seen[s.nickName] = 1; data.push(s); } }));
       res = { data, total: data.length };
     } else {
       res = await cnet.listStaffs({ pageNum, pageSize });
     }
+    if (seq !== this._seq) return res;
     (res.data || []).forEach((s) => { this.pool[s.nickName] = s; });
-    return res;
+    this.syncChecked(this.data.checked, (pageNum === 1 ? [] : this.data.list).concat(res.data || []));
+    return this.data.contactView ? { ...res, data: (res.data || []).map(contactRow) } : res;
+  },
+  syncChecked(checked, visible = this.data.list) {
+    const allOn = visible.length > 0 && visible.every((staff) => checked[staff.nickName]);
+    this.setData({ checked, checkedCount: Object.keys(checked).length, allOn });
   },
   onSearch(e) { this.setData({ nameLike: (e.detail.value || '').trim() }); this.reload(); },
   onToggle(e) {
@@ -51,20 +70,26 @@ Page({
     let checked = { ...this.data.checked };
     if (this.data.type === 'radio') checked = checked[s.nickName] ? {} : { [s.nickName]: true };
     else if (checked[s.nickName]) delete checked[s.nickName]; else checked[s.nickName] = true;
-    this.setData({ checked, checkedCount: Object.keys(checked).length });
+    this.syncChecked(checked);
   },
   onAll(e) {
     const on = e.detail.value;
     const checked = { ...this.data.checked };
     this.data.list.forEach((s) => { if (on) checked[s.nickName] = true; else delete checked[s.nickName]; });
-    this.setData({ checked, checkedCount: Object.keys(checked).length, allOn: on });
+    this.syncChecked(checked);
   },
   onCancel() { wx.navigateBack(); },
+  onUnload() {
+    if (!this.data.contactView || this.didPick) return;
+    const channel = this.getOpenerEventChannel && this.getOpenerEventChannel();
+    if (channel) channel.emit('picked', null);
+  },
   onOk() {
     const arr = Object.keys(this.data.checked).map((n) => this.pool[n]).filter(Boolean);
     if (this.data.type === 'radio' && arr.length !== 1) { wx.showToast({ title: '请勾选一条数据哦', icon: 'none' }); return; }
     if (this.data.type === 'checked' && !arr.length) { wx.showToast({ title: '请勾选员工', icon: 'none' }); return; }
     const ch = this.getOpenerEventChannel && this.getOpenerEventChannel();
+    this.didPick = true;
     if (ch && ch.emit) { ch.emit('staffList', arr); ch.emit('picked', arr); }
     wx.navigateBack();
   },

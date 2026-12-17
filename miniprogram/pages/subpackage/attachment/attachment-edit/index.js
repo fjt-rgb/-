@@ -78,7 +78,8 @@ Page({
       out.link = f.link;
       out.linkExpire = +f.linkExpire;
       out.linkTrackConfig = {
-        urlTitle: f.urlTitle, urlDesc: f.urlDesc, urlPic: f.imageUrl, saveAsRadarLink: false,
+        ...(f.linkTrackConfig || {}),
+        urlTitle: f.urlTitle, urlDesc: f.urlDesc, urlPic: f.imageUrl, saveAsRadarLink: !!f.saveAsRadarLink,
         advance: !!(f.urlDesc && f.urlTitle && f.imageUrl),
       };
     }

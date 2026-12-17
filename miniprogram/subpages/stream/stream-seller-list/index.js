@@ -55,11 +55,25 @@ Page({
   /** 某上下游的下游商家：按 actors 逐个取详情（名称搜索在前端过滤） */
   async fetchActors(pageNum, pageSize) {
     const ids = this.actorIds || [];
-    const slice = ids.slice((pageNum - 1) * pageSize, pageNum * pageSize);
-    const rows = await Promise.all(slice.map((id) => svc.getSeller(id, { silent: true }).then((r) => r.data).catch(() => null)));
-    const kw = this.kw;
-    const data = rows.filter(Boolean).filter((x) => !kw || (x.name || '').includes(kw)).map((x) => { this.raws[x.id] = x; return sellerView(x); });
-    return { total: kw ? data.length : ids.length, data };
+    const keyword = this.kw;
+    if (pageNum === 1 || !this.actorSearch || this.actorSearch.keyword !== keyword) {
+      this.actorSearch = { keyword, offset: 0, matches: [] };
+    }
+    const search = this.actorSearch;
+    const end = pageNum * pageSize;
+    while (search.offset < ids.length && search.matches.length < end) {
+      const batchIds = ids.slice(search.offset, search.offset + Math.min(8, end - search.matches.length));
+      const rows = await Promise.all(batchIds.map((id) => svc.getSeller(id, { silent: true }).then((res) => res.data)));
+      if (search !== this.actorSearch) return { total: 0, data: [] };
+      search.offset += batchIds.length;
+      rows.forEach((item) => {
+        if (item && (!keyword || (item.name || '').includes(keyword))) {
+          this.raws[item.id] = item;
+          search.matches.push(sellerView(item));
+        }
+      });
+    }
+    return { total: search.matches.length + ids.length - search.offset, data: search.matches.slice(end - pageSize, end) };
   },
   onPullDownRefresh() { if (this.data.denied) { wx.stopPullDownRefresh(); return; } this.reload(); },
   onReachBottom() { if (!this.data.denied) this.loadMore(); },

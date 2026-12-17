@@ -19,6 +19,18 @@ async function getSellerInfo(force = false) {
   return sellerCache;
 }
 
+/** 客户 Tab 只需要企业类型。已有资料可复用，兜底请求不附带统计。 */
+function getCachedSellerType(id) {
+  return sellerCache && sellerCache.id === id ? sellerCache.type : undefined;
+}
+
+async function getSellerType(id) {
+  const cached = getCachedSellerType(id);
+  if (cached) return cached;
+  const res = await request({ url: `/sc/v1/sellers/${id}`, silent: true, timeout: 6000, retryOnTimeout: false });
+  return res && res.data && res.data.type;
+}
+
 async function getStaffInfo() {
   const s = await login();
   return s.staff;
@@ -30,4 +42,4 @@ async function getStaffPosition() {
   return (staff && staff.position) || '';
 }
 
-module.exports = { getSellerId, getSellerInfo, getStaffInfo, getStaffPosition };
+module.exports = { getSellerId, getSellerInfo, getCachedSellerType, getSellerType, getStaffInfo, getStaffPosition };

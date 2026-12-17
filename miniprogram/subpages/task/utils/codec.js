@@ -29,8 +29,12 @@ const mediaQr = (media) => ((media || []).find((m) => m.type === 'IMAGE' && m.ti
 /** 写回 media（不原地改） */
 function setMedia(media, kind, value) {
   const list = (media && media.length ? media : initMedia()).map((m) => ({ ...m }));
-  const idx = list.findIndex((m) => (kind === 'doc' ? m.type === 'DOCUMENT' && m.title === 'DOCUMENT'
+  let idx = list.findIndex((m) => (kind === 'doc' ? m.type === 'DOCUMENT' && m.title === 'DOCUMENT'
     : kind === 'cover' ? m.type === 'IMAGE' && m.layout === 'COVER' : m.type === 'IMAGE' && m.title === 'BIG_IMAGE'));
+  if (idx < 0 && value) {
+    const defaults = initMedia();
+    idx = list.push(defaults[{ cover: 0, doc: 1, qr: 2 }[kind]]) - 1;
+  }
   if (idx > -1) { if (kind === 'doc') list[idx].text = value; else list[idx].url = value; }
   return list;
 }

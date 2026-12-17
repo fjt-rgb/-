@@ -3,7 +3,7 @@
 <!-- 菜单视图（原 product-shop-list）：一张白卡内搜索、筛选、计数与行列表 -->
 <view wx:elif="{{view === 'menu'}}" class="page">
   <view class="panel">
-    <search-bar variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <search-bar class="product-search" variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
     <view class="drops">
       <picker class="drop-wrap" range="{{shopTypeNames}}" value="{{shopTypeIdx}}" bindchange="onShopType">
         <view class="drop"><text class="ellipsis">{{shopTypeNames[shopTypeIdx]}}</text><view class="down"></view></view>
@@ -26,7 +26,7 @@
   <filter-grid wx:if="{{gridMode === 'type'}}" tabs="{{['商品类型']}}" items="{{typeItems}}" value="{{typeValue}}" collapse="{{2}}" bind:change="onTypeGrid" />
   <filter-grid wx:else items="{{catalogItems}}" value="{{catalogId}}" bind:change="onCatalog" />
   <view class="panel">
-    <search-bar variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
+    <search-bar class="product-search" variant="filter" placeholder="请输入名称" value="{{nameLike}}" bind:search="onSearch" />
     <view class="drops">
       <picker class="drop-wrap" range="{{typeNames}}" value="{{typeIdx}}" bindchange="onType">
         <view class="drop"><text class="ellipsis">{{typeNames[typeIdx]}}</text><view class="down"></view></view>

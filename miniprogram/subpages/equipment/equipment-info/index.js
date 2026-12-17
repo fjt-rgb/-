@@ -49,13 +49,22 @@ Page({
   },
   /** 最近 20 次巡检：第一条为当前状态，统计各项异常次数 */
   async loadRecords() {
+    const request = this.recordsRequest = {};
     try {
       const res = await equip.inspections.list({ deviceId: this.id, pageNum: 1, pageSize: 20 }, { silent: true });
+      if (request !== this.recordsRequest) return;
       const rows = res.data || [];
       const items = (this.data.d && this.data.d.checkItems) || [];
       const counts = items.map(() => 0);
       rows.forEach((r) => {
-        json(r.metadata && r.metadata.additionalProp1, []).forEach((x, i) => { if (x && x.status === false && i < counts.length) counts[i] += 1; });
+        const checks = json(r.metadata && r.metadata.additionalProp1, []);
+        if (!Array.isArray(checks)) return;
+        checks.forEach((check) => {
+          if (!check || check.status !== false) return;
+          const matches = items.map((item, index) => ({ item, index })).filter(({ item }) =>
+            check.id != null && item.id != null ? item.id === check.id : check.name && item.name === check.name);
+          if (matches.length === 1) counts[matches[0].index] += 1;
+        });
       });
       const top = rows[0];
       this.setData({
@@ -112,7 +121,7 @@ Page({
     } catch (e) { wx.hideLoading(); }
   },
   onLatest() { if (this.data.latest) go(`/subpages/equipment/equipment-inspection-info/index?id=${this.data.latest.id}`); },
-  onRecords() { go(`/subpages/equipment/equipment-inspection-record/index?id=${this.id}`); },
+  onRecords() { this.dirty = true; go(`/subpages/equipment/equipment-inspection-record/index?id=${this.id}`); },
   onInspect() { this.dirty = true; go(`/subpages/equipment/equipment-inspection/index?id=${this.id}`); },
   noop() {},
 });

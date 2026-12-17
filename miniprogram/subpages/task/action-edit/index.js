@@ -123,18 +123,20 @@ Page({
     if (this.data.saving) return;
     const msg = this.validate();
     if (msg) { toast(msg); return; }
-    const f = this.data.form;
+    const f = this.savedAction || JSON.parse(JSON.stringify(this.data.form));
     const config = {
       executeTime: `${f.date} ${f.time}`, repeat: f.repeat, repeatType: f.repeatType, repeatValue: f.repeatValue,
       stopDate: f.stopDate ? new Date(f.stopDate.replace(/-/g, '/')).getTime() : null, stopRepeat: f.stopRepeat, stopTimes: f.stopTimes,
     };
     this.setData({ saving: true });
     try {
-      await svc.fb({
+      if (!this.savedAction) await svc.fb({
         api: '/plan/c/addOrUpdate', userId: this.userId, id: f.id, crowdId: f.crowdId, planName: f.planName, config,
         actions: { actions: [{ code: 'GroupSend', name: '群发', value: { message: JSON.stringify({ content: f.content, attachments: f.attachments }) } }] },
       });
       if (!this.data.id) {
+        this.savedAction = f;
+        if (!this.linkedTaskId) {
         const [session, seller] = await Promise.all([login(), getSellerInfo()]);
         const now = new Date();
         const res = await svc.tasks.create({
@@ -149,11 +151,19 @@ Page({
           },
         });
         // 原提交体写 plan:{id,name}（非 Task 字段）且 metadata 拼成 metadate，任务实际不挂计划；这里显式挂到计划
-        const newId = res && res.data && res.data.id;
-        if (newId && this.planId) await svc.tasks.addPlan(newId, this.planId).catch(() => {});
+          this.linkedTaskId = res && res.data && res.data.id;
+          if (!this.linkedTaskId) {
+            toast('未返回任务编号，请返回计划核对');
+            return;
+          }
+        }
+        if (this.planId) await svc.tasks.addPlan(this.linkedTaskId, this.planId);
       }
       toast('发布成功', 'success');
       setTimeout(() => wx.navigateBack(), 600);
-    } catch (e) { this.setData({ saving: false }); }
+    } catch (error) {
+      this.setData({ saving: false });
+      if (this.savedAction) toast('动作已保存，请重试关联任务');
+    }
   },
 });

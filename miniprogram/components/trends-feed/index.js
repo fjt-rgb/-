@@ -7,7 +7,7 @@
  */
 const { go } = require('../../utils/nav');
 const { isQy } = require('../../utils/env');
-const { pad } = require('../../utils/util');
+const { pad, toDate } = require('../../utils/util');
 
 const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 const LINKS = {
@@ -31,8 +31,6 @@ function objectName(meta) {
   if (md && typeof md === 'object' && md.name) return md.name;
   return '未查询到相关信息';
 }
-
-const toDate = (v) => new Date(typeof v === 'string' ? v.replace(/-/g, '/') : v);
 
 /** 副标题：target_dto 为数组时取第一项名称 */
 function subName(meta) {

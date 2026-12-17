@@ -13,6 +13,13 @@ const { toast } = require('../../../../utils/util');
 
 const MAX_TIERS = 5;
 const num = (v) => Number(v);
+function cents(value) {
+  const text = String(value).trim();
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) return 0;
+  const [whole, fraction = ''] = text.split('.');
+  const amount = Number(whole + (fraction + '00').slice(0, 2));
+  return Number.isSafeInteger(amount) ? amount : 0;
+}
 const yuanStr = (fen) => (fen == null || fen === '' ? '' : String(Number(((Number(fen) || 0) / 100).toFixed(2))));
 const today = () => svc.day(Date.now());
 
@@ -112,25 +119,45 @@ Page({
     const list = Array.isArray(picked) ? picked : (picked.items || picked.list || []);
     this.setData({ shops: list.map((s) => ({ id: s.id, name: s.name, branchName: s.branchName })) });
     // 选中门店详情含 dineConfig / takeoutConfig
-    const details = await Promise.all(list.slice(0, 20).map((s) => svc.getShop(s.id, { silent: true }).then((r) => r.data).catch(() => null)));
-    this.applyBusiness(details.filter(Boolean));
+    return this.loadBusiness();
+  },
+  async loadBusiness() {
+    const request = this.businessRequest = {};
+    const shops = this.data.shops;
+    this.setData({ businessLoading: true, businessError: false });
+    try {
+      const details = [];
+      for (let offset = 0; offset < shops.length; offset += 6) {
+        const batch = await Promise.all(shops.slice(offset, offset + 6).map((shop) => svc.getShop(shop.id, { silent: true })));
+        if (request !== this.businessRequest) return;
+        if (batch.some((result) => !result.data)) throw new Error('门店详情缺失');
+        details.push(...batch.map((result) => result.data));
+      }
+      this.applyBusiness(details);
+    } catch (error) {
+      if (request === this.businessRequest) this.setData({ businessError: true });
+    } finally {
+      if (request === this.businessRequest) this.setData({ businessLoading: false });
+    }
   },
 
   validate() {
     const { f, tiers, shops } = this.data;
-    if (!f.quantity || num(f.quantity) <= 0) return '发放总量需大于0';
+    if (!Number.isSafeInteger(num(f.quantity)) || num(f.quantity) <= 0) return '发放总量需为正整数';
     if (this.data.isEdit) return num(f.quantity) < (Number(this.raw.usedQuantity) || 0) ? '发放总量不能小于已领用数量' : '';
     if (!f.name.trim()) return '请输入优惠券名称';
     for (let i = 0; i < tiers.length; i += 1) {
       const t = tiers[i];
       if (!t.value || num(t.value) <= 0 || Number.isNaN(num(t.value))) return '优惠金额需大于0';
       if (f.type === 'DISCOUNT' && num(t.value) >= 100) return '折扣需在0-100之间';
+      if (f.type === 'CASH' && !cents(t.value)) return '优惠金额须为正数，最多两位小数';
       if (f.threshold === 'FULL') {
         if (!t.least || num(t.least) <= 0) return i ? '满减额度与优惠金额均需大于0' : '满减金额需大于0';
-        if (f.type === 'CASH' && num(t.least) <= num(t.value)) return '优惠金额要小于满减额度';
+        if (!cents(t.least)) return '满减金额须为正数，最多两位小数';
+        if (f.type === 'CASH' && cents(t.least) <= cents(t.value)) return '优惠金额要小于满减额度';
       }
     }
-    if (f.type === 'DISCOUNT' && (!f.maxReduceFee || num(f.maxReduceFee) <= 0)) return '请输入最高优惠金额!';
+    if (f.type === 'DISCOUNT' && !cents(f.maxReduceFee)) return '最高优惠金额须为正数，最多两位小数';
     if (f.expireType === 'FIX_TIME_RANGE') {
       if (!f.startTime || !f.endTime) return '请选择有效时间';
       if (f.endTime < f.startTime) return '结束时间不能早于开始时间';
@@ -144,12 +171,12 @@ Page({
       sellerId: seller.id, sellerName: seller.name,
       type: f.type, name: f.name.trim(), description: f.description, quantity: num(f.quantity),
       expireType: f.expireType, dailyLimit: -1, getLimit: 1,
-      leastFee: f.threshold === 'FULL' ? Math.round(num(tier.least) * 100) : 0,
-      shops, shareable: f.useRule === 'SHARE',
+      leastFee: f.threshold === 'FULL' ? cents(tier.least) : 0,
+      shops: shops.map((shop) => ({ ...shop })), shareable: f.useRule === 'SHARE',
       metadata: { scene: JSON.stringify(business.filter((b) => b.checked).map((b) => b.value)) },
     };
-    if (f.type === 'CASH') data.reduceFee = Math.round(num(tier.value) * 100);
-    else { data.discount = num(tier.value); data.metadata.maxReduceFee = String(Math.round(num(f.maxReduceFee) * 100)); }
+    if (f.type === 'CASH') data.reduceFee = cents(tier.value);
+    else { data.discount = num(tier.value); data.metadata.maxReduceFee = String(cents(f.maxReduceFee)); }
     if (f.expireType === 'FIX_TIME_RANGE') {
       data.startTime = new Date(`${f.startTime.replace(/-/g, '/')} 00:00:00`).getTime();
       data.endTime = new Date(`${f.endTime.replace(/-/g, '/')} 23:59:59`).getTime();
@@ -160,6 +187,9 @@ Page({
     return data;
   },
   async onSubmit() {
+    if (this.data.saving) return;
+    if (this.data.businessLoading) { toast('正在查询适用业务'); return; }
+    if (this.data.businessError) { toast('请先重试适用业务查询'); return; }
     const msg = this.validate();
     if (msg) { toast(msg); return; }
     this.setData({ saving: true });
@@ -172,21 +202,30 @@ Page({
       } catch (e) { this.setData({ saving: false }); }
       return;
     }
-    const [info, sellerId] = await Promise.all([getSellerInfo().catch(() => null), getSellerId()]);
-    const seller = { id: sellerId, name: (info && (info.corp_name || info.name)) || '' };
+    let seller;
+    let batch;
+    try {
+      batch = this.data.tiers.map((tier) => ({ tier: { ...tier }, body: this.build(tier, {}) }));
+      const [info, sellerId] = await Promise.all([getSellerInfo().catch(() => null), getSellerId()]);
+      if (!sellerId) throw new Error('企业身份缺失');
+      seller = { id: sellerId, name: (info && (info.corp_name || info.name)) || '' };
+    } catch (error) {
+      this.setData({ saving: false });
+      toast('获取企业信息失败，请重试');
+      return;
+    }
     const failed = [];
     let ok = 0;
     let lastErr = '';
-    for (const t of this.data.tiers) {
-      try { await svc.molds.create(this.build(t, seller), { silent: true }); ok += 1; } catch (e) { failed.push(t); lastErr = (e && e.message) || ''; }
+    for (const { tier, body } of batch) {
+      try { await svc.molds.create({ ...body, sellerId: seller.id, sellerName: seller.name }, { silent: true, retryOnTimeout: false }); ok += 1; } catch (error) { failed.push(tier); lastErr = (error && error.message) || ''; }
     }
-    this.setData({ saving: false });
     if (!failed.length) {
       toast('发布成功', 'success');
       setTimeout(() => emitBack(this, true, 'saved'), 600);
       return;
     }
-    this.setData({ tiers: failed });
+    this.setData({ tiers: failed, saving: false });
     wx.showModal({ title: '提示', content: `成功${ok}张，失败${failed.length}张${lastErr ? `（${lastErr}）` : ''}。失败的档位已保留，可修改后重新发布`, showCancel: false });
   },
   onCancel() { wx.navigateBack(); },
