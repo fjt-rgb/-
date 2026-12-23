@@ -1,7 +1,7 @@
 @import "../common.wxss";
 /* 复刻原 shop-edit cardItem：白卡 12rpx 圆角，标题粗体 + 底线；行内分割线缩进；星号在标签后；占位右对齐 */
 .tab-body { padding: 0 24rpx 24rpx; }
-.ecard { margin-top: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.ecard { margin-top: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .ecard-title { padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid rgba(0,0,0,.07); }
 .ecard .row { margin: 0 24rpx; padding: 20rpx 0; min-height: 96rpx; box-sizing: border-box; border-bottom: 1rpx solid rgba(0,0,0,.07); }
 .ecard > .row:last-child { border-bottom: 0; }
@@ -23,7 +23,7 @@
 .sk-block { height: 300rpx; margin-top: 24rpx; }
 .t-hover { opacity: .6; }
 /* 设置：原 managerList */
-.mgr { margin-top: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.mgr { margin-top: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .mgr-row { display: flex; align-items: flex-start; }
 .mgr-icon { flex: none; width: 40rpx; height: 40rpx; margin: 4rpx 24rpx 0 0; }
 .mgr-text { flex: 1; min-width: 0; margin-right: 16rpx; }

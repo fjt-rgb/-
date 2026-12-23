@@ -1,6 +1,6 @@
 /* 伙伴 / 客户管理（原 connect-partners-list、connect-customer-list：Card + AtListItem，角色标签主色底白字） */
 .list { padding: 0 24rpx; }
-.item { display: flex; align-items: center; min-height: 96rpx; margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; box-sizing: border-box; }
+.item { display: flex; align-items: center; min-height: 96rpx; margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); box-sizing: border-box; }
 .hover { background: #f7f8f9; }
 .logo { width: 80rpx; height: 80rpx; flex-shrink: 0; border-radius: 8rpx; background: #f2f2f2; }
 .main { flex: 1; min-width: 0; margin-left: 24rpx; }

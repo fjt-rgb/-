@@ -1,10 +1,10 @@
 /* 制定招商计划（原 connect-plan/index.module.scss：白卡 48 内边距、AtInput 下划线、AtSteps、AtListItem 开关、删除块） */
-.card { margin: 24rpx 0; padding: 40rpx 48rpx 24rpx; background: #fff; border-radius: 16rpx; }
+.card { margin: 24rpx 0; padding: 40rpx 48rpx 24rpx; background: #fff; border-radius: 16rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .q-main { font-size: 32rpx; color: #333; }
 .head { margin-top: 32rpx; font-size: 26rpx; color: #999; }
 .q { padding-top: 24rpx; font-size: 30rpx; color: #333; }
 .ipt { height: 96rpx; font-size: 30rpx; color: #333; border-bottom: 1rpx solid rgba(0, 0, 0, .07); }
 .ph { color: #c0c7d1; }
 .switch-row { display: flex; align-items: center; justify-content: space-between; min-height: 96rpx; padding: 0 24rpx; background: #fff; border-top: 1rpx solid rgba(0, 0, 0, .07); border-bottom: 1rpx solid rgba(0, 0, 0, .07); font-size: 30rpx; color: #333; }
-.del { margin: 24rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 12rpx; background: #fff; color: #ff3c32; font-size: 30rpx; }
+.del { margin: 24rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 12rpx; background: #fff; color: #ff3c32; font-size: 30rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .del-hover { background: #f7f8f9; }

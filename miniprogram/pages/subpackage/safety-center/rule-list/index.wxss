@@ -1,7 +1,7 @@
 /* 原 safety-center/rule-list 样式（managerList / managerItem / addStaff） */
 .page { padding: 24rpx; }
 .label { padding-bottom: 24rpx; font-size: 30rpx; color: #333; }
-.item { padding: 24rpx; margin-bottom: 24rpx; border-radius: 12rpx; background: #fff; font-size: 30rpx; color: #333; }
+.item { padding: 24rpx; margin-bottom: 24rpx; border-radius: 12rpx; background: #fff; font-size: 30rpx; color: #333;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .row { display: flex; align-items: center; }
 .hover { background: #f7f7f7; }
 .staff-list { display: flex; margin: 0 -2%; }

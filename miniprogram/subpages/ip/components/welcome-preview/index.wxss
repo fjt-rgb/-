@@ -2,7 +2,7 @@
 .msg { display: flex; align-items: flex-start; margin-bottom: 24rpx; }
 .msg:last-child { margin-bottom: 0; }
 .av { width: 64rpx; height: 64rpx; border-radius: 8rpx; background: #c9d7e3; flex-shrink: 0; margin-right: 16rpx; }
-.bubble { max-width: 480rpx; background: #fff; border-radius: 8rpx; }
+.bubble { max-width: 480rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .text { padding: 16rpx 20rpx; font-size: 28rpx; color: #333; word-break: break-all; white-space: pre-wrap; }
 .img { width: 200rpx; height: 200rpx; }
 .link { width: 440rpx; padding: 16rpx 20rpx; }

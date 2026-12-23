@@ -34,5 +34,5 @@
 .set-row:last-child { border-bottom: none; }
 .set-row .t-3 { margin-left: 16rpx; }
 .val { max-width: 360rpx; }
-.danger { margin: 40rpx 0; min-height: 96rpx; line-height: 96rpx; text-align: center; background: #fff; border-radius: 12rpx; color: #ff3c32; font-size: 30rpx; }
+.danger { margin: 40rpx 0; min-height: 96rpx; line-height: 96rpx; text-align: center; background: #fff; border-radius: 12rpx; color: #ff3c32; font-size: 30rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .denied { padding-top: 200rpx; }

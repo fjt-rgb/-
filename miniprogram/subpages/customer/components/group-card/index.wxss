@@ -1,5 +1,5 @@
 /* 原 clientele .listItem（Table 卡：白底 12rpx 圆角、细描边、卡间距 24rpx） */
-.gc { margin-bottom: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; }
+.gc { margin-bottom: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .hover { background: #fafafa; }
 .top { display: flex; align-items: center; }
 .nm { flex: 1; font-size: 32rpx; font-weight: bold; color: #333; }

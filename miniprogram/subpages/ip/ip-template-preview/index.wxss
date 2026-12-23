@@ -29,7 +29,7 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .pv-img { display: block; }
 .pv-qr { position: absolute; }
 .cap { padding-top: 32rpx; font-size: 30rpx; font-weight: bold; color: #333; }
-.box { margin: 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; }
+.box { margin: 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .r { display: flex; align-items: center; min-height: 100rpx; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; color: #333; }
 .r:last-child { border-bottom: none; }
 .r-ic { width: 56rpx; height: 56rpx; }

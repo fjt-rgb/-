@@ -1,6 +1,6 @@
 /* 活跃补贴报备（原 connect-report-edit：居中标题 / 说明、居中「报备企业：请选择 ⌄」、6 格服务码、60% 宽报备按钮、AtSteps） */
 .page { padding: 0 24rpx 60rpx; }
-.card { margin-top: 20rpx; padding: 40rpx 32rpx; background: #fff; border-radius: 12rpx; }
+.card { margin-top: 20rpx; padding: 40rpx 32rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .h1 { text-align: center; font-size: 32rpx; font-weight: 600; color: #333; }
 .h2 { margin-top: 12rpx; text-align: center; font-size: 26rpx; color: #999; }
 .seller { display: flex; align-items: center; justify-content: center; min-height: 88rpx; margin-top: 24rpx; font-size: 28rpx; color: #333; border-radius: 8rpx; }
@@ -18,9 +18,9 @@
 .ta { width: 100%; height: 200rpx; margin: 16rpx 0 24rpx; padding: 16rpx; background: #f7f7f7; border-radius: 8rpx; font-size: 28rpx; box-sizing: border-box; }
 .pending { margin-top: 20rpx; text-align: center; font-size: 26rpx; color: #ff3c32; }
 .retry { padding: 8rpx 0; }
-.fail { margin-top: 20rpx; padding: 24rpx; background: #fff1f0; border-radius: 12rpx; color: #ff3c32; font-size: 26rpx; }
+.fail { margin-top: 20rpx; padding: 24rpx; background: #fff1f0; border-radius: 12rpx; color: #ff3c32; font-size: 26rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sellers { height: 60vh; padding: 0 24rpx; box-sizing: border-box; }
-.s-item { display: flex; align-items: center; min-height: 96rpx; margin-bottom: 16rpx; padding: 0 24rpx; border-radius: 12rpx; background: #fff; border: 1rpx solid #ededed; font-size: 28rpx; box-sizing: border-box; }
+.s-item { display: flex; align-items: center; min-height: 96rpx; margin-bottom: 16rpx; padding: 0 24rpx; border-radius: 12rpx; background: #fff; border: 1rpx solid #ededed; font-size: 28rpx; box-sizing: border-box;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .s-hover { background: #f7f8f9; }
 .s-item.off { background: #f7f7f7; color: #999; }
 .s-logo { width: 56rpx; height: 56rpx; margin-right: 16rpx; flex-shrink: 0; border-radius: 8rpx; }

@@ -7,7 +7,7 @@
 .sec { padding: 24rpx 24rpx 12rpx; font-size: 24rpx; color: var(--color-text-3); }
 .list { background: transparent; }
 /* 原 .tagItem：padding 24、白底、圆角 12，行与行之间无间距 */
-.item { display: flex; align-items: center; min-height: 48rpx; padding: 24rpx; border-radius: 12rpx; background: #fff; }
+.item { display: flex; align-items: center; min-height: 48rpx; padding: 24rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .hover { background: #f7f7f7; }
 .ic { width: 36rpx; height: 36rpx; flex: none; }
 .sk-ic { border-radius: 6rpx; background: #f0f0f0; }

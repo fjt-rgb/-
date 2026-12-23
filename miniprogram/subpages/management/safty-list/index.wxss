@@ -1,7 +1,7 @@
 /* 原 safty-list/index.module.scss：.titleItem margin 20 / padding-top 30；.cardItem / .templateItem */
 .page { padding: 0 24rpx 60rpx; }
 .tt { margin: 20rpx 20rpx 0; padding-top: 30rpx; font-size: 28rpx; color: #333; }
-.group { margin-top: 20rpx; padding: 0 24rpx; background: #fff; border-radius: 8rpx; }
+.group { margin-top: 20rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .row { display: flex; align-items: center; min-height: 48rpx; padding: 24rpx 0; border-bottom: 1rpx solid #f0f0f0; }
 .row:last-child { border-bottom: none; }
 .hover { background: #f7f7f7; }

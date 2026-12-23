@@ -1,5 +1,5 @@
 .page { padding: 24rpx; }
-.box { padding: 24rpx; border-radius: 12rpx; background: #fff; }
+.box { padding: 24rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .h { font-size: 30rpx; color: #0476be; }
 .hd { font-size: 24rpx; color: var(--color-text-3); margin-top: 6rpx; }
 .m { flex: 1; min-width: 0; }

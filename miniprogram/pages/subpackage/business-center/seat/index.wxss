@@ -1,10 +1,10 @@
 /* 原 business-center/seat：.shopCard 筛选卡 + .shopItem 席位卡 */
-.search-card { margin: 20rpx 24rpx 0; padding-bottom: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.search-card { margin: 20rpx 24rpx 0; padding-bottom: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .pad { padding: 0 24rpx; }
 /* 原 .shopCardHeader .shopCount：34rpx 深色 */
 .count { padding: 16rpx 24rpx 0; font-size: 32rpx; color: #333; }
 /* 原 .shopItem：名称 32rpx 粗、状态文字色、说明行 26rpx #333 单行省略、右下角时间 */
-.card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .c-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8rpx; }
 .c-name { flex: 1; min-width: 0; font-size: 32rpx; font-weight: bold; color: #333; }
 .st { flex: none; margin-left: 16rpx; font-size: 24rpx; }

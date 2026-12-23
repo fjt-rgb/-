@@ -1,5 +1,5 @@
 /* 原 tag-rule/index.module.scss .cardItem / .scopeTitle */
-.card { margin: 24rpx; padding: 0 0 8rpx; overflow: hidden; background: #fff; border-radius: 12rpx; }
+.card { margin: 24rpx; padding: 0 0 8rpx; overflow: hidden; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .title { padding: 28rpx 24rpx 12rpx; font-size: 30rpx; font-weight: bold; }
 .sk { height: 32rpx; margin: 32rpx 24rpx; border-radius: 6rpx; background: #f0f0f0; }
 .sk.title { width: 30%; }

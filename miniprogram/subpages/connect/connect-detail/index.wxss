@@ -24,7 +24,7 @@
 .chev { width: 14rpx; height: 14rpx; flex-shrink: 0; margin-left: 12rpx; border-top: 3rpx solid #ccc; border-right: 3rpx solid #ccc; transform: rotate(45deg); }
 .tip { padding: 24rpx; text-align: center; font-size: 26rpx; color: #999; }
 .bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 20rpx 24rpx; background: #fff; box-shadow: 0 -1px 10px rgba(0, 0, 0, .1); }
-.menu { display: flex; align-items: center; min-height: 100rpx; padding: 0 32rpx; border-bottom: 1rpx solid rgba(0, 0, 0, .07); font-size: 30rpx; color: #333; background: #fff; }
+.menu { display: flex; align-items: center; min-height: 100rpx; padding: 0 32rpx; border-bottom: 1rpx solid rgba(0, 0, 0, .07); font-size: 30rpx; color: #333; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .menu:last-child { border-bottom: none; }
 .menu-ic { width: 44rpx; height: 44rpx; flex-shrink: 0; margin-right: 24rpx; }
 .hover { background: #f7f8f9; }

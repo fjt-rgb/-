@@ -8,7 +8,7 @@
    颜色 / 圆角 / 描边沿用项目令牌（页底 #f5f6f7、卡片 #fff + #ededed 描边、圆角 12rpx），只调结构与间距。 */
 .blk { margin-top: 32rpx; }
 .blk-title { padding: 0 24rpx 16rpx; font-size: 28rpx; color: var(--color-text-3); }
-.blk-card { margin: 0 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
+.blk-card { margin: 0 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); overflow: hidden; }
 
 /* 行：图标 + 名称 + 箭头（子架构 / 一级列表 / 关联点位共用） */
 .nrow { display: flex; align-items: center; padding: 26rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }

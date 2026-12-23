@@ -2,7 +2,7 @@
 .step { flex: 1; position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
 .line { flex: 1; height: 2rpx; background: var(--color-border); }
 .line.hide { visibility: hidden; }
-.dot { width: 48rpx; height: 48rpx; border-radius: 50%; border: 2rpx solid var(--color-border); color: var(--color-text-3); font-size: 24rpx; display: flex; align-items: center; justify-content: center; background: #fff; }
+.dot { width: 48rpx; height: 48rpx; border-radius: 50%; border: 2rpx solid var(--color-border); color: var(--color-text-3); font-size: 24rpx; display: flex; align-items: center; justify-content: center; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .title { width: 100%; text-align: center; margin-top: 12rpx; font-size: 24rpx; color: var(--color-text-3); }
 .cur .dot { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
 .cur .title { color: var(--color-text); font-weight: 600; }

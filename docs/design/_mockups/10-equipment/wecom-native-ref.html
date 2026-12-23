@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备模块 · 企业微信原生小程序对齐参考稿</title>
+<style>
+/* ============================================================
+   设备模块 · 对齐「企业微信原生小程序」参考稿
+   范围：管理 › 设备（subpages/equipment：首页 2 Tab / 设备列表 / 设备详情 / 分组管理）
+   约束：不改框架 · 不改颜色 · 只调字体 / 圆角 / 描边 / 分割线 / 图标底 / 间距
+   左「当前」= 改造前；右「目标」= 按企微原生实测令牌对齐后（与接龙 / 卡券 / 客户同口径）
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --sub:#ff7007; --ok:#26bf4c; --bad:#ff3c32; --bg:#f5f6f7;
+  --t1:#333; --t3:#999; --line-2:#f2f2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+.lead{color:#666;font-size:14px;line-height:1.75;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules .now{color:#8a94a0}.rules .tar{color:#1a7f7f;font-weight:600}.rules .arrow{color:#c3c9d1;padding:0 4px}
+
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.body{flex:1;overflow:hidden;position:relative}
+
+.now,.tar{--t-card:15px;--t-cardw:700;--t-big:27px;--t-bigw:700;--t-row:15px;
+  --t-stat:16px;--t-statw:500;--t-name:12px;--t-menu:15px;--t-desc:12px;
+  --r-card:4px;--shadow:0 0 1px 1px #ededed;--iconbg:none;--iconpad:0;--iconr:0;--coverr:4px}
+.tar{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-row:15px;
+  --t-stat:17px;--t-statw:600;--t-name:13px;--t-menu:16px;--t-desc:12px;
+  --r-card:6px;--shadow:0 1px 6px rgba(0,0,0,.04);--iconbg:#f2f2f2;--iconpad:4px;--iconr:4px;--coverr:8px}
+
+.ocard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:12px;font-weight:400;color:var(--t3)}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.ochead{background:var(--sub);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.ochead.brand{background:var(--brand)}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:var(--t-name);color:var(--t3);margin-top:4px}
+.big .s .sn{font-weight:400;margin:0 3px}
+
+.row{display:flex;align-items:center;padding:13px 12px;border-top:1px solid var(--line-2);font-size:var(--t-row);color:var(--t1)}
+.row .ri{width:18px;height:18px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:var(--iconr);background:#dfe7ea}
+.tar .row .ri{background:var(--iconbg)}
+.row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.look{display:flex;align-items:center;justify-content:center;height:44px;border-top:1px solid var(--line-2);font-size:13px;color:var(--t3)}
+.look.pl{margin:10px 30%;border:1px solid var(--brand);border-radius:25px;color:var(--brand);height:34px}
+
+.tools{display:flex;flex-wrap:wrap;border-top:1px solid var(--line-2)}
+.tools span{width:50%;display:flex;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line-2);font-size:14px;color:var(--t1)}
+.tools span:nth-child(odd){border-right:1px solid var(--line-2)}
+.tools span i{width:16px;height:16px;padding:var(--iconpad);margin:0 10px 0 2px;border-radius:var(--iconr);background:#dfe7ea;flex:none;display:block}
+.tar .tools span i{background:var(--iconbg)}
+
+.menu{display:flex;align-items:center;background:#fff;padding:14px 12px;border-radius:var(--r-card);box-shadow:var(--shadow);margin:0 12px 10px}
+.menu .mi{width:20px;height:20px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:var(--iconr);background:#dfe7ea}
+.tar .menu .mi{background:var(--iconbg)}
+.menu .mt{font-size:var(--t-menu);font-weight:400;color:var(--t1)}
+.menu .md{font-size:var(--t-desc);color:var(--t3);margin-top:2px;line-height:1.5}
+
+/* 设备卡 */
+.dcard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);margin:0 12px 12px;overflow:hidden;padding:12px}
+.dcard .cover{width:100%;height:125px;border-radius:var(--coverr);background:#eef6f8}
+.dcard .tt{display:flex;align-items:center;margin-top:10px;font-size:15px;font-weight:var(--t-roww,700);color:var(--t1)}
+.now .dcard .tt{font-weight:700}
+.tar .dcard .tt{font-weight:600}
+.dcard .tp{flex:none;margin-left:6px;padding:0 6px;line-height:16px;font-size:10px;font-weight:500;color:#fff;background:var(--warn,#eda150);border-radius:0 6px 0 6px}
+.dcard .bt{display:flex;margin-top:10px;min-height:50px}
+.dcard .lf{width:70%;padding-right:12px;border-right:1px solid #4ed1d1;display:flex;flex-direction:column;justify-content:space-between}
+.dcard .tm{display:flex;align-items:center;flex-wrap:wrap;font-size:var(--t-name);color:var(--t3)}
+.dcard .tags{display:flex;flex-wrap:wrap;margin-top:6px}
+.dcard .tag{margin:0 6px 6px 0;padding:1px 6px;font-size:11px;color:#fff;background:var(--brand);border-radius:3px}
+.dcard .rt{width:30%;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 8px}
+.dcard .rl-t{font-size:var(--t-name);color:var(--t3)}
+.dcard .rl-v{font-size:15px;font-weight:700;color:var(--ok)}
+.dcard .st{width:35px;height:35px;border-radius:6px;background:#eef6f8}
+
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>设备模块 · 企业微信原生小程序对齐参考稿</h1>
+<p class="lead">
+本页是<b>管理 › 设备</b>（<code>subpages/equipment</code>：首页设备 / 管理 2 Tab、设备列表、设备详情）的视觉参考稿。
+左侧「当前」是现状，右侧「目标」是<b>只在字体、圆角、描边、分割线、图标底、间距层面</b>向企业微信原生小程序看齐后的样子。
+</p>
+<p class="note">
+<b>约束</b>：不改框架（结构、卡片划分、模块顺序、入口一律照旧）· 不改颜色（品牌青 #13C2C2 / 模块橙 #FF7007 / 巡检绿 #26BF4C / 异常红 #FF3C32 / 页底 #F5F6F7 全部保留）· 不换图标资源。
+目标：与已完成的接龙 / 卡券 / 客户模块共用同一套企微原生实测令牌，模块间观感一致。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:26%">项</th><th style="width:18%">当前</th><th style="width:6%"></th><th style="width:20%">目标</th><th>依据（真机实测企业微信原生小程序）</th></tr>
+<tr><td>卡片圆角（.ocard / .dcard / .menu / .box）</td><td class="now">4px + 1px 描边</td><td class="arrow">→</td><td class="tar">6px 微圆 + 轻阴影</td><td>像素级实测企微原生卡角约 4–6px、无描边</td></tr>
+<tr><td>卡头字号（.ocard-title）</td><td class="now">15px / 700</td><td class="arrow">→</td><td class="tar">17px / 700</td><td>「客服账号 / 企业全部客户群」等卡头为大号粗体</td></tr>
+<tr><td>大数字（.big）</td><td class="now">27px</td><td class="arrow">→</td><td class="tar">34px</td><td>客户群页「1440 个」为整屏第一视觉</td></tr>
+<tr><td>大数字下方说明（.sm）</td><td class="now">12px 黑</td><td class="arrow">→</td><td class="tar">13px 灰</td><td>次级说明为灰</td></tr>
+<tr><td>设备类型行 / 工具格图标</td><td class="now">17–15px 裸图标</td><td class="arrow">→</td><td class="tar">24px 浅灰圆角底</td><td>企微原生列表行图标都有一层浅灰底</td></tr>
+<tr><td>设备卡标题（.dcard .tt）</td><td class="now">15px / 700</td><td class="arrow">→</td><td class="tar">15px / 600</td><td>企微原生列表行标题为中粗，700 偏硬</td></tr>
+<tr><td>设备卡封面圆角（.cover）</td><td class="now">4px</td><td class="arrow">→</td><td class="tar">8px</td><td>与卡片微圆角同口径放大</td></tr>
+<tr><td>管理项标题（.menu-title）</td><td class="now">15px</td><td class="arrow">→</td><td class="tar">16px</td><td>与卡头拉开一级</td></tr>
+<tr><td>分割线</td><td class="now">通栏</td><td class="arrow">→</td><td class="tar">通栏（保持）</td><td>企微原生卡内分割线通栏，现值已正确</td></tr>
+</table>
+</div>
+
+<!-- ============================ 1. 设备首页 · 设备 Tab ============================ -->
+<h2>一 · 设备首页 · 设备 Tab</h2>
+<p class="note"><code>subpages/equipment/index</code>：橙头头卡 + 创建一个设备（白卡压色块）→ 企业全部设备数（大数字 + 共有设备类型 N 种）→ 设备类型（行列表 + 查看全部胶囊）→ 设备工具（两列格）→ 最新动态。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备</span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">设备</div><div class="ex">对门店各种物理设备统一管理，一站式巡检、监控各种类型的数字化设备。</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部设备数<span class="x">›</span></div>
+          <div class="big"><div class="n">36<span class="u">个</span></div><div class="s">共有设备类型<span class="sn">7</span>种</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">设备类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">收银机</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">扫描枪</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">显示器</span><span class="chev"></span></div>
+          <div class="look pl">查看全部 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">设备工具</div>
+          <div class="tools"><span><i></i>设备分组</span><span><i></i>巡检模板</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:12px;color:#999;font-size:13px">暂无动态</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on">设备</a><a>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备</span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">设备</div><div class="ex">对门店各种物理设备统一管理，一站式巡检、监控各种类型的数字化设备。</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部设备数<span class="x">›</span></div>
+          <div class="big"><div class="n">36<span class="u">个</span></div><div class="s">共有设备类型<span class="sn">7</span>种</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">设备类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">收银机</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">扫描枪</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">显示器</span><span class="chev"></span></div>
+          <div class="look pl">查看全部 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">设备工具</div>
+          <div class="tools"><span><i></i>设备分组</span><span><i></i>巡检模板</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:12px;color:#999;font-size:13px">暂无动态</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on">设备</a><a>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 设备首页 · 管理 Tab ============================ -->
+<h2>二 · 设备首页 · 管理 Tab</h2>
+<p class="note">设备分组 / 设备标签 / 巡检模板等设置项卡。对齐点：微圆角轻阴影、标题 16px、图标浅灰圆角底。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备</span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px">
+        <div class="menu"><span class="mi"></span><div><div class="mt">设备分组</div><div class="md">通过定义不同的设备分组，我们可以结合设备的使用场景对设备进行分组管理</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">设备标签</div><div class="md">通过定义设备标签，我们可以更细分的管理设备。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">巡检模板</div><div class="md">配置巡检项目模板，设备巡检时按模板逐项检查</div></div><span class="chev"></span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a>设备</a><a class="on">管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备</span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px">
+        <div class="menu"><span class="mi"></span><div><div class="mt">设备分组</div><div class="md">通过定义不同的设备分组，我们可以结合设备的使用场景对设备进行分组管理</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">设备标签</div><div class="md">通过定义设备标签，我们可以更细分的管理设备。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">巡检模板</div><div class="md">配置巡检项目模板，设备巡检时按模板逐项检查</div></div><span class="chev"></span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a>设备</a><a class="on">管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 3. 设备列表（含设备卡） ============================ -->
+<h2>三 · 设备列表（含设备卡）</h2>
+<p class="note"><code>equipment/equipment-list</code>：分组格子 → 搜索卡（类型 / 标签下拉、现有设备 N 个）→ 设备卡（封面大图 / 名称 + 类型角标 / 创建时间 + 管理员 / 标签 / 巡检状态 + 状态图标 / 填写巡检）→ 底栏「新增设备 / 批量操作」。对齐点：卡与封面微圆角、标题 600、说明 13px、卡轻阴影。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备列表</span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px 0 0">
+        <div style="margin:0 12px 10px;background:#fff;border-radius:4px;overflow:hidden">
+          <div style="padding:10px 12px;font-size:13px;color:#bbb">🔍 请输入名称</div>
+          <div style="display:flex;border-top:1px solid #eee">
+            <div style="flex:1;text-align:center;padding:10px 0;font-size:13px;color:#999;border-right:1px solid #eee">全部类型 ⌄</div>
+            <div style="flex:1;text-align:center;padding:10px 0;font-size:13px;color:#999">不限标签 ⌄</div>
+          </div>
+          <div style="padding:10px 12px;font-size:17px">现有设备36个</div>
+        </div>
+        <div class="dcard"><div class="cover"></div>
+          <div class="tt"><span class="grow">POS-001 收银机</span><span class="tp">收银机</span></div>
+          <div class="bt"><div class="lf"><div class="tm">○ 2026/09/12 管理员：方景堂</div><div class="tags"><span class="tag">门店A</span><span class="tag">在用</span></div></div>
+            <div class="rt"><div class="rl"><span class="rl-t">巡检状态</span><span class="rl-v">正常</span></div><span class="st"></span></div></div>
+          <div style="display:flex;align-items:center;margin-top:8px"><span class="dots" style="width:28px;height:28px;line-height:19px;text-align:center;background:#f2f2f2;border-radius:4px;font-weight:500">...</span><span style="flex:1"></span><span class="go" style="padding:5px 18px;background:#f2f2f2;border-radius:4px;font-size:14px">填写巡检</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on" style="color:var(--brand)">⊕ 新增设备</a><a>批量操作</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备列表</span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px 0 0">
+        <div style="margin:0 12px 10px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.04)">
+          <div style="padding:10px 12px;font-size:13px;color:#bbb">🔍 请输入名称</div>
+          <div style="display:flex;border-top:1px solid #eee">
+            <div style="flex:1;text-align:center;padding:10px 0;font-size:13px;color:#999;border-right:1px solid #eee">全部类型 ⌄</div>
+            <div style="flex:1;text-align:center;padding:10px 0;font-size:13px;color:#999">不限标签 ⌄</div>
+          </div>
+          <div style="padding:10px 12px;font-size:17px">现有设备36个</div>
+        </div>
+        <div class="dcard"><div class="cover"></div>
+          <div class="tt"><span class="grow">POS-001 收银机</span><span class="tp">收银机</span></div>
+          <div class="bt"><div class="lf"><div class="tm">○ 2026/09/12 管理员：方景堂</div><div class="tags"><span class="tag">门店A</span><span class="tag">在用</span></div></div>
+            <div class="rt"><div class="rl"><span class="rl-t">巡检状态</span><span class="rl-v">正常</span></div><span class="st"></span></div></div>
+          <div style="display:flex;align-items:center;margin-top:8px"><span class="dots" style="width:28px;height:28px;line-height:19px;text-align:center;background:#f2f2f2;border-radius:4px;font-weight:500">...</span><span style="flex:1"></span><span class="go" style="padding:5px 18px;background:#f2f2f2;border-radius:4px;font-size:14px">填写巡检</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on" style="color:var(--brand)">⊕ 新增设备</a><a>批量操作</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 4. 设备详情 ============================ -->
+<h2>四 · 设备详情</h2>
+<p class="note"><code>equipment/equipment-info</code>：青色头卡（图标、名称 ›、门店 · 类型、白色设备码、···）→ 当前设备状态 → 最新动态 → 设备标签（青色实底）→ 巡检项目统计 → 底栏「填写巡检」。对齐点：卡头 17px、卡微圆角轻阴影、标签圆角。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备详情</span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead brand"><div class="ic">🖥</div><div class="tx"><div class="nm">POS-001 收银机</div><div class="ex">飞冰门店2 · 收银机</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">当前设备状态<span class="x" style="color:#26bf4c">正常</span></div></div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:0 12px 12px"><div style="font-size:13px;color:#ff3c32">巡检·异常</div><div style="font-size:12px;color:#999;margin-top:2px">2026/09/12 14:00 · 方景堂</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">设备标签<span class="x">›</span></div>
+          <div style="padding:0 12px 12px"><span style="display:inline-block;padding:1px 6px;font-size:11px;color:#fff;background:var(--brand);border-radius:3px;margin-right:4px">门店A</span><span style="display:inline-block;padding:1px 6px;font-size:11px;color:#fff;background:var(--brand);border-radius:3px">在用</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">巡检项目统计</div>
+          <div style="padding:0 12px 12px;font-size:13px"><div style="display:flex;padding:6px 0;border-bottom:1px solid #f2f2f2"><span style="flex:1">小票打印</span><span style="color:#999">近20次未出现异常</span></div><div style="display:flex;padding:6px 0"><span style="flex:1">扫码枪</span><span style="color:#999">近20次出现过 2 次异常</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on" style="color:var(--brand)">填写巡检</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备详情</span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead brand"><div class="ic">🖥</div><div class="tx"><div class="nm">POS-001 收银机</div><div class="ex">飞冰门店2 · 收银机</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">当前设备状态<span class="x" style="color:#26bf4c">正常</span></div></div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:0 12px 12px"><div style="font-size:13px;color:#ff3c32">巡检·异常</div><div style="font-size:13px;color:#999;margin-top:2px">2026/09/12 14:00 · 方景堂</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">设备标签<span class="x">›</span></div>
+          <div style="padding:0 12px 12px"><span style="display:inline-block;padding:1px 6px;font-size:11px;color:#fff;background:var(--brand);border-radius:5px;margin-right:4px">门店A</span><span style="display:inline-block;padding:1px 6px;font-size:11px;color:#fff;background:var(--brand);border-radius:5px">在用</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">巡检项目统计</div>
+          <div style="padding:0 12px 12px;font-size:13px"><div style="display:flex;padding:6px 0;border-bottom:1px solid #f2f2f2"><span style="flex:1">小票打印</span><span style="color:#999">近20次未出现异常</span></div><div style="display:flex;padding:6px 0"><span style="flex:1">扫码枪</span><span style="color:#999">近20次出现过 2 次异常</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on" style="color:var(--brand)">填写巡检</a></div>
+    </div>
+  </div>
+</div>
+
+<h2>五 · 小程序侧落地清单（建议，未实施）</h2>
+<div class="rules">
+<table>
+<tr><th style="width:34%">文件</th><th style="width:26%">选择器</th><th>改动</th></tr>
+<tr><td><code>subpages/equipment/index.wxss</code></td><td><code>.big</code> / <code>.sm</code> / <code>.type-icon</code> / <code>.tool-icon</code> / <code>.menu</code> / <code>.menu-title</code></td><td>大数字 54rpx → <b>68rpx</b>；说明 24rpx 黑 → <b>26rpx 灰</b>；图标 35/30rpx 裸图 → <b>48rpx 浅灰圆角底</b>；menu 圆角保持 12rpx + 加<b>轻阴影</b>；menu-title 30rpx → <b>32rpx</b></td></tr>
+<tr><td><code>subpages/equipment/index.wxss</code></td><td>模块作用域覆写 <code>.ocard</code> / <code>.ocard-title</code></td><td>与接龙 / 卡券 / 客户同口径：圆角 12rpx + 轻阴影；卡头 34rpx（17px）</td></tr>
+<tr><td><code>subpages/equipment/equipment-list/index.wxss</code></td><td><code>.dcard</code> / <code>.cover</code> / <code>.title</code> / <code>.tm</code> / <code>.box</code></td><td>卡 12rpx 保持 + 描边换<b>轻阴影</b>；封面 8rpx → <b>16rpx</b>；title 700 → <b>600</b>；tm 24rpx → <b>26rpx</b>；搜索卡圆角 12rpx 保持 + <b>轻阴影</b></td></tr>
+<tr><td><code>subpages/equipment/equipment-info/index.wxss</code></td><td>模块作用域覆写 <code>.ocard</code> / <code>.ocard-title</code> / <code>.tag</code></td><td>同口径覆写；标签圆角 → <b>10rpx</b></td></tr>
+<tr><td>其余页面（分组 catalog-list / 巡检系列 / 选人 pick-list / member-picker / 表单 equipment-edit）</td><td>各自 @import 模块基座或页面覆写</td><td>同一套令牌铺开</td></tr>
+</table>
+<p class="note" style="margin-top:10px">
+<b>作用域</b>：全部写在 <code>subpages/equipment/</code> 分包内（模块作用域覆写全局令牌），<b>不改 app.wxss</b>，其它模块零影响 —— 与接龙 / 卡券 / 客户同做法。
+本稿为参考稿（<b>未实施</b>），确认后按清单落地。
+</p>
+</div>
+
+</div>
+</body>
+</html>

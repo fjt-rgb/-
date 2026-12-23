@@ -3,7 +3,7 @@
 /* 原 areaCard：白底 12rpx 圆角 */
 .grid-wrap { margin: 24rpx 24rpx 0; }
 .grid-wrap filter-grid { display: block; }
-.area { margin: 24rpx 24rpx 24rpx; padding: 20rpx 24rpx; background: #fff; border-radius: 12rpx; }
+.area { margin: 24rpx 24rpx 24rpx; padding: 20rpx 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sk-grid { height: 330rpx; }
 .drill-types { display: flex; align-items: center; gap: 16rpx; margin-bottom: 12rpx; }
 .drill-label { font-size: 26rpx; color: #999; margin-right: 8rpx; }
@@ -24,7 +24,7 @@
 .sk-child { height: 84rpx; }
 .nodes-none { text-align: center; font-size: 26rpx; color: #999; padding: 24rpx 0; }
 /* 原 shopCard：白底卡内 搜索 / 类型·标签 / 现有门店 N 家 */
-.shop-box { margin: 0 24rpx; padding: 12rpx; background: #fff; border-radius: 12rpx; }
+.shop-box { margin: 0 24rpx; padding: 12rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .search { border-radius: 8rpx; overflow: hidden; }
 .filter-row { display: flex; align-items: center; border-bottom: 1rpx solid rgba(0,0,0,.07); }
 .filter-cell { flex: 1; min-width: 0; padding: 24rpx 12rpx; }
@@ -34,7 +34,7 @@
 .filter-sep { width: 1rpx; height: 30rpx; background: #e3e3e3; }
 .count { display: flex; align-items: baseline; padding: 24rpx 12rpx 12rpx; font-size: 34rpx; color: #333; }
 .count-sel { margin-left: auto; font-size: 26rpx; color: var(--color-primary); }
-.sk-card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.sk-card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sk-line { height: 32rpx; margin-bottom: 16rpx; }
 .sk-line.short { width: 50%; }
 .sk-box { height: 120rpx; }

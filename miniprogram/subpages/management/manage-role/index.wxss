@@ -1,6 +1,6 @@
 /* 原 manage-role/index.module.scss .managerList / .managerItem / .staffContainer */
 .page { padding: 24rpx; }
-.mitem { margin-bottom: 24rpx; padding: 24rpx; border-radius: 12rpx; background: #fff; }
+.mitem { margin-bottom: 24rpx; padding: 24rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .hover { background: #f7f7f7; }
 .staffs { display: flex; flex-wrap: wrap; margin: 0 -2%; }
 .st { width: 16%; margin: 0 2%; }

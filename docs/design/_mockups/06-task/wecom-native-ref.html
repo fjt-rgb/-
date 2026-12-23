@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务模块 · 企业微信原生小程序对齐参考稿</title>
+<style>
+/* ============================================================
+   任务模块 · 对齐「企业微信原生小程序」参考稿
+   范围：管理 › 任务（任务首页 subpages/task/index：
+         任务 / 计划 / 管理 三个 Tab）
+   约束：不改框架（结构、卡片划分、模块顺序、入口照旧）· 不改颜色
+         （品牌青 #13C2C2 / 模块橙 #FF7007 / 页底 / 灰阶全部保留）
+         只调字体 / 圆角 / 描边 / 分割线 / 图标底 / 间距
+   左「当前」= miniprogram 现状；右「目标」= 对齐后的样子
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --sub:#ff7007; --bg:#f5f6f7;
+  --t1:#333; --t3:#999;
+  --line:rgba(0,0,0,.07); --line-2:#f2f2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+.lead{color:#666;font-size:14px;line-height:1.75;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules .now{color:#8a94a0}.rules .tar{color:#1a7f7f;font-weight:600}.rules .arrow{color:#c3c9d1;padding:0 4px}
+
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column;position:relative}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.body{flex:1;overflow:hidden;position:relative}
+
+/* 字体 + 卡片档：当前 / 目标 */
+.now,.tar{--t-card:15px;--t-cardw:700;--t-big:27px;--t-bigw:700;--t-row:15px;--t-roww:400;
+  --t-stat:16px;--t-statw:500;--t-name:13px;--t-menu:15px;--t-desc:12px;
+  --r-card:4px;--shadow:none;--iconbg:none;--iconpad:0;--iconr:0}
+.tar{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-row:15px;--t-roww:400;
+  --t-stat:17px;--t-statw:600;--t-name:13px;--t-menu:16px;--t-desc:12px;
+  --r-card:6px;--shadow:0 1px 6px rgba(0,0,0,.04);--iconbg:#f2f2f2;--iconpad:4px;--iconr:4px}
+
+.ocard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:12px;font-weight:400;color:var(--t3)}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.ochead{background:var(--sub);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:13px;color:var(--t3);margin-top:4px}
+.big .s .n{margin:0 3px;font-weight:400}
+
+/* 分段控件（企微原生 iOS 药丸式） */
+.seg{display:flex;margin:0 12px 10px;padding:3px;background:#efefef;border-radius:9px}
+.seg span{flex:1;height:30px;line-height:30px;text-align:center;font-size:13px;color:#111;border-radius:7px}
+.seg span.on{background:#fff;font-weight:600}
+
+/* 类型行 */
+.row{display:flex;align-items:center;padding:13px 12px;border-bottom:1px solid var(--line);font-size:var(--t-row);color:var(--t1)}
+.row .ri{width:18px;height:18px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:var(--iconr);background:#dfe7ea}
+.tar .row .ri{background:var(--iconbg)}
+.row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:12px}
+.fold{height:36px;line-height:36px;text-align:center;font-size:13px;color:var(--t3)}
+
+/* 统计灰条 */
+.stat{display:flex;align-items:center;margin:0 12px 12px;padding:14px 0;background:#f7f7f7;border-radius:var(--r-card);text-align:center}
+.stat .c{flex:1;border-right:1px solid #e0e0e0}
+.stat .c:last-child{border-right:none}
+.stat .c .v{font-size:var(--t-stat);font-weight:var(--t-statw);color:var(--t1)}
+.stat .c .l{font-size:var(--t-name);color:var(--t3);margin-top:3px}
+.chartph{height:120px;margin:8px 12px 14px;border-radius:var(--r-card);background:#fafafa;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:13px}
+
+/* 工具：两列 */
+.ops{display:flex;flex-wrap:wrap;border-top:1px solid var(--line-2)}
+.ops span{width:50%;display:flex;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line-2);font-size:var(--t-row);color:var(--t1)}
+.ops span:nth-child(odd){border-right:1px solid var(--line-2)}
+.ops span i{width:15px;height:15px;padding:var(--iconpad);margin:0 10px 0 2px;border-radius:var(--iconr);background:#dfe7ea;flex:none;display:block}
+.tar .ops span i{background:var(--iconbg)}
+
+/* 查看：青色描边胶囊（保持） */
+.look{display:flex;align-items:center;justify-content:center;width:180px;height:32px;margin:8px auto 14px;border:1px solid var(--brand);border-radius:16px;font-size:13px;color:var(--brand)}
+
+/* 管理：独立白卡 */
+.menu{display:flex;align-items:center;background:#fff;padding:14px 12px;border-radius:var(--r-card);box-shadow:var(--shadow);margin:0 12px 12px}
+.menu .mi{width:18px;height:18px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:var(--iconr);background:#dfe7ea}
+.tar .menu .mi{background:var(--iconbg)}
+.menu .mt{font-size:var(--t-menu);font-weight:400;color:var(--t1)}
+.menu .md{font-size:var(--t-desc);color:var(--t3);margin-top:2px;line-height:1.5}
+
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+.tabbar a svg{width:22px;height:22px}
+
+.trends{padding:0 12px 12px}
+.trends .yr{font-size:16px}
+.trends .mo{color:var(--brand);padding:10px 0;font-size:14px}
+.trends .dy{display:flex;margin-bottom:12px}
+.trends .dt{width:15%;padding-top:10px;flex:none}
+.trends .dt b{display:block;font-size:18px;font-weight:400}
+.trends .dt span{font-size:11px}
+.trends .ls{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7;min-width:0}
+.trends .it{padding:10px 0;border-bottom:.5px solid #e3e3e3}
+.trends .it:last-child{border-bottom:0}
+.trends .t1{font-size:13px;color:#999;display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.trends .t2{font-size:15px;font-weight:700;display:flex;gap:8px}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>任务模块 · 企业微信原生小程序对齐参考稿</h1>
+<p class="lead">
+本页是<b>管理 › 任务</b>（任务首页 <code>subpages/task/index</code>：任务 / 计划 / 管理 三个 Tab）的视觉参考稿。
+左侧「当前」是现状，右侧「目标」是<b>只在字体、圆角、描边、分割线、图标底、间距层面</b>向企业微信原生小程序看齐后的样子。
+</p>
+<p class="note">
+<b>约束</b>：不改框架（三 Tab 结构、卡片划分、模块顺序、入口、分段控件、折叠交互一律照旧）· 不改颜色（品牌青 #13C2C2 / 模块橙 #FF7007 / 分段灰底 / 灰阶全部保留）· 不换图标资源。
+目标：两版并排看过去，<b>除字体与形状层级外没有任何区别</b>。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:26%">项</th><th style="width:18%">当前</th><th style="width:6%"></th><th style="width:20%">目标</th><th>依据（真机实测企业微信原生小程序）</th></tr>
+<tr><td>卡片圆角（.ocard 系全局）</td><td class="now">4px + 1px 描边</td><td class="arrow">→</td><td class="tar">6px 微圆 + 轻阴影</td><td>像素级实测企微原生卡角约 4–6px；卡片无描边</td></tr>
+<tr><td>卡头字号（.ocard-title）</td><td class="now">15px / 700</td><td class="arrow">→</td><td class="tar">17px / 700</td><td>企微原生卡头为大号粗体</td></tr>
+<tr><td>大数字（.statis-lg-num）</td><td class="now">27px</td><td class="arrow">→</td><td class="tar">34px</td><td>客户群页「1440 个」为整屏第一视觉</td></tr>
+<tr><td>大数字下方说明（.count-sub）</td><td class="now">12px 黑</td><td class="arrow">→</td><td class="tar">13px 灰</td><td>次级说明为灰色</td></tr>
+<tr><td>统计格数字 / 名称</td><td class="now">16px / 13px</td><td class="arrow">→</td><td class="tar">17px / 13px</td><td>数字加重与名称拉开一级</td></tr>
+<tr><td>类型行图标（.type-icon）</td><td class="now">18px 裸图标</td><td class="arrow">→</td><td class="tar">24px 浅灰圆角底</td><td>企微原生列表行图标都有一层浅灰圆角底</td></tr>
+<tr><td>工具格图标（.op-icon）</td><td class="now">15px 裸图标</td><td class="arrow">→</td><td class="tar">15px + 浅灰圆角底</td><td>尺寸保持，加一层浅灰底（不改图标资源）</td></tr>
+<tr><td>管理项标题（.m-name）</td><td class="now">15px</td><td class="arrow">→</td><td class="tar">16px</td><td>与卡头拉开一级</td></tr>
+<tr><td>管理卡描边</td><td class="now">无阴影</td><td class="arrow">→</td><td class="tar">轻阴影</td><td>与其它模块管理卡统一</td></tr>
+<tr><td>分段控件（.seg）</td><td class="now">灰底白块</td><td class="arrow">→</td><td class="tar">保持（形态已同企微原生药丸分段）</td><td>打卡页分段控件同款，颜色不改</td></tr>
+<tr><td>查看全部胶囊（.look）</td><td class="now">青描边胶囊</td><td class="arrow">→</td><td class="tar">保持</td><td>颜色不改</td></tr>
+<tr><td>分割线</td><td class="now">通栏</td><td class="arrow">→</td><td class="tar">通栏（保持）</td><td>企微原生卡内分割线通栏，现值已正确</td></tr>
+</table>
+</div>
+
+<!-- ============================ 1. 任务 Tab ============================ -->
+<h2>一 · 任务首页 · 任务 Tab</h2>
+<p class="note"><code>subpages/task/index</code>：头卡 → 企业全部任务数（大数字 + 未完成数）→ 任务数据（三格 + 图表）→ 任务类型（分段 + 行列表 + 折叠）→ 自定义任务类型（+ 查看全部胶囊）→ 任务工具（两列）→ 最新动态。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>17:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">任务</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">任务</div><div class="ex">按类型建任务，派发、审核、统计</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部任务数<span class="x">›</span></div>
+          <div class="big"><div class="n">86<span class="u">个</span></div><div class="s" style="color:#333;font-size:12px">目前暂未完成任务数 — 个</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">任务数据</div>
+          <div class="stat"><div class="c"><div class="v">12</div><div class="l">今日新增</div></div><div class="c"><div class="v">30</div><div class="l">本月新增</div></div><div class="c"><div class="v">86</div><div class="l">任务总数</div></div></div>
+          <div class="chartph">任务图表</div>
+        </div>
+        <div class="ocard"><div class="octitle">任务类型</div>
+          <div class="seg"><span class="on" style="background:#fff">企微</span><span>抖音</span><span>媒体</span><span>项目</span></div>
+          <div class="row"><span class="ri"></span><span class="grow">企微朋友圈</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">企微私聊群发</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">企微巡检</span><span class="chev"></span></div>
+          <div class="fold">展开更多</div>
+        </div>
+        <div class="ocard"><div class="octitle">任务类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">自定义巡检</span><span class="chev"></span></div>
+          <div class="look">查看全部 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">任务工具</div>
+          <div class="ops"><span><i></i>任务分组管理</span><span><i></i>任务标签管理</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div class="trends"><div class="yr">2026年</div><div class="mo">12月</div>
+            <div class="dy"><div class="dt"><b>23</b><span>周二</span></div><div class="ls"><div class="it"><div class="t1">✓ 任务动态</div><div class="t2">方景堂 创建任务</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>任务</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>计划</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>17:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">任务</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">任务</div><div class="ex">按类型建任务，派发、审核、统计</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部任务数<span class="x">›</span></div>
+          <div class="big"><div class="n">86<span class="u">个</span></div><div class="s">目前暂未完成任务数 — 个</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">任务数据</div>
+          <div class="stat"><div class="c"><div class="v">12</div><div class="l">今日新增</div></div><div class="c"><div class="v">30</div><div class="l">本月新增</div></div><div class="c"><div class="v">86</div><div class="l">任务总数</div></div></div>
+          <div class="chartph">任务图表</div>
+        </div>
+        <div class="ocard"><div class="octitle">任务类型</div>
+          <div class="seg"><span class="on" style="background:#fff">企微</span><span>抖音</span><span>媒体</span><span>项目</span></div>
+          <div class="row"><span class="ri"></span><span class="grow">企微朋友圈</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">企微私聊群发</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">企微巡检</span><span class="chev"></span></div>
+          <div class="fold">展开更多</div>
+        </div>
+        <div class="ocard"><div class="octitle">任务类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">自定义巡检</span><span class="chev"></span></div>
+          <div class="look">查看全部 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">任务工具</div>
+          <div class="ops"><span><i></i>任务分组管理</span><span><i></i>任务标签管理</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div class="trends"><div class="yr">2026年</div><div class="mo">12月</div>
+            <div class="dy"><div class="dt"><b>23</b><span>周二</span></div><div class="ls"><div class="it"><div class="t1">✓ 任务动态</div><div class="t2">方景堂 创建任务</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>任务</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>计划</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 计划 Tab ============================ -->
+<h2>二 · 任务首页 · 计划 Tab</h2>
+<p class="note">企业全部计划数（大数字）→ 计划类型（分段 + 行列表 + 折叠）→ 计划工具 → 最新动态。对齐点与任务 Tab 相同。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>17:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">任务</span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">计划</div><div class="ex">用计划把多组任务编排成一段时间的工作</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部计划数<span class="x">›</span></div>
+          <div class="big"><div class="n">24<span class="u">个</span></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">计划类型</div>
+          <div class="seg"><span class="on" style="background:#fff">全部</span><span>巡检</span></div>
+          <div class="row"><span class="ri"></span><span class="grow">门店巡检计划</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">卫生检查计划</span><span class="chev"></span></div>
+          <div class="fold">展开更多</div>
+        </div>
+        <div class="ocard"><div class="octitle">计划工具</div>
+          <div class="ops"><span><i></i>计划分组管理</span><span><i></i>计划标签管理</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div class="trends"><div class="yr">2026年</div><div class="mo">12月</div>
+            <div class="dy"><div class="dt"><b>23</b><span>周二</span></div><div class="ls"><div class="it"><div class="t1">✓ 计划动态</div><div class="t2">方景堂 创建计划</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>任务</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>计划</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>17:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">任务</span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">计划</div><div class="ex">用计划把多组任务编排成一段时间的工作</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部计划数<span class="x">›</span></div>
+          <div class="big"><div class="n">24<span class="u">个</span></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">计划类型</div>
+          <div class="seg"><span class="on" style="background:#fff">全部</span><span>巡检</span></div>
+          <div class="row"><span class="ri"></span><span class="grow">门店巡检计划</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">卫生检查计划</span><span class="chev"></span></div>
+          <div class="fold">展开更多</div>
+        </div>
+        <div class="ocard"><div class="octitle">计划工具</div>
+          <div class="ops"><span><i></i>计划分组管理</span><span><i></i>计划标签管理</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div class="trends"><div class="yr">2026年</div><div class="mo">12月</div>
+            <div class="dy"><div class="dt"><b>23</b><span>周二</span></div><div class="ls"><div class="it"><div class="t1">✓ 计划动态</div><div class="t2">方景堂 创建计划</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>任务</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>计划</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 3. 管理 Tab ============================ -->
+<h2>三 · 任务首页 · 管理 Tab</h2>
+<p class="note">独立白卡设置项列表（任务分组管理 / 任务标签管理 / 计划分组管理 / 计划标签管理 等）。对齐点：卡片微圆角轻阴影、标题 16px、图标浅灰圆角底。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>17:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">任务</span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px">
+        <div class="menu"><span class="mi"></span><div><div class="mt">任务分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合任务的场景对任务进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">任务标签管理</div><div class="md">通过定义任务标签，我们可以更加细分的管理任务。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">计划分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合计划的场景对计划进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">计划标签管理</div><div class="md">通过定义计划标签，我们可以更加细分的管理计划。</div></div><span class="chev"></span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>任务</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>计划</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>17:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">任务</span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px">
+        <div class="menu"><span class="mi"></span><div><div class="mt">任务分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合任务的场景对任务进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">任务标签管理</div><div class="md">通过定义任务标签，我们可以更加细分的管理任务。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">计划分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合计划的场景对计划进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="menu"><span class="mi"></span><div><div class="mt">计划标签管理</div><div class="md">通过定义计划标签，我们可以更加细分的管理计划。</div></div><span class="chev"></span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>任务</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>计划</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<h2>四 · 小程序侧落地清单（只改字体与形状，不动框架与颜色）</h2>
+<div class="rules">
+<table>
+<tr><th style="width:34%">文件</th><th style="width:26%">选择器</th><th>改动</th></tr>
+<tr><td rowspan="6"><code>subpages/task/index/index.wxss</code><br><span style="color:#999">（任务首页 3 Tab 全部在此文件）</span></td><td><code>.statis</code> / <code>.statis-num</code> / <code>.statis-name</code></td><td>圆角 8rpx → <b>12rpx</b>；num 32rpx → <b>34rpx</b> 且 weight 500 → <b>600</b>；name 26rpx → <b>26rpx</b> 保持</td></tr>
+<tr><td><code>.type-icon</code>（类型行图标）</td><td>36rpx 裸图 → <b>48rpx 浅灰圆角底</b>（background #f2f2f2 + padding 8rpx + radius 8rpx + box-sizing border-box）</td></tr>
+<tr><td><code>.op-icon</code>（工具格图标）</td><td>30rpx 保持尺寸，加<b>浅灰圆角底</b>（padding 4rpx + radius 6rpx + background #f2f2f2）</td></tr>
+<tr><td><code>.m-item</code> / <code>.m-name</code></td><td>加<b>轻阴影</b>（对齐其它模块管理卡）；m-name 30rpx → <b>32rpx</b></td></tr>
+<tr><td><code>.skeleton</code></td><td>圆角 8rpx → <b>12rpx</b></td></tr>
+<tr><td>全局 <code>.ocard</code> 系</td><td><b>模块作用域覆写</b>（同接龙/卡券口径）：.ocard 圆角 12rpx + 轻阴影；.ocard-title 34rpx；.statis-lg-num 68rpx；.statis-lg-name 26rpx 灰</td></tr>
+<tr><td><code>.seg</code> / <code>.seg-it</code> / <code>.look</code></td><td><b>不改</b>（分段药丸形态与青描边胶囊已是企微原生同款，颜色禁改）</td></tr>
+</table>
+<p class="note" style="margin-top:10px">
+<b>作用域</b>：全部写在 <code>subpages/task/index/index.wxss</code>（任务首页 3 Tab 共用此文件），<b>不改 app.wxss</b>，其它模块零影响。
+<b>不改颜色</b>：橙色头、品牌青胶囊/分段、灰阶全部保持现状。
+<b>不改结构</b>：3 Tab、卡片划分、分段控件、折叠交互、「展开更多」、查看全部胶囊全部照旧。
+任务列表 / 计划列表 / 任务详情等二级页（task-list、plan-list、task-card、plan-card 组件）可后续第二批处理。
+</p>
+</div>
+
+</div>
+</body>
+</html>

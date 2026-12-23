@@ -1,7 +1,7 @@
 /* 原 role-list/index.module.scss：.label / .tagItem 白卡 / .shopItem 通栏行 / .bottomButtonOne */
 .page { padding: 24rpx; }
 .label { margin-bottom: 24rpx; font-size: 30rpx; color: #333; }
-.item { display: flex; align-items: center; padding: 24rpx; margin-bottom: 24rpx; border-radius: 12rpx; background: #fff; }
+.item { display: flex; align-items: center; padding: 24rpx; margin-bottom: 24rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .row { display: flex; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #e3e3e3; }
 .hover { background: #f7f7f7; }
 .ic { width: 36rpx; height: 36rpx; flex: none; }

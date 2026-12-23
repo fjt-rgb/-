@@ -1,6 +1,6 @@
 /* 分组管理：复刻原 stream-group-list（分组行独立白卡、计划分组图标、底部灰底文字按钮条） */
 .groups { padding: 4rpx 24rpx 0; }
-.g-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; margin-top: 20rpx; background: #fff; border-radius: 12rpx; }
+.g-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; margin-top: 20rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .hover { background: #f7f7f7; }
 .g-ic { width: 40rpx; height: 40rpx; margin-right: 24rpx; flex-shrink: 0; }
 .g-name { flex: 1; min-width: 0; font-size: 30rpx; color: #333; }

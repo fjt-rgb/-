@@ -1,5 +1,5 @@
 /* 商家卡：复刻原 stream-seller-list（方形 logo、名称 30rpx、灰色副名、两列统计、添加时间） */
-.card { display: flex; align-items: flex-start; margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.card { display: flex; align-items: flex-start; margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .card-hover { background: #fafafa; }
 .ck { width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #ccc; margin: 36rpx 16rpx 0 0; flex-shrink: 0; color: #fff; font-size: 22rpx; display: flex; align-items: center; justify-content: center; }
 .ck.on { background: var(--color-primary); border-color: var(--color-primary); }

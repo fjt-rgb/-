@@ -1,7 +1,7 @@
 @import "./common.wxss";
 .page { padding-bottom: 24rpx; }
 /* 分组格子：同 filter-grid（白底 12rpx 圆角；格高 110rpx，内框线 #d6e4ef，文字主色，选中主色底白字） */
-.area { margin: 24rpx 24rpx 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
+.area { margin: 24rpx 24rpx 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .area-head { padding: 0 24rpx; }
 .grow { display: flex; }
 .gcell { position: relative; flex: 0 0 33.333%; height: 110rpx; box-sizing: border-box; border-right: 1rpx solid #d6e4ef; border-bottom: 1rpx solid #d6e4ef; }
@@ -11,7 +11,7 @@
 .gtxt.on { background: var(--color-primary); color: #fff; }
 .gcell-hover .gtxt { opacity: .7; }
 /* 原 shopCard：白卡内 搜索 / 类型·标签 / 现有 N 家 */
-.shop-box { margin: 24rpx 24rpx 0; padding: 12rpx; background: #fff; border-radius: 12rpx; }
+.shop-box { margin: 24rpx 24rpx 0; padding: 12rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .search { border-radius: 8rpx; overflow: hidden; }
 .filter-row { display: flex; align-items: center; border-bottom: 1rpx solid rgba(0,0,0,.07); }
 .filter-cell { flex: 1; min-width: 0; padding: 24rpx 12rpx; }
@@ -22,7 +22,7 @@
 .count { display: flex; align-items: baseline; padding: 24rpx 12rpx 12rpx; font-size: 34rpx; color: #333; }
 .count-sel { margin-left: auto; font-size: 26rpx; color: var(--color-primary); }
 .t-hover { opacity: .6; }
-.sk-card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.sk-card { margin: 20rpx 24rpx 0; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sk-img { height: 250rpx; margin-bottom: 20rpx; }
 .sk-line { height: 32rpx; margin-bottom: 16rpx; }
 .sk-line.short { width: 50%; }

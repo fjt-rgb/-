@@ -8,7 +8,7 @@
 .child { margin-top: 24rpx; border-radius: 12rpx; overflow: hidden; }
 .child.light { background: #f1f5fe; }
 .top { display: flex; align-items: center; padding: 24rpx; }
-.avatar { flex: none; width: 80rpx; height: 80rpx; margin-right: 24rpx; border-radius: 50%; background: #fff; }
+.avatar { flex: none; width: 80rpx; height: 80rpx; margin-right: 24rpx; border-radius: 50%; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .title { flex: 1; min-width: 0; font-size: 30rpx; font-weight: bold; color: #fff; }
 .title.dark { color: #333; }
 .right { flex: none; max-width: 45%; margin-left: 16rpx; text-align: right; color: rgba(255,255,255,.8); }
@@ -16,7 +16,7 @@
 .right-d { margin-top: 8rpx; font-size: 24rpx; }
 .bottom { padding: 12rpx 24rpx; text-align: right; font-size: 24rpx; color: #fff; background: rgba(255,255,255,.3); }
 .bottom-hover { background: rgba(255,255,255,.45); }
-.bind { flex: none; width: 140rpx; height: 56rpx; line-height: 56rpx; text-align: center; border-radius: 12rpx; font-size: 24rpx; color: #333; background: #fff; }
+.bind { flex: none; width: 140rpx; height: 56rpx; line-height: 56rpx; text-align: center; border-radius: 12rpx; font-size: 24rpx; color: #333; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .t-hover { opacity: .6; }
 .sk-wrap { padding: 24rpx; }
 .sk-card { height: 200rpx; margin-bottom: 24rpx; border-radius: 12rpx; }

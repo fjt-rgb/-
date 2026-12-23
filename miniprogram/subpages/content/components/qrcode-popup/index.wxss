@@ -1,5 +1,5 @@
 .body { padding: 40rpx 54rpx 60rpx; }
-.card { border-radius: 24rpx; overflow: hidden; box-shadow: 0 0 1px 1px #ededed; }
+.card { border-radius: 24rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .ch { padding: 28rpx; background: #13c2c2; color: #fff; }
 .ct { font-size: 32rpx; font-weight: 600; }
 .cn { font-size: 26rpx; margin-top: 6rpx; }

@@ -1,7 +1,7 @@
-.card { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.card { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .card-hover { background: #fafafa; }
 .main { display: flex; align-items: center; }
-.ck { width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #ccc; margin-right: 16rpx; flex-shrink: 0; color: #fff; font-size: 22rpx; display: flex; align-items: center; justify-content: center; background: #fff; }
+.ck { width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #ccc; margin-right: 16rpx; flex-shrink: 0; color: #fff; font-size: 22rpx; display: flex; align-items: center; justify-content: center; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .ck.on { background: var(--color-primary); border-color: var(--color-primary); }
 .cover { width: 140rpx; height: 140rpx; border-radius: 8rpx; flex-shrink: 0; }
 .cover.ph, .lg-cover.ph { background: #f1f1f1; }

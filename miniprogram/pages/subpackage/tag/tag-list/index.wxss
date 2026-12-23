@@ -1,9 +1,9 @@
 /* 原 tag-list/index.module.scss */
 .page { padding: 0 24rpx; }
 /* 原 .cardContent 头卡 + taro-base Filter（#f6f6f6 底、白色搜索框）+ .filterTabs */
-.head { margin-top: 20rpx; padding: 12rpx; border-radius: 12rpx; background: #fff; }
+.head { margin-top: 20rpx; padding: 12rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .filter { padding: 24rpx; background: #f6f6f6; }
-.sbox { display: flex; align-items: center; height: 72rpx; padding: 0 24rpx; border-radius: 8rpx; background: #fff; }
+.sbox { display: flex; align-items: center; height: 72rpx; padding: 0 24rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sic { width: 22rpx; height: 22rpx; border: 3rpx solid #999; border-radius: 50%; position: relative; margin-right: 20rpx; flex: none; }
 .sic::after { content: ''; position: absolute; width: 3rpx; height: 10rpx; background: #999; right: -5rpx; bottom: -8rpx; transform: rotate(-45deg); }
 .sinput { flex: 1; font-size: 28rpx; }
@@ -13,7 +13,7 @@
 .tab-row { display: inline-flex; align-items: baseline; padding: 0 24rpx; }
 .tab { margin-right: 36rpx; padding: 14rpx 0; font-size: 26rpx; color: #333; white-space: nowrap; border-bottom: 4rpx solid transparent; }
 .tab.on { font-weight: bold; border-bottom-color: var(--color-primary); }
-.card { margin-top: 20rpx; background: #fff; border-radius: 8rpx; overflow: hidden; }
+.card { margin-top: 20rpx; background: #fff; border-radius: 12rpx; overflow: hidden;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .add { display: flex; align-items: center; padding: 28rpx 24rpx; font-size: 30rpx; font-weight: bold; color: var(--color-primary); }
 .plus { width: 40rpx; height: 40rpx; margin-right: 16rpx; flex: none; }
 .hover { background: #f7f7f7; }

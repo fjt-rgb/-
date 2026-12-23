@@ -1,4 +1,4 @@
-.groups { margin: 20rpx 24rpx 0; background: #fff; border-radius: var(--radius); }
+.groups { margin: 20rpx 24rpx 0; background: #fff; border-radius: var(--radius);  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .g-row { display: flex; align-items: center; height: 100rpx; padding: 0 24rpx; border-bottom: 1rpx solid var(--color-border-light); }
 .g-row.muted { color: var(--color-text-3); }
 .hover { background: #f7f7f7; }

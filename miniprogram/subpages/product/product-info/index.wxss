@@ -7,4 +7,4 @@
 .op { width: 50%; display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; font-size: 28rpx; color: #333; box-sizing: border-box; }
 .op:nth-child(odd) { border-right: 1rpx solid #f2f2f2; }
 .op.blank { pointer-events: none; }
-.op-icon { width: 30rpx; height: 30rpx; margin: 0 24rpx 0 12rpx; flex: none; }
+.op-icon { width: 30rpx; height: 30rpx; margin: 0 24rpx 0 12rpx; flex: none; padding: 4rpx; border-radius: 6rpx; background: #f2f2f2; box-sizing: border-box; }

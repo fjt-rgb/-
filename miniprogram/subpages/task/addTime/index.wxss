@@ -1,4 +1,4 @@
-.cal { margin: 20rpx 24rpx; padding: 20rpx; background: #fff; border-radius: var(--radius); }
+.cal { margin: 20rpx 24rpx; padding: 20rpx; background: #fff; border-radius: var(--radius);  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .cal-h { display: flex; align-items: center; justify-content: space-between; padding: 0 12rpx 16rpx; font-size: 30rpx; font-weight: 600; }
 .nav { padding: 0 20rpx; font-size: 40rpx; color: var(--color-text-2); }
 .grid { display: flex; flex-wrap: wrap; }
@@ -6,7 +6,7 @@
 .wk { color: var(--color-text-3); }
 .day.today { color: var(--color-primary); }
 .day.on { color: #fff; background: var(--color-primary); border-radius: 50%; }
-.block { margin: 0 24rpx; padding: 0 24rpx; background: #fff; border-radius: var(--radius); }
+.block { margin: 0 24rpx; padding: 0 24rpx; background: #fff; border-radius: var(--radius);  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .ok { margin: 48rpx 24rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 44rpx; color: #fff; font-size: 30rpx; background: var(--color-primary); }
 .opt { display: flex; justify-content: space-between; padding: 28rpx 32rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
 .pop-foot { display: flex; gap: 24rpx; padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom)); }

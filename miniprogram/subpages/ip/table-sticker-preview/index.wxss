@@ -11,7 +11,7 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .tabs { display: flex; background: #fff; border-top: 1rpx solid #f2f2f2; }
 .tab { flex: 1; height: 84rpx; line-height: 84rpx; text-align: center; font-size: 28rpx; color: #666; }
 .tab.on { color: #13c2c2; font-weight: 600; box-shadow: inset 0 -4rpx 0 #13c2c2; }
-.box { margin: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.box { margin: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .box-t { margin-bottom: 20rpx; font-size: 28rpx; font-weight: 700; color: #333; }
 .demo { display: flex; justify-content: space-between; }
 .col { text-align: center; }

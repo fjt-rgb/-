@@ -1,6 +1,6 @@
 /* 复刻原 Card + AtInput：卡片 8rpx 圆角、行内边距、标签 30rpx */
 .page { padding: 20rpx 24rpx 40rpx; }
-.card { padding: 0 24rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 0 1px 1px #ededed; }
+.card { padding: 0 24rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .row { display: flex; align-items: center; min-height: 100rpx; padding: 20rpx 0; border-bottom: 1rpx solid rgba(0,0,0,.07); font-size: 30rpx; }
 .row.col { flex-direction: column; align-items: stretch; padding-top: 28rpx; }
 .row.last { border-bottom: 0; }
@@ -15,7 +15,7 @@
 .row.col .msg { padding: 8rpx 0 0; text-align: left; border: 0; }
 /* 附件类型：原 AtButton size=small 三个独立按钮 */
 .types { display: flex; }
-.type { margin-left: 16rpx; height: 60rpx; line-height: 58rpx; padding: 0 22rpx; border: 1rpx solid #d6e4ef; border-radius: 6rpx; font-size: 28rpx; color: #333; background: #fff; }
+.type { margin-left: 16rpx; height: 60rpx; line-height: 58rpx; padding: 0 22rpx; border: 1rpx solid #d6e4ef; border-radius: 6rpx; font-size: 28rpx; color: #333; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .type.on { border-color: #13c2c2; background: #13c2c2; color: #fff; }
 .type-hover { opacity: .8; }
 /* 封面：原 Upload length=1 整宽大框 */

@@ -1,7 +1,7 @@
 @import "../common.wxss";
 /* 原 product-list-new/index.module.scss：pageContent 24rpx 边距；areaCard / shopCard 白底 12rpx 圆角 */
 .page { padding: 24rpx 24rpx 0; }
-.panel { background: #fff; border-radius: 12rpx; overflow: hidden; }
+.panel { background: #fff; border-radius: 12rpx; overflow: hidden;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .drops { position: relative; display: flex; padding: 24rpx 0; border-bottom: 1rpx solid #e3e3e3; }
 .drops::after { content: ''; position: absolute; left: 50%; top: 35%; width: 1rpx; height: 30%; background: #e3e3e3; }
 .drop-wrap { flex: 1; min-width: 0; }
@@ -10,9 +10,9 @@
 
 /* 商品卡（原 Table .nav / .card + listItem） */
 .pc-wrap { display: flex; align-items: center; margin-top: 24rpx; }
-.check { flex: none; width: 40rpx; height: 40rpx; margin-right: 24rpx; border-radius: 50%; border: 2rpx solid #ccc; background: #fff; box-sizing: border-box; }
+.check { flex: none; width: 40rpx; height: 40rpx; margin-right: 24rpx; border-radius: 50%; border: 2rpx solid #ccc; background: #fff; box-sizing: border-box;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .check.on { border: 12rpx solid var(--color-primary); }
-.pc { flex: 1; min-width: 0; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; }
+.pc { flex: 1; min-width: 0; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); }
 .pc-hover { background: #fafafa; }
 .pc-head { display: flex; align-items: center; margin-bottom: 10rpx; font-size: 26rpx; color: #333; }
 .pc-status { flex: none; margin-left: 16rpx; font-size: 26rpx; font-weight: bold; color: #333; }
@@ -22,13 +22,13 @@
 .pc-name { min-width: 0; max-width: 260rpx; margin-right: 10rpx; font-size: 28rpx; color: #333; }
 .pc-type { flex: none; padding: 0 8rpx; font-size: 20rpx; line-height: 32rpx; color: #fff; background: #eda150; border-radius: 0 12rpx 0 12rpx; }
 .pc-price { flex: none; margin-left: auto; padding-left: 12rpx; font-size: 28rpx; font-weight: bold; color: #333; }
-.pc-desc { margin-top: 12rpx; font-size: 24rpx; color: #999; }
+.pc-desc { margin-top: 12rpx; font-size: 26rpx; color: #999; }
 .pc-note { display: flex; align-items: center; font-size: 26rpx; color: #333; }
-.pc-time { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
+.pc-time { flex: none; margin-left: 16rpx; font-size: 26rpx; color: #999; }
 /* 卡片按钮：灰色矩形（原 itemFooterLeft / itemFooterRight / itemFooterFlexButton） */
 .pc-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: 20rpx; }
-.pc-dots { margin-right: auto; width: 56rpx; height: 56rpx; line-height: 48rpx; text-align: center; border-radius: 8rpx; background: #f2f2f2; font-size: 28rpx; font-weight: bold; color: #333; }
-.pc-btn { margin-left: 20rpx; height: 64rpx; line-height: 64rpx; padding: 0 36rpx; border-radius: 8rpx; background: #f2f2f2; font-size: 28rpx; color: #333; }
+.pc-dots { margin-right: auto; width: 56rpx; height: 56rpx; line-height: 48rpx; text-align: center; border-radius: 12rpx; background: #f2f2f2; font-size: 28rpx; font-weight: bold; color: #333; }
+.pc-btn { margin-left: 20rpx; height: 64rpx; line-height: 64rpx; padding: 0 36rpx; border-radius: 12rpx; background: #f2f2f2; font-size: 28rpx; color: #333; }
 .btn-hover { background: #e6e6e6; }
 
 /* 菜单视图行（原 product-shop-list） */

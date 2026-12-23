@@ -14,7 +14,7 @@
 .qr { width: 45rpx; height: 45rpx; flex: none; margin-left: 20rpx; }
 .pull { margin-top: -50rpx; padding: 0 24rpx 24rpx; }
 .plain { padding: 0 24rpx 24rpx; }
-.create { display: flex; align-items: center; padding: 28rpx; background: #fff; border-radius: 8rpx; }
+.create { display: flex; align-items: center; padding: 28rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .create.hover { background: #fafafa; }
 .create-icon { width: 42rpx; height: 42rpx; margin-right: 12rpx; }
 .create-name { flex: 1; font-size: 30rpx; font-weight: 600; }

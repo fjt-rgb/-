@@ -1,6 +1,6 @@
 /* 申请管理（原 connect-apply-list/index.module.scss：.applyItem / .operation 小按钮 / .secondText） */
 .list { padding: 0 24rpx; }
-.item { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.item { margin-top: 20rpx; padding: 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .top { display: flex; align-items: center; justify-content: space-between; }
 .role-line { flex: 1; min-width: 0; font-size: 28rpx; color: #333; }
 .ops { display: flex; flex-shrink: 0; }

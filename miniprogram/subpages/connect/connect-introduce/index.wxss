@@ -3,10 +3,10 @@
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: 420rpx; display: block; background: #999; }
 .intro { position: relative; z-index: 1; padding: 100rpx 30rpx 40rpx; }
 .owner { display: flex; align-items: center; margin-bottom: 40rpx; }
-.avatar { width: 120rpx; height: 120rpx; flex-shrink: 0; border-radius: 50%; border: 4rpx solid #fff; background: #fff; }
+.avatar { width: 120rpx; height: 120rpx; flex-shrink: 0; border-radius: 50%; border: 4rpx solid #fff; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .avatar.ph { background: #f2f2f2; }
 .name { flex: 1; min-width: 0; margin-left: 20rpx; font-size: 34rpx; font-weight: 600; line-height: 48rpx; color: #fff; text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, .4); }
-.card { padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; }
+.card { padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .date { display: flex; align-items: center; margin-bottom: 16rpx; font-size: 26rpx; color: #999; }
 .ic { width: 32rpx; height: 32rpx; margin-right: 16rpx; }
 .none { padding: 40rpx 0; text-align: center; color: #999; font-size: 26rpx; }

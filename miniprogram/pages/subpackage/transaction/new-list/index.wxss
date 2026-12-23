@@ -7,7 +7,7 @@
 .drop-wrap { flex: 1; min-width: 0; }
 .drop { display: flex; align-items: center; justify-content: center; padding: 0 12rpx; font-size: 26rpx; color: #999; }
 .down { flex: none; width: 10rpx; height: 10rpx; margin: -6rpx 0 0 12rpx; border-right: 3rpx solid #999; border-bottom: 3rpx solid #999; transform: rotate(45deg); }
-.oc { margin: 24rpx 24rpx 0; padding: 32rpx 24rpx 24rpx; background: #fff; border-radius: 16rpx; box-shadow: 0 0 1px 1px #ededed; }
+.oc { margin: 24rpx 24rpx 0; padding: 32rpx 24rpx 24rpx; background: #fff; border-radius: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .oc-head { display: flex; align-items: center; }
 .avatar { width: 56rpx; height: 56rpx; border-radius: 50%; margin-right: 16rpx; flex: none; }
 .shop { font-size: 28rpx; font-weight: 600; color: #333; }

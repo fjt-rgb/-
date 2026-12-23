@@ -1,4 +1,4 @@
-.list { margin: 20rpx 24rpx; background: #fff; border-radius: var(--radius); }
+.list { margin: 20rpx 24rpx; background: #fff; border-radius: var(--radius);  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .row { display: flex; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); }
 .addr { flex: 1; min-width: 0; font-size: 28rpx; }
 .ops text { margin-left: 24rpx; font-size: 26rpx; }

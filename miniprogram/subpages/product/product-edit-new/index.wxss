@@ -1,7 +1,7 @@
 @import "../common.wxss";
 /* 原 product-edit-new/index.module.scss：cardItem 24rpx 外边距、12rpx 圆角，cardTitle 粗体 + 下分割线 */
 .body { padding-bottom: 8rpx; }
-.sec { margin: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; box-shadow: 0 0 1px 1px #ededed; }
+.sec { margin: 24rpx; background: #fff; border-radius: 12rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sec-title { padding: 24rpx; font-size: 30rpx; font-weight: bold; color: #333; border-bottom: 1rpx solid #f0f0f0; }
 .req { margin-left: 4rpx; color: #ff3c32; }
 .lab-dis { color: #c0c7d1; }

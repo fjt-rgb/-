@@ -1,22 +1,22 @@
 @import "./common.wxss";
 /* 模块首页（原 transaction/index.module.scss） */
 .count { display: flex; flex-direction: column; align-items: center; padding: 12rpx 24rpx 34rpx; }
-.big { display: flex; align-items: baseline; font-size: 54rpx; font-weight: 700; color: #333; line-height: 1.3; }
+.big { display: flex; align-items: baseline; font-size: 68rpx; font-weight: 700; color: #333; line-height: 1.3; }
 .unit { font-size: 24rpx; font-weight: 400; margin-left: 12rpx; }
-.count-sub { margin-top: 6rpx; font-size: 24rpx; color: #333; }
+.count-sub { margin-top: 6rpx; font-size: 26rpx; color: #999; }
 .count-sub-num { margin: 0 6rpx; }
 .card-body { padding: 0 24rpx 24rpx; }
 /* 统计灰框（原 statisList） */
 .statis-box { display: flex; align-items: center; margin-bottom: 8rpx; padding: 24rpx 0; background: #f7f7f7; border-radius: 8rpx; text-align: center; }
 .statis-cell { flex: 1; min-width: 0; padding: 0 12rpx; border-right: 1rpx solid #e0e0e0; }
 .statis-cell:last-child { border-right: 0; }
-.statis-data { font-size: 32rpx; font-weight: 500; color: #333; line-height: 1.4; }
+.statis-data { font-size: 34rpx; font-weight: 600; color: #333; line-height: 1.4; }
 .statis-name { margin-top: 4rpx; font-size: 26rpx; color: #999; }
 /* 两列工具格（原 operationList） */
 .tools { display: flex; flex-wrap: wrap; border-top: 1rpx solid #f2f2f2; }
 .tool { width: 50%; display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; font-size: 28rpx; color: #333; border-bottom: 1rpx solid #f2f2f2; box-sizing: border-box; }
 .tool:nth-child(odd) { border-right: 1rpx solid #f2f2f2; }
-.tool-icon { width: 30rpx; height: 30rpx; margin: 0 24rpx 0 12rpx; flex: none; }
+.tool-icon { width: 30rpx; height: 30rpx; margin: 0 24rpx 0 12rpx; flex: none; padding: 4rpx; border-radius: 6rpx; background: #f2f2f2; box-sizing: border-box; }
 .count-sep { margin: 0 12rpx; color: #ccc; }
 .custom-dates { display: flex; align-items: center; gap: 16rpx; padding: 12rpx 0; font-size: 24rpx; color: #536171; }
 .chart-message { height: 400rpx; display: flex; align-items: center; justify-content: center; color: #999; }
