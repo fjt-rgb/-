@@ -9,6 +9,7 @@
 const svc = require('../../../services/coupon');
 const { go, openPage } = require('../../../utils/nav');
 const { getStaffPosition } = require('../../../utils/seller');
+const { lastDays } = require('../../../utils/util');
 
 const IMG = 'https://feibingassets.cdn.bcebos.com/images/connect';
 const A = 'https://feibingassets.cdn.bcebos.com';
@@ -42,6 +43,7 @@ Page({
     targets: ['新增卡券', '卡券总数'],
     dateIdx: 0,
     targetIdx: 0,
+    chart: { x: lastDays(7), series: [{ name: '新增卡券', data: [], color: 0 }] },
     // 原 taskTypeList 图标
     types: [
       { type: 'CASH', name: '现金券', count: '', icon: `${A}/icon/%E4%BC%81%E5%BE%AE%E6%9C%8B%E5%8F%8B%E5%9C%88.svg` },
@@ -90,9 +92,13 @@ Page({
     } catch (e) { this.setData({ trendsLoading: false, trendsError: true }); }
   },
   onTab(e) { this.setData({ tab: e.detail.index }); },
-  /** 日期范围 / 数据指标（统计接口未提供前图表显示「暂无数据」，选项仍可切换） */
-  onDate(e) { this.setData({ dateIdx: e.detail.index }); },
-  onTarget(e) { this.setData({ targetIdx: e.detail.index }); },
+  /** 日期范围 / 数据指标：统计接口未提供，图表画空坐标轴（同门店网格页），选项仍可切换 */
+  onDate(e) {
+    this.setData({ dateIdx: e.detail.index, 'chart.x': lastDays(e.detail.index === 0 ? 7 : 30) });
+  },
+  onTarget(e) {
+    this.setData({ targetIdx: e.detail.index, 'chart.series[0].name': this.data.targets[e.detail.index] });
+  },
   /** 创建：卡券 Tab → 创建卡券；卡券包 Tab → 卡券包模板管理（原 template-manage-list，编辑器按 A31 未迁移） */
   onCreate() {
     if (this.data.tab === 1) go('/pages/subpackage/template/index?mode=manage&type=SHOP_TEMPLATE');

@@ -32,6 +32,7 @@ Component({
   data: {
     state: 'loading', seller: null, staff: null, avatar: '', isAdmin: false,
     connectList: [], partnerList: [], loadingMore: false,
+    toolActivity: null,
   },
   lifetimes: {
     attached() { this.refresh(); this.checkFirstInit(); },
@@ -110,6 +111,20 @@ Component({
         cursor.loading = false;
         if (this.cursor === cursor) this.setData({ loadingMore: false });
       }
+      if (this.cursor === cursor) this.updateToolActivity();
+    },
+
+    /** 常用工具卡（原首页底部独立 ConnectTools 卡）：取第一个带商城门店的活动，「商品采购」入口 */
+    updateToolActivity() {
+      const { connectList, partnerList } = this.data;
+      const hit = connectList.find((a) => a.metadata && a.metadata.marketShopId)
+        || partnerList.map((p) => p.activity).find((a) => a && a.metadata && a.metadata.marketShopId)
+        || null;
+      this.setData({ toolActivity: hit });
+    },
+    toMarket() {
+      const a = this.data.toolActivity;
+      if (a) go(`/subpages/connect/connect-market/index?sellerId=${a.sellerId}&shopId=${a.metadata.marketShopId}`);
     },
 
     /** 企业微信头像：取到后与档案不同则回写 */

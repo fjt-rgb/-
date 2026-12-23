@@ -3,7 +3,7 @@ function isolated() {
     const results = {};
     const noop = () => {};
     const mocks = {
-      env: { isQy: () => false }, util: { toast: noop },
+      env: { isQy: () => false, isDevTools: () => true, openDataOk: () => false }, util: { toast: noop },
       utils: { newWelcome: () => ({}), buildPageHtml: () => '' }, store: { get: () => ({}) },
       ip: { contents: {} }, ent: { listDepartments: async () => ({ data: [] }) }, upload: {},
     };

@@ -1,4 +1,4 @@
-<view class="page {{styledTags ? 'styled-tags' : ''}} {{couponNative ? 'coupon-native' : ''}}">
+<view class="page {{styledTags ? 'styled-tags' : ''}} {{couponNative ? 'coupon-native' : ''}} {{activityNative ? 'activity-native' : ''}}">
   <!-- 原 tag-list 头卡：灰底筛选（白色搜索框）+ 类型横滑页签（粗体 + 主色下划线） -->
   <view class="head">
     <view class="filter">
@@ -34,6 +34,7 @@
       <swipe-action wx:for="{{g.tags}}" wx:key="id" close-key="{{closeKey}}" data-gi="{{gi}}" data-ti="{{index}}" bind:action="onDelTag">
         <view class="t-row" data-id="{{g.id}}" bindtap="onTagTap">
           <view wx:if="{{styledTags}}" class="tag-mark mark-{{item.icon}}"><view class="mark-symbol"></view></view>
+          <view wx:elif="{{activityNative}}" class="tag-glyph"></view>
           <image wx:else class="t-ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit" />
           <text class="flex-1 ellipsis">{{item.name}}</text>
           <view wx:if="{{styledTags}}" class="chev"></view>

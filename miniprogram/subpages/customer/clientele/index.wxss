@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 原 clientele/index.module.scss：页边 24rpx；shopCard 白底 12rpx 圆角、内边距 12rpx */
 .page { padding: 24rpx; }
 .op-hover { opacity: .6; }

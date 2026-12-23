@@ -26,7 +26,8 @@
         </view>
         <chart-options title="日期范围" items="{{ranges}}" current="{{range}}" bind:change="onRange" />
         <chart-options title="数据指标" type="options" items="{{targets}}" current="{{target}}" bind:change="onTarget" />
-        <view class="chart-ph">暂无数据</view>
+        <!-- 统计接口未提供：画空坐标轴（同门店网格页） -->
+        <line-chart x="{{chart.x}}" series="{{chart.series}}" height="400" show-empty-axes="{{true}}" empty-text="" />
       </view>
     </view>
     <view class="ocard">

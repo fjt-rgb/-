@@ -25,9 +25,9 @@ page { background: #fff; }
 .none { color: #999; font-size: 26rpx; padding: 24rpx 0; }
 .banner { width: 100%; height: 420rpx; display: block; background: #f2f2f2; }
 .top { padding: 28rpx 24rpx; }
-.title { font-size: 36rpx; font-weight: 600; }
+.title { font-size: 40rpx; font-weight: 700; }
 .desc { font-size: 26rpx; color: #666; margin-top: 12rpx; line-height: 1.6; }
-.meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; font-size: 24rpx; color: #999; }
+.meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16rpx; font-size: 26rpx; color: #999; }
 .hr { height: 20rpx; background: #f5f6f7; }
 .anchors { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1rpx solid #f2f2f2; white-space: nowrap; }
 .ar { display: inline-flex; padding: 0 12rpx; }
@@ -37,8 +37,8 @@ page { background: #fff; }
 .blk { padding: 24rpx; }
 .bt { font-size: 32rpx; font-weight: 600; margin-bottom: 16rpx; }
 .video-form { padding: 20rpx 24rpx; background: #f5f6f7; min-height: 100vh; }
-.card { background: #fff; border-radius: 12rpx; }
-.ct { padding: 24rpx; font-size: 30rpx; font-weight: 600; }
+.card { background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ct { padding: 24rpx; font-size: 34rpx; font-weight: 700; }
 .row { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid #f2f2f2; }
 .lb { width: 180rpx; font-size: 28rpx; }
 .req { color: #ff4d4f; }

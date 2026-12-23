@@ -1,8 +1,12 @@
 @import "../common.wxss";
 /* 接龙列表（原 activitys-list-two/index.module.scss：.wrapper / .topBack / .shopPickerContainer / .shopItem） */
 .wrapper { padding: 12rpx 24rpx 0; }
-.top-back { margin-bottom: 20rpx; background: #fff; border-radius: 12rpx; overflow: hidden; }
-.pickers { position: relative; display: flex; border-top: 1rpx solid rgba(0, 0, 0, .07); }
+/* 搜索 + 两格下拉的白卡：圆角放大到 8px（对齐企微原生搜索卡） */
+.top-back { margin-bottom: 20rpx; background: #fff; border-radius: 16rpx; overflow: hidden; }
+/* 两格下拉之间的分割线：左右缩进，不贴卡边 */
+.pickers { position: relative; display: flex;
+  background-image: linear-gradient(to right, transparent 0, transparent 24rpx, rgba(0, 0, 0, .07) 24rpx, rgba(0, 0, 0, .07) calc(100% - 24rpx), transparent calc(100% - 24rpx));
+  background-repeat: no-repeat; background-size: 100% 1rpx; background-position: 0 0; }
 .pickers::after { content: ''; position: absolute; left: 50%; top: 35%; width: 1rpx; height: 30%; background: #e3e3e3; }
 .pk { flex: 1; min-width: 0; }
 .drop { display: flex; align-items: center; justify-content: center; height: 88rpx; padding: 0 24rpx; font-size: 26rpx; color: #999; }
@@ -15,22 +19,23 @@
 .b-hover { opacity: .7; }
 .check { flex: none; align-self: center; width: 36rpx; height: 36rpx; margin-right: 16rpx; border-radius: 50%; border: 2rpx solid #ccc; box-sizing: border-box; }
 .check.on { border: 11rpx solid var(--color-primary); }
-.rc { margin-bottom: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; }
+.rc { margin-bottom: 24rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); }
 .rc-top { display: flex; padding-bottom: 24rpx; }
-.rc-img { width: 180rpx; height: 140rpx; margin-right: 24rpx; flex: none; border-radius: 12rpx; background: #f2f2f2; }
+.rc-img { width: 180rpx; height: 140rpx; margin-right: 24rpx; flex: none; border-radius: 16rpx; background: #f2f2f2; }
 .rc-title { display: flex; align-items: center; }
-.rc-name { max-width: 280rpx; font-size: 32rpx; font-weight: bold; color: #333; }
+/* 行标题字重 700 → 600（企微原生列表行标题为中粗，700 偏"硬"） */
+.rc-name { max-width: 280rpx; font-size: 32rpx; font-weight: 600; color: #333; }
 .type-badge { flex: none; margin-left: 12rpx; padding: 0 12rpx; font-size: 20rpx; line-height: 32rpx; font-weight: 500; color: #fff; background: #eda150; border-radius: 0 12rpx 0 12rpx; }
 .rc-status { flex: none; margin-left: auto; padding-left: 12rpx; font-size: 24rpx; color: #999; }
 .rc-status.on { color: #fa8f25; }
 .rc-tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
 .rc-tag { max-width: 180rpx; margin: 0 12rpx 8rpx 0; padding: 2rpx 12rpx; font-size: 22rpx; color: #fff; background: var(--color-primary); border-radius: 6rpx; }
-.rc-line { margin-top: 4rpx; font-size: 24rpx; color: #999; }
+.rc-line { margin-top: 4rpx; font-size: 26rpx; color: #999; }
 .actors { margin-bottom: 16rpx; padding: 12rpx 16rpx; background: #f7f8f9; border-radius: 8rpx; }
-.actor { font-size: 24rpx; line-height: 40rpx; color: #666; }
+.actor { font-size: 26rpx; line-height: 40rpx; color: #666; }
 .more-n { color: #999; }
 .rc-note { display: flex; align-items: center; font-size: 26rpx; color: #333; }
-.rc-time { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
+.rc-time { flex: none; margin-left: 16rpx; font-size: 26rpx; color: #999; }
 /* 底栏插槽项：与 bottom-bar tool 项同尺寸（组件样式不作用于插槽） */
 .tb-item { flex: 1; height: 140rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 26rpx; color: #333; }
 .tb-hover { background: #f7f7f7; }

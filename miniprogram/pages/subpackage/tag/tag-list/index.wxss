@@ -111,3 +111,35 @@
 .coupon-native .g-title { min-height: 88rpx; box-sizing: border-box; padding: 20rpx 24rpx; font-size: 28rpx; }
 /* 标签行：行高舒展、留白更足 */
 .coupon-native .t-row { min-height: 96rpx; box-sizing: border-box; padding: 20rpx 24rpx; }
+
+/* ===== 接龙标签管理（ACTIVITY_TAG）：模仿企业微信原生小程序的标签设计 =====
+   参考（用户提供的企微原生截图：客户联系 › 工具 / 审批 › 发起申请）：
+     · 搜索框单层圆角白框独立成块；分组标题在卡内左上黑色粗体 + 下方通栏分割线
+     · 列表行图标加浅灰圆角底；卡内分割线通栏（贴卡边，不缩进）
+   口径：只调圆角 / 字号 / 字重 / 描边 / 分割线 / 图标底 —— 颜色与页面结构不动
+   仅 type=ACTIVITY_TAG 生效（.activity-native），其它标签类型保持原样。 */
+.activity-native { padding: 0 24rpx; }
+/* 搜索框：单层圆角白框独立成块（去掉白卡套灰底套白框三层） */
+.activity-native .head { margin: 20rpx 0 0; padding: 0; background: transparent; border-radius: 0; }
+.activity-native .filter { padding: 0; background: transparent; }
+.activity-native .sbox { height: 80rpx; padding: 0 24rpx; border-radius: 12rpx; }
+.activity-native .sic { border-color: #b6bcc4; }
+.activity-native .sic::after { background: #b6bcc4; }
+.activity-native .ph { color: #b6bcc4; }
+/* 添加标签组：独立入口卡（白卡 + 微圆角 + 加粗文字） */
+.activity-native .add { margin-top: 20rpx; min-height: 96rpx; box-sizing: border-box; padding: 0 24rpx; border-radius: 12rpx; font-size: 32rpx; font-weight: 600; }
+.activity-native .plus { width: 44rpx; height: 44rpx; margin-right: 20rpx; }
+/* 分组卡：微圆角 + 轻阴影（像素级实测企微原生卡角约 4–6px） */
+.activity-native .card { margin-top: 24rpx; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); }
+/* 组名行：卡内黑色粗体标题 + 下方通栏分割线（企微原生卡内标题语言） */
+.activity-native .g-title { min-height: 88rpx; box-sizing: border-box; padding: 0 24rpx; font-size: 34rpx; font-weight: 700; color: #333; border-bottom: 1rpx solid #f0f0f0; }
+.activity-native .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; }
+/* 标签行：行间分割线通栏 */
+.activity-native .t-row { min-height: 96rpx; box-sizing: border-box; padding: 0 24rpx; font-size: 30rpx; color: #333; border-bottom: 1rpx solid #f0f0f0; }
+/* 标签图形（纯 CSS，无图片资源）：书签缎带（底部中央 V 形缺口），对齐参考图的青色书签
+   单层品牌青实底 —— 小尺寸下实底比描边更清晰；不引入新颜色 */
+.tag-glyph { position: relative; flex: none; width: 34rpx; height: 46rpx; margin-right: 20rpx;
+  background: var(--color-primary, #13c2c2);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 62%, 0 100%); }
+/* 组内空态 */
+.activity-native .g-none { padding: 32rpx 24rpx; font-size: 26rpx; }

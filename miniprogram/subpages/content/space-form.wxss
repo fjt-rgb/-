@@ -1,8 +1,8 @@
 page { background: #f5f6f7; }
 .content { padding: 20rpx 24rpx; }
-.card { background: #fff; border-radius: 12rpx; overflow: hidden; }
+.card { background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); overflow: hidden; }
 .card.mt { margin-top: 20rpx; }
-.ct { padding: 24rpx; font-size: 30rpx; font-weight: 600; }
+.ct { padding: 24rpx; font-size: 34rpx; font-weight: 700; }
 .row { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid #f2f2f2; }
 .row.up { align-items: flex-start; }
 .lb { width: 190rpx; flex: none; display: flex; align-items: center; font-size: 28rpx; }
@@ -12,9 +12,9 @@ page { background: #f5f6f7; }
 .ph { color: #ccc; }
 .desc { display: block; width: auto; height: 300rpx; margin: 0 24rpx; padding: 20rpx 0; font-size: 28rpx; border-bottom: 1rpx solid #f2f2f2; }
 .mi { display: flex; align-items: center; padding: 30rpx 24rpx; }
-.mic { width: 60rpx; height: 60rpx; margin-right: 20rpx; flex: none; }
+.mic { width: 60rpx; height: 60rpx; padding: 8rpx; margin-right: 20rpx; flex: none; border-radius: 12rpx; background: #f2f2f2; box-sizing: border-box; }
 .mt2 { flex: 1; min-width: 0; }
-.mn { font-size: 30rpx; font-weight: 600; }
+.mn { font-size: 32rpx; font-weight: 600; }
 .md { font-size: 24rpx; color: #999; margin-top: 4rpx; }
 .tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
 .tag { margin: 0 10rpx 6rpx 0; padding: 0 12rpx; font-size: 22rpx; line-height: 36rpx; color: #13c2c2; background: #e7f9f9; border-radius: 6rpx; }

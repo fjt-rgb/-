@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>接龙模块 · 企业微信原生小程序字体对齐参考稿</title>
+<title>接龙模块 · 企业微信原生小程序对齐参考稿（已实施）</title>
 <style>
 /* ============================================================
    接龙模块 · 对齐「企业微信原生小程序」的字体参考稿
@@ -12,8 +12,8 @@
      · 不改大框架 —— 页面结构、卡片划分、模块顺序、交互入口全部照旧
      · 不改颜色   —— 品牌青 #13C2C2 / 模块橙 #FF7007 / 页底 #F5F6F7 全部保留
      · 可以改字体 —— 字号、字重、文字灰度层级
-   左侧「当前」= miniprogram 现状（rpx/2 换算成 px）
-   右侧「目标」= 按真机实测的企业微信原生小程序字体规范重排
+   左侧「当前」= 改造前的 miniprogram 现状（rpx/2 换算成 px）
+   右侧「目标」= 已实施版本（按真机实测的企业微信原生小程序规范重排）
    ============================================================ */
 :root{
   --brand:#13c2c2; --brand-light:#4ed1d1; --brand-bg:#e7f9f9;
@@ -66,14 +66,17 @@ h2:first-of-type{margin-top:28px}
 .body{flex:1;overflow:hidden;position:relative}
 .scroll{height:100%;overflow:hidden}
 
-/* ---- 字体档：现状 / 目标（只差字体，结构与配色一致） ---- */
+/* ---- 字体 + 卡片档：现状 / 目标（结构与配色一致） ---- */
 .now,.tar{--t-card:15px;--t-cardw:700;--t-big:27px;--t-bigw:700;--t-row:16px;--t-roww:700;
   --t-stat:16px;--t-statw:600;--t-sub:12px;--t-subw:400;--t-name:13px;--t-menu:15px;--t-menuw:600;--t-desc:12px;--t-tab:12px}
 .tar{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-row:16px;--t-roww:600;
   --t-stat:17px;--t-statw:600;--t-sub:13px;--t-subw:400;--t-name:13px;--t-menu:16px;--t-menuw:600;--t-desc:12px;--t-tab:12px}
+/* 卡片档：圆角 / 描边 / 分割线缩进 / 图标底 */
+.now{--r-card:4px;--shadow:0 0 1px 1px #ededed;--divider:1px solid #f2f2f2;--iconbg:none;--iconpad:0}
+.tar{--r-card:8px;--shadow:0 1px 6px rgba(0,0,0,.04);--divider:none;--iconbg:#f2f2f2;--iconpad:4px}
 
 /* ---- 共用构件 ---- */
-.ocard{background:var(--card);border-radius:var(--radius);box-shadow:0 0 1px 1px #ededed;overflow:hidden;margin:0 12px 10px}
+.ocard{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
 .ocard+.ocard{margin-top:0}
 .octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
 .octitle .x{display:flex;align-items:center;font-size:var(--t-sub);font-weight:400;color:var(--t3)}
@@ -104,8 +107,11 @@ h2:first-of-type{margin-top:28px}
 .pill.off{border-color:#e6e8ea;color:var(--t3);background:#f7f7f7;border-color:transparent}
 .chartph{height:170px;margin:8px 12px 14px;border-radius:6px;background:#fafafa;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:13px}
 
-.row{display:flex;align-items:center;padding:13px 12px;border-top:1px solid var(--line-2);font-size:var(--t-row);color:var(--t1)}
-.row .ri{width:18px;height:18px;margin-right:12px;flex:none;border-radius:3px;background:#dfe7ea;position:relative}
+.row{display:flex;align-items:center;padding:13px 12px;border-top:var(--divider);font-size:var(--t-row);color:var(--t1)}
+.tar .row{border-top:0;background-image:linear-gradient(to right,transparent 0,transparent 12px,#f2f2f2 12px,#f2f2f2 calc(100% - 12px),transparent calc(100% - 12px));
+  background-repeat:no-repeat;background-size:100% 1px;background-position:0 0}
+.row .ri{width:18px;height:18px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:4px;background:var(--iconbg,#dfe7ea);position:relative;box-sizing:content-box}
+.tar .row .ri{background:#f2f2f2}
 .row .ri::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:#9ec6c6;border-radius:1px;box-shadow:0 4px 0 #9ec6c6}
 .row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .row .rv{font-size:var(--t-sub);color:var(--t3);margin-left:8px}
@@ -117,6 +123,8 @@ h2:first-of-type{margin-top:28px}
 .tools span i{width:15px;height:15px;margin:0 10px 0 2px;border-radius:3px;background:#dfe7ea;flex:none;display:block}
 
 .menu{display:flex;align-items:center;background:#fff;padding:14px 12px;border-bottom:1px solid var(--line)}
+.tar .menu{border-bottom:0;background-image:linear-gradient(to right,transparent 0,transparent 12px,rgba(0,0,0,.07) 12px,rgba(0,0,0,.07) calc(100% - 12px),transparent calc(100% - 12px));
+  background-repeat:no-repeat;background-size:100% 1px;background-position:0 0}
 .menu .mi{width:20px;height:20px;margin-right:12px;flex:none;border-radius:4px;background:#dfe7ea}
 .menu .mt{font-size:var(--t-menu);font-weight:var(--t-menuw);color:var(--t1)}
 .menu .md{font-size:var(--t-desc);color:var(--t3);margin-top:2px}
@@ -133,7 +141,7 @@ h2:first-of-type{margin-top:28px}
 .pickers{display:flex;border-top:1px solid var(--line);margin-top:10px}
 .pickers .pk{flex:1;display:flex;align-items:center;justify-content:center;height:42px;font-size:13px;color:var(--t3);position:relative}
 .pickers .pk+.pk::before{content:"";position:absolute;left:0;top:32%;width:1px;height:36%;background:#e3e3e3}
-.rc{background:#fff;border-radius:var(--radius);margin:0 12px 10px;padding:12px;box-shadow:0 0 1px 1px #ededed}
+.rc{background:#fff;border-radius:var(--r-card);margin:0 12px 12px;padding:12px;box-shadow:var(--shadow)}
 .rc .top{display:flex;padding-bottom:12px}
 .rc .img{width:90px;height:70px;margin-right:12px;border-radius:6px;background:#f2f2f2;flex:none}
 .rc .nm{font-size:var(--t-row);font-weight:var(--t-roww);color:var(--t1)}
@@ -167,17 +175,28 @@ h2:first-of-type{margin-top:28px}
 <body>
 <div class="wrap">
 
-<h1>接龙模块 · 企业微信原生小程序字体对齐参考稿</h1>
+<h1>接龙模块 · 企业微信原生小程序对齐参考稿（已实施）</h1>
 <p class="lead">
-本页是<b>接龙模块</b>（<code>subpages/activitys/*</code>：首页 / 列表 / 详情 / 数据）的视觉参考稿。
-左侧「当前」是 <code>miniprogram</code> 现状，右侧「目标」是<b>只在字体层面</b>向企业微信原生小程序看齐后的样子。
+本页是<b>接龙模块</b>（<code>subpages/activitys/*</code>：首页 / 列表 / 详情 / 数据 + 接龙分组）的视觉参考稿。
+左侧「当前」是改造前的样子，右侧「目标」是<b>已实施</b>的版本。
 </p>
 <p class="note">
-<b>约束</b>：不改大框架（页面结构、卡片划分、模块顺序、交互入口一律照旧）· 不改颜色（品牌青 <code>#13C2C2</code> / 模块橙 <code>#FF7007</code> / 页底 <code>#F5F6F7</code> 全部保留）· 只调字体（字号、字重）。
+<b>约束</b>：不改大框架（页面结构、卡片划分、模块顺序、交互入口一律照旧）· 不改颜色（品牌青 <code>#13C2C2</code> / 模块橙 <code>#FF7007</code> / 页底 <code>#F5F6F7</code> 全部保留）· 只调<b>字体、圆角、描边、分割线缩进、图标底</b>。
 目标：两版并排看过去，<b>除字体层级外没有任何区别</b>。
 </p>
 
 <div class="rules">
+<p style="font-size:13px;color:#666;margin:0 0 10px"><b>一 · 卡片与容器语言</b>（企微原生：16px 圆角、无描边、轻阴影；行间线左右缩进；行图标有浅灰底）</p>
+<table>
+<tr><th style="width:26%">项</th><th style="width:18%">当前</th><th style="width:6%"></th><th style="width:20%">目标</th><th>依据（真机实测企业微信原生小程序）</th></tr>
+<tr><td>卡片圆角（<code>.ocard</code> / <code>.card</code> / <code>.rc</code> / <code>.menu</code>）</td><td class="now">6px</td><td class="arrow">→</td><td class="tar">16px</td><td>客户群页「企业全部客户群」等白卡均为大圆角</td></tr>
+<tr><td>卡片描边</td><td class="now">1px #ededed</td><td class="arrow">→</td><td class="tar">无描边，轻阴影</td><td>企微原生卡片只有极轻阴影，无细框</td></tr>
+<tr><td>卡片间距</td><td class="now">10px</td><td class="arrow">→</td><td class="tar">12px</td><td>卡与卡之间留白更足</td></tr>
+<tr><td>行间分割线</td><td class="now">通栏贴边</td><td class="arrow">→</td><td class="tar">左右缩进 12px</td><td>企微原生的卡内分割线不贴卡边</td></tr>
+<tr><td>列表行图标底</td><td class="now">无</td><td class="arrow">→</td><td class="tar">浅灰圆角底 24×24</td><td>「接入场景」等列表行的图标都有一层浅灰底</td></tr>
+<tr><td>搜索 / 下拉白卡圆角</td><td class="now">6px</td><td class="arrow">→</td><td class="tar">8px</td><td>对齐企微原生搜索卡</td></tr>
+</table>
+<p style="font-size:13px;color:#666;margin:16px 0 10px"><b>二 · 字体层级</b></p>
 <table>
 <tr><th style="width:26%">文字层级</th><th style="width:18%">当前</th><th style="width:6%"></th><th style="width:20%">目标</th><th>依据（真机实测企业微信原生小程序）</th></tr>
 <tr><td>卡片标题（<code>.ocard-title</code>）</td><td class="now">15px / 700</td><td class="arrow">→</td><td class="tar">17px / 700</td><td>「客服账号 / 接入场景 / 企业全部客户群」等卡头均为大号粗体，视觉权重明显高于行文字</td></tr>
@@ -430,23 +449,113 @@ h2:first-of-type{margin-top:28px}
   </div>
 </div>
 
-<h2>五 · 小程序侧落地清单（只改字体，不动框架与颜色）</h2>
+<h2>五 · 接龙数据</h2>
+<p class="note"><code>subpages/activitys/activitys-info</code>：接龙标识 + 名称 + 大数字两栏 · 页签（客户数据 / 渠道数据 / 群数据）+ 两列灰格 · 参与人列表。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙数据</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px">
+        <div class="ocard" style="margin:0 0 12px"><div class="octitle"><span style="font-size:11px;padding:1px 8px;border-radius:4px;color:#13c2c2;background:#e7f9f9">接龙</span><span class="grow">转盘验收1221140731</span></div>
+          <div style="display:flex"><div style="flex:1;text-align:center"><div style="font-size:27px;font-weight:700">3</div><div style="font-size:12px;color:#333;margin-top:4px">浏览人数</div></div><div style="flex:1;text-align:center"><div style="font-size:27px;font-weight:700">0</div><div style="font-size:12px;color:#333;margin-top:4px">参与人数</div></div></div>
+        </div>
+        <div class="ocard" style="margin:0 0 12px;padding:0">
+          <div style="display:flex;border-bottom:1px solid #f2f2f2"><div style="flex:1;text-align:center;padding:12px 0;font-size:14px;color:#13c2c2;border-bottom:2px solid #13c2c2">客户数据</div><div style="flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333">渠道数据</div><div style="flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333">群数据</div></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 12px">
+            <div style="width:48.5%;margin-bottom:8px;padding:10px 12px;background:#f5f5f5;border-radius:4px"><div style="font-size:12px;color:#999">拉新总数</div><div style="font-size:18px;margin-top:2px">—</div></div>
+            <div style="width:48.5%;margin-bottom:8px;padding:10px 12px;background:#f5f5f5;border-radius:4px"><div style="font-size:13px;color:#999">留存客户</div><div style="font-size:18px;margin-top:2px">—</div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙数据</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px">
+        <div class="ocard" style="margin:0 0 12px"><div class="octitle"><span style="font-size:11px;padding:1px 8px;border-radius:4px;color:#13c2c2;background:#e7f9f9">接龙</span><span class="grow">转盘验收1221140731</span></div>
+          <div style="display:flex"><div style="flex:1;text-align:center"><div style="font-size:34px;font-weight:700">3</div><div style="font-size:13px;color:#999;margin-top:4px">浏览人数</div></div><div style="flex:1;text-align:center"><div style="font-size:34px;font-weight:700">0</div><div style="font-size:13px;color:#999;margin-top:4px">参与人数</div></div></div>
+        </div>
+        <div class="ocard" style="margin:0 0 12px;padding:0">
+          <div style="display:flex;border-bottom:1px solid #f2f2f2"><div style="flex:1;text-align:center;padding:12px 0;font-size:14px;color:#13c2c2;border-bottom:2px solid #13c2c2">客户数据</div><div style="flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333">渠道数据</div><div style="flex:1;text-align:center;padding:12px 0;font-size:14px;color:#333">群数据</div></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 12px">
+            <div style="width:48.5%;margin-bottom:8px;padding:10px 12px;background:#f5f5f5;border-radius:6px"><div style="font-size:13px;color:#999">拉新总数</div><div style="font-size:21px;margin-top:2px">—</div></div>
+            <div style="width:48.5%;margin-bottom:8px;padding:10px 12px;background:#f5f5f5;border-radius:6px"><div style="font-size:13px;color:#999">留存客户</div><div style="font-size:21px;margin-top:2px">—</div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<h2>六 · 接龙分组（共用页，按 kind=activity 限定）</h2>
+<p class="note"><code>pages/subpackage/group/group-list?kind=activity</code>：一级为分组卡列表。<b>商品 / 卡券分组保持原样</b>，只有接龙分组应用了这套样式（已实测确认）。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙分组</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px">
+        <div style="background:#fff;border-radius:6px;margin-bottom:12px;padding:0 12px;display:flex;align-items:center;min-height:48px">
+          <span style="width:18px;height:18px;margin-right:12px;border-radius:3px;background:#dfe7ea;flex:none"></span>
+          <span style="font-size:15px">测试分组222</span><span style="margin-left:auto" class="chev"></span>
+        </div>
+        <div style="background:#fff;border-radius:6px;margin-bottom:12px;padding:0 12px;display:flex;align-items:center;min-height:48px">
+          <span style="width:18px;height:18px;margin-right:12px;border-radius:3px;background:#dfe7ea;flex:none"></span>
+          <span style="font-size:15px">端午节专用</span><span style="margin-left:auto" class="chev"></span>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙分组</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px">
+        <div style="background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.04);margin-bottom:12px;padding:0 12px;display:flex;align-items:center;min-height:48px">
+          <span style="width:18px;height:18px;padding:4px;margin-right:12px;border-radius:4px;background:#f2f2f2;flex:none"></span>
+          <span style="font-size:16px;font-weight:600">测试分组222</span><span style="margin-left:auto" class="chev"></span>
+        </div>
+        <div style="background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.04);margin-bottom:12px;padding:0 12px;display:flex;align-items:center;min-height:48px">
+          <span style="width:18px;height:18px;padding:4px;margin-right:12px;border-radius:4px;background:#f2f2f2;flex:none"></span>
+          <span style="font-size:16px;font-weight:600">端午节专用</span><span style="margin-left:auto" class="chev"></span>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<h2>七 · 小程序侧落地清单（只改字体与形状，不动框架与颜色）</h2>
 <div class="rules">
 <table>
 <tr><th style="width:34%">文件</th><th style="width:26%">选择器</th><th>改动</th></tr>
-<tr><td><code>app.wxss</code>（全局令牌，优先在这里改）</td><td><code>.ocard-title</code></td><td>font-size 30rpx → <b>34rpx</b>（15px → 17px），font-weight 700 保持</td></tr>
-<tr><td><code>app.wxss</code></td><td><code>.statis-lg-num</code></td><td>font-size 54rpx → <b>68rpx</b>（27px → 34px）</td></tr>
-<tr><td><code>app.wxss</code></td><td><code>.statis-lg-name</code></td><td>font-size 24rpx → <b>26rpx</b>，color #333 → #999（对齐企微原生统计条名称为灰）</td></tr>
-<tr><td><code>app.wxss</code></td><td><code>.statis-data</code></td><td>font-size 32rpx → <b>34rpx</b>（16px → 17px）</td></tr>
-<tr><td><code>app.wxss</code></td><td><code>.statis-name</code></td><td>font-size 28rpx → <b>26rpx</b>（14px → 13px）</td></tr>
+<tr><td rowspan="2"><code>subpages/activitys/common.wxss</code><br><span style="color:#999">（分包公共，被本模块 4 页 @import）</span></td><td><code>.ocard</code></td><td>border-radius 12rpx → <b>32rpx</b>；box-shadow 1px 描边 → <b>0 2rpx 12rpx rgba(0,0,0,.04)</b>；margin-top 20rpx → <b>24rpx</b></td></tr>
+<tr><td><code>.ocard-title</code> / <code>.statis-lg-num</code> / <code>.statis-lg-name</code></td><td>30rpx → <b>34rpx</b> / 54rpx → <b>68rpx</b> / 24rpx → <b>26rpx</b> 且色 #333 → #999</td></tr>
+<tr><td><code>subpages/activitys/common.wxss</code></td><td><code>.card</code> / <code>.menu</code> / <code>.menu-title</code> / <code>.sk</code></td><td>圆角 → <b>32rpx</b>；menu-title 30rpx → <b>32rpx</b>；sk 圆角 8rpx → <b>32rpx</b></td></tr>
+<tr><td><code>subpages/activitys/index.wxss</code></td><td><code>.stat</code> / <code>.num</code> / <code>.lbl</code></td><td>圆角 → <b>12rpx</b>；num 32rpx → <b>34rpx</b>；lbl 26rpx 保持</td></tr>
+<tr><td><code>subpages/activitys/index.wxss</code></td><td><code>.type-row</code> / <code>.type-icon</code></td><td>分割线改<b>左右缩进 24rpx</b>（background 渐变画线，wxml 未动）；type-icon 36rpx → <b>48rpx</b> 且加<b>浅灰圆角底</b></td></tr>
+<tr><td><code>subpages/activitys/index.wxss</code></td><td><code>.tools</code></td><td>上边线改<b>左右缩进 24rpx</b></td></tr>
+<tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.rc</code> / <code>.rc-img</code></td><td>圆角 → <b>32rpx</b> + 轻阴影；封面圆角 12rpx → <b>16rpx</b></td></tr>
 <tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.rc-name</code></td><td>font-weight bold → <b>600</b>（16px 不变）</td></tr>
-<tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.rc-line</code> / <code>.actor</code></td><td>font-size 24rpx → <b>26rpx</b>（12px → 13px）</td></tr>
-<tr><td><code>subpages/activitys/index.wxss</code> 及各模块 <code>.lbl</code></td><td><code>.lbl</code></td><td>font-size 26rpx → <b>26rpx</b> 保持，color #999 保持</td></tr>
-<tr><td>管理 Tab <code>.menu-title</code> / <code>.menu-desc</code></td><td>—</td><td>title 15px → <b>16px</b>；desc 12px 保持</td></tr>
+<tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.rc-line</code> / <code>.actor</code> / <code>.rc-time</code></td><td>24rpx → <b>26rpx</b>（12px → 13px）</td></tr>
+<tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.top-back</code> / <code>.pickers</code> / <code>.sk</code></td><td>圆角 → <b>16rpx</b>；pickers 分割线<b>左右缩进</b>；sk 圆角 → <b>32rpx</b></td></tr>
+<tr><td><code>subpages/activitys/activitys-info/index.wxss</code></td><td><code>.p-row</code> / <code>.none-row</code></td><td>分割线<b>左右缩进 24rpx</b></td></tr>
+<tr><td><code>subpages/activitys/activitys-info/index.wxss</code></td><td><code>.gi</code> / <code>.gi-v</code> / <code>.gi-n</code> / <code>.time</code></td><td>圆角 → <b>12rpx</b>；gi-v 36rpx → <b>42rpx</b>；gi-n / time 24rpx → <b>26rpx</b></td></tr>
+<tr><td><code>subpages/activitys/activitys-detail/index.wxss</code></td><td><code>.btn.block</code> / <code>.tags .tag</code></td><td>按钮圆角 → <b>16rpx</b>、字号 28rpx → <b>30rpx</b>；标签圆角 → <b>10rpx</b></td></tr>
+<tr><td><code>pages/subpackage/group/group-list</code><br><span style="color:#999">（共用页，按 <code>kind=activity</code> 限定）</span></td><td><code>.groups.k-activity .g-row</code> / <code>.g-icon</code> / <code>.item.k-activity</code></td><td>圆角 → <b>32rpx</b> + 轻阴影；标题 30rpx → <b>32rpx</b>/600；g-icon 36rpx → <b>48rpx</b> 且加<b>浅灰圆角底</b></td></tr>
 </table>
 <p class="note" style="margin-top:10px">
-注：上表「<code>app.wxss</code>」的全局令牌改动会影响全站卡片标题与统计条。
-若只想先在<b>接龙模块</b>落地（不动其它模块），请把这些值以模块作用域（如 <code>subpages/activitys/index.wxss</code> 内覆写）实现，逐模块推进。
+<b>作用域</b>：全部改动都写在 <code>subpages/activitys/</code> 分包自己的 wxss 里，<b>没有改全局 <code>app.wxss</code></b>。
+同名类（<code>.ocard</code> / <code>.statis-lg-num</code> 等）在页面 wxss 中覆写全局定义 —— 小程序页面 wxss 在 app.wxss 之后加载，故<b>只影响接龙模块</b>，其它模块零影响。
+接龙分组走的是商品节点的共用页，用 <code>kind=activity</code> 类限定，<b>商品 / 卡券分组保持原样</b>（已实测确认）。
 </p>
 </div>
 

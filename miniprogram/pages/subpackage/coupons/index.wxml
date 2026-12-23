@@ -23,8 +23,8 @@
         </view>
         <chart-options title="日期范围" items="{{dates}}" current="{{dateIdx}}" bind:change="onDate" />
         <chart-options title="数据指标" type="options" items="{{targets}}" current="{{targetIdx}}" bind:change="onTarget" />
-        <!-- B1：统计接口确定前不画假数据 -->
-        <view class="chart-ph">暂无数据</view>
+        <!-- 统计接口未提供：画空坐标轴（同门店网格页） -->
+        <line-chart x="{{chart.x}}" series="{{chart.series}}" height="400" show-empty-axes="{{true}}" empty-text="" />
       </view>
     </view>
     <view class="card">

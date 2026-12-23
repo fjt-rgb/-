@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 原 inspection-template-list：白卡容器 + taro-base Filter + 分隔行 */
 .page { padding: 24rpx; }
 .card { background: #fff; border-radius: 12rpx; padding: 12rpx; overflow: hidden; }

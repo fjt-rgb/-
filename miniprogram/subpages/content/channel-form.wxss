@@ -1,7 +1,7 @@
 page { background: #f5f6f7; }
 .content { padding: 20rpx 24rpx; }
-.card { background: #fff; border-radius: 12rpx; overflow: hidden; }
-.ct { padding: 24rpx; font-size: 30rpx; font-weight: 600; }
+.card { background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); overflow: hidden; }
+.ct { padding: 24rpx; font-size: 34rpx; font-weight: 700; }
 .row { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid #f2f2f2; }
 .row.up { align-items: flex-start; }
 .lb { width: 170rpx; flex: none; font-size: 28rpx; }

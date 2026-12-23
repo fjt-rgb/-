@@ -1,5 +1,8 @@
 @import "../common.wxss";
 /* G4：分组白卡与行用 app.wxss 的 .ef-*（取自门店 shop-edit）；这里只写本页特有的单选组、满减阶梯、日期区间 */
+/* 企微原生对齐（模块作用域覆写全局 .ef-*）：表单卡微圆角轻阴影、卡头 17px */
+.ef-card { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); }
+.ef-title { font-size: 34rpx; }
 .note { font-size: 24rpx; font-weight: normal; color: #999; }
 .rg { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .rg.col { flex-direction: column; align-items: flex-end; }

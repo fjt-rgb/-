@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材模块 · 企业微信原生小程序对齐参考稿</title>
+<style>
+/* ============================================================
+   素材模块 · 对齐「企业微信原生小程序」参考稿
+   范围：管理 › 素材（素材门户 subpages/content/index：
+         内容库 / 素材 / 频道 / 管理 四个 Tab）
+   约束：不改框架（结构、卡片划分、模块顺序、入口照旧）· 不改颜色
+         （品牌青 #13C2C2 / 模块橙 #FF7007 / 页底 #EEEEEE / 灰阶全部保留）
+         只调字体 / 圆角 / 描边 / 分割线 / 图标底 / 间距
+   左「当前」= miniprogram 现状；右「目标」= 对齐后的样子
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --sub:#ff7007; --bg:#eeeeee;
+  --t1:#333; --t3:#999;
+  --line:rgba(0,0,0,.07); --line-2:#f2f2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+.lead{color:#666;font-size:14px;line-height:1.75;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules .now{color:#8a94a0}.rules .tar{color:#1a7f7f;font-weight:600}.rules .arrow{color:#c3c9d1;padding:0 4px}
+
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column;position:relative}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.body{flex:1;overflow:hidden;position:relative}
+
+/* 字体 + 卡片档：当前 / 目标 */
+.now,.tar{--t-card:15px;--t-cardw:600;--t-big:27px;--t-bigw:700;--t-row:15px;--t-roww:400;
+  --t-stat:16px;--t-statw:500;--t-name:14px;--t-menu:15px;--t-menuw:600;--t-desc:12px;
+  --r-card:4px;--shadow:0 0 1px 1px #ededed;--iconbg:none;--iconpad:0;--iconr:0}
+.tar{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-row:15px;--t-roww:400;
+  --t-stat:17px;--t-statw:600;--t-name:13px;--t-menu:16px;--t-menuw:600;--t-desc:12px;
+  --r-card:6px;--shadow:0 1px 6px rgba(0,0,0,.04);--iconbg:#f2f2f2;--iconpad:4px;--iconr:4px}
+
+.ocard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:12px;font-weight:400;color:var(--t3)}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.chev.dn{transform:rotate(135deg);margin-top:-4px}
+.chev.up{transform:rotate(-45deg);margin-top:4px}
+.ochead{background:var(--sub);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:13px;color:var(--t3);margin-top:4px}
+
+/* 类型行：图标 + 名称 + ›；折叠行 */
+.row{display:flex;align-items:center;padding:13px 12px;border-top:1px solid var(--line-2);font-size:var(--t-row);color:var(--t1)}
+.row .ri{width:22px;height:22px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:var(--iconr);background:#dfe7ea}
+.tar .row .ri{background:var(--iconbg)}
+.row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fold{display:flex;align-items:center;justify-content:center;height:44px;border-top:1px solid var(--line-2);font-size:13px;color:var(--t3)}
+
+/* 分段胶囊（素材 Tab）——颜色保持品牌青，只微调圆角内边距 */
+.seg{display:flex;flex-wrap:wrap;padding:0 12px 6px}
+.sg{margin:0 8px 6px 0;padding:0 12px;line-height:26px;font-size:13px;color:var(--brand);border:1px solid var(--brand);border-radius:15px}
+.sg.on{color:#fff;background:var(--brand)}
+
+/* 统计灰条 */
+.stat{display:flex;margin:0 12px 12px;padding:14px 0;background:#f7f7f7;border-radius:var(--r-card);text-align:center}
+.stat .c{flex:1;border-right:1px solid #e0e0e0}
+.stat .c:last-child{border-right:none}
+.stat .c .v{font-size:var(--t-stat);font-weight:var(--t-statw);color:var(--t1)}
+.stat .c .l{font-size:var(--t-name);color:var(--t3);margin-top:3px}
+.chartph{height:150px;margin:8px 12px 14px;border-radius:var(--r-card);background:#fafafa;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:13px;border:1px dashed #e8e8e8}
+
+/* 管理：单卡多项 */
+.menucard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);margin:12px}
+.menucard .mi{display:flex;align-items:center;padding:15px 12px;border-bottom:1px solid var(--line)}
+.menucard .mi:last-child{border-bottom:0}
+.menucard .mi-c{width:30px;height:30px;padding:var(--iconpad);margin-right:12px;flex:none;border-radius:calc(var(--iconr) + 2px);background:#dfe7ea}
+.tar .menucard .mi-c{background:var(--iconbg)}
+.menucard .mn{font-size:var(--t-menu);font-weight:var(--t-menuw)}
+.menucard .md{font-size:var(--t-desc);color:var(--t3);margin-top:3px;line-height:1.4}
+
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+.tabbar a svg{width:22px;height:22px}
+
+.trends{padding:0 12px 12px}
+.trends .yr{font-size:16px}
+.trends .mo{color:var(--brand);padding:10px 0;font-size:14px}
+.trends .dy{display:flex;margin-bottom:12px}
+.trends .dt{width:15%;padding-top:10px;flex:none}
+.trends .dt b{display:block;font-size:18px;font-weight:400}
+.trends .dt span{font-size:11px}
+.trends .ls{flex:1;border-radius:6px;padding:0 12px;background:#f5f6f7;min-width:0}
+.trends .it{padding:10px 0;border-bottom:.5px solid #e3e3e3}
+.trends .it:last-child{border-bottom:0}
+.trends .t1{font-size:13px;color:#999;display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.trends .t2{font-size:15px;font-weight:700;display:flex;gap:8px}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>素材模块 · 企业微信原生小程序对齐参考稿</h1>
+<p class="lead">
+本页是<b>管理 › 素材</b>（素材门户 <code>subpages/content/index</code>：内容库 / 素材 / 频道 / 管理 四个 Tab）的视觉参考稿。
+左侧「当前」是现状，右侧「目标」是<b>只在字体、圆角、描边、分割线、图标底、间距层面</b>向企业微信原生小程序看齐后的样子。
+</p>
+<p class="note">
+<b>约束</b>：不改框架（四个 Tab 结构、卡片划分、模块顺序、入口、折叠交互一律照旧）· 不改颜色（品牌青 #13C2C2 / 模块橙 #FF7007 / 页底 #EEEEEE / 分段胶囊青色 / 灰阶全部保留）· 不换图标资源。
+目标：两版并排看过去，<b>除字体与形状层级外没有任何区别</b>。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:26%">项</th><th style="width:18%">当前</th><th style="width:6%"></th><th style="width:20%">目标</th><th>依据（真机实测企业微信原生小程序）</th></tr>
+<tr><td>卡片圆角（.card / .statis / .menu）</td><td class="now">4px</td><td class="arrow">→</td><td class="tar">6px 微圆</td><td>像素级实测企微原生卡角约 4–6px，微圆非大圆</td></tr>
+<tr><td>卡片描边</td><td class="now">1px #ededed</td><td class="arrow">→</td><td class="tar">无描边，轻阴影</td><td>企微原生卡片只有极轻阴影</td></tr>
+<tr><td>卡头字号（.ct）</td><td class="now">15px / 600</td><td class="arrow">→</td><td class="tar">17px / 700</td><td>企微原生卡头为大号粗体（「客户来源」等）</td></tr>
+<tr><td>大数字（.num）</td><td class="now">27px</td><td class="arrow">→</td><td class="tar">34px</td><td>客户群页「1440 个」为整屏第一视觉</td></tr>
+<tr><td>大数字下方说明（.sub）</td><td class="now">12px 黑</td><td class="arrow">→</td><td class="tar">13px 灰</td><td>次级说明为灰色（同大数字说明口径）</td></tr>
+<tr><td>统计格数字 / 名称</td><td class="now">16px / 14px</td><td class="arrow">→</td><td class="tar">17px / 13px</td><td>数字与名称拉开一级；名称 14px 偏大收一级</td></tr>
+<tr><td>类型行图标（.ti）</td><td class="now">22px 裸图标</td><td class="arrow">→</td><td class="tar">24px 浅灰圆角底</td><td>企微原生列表行图标都有一层浅灰圆角底</td></tr>
+<tr><td>管理项图标（.mic）</td><td class="now">30px 裸图标</td><td class="arrow">→</td><td class="tar">30px + 浅灰圆角底</td><td>尺寸保持，加一层浅灰底（不改图标资源）</td></tr>
+<tr><td>管理项标题（.mn）</td><td class="now">15px / 600</td><td class="arrow">→</td><td class="tar">16px / 600</td><td>与卡头拉开一级</td></tr>
+<tr><td>分割线</td><td class="now">通栏</td><td class="arrow">→</td><td class="tar">通栏（保持）</td><td>企微原生卡内分割线通栏，现值已正确</td></tr>
+</table>
+</div>
+
+<!-- ============================ 1. 内容库 Tab ============================ -->
+<h2>一 · 素材门户 · 内容库 Tab</h2>
+<p class="note"><code>subpages/content/index?current=0</code>：头卡 → 企业全部内容库（大数字 + 副说明）→ 内容库类型（行列表 + 展开更多）→ 内容库数据（两格）→ 最新动态。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">内容库</div><div class="ex">统一管理企业内容素材</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部内容库<span class="x">›</span></div>
+          <div class="big"><div class="n">36<span class="u">个</span></div><div class="s" style="color:#333;font-size:12px">共有内容素材 128 个</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">内容库类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">产品资料</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">销售话术</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">培训课件</span><span class="chev"></span></div>
+          <div class="fold">展开更多 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">内容库数据</div>
+          <div class="stat"><div class="c"><div class="v">36</div><div class="l">内容库总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div class="trends"><div class="yr">2026年</div><div class="mo">12月</div>
+            <div class="dy"><div class="dt"><b>23</b><span>周二</span></div><div class="ls"><div class="it"><div class="t1">✓ 内容动态</div><div class="t2">方景堂 更新素材</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">内容库</div><div class="ex">统一管理企业内容素材</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部内容库<span class="x">›</span></div>
+          <div class="big"><div class="n">36<span class="u">个</span></div><div class="s">共有内容素材 128 个</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">内容库类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">产品资料</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">销售话术</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">培训课件</span><span class="chev"></span></div>
+          <div class="fold">展开更多 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">内容库数据</div>
+          <div class="stat"><div class="c"><div class="v">36</div><div class="l">内容库总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div class="trends"><div class="yr">2026年</div><div class="mo">12月</div>
+            <div class="dy"><div class="dt"><b>23</b><span>周二</span></div><div class="ls"><div class="it"><div class="t1">✓ 内容动态</div><div class="t2">方景堂 更新素材</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 素材 Tab ============================ -->
+<h2>二 · 素材门户 · 素材 Tab</h2>
+<p class="note">企业全部素材数（大数字）→ 常用素材类型（分段胶囊 + 行列表 + 折叠）→ 素材数据（两格）。对齐点：大数字 34px、胶囊保持青色只微调内边距、行图标浅灰圆角底。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">素材</div><div class="ex">统一管理企业素材</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部素材数<span class="x">›</span></div>
+          <div class="big"><div class="n">128<span class="u">个</span></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">常用素材类型</div>
+          <div class="seg"><span class="sg on">常用</span><span class="sg">营销</span><span class="sg">话术</span></div>
+          <div class="row"><span class="ri"></span><span class="grow">产品图册</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">朋友圈文案</span><span class="chev"></span></div>
+          <div class="fold">展开更多 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">素材数据</div>
+          <div class="stat"><div class="c"><div class="v">128</div><div class="l">素材总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">素材</div><div class="ex">统一管理企业素材</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部素材数<span class="x">›</span></div>
+          <div class="big"><div class="n">128<span class="u">个</span></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">常用素材类型</div>
+          <div class="seg"><span class="sg on">常用</span><span class="sg">营销</span><span class="sg">话术</span></div>
+          <div class="row"><span class="ri"></span><span class="grow">产品图册</span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">朋友圈文案</span><span class="chev"></span></div>
+          <div class="fold">展开更多 ›</div>
+        </div>
+        <div class="ocard"><div class="octitle">素材数据</div>
+          <div class="stat"><div class="c"><div class="v">128</div><div class="l">素材总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 3. 频道 Tab ============================ -->
+<h2>三 · 素材门户 · 频道 Tab</h2>
+<p class="note">企业全部频道数（大数字）→ 频道数据（三格 + 折线图）。对齐点：大数字 34px、统计格 17/13px、图表卡微圆角。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">频道</div><div class="ex">统一管理企业频道</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部频道数<span class="x">›</span></div>
+          <div class="big"><div class="n">12<span class="u">个</span></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">频道数据</div>
+          <div class="stat"><div class="c"><div class="v">12</div><div class="l">频道总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div><div class="c"><div class="v">—</div><div class="l">活跃客户数</div></div></div>
+          <div class="chartph">折线图</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">频道</div><div class="ex">统一管理企业频道</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部频道数<span class="x">›</span></div>
+          <div class="big"><div class="n">12<span class="u">个</span></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">频道数据</div>
+          <div class="stat"><div class="c"><div class="v">12</div><div class="l">频道总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div><div class="c"><div class="v">—</div><div class="l">活跃客户数</div></div></div>
+          <div class="chartph">折线图</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 4. 管理 Tab ============================ -->
+<h2>四 · 素材门户 · 管理 Tab</h2>
+<p class="note">单张白卡多项列表（内容库分组管理 / 素材分组管理 / 频道分组管理 等）。对齐点：卡片微圆角轻阴影、管理项标题 16px、图标加浅灰圆角底（尺寸保持 30px）。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span></div>
+    <div class="body"><div class="scroll now">
+      <div class="menucard">
+        <div class="mi"><span class="mi-c"></span><div class="mt"><div class="mn">内容库分组管理</div><div class="md">通过定义不同的内容库场景分组，我们可以结合内容的使用场景对内容库进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="mi"><span class="mi-c"></span><div class="mt"><div class="mn">素材分组管理</div><div class="md">通过定义不同的素材场景分组，我们可以结合内容的使用场景对素材进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="mi"><span class="mi-c"></span><div class="mt"><div class="mn">频道分组管理</div><div class="md">通过定义不同的频道场景分组，我们可以结合内容的使用场景对频道进行分组管理。</div></div><span class="chev"></span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>16:50</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">素材</span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="menucard">
+        <div class="mi"><span class="mi-c"></span><div class="mt"><div class="mn">内容库分组管理</div><div class="md">通过定义不同的内容库场景分组，我们可以结合内容的使用场景对内容库进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="mi"><span class="mi-c"></span><div class="mt"><div class="mn">素材分组管理</div><div class="md">通过定义不同的素材场景分组，我们可以结合内容的使用场景对素材进行分组管理。</div></div><span class="chev"></span></div>
+        <div class="mi"><span class="mi-c"></span><div class="mt"><div class="mn">频道分组管理</div><div class="md">通过定义不同的频道场景分组，我们可以结合内容的使用场景对频道进行分组管理。</div></div><span class="chev"></span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/></svg>内容库</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>素材</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<h2>五 · 小程序侧落地清单（只改字体与形状，不动框架与颜色）</h2>
+<div class="rules">
+<table>
+<tr><th style="width:34%">文件</th><th style="width:26%">选择器</th><th>改动</th></tr>
+<tr><td rowspan="4"><code>subpages/content/index.wxss</code><br><span style="color:#999">（素材门户 4 Tab 全部在此文件）</span></td><td><code>.card</code></td><td>圆角 8rpx → <b>12rpx</b>；box-shadow 1px 描边 → <b>0 2rpx 12rpx rgba(0,0,0,.04)</b></td></tr>
+<tr><td><code>.ct</code></td><td>font-size 30rpx → <b>34rpx</b>（15px → 17px）；font-weight 600 → <b>700</b></td></tr>
+<tr><td><code>.num</code> / <code>.sub</code></td><td>大数字 54rpx → <b>68rpx</b>（27px → 34px）；sub 24rpx → <b>26rpx</b> 且色 #333 → <b>#999</b></td></tr>
+<tr><td><code>.statis</code> / <code>.sv</code> / <code>.sn</code></td><td>圆角 8rpx → <b>12rpx</b>；sv 32rpx → <b>34rpx</b>；sn 28rpx → <b>26rpx</b></td></tr>
+<tr><td><code>subpages/content/index.wxss</code></td><td><code>.ti</code>（类型行图标）</td><td>44rpx 裸图 → <b>48rpx + 浅灰圆角底</b>（background #f2f2f2 + padding 4rpx + radius 8rpx + box-sizing border-box）</td></tr>
+<tr><td><code>subpages/content/index.wxss</code></td><td><code>.menu</code> / <code>.mic</code> / <code>.mn</code></td><td>menu 圆角 8rpx → <b>12rpx</b> + <b>轻阴影</b>；mic 60rpx 保持但加<b>浅灰圆角底</b>（padding 8rpx + radius 12rpx）；mn 30rpx → <b>32rpx</b></td></tr>
+<tr><td><code>subpages/content/index.wxss</code></td><td><code>.seg</code> / <code>.sg</code></td><td><b>不改颜色</b>（品牌青描边/实底保持）；仅保持现状（胶囊形态已是企微原生同款）</td></tr>
+</table>
+<p class="note" style="margin-top:10px">
+<b>作用域</b>：全部写在 <code>subpages/content/index.wxss</code>（素材门户 4 Tab 共用此文件），<b>不改 app.wxss</b>，其它模块零影响。
+<b>不改颜色</b>：橙色头、品牌青胶囊、页底 #EEEEEE、灰阶全部保持现状。
+<b>不改结构</b>：4 Tab、卡片划分、折叠交互、「展开更多」、分段胶囊全部照旧。
+素材列表卡（material-card 组件）与频道节点页若需同口径，可后续第二批处理（组件样式隔离需单独评估）。
+</p>
+</div>
+
+</div>
+</body>
+</html>

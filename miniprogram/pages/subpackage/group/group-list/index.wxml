@@ -3,7 +3,7 @@
   <view wx:if="{{gState === 'loading'}}" class="load-more">加载中…</view>
   <empty wx:elif="{{gState === 'error'}}" type="error" text="加载失败" bind:action="loadGroups" />
   <empty wx:elif="{{gState === 'empty'}}" text="暂无分组" action="添加分组" bind:action="onAddGroup" />
-  <view wx:else class="groups">
+  <view wx:else class="groups k-{{kind}}">
     <view wx:for="{{groups}}" wx:key="id" class="g-row" hover-class="hover" data-i="{{index}}" bindtap="onGroup">
       <image class="g-icon" src="{{icon}}" mode="aspectFit" />
       <text class="flex-1 ellipsis">{{item.name}}</text>
@@ -16,7 +16,7 @@
 </block>
 <block wx:else>
   <view class="sub">关联{{noun}}</view>
-  <view wx:for="{{list}}" wx:key="id" class="item" hover-class="hover" data-id="{{item.id}}" bindtap="onCard">
+  <view wx:for="{{list}}" wx:key="id" class="item k-{{kind}}" hover-class="hover" data-id="{{item.id}}" bindtap="onCard">
     <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
     <image class="item-img" src="{{item.img}}" mode="aspectFill" lazy-load />
     <view class="item-main">

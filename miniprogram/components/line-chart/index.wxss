@@ -16,3 +16,8 @@
 .lg { display: flex; align-items: center; }
 .dot { width: 20rpx; height: 6rpx; border-radius: 3rpx; margin-right: 8rpx; }
 .empty { position: absolute; top: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #999; }
+/* 点击数据点的数值浮层 */
+.tip { position: absolute; transform: translate(-50%, -100%); background: rgba(0, 0, 0, .75); color: #fff; border-radius: 8rpx; padding: 8rpx 14rpx; font-size: 20rpx; line-height: 1.5; pointer-events: none; white-space: nowrap; z-index: 3; }
+.tip-line { display: flex; align-items: center; }
+.tip-dot { width: 16rpx; height: 6rpx; border-radius: 3rpx; margin-right: 8rpx; }
+.tip-x { opacity: .7; }

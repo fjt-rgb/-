@@ -18,3 +18,8 @@
 .sk-corp { flex: 1; max-width: 360rpx; height: 40rpx; }
 .sk-nick { width: 160rpx; height: 32rpx; margin-top: 29rpx; background: rgba(255,255,255,.35); animation: none; }
 @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+/* 常用工具卡（原 ConnectTools）：图标 + 名称 + 箭头 */
+.tools { margin-top: 20rpx; }
+.tool-row { display: flex; align-items: center; min-height: 88rpx; padding: 8rpx 0; }
+.tool-icon { flex: none; width: 44rpx; height: 44rpx; margin-right: 20rpx; }
+.tool-name { flex: 1; min-width: 0; font-size: 30rpx; color: #333; }

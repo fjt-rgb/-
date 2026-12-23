@@ -1,9 +1,9 @@
 page { background: #f5f6f7; }
 .page { padding: 0 24rpx 20rpx; }
 .total { padding: 20rpx 0; font-size: 24rpx; color: #999; }
-.group { background: #fff; border-radius: 12rpx; overflow: hidden; margin-bottom: 20rpx; }
+.group { background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); overflow: hidden; margin-bottom: 20rpx; }
 .gh { display: flex; align-items: center; padding: 24rpx; }
-.gn { font-size: 30rpx; font-weight: 600; }
+.gn { font-size: 32rpx; font-weight: 600; }
 .gc { margin-left: 12rpx; font-size: 24rpx; color: #999; }
 .gh .chev { margin-left: auto; }
 .ch { display: flex; align-items: center; padding: 20rpx 24rpx; border-top: 1rpx solid #f5f6f7; }

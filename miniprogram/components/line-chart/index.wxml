@@ -1,4 +1,4 @@
-<view class="chart">
+<view class="chart" bindtap="onPlotTap">
   <view class="plot" style="height:{{height}}rpx">
     <canvas wx:if="{{canvasEnabled}}" type="2d" id="c" class="canvas offscreen" style="height:{{height}}rpx;{{cw ? 'width:' + cw + 'px' : ''}}"></canvas>
     <view wx:if="{{viewPlot}}" class="view-plot">
@@ -11,6 +11,10 @@
     </view>
     <image wx:elif="{{src}}" class="img" src="{{src}}" data-src="{{src}}" mode="scaleToFill" binderror="onImageError" />
     <view wx:if="{{isEmpty}}" class="img empty">{{emptyText}}</view>
+    <view wx:if="{{tip}}" class="tip" style="left:{{tip.left}}px;top:{{tip.top}}px">
+      <view wx:for="{{tip.lines}}" wx:key="name" class="tip-line"><view class="tip-dot" style="background:rgb({{item.rgb}})"></view><text>{{item.name}} {{item.value}}</text></view>
+      <view class="tip-x">{{tip.label}}</view>
+    </view>
   </view>
   <view wx:if="{{legend && series.length && (!isEmpty || (showEmptyAxes && x.length))}}" class="legend">
     <view wx:for="{{legendItems}}" wx:key="name" class="lg"><view class="dot" style="background:rgb({{item.rgb}})"></view><text>{{item.name}}</text></view>

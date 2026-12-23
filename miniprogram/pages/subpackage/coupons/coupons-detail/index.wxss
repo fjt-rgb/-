@@ -1,3 +1,7 @@
 @import "../common.wxss";
+/* 详情页大数字：走全局 .statis-lg，这里按企微原生口径覆写（27px → 34px、说明改灰） */
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }
+/* 大数字为 0 时保持红色警示（原逻辑，不改色值） */
 .statis-lg-num.zero { color: #ff3c32; }
 .menu-extra { flex: none; max-width: 40%; margin: 6rpx 0 0 16rpx; font-size: 26rpx; color: #999; text-align: right; }

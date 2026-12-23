@@ -4,14 +4,14 @@
  * 伙伴与商户按已通过合作记录的申请日统计；服务指引前 5 条；常用工具。
  */
 const home = require('../../services/home');
-const { CONNECTID } = require('../../config/index');
 const { go } = require('../../utils/nav');
 
 const { statisticsDate, trendDates } = require('../tab-home/statistics');
 
-const NEW_NAMES = ['新增伙伴数', '新增商户数'];
-const ALL_NAMES = ['累计伙伴数', '累计商户数'];
-const TOOL_ICON = 'https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png';
+// 数据指标 7 项（原 EchartsOptions valueEnum）；有数据来源的只有伙伴 / 商户（合作记录），其余原版也写死 0 → 空轴
+const NEW_NAMES = ['新增伙伴数', '新增采购业绩', '新增商户数', '新增门店数', '新增桌台数', '新增客户数', '新增群客户数'];
+const ALL_NAMES = ['累计伙伴数', '累计采购业绩', '累计商户数', '累计门店数', '累计桌台数', '累计客户数', '累计群客户数'];
+const METRIC_SLOT = { 0: 0, 2: 1 };
 
 function summarize(records, metadata) {
   const dates = trendDates();
@@ -39,19 +39,21 @@ function summarize(records, metadata) {
   });
 }
 
-function chart(summary, kind, range, metric) {
+function chart(dates, summary, kind, range, metric) {
   const start = range === 1 ? -30 : -7;
   const names = kind === 'daily' ? NEW_NAMES : ALL_NAMES;
+  const x = dates.slice(start);
+  if (!summary) return { x, series: [] };  // 无数据来源的指标：空坐标轴
   const data = summary[kind].slice(start);
-  const series = summary.missingDate ? [] : [{ name: names[metric], data, color: metric ? 1 : 3 }];
-  return { x: summary.dates.slice(start), series };
+  const series = summary.missingDate ? [] : [{ name: names[metric], data, color: metric === 0 ? 3 : 1 }];
+  return { x, series };
 }
 
 Component({
   properties: { activity: { type: Object, value: null }, sellerId: String },
   data: {
-    partners: '—', customers: '—', guide: [], guideMore: false, role: '', showReport: false,
-    newNames: NEW_NAMES, allNames: ALL_NAMES, newDate: 0, allDate: 0, toolIcon: TOOL_ICON,
+    partners: '—', customers: '—', guide: [], guideMore: false,
+    newNames: NEW_NAMES, allNames: ALL_NAMES, newDate: 0, allDate: 0,
     newMetric: 0, allMetric: 0, partnerState: 'loading',
     newChart: { x: [], series: [] }, allChart: { x: [], series: [] },
   },
@@ -65,7 +67,7 @@ Component({
       if (!activity || !activity.id) return;
       const request = this.loadRequest = {};
       const role = sellerId && sellerId === activity.sellerId ? 'owner' : 'partner';
-      this.setData({ role, showReport: activity.id === CONNECTID, partnerState: 'loading' });
+      this.setData({ partnerState: 'loading' });
       const params = { activityId: activity.id };
       if (role === 'partner') params.inviterSellerId = sellerId;
       const metadata = activity.metadata || {};
@@ -91,10 +93,11 @@ Component({
     draw(patch) {
       if (!this.summary) return this.setData(patch);
       const { newMetric, allMetric, newDate, allDate } = { ...this.data, ...patch };
+      const dates = this.summary[0].dates;
       this.setData({
         ...patch,
-        newChart: chart(this.summary[newMetric], 'daily', newDate, newMetric),
-        allChart: chart(this.summary[allMetric], 'cumulative', allDate, allMetric),
+        newChart: chart(dates, this.summary[METRIC_SLOT[newMetric]], 'daily', newDate, newMetric),
+        allChart: chart(dates, this.summary[METRIC_SLOT[allMetric]], 'cumulative', allDate, allMetric),
       });
     },
     onNewDate(event) { this.draw({ newDate: event.detail.index }); },
@@ -104,10 +107,5 @@ Component({
     toDetail() { go(`/subpages/connect/connect-detail/index?id=${this.data.activity.id}`); },
     toGuideAll() { go(`/subpages/connect/connect-partners-school/index?id=${this.data.activity.metadata.guideCatalogId}`); },
     toGuide(e) { go(`/pages/guide/index?id=${e.currentTarget.dataset.id}`); },
-    toMarket() {
-      const a = this.data.activity;
-      go(`/subpages/connect/connect-market/index?sellerId=${a.sellerId}&shopId=${a.metadata.marketShopId}`);
-    },
-    toReport() { go(`/subpages/connect/connect-report-list/index?role=${this.data.role}`); },
   },
 });

@@ -69,7 +69,7 @@
     <view wx:for="{{menus}}" wx:key="key" class="menu" hover-class="hv" data-i="{{index}}" bindtap="onMenu">
       <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
       <view class="flex-1">
-        <view class="menu-title">{{item.title}}<text wx:if="{{item.todo}}" class="todo">开发中</text></view>
+        <view class="menu-title">{{item.title}}</view>
         <view class="menu-desc">{{item.desc}}</view>
       </view>
       <view class="chev"></view>

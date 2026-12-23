@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 原 clientele-group-list/index.module.scss */
 .page { padding: 24rpx; }
 /* 分组行：白卡 12rpx 圆角、内边距 24rpx、行距 24rpx；图标 36rpx、名称 30rpx */

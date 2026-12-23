@@ -1,15 +1,19 @@
 @import "../common.wxss";
-/* 接龙数据（A32 重做；卡片与大数字沿用全局 .ocard / .statis-lg） */
+/* 接龙数据（A32 重做；卡片与大数字走 ../common.wxss 的「企微原生对齐」段） */
 .page { padding: 0 24rpx 24rpx; }
-.p-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-top: 1rpx solid rgba(0, 0, 0, .07); font-size: 28rpx; color: #333; box-sizing: border-box; }
+.p-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-top: 0; font-size: 28rpx; color: #333; box-sizing: border-box;
+  background-image: linear-gradient(to right, transparent 0, transparent 24rpx, rgba(0, 0, 0, .07) 24rpx, rgba(0, 0, 0, .07) calc(100% - 24rpx), transparent calc(100% - 24rpx));
+  background-repeat: no-repeat; background-size: 100% 1rpx; background-position: 0 0; }
 .idx { width: 56rpx; flex: none; color: #999; font-size: 24rpx; }
 .avatar { width: 64rpx; height: 64rpx; margin-right: 16rpx; border-radius: 50%; flex: none; background: #f2f2f2; }
-.time { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
-.none-row { padding: 48rpx 0; text-align: center; font-size: 26rpx; color: #999; border-top: 1rpx solid rgba(0, 0, 0, .07); }
+.time { flex: none; margin-left: 16rpx; font-size: 26rpx; color: #999; }
+.none-row { padding: 48rpx 0; text-align: center; font-size: 26rpx; color: #999; border-top: 0;
+  background-image: linear-gradient(to right, transparent 0, transparent 24rpx, rgba(0, 0, 0, .07) 24rpx, rgba(0, 0, 0, .07) calc(100% - 24rpx), transparent calc(100% - 24rpx));
+  background-repeat: no-repeat; background-size: 100% 1rpx; background-position: 0 0; }
 .sk.tall { height: 400rpx; }
 .kind { flex: none; margin-right: 12rpx; padding: 0 12rpx; font-size: 22rpx; font-weight: normal; line-height: 36rpx; border-radius: 6rpx; color: #13c2c2; background: #e7f9f9; }
 /* 原 .statisItem：两列 #f0f0f0 灰格，名称 24rpx 灰、数值 36rpx */
 .grid { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 16rpx 24rpx 8rpx; }
-.gi { width: 48.5%; margin-bottom: 16rpx; padding: 20rpx 24rpx; background: #f5f5f5; border-radius: 8rpx; box-sizing: border-box; }
-.gi-n { font-size: 24rpx; color: #999; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.gi-v { margin-top: 4rpx; font-size: 36rpx; color: #333; }
+.gi { width: 48.5%; margin-bottom: 16rpx; padding: 20rpx 24rpx; background: #f5f5f5; border-radius: 12rpx; box-sizing: border-box; }
+.gi-n { font-size: 26rpx; color: #999; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gi-v { margin-top: 4rpx; font-size: 42rpx; color: #333; }

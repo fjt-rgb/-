@@ -1,5 +1,5 @@
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.cp { position: relative; display: flex; margin: 24rpx; min-height: 220rpx; background: #fff; box-shadow: 0 4px 16px 0 rgba(0,0,0,.05); border-radius: 8rpx; }
+.cp { position: relative; display: flex; margin: 24rpx; min-height: 220rpx; background: #fff; box-shadow: 0 2rpx 12rpx 0 rgba(0,0,0,.04); border-radius: 12rpx; }
 .cp.hover { opacity: .9; }
 .left { width: 30%; flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #13c2c2; border-right: 2px dashed #f4f4f4; }
 .left.dis { color: #ff7007; }
@@ -10,7 +10,7 @@
 .right { position: relative; flex: 1; min-width: 0; padding: 24rpx 24rpx 48rpx; }
 .type { position: absolute; right: 0; top: 0; padding: 2rpx 14rpx; font-size: 22rpx; color: #fff; background: #13c2c2; border-radius: 0 8rpx 0 8rpx; }
 .name { padding-right: 100rpx; font-size: 30rpx; font-weight: 600; color: #13c2c2; }
-.line { margin-top: 6rpx; font-size: 24rpx; color: #999; }
+.line { margin-top: 6rpx; font-size: 26rpx; color: #999; }
 .qty { position: absolute; right: 20rpx; bottom: 12rpx; font-size: 28rpx; color: #999; }
 .qty.red { color: #ff3c32; }
 .ck { position: absolute; right: 24rpx; top: 50%; margin-top: -20rpx; width: 40rpx; height: 40rpx; border-radius: 50%; border: 2rpx solid #ccc; box-sizing: border-box; background: #fff; }

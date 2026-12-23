@@ -1,4 +1,4 @@
-.box { background: #fff; border-radius: 12rpx; }
+.box { background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .grid { display: flex; flex-wrap: wrap; padding: 24rpx 12rpx 8rpx; }
 .staff { width: 20%; display: flex; flex-direction: column; align-items: center; margin-bottom: 20rpx; }
 .av { width: 80rpx; height: 80rpx; border-radius: 8rpx; background: #f2f2f2; }

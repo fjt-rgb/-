@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 设置群发（原 customer-edit：白卡分组、卡内粗体标题） */
 .group { margin-top: 20rpx; padding: 0 24rpx; background: #fff; }
 .group:first-child { margin-top: 0; }

@@ -7,6 +7,7 @@
 const svc = require('../../services/relay');
 const { go, openPage } = require('../../utils/nav');
 const { getStaffPosition } = require('../../utils/seller');
+const { lastDays } = require('../../utils/util');
 
 const A = 'https://feibingassets.cdn.bcebos.com';
 const IMG = `${A}/images/connect`;
@@ -29,6 +30,7 @@ Page({
     published: '—',
     ranges: ['近7天', '近30天'], range: 0,
     targets: ['新增营销', '营销总数'], target: 0,
+    chart: { x: lastDays(7), series: [{ name: '新增营销', data: [], color: 0 }] },
     types: svc.TYPES,
     tools: [
       { key: 'tag', title: '活动标签', icon: `${IMG}/%E8%AE%A1%E5%88%92%E6%A0%87%E7%AD%BE.png` },
@@ -69,8 +71,9 @@ Page({
     } catch (e) { this.setData({ trendsLoading: false, trendsError: true }); }
   },
   onTab(e) { this.setData({ tab: e.detail.index }); },
-  onRange(e) { this.setData({ range: e.detail.index }); },
-  onTarget(e) { this.setData({ target: e.detail.index }); },
+  /** 日期范围 / 数据指标：统计接口未提供，图表画空坐标轴（同门店网格页），选项仍可切换 */
+  onRange(e) { this.setData({ range: e.detail.index, 'chart.x': lastDays(e.detail.index === 0 ? 7 : 30) }); },
+  onTarget(e) { this.setData({ target: e.detail.index, 'chart.series[0].name': this.data.targets[e.detail.index] }); },
   onAll() { go('/subpages/activitys/activitys-list-two/index'); },
   onPublished() { go('/subpages/activitys/activitys-list-two/index?status=PUBLISHED'); },
   onType(e) { go(`/subpages/activitys/activitys-list-two/index?type=${e.currentTarget.dataset.type}`); },

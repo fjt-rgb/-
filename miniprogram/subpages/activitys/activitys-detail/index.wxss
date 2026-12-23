@@ -1,3 +1,8 @@
 @import "../common.wxss";
-/* 接龙详情（原 activitys-detail/index.module.scss；数据卡用全局 .ocard / .statis-lg） */
+/* 接龙详情（原 activitys-detail/index.module.scss）
+   卡片圆角 / 标题字号 / 大数字走 ../common.wxss 的「企微原生对齐」段（.ocard / .statis-lg） */
 .more-hover { opacity: .7; }
+/* 主按钮：圆角与字号对齐企微原生（8px 圆角 / 15px 文字） */
+.btn.block { border-radius: 16rpx; font-size: 30rpx; }
+/* 活动标签：实底小标签圆角放大 */
+.tags .tag { border-radius: 10rpx; }

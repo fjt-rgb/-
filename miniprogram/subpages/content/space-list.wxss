@@ -2,7 +2,7 @@
 .filter { margin-bottom: 20rpx; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 260rpx; }
 .ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.space { position: relative; background: #fff; border-radius: 12rpx; overflow: hidden; margin-bottom: 20rpx; }
+.space { position: relative; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); overflow: hidden; margin-bottom: 20rpx; }
 .space.hover { opacity: .92; }
 .ck { position: absolute; left: 20rpx; top: 20rpx; z-index: 2; width: 40rpx; height: 40rpx; border-radius: 50%; border: 2rpx solid #fff; background: rgba(0,0,0,.2); box-sizing: border-box; }
 .ck.on { background: #13c2c2; border-color: #13c2c2; box-shadow: inset 0 0 0 6rpx #fff; }
@@ -11,10 +11,10 @@
 .title { display: flex; align-items: center; }
 .tt { flex: 1; min-width: 0; font-size: 30rpx; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .type { flex: none; margin-left: 12rpx; padding: 0 10rpx; font-size: 20rpx; line-height: 34rpx; color: #ff7007; border: 1rpx solid #ff7007; border-radius: 6rpx; }
-.des { margin-top: 8rpx; font-size: 24rpx; color: #999; }
+.des { margin-top: 8rpx; font-size: 26rpx; color: #999; }
 .bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12rpx; }
 .left { flex: 1; min-width: 0; }
-.time { font-size: 24rpx; color: #999; }
+.time { font-size: 26rpx; color: #999; }
 .grp { margin-left: 16rpx; }
 .tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
 .tag { margin: 0 10rpx 6rpx 0; padding: 0 10rpx; font-size: 20rpx; line-height: 34rpx; color: #13c2c2; background: #e7f9f9; border-radius: 6rpx; }

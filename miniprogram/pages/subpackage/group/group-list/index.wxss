@@ -4,3 +4,11 @@
 .g-row { display: flex; align-items: center; min-height: 96rpx; margin-bottom: 24rpx; padding: 0 24rpx; background: #fff; border-radius: 12rpx; font-size: 30rpx; color: #333; box-sizing: border-box; }
 .g-icon { width: 36rpx; height: 36rpx; margin-right: 24rpx; flex: none; }
 .sub { padding: 24rpx 24rpx 0; font-size: 26rpx; color: #999; }
+
+/* 接龙分组（k-activity）：对齐企业微信原生小程序的卡片与图标语言
+   —— 仅接龙分组生效，商品 / 卡券分组保持原样
+   依据：docs/design/_mockups/16-relay/wecom-native-ref.html */
+.groups.k-activity .g-row { border-radius: 32rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); font-size: 32rpx; font-weight: 600; }
+/* 行图标加浅灰圆角底（企微原生列表行图标都有一层浅灰底） */
+.groups.k-activity .g-icon { width: 48rpx; height: 48rpx; padding: 8rpx; margin-right: 20rpx; border-radius: 16rpx; background: #f2f2f2; box-sizing: border-box; }
+.item.k-activity { border-radius: 32rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); }

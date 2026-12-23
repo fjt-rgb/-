@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 客户详情（原 customer-field：两组 AtList；展示态右侧取值，自定义字段可点编辑） */
 .group { margin-top: 20rpx; background: #fff; }
 .g-title { padding: 24rpx 24rpx 0; font-size: 26rpx; color: #999; }

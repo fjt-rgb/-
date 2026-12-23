@@ -49,7 +49,7 @@ const tagIcons = { EQUIPMENT_TAG: equipmentIcon, SHOP_TAG: shopIcon, STREAM_TAG:
 
 Page({
   data: {
-    fixed: false, styledTags: false, couponNative: false, type: 'CUSTOMER_TAG', typeLabel: '客户标签', tabItems: TAG_TYPES.map((t) => t.name), tabIndex: 0,
+    fixed: false, styledTags: false, couponNative: false, activityNative: false, type: 'CUSTOMER_TAG', typeLabel: '客户标签', tabItems: TAG_TYPES.map((t) => t.name), tabIndex: 0,
     keyword: '', kw: '', groups: [], state: 'loading', closeKey: 0,
   },
   async onLoad(q) {
@@ -59,8 +59,9 @@ Page({
     const type = fixed ? q.type : 'CUSTOMER_TAG';
     const styledTags = fixed && Object.prototype.hasOwnProperty.call(tagIcons, type);
     const couponNative = fixed && type === 'COUPON_TAG';
+    const activityNative = fixed && type === 'ACTIVITY_TAG';
     if (fixed) wx.setNavigationBarTitle({ title: typeName(type) || '标签管理' });
-    this.setData({ fixed, styledTags, couponNative, type, typeLabel: typeName(type) || '标签', tabIndex: Math.max(0, TAG_TYPES.findIndex((t) => t.type === type)) });
+    this.setData({ fixed, styledTags, couponNative, activityNative, type, typeLabel: typeName(type) || '标签', tabIndex: Math.max(0, TAG_TYPES.findIndex((t) => t.type === type)) });
     this.load();
   },
   onPullDownRefresh() { this.load(); },

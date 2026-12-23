@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 商户详情（原 taro-base pages/customer/seller-detail；卡片 / 大数字用全局 .ocard / .statis-lg） */
 .ph { height: 400rpx; display: flex; align-items: center; justify-content: center; font-size: 26rpx; color: #999; }
 .plain-pad { padding: 0 24rpx; }

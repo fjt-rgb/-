@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 原 customer-limit：DocHeader「上限好友」+ 白底员工行 */
 .title { padding: 32rpx 36rpx 16rpx; font-size: 28rpx; color: #999; }
 .list { background: #fff; }

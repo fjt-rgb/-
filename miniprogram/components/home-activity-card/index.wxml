@@ -7,7 +7,6 @@
   </view>
   <empty wx:if="{{partnerState === 'error'}}" type="error" text="合作计划统计加载失败" bind:action="load" />
   <view hidden="{{partnerState === 'error'}}">
-    <view class="name">按当前已审核通过的合作记录统计，申请日期截至昨日</view>
     <chart-block names="{{newNames}}" date="{{newDate}}" x="{{newChart.x}}" series="{{newChart.series}}" loading="{{partnerState === 'loading'}}" bind:date="onNewDate" bind:target="onNewMetric" />
     <chart-block names="{{allNames}}" date="{{allDate}}" x="{{allChart.x}}" series="{{allChart.series}}" loading="{{partnerState === 'loading'}}" bind:date="onAllDate" bind:target="onAllMetric" last="{{!guide.length && !activity.metadata.marketShopId}}" />
   </view>
@@ -18,17 +17,6 @@
     </view>
     <view wx:for="{{guide}}" wx:key="id" class="row" hover-class="hover" data-id="{{item.id}}" bindtap="toGuide">
       <text class="guide-name ellipsis">{{item.title || '未命名指引'}}</text><view class="chev"></view>
-    </view>
-  </view>
-  <view wx:if="{{activity.metadata.marketShopId}}" class="sec">
-    <view class="sec-title"><text>常用工具</text></view>
-    <view class="row" hover-class="hover" bindtap="toMarket">
-      <image class="tool-icon" src="{{toolIcon}}" mode="aspectFit" />
-      <text class="tool-name">商品采购</text><view class="chev"></view>
-    </view>
-    <view wx:if="{{showReport}}" class="row" hover-class="hover" bindtap="toReport">
-      <image class="tool-icon" src="{{toolIcon}}" mode="aspectFit" />
-      <text class="tool-name">活跃补贴报备</text><view class="chev"></view>
     </view>
   </view>
 </card>

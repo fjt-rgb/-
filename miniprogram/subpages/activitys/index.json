@@ -6,6 +6,7 @@
     "nav-header": "/components/nav-header/index",
     "empty": "/components/empty/index",
     "chart-options": "/components/chart-options/index",
+    "line-chart": "/components/line-chart/index",
     "trends-feed": "/components/trends-feed/index"
   }
 }

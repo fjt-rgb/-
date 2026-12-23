@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 客户画像（原 user-detail-new/index.module.scss；Taro px = rpx） */
 .hover { background: #f7f7f7; }
 .hover-t { opacity: .6; }

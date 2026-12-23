@@ -1,0 +1,17 @@
+/* 客户分包 · 企业微信原生对齐基座（被本分包各页 @import）
+   依据：docs/design/_mockups/30-tab-customer/wecom-native-ref.html（真机实测企微原生令牌）
+   口径：微圆角 12rpx（6px）· 无描边轻阴影 · 卡头 17px 粗体 · 大数字 34px · 说明 13px 灰
+   —— 颜色与页面框架（结构、卡片划分、模块顺序、入口）一律不动
+   页面 wxss 在 app.wxss 之后加载，同名类以本文件为准，故只影响客户分包 */
+
+/* 卡片：微圆角、去 1px 描边改轻阴影、卡间距 10px → 12px */
+.ocard { margin-top: 24rpx; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04); }
+/* 卡头：15px → 17px（企微原生卡头为大号粗体） */
+.ocard-title { font-size: 34rpx; }
+/* 大数字：27px → 34px（对齐客户群页「1440 个」的视觉权重） */
+.statis-lg-num { font-size: 68rpx; }
+/* 大数字下方说明：12px 黑 → 13px 灰 */
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }
+/* 统计条数字（部分页面本地 .statis-data 走本分包口径） */
+.statis-data { font-size: 34rpx; font-weight: 600; }
+.statis-name { font-size: 26rpx; }

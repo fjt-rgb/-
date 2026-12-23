@@ -107,13 +107,13 @@ Component({
     emptyText: { type: String, value: '暂无数据' },
     showEmptyAxes: Boolean,
   },
-  data: { src: '', cw: 0, legendItems: [], isEmpty: true, canvasEnabled: false, viewPlot: null },
+  data: { src: '', cw: 0, legendItems: [], isEmpty: true, canvasEnabled: false, viewPlot: null, tip: null },
   observers: {
     'x, series, height, showEmptyAxes': function (x, series) {
       this.cancelRender();
       const isEmpty = !(x && x.length) || !(series || []).some((s) => (s.data || []).some(isValue));
       this.setData({
-        isEmpty, src: '', viewPlot: null,
+        isEmpty, src: '', viewPlot: null, tip: null,
         legendItems: (series || []).map((s, i) => ({ name: s.name, rgb: rgbOf(s, i) })),
       }, () => this.draw());
     },
@@ -230,6 +230,39 @@ Component({
     onImageError(event) {
       const render = this.currentRender;
       if (render && render.src && event.currentTarget.dataset.src === render.src) this.drawWithViews(render);
+    },
+    /** 点击图表：就近取数据点，浮层显示各序列数值（旧版 echarts 的 tooltip 行为） */
+    onPlotTap(event) {
+      if (this.data.isEmpty) return;
+      // 兼容 touch / tap 两种事件：优先 changedTouches，其次 touches，最后 detail 坐标
+      const touch = (event.changedTouches && event.changedTouches[0]) || (event.touches && event.touches[0]) || null;
+      const detail = event.detail || {};
+      const pointX = touch ? touch.clientX : (detail.x === undefined ? null : detail.x);
+      const pointY = touch ? touch.clientY : (detail.y === undefined ? null : detail.y);
+      if (pointX === null || pointY === null) return;
+      this.createSelectorQuery().select('.plot').boundingClientRect((rect) => {
+        if (!rect || !(rect.width > 48)) return;
+        // 只在绘图区内响应（图例、留白区点击不弹数值）
+        if (pointY < rect.top || pointY > rect.bottom) return;
+        const localX = pointX - rect.left;
+        const { x, series } = this.data;
+        const geo = chartGeometry(x, series, rect.width, rect.height);
+        let index = -1;
+        let best = Infinity;
+        for (let i = 0; i < (x || []).length; i += 1) {
+          const delta = Math.abs(geo.px(i) - localX);
+          if (delta < best) { best = delta; index = i; }
+        }
+        if (index < 0) return;
+        if (this.data.tip && this.data.tip.index === index) return this.setData({ tip: null }); // 再点一次收起
+        const lines = (series || []).map((s, si) => ({ name: s.name, value: (s.data || [])[index], rgb: rgbOf(s, si) }))
+          .filter((line) => isValue(line.value));
+        if (!lines.length) return;
+        const px = geo.px(index);
+        const values = lines.map((line) => Number(line.value)).filter((v) => Number.isFinite(v));
+        const top = Math.max(geo.py(Math.max(...values)) - 10, 4);
+        this.setData({ tip: { index, left: Math.min(Math.max(px, 44), rect.width - 44), top, label: String(x[index] || ''), lines } });
+      }).exec();
     },
     paint(ctx, W, H) {
       const { x, series } = this.data;

@@ -30,6 +30,14 @@
         <brand-card id="brand" />
       </block>
       <home-staff-card id="staff" />
+      <!-- 原首页底部独立「常用工具」卡（ConnectTools）：仅一项商品采购 -->
+      <card wx:if="{{toolActivity}}" title="常用工具" class="tools">
+        <view class="tool-row" hover-class="hover-text" bindtap="toMarket">
+          <image class="tool-icon" src="https://fbbc.cdn.bcebos.com/20240220/fe72af6974444cc7a57ef790afd9041c.png" mode="aspectFit" />
+          <text class="tool-name">商品采购</text>
+          <view class="chev"></view>
+        </view>
+      </card>
     </block>
   </block>
 </view>

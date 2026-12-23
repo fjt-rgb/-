@@ -1,3 +1,4 @@
+@import "../native.wxss";
 /* 客户群详情（原 groupchat-detail/index.module.scss；Taro px = rpx） */
 .set-wrap { padding: 4rpx 24rpx 0; }
 .hover { background: #f7f7f7; }

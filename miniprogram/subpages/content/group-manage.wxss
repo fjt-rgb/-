@@ -5,7 +5,7 @@ page { background: #f5f6f7; }
 .gi { width: 56rpx; height: 56rpx; flex: none; }
 .gn { flex: 1; min-width: 0; margin-left: 16rpx; font-size: 28rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #999; border-right: 3rpx solid #999; transform: rotate(45deg); flex: none; }
-.dh { display: flex; align-items: center; padding: 24rpx 24rpx 0; font-size: 30rpx; font-weight: 600; }
+.dh { display: flex; align-items: center; padding: 24rpx 24rpx 0; font-size: 32rpx; font-weight: 700; }
 .cnt { margin-left: 10rpx; font-size: 24rpx; color: #999; font-weight: normal; }
 .ck { flex: none; width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #ccc; margin-right: 16rpx; box-sizing: border-box; }
 .ck.on { background: #13c2c2; border-color: #13c2c2; box-shadow: inset 0 0 0 6rpx #fff; }

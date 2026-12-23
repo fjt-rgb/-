@@ -1,16 +1,24 @@
 @import "./common.wxss";
 /* 接龙首页（原 subpages/activitys/index.module.scss） */
 .statis-lg-item { flex: 1; }
-.stat { display: flex; align-items: center; margin-bottom: 24rpx; padding: 24rpx 0; text-align: center; background: #f7f7f7; border-radius: 8rpx; }
+/* 灰底统计条：圆角放大，数字 16px → 17px（名称 13px 保持，与企微原生一致） */
+.stat { display: flex; align-items: center; margin-bottom: 24rpx; padding: 24rpx 0; text-align: center; background: #f7f7f7; border-radius: 12rpx; }
 .cell { flex: 1; padding: 0 12rpx; border-right: 1rpx solid #e0e0e0; }
 .cell:last-child { border-right: 0; }
 .cell-hover { opacity: .7; }
-.num { font-size: 32rpx; font-weight: 600; line-height: 1.4; color: #333; }
+.num { font-size: 34rpx; font-weight: 600; line-height: 1.4; color: #333; }
 .lbl { margin-top: 4rpx; font-size: 26rpx; color: #999; }
-.chart-ph { height: 360rpx; display: flex; align-items: center; justify-content: center; margin-top: 16rpx; border-radius: 8rpx; background: #fafafa; font-size: 26rpx; color: #999; }
-.type-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-top: 1rpx solid #f2f2f2; font-size: 28rpx; color: #333; box-sizing: border-box; }
-.type-icon { width: 36rpx; height: 36rpx; margin-right: 24rpx; flex-shrink: 0; }
-.tools { display: flex; flex-wrap: wrap; border-top: 1rpx solid #f2f2f2; }
+.chart-ph { height: 360rpx; display: flex; align-items: center; justify-content: center; margin-top: 16rpx; border-radius: 12rpx; background: #fafafa; font-size: 26rpx; color: #999; }
+/* 列表行：分割线左右缩进到内容区（企微原生的行间线不贴边），用背景渐变画线，不改 wxml 结构 */
+.type-row { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; border-top: 0; font-size: 28rpx; color: #333; box-sizing: border-box;
+  background-image: linear-gradient(to right, transparent 0, transparent 24rpx, #f2f2f2 24rpx, #f2f2f2 calc(100% - 24rpx), transparent calc(100% - 24rpx));
+  background-repeat: no-repeat; background-size: 100% 1rpx; background-position: 0 0; }
+/* 行图标：浅灰圆角底 + 彩色图标（企微原生列表行图标都有一层浅灰底） */
+.type-icon { width: 48rpx; height: 48rpx; padding: 8rpx; margin-right: 20rpx; flex-shrink: 0; border-radius: 16rpx; background: #f2f2f2; box-sizing: border-box; }
+/* 工具区：上边线左右缩进（与行间线同一口径，企微原生的卡内分割线不贴边） */
+.tools { display: flex; flex-wrap: wrap;
+  background-image: linear-gradient(to right, transparent 0, transparent 24rpx, #f2f2f2 24rpx, #f2f2f2 calc(100% - 24rpx), transparent calc(100% - 24rpx));
+  background-repeat: no-repeat; background-size: 100% 1rpx; background-position: 0 0; }
 .tool { width: 50%; display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; font-size: 28rpx; color: #333; border-bottom: 1rpx solid #f2f2f2; box-sizing: border-box; }
 .tool:nth-child(odd) { border-right: 1rpx solid #f2f2f2; }
 .tool:nth-last-child(-n+2) { border-bottom: 0; }
