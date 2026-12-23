@@ -14,6 +14,9 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .staff-row { display: flex; align-items: center; padding: 24rpx; font-size: 30rpx; color: #333; }
 .staff-l { flex-shrink: 0; }
 .staff-btn { flex-shrink: 0; margin-left: 16rpx; padding: 6rpx 20rpx; font-size: 24rpx; line-height: 1.5; color: #fff; background: #13c2c2; border-radius: 12rpx; }
+/* 客服：真实企微头像 + 姓名 */
+.staff-cell { display: flex; align-items: center; }
+.staff-av { width: 40rpx; height: 40rpx; margin-right: 12rpx; border-radius: 50%; background: #f2f2f2; flex: none; }
 
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin-left: 8rpx; flex-shrink: 0; }
 .none { font-size: 26rpx; color: #999; }

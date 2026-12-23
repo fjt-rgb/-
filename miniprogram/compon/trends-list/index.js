@@ -1,18 +1,22 @@
 /**
  * 所有动态（taro-base compon/list/trends-list + components/Trends）：某对象的操作日志，年 → 月 → 日分组
- * 只有计划 / 任务类条目可点（原页面任何条目都进计划详情）
+ * 计划、任务和订单动态可打开对应详情。
  * 打开：go('/compon/trends-list/index?targetType=task_v2&id=')
  */
 const pagedList = require('../../behaviors/paged-list');
 const { go } = require('../../utils/nav');
 const { isQy } = require('../../utils/env');
-const { pad } = require('../../utils/util');
+const { pad, toDate } = require('../../utils/util');
 const svc = require('../../services/common');
 
 const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 const LINKS = {
   plan: (id) => `/subpages/task/plan-detail/index?id=${id}`,
   task_v2: (id) => `/subpages/task/task-detail/index?id=${id}`,
+  VINCI_TC_ORDER: (id) => `/pages/subpackage/transaction/transaction-detail/index?id=${encodeURIComponent(id)}`,
+  VINCI_SC_ACTIVITY: (id) => `/subpages/activitys/activitys-detail/index?id=${encodeURIComponent(id)}`,
+  sellerMember: (id) => `/subpages/customer/user-detail/index?id=${encodeURIComponent(id)}`,
+  selllerGroupChat: (id) => `/subpages/customer/groupchat-detail/index?id=${encodeURIComponent(id)}`,
 };
 
 /** 原 Trends 的对象名称取值顺序：target_dto 字符串 → params.name/realName/nickName → target_dto 对象 → result → metada */
@@ -60,7 +64,7 @@ Page({
     const todayKey = `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
     const years = [];
     this.data.list.forEach((it, idx) => {
-      const d = new Date(typeof it.createdTime === 'string' ? it.createdTime.replace(/-/g, '/') : it.createdTime);
+      const d = toDate(it.createdTime);
       if (Number.isNaN(d.getTime())) return;
       const y = d.getFullYear(); const m = d.getMonth() + 1; const day = d.getDate();
       let Y = years.find((x) => x.y === y); if (!Y) { Y = { y, months: [] }; years.push(Y); }
@@ -73,6 +77,8 @@ Page({
       if (D.items.length >= 20) return;
       const target = it.target || {};
       const type = it.targetType || target.type || this.targetType;
+      const linkFor = LINKS[type] || LINKS[this.targetType];
+      const id = it.targetId || target.id;
       const user = it.user || {};
       D.items.push({
         key: it.id || idx,
@@ -82,7 +88,7 @@ Page({
         operator: (user.login && user.login.length >= 10 ? user.nickName : user.login) || user.nickName || '',
         sellerId: it.sellerId || '',
         time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
-        link: LINKS[type] && target.id ? LINKS[type](target.id) : '',
+        link: linkFor && id ? linkFor(id) : '',
       });
     });
     const desc = (k) => (a, b) => b[k] - a[k];

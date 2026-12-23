@@ -1,1 +1,8 @@
-{ "navigationBarTitleText": "好友上限员工", "enablePullDownRefresh": true, "usingComponents": { "empty": "/components/empty/index" } }
+{
+  "navigationBarTitleText": "好友上限员工",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
+}

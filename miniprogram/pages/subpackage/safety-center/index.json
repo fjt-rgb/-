@@ -5,6 +5,7 @@
     "info-shell": "/components/info-shell/index",
     "menu-group": "/components/menu-group/index",
     "chart-options": "/components/chart-options/index",
-    "empty": "/components/empty/index"
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

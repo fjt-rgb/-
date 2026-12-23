@@ -5,6 +5,7 @@
   "usingComponents": {
     "empty": "/components/empty/index",
     "nav-header": "/components/nav-header/index",
-    "info-shell": "/components/info-shell/index"
+    "info-shell": "/components/info-shell/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

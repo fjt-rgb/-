@@ -176,7 +176,8 @@ Page({
     const loc = form.location || {};
     if (!form.name) return ['name', '请输入店铺名称'];
     if (!form.phone) return ['phone', '请输入联系电话'];
-    if (!cover.length) return ['cover', '请上传门店头图'];
+    if (typeof cover[0] !== 'string' || !cover[0].trim()) return ['cover', '请上传门店头图'];
+    if (this.data.banner.some((url) => typeof url !== 'string' || !url.trim())) return ['banner', '请重新上传门店横幅'];
     if (!loc.address) return ['address', '请查询地址信息'];
     if (!loc.longitude) return ['longitude', '请输入经度'];
     if (!loc.latitude) return ['latitude', '请输入纬度'];
@@ -238,10 +239,18 @@ Page({
     const { fields, metadata, ...classifications } = this.editValues();
     const initial = this.initialEdit;
     const fieldPatch = this.id ? changedFields(fields, initial.fields) : fields;
+    const changedLayouts = this.id && fieldPatch.media
+      ? ['COVER', 'BANNER'].filter((layout) => JSON.stringify(fields.media.filter((item) => item.layout === layout))
+        !== JSON.stringify(initial.fields.media.filter((item) => item.layout === layout)))
+      : [];
     const metadataPatch = this.id ? changedFields(metadata, initial.metadata) : metadata;
     const patch = this.id ? changedFields(classifications, initial) : classifications;
     const withMeta = (shop) => {
       const next = svc.classify.merge(shop, { ...patch, fields: fieldPatch });
+      if (changedLayouts.length) {
+        next.media = (shop.media || []).filter((item) => !changedLayouts.includes(item.layout))
+          .concat(fields.media.filter((item) => changedLayouts.includes(item.layout)));
+      }
       if (this.id && !('shopTags' in patch) && !('orgNodes' in patch)) next.tags = shop.tags;
       if (!this.id || Object.keys(metadataPatch).length) next.metadata = { ...(shop.metadata || {}), ...metadataPatch };
       return next;
@@ -257,6 +266,12 @@ Page({
       let cert;
       try { cert = await svc.activateCode(couponCode); } catch (e) {
         this.setData({ saving: false });
+        if (e && e.redemptionUncertain) {
+          this.redeemedCodes = this.redeemedCodes || new Set();
+          this.redeemedCodes.add(couponCode);
+          wx.showModal({ title: '核销结果待确认', content: '核销请求超时，请联系管理员确认该激活码是否已核销。', showCancel: false });
+          return;
+        }
         wx.showModal({ title: '激活码核销失败', content: '请确认激活码可用，或更换激活码后重试', showCancel: false });
         return;
       }
@@ -272,7 +287,12 @@ Page({
       let res;
       try { res = await svc.create(data); } catch (e) {
         this.setData({ saving: false });
-        wx.showModal({ title: '建店失败', content: '激活码已核销，门店未创建成功，请联系管理员处理', showCancel: false });
+        const timedOut = e && e.message === 'timeout';
+        wx.showModal({
+          title: timedOut ? '建店结果待确认' : '建店失败',
+          content: timedOut ? '建店请求超时，请先到门店列表核实创建结果。' : '激活码已核销，门店未创建成功，请联系管理员处理',
+          showCancel: false,
+        });
         return;
       }
       toast('操作成功', 'success');

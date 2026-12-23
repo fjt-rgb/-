@@ -33,6 +33,7 @@ const { getStaffPosition } = require('../../../../utils/seller');
 
 const ICON_PAID = 'https://feibingassets.cdn.bcebos.com/icon/%E5%B7%B2%E6%94%AF%E4%BB%98.svg';
 const ICON_OTHER = 'https://feibingassets.cdn.bcebos.com/icon/%E5%8F%96%E6%B6%88.svg';
+const ICON_PENDING = '/assets/icons/manage/trade.svg';
 const mask = (p) => (p && String(p).length >= 7 ? `${String(p).slice(0, 3)}****${String(p).slice(-4)}` : (p || '-'));
 
 Page({
@@ -83,14 +84,14 @@ Page({
       const tags = svc.orderTags(o).filter(svc.isTradeTag);
       const total = amount(o.totalFee);
       const real = amount(o.realFee);
-      const items = (o.items || []).map((it, i) => ({ k: i, name: it.productName || '--', quantity: it.quantity || 1, price: svc.yuan(it.unitPrice) }));
+      const items = (o.items || []).map((it, i) => ({ k: i, name: it.productName || '--', quantity: it.quantity == null ? 1 : it.quantity, price: svc.yuan(it.unitPrice) }));
       const statusName = o.statusName || svc.statusName(o.status);
       this.setData({
         state: 'ready',
         d: {
           title: `订单号:${o.id}`,
           statusName,
-          icon: Number(o.status) === 21 || Number(o.status) === 20 ? ICON_PAID : ICON_OTHER,
+          icon: Number(o.status) === 21 || Number(o.status) === 20 ? ICON_PAID : (Number(o.status) === 10 ? ICON_PENDING : ICON_OTHER),
           items,
           count: items.length,
           total: total === null ? '—' : svc.yuan(total),

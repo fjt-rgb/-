@@ -36,7 +36,6 @@
       <view class="ct">内容库数据</view>
       <view class="statis">
         <view class="si"><view class="sv">{{spaceTotal}}</view><view class="sn">内容库总数</view></view>
-        <!-- B1：本月新增无统计接口，原版写死 0，显示「—」；折线同样待接口，暂不显示 -->
         <view class="si"><view class="sv">—</view><view class="sn">本月新增</view></view>
       </view>
     </view>
@@ -89,6 +88,10 @@
         <view class="si"><view class="sv">{{channelTotal}}</view><view class="sn">频道总数</view></view>
         <view class="si"><view class="sv">—</view><view class="sn">本月新增</view></view>
         <view class="si"><view class="sv">—</view><view class="sn">活跃客户数</view></view>
+      </view>
+      <view class="chart-box">
+        <chart-options title="日期范围" items="{{chartRanges}}" current="{{chartRange}}" bind:change="onChartRange" />
+        <line-chart x="{{chartDates[chartRange]}}" height="{{400}}" show-empty-axes="{{true}}" empty-text="" />
       </view>
     </view>
   </block>

@@ -2,14 +2,17 @@
  * 门店成员（原 src/subpages/shop/shop-staff-list）?shopId=&fixSellerId=&mode=remove
  * 「…」：新增成员 / 删除成员；删除态勾选后「确认移除」；「设为管理」开关
  * 重构：GET 带 sellerId（原调不存在的 getWithSellerId）；写回取全量 → merge（管理员 ⊆ 成员）；选人传 id 数组
+ * 头像：成员 id 即企微 userid，按 userid 取员工档案头像（企微同步的真实头像），无则默认图
  */
 const svc = require('../../../services/shop');
 const { toast } = require('../../../utils/util');
 const { isQy } = require('../../../utils/env');
 const { isAdmin, pickStaffs } = require('../lib');
 
+const DEFAULT_AVATAR = 'https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg';
+
 Page({
-  data: { denied: false, state: 'loading', members: [], adminMap: {}, removing: false, checked: {}, checkedCount: 0, corp: '', qy: true, saving: false },
+  data: { denied: false, state: 'loading', members: [], adminMap: {}, removing: false, checked: {}, checkedCount: 0, corp: '', qy: true, saving: false, defaultAvatar: DEFAULT_AVATAR },
 
   async onLoad(q) {
     this.shopId = q.shopId || q.id || '';
@@ -30,8 +33,27 @@ Page({
       admins.forEach((a) => { adminMap[a.id] = true; });
       const seen = {};
       const members = admins.concat(shop.wxEmployees || []).filter((m) => (seen[m.id] ? false : (seen[m.id] = true)));
-      this.setData({ members, adminMap, corp: (shop.seller && shop.seller.id) || '', state: members.length ? 'ready' : 'empty' });
+      // ww-open-data 的 corpid 取企微企业 id（同门店模块 _corp：seller.eid 优先，回落 seller.id）
+      this.setData({ members, adminMap, corp: (shop.seller && (shop.seller.eid || shop.seller.id)) || '', state: members.length ? 'ready' : 'empty' });
+      this.loadProfiles(members);
     } catch (e) { this.setData({ state: this.data.members.length ? 'ready' : 'error' }); }
+  },
+
+  /** 企微真实头像与姓名：按成员 userid 取员工档案；取不到静默，保留默认图 */
+  async loadProfiles(members) {
+    const ids = members.map((m) => m.id).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const map = await svc.staffProfiles(ids);
+      if (!map || !Object.keys(map).length) return;
+      this.setData({
+        members: this.data.members.map((m) => {
+          const p = map[m.id];
+          if (!p) return m;
+          return { ...m, avatar: p.avatar || m.avatar || '', realName: p.name || m.realName || '' };
+        }),
+      });
+    } catch (e) { /* 头像缺失不影响列表 */ }
   },
 
   /** 写回：成员与管理员（emit saved 让详情刷新） */

@@ -1,11 +1,7 @@
 const { qy } = require('./wx');
 const { openPage } = require('./nav');
 const { toast } = require('./util');
-
-function isDevTools() {
-  const device = wx.getDeviceInfo ? wx.getDeviceInfo() : wx.getSystemInfoSync ? wx.getSystemInfoSync() : {};
-  return device.platform === 'devtools';
-}
+const { isDevTools } = require('./env');
 
 async function pickEnterpriseContacts(options = {}) {
   const { mode = 'multi', selectedUserIds = [], selectedDepartmentIds = [] } = options;

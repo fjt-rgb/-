@@ -190,6 +190,7 @@ Page({
 
   /* ---------- 提交 ---------- */
   async onSubmit() {
+    if (this.data.saving) return;
     const { f, norms, attrs, unit, tagCode } = this.data;
     if (!f.cover.length) { toast('请上传商品封面'); return; }
     if (!f.name.trim()) { toast('请填写商品名称'); return; }
@@ -223,8 +224,23 @@ Page({
     delete data.catalog;
     this.setData({ saving: true });
     try {
-      if (this.data.isEdit) await svc.update({ ...data, id: this.q.id });
-      else await svc.create(data);
+      if (this.data.isEdit) {
+        const { data: latest } = await svc.get(this.q.id);
+        if (!latest || latest.id !== this.q.id) {
+          toast('无法读取最新商品分组，请重试');
+          this.setData({ saving: false });
+          return;
+        }
+        const currentCatalogs = latest.catalogs || [];
+        const originalId = ((base.catalogs || [])[0] || {}).id;
+        const changed = !!f.catalog && f.catalog.id !== originalId;
+        data.catalogs = changed
+          ? [catalog, ...currentCatalogs.filter((item, index) => index !== 0 && item.id !== catalog.id)]
+          : currentCatalogs;
+        const primary = data.catalogs[0] || catalog;
+        data.specs = data.specs.map((spec) => ({ ...spec, catalogId: primary.id, catalogName: primary.name }));
+        await svc.update({ ...data, id: this.q.id });
+      } else await svc.create(data);
       toast('保存成功', 'success');
       setTimeout(() => wx.navigateBack(), 600);
     } catch (e) {

@@ -8,6 +8,7 @@ const { SC_API, BC_API, CC_API, SC_BASE, XC_BASE } = require('./api');
 const { getSellerIdSync } = require('../utils/login');
 const { getStaffPosition } = require('../utils/seller');
 const { APPID } = require('../config/index');
+const staffSvc = require('./staff');
 
 const shops = createService(SC_API.shop);
 const tagsSc = createService(SC_API.tags);
@@ -137,6 +138,7 @@ let typeCache = null;
 
 const api = {
   SHOP_TYPE_GROUPS, BUILTIN_TYPES, PLATFORMS, STATUS_NAME, classify, parseJSON, stat, statRows, sid,
+  shopCustomerStats: (data, sellerId) => statRows('shop-customers', data, sellerId),
 
   /** 仅管理员（picker 除外）；非管理员返回 false */
   async isAdmin() { return (await getStaffPosition().catch(() => '')) === 'ADMIN'; },
@@ -151,7 +153,7 @@ const api = {
     silent: true,
     retryOnTimeout: false,
   }),
-  create: (data) => shops.post(data),
+  create: (data) => shops.post(data, { retryOnTimeout: false }),
   update: (data, fixSellerId) => request({ url: `${SC_API.shop}/${data.id}`, method: 'PUT', data: fixSellerId ? { ...data, sellerId: sid(fixSellerId) } : data }),
   remove: (id, opt) => shops.delete({ id }, opt),
   count: (params) => request({ url: `${SC_API.shop}/count`, data: params }),
@@ -193,6 +195,11 @@ const api = {
 
   // ---- 员工 / 动态 / 小程序码 ----
   staffCount: () => staffs.getList({ status: 'ON', pageNum: 1, pageSize: 1 }, { silent: true }),
+  /**
+   * 成员档案：按企微 userid 取员工档案，返回 { [wxUserid]: { avatar, realName } }
+   * 门店成员 id 就是企微 userid（选人 / 通讯录都是），档案头像与真实姓名由企微同步
+   */
+  staffProfiles: (wxUserids) => staffSvc.profiles(wxUserids),
   footprints: (targetType, targetId = '', pageSize = 20) => footprints.getList({ type: 'LOG', pageNum: 1, pageSize, targetType, targetId }, { silent: true }),
   sceneQuery: (scene) => bcConfigs.get({ id: scene }),
 
@@ -203,8 +210,13 @@ const api = {
     const { data } = await couponsPlatform.getList({ code });
     const c = (data || [])[0];
     if (!c) throw { message: '激活码无效' };
-    const res = await request({ url: `${SC_API.couponsPlatform}/${c.id}/activate/sellers/${getSellerIdSync()}`, method: 'PUT' });
-    return res.data || {};
+    try {
+      const res = await request({ url: `${SC_API.couponsPlatform}/${c.id}/activate/sellers/${getSellerIdSync()}`, method: 'PUT', retryOnTimeout: false });
+      return res.data || {};
+    } catch (error) {
+      if (error && error.message === 'timeout') throw { ...error, message: 'timeout', redemptionUncertain: true };
+      throw error;
+    }
   },
 
   // ---- 裂变群 ----

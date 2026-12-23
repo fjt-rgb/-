@@ -28,7 +28,7 @@
       <view class="g-r"><view>¥{{g.price}}</view><view class="g-q">x{{g.quantity}}</view></view>
     </view>
     <view wx:if="{{item.tags.length}}" class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag">{{t}}</text></view>
-    <view class="oc-foot"><text>{{item.time}}</text><text class="sum-l">共计：<text class="sum">¥{{item.total}}</text></text></view>
+    <view class="oc-foot"><text>{{item.time}}</text><text class="sum-l">共计：<text class="sum">{{item.total}}</text></text></view>
   </view>
   <view wx:if="{{loading && !list.length}}" class="load-more">加载中…</view>
   <empty wx:elif="{{error}}" type="error" text="加载失败，请稍后重试" action="重试" bind:action="reload" />

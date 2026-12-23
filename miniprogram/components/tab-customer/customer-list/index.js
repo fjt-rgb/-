@@ -12,7 +12,7 @@ const { getMe } = require('../lib/me');
 const { ADD_WAY_GRID, CHANNELS, BUILTIN_TYPES, ICON } = require('../lib/consts');
 const { dayStart, toTime, short } = require('../lib/date');
 const { TAB_PAGE_SIZE, DEFAULT_SORT_FIELD, DEFAULT_FRIEND_DAYS } = require('../first-page');
-const { openPage, go } = require('../../../utils/nav');
+const { openPage } = require('../../../utils/nav');
 
 const MANAGE_SORTS = [
   { label: '按添加人排序', value: 'wxCpCustomerFollower.userId' },
@@ -215,7 +215,10 @@ Component({
     onOpen(e) {
       const m = e.detail.item;
       const c = m.wxCpCustomer || {};
-      go(`/subpages/customer/user-detail/index?id=${m.id}&externalUserId=${c.externalUserId || ''}&unionId=${m.thirdUnionId || c.unionId || ''}&userId=${(m.user && m.user.id) || ''}`);
+      wx.navigateTo({
+        url: `/subpages/customer/user-detail/index?id=${m.id}&externalUserId=${c.externalUserId || ''}&unionId=${m.thirdUnionId || c.unionId || ''}&userId=${(m.user && m.user.id) || ''}`,
+        events: { saved: () => this.reload() },
+      });
     },
 
     /* ---------- manage ---------- */

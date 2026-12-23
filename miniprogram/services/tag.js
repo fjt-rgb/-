@@ -32,10 +32,11 @@ module.exports = {
     creationMode: 'AUTO_IMPORT', syncWithCpWx: false, metadata: {}, sellerId,
   }, opt),
   getTag: (id) => bcTags.get({ id }),
-  updateTag: ({ id, name, type, catalog, sellerId }, opt) => bcTags.put({
-    id, name, type, catalogs: [{ id: catalog.id, name: catalog.name }], category: {},
-    creationMode: 'AUTO_IMPORT', syncWithCpWx: false, metadata: {}, sellerId,
-  }, opt),
+  async updateTag({ id, name }, opt) {
+    const { data: current } = await bcTags.get({ id }, opt);
+    if (!current || current.id !== id) throw new Error('标签详情加载失败');
+    return bcTags.put({ ...current, name }, opt);
+  },
   deleteTag: (id, opt) => bcTags.delete({ id }, opt),
 
   /** 创建人 */

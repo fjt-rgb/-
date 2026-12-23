@@ -1,5 +1,11 @@
 {
   "navigationStyle": "custom",
   "enablePullDownRefresh": true,
-  "usingComponents": { "nav-header": "/components/nav-header/index", "search-bar": "/components/search-bar/index", "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index" }
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "search-bar": "/components/search-bar/index",
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
 }

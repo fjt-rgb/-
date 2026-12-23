@@ -4,6 +4,7 @@
   "navigationBarTextStyle": "white",
   "usingComponents": {
     "empty": "/components/empty/index",
-    "bottom-bar": "/components/bottom-bar/index"
+    "bottom-bar": "/components/bottom-bar/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

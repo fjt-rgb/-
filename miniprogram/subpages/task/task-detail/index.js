@@ -90,6 +90,9 @@ Page({
     subTotal: 0,
     subsState: 'loading',
     plans: [],
+    planCount: 0,
+    plansLoading: false,
+    unavailablePlanCount: 0,
     trends: [],
     trendsLoading: true,
     // 执行
@@ -194,10 +197,21 @@ Page({
   },
   async loadPlans(plans) {
     const valid = plans.filter((p) => p && p.id);
+    const request = this.plansRequest = {};
+    this.plans = valid;
+    const planCount = valid.length;
+    this.setData({
+      plans: [], planCount, plansLoading: !!planCount, unavailablePlanCount: 0,
+      'settingVals.plan': planCount ? `关联${planCount}项` : '未关联',
+    });
     const list = await Promise.all(valid.map((p) => svc.plans.get(p.id, { silent: true }).then((r) => r.data).catch(() => null)));
-    this.plans = list.filter(Boolean);
-    const planCount = this.plans.length;
-    this.setData({ plans: this.plans.slice(0, 3).map(codec.decoratePlan), planCount, 'settingVals.plan': planCount ? `关联${planCount}项` : '未关联' });
+    if (request !== this.plansRequest) return;
+    const readable = list.filter((plan, index) => plan && plan.id === valid[index].id);
+    this.setData({
+      plans: readable.slice(0, 3).map(codec.decoratePlan),
+      unavailablePlanCount: planCount - readable.length,
+      plansLoading: false,
+    });
   },
   /** 执行 / 报名统计 + 执行人 + 奖励公式 */
   async loadStats(d) {

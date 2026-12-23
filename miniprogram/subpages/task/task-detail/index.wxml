@@ -52,7 +52,9 @@
           <image class="ev-img" src="{{item.cover}}" mode="aspectFill" />
           <view class="ev-main"><view class="ev-name ellipsis">{{item.name}}</view><view class="ev-time">{{item.typeName}}</view></view>
         </view>
-        <view wx:if="{{!plans.length}}" class="ev-none">暂无协作计划</view>
+        <view wx:if="{{plansLoading}}" class="ev-none">正在加载协作计划…</view>
+        <view wx:elif="{{unavailablePlanCount}}" class="ev-none">{{unavailablePlanCount}} 个关联计划无法读取，可在全部协作计划中查看并重试</view>
+        <view wx:if="{{!planCount}}" class="ev-none">暂无协作计划</view>
         <view wx:else class="ev-all" hover-class="hover" bindtap="onAllPlans">查看全部协作计划<view class="chev"></view></view>
       </view>
     </view>

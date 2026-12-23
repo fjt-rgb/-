@@ -120,13 +120,14 @@ Page({
     if (!list[0]) return;
     wx.showLoading({ title: '请稍后', mask: true });
     try {
-      const shop = (await cnet.getShop(list[0].id)).data || list[0];
-      const chats = (shop.wxGroupChats || []).filter((c) => c && c.id !== chat.id).concat([{ id: chat.id, name: chat.name }]);
-      await cnet.putShop({ id: shop.id, name: shop.name, wxGroupChatIds: chats.map((c) => c.id), wxGroupChats: chats });
+      await cnet.moveGroupToShop(chat, list[0].id);
       wx.hideLoading();
       wx.showToast({ title: '操作成功', icon: 'success' });
       this.load();
-    } catch (err) { wx.hideLoading(); }
+    } catch (err) {
+      wx.hideLoading();
+      wx.showToast({ title: '换绑未完成，请重试', icon: 'none' });
+    }
   },
   onBack() { wx.navigateBack(); },
 });

@@ -62,7 +62,7 @@ const KINDS = {
     pickerUrl: '/subpages/equipment/member-picker/index?kind=device',
     detailUrl: (it) => `/subpages/equipment/equipment-info/index?id=${it.id}`,
     catalogs: () => equip.catalogs.all(),
-    members: ({ catalogId, keyword, pageNum, pageSize }) => equip.devices.list({ catalogId, name: keyword, pageNum, pageSize }, { silent: true }),
+    members: ({ catalogId, keyword, pageNum, pageSize }) => equip.devices.list({ catalogId, name: keyword || '', pageNum, pageSize }, { silent: true }),
     inGroup: (it, catalogId) => !!((it.catalogs || []).find((c) => c && c.id === catalogId)),
     join: (it, c) => equip.devices.update({ ...it, catalogs: [{ id: c.id, name: c.name }] }, { silent: true }),
     leave: (it) => equip.devices.update({ ...it, catalogs: [{ name: '默认分组', id: 'default' }] }, { silent: true }),

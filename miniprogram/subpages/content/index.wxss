@@ -25,6 +25,7 @@ page { background: #eeeeee; }
 .sg.on { color: #fff; background: #13c2c2; }
 .sg-hover { opacity: .7; }
 .statis { display: flex; margin: 0 24rpx 24rpx; padding: 24rpx 0; background: #f7f7f7; border-radius: 8rpx; text-align: center; }
+.chart-box { padding: 0 24rpx 16rpx; }
 .si { flex: 1; border-right: 1rpx solid #e0e0e0; }
 .si:last-child { border-right: none; }
 .sv { font-size: 32rpx; color: #333; font-weight: 500; }

@@ -24,6 +24,7 @@
     "disableUseStrict": false
   },
   "compileType": "miniprogram",
+  "simulatorType": "qywx_simulator_plugin",
   "simulatorPluginLibVersion": {
     "wxext14566970e7e9f62": "2.27.3",
     "qywx_simulator_plugin": "2.27.3"

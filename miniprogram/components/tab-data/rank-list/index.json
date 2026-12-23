@@ -1,1 +1,7 @@
-{ "component": true, "usingComponents": { "empty": "/components/empty/index" } }
+{
+  "component": true,
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
+}

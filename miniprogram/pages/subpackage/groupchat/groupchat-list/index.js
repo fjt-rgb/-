@@ -76,7 +76,7 @@ Page({
     const res = await openPage('/subpages/customer/clientele/index?mode=pick', { selectedIds: this.data.chats.map((c) => c.id) }).catch(() => null);
     if (!res) return;
     const list = (res.list || []).map((g) => ({ id: g.id, name: g.name }));
-    if (!list.length) { wx.showToast({ title: '请选择需要添加的群聊', icon: 'none' }); return; } // 原 onClickSave
+    if (!list.length && !this.data.chats.length) return;
     if (!this.data.id) { this.setData({ chats: list }); this.emit({ wxGroupChats: list, wxGroupChatIds: list.map((c) => c.id) }); return; }
     await this.save({ wxGroupChatIds: list.map((c) => c.id), wxGroupChats: list }, () => this.setData({ chats: list }));
   },

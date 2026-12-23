@@ -106,7 +106,7 @@ Page({
     if (this.type) params.type = this.type;
     if (catalogId) params.catalogId = catalogId;
     if (this.shopId) params.shopId = this.shopId;
-    if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
+    if (this.tags.length) params.tagIds = this.tags.map((t) => t.id || t.eid).filter(Boolean).join(',');
     const res = await svc.listPlatform(params, { silent: true });
     if (seq !== this._seq) return res;
     if (pageNum === 1 || !this.raws) this.raws = {};

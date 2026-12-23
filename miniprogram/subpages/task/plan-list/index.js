@@ -59,19 +59,23 @@ Page({
   onFilterTab(e) { this.setData({ filterTab: e.detail.index }); },
   /** filter-grid 再点已选项回传 ''（取消筛选） */
   onFilter(e) {
-    this.setData({ [this.data.filterTab === 0 ? 'catalogId' : 'status']: e.detail.value || '' });
-    this.reload();
+    return this.applyFilters({ [this.data.filterTab === 0 ? 'catalogId' : 'status']: e.detail.value || '' });
   },
-  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
+  onSearch(e) {
+    if (e.detail.value !== this.data.nameLike) return this.applyFilters({ nameLike: e.detail.value });
+  },
+  applyFilters(filters) {
+    this.setData({ ...filters, checked: {}, checkedCount: 0, list: [], total: 0 });
+    return this.reload();
+  },
   /** G8：清除全部筛选 */
-  onClear() { this.type = ''; this.tags = []; this.setData({ nameLike: '', catalogId: '', status: '', typeIdx: 0, tagText: '不限标签' }); this.reload(); },
-  onType(e) { const i = Number(e.detail.value); this.type = this.typeList[i].type; this.setData({ typeIdx: i }); this.reload(); },
+  onClear() { this.type = ''; this.tags = []; return this.applyFilters({ nameLike: '', catalogId: '', status: '', typeIdx: 0, tagText: '不限标签' }); },
+  onType(e) { const i = Number(e.detail.value); this.type = this.typeList[i].type; return this.applyFilters({ typeIdx: i }); },
   async onTags() {
     const r = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=PLAN_TAG&title=' + encodeURIComponent('选择标签'), { selected: this.tags }).catch(() => null);
     if (!r) return;
     this.tags = r.list || [];
-    this.setData({ tagText: this.tags.length ? this.tags.map((t) => t.name).join('、') : '不限标签' });
-    this.reload();
+    return this.applyFilters({ tagText: this.tags.length ? this.tags.map((t) => t.name).join('、') : '不限标签' });
   },
   onOpen(e) { go(`/subpages/task/plan-detail/index?id=${e.detail.id}`); },
   onAdd() {
@@ -82,19 +86,21 @@ Page({
   onBatch() { this.setData({ batch: true, checked: {}, checkedCount: 0 }); },
   onCancelBatch() { this.setData({ batch: false, checked: {}, checkedCount: 0 }); },
   onCheck(e) {
+    if (!this.data.list.some((item) => item.id === e.detail.id)) return;
     const checked = { ...this.data.checked };
     if (checked[e.detail.id]) delete checked[e.detail.id]; else checked[e.detail.id] = true;
     this.setData({ checked, checkedCount: Object.keys(checked).length });
   },
   onClearCheck() { this.setData({ checked: {}, checkedCount: 0 }); },
   onCheckAll() {
-    const all = this.data.checkedCount === this.data.list.length;
+    const all = this.data.list.every((item) => this.data.checked[item.id]);
     const checked = {};
     if (!all) this.data.list.forEach((i) => { checked[i.id] = true; });
     this.setData({ checked, checkedCount: Object.keys(checked).length });
   },
+  selectedIds() { return this.data.list.filter((item) => this.data.checked[item.id]).map((item) => item.id); },
   async onBatchTags() {
-    const ids = Object.keys(this.data.checked);
+    const ids = this.selectedIds();
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
     const r = await openPage('/compon/tag-picker/index?mode=flat&categoryCode=PLAN_TAG&title=' + encodeURIComponent('编辑标签'), { selected: [] }).catch(() => null);
     if (!r) return;
@@ -109,9 +115,14 @@ Page({
     this.reload();
   },
   async onRecycle() {
-    const ids = Object.keys(this.data.checked);
+    const ids = this.selectedIds();
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
     if (!(await confirm(`确定要回收${ids.length}条计划吗?`, '回收提示'))) return;
+    const current = new Set(this.selectedIds());
+    if (ids.length !== current.size || ids.some((id) => !current.has(id))) {
+      toast('勾选已变化，请重新确认');
+      return;
+    }
     wx.showLoading({ title: '请稍后', mask: true });
     const res = await Promise.allSettled(ids.map((id) => svc.plans.remove(id)));
     wx.hideLoading();

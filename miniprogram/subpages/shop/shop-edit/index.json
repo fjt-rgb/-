@@ -8,6 +8,7 @@
     "bottom-bar": "/components/bottom-bar/index",
     "search-bar": "/components/search-bar/index",
     "popup": "/components/popup/index",
-    "empty": "/components/empty/index"
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

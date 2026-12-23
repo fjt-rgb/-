@@ -1,6 +1,6 @@
 /**
  * 配置标签使用规则（原 tag-rule）：contents type=CONTENTS_TYPE_TAG_RULE，body 为 JSON 串 {isClues, clue_type, tagList}
- * 重构：切换线索类型清空已选标签（原误写 tabList）；提交失败留页；线索跟进旁注「默认开启」、去掉无事件箭头；进页骨架。
+ * 按线索类型保留未保存的标签选择；提交失败留页。
  * 选标签用公共 tag-picker（mode=flat），按线索类型带 searchParams。
  */
 const tag = require('../../../../services/tag');
@@ -33,6 +33,7 @@ Page({
       }
       this.rule = rule;
       const idx = CLUE_TYPES.findIndex((c) => c.value === body.clue_type);
+      this.tagsByClue = {};
       this.setData({
         state: 'ready',
         ruleId: (rule && rule.id) || '',
@@ -47,17 +48,19 @@ Page({
   onClue(e) {
     const clueIndex = Number(e.detail.value);
     if (clueIndex === this.data.clueIndex) return;
-    // 线索类型决定可选标签范围：切换后清空已选
-    this.setData({ clueIndex, tagList: [] });
+    if (!CLUE_TYPES[clueIndex]) return;
+    this.tagsByClue[this.data.clueIndex] = this.data.tagList;
+    this.setData({ clueIndex, tagList: this.tagsByClue[clueIndex] || [] });
   },
   async onPickTags() {
-    const clue = CLUE_TYPES[this.data.clueIndex];
+    const clueIndex = this.data.clueIndex;
+    const clue = CLUE_TYPES[clueIndex];
     const qs = clue.searchParams.categoryCode ? `&categoryCode=${clue.searchParams.categoryCode}` : '&source=third';
     try {
       const picked = await openPage(`/compon/tag-picker/index?mode=flat&title=${encodeURIComponent('选择标签')}${qs}`, {
         selected: this.data.tagList, searchParams: clue.searchParams,
       });
-      this.setData({ tagList: (picked && picked.list) || [] });
+      if (picked && clueIndex === this.data.clueIndex) this.setData({ tagList: picked.list || [] });
     } catch (e) { /* 页面打不开时不处理 */ }
   },
   onCancel() { wx.navigateBack(); },

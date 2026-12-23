@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page {{styledTags ? 'styled-tags' : ''}} {{couponNative ? 'coupon-native' : ''}}">
   <!-- 原 tag-list 头卡：灰底筛选（白色搜索框）+ 类型横滑页签（粗体 + 主色下划线） -->
   <view class="head">
     <view class="filter">
@@ -14,7 +14,11 @@
       </view>
     </scroll-view>
   </view>
-  <view class="card add" hover-class="hover" bindtap="onAdd"><image class="plus" src="/assets/icons/add-circle.svg" mode="aspectFit" />添加标签组</view>
+  <view class="card add" hover-class="hover" bindtap="onAdd">
+    <view wx:if="{{styledTags}}" class="styled-plus">+</view>
+    <image wx:else class="plus" src="/assets/icons/add-circle.svg" mode="aspectFit" />
+    <text>添加标签组</text>
+  </view>
 
   <block wx:if="{{state === 'loading' && !groups.length}}">
     <view wx:for="{{[1, 2]}}" wx:key="*this" class="card"><view class="sk-t"></view><view class="sk-r"></view><view class="sk-r"></view></view>
@@ -28,10 +32,11 @@
       <view wx:if="{{g.failed}}" class="g-none">标签加载失败，下拉刷新重试</view>
       <view wx:elif="{{!g.tags.length}}" class="g-none">组内暂无标签</view>
       <swipe-action wx:for="{{g.tags}}" wx:key="id" close-key="{{closeKey}}" data-gi="{{gi}}" data-ti="{{index}}" bind:action="onDelTag">
-        <view class="t-row" hover-class="hover" data-id="{{item.id}}" bindtap="onTag">
-          <image class="t-ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit" />
+        <view class="t-row" data-id="{{g.id}}" bindtap="onTagTap">
+          <view wx:if="{{styledTags}}" class="tag-mark mark-{{item.icon}}"><view class="mark-symbol"></view></view>
+          <image wx:else class="t-ic" src="https://feibingassets.cdn.bcebos.com/iconfont/%E6%A0%87%E7%AD%BE.svg" mode="aspectFit" />
           <text class="flex-1 ellipsis">{{item.name}}</text>
-          <view class="chev"></view>
+          <view wx:if="{{styledTags}}" class="chev"></view>
         </view>
       </swipe-action>
     </view>

@@ -2,13 +2,13 @@
  * 商品首页（原 subpages/product/index，InfoPage 橙色）：商品 Tab · 菜单 Tab · 管理 Tab
  * 商品 Tab：企业全部商品、商品数据（统计 + 日期范围 / 数据指标 + 折线）、商品类型、商品管理、最新动态
  * 菜单 Tab：企业全部菜单、菜单数据、菜单管理、最新动态
- * 重构：按老版复刻区块与顺序；老版写死的统计（119 / 0 / 0、2300、全零折线）改显示「—」/「暂无数据」，
+ * 重构：按老版复刻区块与顺序；无统计值时保留图表坐标轴，
  *       有接口的显示真实数（商品总数、菜单商品数）；「门店菜单」走 选门店 → 门店商品（原链到商品标签，死链）；
  *       「菜单模版」「模板绑定」原无地址，点按提示开发中；「创建一个菜单」同门店菜单入口（原误链到创建卡券）；页面内校验管理员
  */
 const svc = require('../../services/product');
 const { openPage, go } = require('../../utils/nav');
-const { toast } = require('../../utils/util');
+const { toast, lastDays } = require('../../utils/util');
 const { getStaffPosition } = require('../../utils/seller');
 
 const A = 'https://feibingassets.cdn.bcebos.com';
@@ -48,6 +48,7 @@ Page({
     count: DASH,
     menuCount: DASH,
     dates: ['近7天', '近30天', '自定义'],
+    chartDates: [],
     chart: {
       product: { date: 0, target: 0, names: ['新增商品', '商品总数'] },
       menu: { date: 0, target: 0, names: ['新增菜单', '菜单总数'] },
@@ -70,6 +71,7 @@ Page({
   },
 
   async onLoad() {
+    this.setData({ chartDates: [lastDays(7), lastDays(30), ['']] });
     const pos = await getStaffPosition().catch(() => '');
     if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
     this.loaded = true;
@@ -116,7 +118,7 @@ Page({
     const tab = e.detail.index;
     this.setData({ tab, hero: HEROES[tab] || HEROES[0] });
   },
-  /** 日期范围 / 数据指标（统计接口未提供前图表显示「暂无数据」，选项仍可切换） */
+  /** 日期范围 / 数据指标 */
   onDate(e) { this.setData({ [`chart.${e.currentTarget.dataset.k}.date`]: e.detail.index }); },
   onTarget(e) { this.setData({ [`chart.${e.currentTarget.dataset.k}.target`]: e.detail.index }); },
 

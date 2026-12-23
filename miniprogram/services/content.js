@@ -55,7 +55,7 @@ module.exports = {
   removeSpaceCatalog: (id, catalogId) => request({ url: `${CC_API.spaces}/${id}/catalogs/${catalogId}`, method: 'DELETE' }),
 
   /* —— 动态 —— */
-  listFootprints: (targetType, pageSize = 5) => footprints.getList({ type: 'LOG', targetType, pageNum: 1, pageSize }, { silent: true }),
+  listFootprints: (targetType, pageSize = 5, targetId) => footprints.getList({ type: 'LOG', targetType, pageNum: 1, pageSize, ...(targetId ? { targetId } : {}) }, { silent: true }),
 
   /** 小程序码（appId 取当前小程序） */
   qrcode(path) {

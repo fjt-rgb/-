@@ -4,7 +4,8 @@
     "bottom-bar": "/components/bottom-bar/index",
     "empty": "/components/empty/index",
     "welcome-form": "../components/welcome-form/index",
-    "nav-header": "/components/nav-header/index"
+    "nav-header": "/components/nav-header/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   },
   "navigationStyle": "custom"
 }

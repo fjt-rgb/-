@@ -1,4 +1,5 @@
-<!-- 归类管理：架构 / 分组 / 网格 / 点位分组 / 商业体分组 -->
+<!-- 归类管理：架构 / 分组 / 网格 / 点位分组 / 商业体分组
+     区块语言（对齐企业微信原生小程序）：灰色分组小标题（卡片外）+ 白色圆角卡片，区块之间留间距 -->
 <view wx:if="{{denied}}" class="denied"><empty text="仅企业管理员可用" /></view>
 <view wx:else class="page">
   <view wx:if="{{path.length}}" class="crumbs">
@@ -9,48 +10,56 @@
     </block>
   </view>
 
-  <!-- 节点信息：绑定成员（架构） -->
-  <block wx:if="{{node && (kind === 'org' || (kind === 'group' && node.staffs.length))}}">
-    <view class="section-title">绑定成员</view>
-    <view class="staffs">
-      <block wx:for="{{node.staffs}}" wx:key="id">
-        <view class="staff"><ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.id}}" corpid="{{node.sellerId}}" /><text wx:else>{{item.nicknName || item.id}}</text></view>
-      </block>
-      <text wx:if="{{!node.staffs.length}}" class="t-3 fs-26">暂无绑定成员</text>
+  <!-- 区块一：绑定成员（架构节点必有；分组节点仅在有成员时出现） -->
+  <view wx:if="{{node && (kind === 'org' || (kind === 'group' && node.staffs.length))}}" class="blk">
+    <view class="blk-title">绑定成员（{{node.staffs.length}}）</view>
+    <view class="blk-card">
+      <view wx:for="{{node.staffs}}" wx:key="id" class="srow">
+        <image class="srow-av" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" />
+        <view class="srow-nm ellipsis">
+          <ww-open-data wx:if="{{qy && !item.realName}}" type="userName" openid="{{item.id}}" corpid="{{corp}}" />
+          <text wx:else>{{item.realName || item.nicknName || item.id}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!node.staffs.length}}" class="srow-empty">暂无绑定成员</view>
     </view>
-  </block>
+  </view>
 
-  <!-- 下级节点 -->
+  <!-- 区块二：下级节点（一级为架构 / 分组列表，节点内为子架构） -->
   <block wx:if="{{!node || kind === 'org'}}">
-    <view wx:if="{{node && nodes.length}}" class="section-title">子{{cfg.unit}}</view>
     <view wx:if="{{nodesState === 'loading'}}" class="load-more">加载中…</view>
     <empty wx:elif="{{nodesState === 'error'}}" type="error" text="加载失败" bind:action="loadNodes" />
     <empty wx:elif="{{!node && !nodes.length}}" text="暂无{{cfg.unit}}" action="{{mode === 'manage' ? '添加' + cfg.unit : ''}}" bind:action="onAddNode" />
-    <view wx:if="{{nodes.length}}" class="nodes">
-      <view wx:for="{{nodes}}" wx:key="id" class="node" hover-class="hover" data-i="{{index}}" bindtap="onNode">
-        <view wx:if="{{mode === 'select'}}" class="check {{picked === item.id ? 'on' : ''}}" data-i="{{index}}" catchtap="onPick"></view>
-        <image class="node-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit" />
-        <text class="flex-1 ellipsis">{{item.name}}</text>
-        <view class="chev"></view>
+    <view wx:if="{{nodes.length}}" class="blk">
+      <view class="blk-title">{{node ? '子' + cfg.unit : cfg.unit}}（{{nodes.length}}）</view>
+      <view class="blk-card">
+        <view wx:for="{{nodes}}" wx:key="id" class="nrow" hover-class="hover" data-i="{{index}}" bindtap="onNode">
+          <view wx:if="{{mode === 'select'}}" class="check {{picked === item.id ? 'on' : ''}}" data-i="{{index}}" catchtap="onPick"></view>
+          <image class="nrow-icon" src="https://feibingassets.cdn.bcebos.com/iconfont/%E7%BB%84%E7%BB%87%E6%9E%B6%E6%9E%84.svg" mode="aspectFit" />
+          <text class="flex-1 ellipsis">{{item.name}}</text>
+          <view class="chev"></view>
+        </view>
       </view>
     </view>
   </block>
 
-  <!-- 关联对象 -->
+  <!-- 区块三：关联对象（门店 / 点位 / 商业体） -->
   <block wx:if="{{node && mode === 'manage'}}">
-    <view class="section-title">关联{{cfg.obj}}（{{total}}）</view>
-    <block wx:if="{{cfg.poi}}">
-      <view wx:for="{{list}}" wx:key="id" class="obj" hover-class="hover" data-i="{{index}}" bindtap="onObj">
-        <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
-        <view class="flex-1"><view class="ellipsis">{{item.name}}</view><view class="t-3 fs-24 ellipsis">{{item._addr || '-'}}</view></view>
-        <view wx:if="{{!removing}}" class="chev"></view>
+    <view class="blk">
+      <view class="blk-title">关联{{cfg.obj}}（{{total}}）</view>
+      <view wx:if="{{cfg.poi}}" class="blk-card">
+        <view wx:for="{{list}}" wx:key="id" class="orow" hover-class="hover" data-i="{{index}}" bindtap="onObj">
+          <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
+          <view class="flex-1"><view class="ellipsis">{{item.name}}</view><view class="t-3 fs-24 ellipsis">{{item._addr || '-'}}</view></view>
+          <view wx:if="{{!removing}}" class="chev"></view>
+        </view>
       </view>
-    </block>
-    <block wx:else><shop-card wx:for="{{list}}" wx:key="id" item="{{item}}" compact selectable="{{removing}}" checked="{{checked[item.id]}}" data-i="{{index}}" bindtap="onObj" /></block>
-    <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
-    <empty wx:elif="{{empty}}" text="暂无关联{{cfg.obj}}" />
-    <view wx:elif="{{loading}}" class="load-more">加载中…</view>
-    <view wx:elif="{{error}}" class="load-more" hover-class="b-hover" bindtap="loadMore">加载失败，点击重试</view>
+      <block wx:else><shop-card wx:for="{{list}}" wx:key="id" item="{{item}}" compact selectable="{{removing}}" checked="{{checked[item.id]}}" data-i="{{index}}" bindtap="onObj" /></block>
+      <empty wx:if="{{error && !list.length}}" type="error" text="加载失败" bind:action="reload" />
+      <empty wx:elif="{{empty}}" text="暂无关联{{cfg.obj}}" />
+      <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+      <view wx:elif="{{error}}" class="load-more" hover-class="b-hover" bindtap="loadMore">加载失败，点击重试</view>
+    </view>
   </block>
 
   <view class="bar-ph"></view>

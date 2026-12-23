@@ -3,6 +3,7 @@
   "enablePullDownRefresh": true,
   "usingComponents": {
     "empty": "/components/empty/index",
-    "shop-card": "./components/shop-card/index"
+    "shop-card": "./components/shop-card/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

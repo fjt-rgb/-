@@ -1,8 +1,9 @@
 /**
- * 卡券首页（原 pages/subpackage/coupons/index，InfoPage 橙色）：卡券 Tab · 管理 Tab
+ * 卡券首页（原 pages/subpackage/coupons/index，InfoPage 橙色）：卡券 · 卡券包 · 管理 三个页签（2026-12-22 按老版恢复卡券包 Tab）
  * 卡券 Tab：企业全部卡券数、卡券数据（统计灰框 + 日期范围 / 数据指标 + 折线）、卡券类型、卡券基础、最新动态
+ * 卡券包 Tab：企业全部卡券包数、卡券包类型、卡券包基础（模板管理）、最新动态；「创建卡券包」→ 模板管理（原编辑器按 A31 未迁移）
  * 重构：按老版复刻区块；老版写死的「共有卡券客户 1000 人」、本月新增、活跃数与假折线改显示「—」/「暂无数据」（B1），
- *       卡券总数与类型数量用真实接口；A6 卡券包 Tab 与卡券包模版管理隐藏；动态只拉券模板（原两次拉取后者覆盖）；
+ *       卡券总数与类型数量用真实接口；动态只拉券模板（原两次拉取后者覆盖）；
  *       类型格传 CASH｜DISCOUNT；页面内校验管理员 / 区域经理
  */
 const svc = require('../../../services/coupon');
@@ -28,10 +29,13 @@ Page({
     tab: 0,
     tabs: [
       { title: '卡券', icon: 'https://fbbc.cdn.bcebos.com/20250609/7c12efb2548d4e37985074fc486ca4b7.png', selectedIcon: 'https://fbbc.cdn.bcebos.com/20250609/a5249a25c1424724ac13e5bc29d24cb6.png' },
+      { title: '卡券包', icon: 'https://fbbc.cdn.bcebos.com/20250616/cbfb4512af894760a50324c333e5ad60.png', selectedIcon: 'https://fbbc.cdn.bcebos.com/20250616/3b3696dff04b46b980f2b1f4ea7d68e6.png' },
       { title: '管理', icon: 'https://fbbc.cdn.bcebos.com/20240219/05668abea31142059e3b0d86fcb4960e.png', selectedIcon: 'https://fbbc.cdn.bcebos.com/20240219/3dbf55597cb4425cb7b0f609cfe6008b.png' },
     ],
     heroIcon: 'https://fbbc.cdn.bcebos.com/20250609/1b47aa112bf44b8a9ef44856e5c7eb78.png',
     createIcon: 'https://fbbc.cdn.bcebos.com/20250609/eb13f54d323c46fe8cf396e21b033ff0.png',
+    packIcon: 'https://fbbc.cdn.bcebos.com/20250616/de3c2efb26c342108f66098054059b77.png',
+    packCreateIcon: 'https://fbbc.cdn.bcebos.com/20250616/3b3696dff04b46b980f2b1f4ea7d68e6.png',
     dash: DASH,
     total: DASH,
     dates: ['近7天', '近30天', '自定义'],
@@ -89,8 +93,14 @@ Page({
   /** 日期范围 / 数据指标（统计接口未提供前图表显示「暂无数据」，选项仍可切换） */
   onDate(e) { this.setData({ dateIdx: e.detail.index }); },
   onTarget(e) { this.setData({ targetIdx: e.detail.index }); },
-  onCreate() { go('/pages/subpackage/coupons/coupon-edit/index'); },
+  /** 创建：卡券 Tab → 创建卡券；卡券包 Tab → 卡券包模板管理（原 template-manage-list，编辑器按 A31 未迁移） */
+  onCreate() {
+    if (this.data.tab === 1) go('/pages/subpackage/template/index?mode=manage&type=SHOP_TEMPLATE');
+    else go('/pages/subpackage/coupons/coupon-edit/index');
+  },
   onAll() { go('/pages/subpackage/coupons/coupon-list/index'); },
+  onPackAll() { go('/pages/subpackage/coupons/coupon-list/index'); },
+  onPackTemplate() { go('/pages/subpackage/template/index?mode=manage'); },
   onType(e) { go(`/pages/subpackage/coupons/coupon-list/index?type=${e.currentTarget.dataset.type}`); },
   onTool(e) {
     const { key } = e.currentTarget.dataset;

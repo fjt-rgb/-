@@ -4,6 +4,8 @@
   "usingComponents": {
     "info-shell": "/components/info-shell/index",
     "trends-feed": "/components/trends-feed/index",
+    "line-chart": "/components/line-chart/index",
+    "chart-options": "/components/chart-options/index",
     "empty": "/components/empty/index"
   }
 }

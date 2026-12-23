@@ -20,6 +20,7 @@ const places = {
   /** 只取总数 */
   count: (types, opt) => placeSvc.getList({ types, pageNum: 1, pageSize: 1 }, opt).then((r) => r.total || 0),
   get: (id, opt) => placeSvc.get({ id }, opt),
+  storeNumberDefaults: () => request({ url: `${SC_API.places}/store-number-defaults` }),
   create: (data, opt) => placeSvc.post(data, opt),
   /** 整对象 PUT */
   update: (data, opt) => placeSvc.put(data, opt),

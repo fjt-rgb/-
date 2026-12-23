@@ -23,7 +23,7 @@
           <view class="main" hover-class="hv-op" data-i="{{index}}" bindtap="onCard">
             <view class="head"><text class="name ellipsis">{{item.name}}（{{item.code}}）</text><text class="st {{item.ok ? 'ok' : ''}}">{{item.ok ? '正常' : '关闭'}}</text></view>
             <view class="ln ellipsis">门店：{{item.shop}}</view>
-            <view class="ln">客服：<ww-open-data wx:if="{{qy && item.staff}}" class="ln-v" type="userName" openid="{{item.staff}}" corpid="{{corpid}}" /><text wx:else class="ln-v">{{item.staff || '-'}}</text></view>
+            <view class="ln ln-staff">客服：<image wx:if="{{item.staffAvatar}}" class="staff-av" src="{{item.staffAvatar}}" mode="aspectFill" /><ww-open-data wx:if="{{openName && item.staff}}" class="ln-v" type="userName" openid="{{item.staff}}" corpid="{{corpid}}" /><text wx:elif="{{item.staffName}}" class="ln-v">{{item.staffName}}</text><text wx:elif="{{item.staff}}" class="ln-v">{{item.staff}}</text><text wx:else class="ln-v">-</text><text wx:if="{{item.staffTitle}}" class="ln-title">{{item.staffTitle}}</text></view>
           </view>
         </view>
         <view wx:if="{{item.tags.length}}" class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="id" class="tag">{{t.name}}</text></view>

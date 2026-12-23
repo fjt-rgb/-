@@ -96,7 +96,7 @@ Page({
     const item = await openPage(`/pages/subpackage/group/single-select/index?kind=coupon&source=group&checkId=${(cur && cur.id) || 'default'}`, undefined, 'choose').catch(() => undefined);
     if (item === undefined) return;
     try {
-      await svc.molds.update({ ...this.raw, catalogs: [item ? { id: item.id, name: item.name } : DEFAULT_GROUP] });
+      await svc.molds.moveToCatalog(this.raw.id, item ? { id: item.id, name: item.name } : DEFAULT_GROUP);
       toast('修改分组成功', 'success');
       this.load();
     } catch (e) { /* 请求层已提示 */ }

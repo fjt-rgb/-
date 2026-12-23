@@ -28,6 +28,10 @@
 .st.ok { color: #26bf4c; }
 .ln { display: flex; align-items: center; margin-top: 12rpx; font-size: 24rpx; color: #999; line-height: 1.4; }
 .ln-v { color: #333; font-size: 26rpx; }
+/* 客服：头像 + 姓名（头像为真实企微头像） */
+.ln-staff { margin-right: 8rpx; }
+.staff-av { width: 36rpx; height: 36rpx; margin-right: 8rpx; border-radius: 50%; background: #f2f2f2; flex: none; }
+.ln-title { margin-left: 8rpx; color: #999; font-size: 22rpx; }
 .tags { display: flex; flex-wrap: wrap; max-height: 100rpx; overflow: hidden; margin-top: 4rpx; }
 .tag { max-width: 180rpx; margin: 12rpx 12rpx 0 0; padding: 2rpx 12rpx; font-size: 22rpx; color: #fff; background: #13c2c2; border-radius: 6rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .code { display: flex; align-items: center; margin-top: 12rpx; font-size: 26rpx; color: #999; }

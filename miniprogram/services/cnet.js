@@ -45,6 +45,28 @@ module.exports = {
   /* 门店 */
   getShop: (id) => shops.get({ id }),
   putShop: (data) => shops.put(data),
+  async moveGroupToShop(chat, targetId) {
+    const sourceIds = [...new Set((chat.shops || [])
+      .map((shop) => typeof shop === 'string' ? shop : shop && shop.id)
+      .filter((id) => id && id !== targetId))];
+    const read = async (id) => {
+      const { data } = await shops.get({ id }, { silent: true });
+      if (!data || data.id !== id) throw new Error('门店详情读取失败');
+      return data;
+    };
+    const [target, ...sources] = await Promise.all([targetId, ...sourceIds].map(read));
+    const write = (shop, chats) => shops.put({
+      id: shop.id, name: shop.name, wxGroupChatIds: chats.map((item) => item.id), wxGroupChats: chats,
+    }, { silent: true });
+    const targetChats = (target.wxGroupChats || []).filter(Boolean);
+    if (!targetChats.some((item) => item.id === chat.id)) {
+      await write(target, targetChats.concat({ id: chat.id, name: chat.name }));
+    }
+    for (const source of sources) {
+      const chats = (source.wxGroupChats || []).filter(Boolean);
+      if (chats.some((item) => item.id === chat.id)) await write(source, chats.filter((item) => item.id !== chat.id));
+    }
+  },
   listJoinWays: () => configs.getAll({ type: 'GROUP_CHAT_JOIN_WAY' }),
 
   /* 群发（mc/v1 tasks type=GROUP） */

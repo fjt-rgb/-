@@ -4,6 +4,8 @@
 .ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 
 .head { position: relative; background: var(--color-primary, #13c2c2); color: #fff; }
+/* 原 InfoPage .pageHeader：头部 fixed 在顶部（返回键不随页面滚动），上方占位 view 撑开原高度 */
+.head.fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
 .head.sub, .hero.sub { background: var(--color-sub, #ff7007); }
 .head-bar { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; }
 .head-title { font-size: 32rpx; font-weight: 500; max-width: 50%; }

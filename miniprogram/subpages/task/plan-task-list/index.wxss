@@ -1,1 +1,5 @@
 .count { padding: 24rpx 24rpx 0; font-size: 26rpx; color: var(--color-text-3); }
+.unavailable { margin: 20rpx 24rpx; padding: 24rpx; border-radius: 16rpx; background: #fff; color: var(--color-text-3); }
+.unavailable-title { font-weight: 600; }
+.unavailable-name { margin-top: 12rpx; overflow-wrap: anywhere; }
+.unavailable-retry { margin: 20rpx 0 0; }

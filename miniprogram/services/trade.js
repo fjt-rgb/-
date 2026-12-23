@@ -24,6 +24,11 @@ const statusName = (s) => { const f = STATUS.find((x) => x.value !== '' && Strin
 /** D3：列表固定只看 bizCode=701,501、source=204 */
 const LIST_BASE = { bizCode: '701,501', source: 204, append: 'items,payments,fulfillment,address' };
 
+function orderDayRange(day) {
+  const start = new Date(`${day}T00:00:00+08:00`);
+  return { createdTimeGe: start.toISOString(), createdTimeLt: new Date(start.getTime() + 86400000).toISOString() };
+}
+
 /** 分 → 「0.00」 */
 function yuan(fen) {
   const n = Number(fen);
@@ -47,11 +52,19 @@ function isTradeTag(tag) {
 }
 
 module.exports = {
+  orderDayRange,
   orderTags, isTradeTag,
   STATUS, statusName, yuan, parseJSON, PLATFORM_SHOP_ID,
 
   /** 订单列表：status shopId nameLike tagCode sort pageNum pageSize */
   list: (params, opt) => orderSvc.getList({ ...LIST_BASE, sellerId: getSellerIdSync(), sort: 'createdTime,desc', ...params }, opt),
+  async listTagged(params, tags, opt) {
+    const ids = new Set(tags.map((tag) => String(tag.eid || tag.id || '')).filter(Boolean));
+    if (!ids.size) return [];
+    const result = await orderSvc.getAll({ ...LIST_BASE, sellerId: getSellerIdSync(), ...params }, opt);
+    return (result.data || []).filter((order) =>
+      orderTags(order).some((tag) => isTradeTag(tag) && ids.has(String(tag.eid || tag.id || ''))));
+  },
   /** 订单数（首页） */
   count: (params = {}, opt) => orderSvc.getList({ ...LIST_BASE, sellerId: getSellerIdSync(), pageNum: 1, pageSize: 1, ...params }, opt).then((r) => r.total || 0),
   /** D3：单条接口 */

@@ -3,6 +3,7 @@
   "enablePullDownRefresh": true,
   "usingComponents": {
     "empty": "/components/empty/index",
-    "input-modal": "/components/input-modal/index"
+    "input-modal": "/components/input-modal/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

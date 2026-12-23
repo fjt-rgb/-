@@ -2,6 +2,7 @@
   "pages": [
     "pages/page-tabBar/index",
     "pages/me/index",
+    "pages/index-me/index",
     "pages/guide/index"
   ],
   "window": {
@@ -105,7 +106,6 @@
         "index",
         "tag-list/index",
         "tag-group-edit/index",
-        "tag-info/index",
         "tag-rule/index"
       ]
     },

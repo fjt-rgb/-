@@ -100,26 +100,30 @@ Page({
   },
 
   /* ---------- 筛选 ---------- */
-  onCatalog(e) { this.setData({ catalogId: e.detail.value || '' }); this.reload(); },
-  onSearch(e) { this.setData({ nameLike: e.detail.value }); this.reload(); },
-  onType(e) { this.setData({ typeIdx: Number(e.detail.value) }); this.reload(); },
+  applyFilters(filters) {
+    this.setData({ ...filters, list: [], total: 0, checked: {}, checkedCount: 0, allChecked: false });
+    return this.reload();
+  },
+  onCatalog(e) { return this.applyFilters({ catalogId: e.detail.value || '' }); },
+  onSearch(e) {
+    if (e.detail.value !== this.data.nameLike) return this.applyFilters({ nameLike: e.detail.value });
+  },
+  onType(e) { return this.applyFilters({ typeIdx: Number(e.detail.value) }); },
   /** 清除全部筛选（空态「清除筛选」） */
   onClear() {
     this.status = '';
     this.tags = [];
-    this.setData({ nameLike: '', catalogId: '', typeIdx: 0, tagText: '不限标签', statusText: '' });
-    this.reload();
+    return this.applyFilters({ nameLike: '', catalogId: '', typeIdx: 0, tagText: '不限标签', statusText: '' });
   },
   /** G2：总数写进导航标题「活动列表（N）」，替代「现有X N」计数行 */
   onListTotal(total) { wx.setNavigationBarTitle({ title: `活动列表（${total}）` }); },
-  onClearStatus() { this.status = ''; this.setData({ statusText: '' }); this.reload(); },
+  onClearStatus() { this.status = ''; return this.applyFilters({ statusText: '' }); },
   async onTags() {
     const r = await openPage(TAG_URL, { selected: this.tags }).catch(() => null);
     if (!r) return;
     this.tags = r.list || [];
     const n = this.tags.length;
-    this.setData({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
-    this.reload();
+    return this.applyFilters({ tagText: !n ? '不限标签' : (n > 1 ? `${this.tags[0].name} 等${n}个标签` : this.tags[0].name) });
   },
 
   /* ---------- 卡片 ---------- */
@@ -172,9 +176,15 @@ Page({
     this.reload();
   },
   async onRecycle() {
-    const ids = Object.keys(this.data.checked);
+    const selectedIds = () => this.data.list.filter((item) => this.data.checked[item.id]).map((item) => item.id);
+    const ids = selectedIds();
     if (!ids.length) { toast('请勾选要批量操作的数据'); return; }
     if (!(await confirm(`确定要回收${ids.length}条接龙活动吗?`, '回收提示'))) return;
+    const current = new Set(selectedIds());
+    if (ids.length !== current.size || ids.some((id) => !current.has(id))) {
+      toast('勾选已变化，请重新确认');
+      return;
+    }
     wx.showLoading({ title: '请稍后', mask: true });
     const res = await Promise.allSettled(ids.map((id) => svc.remove(id, { silent: true })));
     wx.hideLoading();

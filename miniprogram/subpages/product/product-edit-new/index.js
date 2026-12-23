@@ -125,6 +125,7 @@ Page({
     return '';
   },
   async onSubmit() {
+    if (this.data.saving) return;
     const f = this.data.form;
     const msg = this.validate(f);
     if (msg) { toast(msg); return; }
@@ -151,7 +152,21 @@ Page({
     };
     this.setData({ saving: true });
     try {
-      if (this.data.mode === 'edit') await svc.update({ ...data, id: this.raw.id });
+      if (this.data.mode === 'edit') {
+        const { data: latest } = await svc.get(this.raw.id);
+        if (!latest || latest.id !== this.raw.id) {
+          toast('商品详情加载失败，请重试');
+          this.setData({ saving: false });
+          return;
+        }
+        const catalogs = latest.catalogs || [];
+        const originalId = (base.catalogs || [])[0]?.id || svc.DEFAULT_GROUP.id;
+        const selected = f.catalog || svc.DEFAULT_GROUP;
+        data.catalogs = selected.id === originalId
+          ? catalogs
+          : [selected, ...catalogs.slice(1).filter((item) => item.id !== selected.id)];
+        await svc.update({ ...data, id: latest.id });
+      }
       else { delete data.id; await svc.create(data); }
       toast('操作成功', 'success');
       setTimeout(() => this.leave(), 600);

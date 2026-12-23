@@ -5,9 +5,10 @@
  * 重构：海报 / 桌贴由所选模板生成（未选才用默认）；叫法与详情统一；出错项标红并滚动到位；有改动时返回确认
  */
 const ip = require('../../../services/ip');
+const staffSvc = require('../../../services/staff');
 const { openPage } = require('../../../utils/nav');
 const { toast, confirm } = require('../../../utils/util');
-const { isQy } = require('../../../utils/env');
+const { isQy, openDataOk } = require('../../../utils/env');
 const { getSellerIdSync } = require('../../../utils/login');
 const U = require('../utils');
 
@@ -22,7 +23,7 @@ Page({
       catalog: null, tags: [], template: null, poster: null, sticker: null,
     },
     welcome: U.newWelcome(), pushAppText: U.PUSH_APP[0].name, tagText: '未设置',
-    backupDel: false, qy: isQy(), corpid: '', icons: U.ICONS,
+    backupDel: false, backupAvatars: {}, backupNames: {}, qy: isQy(), openName: openDataOk(), corpid: '', icons: U.ICONS,
     tagIcon: 'https://feibingassets.cdn.bcebos.com/images/connect/%E9%97%A8%E5%BA%97%E6%A0%87%E7%AD%BE.png',
   },
 
@@ -55,7 +56,8 @@ Page({
         form: {
           name: p.name || '',
           shop: p.shop ? { id: p.shop.id, name: p.shop.name } : (p.shopId ? { id: p.shopId, name: '' } : null),
-          staff: cs || (m.staffWxUserid ? { nickName: m.staffWxUserid, name: m.staffWxUserid } : null),
+          // 客服：优先用已存的员工档案（含可读姓名）；只有 userid 时先按 id 占位，再查档案补姓名
+          staff: cs || (m.staffWxUserid ? { nickName: m.staffWxUserid, name: m.staffWxUserid, avatar: '' } : null),
           openFilter: !!pf.openFilter, backups: pf.filterUserIds || [],
           aggregateH5Valid: c.aggregateH5Valid === 0 ? 0 : 1, preH5Valid: c.preH5Valid === 0 ? 0 : 1, skipRelate: c.skipRelate ? 1 : 0,
           pushApp: c.pushApp || 0,
@@ -69,7 +71,43 @@ Page({
       });
       this.refreshTexts();
       this.checkTemplates();
+      this.fillStaffName();
+      this.fillBackups();
     } catch (e) { this.setData({ state: 'error' }); }
+  },
+
+  /** 客服姓名：档案里没有可读姓名时按 userid 查员工档案补（开放数据在开发者工具不渲染） */
+  async fillStaffName() {
+    const s = this.data.form.staff;
+    if (!s || !s.nickName || (s.name && s.name !== s.nickName)) return;
+    try {
+      const map = await staffSvc.profiles([s.nickName]);
+      const p = map && map[s.nickName];
+      if (!p || (!p.name && !p.avatar)) return;
+      const cur = this.data.form.staff;
+      if (!cur || cur.nickName !== s.nickName) return;
+      this.setData({
+        'form.staff.name': (cur.name && cur.name !== cur.nickName) ? cur.name : (p.name || cur.name),
+        'form.staff.avatar': cur.avatar || p.avatar || '',
+      });
+    } catch (e) { /* 档案取不到不影响编辑 */ }
+  },
+  /** 备用员工头像 / 姓名兜底：ww-open-data 在开发者工具不渲染，头像默认图无信息 */
+  async fillBackups() {
+    const ids = this.data.form.backups || [];
+    if (!ids.length) return;
+    try {
+      const map = await staffSvc.profiles(ids);
+      const cur = this.data.form.backups || [];
+      if (!cur.length || cur.join(',') !== ids.join(',')) return; // 名单已改，丢弃旧结果
+      const avatars = {};
+      const names = {};
+      ids.forEach((id) => {
+        const p = map && map[id];
+        if (p) { avatars[id] = p.avatar || ''; names[id] = p.name || ''; }
+      });
+      this.setData({ backupAvatars: avatars, backupNames: names });
+    } catch (e) { /* 取不到仍显示默认图 */ }
   },
   /** 回填模板标题；所选海报 / 桌贴已删除时打标记，提交时提示 */
   async checkTemplates() {
@@ -132,14 +170,14 @@ Page({
   async onBackupAdd() {
     let ids;
     try { ids = await U.pickStaff('multi', this.data.form.backups); } catch (e) { return; }
-    if (ids) this.touch({ 'form.backups': ids, backupDel: false });
+    if (ids) this.touch({ 'form.backups': ids, backupDel: false }).then(() => this.fillBackups());
   },
   onBackupDelMode() { this.setData({ backupDel: !this.data.backupDel }); },
   onBackupDel(e) {
     if (!this.data.backupDel) return;
     const uid = e.currentTarget.dataset.uid;
     const backups = this.data.form.backups.filter((x) => x !== uid);
-    this.touch({ 'form.backups': backups, backupDel: backups.length > 0 });
+    this.touch({ 'form.backups': backups, backupDel: backups.length > 0 }).then(() => this.fillBackups());
   },
 
   onSwitch(e) { this.touch({ [`form.${e.currentTarget.dataset.key}`]: e.detail.value ? 1 : 0 }); },
@@ -231,6 +269,11 @@ Page({
       const weapp = w.tableType === 'platformWeapp';
       const cover = (w.COVER && w.COVER[0] && w.COVER[0].url) || U.ICONS.feibing;
       const owner = f.staff.nickName || f.staff.name;
+      const defaults = (await ip.places.storeNumberDefaults()).data;
+      if (!defaults || !defaults.type || defaults.isCreateClue == null || defaults.isOpenPreH5 == null) {
+        throw new Error('门店号保存配置不完整');
+      }
+      const current = this.contact || {};
       const poster = await this.posterOf(name);
       const sticker = this.stickerOf();
       const ids = f.backups;
@@ -242,7 +285,8 @@ Page({
       const contactDTO = {
         ...(this.contact || {}),
         aggregateH5Valid: f.aggregateH5Valid, preH5Valid: f.preH5Valid, skipRelate: f.skipRelate,
-        isCreateClue: 0, isOpenPreH5: 1, name: `${f.shop.name}_${name}`, owners: [owner], posterVo: poster.posterVo,
+        isCreateClue: current.isCreateClue ?? defaults.isCreateClue,
+        isOpenPreH5: current.isOpenPreH5 ?? defaults.isOpenPreH5, name: `${f.shop.name}_${name}`, owners: [owner], posterVo: poster.posterVo,
         preFilter: U.backupFilter(f.openFilter, ids, (this.contact || {}).preFilter),
         pushApp: f.pushApp, qrcodeAvatar: cover, zfbRedirect: w.zfbRedirect || '',
         welMsg: { content: w.welcomeMsgContent || '', attachments: [first].concat(U.formatAttachments(w.welcomeMsgAttachments)) },
@@ -250,7 +294,7 @@ Page({
       const catalog = f.catalog ? { id: f.catalog.id, name: f.catalog.name } : { id: 'default', name: '未分类' };
       const body = {
         ...(this.raw || {}),
-        type: 'DESK', batchUpdateType: 0, shopId: f.shop.id, owners: [owner], sellerId: getSellerIdSync(),
+        type: (this.raw && this.raw.type) || defaults.type, shopId: f.shop.id, owners: [owner], sellerId: getSellerIdSync(),
         name, catalog, $catalogs: catalog.id, media: w.COVER && w.COVER.length ? w.COVER : [], posterId: poster.id,
         tags: (this.otherTags || []).concat(f.tags),
         metadata: {

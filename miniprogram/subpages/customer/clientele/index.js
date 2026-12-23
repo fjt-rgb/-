@@ -86,13 +86,14 @@ Page({
     if (!shop0) { wx.showToast({ title: '请选择需要添加的门店', icon: 'none' }); return; }
     wx.showLoading({ title: '保存中', mask: true });
     try {
-      const shop = (await cnet.getShop(shop0.id)).data || shop0;
-      const chats = (shop.wxGroupChats || []).filter((c) => c && c.id !== chat.id).concat([{ id: chat.id, name: chat.name }]);
-      await cnet.putShop({ id: shop.id, name: shop.name, wxGroupChatIds: chats.map((c) => c.id), wxGroupChats: chats });
+      await cnet.moveGroupToShop(chat, shop0.id);
       wx.hideLoading();
       wx.showToast({ title: '操作成功', icon: 'success' });
       this.reload();
-    } catch (err) { wx.hideLoading(); }
+    } catch (err) {
+      wx.hideLoading();
+      wx.showToast({ title: '换绑未完成，请重试', icon: 'none' });
+    }
   },
 
   /* ---------- pick ---------- */

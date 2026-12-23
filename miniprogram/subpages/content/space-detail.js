@@ -61,8 +61,9 @@ Page({
     this.setData({ groups: ((res && res.data) || []).map((g) => ({ id: g.id, name: g.name })), groupsLoading: false });
   },
   async loadTrends() {
+    if (!this.data.id) return;
     if (!this.data.trends.length) this.setData({ trendState: 'loading' });
-    const res = await svc.listFootprints('VINCI_SC_SPACE', 20).catch(() => null);
+    const res = await svc.listFootprints('VINCI_SC_SPACE', 20, this.data.id).catch(() => null);
     if (!res) { this.setData({ trendState: this.data.trends.length ? 'ready' : 'error' }); return; }
     this.setData({ trends: res.data || [], trendState: 'ready' });
   },
@@ -116,7 +117,7 @@ Page({
   },
 
   /* —— 内容库页签 —— */
-  toTrends() { go(`${H.ROUTES.trends}?targetType=VINCI_SC_SPACE`); },
+  toTrends() { if (this.data.id) go(`${H.ROUTES.trends}?targetType=VINCI_SC_SPACE&id=${encodeURIComponent(this.data.id)}`); },
   async onTags() {
     const tags = await H.pickTags('CONTENT_TAG', (this.raw && this.raw.tags) || [], '选择内容库标签');
     this.save({ tags: H.toTagPayload(tags) }, '标签修改成功');

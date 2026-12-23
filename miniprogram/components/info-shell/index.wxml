@@ -1,4 +1,5 @@
-<view class="head {{theme}}" style="height: {{headH}}px">
+<view wx:if="{{fixedHead}}" style="height: {{headH}}px"></view>
+<view class="head {{theme}} {{fixedHead ? 'fixed' : ''}}" style="height: {{headH}}px">
   <view class="head-bar" style="top: {{statusH}}px; height: {{navH}}px">
     <view class="back" bindtap="onBack"><view class="arrow"></view></view>
     <text class="head-title">{{title}}</text>

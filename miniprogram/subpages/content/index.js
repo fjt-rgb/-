@@ -1,12 +1,13 @@
 /**
  * 素材门户（原 src/subpages/source/index）：内容库 / 素材 / 频道 三个看板 + 管理入口
  * 重构：总数取列表 total 不拉全量；「共有内容素材」取全部素材 total；素材页签单层卡片；
- * B1：本月新增、活跃客户数无统计接口，按原版位置显示「—」；三张折线待接口确定后再加。
+ * B1：本月新增、活跃客户数无统计接口，按原版位置显示「—」；折线保留日期坐标轴。
  */
 const svc = require('../../services/content');
 const C = require('./utils/const');
 const H = require('./utils/helper');
 const { go, openPage } = require('../../utils/nav');
+const { lastDays } = require('../../utils/util');
 
 const CDN = C.CDN;
 const IMG = C.IMG;
@@ -41,6 +42,7 @@ Page({
     tabs: TABS, current: 0, menu: MENU,
     // G7：info-shell 底部图标 Tab 形状 {title, icon, selectedIcon}
     shellTabs: TABS.map((t) => ({ title: t.title, icon: t.image, selectedIcon: t.selectedImage })),
+    chartRanges: ['近7天', '近30天'], chartRange: 0, chartDates: [],
     spaceTotal: '—', materialTotal: '—', channelTotal: '—',
     spaceTypes: [], spaceTypesLoading: true, spaceFold: true,
     materialGroups: C.SOURCE_TYPES.map((g) => ({ type: g.type, short: g.name.slice(0, 2), children: g.children })),
@@ -51,6 +53,7 @@ Page({
   async onLoad() {
     if (!(await H.isAdmin())) { this.setData({ denied: true }); return; }
     this.loaded = true;
+    this.setData({ chartDates: [lastDays(7), lastDays(30)] });
     this.loadCounts();
     this.loadSpaceTypes();
     this.loadTrends();
@@ -87,6 +90,8 @@ Page({
     if (!res) { this.setData({ trendState: this.data.trends.length ? 'ready' : 'error' }); return; }
     this.setData({ trends: res.data || [], trendState: 'ready' });
   },
+
+  onChartRange(e) { this.setData({ chartRange: e.detail.index }); },
 
   onTab(e) { this.setData({ current: e.detail.index }); wx.pageScrollTo({ scrollTop: 0, duration: 0 }); },
 

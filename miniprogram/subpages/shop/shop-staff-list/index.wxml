@@ -12,11 +12,11 @@
   <view wx:else class="list">
     <view wx:for="{{members}}" wx:key="id" class="item" data-i="{{index}}" hover-class="b-hover" bindtap="onCheck">
       <view wx:if="{{removing}}" class="check {{checked[item.id] ? 'on' : ''}}"></view>
-      <image class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill" />
+      <image class="avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" />
       <view class="flex-1">
         <view class="name ellipsis">
-          <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.name || item.id}}" corpid="{{corp}}" />
-          <text wx:else>{{item.name || item.id}}</text>
+          <ww-open-data wx:if="{{qy && !item.realName}}" type="userName" openid="{{item.id || item.name}}" corpid="{{corp}}" />
+          <text wx:else>{{item.realName || item.name || item.id}}</text>
         </view>
         <text class="role" style="color: {{adminMap[item.id] ? '#67C23A' : '#E6A23C'}}">@{{adminMap[item.id] ? '管理员' : '店员'}}</text>
       </view>

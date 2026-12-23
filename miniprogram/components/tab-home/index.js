@@ -144,7 +144,8 @@ Component({
       });
     },
 
-    toMe() { go('/pages/me/index'); },
+    // 同原版首页 .userInfo：进「我」（白卡列表，pages/index-me）；底部 TabBar 的「我的」仍是 pages/me
+    toMe() { go('/pages/index-me/index'); },
     toSeller() { go(`/subpages/customer/seller-detail/index?id=${this.data.seller.id}`); },
   },
 });

@@ -2,7 +2,7 @@
  * 交易首页（原 pages/subpackage/transaction/index，InfoPage 橙色）：交易 Tab · 管理 Tab
  * 交易 Tab：企业今日订单额（金额 + 订单总数量）、交易数据（统计灰框 + 日期范围 / 数据指标 + 折线）、常用工具、最新动态
  * 重构：按老版复刻区块；「企业今日订单额」原把门店数标成「元」→ 金额接口确定前显示「—」，订单总数量用真实订单数；
- *       交易总数用真实订单数，本月新增 / 活跃交易数 / 折线显示「—」/「暂无数据」（B1）；
+ *       交易总数用真实订单数，本月新增和活跃交易数显示「—」，无趋势数据时显示空坐标轴；
  *       常用工具原四项均无动作 → 换成可用的「订单列表」「订单标签」；「订单分组管理」原仅提示开发中，照旧提示；
  *       不再多发结果不展示的请求，仅进入与下拉时请求；页面内校验管理员
  */
@@ -14,6 +14,9 @@ const { toast } = require('../../../utils/util');
 
 const A = 'https://feibingassets.cdn.bcebos.com';
 const DASH = '—';
+const DAY = 86400000;
+const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+const dayAt = (time) => new Date(time).toISOString().slice(0, 10);
 
 Page({
   data: {
@@ -28,6 +31,12 @@ Page({
     total: DASH,
     paid: DASH,
     dates: ['近7天', '近30天', '自定义'],
+    chartDates: [],
+    chartSeries: [],
+    chartState: 'loading',
+    startDay: '',
+    endDay: '',
+    latestDay: '',
     targets: ['新增交易', '交易总数'],
     dateIdx: 0,
     targetIdx: 0,
@@ -43,6 +52,8 @@ Page({
   },
 
   async onLoad() {
+    const endDay = today();
+    this.setData({ startDay: dayAt(Date.parse(endDay) - 6 * DAY), endDay, latestDay: endDay });
     const pos = await getStaffPosition().catch(() => '');
     if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
     this.loaded = true;
@@ -52,14 +63,14 @@ Page({
     if (!this.loaded) { wx.stopPullDownRefresh(); return; }
     this.load().then(() => wx.stopPullDownRefresh());
   },
-  load() { return Promise.all([this.loadCount(), this.loadTrends()]); },
+  load() { return Promise.all([this.loadCount(), this.loadTrends(), this.loadChart()]); },
   loadCount() { return Promise.all([this.fetchCount('total'), this.fetchCount('paid')]); },
   retryCount(event) { return this.fetchCount(event.currentTarget.dataset.key); },
   async fetchCount(key) {
     const request = this[`${key}Request`] = {};
     this.setData({ [`${key}Error`]: false, [key]: DASH });
     try {
-      const count = await svc.count(key === 'paid' ? { status: 21 } : {}, { silent: true });
+      const count = await svc.count({ ...svc.orderDayRange(today()), ...(key === 'paid' ? { status: 21 } : {}) }, { silent: true });
       if (request === this[`${key}Request`]) this.setData({ [key]: count });
     } catch (error) {
       if (request === this[`${key}Request`]) this.setData({ [`${key}Error`]: true });
@@ -73,9 +84,47 @@ Page({
     } catch (e) { this.setData({ trendsLoading: false, trendsError: true }); }
   },
   onTab(e) { this.setData({ tab: e.detail.index }); },
-  /** 日期范围 / 数据指标（统计接口未提供前图表显示「暂无数据」，选项仍可切换） */
-  onDate(e) { this.setData({ dateIdx: e.detail.index }); },
-  onTarget(e) { this.setData({ targetIdx: e.detail.index }); },
+  /** 日期范围 / 数据指标 */
+  onDate(e) {
+    this.setData({ dateIdx: e.detail.index });
+    return this.loadChart();
+  },
+  onCustomDate(e) {
+    const key = e.currentTarget.dataset.key;
+    const next = { startDay: this.data.startDay, endDay: this.data.endDay, [key]: e.detail.value };
+    const span = (Date.parse(next.endDay) - Date.parse(next.startDay)) / DAY;
+    if (span < 0 || span >= 31) { toast('请选择不超过31天的有效日期范围'); return; }
+    this.setData(next);
+    return this.loadChart();
+  },
+  onTarget(e) {
+    this.setData({ targetIdx: e.detail.index });
+    return this.loadChart();
+  },
+  async loadChart() {
+    const request = this.chartRequest = {};
+    const { dateIdx, targetIdx, startDay, endDay, targets } = this.data;
+    const end = Date.parse(dateIdx === 2 ? endDay : today());
+    const start = dateIdx === 2 ? Date.parse(startDay) : end - (dateIdx === 1 ? 29 : 6) * DAY;
+    const days = [];
+    for (let time = start; time <= end; time += DAY) days.push(dayAt(time));
+    this.setData({ chartState: 'loading', chartDates: days.map((day) => day.slice(5)), chartSeries: [] });
+    try {
+      const values = [];
+      for (let offset = 0; offset < days.length; offset += 5) {
+        const batch = await Promise.all(days.slice(offset, offset + 5).map((day) => {
+          const range = svc.orderDayRange(day);
+          return svc.count(targetIdx === 0 ? range : { createdTimeLt: range.createdTimeLt }, { silent: true });
+        }));
+        if (request !== this.chartRequest) return;
+        values.push(...batch);
+      }
+      this.setData({ chartState: 'ready', chartSeries: [{ name: targets[targetIdx], data: values }] });
+    } catch (error) {
+      if (request === this.chartRequest) this.setData({ chartState: 'error' });
+    }
+  },
+  onTodayList() { go(`/pages/subpackage/transaction/new-list/index?day=${today()}`); },
   onList() { go('/pages/subpackage/transaction/new-list/index'); },
   onTool(e) {
     const { key } = e.currentTarget.dataset;

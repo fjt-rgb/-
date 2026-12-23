@@ -99,6 +99,8 @@ Page({
     members: [],
     adminMap: {},
     memberCount: 0,
+    corp: '',
+    defaultAvatar: 'https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg',
     platforms: [],
     stat: null,
     trends: [],
@@ -200,6 +202,8 @@ Page({
         members: members.slice(0, 8),
         memberCount: members.length,
         adminMap,
+        // ww-open-data 的 corpid 取企微企业 id（同门店模块 _corp：seller.eid 优先，回落 seller.id）
+        corp: (shop.seller && (shop.seller.eid || shop.seller.id)) || '',
         platforms,
         platformsTop: platforms.slice(0, 3),
         setValues: {
@@ -210,6 +214,7 @@ Page({
           money: platforms.length ? `已绑定${platforms.length}个` : '未绑定',
         },
       });
+      this.loadMemberProfiles(members);
       if (this.data.key === 'main') {
         this.loadStat(shop);
         if (!this.mainVisited) {
@@ -223,6 +228,23 @@ Page({
       if (this.data.state === 'ready') return;
       this.setData({ state: e && e.statusCode === 404 ? 'gone' : 'error' });
     }
+  },
+
+  /** 成员头像与真实姓名：按成员 userid 取员工档案（企微同步），取不到静默用默认图 */
+  async loadMemberProfiles(members) {
+    const ids = members.map((m) => m.id).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const map = await svc.staffProfiles(ids);
+      if (!map || !Object.keys(map).length) return;
+      this.setData({
+        members: this.data.members.map((m) => {
+          const p = map[m.id];
+          if (!p) return m;
+          return { ...m, avatar: p.avatar || m.avatar || '', realName: p.name || m.realName || '' };
+        }),
+      });
+    } catch (e) { /* 头像缺失不影响列表 */ }
   },
 
   /** 门店数据：服务站类型走 level4 统计（原逻辑），其它按 shopId */
@@ -323,7 +345,7 @@ Page({
 
   /* ---------- 门店数据格子（原：员工数 → 成员页，客户数 → 客户列表，群人数 → 客户群列表） ---------- */
   onCustomers() { go(`/subpages/customer/customer-list/index?shopId=${this.id}`); },
-  onGroupChats() { go('/pages/subpackage/groupchat/groupchat-list/index'); },
+  onGroupChats() { return this.onChats(); },
 
   /* ---------- 设置 ---------- */
   onSetItem(e) { const fn = SET_HANDLERS[e.currentTarget.dataset.key]; if (fn) this[fn](); },
@@ -400,7 +422,7 @@ Page({
     this.setData({ basicState: 'loading' });
     try {
       const name = (this.shop && this.shop.name) || '';
-      const rows = await svc.statRows('vinci_shop_rpt_fb_customer_stat', { shopName: name, shopStatus: 'PUBLISHED' }, this.fixSellerId);
+      const rows = await svc.shopCustomerStats({ shopName: name, shopStatus: 'PUBLISHED' }, this.fixSellerId);
       const s = rows[0] || {};
       this.setData({ basic: BASIC.map(([k, n]) => ({ n, v: k ? (s[k] || 0) : '-' })), basicState: 'ready' });
     } catch (e) { this.setData({ basicState: 'error' }); }

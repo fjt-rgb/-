@@ -40,6 +40,8 @@ Page({
     checked: {},
     checkedCount: 0,
     qy: true,
+    corp: '',
+    defaultAvatar: 'https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg',
   },
 
   async onLoad(q) {
@@ -47,7 +49,7 @@ Page({
     const mode = q.mode === 'select' ? 'select' : 'manage';
     this.kind = kind;
     this.cfg = KINDS[kind];
-    this.setData({ kind, cfg: this.cfg, mode, qy: isQy() });
+    this.setData({ kind, cfg: this.cfg, mode, qy: isQy(), corp: getSellerIdSync() || '' });
     wx.setNavigationBarTitle({ title: mode === 'select' ? `选择${this.cfg.unit}` : this.cfg.title });
     onInit(this, (init = {}) => {
       const cur = (init.selected || [])[0];
@@ -101,6 +103,26 @@ Page({
     wx.setNavigationBarTitle({ title: node.name });
     this.loadNodes();
     this.reload();
+    this.loadStaffProfiles(node);
+  },
+
+  /** 绑定成员：按 userid 取员工档案（企微同步的真实头像与姓名），取不到静默 */
+  async loadStaffProfiles(node) {
+    const staffs = (node && node.staffs) || [];
+    const ids = staffs.map((s) => s.id).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const map = await svc.staffProfiles(ids);
+      if (!map || !Object.keys(map).length) return;
+      // 等待期间可能已切走节点，只更新仍在展示的节点
+      if (!this.data.node || this.data.node.id !== node.id) return;
+      this.setData({
+        'node.staffs': staffs.map((s) => {
+          const p = map[s.id];
+          return p ? { ...s, avatar: p.avatar || '', realName: p.name || '' } : s;
+        }),
+      });
+    } catch (e) { /* 档案取不到不影响列表 */ }
   },
   onNode(e) { this.enter(this.data.nodes[e.currentTarget.dataset.i]); },
   onCrumb(e) {
@@ -111,6 +133,7 @@ Page({
     wx.setNavigationBarTitle({ title: node ? node.name : (this.data.mode === 'select' ? `选择${this.cfg.unit}` : this.cfg.title) });
     this.loadNodes();
     if (node) this.reload();
+    if (node) this.loadStaffProfiles(node);
     else {
       this._seq = (this._seq || 0) + 1;
       this.setData({ loading: false, error: '' });
@@ -127,6 +150,7 @@ Page({
       const path = this.data.path.slice(0, -1).concat([fresh]);
       this.setData({ path, node: fresh });
       wx.setNavigationBarTitle({ title: fresh.name });
+      this.loadStaffProfiles(fresh);
     } catch (e) { /* 保留旧值 */ }
   },
 

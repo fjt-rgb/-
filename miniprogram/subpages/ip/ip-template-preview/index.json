@@ -1,1 +1,9 @@
-{ "navigationStyle": "custom", "usingComponents": { "nav-header": "/components/nav-header/index", "empty": "/components/empty/index", "bottom-bar": "/components/bottom-bar/index" } }
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "nav-header": "/components/nav-header/index",
+    "empty": "/components/empty/index",
+    "bottom-bar": "/components/bottom-bar/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
+}

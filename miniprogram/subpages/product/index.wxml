@@ -23,7 +23,7 @@
         <chart-options title="日期范围" items="{{dates}}" current="{{chart.product.date}}" data-k="product" bind:change="onDate" />
         <chart-options title="数据指标" type="options" items="{{chart.product.names}}" current="{{chart.product.target}}" data-k="product" bind:change="onTarget" />
         <!-- B1：统计接口确定前不画假数据 -->
-        <view class="chart-ph">暂无数据</view>
+        <line-chart x="{{chartDates[chart.product.date]}}" height="{{400}}" show-empty-axes="{{true}}" empty-text="" />
       </view>
     </view>
 
@@ -73,7 +73,7 @@
         </view>
         <chart-options title="日期范围" items="{{dates}}" current="{{chart.menu.date}}" data-k="menu" bind:change="onDate" />
         <chart-options title="数据指标" type="options" items="{{chart.menu.names}}" current="{{chart.menu.target}}" data-k="menu" bind:change="onTarget" />
-        <view class="chart-ph">暂无数据</view>
+        <line-chart x="{{chartDates[chart.menu.date]}}" height="{{400}}" show-empty-axes="{{true}}" empty-text="" />
       </view>
     </view>
 

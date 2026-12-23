@@ -3,8 +3,9 @@
  * 原 taro-base/services/sc/couponMolds.ts、sc/coupon；原生 services/workspace/couponActivity
  * 金额一律分；折扣 0–100（80 = 8 折）；getLimit=1、dailyLimit=-1 固定
  */
-const { createService } = require('../utils/request');
-const { SC_API } = require('./api');
+const { createService, request } = require('../utils/request');
+const { SC_API, MC_API } = require('./api');
+const { toast } = require('../utils/util');
 
 const moldSvc = createService(SC_API.couponMolds);
 const couponSvc = createService(SC_API.coupon);
@@ -69,8 +70,23 @@ module.exports = {
     count: (params = {}, opt) => moldSvc.getList({ ...params, pageNum: 1, pageSize: 1 }, opt).then((r) => r.total || 0),
     get: (id, opt) => moldSvc.get({ id }, opt),
     create: (data, opt) => moldSvc.post(data, opt),
-    /** 整对象 PUT（库存、标签、分组） */
+    /** 更新库存、标签等卡券配置。 */
     update: (data, opt) => moldSvc.put(data, opt),
+    /**
+     * 改分组：必须走 MC 接口（原 taro-base/services/mc/couponMolds）。
+     * SC 的 PUT /sc/v1/.../coupon-molds/{id} 会静默丢弃 catalogs（不报错、不落库），
+     * 走 SC 时「添加卡券」永远不生效 → 组内一直查不到。
+     */
+    async moveToCatalog(id, catalog) {
+      const { data } = await request({ url: `${MC_API.couponMolds}/${encodeURIComponent(id)}`, method: 'PUT', data: { id, catalogs: [catalog] } });
+      const cats = data && Array.isArray(data.catalogs) ? data.catalogs : null;
+      if (cats && !cats.some((item) => item.id === catalog.id)) {
+        const message = '卡券分组保存失败，请重试';
+        toast(message);
+        throw new Error(message);
+      }
+      return data;
+    },
   },
   /** 兑换券：status=NORMAL|CONSUMED moldId=- userId */
   listCoupons: (params, opt) => couponSvc.getList({ sort: 'createdTime,desc', moldId: '-', append: 'COUPON_MOLD_DETAIL', ...params }, opt),

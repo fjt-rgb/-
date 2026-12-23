@@ -235,6 +235,10 @@ function qrOverlay(strangerConfig, renderWidth) {
   return { left: qr.xPercent * k, top: (qr.yPercent - yFix) * k, width: qr.widthPercent * k, height: qr.heightPercent * k };
 }
 
+function displayQr(metadata, code) {
+  return (code === 'qrCode' ? metadata.qrCode : '') || metadata.preQrCode || '';
+}
+
 /** 停用备用员工时保留名单，只清除当前生效的筛选。 */
 function backupFilter(openFilter, filterUserIds, previous) {
   return { ...previous, openFilter, filterUserIds, $filterUserIds: openFilter && filterUserIds.length ? filterUserIds : false };
@@ -286,5 +290,5 @@ module.exports = {
   ICONS, QR_SAMPLE, DEMO_BG, DEFAULT_TEMPLATE_CATALOG, PUSH_APP, TABLE_TYPES, TEMPLATE_ICONS, iconUrl, COLORS,
   DEFAULT_POSTER, DEFAULT_STICKER, json, contactOf, parseWelcome, formatAttachments, welcomeFromWelMsg, newWelcome,
   buildPoster, buildSticker, voOf, composePicture, stickerItems, canvasMetrics, toPercent, buildPageHtml, qrOverlay,
-  pickStaff, backupFilter, saveImage, IP_TAG_PICKER, isIpTag, asIpTags,
+  pickStaff, backupFilter, displayQr, saveImage, IP_TAG_PICKER, isIpTag, asIpTags,
 };

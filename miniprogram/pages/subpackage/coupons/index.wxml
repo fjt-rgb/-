@@ -2,8 +2,8 @@
   <nav-header title="卡券" back theme="sub" />
   <empty text="暂无权限，请联系管理员" />
 </block>
-<info-shell wx:else title="卡券" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="卡券"
-  hero-desc="一站式管理营销会员卡和优惠券，包括多渠道优惠券的统一管理和营销成本核算分析。" create-text="卡券" create-icon="{{createIcon}}"
+<info-shell wx:else title="卡券" tabs="{{tabs}}" current="{{tab}}" hero="{{tab !== 2}}" hero-icon="{{tab === 0 ? heroIcon : packIcon}}" hero-title="{{tab === 0 ? '卡券' : '卡券包'}}"
+  hero-desc="{{tab === 0 ? '一站式管理营销会员卡和优惠券，包括多渠道优惠券的统一管理和营销成本核算分析。' : ''}}" create-text="{{tab === 0 ? '卡券' : '卡券包'}}" create-icon="{{tab === 0 ? createIcon : packCreateIcon}}"
   bind:tab="onTab" bind:create="onCreate">
   <view wx:if="{{tab === 0}}">
     <view class="card">
@@ -41,6 +41,37 @@
       <view class="tools">
         <view wx:for="{{tools}}" wx:key="key" class="tool" hover-class="hover" data-key="{{item.key}}" bindtap="onTool">
           <image class="tool-icon" src="{{item.icon}}" mode="aspectFit" /><text class="ellipsis">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">最新动态<view class="more" hover-class="hover-op" bindtap="onAllTrends">查看全部<view class="chev"></view></view></view>
+      <view class="pad"><trends-feed list="{{trends}}" loading="{{trendsLoading}}" error="{{trendsError}}" bind:retry="loadTrends" bind:itemtap="onTrend" /></view>
+    </view>
+  </view>
+  <!-- 卡券包 Tab：企业全部卡券包数 / 卡券包类型 / 卡券包基础（模板管理）/ 最新动态（原 pages/subpackage/coupons/index key=1） -->
+  <view wx:elif="{{tab === 1}}">
+    <view class="card">
+      <view class="card-head" hover-class="hover" bindtap="onPackAll">企业全部卡券包数<view class="chev"></view></view>
+      <view class="count" hover-class="hover" bindtap="onPackAll">
+        <view class="big">{{total}}<text class="unit">个</text></view>
+        <view class="count-sub">共有卡券客户<text class="count-sub-num">{{dash}}</text>人</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">卡券包类型</view>
+      <view wx:for="{{types}}" wx:key="type" class="type-row" hover-class="hover" data-type="{{item.type}}" bindtap="onType">
+        <image class="type-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="flex-1">{{item.name}}</text>
+        <text wx:if="{{item.count !== ''}}" class="type-n">{{item.count}}个</text>
+        <view class="chev"></view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-head">卡券包基础</view>
+      <view class="tools">
+        <view class="tool" hover-class="hover" bindtap="onPackTemplate">
+          <image class="tool-icon" src="https://feibingassets.cdn.bcebos.com/images/connect/%E5%8D%A1%E5%88%B8%E5%8C%85%E6%A8%A1%E7%89%88.png" mode="aspectFit" /><text class="ellipsis">卡券包模板</text>
         </view>
       </view>
     </view>

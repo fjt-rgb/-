@@ -3,5 +3,8 @@
   "navigationBarBackgroundColor": "#13c2c2",
   "navigationBarTextStyle": "white",
   "enablePullDownRefresh": true,
-  "usingComponents": { "empty": "/components/empty/index" }
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
 }

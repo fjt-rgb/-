@@ -18,7 +18,7 @@
       <view id="f-staff" class="f {{errors.staff ? 'err' : ''}}" hover-class="hv" bindtap="onStaff">
         <view class="lb">员工<text class="req">*</text></view>
         <view class="ip">
-          <block wx:if="{{form.staff}}"><ww-open-data wx:if="{{qy}}" type="userName" openid="{{form.staff.name || form.staff.nickName}}" corpid="{{corpid}}" /><text wx:else>{{form.staff.name || form.staff.nickName}}</text></block>
+          <block wx:if="{{form.staff}}"><image wx:if="{{form.staff.avatar}}" class="f-staff-av" src="{{form.staff.avatar}}" mode="aspectFill" /><ww-open-data wx:if="{{openName}}" type="userName" openid="{{form.staff.nickName || form.staff.name}}" corpid="{{corpid}}" /><text wx:elif="{{form.staff.name}}">{{form.staff.name}}</text><text wx:else>{{form.staff.nickName}}</text></block>
           <text wx:else class="ph">请选择</text>
         </view>
         <view class="chev"></view>
@@ -27,8 +27,8 @@
       <view class="f"><view class="lb">备选员工</view><view class="flex-1"></view><switch checked="{{form.openFilter}}" color="#13c2c2" bindchange="onFilter" /></view>
       <view wx:if="{{form.openFilter}}" class="staffs">
         <view wx:for="{{form.backups}}" wx:key="*this" class="sf" data-uid="{{item}}" bindtap="onBackupDel">
-          <image class="sf-av" src="{{icons.defaultAvatar}}" />
-          <ww-open-data wx:if="{{qy}}" class="sf-n" type="userName" openid="{{item}}" corpid="{{corpid}}" /><text wx:else class="sf-n">{{item}}</text>
+          <image class="sf-av" src="{{backupAvatars[item] || icons.defaultAvatar}}" />
+          <ww-open-data wx:if="{{qy && openName}}" class="sf-n" type="userName" openid="{{item}}" corpid="{{corpid}}" /><text wx:elif="{{backupNames[item]}}" class="sf-n">{{backupNames[item]}}</text><text wx:else class="sf-n">{{item}}</text>
           <view wx:if="{{backupDel}}" class="sf-x">−</view>
         </view>
         <view class="sf-op" hover-class="hv" bindtap="onBackupAdd">+</view>

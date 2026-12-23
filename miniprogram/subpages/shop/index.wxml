@@ -63,7 +63,7 @@
       <view class="chart-box">
         <chart-options title="日期范围" items="{{dates}}" current="{{chart.grid.date}}" data-k="grid" bind:change="onDate" />
         <chart-options title="数据指标" items="{{chart.grid.names}}" current="{{chart.grid.target}}" data-k="grid" bind:change="onTarget" />
-        <line-chart wx:if="{{chart.grid.state === 'ready'}}" x="{{chart.grid.x}}" series="{{chart.grid.series}}" height="{{400}}" show-empty-axes="{{true}}" />
+        <line-chart wx:if="{{chart.grid.state === 'ready'}}" x="{{chart.grid.x}}" series="{{chart.grid.series}}" height="{{400}}" show-empty-axes="{{true}}" empty-text="" />
         <view wx:elif="{{chart.grid.state === 'loading'}}" class="chart-ph">加载中…</view>
         <view wx:elif="{{chart.grid.state === 'error'}}" class="chart-ph"><empty type="error" text="加载失败" data-k="grid" bind:action="onRetryChart" /></view>
       </view>

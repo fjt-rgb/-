@@ -6,7 +6,9 @@
  * 原三个按钮无事件，现点按说明需到企业微信管理后台操作（架构由企微同步）；下拉刷新每次都停止。
  */
 const ent = require('../../../services/ent');
+const staffSvc = require('../../../services/staff');
 const { getSellerId } = require('../../../utils/seller');
+const { isQy, openDataOk } = require('../../../utils/env');
 
 const STAFF_PAGE = 20;
 const DEPT_ICON = 'https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1%E5%88%92%E5%88%86%E7%BB%84.png';
@@ -14,6 +16,7 @@ const DEPT_ICON = 'https://feibingassets.cdn.bcebos.com/images/connect/%E8%AE%A1
 Page({
   data: {
     corpid: '', crumbs: [], depts: [], state: 'loading',
+    qy: isQy(), openName: openDataOk(), staffNames: {}, staffAvatars: {},
     deptIcon: DEPT_ICON, footBtns: ['添加成员', '添加子部门', '更多管理'],
     staffs: [], staffTotal: 0, staffLoading: false, staffDone: true,
   },
@@ -38,7 +41,13 @@ Page({
     try {
       const res = await ent.listDepartments(cur.wxId);
       if (seq !== this.seq) return;
-      const depts = (res.data || []).map((d) => ({ id: d.id, wxId: d.name }));
+      // 部门名：后端同步时若写入 metadata.wx_dept_name 则直接用（工具里也能显示）；
+      // 否则真机企微用 ww-open-data 渲染原生名称，工具里兜底显示「部门 {id}」
+      const depts = (res.data || []).map((d) => ({
+        id: d.id,
+        wxId: d.name,
+        name: (d.metadata && d.metadata.wx_dept_name) || '',
+      }));
       this.setData({ depts, state: depts.length || cur.id ? 'ready' : 'empty', staffDone: !cur.id });
       if (cur.id) this.loadStaffs();
     } catch (e) {
@@ -59,11 +68,30 @@ Page({
       const staffs = this.staffPage === 1 ? rows : this.data.staffs.concat(rows);
       this.staffPage += 1;
       this.setData({ staffs, staffTotal: res.total || staffs.length, staffDone: rows.length < STAFF_PAGE || staffs.length >= (res.total || 0) });
+      this.fillStaffNames(rows);
     } catch (e) {
       /* 成员列表失败不影响部门浏览 */
     } finally {
       if (seq === this.seq) this.setData({ staffLoading: false });
     }
+  },
+  /** 成员姓名 / 头像档案兜底：ww-open-data 在开发者工具不渲染 */
+  async fillStaffNames(rows) {
+    const ids = rows.map((s) => s.nickName).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const map = await staffSvc.profiles(ids);
+      const cur = this.data.staffNames || {};
+      const avatars = { ...(this.data.staffAvatars || {}) };
+      const names = { ...cur };
+      ids.forEach((id) => {
+        const p = map && map[id];
+        if (!p) return;
+        if (!names[id] && p.name) names[id] = p.name;
+        if (!avatars[id] && p.avatar) avatars[id] = p.avatar;
+      });
+      this.setData({ staffNames: names, staffAvatars: avatars });
+    } catch (e) { /* 档案取不到不影响列表 */ }
   },
   onDept(e) {
     const d = this.data.depts[Number(e.currentTarget.dataset.i)];

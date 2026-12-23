@@ -3,11 +3,23 @@
 .crumb { color: var(--color-primary); }
 .crumb.cur { color: var(--color-text); font-weight: bold; }
 .crumb-sep { margin: 0 10rpx; color: var(--color-text-4); }
-.staffs { display: flex; flex-wrap: wrap; gap: 16rpx; padding: 20rpx 24rpx; background: #fff; }
-.staff { padding: 6rpx 20rpx; border-radius: 40rpx; background: var(--color-bg-block); font-size: 24rpx; }
-.nodes { margin: 0 24rpx; background: #fff; border-radius: 8rpx; overflow: hidden; }
-.section-title + .nodes { margin-top: 0; }
-.page > .nodes:first-child { margin-top: 24rpx; }
-.node { display: flex; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
-.node-icon { width: 44rpx; height: 44rpx; margin-right: 16rpx; }
-.obj { display: flex; align-items: center; margin: 0 24rpx 16rpx; padding: 24rpx; background: #fff; border-radius: 8rpx; font-size: 28rpx; }
+
+/* ===== 区块语言（对齐企业微信原生小程序）：灰色分组小标题在卡片外 + 白色圆角卡片，区块之间留间距 =====
+   颜色 / 圆角 / 描边沿用项目令牌（页底 #f5f6f7、卡片 #fff + #ededed 描边、圆角 12rpx），只调结构与间距。 */
+.blk { margin-top: 32rpx; }
+.blk-title { padding: 0 24rpx 16rpx; font-size: 28rpx; color: var(--color-text-3); }
+.blk-card { margin: 0 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 0 1px 1px #ededed; overflow: hidden; }
+
+/* 行：图标 + 名称 + 箭头（子架构 / 一级列表 / 关联点位共用） */
+.nrow { display: flex; align-items: center; padding: 26rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
+.nrow:last-child { border-bottom: 0; }
+.nrow-icon { width: 44rpx; height: 44rpx; margin-right: 16rpx; flex: none; }
+.orow { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
+.orow:last-child { border-bottom: 0; }
+
+/* 绑定成员行：头像 + 姓名（同门店成员页的头像语言） */
+.srow { display: flex; align-items: center; padding: 20rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); }
+.srow:last-child { border-bottom: 0; }
+.srow-av { width: 64rpx; height: 64rpx; margin-right: 20rpx; border-radius: 50%; background: #f2f2f2; flex: none; }
+.srow-nm { flex: 1; min-width: 0; font-size: 28rpx; color: var(--color-text); }
+.srow-empty { padding: 44rpx 24rpx; text-align: center; font-size: 26rpx; color: var(--color-text-3); }

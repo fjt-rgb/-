@@ -8,6 +8,7 @@
     "nav-header": "/components/nav-header/index",
     "info-shell": "/components/info-shell/index",
     "trends-feed": "/components/trends-feed/index",
-    "attachment-view": "../components/attachment-view/index"
+    "attachment-view": "../components/attachment-view/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

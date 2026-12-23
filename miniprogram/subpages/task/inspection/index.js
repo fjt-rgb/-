@@ -57,10 +57,13 @@ Page({
     this.type = t.type || this.type;
     this.media = t.media && t.media.length ? t.media : codec.initMedia();
     const d = codec.decode(t);
+    const reminder = t.notifyTime == null || t.notifyTime === ''
+      ? C.REMIND.indexOf((t.metadata || {}).remind)
+      : C.REMIND_MIN.indexOf(Number(t.notifyTime));
     this.applyScope({ staffList: t.execStaffs, execStaffs: t.execStaffs, departments: t.departments, sellerDefinedTagList: d.sellerDefinedTagList, groupTagList: d.groupTagList, shops: t.shops, targetType: t.targetType });
     this.setData({
       isEdit: true,
-      form: { name: t.name || '', description: codec.mediaDoc(this.media), endTime: t.endTime || 0, startTime: t.startTime || 0, remind: 0, repeat: 0, fields: d.registrationForm || [] },
+      form: { name: t.name || '', description: codec.mediaDoc(this.media), endTime: t.endTime || 0, startTime: t.startTime || 0, remind: Math.max(0, reminder), repeat: Number(t.fixRateType) || 0, fields: d.registrationForm || [] },
       fieldsText: (d.registrationForm || []).map((i) => i.title).join('/'),
     });
   },
@@ -124,10 +127,13 @@ Page({
         type: this.type,
         startTime: form.startTime || base.startTime || new Date().setHours(0, 0, 0, 0),
         endTime: form.endTime,
+        notifyTime: C.REMIND_MIN[form.remind] || 0,
+        fixRateType: form.repeat,
         media: codec.setMedia(this.media, 'doc', form.description),
         execStaffs: s.execStaffs, departments: s.departments, shops: s.shops, targetType: s.targetType,
         metadata: {
           ...(base.metadata || {}),
+          remind: C.REMIND[form.remind] || '',
           registration_form: JSON.stringify(form.fields),
           groupTagList: JSON.stringify(s.groupTagList),
           sellerDefinedTagList: JSON.stringify(s.sellerDefinedTagList),

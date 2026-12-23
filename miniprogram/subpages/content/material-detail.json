@@ -2,6 +2,7 @@
   "navigationBarTitleText": "素材详情",
   "usingComponents": {
     "block-preview": "./components/block-preview/index",
-    "empty": "/components/empty/index"
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

@@ -6,23 +6,29 @@
  */
 const pagedList = require('../../../behaviors/paged-list');
 const ip = require('../../../services/ip');
+const staffSvc = require('../../../services/staff');
 const { openPage, go } = require('../../../utils/nav');
 const { toast, confirm, formatDate } = require('../../../utils/util');
-const { isQy } = require('../../../utils/env');
+const { isQy, openDataOk } = require('../../../utils/env');
 const { getSellerIdSync } = require('../../../utils/login');
-const { contactOf, stickerItems, composePicture, parseWelcome, json, IP_TAG_PICKER, asIpTags } = require('../utils');
+const { contactOf, stickerItems, composePicture, parseWelcome, json, IP_TAG_PICKER, asIpTags, displayQr } = require('../utils');
 
-function view(p) {
+function view(p, code) {
   const m = p.metadata || {};
   const contact = contactOf(p);
+  // 客服：切换 / 编辑时把选中的员工档案存进 metadata.customerService（含可读姓名）
+  const cs = json(m.customerService, null) || {};
   return {
     id: p.id,
     name: p.name || '',
     code: m.contact_id || '',
-    qr: m.preQrCode || '',
+    qr: displayQr(m, code),
     ok: p.status === 'IDLE',
     shop: (p.shop && p.shop.name) || '未绑定门店',
-    staff: m.staffWxUserid || '',
+    staff: m.staffWxUserid || (contact.owners || [])[0] || '',
+    staffName: cs.name || '',       // 后端存档的客服姓名（多为企微账号名）
+    staffAvatar: cs.avatar || '',   // 客服的真实企微头像
+    staffTitle: cs.positionName || '', // 职位（管理员 / 区域经理 …）
     tags: (p.tags || []).map((t) => ({ id: t.id, name: t.name })),
     date: formatDate(p.createdTime, 'YYYY/MM/DD'),
     friendOff: contact.preH5Valid === 0,
@@ -34,7 +40,7 @@ Page({
   data: {
     code: 'preQrCode', label: '门店号', fixedShop: false, shop: null,
     groupItems: [], groupId: '', keyword: '', asc: false, cards: [], hasFilter: false,
-    batch: false, checked: {}, checkedN: 0, allChecked: false, qy: isQy(), corpid: '',
+    batch: false, checked: {}, checkedN: 0, allChecked: false, qy: isQy(), openName: openDataOk(), corpid: '',
   },
 
   onLoad(q) {
@@ -63,11 +69,42 @@ Page({
     if (seq !== this._seq) return res;
     const rows = res.data || [];
     this.rows = pageNum === 1 ? rows : (this.rows || []).concat(rows);
-    this.setData({ cards: this.rows.map(view), hasFilter: !!(groupId || keyword || (shop && !this.data.fixedShop)) });
+    const cards = this.rows.map((row) => view(row, code));
+    this.setData({ cards, hasFilter: !!(groupId || keyword || (shop && !this.data.fixedShop)) });
+    this.fillStaffNames(cards, seq);
+    if (this.data.batch) this.sync(this.data.checked);
     return res;
   },
 
-  onGroup(e) { this.setData({ groupId: e.detail.value || '' }); this.reload(); },
+  /** 客服信息：已存的 customerService 优先；其余按 userid 查员工档案补姓名与头像 */
+  async fillStaffNames(cards, seq) {
+    const missing = cards.filter((c) => c.staff && !c.staffName).map((c) => c.staff);
+    if (!missing.length) return;
+    try {
+      const map = await staffSvc.profiles(missing);
+      if (!map || !Object.keys(map).length) return;
+      if (seq !== undefined && seq !== this._seq) return;
+      this.setData({
+        cards: this.data.cards.map((c) => {
+          const p = map[c.staff];
+          if (!c.staff || !p) return c;
+          const patch = {};
+          if (!c.staffName && p.name) patch.staffName = p.name;
+          if (!c.staffAvatar && p.avatar) patch.staffAvatar = p.avatar;
+          return Object.keys(patch).length ? { ...c, ...patch } : c;
+        }),
+      });
+    } catch (e) { /* 档案取不到不影响列表 */ }
+  },
+
+  applyFilters(filters) {
+    if (this.data.batch) {
+      this.rows = [];
+      this.setData({ ...filters, cards: [], list: [], total: 0, checked: {}, checkedN: 0, allChecked: false });
+    } else this.setData(filters);
+    return this.reload();
+  },
+  onGroup(e) { this.applyFilters({ groupId: e.detail.value || '' }); },
   /** 原 Filter 排序：唯一选项「按添加时间排序」，再选切换升 / 降序 */
   onSort() {
     const { asc } = this.data;
@@ -76,18 +113,21 @@ Page({
       success: () => { this.setData({ asc: !asc }); this.reload(); },
     });
   },
-  onSearch(e) { this.setData({ keyword: e.detail.value || '' }); this.reload(); },
+  onSearch(e) {
+    const keyword = e.detail.value || '';
+    if (keyword !== this.data.keyword) return this.applyFilters({ keyword });
+  },
   async onShop() {
     if (this.data.shop) {
       const r = await new Promise((resolve) => wx.showActionSheet({ itemList: ['重新选择门店', '不限门店'], success: (x) => resolve(x.tapIndex), fail: () => resolve(-1) }));
-      if (r === 1) { this.setData({ shop: null }); this.reload(); return; }
+      if (r === 1) { this.applyFilters({ shop: null }); return; }
       if (r !== 0) return;
     }
     const list = await openPage('/subpages/shop/picker?kind=shop&mode=single', { selected: this.data.shop ? [this.data.shop] : [] }).catch(() => null);
     const s = Array.isArray(list) ? list[0] : list;
-    if (s && s.id) { this.setData({ shop: { id: s.id, name: s.name } }); this.reload(); }
+    if (s && s.id) this.applyFilters({ shop: { id: s.id, name: s.name } });
   },
-  onClear() { this.setData({ groupId: '', keyword: '', shop: this.data.fixedShop ? this.data.shop : null }); this.reload(); },
+  onClear() { this.applyFilters({ groupId: '', keyword: '', shop: this.data.fixedShop ? this.data.shop : null }); },
 
   row(e) { return this.rows[e.currentTarget.dataset.i]; },
   onPreview(e) { const u = this.data.cards[e.currentTarget.dataset.i].qr; if (u) wx.previewImage({ urls: [u] }); },
@@ -148,10 +188,18 @@ Page({
   toggle(id) { this.sync({ ...this.data.checked, [id]: !this.data.checked[id] }); },
   onCheck(e) { this.toggle(e.currentTarget.dataset.id); },
   sync(checked) {
-    const n = Object.keys(checked).filter((k) => checked[k]).length;
-    this.setData({ checked, checkedN: n, allChecked: n > 0 && n === (this.rows || []).length });
+    const rows = this.rows || [];
+    const visible = {};
+    rows.forEach(({ id }) => { if (checked[id]) visible[id] = true; });
+    const n = Object.keys(visible).length;
+    this.setData({ checked: visible, checkedN: n, allChecked: n > 0 && n === rows.length });
   },
-  onAll() { const c = {}; if (!this.data.allChecked) this.rows.forEach((r) => { c[r.id] = true; }); this.sync(c); },
+  onAll() {
+    const rows = this.rows || [];
+    const checked = {};
+    if (!rows.every((row) => this.data.checked[row.id])) rows.forEach(({ id }) => { checked[id] = true; });
+    this.sync(checked);
+  },
   onUncheck() { this.sync({}); },
   picked() { return (this.rows || []).filter((r) => this.data.checked[r.id]); },
   async run(rows, fn, name) {

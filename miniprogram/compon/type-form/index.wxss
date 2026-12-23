@@ -63,3 +63,5 @@
 .lib-cell image { width: 64rpx; height: 64rpx; margin-bottom: 8rpx; }
 .lib-cell.off { color: #ccc; }
 .lib-cell.off image { opacity: .4; }
+.lib-relay .lib-cell.off { color: #333; }
+.lib-relay .lib-cell.off image { opacity: 1; }

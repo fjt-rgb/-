@@ -5,9 +5,10 @@
  * 欢迎语演示替换昵称；备用员工 ⊖ 进入删除态；码浮层与保存同一张 posterQrCode，去掉无动作按钮
  */
 const ip = require('../../../services/ip');
+const staffSvc = require('../../../services/staff');
 const { openPage, go } = require('../../../utils/nav');
 const { toast, confirm, formatDate } = require('../../../utils/util');
-const { isQy } = require('../../../utils/env');
+const { isQy, openDataOk } = require('../../../utils/env');
 const { getSellerIdSync } = require('../../../utils/login');
 const U = require('../utils');
 
@@ -22,7 +23,8 @@ Page({
     ],
     v: null, icons: U.ICONS, demoBg: U.DEMO_BG, qrSample: U.QR_SAMPLE, overlay: null, colW: 150,
     trends: [], trendsLoading: true, trendsError: false,
-    backupDel: false, qrShow: false, qy: isQy(), corpid: '',
+    backupDel: false, qrShow: false, qy: isQy(), openName: openDataOk(), corpid: '',
+    backupAvatars: {}, backupNames: {},
   },
 
   onLoad(q) {
@@ -47,6 +49,7 @@ Page({
       this.contact = U.contactOf(data);
       this.render();
       this.loadTemplate();
+      this.fillBackups();
     } catch (e) {
       this.setData({ state: this.data.v ? 'ready' : 'error', err: '加载失败，请检查网络后重试' });
     }
@@ -64,11 +67,13 @@ Page({
       state: 'ready',
       v: {
         name: p.name || '',
-        qr: (this.data.code === 'qrCode' ? m.qrCode : m.preQrCode) || m.preQrCode || '',
-        posterQr: m.posterQrCode || m.preQrCode || '',
+        qr: U.displayQr(m, this.data.code),
+        posterQr: this.data.code === 'qrCode' ? U.displayQr(m, this.data.code) : m.posterQrCode || m.preQrCode || '',
         shop: (p.shop && p.shop.name) || '未绑定门店',
         created: formatDate(p.createdTime),
         staff: m.staffWxUserid || (c.owners || [])[0] || '',
+        staffName: (U.json(m.customerService, null) || {}).name || '',
+        staffAvatar: (U.json(m.customerService, null) || {}).avatar || '',
         aggregate: c.aggregateH5Valid !== 0,
         preH5: c.preH5Valid !== 0,
         skip: c.skipRelate !== 0 && c.skipRelate !== undefined,
@@ -90,6 +95,40 @@ Page({
         welAtts: welMsg.attachments || [],
       },
     });
+    this.fillStaffName();
+  },
+
+  /** 客服姓名：已存的 customerService.name 优先；否则按 userid 查员工档案补（开放数据在开发者工具不渲染） */
+  async fillStaffName() {
+    const v = this.data.v;
+    if (!v || !v.staff || v.staffName) return;
+    try {
+      const map = await staffSvc.profiles([v.staff]);
+      const p = map && map[v.staff];
+      if (!p || (!p.name && !p.avatar)) return;
+      if (!this.data.v || this.data.v.staff !== v.staff) return;
+      this.setData({
+        'v.staffName': this.data.v.staffName || p.name || '',
+        'v.staffAvatar': this.data.v.staffAvatar || p.avatar || '',
+      });
+    } catch (e) { /* 档案取不到不影响详情 */ }
+  },
+  /** 备用员工头像：档案接口兜底（ww-open-data 在开发者工具不渲染，头像默认图无信息） */
+  async fillBackups() {
+    const ids = (this.data.v && this.data.v.backups) || [];
+    if (!ids.length) return;
+    try {
+      const map = await staffSvc.profiles(ids);
+      const cur = (this.data.v && this.data.v.backups) || [];
+      if (!cur.length || cur.join(',') !== ids.join(',')) return; // 名单已改，丢弃旧结果
+      const avatars = {};
+      const names = {};
+      ids.forEach((id) => {
+        const p = map && map[id];
+        if (p) { avatars[id] = p.avatar || ''; names[id] = p.name || ''; }
+      });
+      this.setData({ backupAvatars: avatars, backupNames: names });
+    } catch (e) { /* 取不到仍显示默认图 */ }
   },
   /** 当前门店号模板：标题 + 扫码演示背景与二维码热区 */
   async loadTemplate() {
@@ -174,7 +213,7 @@ Page({
     try { ids = await U.pickStaff('multi', this.data.v.backups); } catch (e) { return; }
     if (!ids) return;
     this.setData({ backupDel: false });
-    this.put({ preFilter: U.backupFilter(true, ids, this.contact.preFilter) });
+    this.put({ preFilter: U.backupFilter(true, ids, this.contact.preFilter) }).then(() => this.fillBackups());
   },
   onBackupDelMode() { this.setData({ backupDel: !this.data.backupDel }); },
   async onBackupDel(e) {
@@ -182,7 +221,7 @@ Page({
     const uid = e.currentTarget.dataset.uid;
     if (!(await confirm('确定移除该备用员工吗？'))) return;
     const ids = this.data.v.backups.filter((x) => x !== uid);
-    this.put({ preFilter: U.backupFilter(true, ids, this.contact.preFilter) });
+    this.put({ preFilter: U.backupFilter(true, ids, this.contact.preFilter) }).then(() => this.fillBackups());
   },
 
   /* ---------- 设置项 ---------- */

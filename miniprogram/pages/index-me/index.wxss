@@ -1,0 +1,7 @@
+/* 原 pages/index/me：.page-content 灰底 + Card + AtListItem（thumb 48、title 28、行高 96、无箭头） */
+.page-content { padding: 20rpx 20rpx 40rpx; }
+.item { display: flex; align-items: center; min-height: 96rpx; padding: 0 24rpx; margin: 0 -24rpx; border-bottom: 1rpx solid #f0f0f0; }
+.item:last-child { border-bottom: none; }
+.item-hover { background: #f7f7f7; }
+.item-thumb { flex: none; width: 48rpx; height: 48rpx; margin-right: 20rpx; }
+.item-title { flex: 1; min-width: 0; font-size: 28rpx; color: #333; }

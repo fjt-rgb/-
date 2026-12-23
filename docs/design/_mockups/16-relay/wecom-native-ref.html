@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接龙模块 · 企业微信原生小程序字体对齐参考稿</title>
+<style>
+/* ============================================================
+   接龙模块 · 对齐「企业微信原生小程序」的字体参考稿
+   ------------------------------------------------------------
+   约束（业主口径）：
+     · 不改大框架 —— 页面结构、卡片划分、模块顺序、交互入口全部照旧
+     · 不改颜色   —— 品牌青 #13C2C2 / 模块橙 #FF7007 / 页底 #F5F6F7 全部保留
+     · 可以改字体 —— 字号、字重、文字灰度层级
+   左侧「当前」= miniprogram 现状（rpx/2 换算成 px）
+   右侧「目标」= 按真机实测的企业微信原生小程序字体规范重排
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --brand-light:#4ed1d1; --brand-bg:#e7f9f9;
+  --sub:#ff7007; --warn:#eda150; --orange:#fa8f25;
+  --bg:#f5f6f7; --card:#fff; --block:#f7f7f7; --info:#f6f6f6;
+  --t1:#333; --t2:#666; --t3:#999; --t4:#acacac; --ph:#c0c7d1;
+  --line:rgba(0,0,0,.07); --line-2:#f2f2f2; --arrow:#c7c7cc;
+  --radius:6px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+h2:first-of-type{margin-top:28px}
+.lead{color:#666;font-size:14px;line-height:1.75;margin:0 0 4px;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules tr:last-child td{border-bottom:0}
+.rules .now{color:#8a94a0}
+.rules .tar{color:#1a7f7f;font-weight:600}
+.rules .arrow{color:#c3c9d1;padding:0 4px}
+
+/* ---- 开关 ---- */
+.switch{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;margin:24px 0 0;
+  background:#eef0f3;padding:12px 0 10px}
+.switch button{font:inherit;font-size:13px;padding:7px 14px;border-radius:16px;border:1px solid #cfd4da;background:#fff;color:#555;cursor:pointer}
+.switch button.on{background:#13c2c2;border-color:#13c2c2;color:#fff}
+.switch .tip{font-size:12px;color:#8a94a0;margin-left:4px}
+
+/* ---- 一组对照 ---- */
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column;position:relative}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.status .r{display:flex;gap:4px;align-items:center}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px;position:relative}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.cap .dots{width:4px;height:16px;display:flex;flex-direction:column;justify-content:space-between}
+.cap .dots i{width:4px;height:4px;border-radius:50%;background:#333;display:block}
+.body{flex:1;overflow:hidden;position:relative}
+.scroll{height:100%;overflow:hidden}
+
+/* ---- 字体档：现状 / 目标（只差字体，结构与配色一致） ---- */
+.now,.tar{--t-card:15px;--t-cardw:700;--t-big:27px;--t-bigw:700;--t-row:16px;--t-roww:700;
+  --t-stat:16px;--t-statw:600;--t-sub:12px;--t-subw:400;--t-name:13px;--t-menu:15px;--t-menuw:600;--t-desc:12px;--t-tab:12px}
+.tar{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-row:16px;--t-roww:600;
+  --t-stat:17px;--t-statw:600;--t-sub:13px;--t-subw:400;--t-name:13px;--t-menu:16px;--t-menuw:600;--t-desc:12px;--t-tab:12px}
+
+/* ---- 共用构件 ---- */
+.ocard{background:var(--card);border-radius:var(--radius);box-shadow:0 0 1px 1px #ededed;overflow:hidden;margin:0 12px 10px}
+.ocard+.ocard{margin-top:0}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:var(--t-sub);font-weight:400;color:var(--t3)}
+.octitle .x .chev{margin-left:2px}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.ochead{background:var(--sub);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead.brand{background:var(--brand)}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:var(--t-sub);color:var(--t3);margin-top:4px}
+
+.stat{display:flex;align-items:center;margin:0 12px 12px;padding:14px 0;background:var(--block);border-radius:6px;text-align:center}
+.stat .c{flex:1;border-right:1px solid #e0e0e0}
+.stat .c:last-child{border-right:0}
+.stat .c .v{font-size:var(--t-stat);font-weight:var(--t-statw);color:var(--t1);line-height:1.35}
+.stat .c .l{font-size:var(--t-name);color:var(--t3);margin-top:3px}
+.optrow{display:flex;align-items:center;padding:10px 12px;font-size:var(--t-sub);color:var(--t3)}
+.optrow .v{color:var(--t1);margin-left:10px;display:flex;align-items:center;gap:4px}
+.optrow .v .dn{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:14px;font-size:13px;
+  border:1px solid var(--brand);color:var(--brand);background:#fff}
+.pill.off{border-color:#e6e8ea;color:var(--t3);background:#f7f7f7;border-color:transparent}
+.chartph{height:170px;margin:8px 12px 14px;border-radius:6px;background:#fafafa;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:13px}
+
+.row{display:flex;align-items:center;padding:13px 12px;border-top:1px solid var(--line-2);font-size:var(--t-row);color:var(--t1)}
+.row .ri{width:18px;height:18px;margin-right:12px;flex:none;border-radius:3px;background:#dfe7ea;position:relative}
+.row .ri::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:#9ec6c6;border-radius:1px;box-shadow:0 4px 0 #9ec6c6}
+.row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row .rv{font-size:var(--t-sub);color:var(--t3);margin-left:8px}
+
+.tools{display:flex;flex-wrap:wrap;border-top:1px solid var(--line-2)}
+.tools span{width:50%;display:flex;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line-2);font-size:var(--t-sub);color:var(--t1)}
+.tools span:nth-child(odd){border-right:1px solid var(--line-2)}
+.tools span:nth-last-child(-n+2){border-bottom:0}
+.tools span i{width:15px;height:15px;margin:0 10px 0 2px;border-radius:3px;background:#dfe7ea;flex:none;display:block}
+
+.menu{display:flex;align-items:center;background:#fff;padding:14px 12px;border-bottom:1px solid var(--line)}
+.menu .mi{width:20px;height:20px;margin-right:12px;flex:none;border-radius:4px;background:#dfe7ea}
+.menu .mt{font-size:var(--t-menu);font-weight:var(--t-menuw);color:var(--t1)}
+.menu .md{font-size:var(--t-desc);color:var(--t3);margin-top:2px}
+.menu .mx{font-size:var(--t-sub);color:var(--t3);margin-left:8px}
+
+/* 列表页 */
+.fg{display:flex;gap:8px;padding:10px 12px 4px;flex-wrap:wrap}
+.fg .lb{font-size:13px;color:var(--t3);align-self:center}
+.fg .g{padding:6px 14px;border-radius:16px;font-size:13px;background:#fff;color:var(--t1);border:1px solid #e6e8ea}
+.fg .g.on{border-color:var(--brand);color:var(--brand)}
+.searchbox{background:#fff;border-radius:6px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ph)}
+.searchbox .mag{width:13px;height:13px;border:1.5px solid #b6bcc4;border-radius:50%;position:relative;flex:none}
+.searchbox .mag::after{content:"";position:absolute;right:-4px;bottom:-3px;width:6px;height:1.5px;background:#b6bcc4;transform:rotate(45deg)}
+.pickers{display:flex;border-top:1px solid var(--line);margin-top:10px}
+.pickers .pk{flex:1;display:flex;align-items:center;justify-content:center;height:42px;font-size:13px;color:var(--t3);position:relative}
+.pickers .pk+.pk::before{content:"";position:absolute;left:0;top:32%;width:1px;height:36%;background:#e3e3e3}
+.rc{background:#fff;border-radius:var(--radius);margin:0 12px 10px;padding:12px;box-shadow:0 0 1px 1px #ededed}
+.rc .top{display:flex;padding-bottom:12px}
+.rc .img{width:90px;height:70px;margin-right:12px;border-radius:6px;background:#f2f2f2;flex:none}
+.rc .nm{font-size:var(--t-row);font-weight:var(--t-roww);color:var(--t1)}
+.rc .bd{flex:none;margin-left:6px;padding:0 6px;border-radius:0 6px 0 6px;font-size:10px;line-height:16px;color:#fff;background:var(--warn)}
+.rc .st{margin-left:auto;font-size:var(--t-sub);color:var(--t3);padding-left:6px}
+.rc .st.on{color:var(--orange)}
+.rc .ln{font-size:var(--t-sub);color:var(--t3);margin-top:3px}
+.rc .actors{margin-top:8px;padding:6px 8px;background:#f7f8f9;border-radius:4px}
+.rc .actors div{font-size:var(--t-sub);line-height:20px;color:var(--t2)}
+.rc .foot{display:flex;align-items:center;font-size:var(--t-sub);color:var(--t1);margin-top:10px}
+.rc .foot .tm{margin-left:auto;color:var(--t3)}
+
+/* 详情页 */
+.ocard .stat2{display:flex}
+.ocard .stat2>div{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 12px 16px}
+.ocard .stat2 .v{font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.2}
+.ocard .stat2 .l{font-size:var(--t-name);color:var(--t1);margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;height:42px;margin:12px;border-radius:6px;background:var(--brand);color:#fff;font-size:15px;font-weight:600}
+.tag{display:inline-block;max-width:180px;margin:0 6px 6px 0;padding:1px 8px;border-radius:4px;font-size:11px;color:#fff;background:var(--brand)}
+
+/* 底栏 */
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--t-tab);color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+.tabbar a svg{width:22px;height:22px}
+.tabbar .w1{flex:none;display:flex;align-items:center;justify-content:center;padding:0 18px;font-size:var(--t-tab);color:var(--brand)}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>接龙模块 · 企业微信原生小程序字体对齐参考稿</h1>
+<p class="lead">
+本页是<b>接龙模块</b>（<code>subpages/activitys/*</code>：首页 / 列表 / 详情 / 数据）的视觉参考稿。
+左侧「当前」是 <code>miniprogram</code> 现状，右侧「目标」是<b>只在字体层面</b>向企业微信原生小程序看齐后的样子。
+</p>
+<p class="note">
+<b>约束</b>：不改大框架（页面结构、卡片划分、模块顺序、交互入口一律照旧）· 不改颜色（品牌青 <code>#13C2C2</code> / 模块橙 <code>#FF7007</code> / 页底 <code>#F5F6F7</code> 全部保留）· 只调字体（字号、字重）。
+目标：两版并排看过去，<b>除字体层级外没有任何区别</b>。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:26%">文字层级</th><th style="width:18%">当前</th><th style="width:6%"></th><th style="width:20%">目标</th><th>依据（真机实测企业微信原生小程序）</th></tr>
+<tr><td>卡片标题（<code>.ocard-title</code>）</td><td class="now">15px / 700</td><td class="arrow">→</td><td class="tar">17px / 700</td><td>「客服账号 / 接入场景 / 企业全部客户群」等卡头均为大号粗体，视觉权重明显高于行文字</td></tr>
+<tr><td>大数字（<code>.statis-lg-num</code>）</td><td class="now">27px / 700</td><td class="arrow">→</td><td class="tar">34px / 700</td><td>客户群页「1440 个」为超大号数字，是整屏第一视觉</td></tr>
+<tr><td>统计格数字</td><td class="now">16px / 600</td><td class="arrow">→</td><td class="tar">17px / 600</td><td>灰底统计条内数字需与名称拉开一级</td></tr>
+<tr><td>统计格名称</td><td class="now">13px / 400</td><td class="arrow">→</td><td class="tar">13px / 400</td><td>保持（企微原生同为 12–13px 灰）</td></tr>
+<tr><td>列表行标题（<code>.rc-name</code>）</td><td class="now">16px / 700</td><td class="arrow">→</td><td class="tar">16px / 600</td><td>企微原生列表行标题为 600 字重，700 偏重、显"硬"</td></tr>
+<tr><td>次要说明（<code>.rc-line</code> / <code>.lbl</code>）</td><td class="now">12px / 400</td><td class="arrow">→</td><td class="tar">13px / 400</td><td>企微原生次要说明多为 13px #999，12px 偏小、显"糊"</td></tr>
+<tr><td>菜单项标题（<code>.menu-title</code>）</td><td class="now">15px / 600</td><td class="arrow">→</td><td class="tar">16px / 600</td><td>与 17px 卡头拉开一级，避免同重</td></tr>
+<tr><td>菜单项说明（<code>.menu-desc</code>）</td><td class="now">12px / 400</td><td class="arrow">→</td><td class="tar">12px / 400</td><td>保持</td></tr>
+<tr><td>底栏文字</td><td class="now">12px / 400</td><td class="arrow">→</td><td class="tar">12px / 400</td><td>保持</td></tr>
+</table>
+</div>
+
+<div class="switch">
+  <button id="btnPair" class="on">对照：当前 ｜ 目标</button>
+  <button id="btnNow">只看当前</button>
+  <button id="btnTar">只看目标</button>
+  <span class="tip">所有屏均已按同一套字体档渲染，切换只影响字体，不影响结构与配色</span>
+</div>
+
+<!-- ============================ 1. 接龙首页 · 接龙 Tab ============================ -->
+<h2>一 · 接龙首页 · 接龙 Tab</h2>
+<p class="note"><code>subpages/activitys/index</code>：头卡 + 企业全部接龙活动数 + 接龙数据（统计条 / 日期范围 / 数据指标 / 图表位）+ 接龙活动类型（14 行）+ 接龙活动工具（2 列）+ 最新动态。</p>
+<div class="pair">
+
+  <div class="col"><h3>当前 <em>现状字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead" style="background:var(--sub)">
+        <div class="ic">☰</div>
+        <div class="tx"><div class="nm">接龙</div><div class="ex">一站式管理接龙活动</div></div>
+      </div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部接龙活动数<span class="x">›</span></div>
+          <div class="big"><div class="n">248<span class="u">个</span></div><div class="s">涉及活动参与人员 —</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">接龙数据</div>
+          <div class="stat"><div class="c"><div class="v">248</div><div class="l">接龙总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div><div class="c"><div class="v">32</div><div class="l">进行中</div></div></div>
+          <div class="optrow">日期范围<span class="v"><span class="pill">近7天</span><span class="pill off">近30天</span></span></div>
+          <div class="optrow">数据指标<span class="v">新接龙数 <span class="dn"></span></span></div>
+          <div class="chartph">暂无数据</div>
+        </div>
+        <div class="ocard"><div class="octitle">接龙活动类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">抽奖接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">领券接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">阅读接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">填表接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">秒杀接龙</span><span class="rv"></span><span class="chev"></span></div>
+        </div>
+        <div class="ocard"><div class="octitle">接龙活动工具</div>
+          <div class="tools"><span><i></i>接龙分组</span><span><i></i>接龙类型管理</span><span><i></i>接龙分组管理</span><span><i></i>接龙标签管理</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:12px;color:#999;font-size:13px">暂无动态</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9m6 11V4m6 16v-7m4 7H2"/></svg>接龙</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>企微原生字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead" style="background:var(--sub)">
+        <div class="ic">☰</div>
+        <div class="tx"><div class="nm">接龙</div><div class="ex">一站式管理接龙活动</div></div>
+      </div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部接龙活动数<span class="x">›</span></div>
+          <div class="big"><div class="n">248<span class="u">个</span></div><div class="s">涉及活动参与人员 —</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">接龙数据</div>
+          <div class="stat"><div class="c"><div class="v">248</div><div class="l">接龙总数</div></div><div class="c"><div class="v">—</div><div class="l">本月新增</div></div><div class="c"><div class="v">32</div><div class="l">进行中</div></div></div>
+          <div class="optrow">日期范围<span class="v"><span class="pill">近7天</span><span class="pill off">近30天</span></span></div>
+          <div class="optrow">数据指标<span class="v">新接龙数 <span class="dn"></span></span></div>
+          <div class="chartph">暂无数据</div>
+        </div>
+        <div class="ocard"><div class="octitle">接龙活动类型</div>
+          <div class="row"><span class="ri"></span><span class="grow">抽奖接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">领券接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">阅读接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">填表接龙</span><span class="rv"></span><span class="chev"></span></div>
+          <div class="row"><span class="ri"></span><span class="grow">秒杀接龙</span><span class="rv"></span><span class="chev"></span></div>
+        </div>
+        <div class="ocard"><div class="octitle">接龙活动工具</div>
+          <div class="tools"><span><i></i>接龙分组</span><span><i></i>接龙类型管理</span><span><i></i>接龙分组管理</span><span><i></i>接龙标签管理</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:12px;color:#999;font-size:13px">暂无动态</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9m6 11V4m6 16v-7m4 7H2"/></svg>接龙</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 接龙首页 · 管理 Tab ============================ -->
+<h2>二 · 接龙首页 · 管理 Tab</h2>
+<p class="note">同一页面切到「管理」：四张设置项卡（图标 + 标题 + 说明 + 右箭头）。<b>这屏与「微信客服 › 接入场景」是同一套卡片语言</b>，企微原生同样用它。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div class="content" style="margin-top:12px">
+        <div class="ocard" style="padding:0">
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙分组</div><div class="md">通过定义不同的接龙类型，我们可以根据使用场景找到对应类型的接龙。</div></div><span class="chev"></span></div>
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙类型管理</div><div class="md">通过定义不同接龙的类型，我们可以根据使用场景找到对应类型的接龙。</div></div><span class="chev"></span></div>
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合接龙的场景对接龙进行分组管理。</div></div><span class="chev"></span></div>
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙标签管理</div><div class="md">通过定义接龙标签，我们可以更加细分的管理接龙。</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9m6 11V4m6 16v-7m4 7H2"/></svg>接龙</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>企微原生字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="content" style="margin-top:12px">
+        <div class="ocard" style="padding:0">
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙分组</div><div class="md">通过定义不同的接龙类型，我们可以根据使用场景找到对应类型的接龙。</div></div><span class="chev"></span></div>
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙类型管理</div><div class="md">通过定义不同接龙的类型，我们可以根据使用场景找到对应类型的接龙。</div></div><span class="chev"></span></div>
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合接龙的场景对接龙进行分组管理。</div></div><span class="chev"></span></div>
+          <div class="menu"><span class="mi"></span><div><div class="mt">接龙标签管理</div><div class="md">通过定义接龙标签，我们可以更加细分的管理接龙。</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9m6 11V4m6 16v-7m4 7H2"/></svg>接龙</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 3. 接龙列表 ============================ -->
+<h2>三 · 接龙列表</h2>
+<p class="note"><code>subpages/activitys/activitys-list-two</code>：分组筛选格 + 搜索 + 两格下拉 + 接龙卡片列表（封面 / 名称 / 类型角标 / 状态 / 标签 / 参与人 / 创建人 / 时间）。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙列表</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div class="fg"><span class="lb">筛选类型</span><span class="g on">分组</span><span class="g">类型</span><span class="g">标签</span></div>
+      <div style="margin:0 12px 10px;background:#fff;border-radius:6px;overflow:hidden">
+        <div class="searchbox"><span class="mag"></span>请输入名称</div>
+        <div class="pickers"><div class="pk">抽奖接龙 <span class="dn" style="margin:-4px 0 0 6px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)"></span></div><div class="pk">不限标签</div></div>
+      </div>
+      <div class="rc"><div class="top"><div class="img"></div><div style="flex:1;min-width:0">
+        <div><span class="nm">中秋团圆礼 · 领券接龙</span><span class="bd">领券接龙</span><span class="st on">已发布</span></div>
+        <div class="ln">浏览人数(1286) 参与人数(432)</div>
+        <div class="ln">接龙时间：09-20 ~ 09-25</div>
+      </div></div>
+        <div class="actors"><div>1 张三 参与活动</div><div>2 李四 参与活动</div></div>
+        <div class="foot"><span>接龙创建人：王五</span><span class="tm">2026/09/18</span></div>
+      </div>
+      <div class="rc"><div class="top"><div class="img"></div><div style="flex:1;min-width:0">
+        <div><span class="nm">门店读书打卡</span><span class="bd">阅读接龙</span><span class="st">未发布</span></div>
+        <div class="ln">浏览人数(320) 参与人数(86)</div>
+        <div class="ln">接龙时间：暂无开始时间</div>
+      </div></div>
+        <div class="foot"><span>接龙创建人：李四</span><span class="tm">2026/09/12</span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><span class="w1">⊕ 新增</span><span class="w1" style="color:#999">批量操作</span></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>企微原生字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙列表</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="fg"><span class="lb">筛选类型</span><span class="g on">分组</span><span class="g">类型</span><span class="g">标签</span></div>
+      <div style="margin:0 12px 10px;background:#fff;border-radius:6px;overflow:hidden">
+        <div class="searchbox"><span class="mag"></span>请输入名称</div>
+        <div class="pickers"><div class="pk">抽奖接龙 <span class="dn" style="margin:-4px 0 0 6px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)"></span></div><div class="pk">不限标签</div></div>
+      </div>
+      <div class="rc"><div class="top"><div class="img"></div><div style="flex:1;min-width:0">
+        <div><span class="nm">中秋团圆礼 · 领券接龙</span><span class="bd">领券接龙</span><span class="st on">已发布</span></div>
+        <div class="ln">浏览人数(1286) 参与人数(432)</div>
+        <div class="ln">接龙时间：09-20 ~ 09-25</div>
+      </div></div>
+        <div class="actors"><div>1 张三 参与活动</div><div>2 李四 参与活动</div></div>
+        <div class="foot"><span>接龙创建人：王五</span><span class="tm">2026/09/18</span></div>
+      </div>
+      <div class="rc"><div class="top"><div class="img"></div><div style="flex:1;min-width:0">
+        <div><span class="nm">门店读书打卡</span><span class="bd">阅读接龙</span><span class="st">未发布</span></div>
+        <div class="ln">浏览人数(320) 参与人数(86)</div>
+        <div class="ln">接龙时间：暂无开始时间</div>
+      </div></div>
+        <div class="foot"><span>接龙创建人：李四</span><span class="tm">2026/09/12</span></div>
+      </div>
+    </div></div>
+    <div class="tabbar"><span class="w1">⊕ 新增</span><span class="w1" style="color:#999">批量操作</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 4. 接龙详情 ============================ -->
+<h2>四 · 接龙详情 · 接龙 Tab</h2>
+<p class="note"><code>subpages/activitys/activitys-detail</code>：品牌青头卡 + 去答题 + 接龙数据（大数字两栏）+ 活动标签 + 最新动态；「设置」页为接龙分组 / 接龙标签两张设置项卡。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>现状字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙详情</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll now">
+      <div class="ochead brand"><div class="ic">☰</div><div class="tx"><div class="nm">中秋团圆礼</div><div class="ex">领券接龙 · 已发布</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="btn" style="margin:12px">去答题</div></div>
+        <div class="ocard"><div class="octitle">接龙数据<span class="x">已发布 ›</span></div>
+          <div class="stat2"><div><div class="v">1286</div><div class="l">浏览人数</div></div><div><div class="v">432</div><div class="l">参与人数</div></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">活动标签<span class="x">›</span></div>
+          <div style="padding:0 12px 12px"><span class="tag">中秋</span><span class="tag">领券</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:12px;color:#999;font-size:13px">暂无动态</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/></svg>接龙</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>设置</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>目标 <em>企微原生字体</em></h3>
+  <div class="phone"><div class="status"><span>16:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙详情</span><span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="body"><div class="scroll tar">
+      <div class="ochead brand"><div class="ic">☰</div><div class="tx"><div class="nm">中秋团圆礼</div><div class="ex">领券接龙 · 已发布</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="btn" style="margin:12px">去答题</div></div>
+        <div class="ocard"><div class="octitle">接龙数据<span class="x">已发布 ›</span></div>
+          <div class="stat2"><div><div class="v">1286</div><div class="l">浏览人数</div></div><div><div class="v">432</div><div class="l">参与人数</div></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">活动标签<span class="x">›</span></div>
+          <div style="padding:0 12px 12px"><span class="tag">中秋</span><span class="tag">领券</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">最新动态<span class="x">查看全部 ›</span></div>
+          <div style="padding:12px;color:#999;font-size:13px">暂无动态</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/></svg>接龙</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>设置</a></div>
+    </div>
+  </div>
+</div>
+
+<h2>五 · 小程序侧落地清单（只改字体，不动框架与颜色）</h2>
+<div class="rules">
+<table>
+<tr><th style="width:34%">文件</th><th style="width:26%">选择器</th><th>改动</th></tr>
+<tr><td><code>app.wxss</code>（全局令牌，优先在这里改）</td><td><code>.ocard-title</code></td><td>font-size 30rpx → <b>34rpx</b>（15px → 17px），font-weight 700 保持</td></tr>
+<tr><td><code>app.wxss</code></td><td><code>.statis-lg-num</code></td><td>font-size 54rpx → <b>68rpx</b>（27px → 34px）</td></tr>
+<tr><td><code>app.wxss</code></td><td><code>.statis-lg-name</code></td><td>font-size 24rpx → <b>26rpx</b>，color #333 → #999（对齐企微原生统计条名称为灰）</td></tr>
+<tr><td><code>app.wxss</code></td><td><code>.statis-data</code></td><td>font-size 32rpx → <b>34rpx</b>（16px → 17px）</td></tr>
+<tr><td><code>app.wxss</code></td><td><code>.statis-name</code></td><td>font-size 28rpx → <b>26rpx</b>（14px → 13px）</td></tr>
+<tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.rc-name</code></td><td>font-weight bold → <b>600</b>（16px 不变）</td></tr>
+<tr><td><code>subpages/activitys/activitys-list-two/index.wxss</code></td><td><code>.rc-line</code> / <code>.actor</code></td><td>font-size 24rpx → <b>26rpx</b>（12px → 13px）</td></tr>
+<tr><td><code>subpages/activitys/index.wxss</code> 及各模块 <code>.lbl</code></td><td><code>.lbl</code></td><td>font-size 26rpx → <b>26rpx</b> 保持，color #999 保持</td></tr>
+<tr><td>管理 Tab <code>.menu-title</code> / <code>.menu-desc</code></td><td>—</td><td>title 15px → <b>16px</b>；desc 12px 保持</td></tr>
+</table>
+<p class="note" style="margin-top:10px">
+注：上表「<code>app.wxss</code>」的全局令牌改动会影响全站卡片标题与统计条。
+若只想先在<b>接龙模块</b>落地（不动其它模块），请把这些值以模块作用域（如 <code>subpages/activitys/index.wxss</code> 内覆写）实现，逐模块推进。
+</p>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var cols = Array.prototype.slice.call(document.querySelectorAll('.col'));
+  function set(mode){
+    cols.forEach(function(col){
+      var now = col.querySelector('.now'), tar = col.querySelector('.tar');
+      if(mode==='now'){ now.style.display='block'; tar.style.display='none'; }
+      else if(mode==='tar'){ now.style.display='none'; tar.style.display='block'; }
+      else { now.style.display='block'; tar.style.display='block'; }
+    });
+  }
+  function mark(id,mode){
+    document.querySelectorAll('.switch button').forEach(function(b){ b.classList.remove('on'); });
+    document.getElementById(id).classList.add('on');
+    set(mode);
+  }
+  document.getElementById('btnPair').onclick=function(){ mark('btnPair','pair'); };
+  document.getElementById('btnNow').onclick =function(){ mark('btnNow','now'); };
+  document.getElementById('btnTar').onclick =function(){ mark('btnTar','tar'); };
+})();
+</script>
+</body>
+</html>

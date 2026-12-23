@@ -5,8 +5,8 @@
 <info-shell wx:else title="交易" tabs="{{tabs}}" current="{{tab}}" hero="{{tab === 0}}" hero-icon="{{heroIcon}}" hero-title="交易"
   hero-desc="交易是双方或多方之间进行的价值交换行为，通常涉及商品、服务、货币或资产的转移。" bind:tab="onTab">
   <view wx:if="{{tab === 0}}">
-    <view class="card">
-      <view class="card-head" hover-class="hover" bindtap="onList">企业今日订单额<view class="chev"></view></view>
+    <view class="card" hover-class="hover" bindtap="onTodayList">
+      <view class="card-head">企业今日订单额<view class="chev"></view></view>
       <view class="count">
         <!-- B1：今日金额接口确定前显示「—」 -->
         <view class="big">{{dash}}<text class="unit">元</text></view>
@@ -19,13 +19,20 @@
       <view class="card-head">交易数据</view>
       <view class="card-body">
         <view class="statis-box">
-          <view class="statis-cell"><view class="statis-data">{{total}}</view><view class="statis-name">交易总数</view></view>
+          <view class="statis-cell"><view class="statis-data">{{total}}</view><view class="statis-name">今日交易数</view></view>
           <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">本月新增</view></view>
           <view class="statis-cell"><view class="statis-data">{{dash}}</view><view class="statis-name">活跃交易数</view></view>
         </view>
         <chart-options title="日期范围" items="{{dates}}" current="{{dateIdx}}" bind:change="onDate" />
+        <view wx:if="{{dateIdx === 2}}" class="custom-dates">
+          <picker mode="date" value="{{startDay}}" end="{{latestDay}}" data-key="startDay" bindchange="onCustomDate">{{startDay}}</picker>
+          <text>至</text>
+          <picker mode="date" value="{{endDay}}" start="{{startDay}}" end="{{latestDay}}" data-key="endDay" bindchange="onCustomDate">{{endDay}}</picker>
+        </view>
         <chart-options title="数据指标" type="options" items="{{targets}}" current="{{targetIdx}}" bind:change="onTarget" />
-        <view class="chart-ph">暂无数据</view>
+        <view wx:if="{{chartState === 'loading'}}" class="chart-message">加载中…</view>
+        <empty wx:elif="{{chartState === 'error'}}" type="error" text="交易趋势加载失败" action="重试" bind:action="loadChart" />
+        <line-chart wx:else x="{{chartDates}}" series="{{chartSeries}}" height="{{400}}" show-empty-axes="{{true}}" empty-text="" />
       </view>
     </view>
     <view class="card">

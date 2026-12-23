@@ -1,1 +1,6 @@
-{ "component": true, "usingComponents": {} }
+{
+  "component": true,
+  "usingComponents": {
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
+}

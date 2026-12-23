@@ -54,7 +54,7 @@ const KINDS = {
     roles: ['ADMIN', 'AREA_MANAGER'],
     list: (params, opt) => coupon.molds.list(params, opt),
     groupOf: (it) => (it.catalogs || [])[0] || null,
-    move: (it, cat) => coupon.molds.update({ ...it, catalogs: [cat] }),
+    move: (it, cat) => coupon.molds.moveToCatalog(it.id, cat),
     detail: (id) => `/pages/subpackage/coupons/coupons-detail/index?id=${id}`,
     card: (it) => {
       const d = coupon.decorate(it);

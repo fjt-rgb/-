@@ -6,6 +6,7 @@
     "empty": "/components/empty/index",
     "home-activity-card": "/components/home-activity-card/index",
     "home-staff-card": "/components/home-staff-card/index",
-    "brand-card": "./brand-card/index"
+    "brand-card": "./brand-card/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

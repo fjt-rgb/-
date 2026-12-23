@@ -2,7 +2,8 @@
   <view class="crumb-row">
     <view wx:for="{{crumbs}}" wx:key="wxId" class="crumb {{index === crumbs.length - 1 ? 'cur' : ''}}" data-i="{{index}}" bindtap="onCrumb">
       <text wx:if="{{item.root}}">全部</text>
-      <ww-open-data wx:else type="departmentName" openid="{{item.wxId}}" corpid="{{corpid}}" />
+      <ww-open-data wx:elif="{{qy && openName}}" type="departmentName" openid="{{item.wxId}}" corpid="{{corpid}}" />
+      <text wx:else>{{item.name || ('部门 ' + item.wxId)}}</text>
       <text wx:if="{{index < crumbs.length - 1}}" class="sep">/</text>
     </view>
   </view>
@@ -17,8 +18,8 @@
   <view wx:if="{{staffs.length}}" class="sec">本部门成员 {{staffTotal}} 人</view>
   <view wx:if="{{staffs.length}}" class="list">
     <view wx:for="{{staffs}}" wx:key="id" class="item">
-      <image class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/MANAGER.png" mode="aspectFit" />
-      <view class="nm"><ww-open-data type="userName" openid="{{item.nickName}}" corpid="{{corpid}}" /></view>
+      <image class="avatar" src="{{staffAvatars[item.nickName] || 'https://feibingassets.cdn.bcebos.com/icon/MANAGER.png'}}" mode="aspectFill" />
+      <view class="nm"><ww-open-data wx:if="{{qy && openName}}" type="userName" openid="{{item.nickName}}" corpid="{{corpid}}" /><text wx:else>{{staffNames[item.nickName] || item.nickName}}</text></view>
     </view>
   </view>
   <view wx:if="{{staffLoading}}" class="load-more">加载中…</view>
@@ -26,7 +27,7 @@
   <view class="list">
     <view wx:for="{{depts}}" wx:key="id" class="item" hover-class="hover" data-i="{{index}}" bindtap="onDept">
       <image class="ic" src="{{deptIcon}}" mode="aspectFit" />
-      <view class="nm"><ww-open-data type="departmentName" openid="{{item.wxId}}" corpid="{{corpid}}" /></view>
+      <view class="nm"><ww-open-data wx:if="{{qy && openName}}" type="departmentName" openid="{{item.wxId}}" corpid="{{corpid}}" /><text wx:elif="{{item.name}}">{{item.name}}</text><text wx:else>部门 {{item.wxId}}</text></view>
       <view class="chev"></view>
     </view>
   </view>

@@ -158,7 +158,7 @@
     </view>
   </popup>
   <popup show="{{ctrlPop}}" title="控件库" bind:close="onCtrlClose">
-    <view class="lib">
+    <view class="lib {{form.type === 'ACTIVITYS_TYPE_MANAGE' ? 'lib-relay' : ''}}">
       <view wx:for="{{controls}}" wx:key="type" class="lib-cell {{item.disabled ? 'off' : ''}}" hover-class="cell-hover" data-i="{{index}}" bindtap="onPickCtrl">
         <image src="{{item.icon}}" mode="aspectFit" lazy-load />
         <view>{{item.name}}</view>

@@ -1,7 +1,12 @@
 <view wx:if="{{loading}}" class="load-more">加载中…</view>
 <view wx:elif="{{error}}" class="empty-center"><empty type="error" text="加载失败，请稍后重试" bind:action="load" /></view>
 <block wx:else>
-  <view wx:if="{{list.length}}" class="count">现有计划{{list.length}}个</view>
+  <view wx:if="{{list.length || unavailable.length}}" class="count">关联计划{{list.length + unavailable.length}}个</view>
   <plan-card wx:for="{{list}}" wx:key="id" item="{{item}}" bind:open="onOpen" />
-  <view wx:if="{{!list.length}}" class="empty-center"><empty /></view>
+  <view wx:if="{{unavailable.length}}" class="unavailable">
+    <view class="unavailable-title">以下计划暂时无法读取</view>
+    <view wx:for="{{unavailable}}" wx:key="id" class="unavailable-name">{{item.name}}</view>
+    <button class="unavailable-retry" size="mini" bindtap="load">重试</button>
+  </view>
+  <view wx:if="{{!list.length && !unavailable.length}}" class="empty-center"><empty /></view>
 </block>

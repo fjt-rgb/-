@@ -4,5 +4,9 @@
   "backgroundColor": "#ffffff",
   "backgroundColorTop": "#ffffff",
   "backgroundColorBottom": "#ffffff",
-  "usingComponents": { "tab-bar": "/components/tab-bar/index", "empty": "/components/empty/index" }
+  "usingComponents": {
+    "tab-bar": "/components/tab-bar/index",
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
 }

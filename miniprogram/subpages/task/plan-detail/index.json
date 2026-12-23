@@ -7,6 +7,7 @@
     "popup": "/components/popup/index",
     "nav-header": "/components/nav-header/index",
     "info-shell": "/components/info-shell/index",
-    "trends-feed": "/components/trends-feed/index"
+    "trends-feed": "/components/trends-feed/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   }
 }

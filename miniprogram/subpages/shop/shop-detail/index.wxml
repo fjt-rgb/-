@@ -191,12 +191,12 @@
         <view class="members">
           <view wx:for="{{members}}" wx:key="id" class="member">
             <view class="avatar-wrap">
-              <image class="avatar" src="https://feibingassets.cdn.bcebos.com/icon/defaultAvatar.svg" mode="aspectFill" />
+              <image class="avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill" />
               <text class="role {{adminMap[item.id] ? 'admin' : ''}}">{{adminMap[item.id] ? '管理员' : '店员'}}</text>
             </view>
             <view class="member-name ellipsis">
-              <ww-open-data wx:if="{{qy}}" type="userName" openid="{{item.name || item.id}}" corpid="{{shop.seller.id}}" />
-              <text wx:else>{{item.name || item.id}}</text>
+              <ww-open-data wx:if="{{qy && !item.realName}}" type="userName" openid="{{item.id || item.name}}" corpid="{{corp}}" />
+              <text wx:else>{{item.realName || item.name || item.id}}</text>
             </view>
           </view>
           <view class="member" hover-class="hover" bindtap="onStaffAdd"><view class="circle">+</view></view>

@@ -27,6 +27,7 @@ Page({
 
   async onLoad(q) {
     this.shopId = q.shopId || '';
+    this.orderDay = /^\d{4}-\d{2}-\d{2}$/.test(q.day || '') && Number.isFinite(Date.parse(q.day)) ? q.day : '';
     this.tags = [];
     const pos = await getStaffPosition().catch(() => '');
     if (pos !== 'ADMIN') { this.setData({ allowed: false }); return; }
@@ -43,14 +44,23 @@ Page({
   },
 
   /** G9：总数写进导航标题「订单列表（N）」（不加计数行），随筛选刷新 */
-  onListTotal(total) { wx.setNavigationBarTitle({ title: `订单列表（${total}）` }); },
+  onListTotal(total) { wx.setNavigationBarTitle({ title: `${this.orderDay ? this.orderDay + ' 订单' : '订单列表'}（${total}）` }); },
   async fetchPage({ pageNum, pageSize }) {
     const params = { pageNum, pageSize, sort: `createdTime,${this.data.sortAsc ? 'asc' : 'desc'}` };
+    if (this.orderDay) Object.assign(params, svc.orderDayRange(this.orderDay));
     const status = svc.STATUS[this.data.statusIdx].value;
     if (status !== '') params.status = status;
     if (this.shopId) params.shopId = this.shopId;
     if (this.data.nameLike) params.nameLike = this.data.nameLike;
-    if (this.tags.length) params.tagCode = this.tags.map((t) => t.code).filter(Boolean).join(',');
+    if (this.tags.length) {
+      if (pageNum === 1 || !this.taggedOrders) {
+        const { pageNum: ignoredPage, pageSize: ignoredSize, ...criteria } = params;
+        this.taggedOrders = svc.listTagged(criteria, this.tags, { silent: true });
+      }
+      const matched = await this.taggedOrders;
+      const start = (pageNum - 1) * pageSize;
+      return { data: matched.slice(start, start + pageSize).map(this.decorate), total: matched.length };
+    }
     const res = await svc.list(params, { silent: true });
     return { data: (res.data || []).map(this.decorate), total: res.total || 0 };
   },
@@ -61,11 +71,11 @@ Page({
       statusName: o.statusName || svc.statusName(o.status),
       items: (o.items || []).map((it, i) => ({
         k: `${it.productId || ''}${i}`, name: it.productName || '--', img: it.goodsPic || GOODS_IMG,
-        price: svc.yuan(it.unitPrice), quantity: it.quantity || 1,
+        price: svc.yuan(it.unitPrice), quantity: it.quantity == null ? 1 : it.quantity,
       })),
       tags: svc.orderTags(o).filter(svc.isTradeTag).map((tag) => tag.name).filter(Boolean),
       time: formatDate(o.createdTime, 'YYYY/MM/DD HH:mm'),
-      total: svc.yuan(o.totalFee),
+      total: o.totalFee == null || String(o.totalFee).trim() === '' || !Number.isSafeInteger(Number(o.totalFee)) ? '—' : '¥' + svc.yuan(o.totalFee),
     };
   },
 

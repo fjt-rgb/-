@@ -1,5 +1,8 @@
 {
   "navigationBarTitleText": "设置管理架构",
   "enablePullDownRefresh": true,
-  "usingComponents": { "empty": "/components/empty/index" }
+  "usingComponents": {
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
+  }
 }

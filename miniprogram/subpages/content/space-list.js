@@ -64,16 +64,21 @@ Page({
     }));
   },
 
-  onGroup(e) { this.setData({ catalogId: e.detail.value }); this.reload(); },
-  onSearch(e) { this.setData({ keyword: e.detail.value }); this.reload(); },
+  applyFilters(filters) {
+    this.setData({ ...filters, checked: {}, checkedCount: 0, list: [], total: 0 });
+    return this.reload();
+  },
+  onGroup(e) { return this.applyFilters({ catalogId: e.detail.value }); },
+  onSearch(e) {
+    if (e.detail.value !== this.data.keyword) return this.applyFilters({ keyword: e.detail.value });
+  },
   /** G8：清除全部筛选 */
-  onClear() { this.setData({ keyword: '', catalogId: '', typeIndex: 0, tags: [], tagText: '不限标签' }); this.reload(); },
-  onType(e) { this.setData({ typeIndex: Number(e.detail.value) }); this.reload(); },
+  onClear() { return this.applyFilters({ keyword: '', catalogId: '', typeIndex: 0, tags: [], tagText: '不限标签' }); },
+  onType(e) { return this.applyFilters({ typeIndex: Number(e.detail.value) }); },
   async onTags() {
     const tags = await H.pickTags('CONTENT_TAG', this.data.tags, '选择内容库标签');
     const tagText = !tags.length ? '不限标签' : (tags.length > 1 ? `${tags[0].name}等${tags.length}个标签` : tags[0].name);
-    this.setData({ tags, tagText });
-    this.reload();
+    return this.applyFilters({ tags, tagText });
   },
 
   onItem(e) {
@@ -114,21 +119,39 @@ Page({
     if (fn) this[fn]();
   },
   toggle(id) {
+    if (!this.data.list.some((item) => item.id === id)) return;
     const on = !this.data.checked[id];
     this.setData({ [`checked.${id}`]: on, checkedCount: this.data.checkedCount + (on ? 1 : -1) });
   },
   selectedItems() { return this.data.list.filter((it) => this.data.checked[it.id]); },
-  strip: ({ _type, _date, _group, _views, ...s }) => s,
   async onBatchTags() {
     const items = this.selectedItems();
     if (!items.length) { toast('请勾选要批量操作的数据'); return; }
     if (!(await confirm(`确定要编辑${items.length}条内容库标签吗?`, '编辑标签提示'))) return;
-    const tags = await H.pickTags('CONTENT_TAG', items[0].tags || [], '选择内容库标签');
+    const tagId = (tag) => tag.eid || tag.id;
+    const common = (items[0].tags || []).filter((tag) => tagId(tag) &&
+      (!tag.metadata || !tag.metadata.code || tag.metadata.code === 'CONTENT_TAG') &&
+      items.every((item) => (item.tags || []).some((candidate) => tagId(candidate) === tagId(tag))));
+    const tags = await H.pickTags('CONTENT_TAG', common, '选择内容库标签').catch(() => null);
+    if (!tags) return;
+    const selected = new Set(tags.map(tagId));
+    const removed = new Set(common.map(tagId).filter((id) => !selected.has(id)));
+    const commonIds = new Set(common.map(tagId));
+    const added = H.toTagPayload(tags.filter((tag) => tagId(tag) && !commonIds.has(tagId(tag))));
+    if (!removed.size && !added.length) return;
     wx.showLoading({ title: '请稍后', mask: true });
     try {
-      await Promise.all(items.map((it) => svc.updateSpace({ ...this.strip(it), tags: H.toTagPayload(tags) })));
+      const results = await Promise.allSettled(items.map(async ({ id }) => {
+        const { data: latest } = await svc.getSpace(id);
+        if (!latest || latest.id !== id) throw new Error('内容库加载失败');
+        const kept = (latest.tags || []).filter((tag) => !removed.has(tagId(tag)));
+        const existing = new Set(kept.map(tagId));
+        await svc.updateSpace({ ...latest, tags: kept.concat(added.filter((tag) => !existing.has(tagId(tag)))) });
+      }));
       wx.hideLoading();
-      wx.showToast({ title: '编辑标签成功' });
+      const failed = results.filter((result) => result.status === 'rejected').length;
+      if (failed) toast(`${failed} 条内容库更新失败，请重试`);
+      else wx.showToast({ title: '编辑标签成功' });
       this.onCancelBatch();
       this.reload();
     } catch (err) { wx.hideLoading(); }
@@ -137,6 +160,11 @@ Page({
     const items = this.selectedItems();
     if (!items.length) { toast('请勾选要批量操作的数据'); return; }
     if (!(await confirm(`确定要回收${items.length}条内容吗?`, '回收提示'))) return;
+    const current = new Set(this.selectedItems().map((item) => item.id));
+    if (items.length !== current.size || items.some((item) => !current.has(item.id))) {
+      toast('勾选已变化，请重新确认');
+      return;
+    }
     await svc.batchDeleteSpaces(items.map((i) => i.id));
     wx.showToast({ title: '回收成功' });
     this.onCancelBatch();

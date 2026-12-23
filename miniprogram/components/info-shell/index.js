@@ -4,6 +4,7 @@
  * properties:
  *   tabs: [{title, icon, selectedIcon}]  底部 Tab；current 当前下标
  *   hero: 是否显示头卡；heroIcon / heroTitle / heroDesc
+ *   fixedHead: 头部（返回键）固定在顶部不随页面滚动，复刻原 InfoPage 的 fixed pageHeader；默认固定，传 false 可关闭
  *   qrCustom: 为 true 时显示二维码图标但点击只触发 qrtap，由页面自行处理
  *   qrcode: 小程序码页面路径（含 query），有值显示二维码图标；qrName 浮层标题前缀（如「门店」→「门店码」）
  *   more: 显示头卡右上「…」，点按触发 more
@@ -23,6 +24,7 @@ Component({
     tabs: { type: Array, value: [] },
     current: { type: Number, value: 0 },
     hero: Boolean,
+    fixedHead: { type: Boolean, value: true },
     heroIcon: String,
     heroTitle: String,
     heroDesc: String,

@@ -2,7 +2,8 @@
   "navigationBarTitleText": "设备检查记录",
   "enablePullDownRefresh": true,
   "usingComponents": {
-    "empty": "/components/empty/index"
+    "empty": "/components/empty/index",
+    "ww-open-data": "plugin://contactPlugin/ww-open-data"
   },
   "navigationBarBackgroundColor": "#13c2c2",
   "navigationBarTextStyle": "white"

@@ -1,0 +1,13 @@
+<!-- 原 pages/index/me：管理首页头像行进入的「我」；白卡 + 两行列表（原 Card + AtListItem，无箭头） -->
+<view class="page-content">
+  <card>
+    <view class="item" hover-class="item-hover" bindtap="toOrders">
+      <image class="item-thumb" src="https://feibingassets.cdn.bcebos.com/icon/%E5%BE%85%E6%94%B6%E8%B4%A7.svg" mode="aspectFit" />
+      <text class="item-title">我的订单</text>
+    </view>
+    <view class="item" hover-class="item-hover" bindtap="toCoupons">
+      <image class="item-thumb" src="https://feibingassets.cdn.bcebos.com/icon/%E6%94%B6%E8%97%8F.svg" mode="aspectFit" />
+      <text class="item-title">我的兑换券</text>
+    </view>
+  </card>
+</view>

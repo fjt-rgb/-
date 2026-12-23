@@ -36,7 +36,7 @@
         <text class="k">门店头图<text class="req">*</text></text>
         <image-upload value="{{cover}}" max="1" bind:change="onCover" />
       </view>
-      <view class="row col">
+      <view id="f-banner" class="row col {{error === 'banner' ? 'err' : ''}}">
         <text class="k">门店环境照片</text>
         <image-upload value="{{banner}}" max="3" bind:change="onBanner" />
       </view>

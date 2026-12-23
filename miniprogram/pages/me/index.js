@@ -22,6 +22,7 @@ Page({
 
   onShow() { if (this.data.publicMode && wx.hideHomeButton) wx.hideHomeButton(); },
   onPublicTabChange(e) { if (e.detail.key === 'market') wx.redirectTo({ url: MARKET_URL }); },
-  toOrders() { go(this.data.publicMode ? '/pages/subpackage/order/order-list/index' : '/pages/subpackage/order/order-list/index?type=corp'); },
+  // 同原版 pages/me：TabBar 的「我的」进不带 type 的订单列表
+  toOrders() { go('/pages/subpackage/order/order-list/index'); },
   toCoupons() { go('/pages/subpackage/coupon/coupon-list/index'); },
 });
