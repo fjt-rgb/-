@@ -6,4 +6,4 @@
 .on { font-size: 28rpx; color: #ccc; }
 .sw-off { position: relative; flex: none; width: 82rpx; height: 48rpx; border-radius: 24rpx; background: #e5e5e5; border: 1rpx solid #d9d9d9; box-sizing: border-box; }
 .sw-knob { position: absolute; left: 3rpx; top: 3rpx; width: 40rpx; height: 40rpx; border-radius: 50%; background: #fff; box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, .2); }
-.note { padding: 24rpx 24rpx 60rpx; font-size: 24rpx; color: #999; }
+.note { padding: 24rpx 24rpx 60rpx; font-size: 26rpx; color: #999; }

@@ -20,4 +20,4 @@
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #999; border-right: 3rpx solid #999; transform: rotate(45deg); margin: 0 6rpx 0 16rpx; flex: none; }
 .chev.dark { border-color: #333; }
 .link { display: flex; align-items: center; }
-.foot-note { padding: 8rpx 0 40rpx; font-size: 24rpx; color: #999; line-height: 1.6; }
+.foot-note { padding: 8rpx 0 40rpx; font-size: 26rpx; color: #999; line-height: 1.6; }

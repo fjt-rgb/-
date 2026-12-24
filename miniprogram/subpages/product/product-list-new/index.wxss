@@ -37,12 +37,12 @@
 .m-row:last-child { border-bottom: 0; }
 .m-top { display: flex; align-items: center; font-size: 30rpx; color: #333; }
 .m-price { flex: none; margin-left: 16rpx; font-size: 26rpx; color: #eda150; }
-.m-line { margin-top: 6rpx; font-size: 24rpx; color: #666; }
+.m-line { margin-top: 6rpx; font-size: 26rpx; color: #666; }
 .m-src { margin-top: 4rpx; font-size: 28rpx; color: #333; }
 .m-row .chev { margin-left: 16rpx; }
 
 /* 批量：已选择条（原 Table checkData）+ 第三个底栏项 */
-.check-strip { position: fixed; left: 0; right: 0; bottom: calc(140rpx + env(safe-area-inset-bottom)); z-index: 21; padding: 12rpx; text-align: center; font-size: 24rpx; color: #999; background: #f6f6f6; }
+.check-strip { position: fixed; left: 0; right: 0; bottom: calc(140rpx + env(safe-area-inset-bottom)); z-index: 21; padding: 12rpx; text-align: center; font-size: 26rpx; color: #999; background: #f6f6f6; }
 .strip-ph { height: 64rpx; }
 .strip-num { padding: 0 12rpx; color: #333; }
 .strip-act { margin: 0 24rpx; color: var(--color-primary); }

@@ -4,7 +4,7 @@
 .sort-ic view { width: 30rpx; height: 3rpx; margin: 7rpx 0; background: #999; border-radius: 2rpx; }
 .sort-ic view:nth-child(2) { width: 22rpx; }
 .sort-ic view:nth-child(3) { width: 14rpx; }
-.bar { display: flex; justify-content: space-between; padding: 0 24rpx; font-size: 24rpx; color: #999; }
+.bar { display: flex; justify-content: space-between; padding: 0 24rpx; font-size: 26rpx; color: #999; }
 .total { margin-left: auto; }
 .batch-head { display: flex; align-items: center; justify-content: space-between; margin: 20rpx 24rpx 0; font-size: 26rpx; color: #333; }
 .b-link { padding: 8rpx 0; color: var(--color-primary); }

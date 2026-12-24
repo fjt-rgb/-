@@ -16,7 +16,7 @@
 .avatars .none { flex: 1; text-align: center; }
 .av { width: 16%; margin: 0 2% 16rpx; }
 .av-img { display: block; width: 100%; height: 100rpx; border-radius: 12rpx; background: #f1f1f1; }
-.av-name { margin-top: 4rpx; font-size: 24rpx; color: #999; text-align: center; }
+.av-name { margin-top: 4rpx; font-size: 26rpx; color: #999; text-align: center; }
 .row-link { display: flex; align-items: center; min-height: 88rpx; border-top: 1rpx solid #f5f6f7; font-size: 30rpx; color: #333; }
 .row-link .t-3 { margin-right: 4rpx; }
 .all-members { border-top: 1rpx solid rgba(0, 0, 0, .07); }
@@ -25,7 +25,7 @@
 .a-logo { width: 80rpx; height: 80rpx; margin-right: 24rpx; border-radius: 8rpx; flex-shrink: 0; }
 .a-logo.ph { background: #f1f1f1; }
 .a-name { font-size: 30rpx; color: #333; }
-.a-time { margin-top: 4rpx; font-size: 24rpx; color: #999; }
+.a-time { margin-top: 4rpx; font-size: 26rpx; color: #999; }
 .more-link { display: flex; align-items: center; justify-content: center; height: 88rpx; border-top: 1rpx solid rgba(0, 0, 0, .07); font-size: 28rpx; color: #999; }
 .chips { display: flex; flex-wrap: wrap; padding: 0 24rpx 16rpx; }
 .chip { display: flex; align-items: center; margin: 0 16rpx 16rpx 0; padding: 8rpx 20rpx; border-radius: 30rpx; background: rgba(19, 194, 194, .1); color: var(--color-primary); font-size: 26rpx; }

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材 / 卡券 / 接龙 · 文字层级深扫对比稿（未实施）</title>
+<style>
+/* ============================================================
+   素材 / 卡券 / 接龙 三模块 · 文字层级深扫对比稿（未实施）
+   内容：三个模块二级页残留的旧字号（24/30/32rpx 共约 72 行）
+         按企微原生口径应改为 26 / 34·700 / 34·600
+   本稿仅作对比展示，代码未实际修改
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --sub:#ff7007; --bg:#f5f6f7; --t1:#333; --t3:#999; --line-2:#f2f2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+.lead{color:#666;font-size:14px;line-height:1.75;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules .now{color:#8a94a0}.rules .tar{color:#1a7f7f;font-weight:600}.rules .arrow{color:#c3c9d1;padding:0 4px}
+
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column;position:relative}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.body{flex:1;overflow:hidden;position:relative}
+
+/* 字体档：左=当前残留旧字号；右=建议值 */
+.now,.tar{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-row:15px;--t-roww:400;
+  --r-card:6px;--shadow:0 1px 6px rgba(0,0,0,.04)}
+.now{--t-sub:12px;--t-subc:#333;--t-h2:15px;--t-h2w:600;--t-stat:16px;--t-statw:500}
+.tar{--t-sub:13px;--t-subc:#999;--t-h2:17px;--t-h2w:700;--t-stat:17px;--t-statw:600}
+
+.ocard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:12px;font-weight:400;color:var(--t3)}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.ochead{background:var(--sub);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:var(--t-sub);color:var(--t-subc);margin-top:4px}
+.big .s .n{margin:0 3px;font-weight:400}
+
+/* 次级说明行示例（channel-list 频道节点：.cd 24rpx 残留） */
+.cd{font-size:var(--t-sub);color:var(--t-subc);margin-top:4px}
+/* 小标题残留（channel-node .ct 30rpx/600 残留） */
+.h2{padding:12px;font-size:var(--t-h2);font-weight:var(--t-h2w);color:var(--t1)}
+/* 统计灰条残留（32rpx/500） */
+.stat{display:flex;margin:0 12px 12px;padding:14px 0;background:#f7f7f7;border-radius:var(--r-card);text-align:center}
+.stat .c{flex:1;border-right:1px solid #e0e0e0}
+.stat .c:last-child{border-right:none}
+.stat .v{font-size:var(--t-stat);font-weight:var(--t-statw);color:var(--t1)}
+.stat .l{font-size:13px;color:var(--t3);margin-top:3px}
+
+/* 差异标注 */
+.d1,.d2{position:relative}
+.d1{outline:1px dashed #f0a020;outline-offset:2px}
+.d2{outline:1px dashed #13c2c2;outline-offset:2px}
+.legend{display:flex;gap:18px;margin:8px 0 0;font-size:12px;color:#666}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.legend .l1{background:#fff;outline:1px dashed #f0a020}
+.legend .l2{background:#fff;outline:1px dashed #13c2c2}
+
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+.tabbar a svg{width:22px;height:22px}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>素材 / 卡券 / 接龙 · 文字层级深扫对比稿（未实施）</h1>
+<p class="lead">
+三个模块的卡片容器层（微圆角、轻阴影、卡头 17px、大数字 34px）此前已完成。
+本稿对比的是<b>更深一层的文字残留</b>：二级页与组件里仍有约 72 行旧字号
+（次级说明 24rpx、小标题 30rpx/600、统计数字 32rpx/500），
+按企微原生口径应改为 <b>26rpx 灰 / 17px 粗 / 17px 半粗</b>。
+</p>
+<p class="note">
+<b>状态：未实施</b>——本稿仅作对比展示。<b>虚线橙框</b> = 当前残留旧字号的位置；<b>虚线青框</b> = 建议修改后的样子。
+约束不变：不改框架、不改颜色，只调字号 / 字重 / 文字灰度。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:30%">残留项</th><th style="width:14%">当前</th><th style="width:6%"></th><th style="width:18%">建议</th><th>涉及位置（按模块）</th></tr>
+<tr><td>次级说明（描述 / 时间 / 副文案）</td><td class="now">24rpx</td><td class="arrow">→</td><td class="tar">26rpx</td><td>素材 28 行（channel-list / channel-node / block-editor / catalog-grid / portal-head / space-* / material-form 等）· 卡券 4 行 · 接龙 4 行</td></tr>
+<tr><td>小标题 / 卡头（二级页区块标题）</td><td class="now">30rpx / 600</td><td class="arrow">→</td><td class="tar">34rpx / 700</td><td>素材 16 行（channel-node / attachment-editor / material-card 等）· 卡券 3 行 · 接龙 2 行</td></tr>
+<tr><td>统计数字（灰条 / 卡内数字）</td><td class="now">32rpx / 500</td><td class="arrow">→</td><td class="tar">34rpx / 600</td><td>素材 11 行 · 卡券 2 行 · 接龙 2 行</td></tr>
+</table>
+<p class="note" style="margin-top:10px">合计约 <b>72 行</b>：素材 55 · 卡券 9 · 接龙 8。全部为 wxss 一行替换，无结构、无颜色改动。</p>
+</div>
+
+<!-- ============================ 1. 频道节点（素材二级页，残留最多） ============================ -->
+<h2>一 · 频道节点（素材 · channel-node）</h2>
+<p class="note">残留示例：小标题「子频道」30rpx/600、频道描述 24rpx、统计数字 32rpx/500。左侧橙框标出残留位置，右侧青框为建议值。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>残留旧字号</em></h3>
+  <div class="phone"><div class="status"><span>10:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">美食频道</span><span style="flex:1"></span><span style="font-size:24px;font-weight:700;color:#666">⋯</span></div>
+    <div class="body"><div class="scroll now">
+      <div style="display:flex;align-items:center;padding:15px 12px;background:#fff">
+        <span style="width:50px;height:50px;border-radius:6px;background:#f2f2f2;flex:none"></span>
+        <div style="flex:1;margin-left:10px"><div style="font-size:16px;font-weight:600">美食频道</div><div class="d1" style="font-size:12px;color:#999;margin-top:3px">用频道作为内容的输出窗口</div></div>
+        <span style="padding:0 4px;font-size:10px;line-height:15px;color:var(--sub);border:1px solid var(--sub);border-radius:2px">系统</span>
+      </div>
+      <div class="ocard" style="margin-top:12px">
+        <div class="d1 octitle">子频道</div>
+        <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:4px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow" style="flex:1">卤味专栏</span><span class="chev"></span></div>
+        <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:4px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow" style="flex:1">饮品推荐</span><span class="chev"></span></div>
+      </div>
+      <div class="ocard">
+        <div class="octitle">关联内容<span class="x">12 篇</span></div>
+        <div class="stat">
+          <div class="c"><div class="d1" style="font-size:16px;font-weight:500">37</div><div class="l" style="font-size:13px;color:#999;margin-top:3px">频道总数</div></div>
+          <div class="c"><div class="d1" style="font-size:16px;font-weight:500">—</div><div class="l" style="font-size:13px;color:#999;margin-top:3px">本月新增</div></div>
+          <div class="c"><div class="d1" style="font-size:16px;font-weight:500">—</div><div class="l" style="font-size:13px;color:#999;margin-top:3px">活跃客户数</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>建议 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>10:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">美食频道</span><span style="flex:1"></span><span style="font-size:24px;font-weight:700;color:#666">⋯</span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="display:flex;align-items:center;padding:15px 12px;background:#fff">
+        <span style="width:50px;height:50px;border-radius:6px;background:#f2f2f2;flex:none"></span>
+        <div style="flex:1;margin-left:10px"><div style="font-size:16px;font-weight:600">美食频道</div><div class="d2" style="font-size:13px;color:#999;margin-top:3px">用频道作为内容的输出窗口</div></div>
+        <span style="padding:0 4px;font-size:10px;line-height:15px;color:var(--sub);border:1px solid var(--sub);border-radius:2px">系统</span>
+      </div>
+      <div class="ocard" style="margin-top:12px">
+        <div class="d2 octitle">子频道</div>
+        <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:4px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow" style="flex:1">卤味专栏</span><span class="chev"></span></div>
+        <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:4px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow" style="flex:1">饮品推荐</span><span class="chev"></span></div>
+      </div>
+      <div class="ocard">
+        <div class="octitle">关联内容<span class="x">12 篇</span></div>
+        <div class="stat">
+          <div class="c"><div class="d2" style="font-size:17px;font-weight:600">37</div><div class="l" style="font-size:13px;color:#999;margin-top:3px">频道总数</div></div>
+          <div class="c"><div class="d2" style="font-size:17px;font-weight:600">—</div><div class="l" style="font-size:13px;color:#999;margin-top:3px">本月新增</div></div>
+          <div class="c"><div class="d2" style="font-size:17px;font-weight:600">—</div><div class="l" style="font-size:13px;color:#999;margin-top:3px">活跃客户数</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>频道</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 接龙数据（接龙二级页） ============================ -->
+<h2>二 · 接龙数据（activitys-info）</h2>
+<p class="note">残留示例：统计灰条数字 32rpx/500、说明文字 24rpx。右侧为建议值。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>残留旧字号</em></h3>
+  <div class="phone"><div class="status"><span>10:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙数据</span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px">
+        <div class="ocard"><div class="octitle"><span style="font-size:11px;padding:1px 8px;border-radius:4px;color:var(--brand);background:#e7f9f9">接龙</span><span class="grow">转盘验收1221140731</span></div>
+          <div style="display:flex"><div style="flex:1;text-align:center"><div style="font-size:27px;font-weight:700">3</div><div style="font-size:12px;color:#999;margin-top:4px">浏览人数</div></div><div style="flex:1;text-align:center"><div style="font-size:27px;font-weight:700">0</div><div style="font-size:12px;color:#999;margin-top:4px">参与人数</div></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">参与人<span class="x">共 2 人</span></div>
+          <div style="display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid #f2f2f2"><span style="width:14px;font-size:12px;color:#999;flex:none">1</span><span style="width:32px;height:32px;border-radius:50%;background:#f2f2f2;margin-right:8px;flex:none"></span><span class="grow" style="flex:1">张三</span><span class="d1" style="font-size:12px;color:#999;flex:none">12-21 14:07</span></div>
+          <div style="display:flex;align-items:center;padding:10px 12px"><span style="width:14px;font-size:12px;color:#999;flex:none">2</span><span style="width:32px;height:32px;border-radius:50%;background:#f2f2f2;margin-right:8px;flex:none"></span><span class="grow" style="flex:1">李四</span><span class="d1" style="font-size:12px;color:#999;flex:none">12-21 14:10</span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>建议 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>10:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">接龙数据</span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px">
+        <div class="ocard"><div class="octitle"><span style="font-size:11px;padding:1px 8px;border-radius:4px;color:var(--brand);background:#e7f9f9">接龙</span><span class="grow">转盘验收1221140731</span></div>
+          <div style="display:flex"><div style="flex:1;text-align:center"><div style="font-size:34px;font-weight:700">3</div><div style="font-size:13px;color:#999;margin-top:4px">浏览人数</div></div><div style="flex:1;text-align:center"><div style="font-size:34px;font-weight:700">0</div><div style="font-size:13px;color:#999;margin-top:4px">参与人数</div></div></div>
+        </div>
+        <div class="ocard"><div class="octitle">参与人<span class="x">共 2 人</span></div>
+          <div style="display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid #f2f2f2"><span style="width:14px;font-size:13px;color:#999;flex:none">1</span><span style="width:32px;height:32px;border-radius:50%;background:#f2f2f2;margin-right:8px;flex:none"></span><span class="grow" style="flex:1">张三</span><span class="d2" style="font-size:13px;color:#999;flex:none">12-21 14:07</span></div>
+          <div style="display:flex;align-items:center;padding:10px 12px"><span style="width:14px;font-size:13px;color:#999;flex:none">2</span><span style="width:32px;height:32px;border-radius:50%;background:#f2f2f2;margin-right:8px;flex:none"></span><span class="grow" style="flex:1">李四</span><span class="d2" style="font-size:13px;color:#999;flex:none">12-21 14:10</span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 3. 卡券编辑（卡券二级页） ============================ -->
+<h2>三 · 卡券编辑表单（coupon-edit）</h2>
+<p class="note">残留示例：区块标题 30rpx/600、字数提示 24rpx。右侧为建议值（卡头 17px 粗、字数提示 13px）。</p>
+<div class="pair">
+  <div class="col"><h3>当前 <em>残留旧字号</em></h3>
+  <div class="phone"><div class="status"><span>10:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">创建卡券</span></div>
+    <div class="body"><div class="scroll now">
+      <div style="padding:12px">
+        <div class="ocard"><div class="d1 octitle">基础信息</div>
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:95px;flex:none;font-size:14px">券名称</span><span style="flex:1;font-size:14px;color:#ccc">请填写</span></div>
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:95px;flex:none;font-size:14px">券类型</span><span style="flex:1;text-align:right;font-size:14px">现金券</span></div>
+        </div>
+        <div class="ocard"><div class="d1 octitle">发放设置</div>
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:95px;flex:none;font-size:14px">发放总量</span><span style="flex:1;font-size:14px;color:#ccc">请填写</span></div>
+          <div style="position:relative;padding:10px 12px 28px"><span class="d1" style="position:absolute;right:12px;bottom:6px;font-size:12px;color:#c0c7d1">0/30</span><span style="font-size:14px;color:#ccc">券描述，介绍这张券的用途…</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">卡券标签</div>
+          <div style="padding:0 12px 12px"><span style="display:inline-block;padding:1px 8px;border-radius:4px;font-size:11px;color:#fff;background:var(--brand)">中秋</span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>建议 <em>对齐企微原生</em></h3>
+  <div class="phone"><div class="status"><span>10:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">创建卡券</span></div>
+    <div class="body"><div class="scroll tar">
+      <div style="padding:12px">
+        <div class="ocard"><div class="d2 octitle">基础信息</div>
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:95px;flex:none;font-size:14px">券名称</span><span style="flex:1;font-size:14px;color:#ccc">请填写</span></div>
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:95px;flex:none;font-size:14px">券类型</span><span style="flex:1;text-align:right;font-size:14px">现金券</span></div>
+        </div>
+        <div class="ocard"><div class="d2 octitle">发放设置</div>
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:95px;flex:none;font-size:14px">发放总量</span><span style="flex:1;font-size:14px;color:#ccc">请填写</span></div>
+          <div style="position:relative;padding:10px 12px 28px"><span class="d2" style="position:absolute;right:12px;bottom:6px;font-size:13px;color:#c0c7d1">0/30</span><span style="font-size:14px;color:#ccc">券描述，介绍这张券的用途…</span></div>
+        </div>
+        <div class="ocard"><div class="octitle">卡券标签</div>
+          <div style="padding:0 12px 12px"><span style="display:inline-block;padding:1px 8px;border-radius:4px;font-size:11px;color:#fff;background:var(--brand)">中秋</span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i class="l1"></i>橙虚线 = 当前残留旧字号位置</span>
+  <span><i class="l2"></i>青虚线 = 建议修改后位置</span>
+</div>
+
+</div>
+</body>
+</html>

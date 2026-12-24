@@ -6,7 +6,7 @@
 .ic { width: 48rpx; height: 48rpx; margin-right: 24rpx; flex-shrink: 0; }
 .ck { width: 36rpx; height: 36rpx; flex-shrink: 0; }
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); flex-shrink: 0; }
-.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 24rpx; color: #999; }
+.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 26rpx; color: #999; }
 .flex-1 { flex: 1; min-width: 0; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sort { display: flex; align-items: center; justify-content: center; width: 72rpx; height: 64rpx; margin-right: -12rpx; }

@@ -6,14 +6,14 @@
 .body { flex: 1; min-width: 0; }
 .img { display: block; width: 100%; height: 250rpx; border-radius: 8rpx; margin-bottom: 20rpx; background: #f2f2f2; }
 .head { display: flex; align-items: center; }
-.name { flex: 0 1 auto; min-width: 0; font-size: 30rpx; font-weight: 600; color: #333; }
+.name { flex: 0 1 auto; min-width: 0; font-size: 34rpx; font-weight: 700; color: #333; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .badge { flex: none; margin-left: 12rpx; padding: 0 12rpx; border-radius: 0 12rpx 0 12rpx; font-size: 20rpx; line-height: 32rpx; font-weight: 500; color: #fff; background: #fa8f25; }
-.line { display: flex; flex-wrap: wrap; margin-top: 12rpx; font-size: 24rpx; color: #999; }
+.line { display: flex; flex-wrap: wrap; margin-top: 12rpx; font-size: 26rpx; color: #999; }
 .line text { margin-right: 16rpx; }
 .between { justify-content: space-between; align-items: center; }
 .owner { display: flex; align-items: center; }
-.time { margin-top: 10rpx; font-size: 24rpx; color: #999; }
+.time { margin-top: 10rpx; font-size: 26rpx; color: #999; }
 .between .time { margin-top: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
 .tag { max-width: 180rpx; padding: 2rpx 12rpx; border-radius: 6rpx; font-size: 22rpx; color: #fff; background: var(--color-primary, #13c2c2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

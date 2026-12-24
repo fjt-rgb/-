@@ -4,12 +4,12 @@
 .left { width: 30%; flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #13c2c2; border-right: 2px dashed #f4f4f4; }
 .left.dis { color: #ff7007; }
 .face { line-height: 76rpx; }
-.sym { font-size: 32rpx; }
+.sym { font-size: 34rpx; }
 .big { font-size: 64rpx; font-weight: 600; }
-.cond { margin-top: 6rpx; font-size: 24rpx; color: #666; }
+.cond { margin-top: 6rpx; font-size: 26rpx; color: #666; }
 .right { position: relative; flex: 1; min-width: 0; padding: 24rpx 24rpx 48rpx; }
 .type { position: absolute; right: 0; top: 0; padding: 2rpx 14rpx; font-size: 22rpx; color: #fff; background: #13c2c2; border-radius: 0 8rpx 0 8rpx; }
-.name { padding-right: 100rpx; font-size: 30rpx; font-weight: 600; color: #13c2c2; }
+.name { padding-right: 100rpx; font-size: 34rpx; font-weight: 700; color: #13c2c2; }
 .line { margin-top: 6rpx; font-size: 26rpx; color: #999; }
 .qty { position: absolute; right: 20rpx; bottom: 12rpx; font-size: 28rpx; color: #999; }
 .qty.red { color: #ff3c32; }

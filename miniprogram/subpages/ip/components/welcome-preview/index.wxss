@@ -8,7 +8,7 @@
 .link { width: 440rpx; padding: 16rpx 20rpx; }
 .l-t { font-size: 28rpx; color: #333; }
 .l-b { display: flex; margin-top: 8rpx; }
-.l-d { flex: 1; font-size: 24rpx; color: #999; }
+.l-d { flex: 1; font-size: 26rpx; color: #999; }
 .l-pic { width: 90rpx; height: 90rpx; margin-left: 12rpx; flex-shrink: 0; }
 .mp { width: 400rpx; padding: 16rpx 20rpx 8rpx; }
 .mp-t { font-size: 26rpx; color: #333; }

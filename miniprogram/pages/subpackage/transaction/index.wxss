@@ -2,7 +2,7 @@
 /* 模块首页（原 transaction/index.module.scss） */
 .count { display: flex; flex-direction: column; align-items: center; padding: 12rpx 24rpx 34rpx; }
 .big { display: flex; align-items: baseline; font-size: 68rpx; font-weight: 700; color: #333; line-height: 1.3; }
-.unit { font-size: 24rpx; font-weight: 400; margin-left: 12rpx; }
+.unit { font-size: 26rpx; font-weight: 400; margin-left: 12rpx; }
 .count-sub { margin-top: 6rpx; font-size: 26rpx; color: #999; }
 .count-sub-num { margin: 0 6rpx; }
 .card-body { padding: 0 24rpx 24rpx; }
@@ -18,5 +18,5 @@
 .tool:nth-child(odd) { border-right: 1rpx solid #f2f2f2; }
 .tool-icon { width: 30rpx; height: 30rpx; margin: 0 24rpx 0 12rpx; flex: none; padding: 4rpx; border-radius: 6rpx; background: #f2f2f2; box-sizing: border-box; }
 .count-sep { margin: 0 12rpx; color: #ccc; }
-.custom-dates { display: flex; align-items: center; gap: 16rpx; padding: 12rpx 0; font-size: 24rpx; color: #536171; }
+.custom-dates { display: flex; align-items: center; gap: 16rpx; padding: 12rpx 0; font-size: 26rpx; color: #536171; }
 .chart-message { height: 400rpx; display: flex; align-items: center; justify-content: center; color: #999; }

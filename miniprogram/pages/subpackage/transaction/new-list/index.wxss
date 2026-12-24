@@ -16,7 +16,7 @@
 .goods { display: flex; align-items: flex-start; padding-top: 24rpx; font-size: 28rpx; color: #333; }
 .g-img { width: 150rpx; height: 150rpx; margin-right: 24rpx; border-radius: 12rpx; flex: none; background: #f2f2f2; }
 .g-r { flex: none; margin-left: 16rpx; text-align: right; font-size: 28rpx; }
-.g-q { font-size: 24rpx; color: #999; }
-.oc-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24rpx; font-size: 24rpx; color: #999; }
+.g-q { font-size: 26rpx; color: #999; }
+.oc-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24rpx; font-size: 26rpx; color: #999; }
 .sum-l { font-size: 28rpx; color: #333; }
 .sum { font-size: 28rpx; color: #333; }

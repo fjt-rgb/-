@@ -1,7 +1,7 @@
 @import "./common.wxss";
 .top { background: #fff; }
 .chips { white-space: nowrap; padding: 0 24rpx 16rpx; }
-.chip { display: inline-block; margin-right: 12rpx; padding: 6rpx 20rpx; border-radius: 40rpx; font-size: 24rpx; color: var(--color-primary); background: var(--color-primary-bg); }
+.chip { display: inline-block; margin-right: 12rpx; padding: 6rpx 20rpx; border-radius: 40rpx; font-size: 26rpx; color: var(--color-primary); background: var(--color-primary-bg); }
 .list { padding: 12rpx 24rpx 0; }
 .item { display: flex; align-items: center; min-height: 96rpx; box-sizing: border-box; margin-top: 16rpx; padding: 24rpx; background: #fff; border-radius: 12rpx; border: 2rpx solid transparent;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .item.on { border-color: var(--color-primary); }
@@ -21,7 +21,7 @@
 .child-area { display: flex; flex-wrap: wrap; margin: 0 -1%; }
 .child { width: 23%; margin: 1%; padding: 12rpx 8rpx; box-sizing: border-box; background: #f0f0f0; border-radius: 12rpx; text-align: center; }
 .child-name { font-size: 26rpx; color: var(--color-primary); }
-.child-count { font-size: 24rpx; color: #999; }
+.child-count { font-size: 26rpx; color: #999; }
 .child.on { background: var(--color-primary); }
 .child.on .child-name, .child.on .child-count { color: #fff; }
 .area-bar { display: flex; align-items: center; padding: 0 24rpx 16rpx; font-size: 26rpx; color: #333; }

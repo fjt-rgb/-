@@ -2,9 +2,9 @@
 .page { padding: 0 24rpx 40rpx; }
 .grid { display: flex; flex-wrap: wrap; padding: 0 0 24rpx; }
 .cell { width: 33.33%; padding: 0 12rpx 32rpx; box-sizing: border-box; text-align: center; }
-.name { font-size: 24rpx; color: #999; }
+.name { font-size: 26rpx; color: #999; }
 .num { margin: 12rpx 0 8rpx; font-size: 38rpx; font-weight: bold; color: #333; }
-.ring { display: flex; justify-content: space-between; padding: 2rpx 12rpx; font-size: 24rpx; color: #999; }
+.ring { display: flex; justify-content: space-between; padding: 2rpx 12rpx; font-size: 26rpx; color: #999; }
 .ring-v { color: #ccc; }
 .chart-ph { height: 360rpx; display: flex; align-items: center; justify-content: center; margin-top: 16rpx; border-radius: 8rpx; background: #fafafa; font-size: 26rpx; color: #999; }
 .subs { display: flex; margin-top: 36rpx; }

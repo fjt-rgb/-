@@ -18,7 +18,7 @@
 .child { width: 23%; margin: 1%; padding: 12rpx 8rpx; box-sizing: border-box; background: #f0f0f0; border-radius: 12rpx; text-align: center; }
 .child-hover { opacity: .7; }
 .child-name { font-size: 26rpx; color: var(--color-primary); }
-.child-count { font-size: 24rpx; color: #999; }
+.child-count { font-size: 26rpx; color: #999; }
 .child.on { background: var(--color-primary); }
 .child.on .child-name, .child.on .child-count { color: #fff; }
 .sk-child { height: 84rpx; }
@@ -46,4 +46,4 @@
 /* app.wxss 通用类（组件内不继承） */
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .t-primary { color: var(--color-primary); }
-.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 24rpx; color: var(--color-text-3); }
+.load-more { padding: 24rpx 0 40rpx; text-align: center; font-size: 26rpx; color: var(--color-text-3); }

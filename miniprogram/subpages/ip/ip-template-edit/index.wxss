@@ -27,7 +27,7 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .col { flex: 1; min-width: 0; padding-top: 24rpx; }
 .col-t { font-size: 30rpx; font-weight: bold; color: #333; padding-bottom: 24rpx; }
 .step { display: flex; align-items: center; padding-top: 24rpx; font-size: 26rpx; color: #333; }
-.st-ic { width: 42rpx; height: 42rpx; margin-right: 24rpx; border-radius: 50%; background: #999; color: #fff; font-size: 24rpx; line-height: 42rpx; text-align: center; flex-shrink: 0; position: relative; }
+.st-ic { width: 42rpx; height: 42rpx; margin-right: 24rpx; border-radius: 50%; background: #999; color: #fff; font-size: 26rpx; line-height: 42rpx; text-align: center; flex-shrink: 0; position: relative; }
 .st-ic.set::after { content: ''; position: absolute; left: 11rpx; top: 11rpx; width: 14rpx; height: 14rpx; border: 3rpx solid #fff; border-radius: 50%; }
 .st-body { position: relative; width: 80%; padding: 24rpx 0 24rpx 66rpx; }
 .st-body.line::after { content: ''; position: absolute; top: 4rpx; bottom: 4rpx; left: 20rpx; width: 1rpx; background: #999; }

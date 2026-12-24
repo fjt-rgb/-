@@ -18,10 +18,10 @@
 .ph { color: #999; }
 .chev { width: 14rpx; height: 14rpx; border-top: 3rpx solid #bbb; border-right: 3rpx solid #bbb; transform: rotate(45deg); margin-left: 12rpx; flex-shrink: 0; }
 .chev.dark { border-color: #333; }
-.tip { padding: 24rpx 0; font-size: 24rpx; color: #999; }
+.tip { padding: 24rpx 0; font-size: 26rpx; color: #999; }
 .menu { display: flex; align-items: center; margin-top: 24rpx; padding: 28rpx 24rpx; background: #fff; border-radius: 12rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .m-t { font-size: 30rpx; color: #333; }
-.m-d { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.m-d { font-size: 26rpx; color: #999; margin-top: 4rpx; }
 .m-v { max-width: 260rpx; font-size: 26rpx; color: #999; }
 .flex-1 { flex: 1; min-width: 0; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

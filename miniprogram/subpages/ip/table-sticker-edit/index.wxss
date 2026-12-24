@@ -13,8 +13,8 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .step { padding: 24rpx 0 12rpx; font-size: 28rpx; color: #333; font-weight: 600; }
 .no { margin-right: 8rpx; color: #13c2c2; }
 .cv { position: relative; }
-.bg-x { position: absolute; top: 12rpx; right: 12rpx; width: 44rpx; height: 44rpx; line-height: 40rpx; text-align: center; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 32rpx; }
-.up { width: 240rpx; height: 240rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2rpx dashed #ccc; border-radius: 8rpx; font-size: 24rpx; color: #999; }
+.bg-x { position: absolute; top: 12rpx; right: 12rpx; width: 44rpx; height: 44rpx; line-height: 40rpx; text-align: center; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 34rpx; }
+.up { width: 240rpx; height: 240rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2rpx dashed #ccc; border-radius: 8rpx; font-size: 26rpx; color: #999; }
 .plus { font-size: 60rpx; line-height: 1; }
 .grp.dim { opacity: .4; }
 .sl { padding: 8rpx 0; border-bottom: 1rpx solid #f2f2f2; }

@@ -6,7 +6,7 @@
 .cover { flex: none; width: 140rpx; height: 140rpx; border-radius: 8rpx; background: #f2f2f2; }
 .right { flex: 1; min-width: 0; margin-left: 20rpx; }
 .title { display: flex; align-items: center; }
-.ov { flex: 1; min-width: 0; font-size: 30rpx; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ov { flex: 1; min-width: 0; font-size: 34rpx; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .type { flex: none; margin-left: 12rpx; padding: 0 10rpx; font-size: 20rpx; line-height: 34rpx; color: #ff7007; border: 1rpx solid #ff7007; border-radius: 6rpx; }
 .tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
 .tag { margin: 0 10rpx 6rpx 0; padding: 0 10rpx; font-size: 20rpx; line-height: 34rpx; color: #13c2c2; background: #e7f9f9; border-radius: 6rpx; }

@@ -11,8 +11,8 @@
 .img { width: 200rpx; height: 200rpx; border-radius: 8rpx; }
 .kv-grid { display: flex; flex-wrap: wrap; padding: 0 12rpx 12rpx; }
 .kv { width: calc(50% - 24rpx); margin: 0 12rpx 20rpx; padding: 20rpx; background: #f7f7f7; border-radius: 8rpx; }
-.kv-v { font-size: 32rpx; font-weight: bold; }
-.kv-k { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.kv-v { font-size: 34rpx; font-weight: bold; }
+.kv-k { font-size: 26rpx; color: #999; margin-top: 4rpx; }
 .shop-name { padding: 0 24rpx 20rpx; color: var(--color-primary); font-size: 28rpx; }
 .none { padding: 24rpx 24rpx 40rpx; text-align: center; color: var(--color-text-3); font-size: 26rpx; }
 .set { margin: 24rpx 0; border-radius: 12rpx; }

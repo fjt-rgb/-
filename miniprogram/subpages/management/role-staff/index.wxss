@@ -1,4 +1,4 @@
-.sec { padding: 24rpx 24rpx 12rpx; font-size: 24rpx; color: var(--color-text-3); }
+.sec { padding: 24rpx 24rpx 12rpx; font-size: 26rpx; color: var(--color-text-3); }
 .list { background: #fff; }
 .li { display: flex; align-items: center; min-height: 64rpx; padding: 24rpx; border-bottom: 1rpx solid rgba(0, 0, 0, 0.07); }
 .avatar { width: 64rpx; height: 64rpx; border-radius: 50%; flex: none; }

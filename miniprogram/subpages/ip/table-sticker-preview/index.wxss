@@ -3,7 +3,7 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .info { display: flex; align-items: center; padding: 32rpx; background: #fff; }
 .ic { width: 88rpx; height: 88rpx; margin-right: 24rpx; flex-shrink: 0; }
 .t { font-size: 34rpx; font-weight: 700; color: #333; }
-.d { display: flex; align-items: center; margin-top: 8rpx; font-size: 24rpx; color: #999; }
+.d { display: flex; align-items: center; margin-top: 8rpx; font-size: 26rpx; color: #999; }
 .d .on { color: #13c2c2; }
 .d .off { color: #999; }
 .sep { margin: 0 12rpx; color: #ddd; }
@@ -18,7 +18,7 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .pv { position: relative; overflow: hidden; border-radius: 8rpx; background: #f5f5f5; }
 .pv-img { display: block; }
 .pv-qr { position: absolute; }
-.cap { margin-top: 12rpx; font-size: 24rpx; color: #666; }
+.cap { margin-top: 12rpx; font-size: 26rpx; color: #666; }
 .r { display: flex; align-items: center; height: 96rpx; border-bottom: 1rpx solid #f2f2f2; font-size: 28rpx; color: #333; }
 .r:last-child { border-bottom: none; }
 .r-ic { width: 56rpx; height: 56rpx; }

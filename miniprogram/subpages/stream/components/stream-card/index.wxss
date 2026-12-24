@@ -9,8 +9,8 @@
 .title { display: flex; align-items: center; font-size: 30rpx; font-weight: bold; color: #333; }
 .name { flex: 0 1 auto; min-width: 0; }
 .badge { flex-shrink: 0; margin-left: 12rpx; padding: 0 12rpx; line-height: 34rpx; background: #eda150; color: #fff; font-size: 20rpx; font-weight: 500; border-radius: 0 12rpx 0 12rpx; }
-.des { margin-top: 8rpx; font-size: 24rpx; color: #999; }
-.meta { display: flex; justify-content: space-between; margin-top: 8rpx; font-size: 24rpx; color: #999; }
+.des { margin-top: 8rpx; font-size: 26rpx; color: #999; }
+.meta { display: flex; justify-content: space-between; margin-top: 8rpx; font-size: 26rpx; color: #999; }
 .creator { display: flex; min-width: 0; overflow: hidden; white-space: nowrap; }
 .extra-btn { flex-shrink: 0; margin-left: 12rpx; padding: 0 24rpx; height: 56rpx; line-height: 54rpx; border-radius: 12rpx; border: 1rpx solid var(--color-primary); color: var(--color-primary); font-size: 26rpx; }
 .tags { display: flex; flex-wrap: wrap; margin-top: 16rpx; }

@@ -5,20 +5,20 @@
 .check.on { border-color: var(--color-primary, #13c2c2); background: var(--color-primary, #13c2c2); box-shadow: inset 0 0 0 6rpx #fff; }
 .body { flex: 1; min-width: 0; }
 .head { display: flex; align-items: center; }
-.name { flex: 0 1 auto; min-width: 0; font-size: 32rpx; font-weight: bold; color: #333; }
+.name { flex: 0 1 auto; min-width: 0; font-size: 34rpx; font-weight: bold; color: #333; }
 .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .badge { flex: none; margin-left: 12rpx; padding: 0 12rpx; border-radius: 0 12rpx 0 12rpx; font-size: 20rpx; line-height: 32rpx; font-weight: 500; color: #fff; background: #fa8f25; }
-.status { flex: none; margin-left: auto; padding-left: 12rpx; font-size: 24rpx; color: #fa8f25; }
+.status { flex: none; margin-left: auto; padding-left: 12rpx; font-size: 26rpx; color: #fa8f25; }
 .status.off { color: #999; }
-.note { margin-top: 6rpx; font-size: 24rpx; color: #fa8f25; }
+.note { margin-top: 6rpx; font-size: 26rpx; color: #fa8f25; }
 .tags { display: flex; flex-wrap: wrap; max-height: 100rpx; overflow: hidden; }
 .tag { max-width: 180rpx; margin: 12rpx 12rpx 0 0; padding: 2rpx 12rpx; border-radius: 6rpx; font-size: 22rpx; color: #fff; background: var(--color-primary, #13c2c2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .box { margin: 12rpx 0; padding: 12rpx 16rpx; background: #f6f6f6; border-radius: 8rpx; }
-.line { font-size: 24rpx; line-height: 1.6; color: #999; }
+.line { font-size: 26rpx; line-height: 1.6; color: #999; }
 .between { display: flex; justify-content: space-between; align-items: center; font-size: 26rpx; color: #333; }
 .admins { display: flex; align-items: center; min-width: 0; }
 .sep { color: #999; }
-.time { flex: none; font-size: 24rpx; color: #999; margin-left: 16rpx; }
+.time { flex: none; font-size: 26rpx; color: #999; margin-left: 16rpx; }
 .foot { display: flex; justify-content: flex-end; align-items: center; margin-top: 16rpx; }
 .act { margin-left: 20rpx; padding: 10rpx 40rpx; border-radius: 8rpx; font-size: 26rpx; color: #333; background: #f2f2f2; }
 .act.more { margin: 0 auto 0 0; padding: 10rpx 16rpx; font-weight: 500; letter-spacing: 2rpx; }

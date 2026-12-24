@@ -5,6 +5,6 @@
 .item { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid var(--color-border-light); }
 .avatar { width: 80rpx; height: 80rpx; border-radius: 8rpx; margin-right: 20rpx; background: #f2f2f2; }
 .name { font-size: 28rpx; }
-.role { font-size: 24rpx; }
+.role { font-size: 26rpx; }
 .switch-box { display: flex; align-items: center; gap: 8rpx; }
 switch { transform: scale(.8); }

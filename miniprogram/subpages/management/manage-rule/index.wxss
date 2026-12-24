@@ -4,7 +4,7 @@
 .crumb { display: inline-flex; align-items: center; color: var(--color-primary); font-size: 26rpx; }
 .crumb.cur { color: var(--color-text-3); }
 .sep { margin: 0 12rpx; color: #ccc; }
-.sec { padding: 24rpx 24rpx 12rpx; font-size: 24rpx; color: var(--color-text-3); }
+.sec { padding: 24rpx 24rpx 12rpx; font-size: 26rpx; color: var(--color-text-3); }
 .list { background: transparent; }
 /* 原 .tagItem：padding 24、白底、圆角 12，行与行之间无间距 */
 .item { display: flex; align-items: center; min-height: 48rpx; padding: 24rpx; border-radius: 12rpx; background: #fff;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }

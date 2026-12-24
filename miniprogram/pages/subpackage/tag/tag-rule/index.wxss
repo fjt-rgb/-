@@ -4,4 +4,4 @@
 .sk { height: 32rpx; margin: 32rpx 24rpx; border-radius: 6rpx; background: #f0f0f0; }
 .sk.title { width: 30%; }
 .sw-row { display: flex; align-items: center; padding: 20rpx 24rpx; border-bottom: 1rpx solid var(--color-border-light); font-size: 28rpx; }
-.note { font-size: 24rpx; color: var(--color-text-3); }
+.note { font-size: 26rpx; color: var(--color-text-3); }

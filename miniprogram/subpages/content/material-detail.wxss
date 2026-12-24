@@ -5,7 +5,7 @@ page { background: #fff; }
 .avatar { width: 84rpx; height: 84rpx; border-radius: 8rpx; background: #f2f2f2; }
 .ui { margin-left: 20rpx; }
 .nick { font-size: 30rpx; color: #576b95; font-weight: 500; }
-.note { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.note { font-size: 26rpx; color: #999; margin-top: 4rpx; }
 .mc { margin-left: 104rpx; margin-top: 12rpx; }
 .text { font-size: 30rpx; line-height: 1.6; color: #333; white-space: pre-wrap; word-break: break-all; margin-bottom: 16rpx; }
 .grid { display: flex; flex-wrap: wrap; width: 540rpx; margin-bottom: 12rpx; }
@@ -16,7 +16,7 @@ page { background: #fff; }
 .li { width: 88rpx; height: 88rpx; flex: none; background: #eee; }
 .lt { flex: 1; min-width: 0; margin-left: 16rpx; }
 .ltt { font-size: 28rpx; color: #333; }
-.ld { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.ld { font-size: 26rpx; color: #999; margin-top: 4rpx; }
 .mini { width: 420rpx; padding: 16rpx; border: 1rpx solid #ededed; border-radius: 8rpx; margin-bottom: 12rpx; }
 .mt { font-size: 28rpx; color: #333; margin-bottom: 12rpx; }
 .mimg { width: 100%; height: 300rpx; background: #f2f2f2; }
@@ -35,7 +35,7 @@ page { background: #fff; }
 .an.on { color: #13c2c2; font-weight: 600; }
 .an.on::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: 8rpx; height: 4rpx; background: #13c2c2; border-radius: 2rpx; }
 .blk { padding: 24rpx; }
-.bt { font-size: 32rpx; font-weight: 600; margin-bottom: 16rpx; }
+.bt { font-size: 34rpx; font-weight: 600; margin-bottom: 16rpx; }
 .video-form { padding: 20rpx 24rpx; background: #f5f6f7; min-height: 100vh; }
 .card { background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .ct { padding: 24rpx; font-size: 34rpx; font-weight: 700; }

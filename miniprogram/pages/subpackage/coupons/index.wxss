@@ -3,7 +3,7 @@
 .count { display: flex; flex-direction: column; align-items: center; padding: 12rpx 24rpx 34rpx; }
 /* 大数字：27px → 34px（对齐企微原生超大数字的视觉权重） */
 .big { display: flex; align-items: baseline; font-size: 68rpx; font-weight: 700; color: #333; line-height: 1.3; }
-.unit { font-size: 24rpx; font-weight: 400; margin-left: 12rpx; }
+.unit { font-size: 26rpx; font-weight: 400; margin-left: 12rpx; }
 /* 大数字下方说明：12px 黑 → 13px 灰 */
 .count-sub { margin-top: 6rpx; font-size: 26rpx; color: var(--color-text-3); }
 .count-sub-num { margin: 0 6rpx; }

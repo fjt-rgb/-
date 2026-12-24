@@ -12,7 +12,7 @@
 .drop { display: flex; align-items: center; justify-content: center; height: 88rpx; padding: 0 24rpx; font-size: 26rpx; color: #999; }
 .drop-hover { background: #f7f8f9; }
 .down { flex-shrink: 0; width: 10rpx; height: 10rpx; margin: -6rpx 0 0 12rpx; border-right: 3rpx solid #999; border-bottom: 3rpx solid #999; transform: rotate(45deg); }
-.status-chip { display: inline-block; margin-bottom: 20rpx; padding: 0 20rpx; line-height: 48rpx; border-radius: 24rpx; font-size: 24rpx; color: var(--color-primary); background: var(--color-primary-bg); }
+.status-chip { display: inline-block; margin-bottom: 20rpx; padding: 0 20rpx; line-height: 48rpx; border-radius: 24rpx; font-size: 26rpx; color: var(--color-primary); background: var(--color-primary-bg); }
 .chip-hover { opacity: .7; }
 .batch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; font-size: 26rpx; color: #333; }
 .b-all, .b-clear { padding: 8rpx 0; color: var(--color-primary); }
@@ -24,9 +24,9 @@
 .rc-img { width: 180rpx; height: 140rpx; margin-right: 24rpx; flex: none; border-radius: 16rpx; background: #f2f2f2; }
 .rc-title { display: flex; align-items: center; }
 /* 行标题字重 700 → 600（企微原生列表行标题为中粗，700 偏"硬"） */
-.rc-name { max-width: 280rpx; font-size: 32rpx; font-weight: 600; color: #333; }
+.rc-name { max-width: 280rpx; font-size: 34rpx; font-weight: 600; color: #333; }
 .type-badge { flex: none; margin-left: 12rpx; padding: 0 12rpx; font-size: 20rpx; line-height: 32rpx; font-weight: 500; color: #fff; background: #eda150; border-radius: 0 12rpx 0 12rpx; }
-.rc-status { flex: none; margin-left: auto; padding-left: 12rpx; font-size: 24rpx; color: #999; }
+.rc-status { flex: none; margin-left: auto; padding-left: 12rpx; font-size: 26rpx; color: #999; }
 .rc-status.on { color: #fa8f25; }
 .rc-tags { display: flex; flex-wrap: wrap; margin-top: 8rpx; }
 .rc-tag { max-width: 180rpx; margin: 0 12rpx 8rpx 0; padding: 2rpx 12rpx; font-size: 22rpx; color: #fff; background: var(--color-primary); border-radius: 6rpx; }
