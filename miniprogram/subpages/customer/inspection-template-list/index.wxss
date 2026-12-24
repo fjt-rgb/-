@@ -16,10 +16,10 @@
 .row:last-of-type { border-bottom: none; }
 .hover { background: #f7f7f7; }
 .row-main { flex: 1; min-width: 0; }
-.nm { font-size: 32rpx; color: #333; }
+.nm { font-size: 34rpx; color: #333; }
 .meta { display: flex; align-items: center; justify-content: space-between; margin-top: 8rpx; font-size: 26rpx; color: #333; }
 .owner { display: flex; align-items: center; min-width: 0; flex: 1; overflow: hidden; }
-.date { flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
+.date { flex: none; margin-left: 16rpx; font-size: 26rpx; color: #999; }
 .chev { width: 14rpx; height: 14rpx; margin-left: 16rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); flex: none; }
 .sk-l { height: 28rpx; margin: 8rpx 0; background: #f2f3f5; border-radius: 6rpx; }
 .w60 { width: 60%; }

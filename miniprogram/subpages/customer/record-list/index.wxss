@@ -3,7 +3,7 @@
 .tl { padding: 24rpx 24rpx 0 48rpx; }
 .tl-item { position: relative; padding: 0 0 32rpx 24rpx; border-left: 2rpx solid #d9f3f3; }
 .dot { position: absolute; left: -11rpx; top: 8rpx; width: 20rpx; height: 20rpx; border-radius: 50%; background: #13c2c2; }
-.tl-head { display: flex; align-items: center; font-size: 24rpx; color: #999; }
+.tl-head { display: flex; align-items: center; font-size: 26rpx; color: #999; }
 .chip { margin-left: 12rpx; padding: 0 12rpx; font-size: 22rpx; line-height: 36rpx; color: #fff; background: #13c2c2; border-radius: 6rpx; }
 .tl-card { margin-top: 12rpx; padding: 20rpx; background: #fff; border-radius: 12rpx; font-size: 28rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .who { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 6rpx; }
@@ -15,15 +15,15 @@
 .box-head { display: flex; justify-content: space-between; align-items: center; min-height: 96rpx; margin: 0 -24rpx; padding: 0 24rpx; font-size: 30rpx; color: #333; border-radius: 12rpx; }
 .hover { background: #f7f7f7; }
 .hd-l { flex: 1; min-width: 0; }
-.hd-r { display: flex; align-items: center; flex: none; margin-left: 16rpx; font-size: 24rpx; color: #999; }
+.hd-r { display: flex; align-items: center; flex: none; margin-left: 16rpx; font-size: 26rpx; color: #999; }
 .arr { width: 12rpx; height: 12rpx; margin: -6rpx 0 0 12rpx; border-right: 3rpx solid #c7c7cc; border-bottom: 3rpx solid #c7c7cc; transform: rotate(45deg); }
 .arr.up { margin-top: 6rpx; transform: rotate(-135deg); }
 .min0 { min-width: 0; }
 .r-nm { font-size: 30rpx; color: #333; }
-.r-sub { margin-top: 6rpx; font-size: 24rpx; color: #999; }
+.r-sub { margin-top: 6rpx; font-size: 26rpx; color: #999; }
 .box-body { padding: 8rpx 0 20rpx; border-top: 1rpx solid rgba(0,0,0,.07); }
 .line { padding: 8rpx 0; font-size: 26rpx; color: #666; }
 .kv { display: flex; justify-content: space-between; padding: 10rpx 0; font-size: 26rpx; }
 .kv text:last-child { max-width: 65%; text-align: right; word-break: break-all; }
-.fee { margin-left: 16rpx; font-size: 30rpx; color: #ff7007; font-weight: 600; flex: none; }
+.fee { margin-left: 16rpx; font-size: 34rpx; color: #ff7007; font-weight: 700; flex: none; }
 .act-img { width: 112rpx; height: 112rpx; border-radius: 8rpx; margin-right: 20rpx; background: #f0f0f0; flex: none; }

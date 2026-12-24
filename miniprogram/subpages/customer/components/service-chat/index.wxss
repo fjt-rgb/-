@@ -5,7 +5,7 @@
 .staff { display: flex; align-items: center; width: 48%; margin: 0 2% 16rpx 0; padding: 12rpx; background: #f7f7f7; border-radius: 8rpx; }
 .av { width: 56rpx; height: 56rpx; border-radius: 50%; margin-right: 12rpx; background: #b9c6d3; }
 .nm { flex: 1; font-size: 26rpx; }
-.x { padding: 0 8rpx; color: #999; font-size: 32rpx; }
+.x { padding: 0 8rpx; color: #999; font-size: 34rpx; }
 .add { width: 48%; height: 80rpx; line-height: 80rpx; text-align: center; border: 2rpx dashed #13c2c2; color: #13c2c2; border-radius: 8rpx; font-size: 26rpx; }
 .foot { display: flex; padding: 20rpx 24rpx; }
 .b { flex: 1; margin: 0 12rpx; height: 80rpx; line-height: 80rpx; text-align: center; border-radius: 12rpx; font-size: 28rpx; }

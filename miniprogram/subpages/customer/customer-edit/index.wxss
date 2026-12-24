@@ -7,7 +7,7 @@
 .ipt { text-align: right; font-size: 30rpx; }
 .ta-box { position: relative; padding: 20rpx 24rpx 56rpx; background: #f5f6f7; border-radius: 8rpx; }
 .ta { width: 100%; height: 160rpx; font-size: 28rpx; line-height: 1.5; }
-.cnt { position: absolute; right: 24rpx; bottom: 16rpx; font-size: 24rpx; color: #c0c7d1; }
+.cnt { position: absolute; right: 24rpx; bottom: 16rpx; font-size: 26rpx; color: #c0c7d1; }
 .add { display: flex; align-items: center; height: 88rpx; font-size: 30rpx; color: var(--color-primary, #13c2c2); }
 .add-icon { width: 40rpx; height: 40rpx; margin-right: 12rpx; }
 .hover-t { opacity: .6; }
