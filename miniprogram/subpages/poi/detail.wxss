@@ -20,3 +20,9 @@
 .row-k { flex: none; color: var(--color-text); }
 .row-v { flex: 1; min-width: 0; text-align: right; color: var(--color-text-3); margin-left: 24rpx; }
 .danger-btn { margin: 48rpx 24rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 12rpx; background: #fff; color: #ff3c32; font-size: 30rpx;  box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+
+/* ===== 对齐企微原生：全局 .ocard 系覆写（本页生效） ===== */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }

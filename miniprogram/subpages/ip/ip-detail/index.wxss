@@ -88,3 +88,9 @@ page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .sk { height: 180rpx; margin-bottom: 20rpx; border-radius: 8rpx; background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
 .sk.h { height: 240rpx; }
 @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ===== 对齐企微原生：全局 .ocard 系覆写（本页生效） ===== */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }

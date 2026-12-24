@@ -1,10 +1,10 @@
 /* 门店分包公共样式（原 shop/index.module.scss） */
 .card { margin-top: 20rpx; background: #fff; border-radius: 8rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); overflow: hidden; }
-.card-title { padding: 24rpx; font-size: 30rpx; font-weight: bold; color: var(--color-text); }
+.card-title { padding: 24rpx; font-size: 34rpx; font-weight: bold; color: var(--color-text); }
 .card-extra { font-size: 26rpx; font-weight: normal; color: var(--color-text-3); }
 .hover { background: #f7f7f7; }
 .chev { width: 16rpx; height: 16rpx; border-top: 3rpx solid #c7c7cc; border-right: 3rpx solid #c7c7cc; transform: rotate(45deg); flex: none; margin-left: 12rpx; }
-.statis-list { display: flex; align-items: center; margin: 0 24rpx 24rpx; padding: 24rpx 0; background: #f7f7f7; border-radius: 8rpx; }
+.statis-list { display: flex; align-items: center; margin: 0 24rpx 24rpx; padding: 24rpx 0; background: #f7f7f7; border-radius: 12rpx; }
 .statis-cell { flex: 1; text-align: center; border-right: 1rpx solid #e0e0e0; }
 .statis-cell:last-child { border-right: 0; }
 .statis-data { font-size: 34rpx; font-weight: 600; color: #333; }
@@ -12,7 +12,7 @@
 .tag-list { display: flex; flex-wrap: wrap; gap: 12rpx; }
 .tag { padding: 4rpx 16rpx; border-radius: 6rpx; font-size: 22rpx; color: var(--color-primary); background: var(--color-primary-bg); }
 .badge { flex: none; padding: 2rpx 12rpx; border-radius: 6rpx; font-size: 22rpx; color: #fff; background: var(--color-sub); margin-left: 12rpx; }
-.sk { background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 6rpx; }
+.sk { background: linear-gradient(90deg, #f2f2f2 25%, #e8e8e8 37%, #f2f2f2 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 12rpx; }
 @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 .denied { padding-top: 200rpx; }
 .bar-ph { height: calc(132rpx + env(safe-area-inset-bottom)); }
@@ -29,3 +29,11 @@
 .check.on { border-color: var(--color-primary); background: var(--color-primary); box-shadow: inset 0 0 0 6rpx #fff; }
 .section-title { padding: 28rpx 24rpx 12rpx; font-size: 28rpx; font-weight: bold; color: var(--color-text); }
 .b-hover { opacity: .8; }
+
+/* ===== 对齐企微原生：全局 .ocard / .statis-lg 系模块级覆写 =====
+   页面 wxss 在 app.wxss 之后加载，同名类以本文件为准，仅门店分包生效 */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }
+.statis-lg { }

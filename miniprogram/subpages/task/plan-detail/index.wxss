@@ -47,3 +47,9 @@
 .staff-all .chev { margin-top: 0; }
 .mem { display: flex; align-items: center; min-height: 96rpx; padding: 0 32rpx; border-bottom: 1rpx solid rgba(0, 0, 0, .07); font-size: 28rpx; }
 .mem image { width: 64rpx; height: 64rpx; border-radius: 50%; margin-right: 20rpx; }
+
+/* ===== 对齐企微原生：全局 .ocard 系覆写（本页生效） ===== */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }

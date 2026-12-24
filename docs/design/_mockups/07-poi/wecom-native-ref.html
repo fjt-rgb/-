@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铺位 / 设备 · 修改前后对比稿（据 git 实际 diff 核对）</title>
+<style>
+/* ============================================================
+   铺位 / 设备 · 修改前后对比（据 git 提交 a5f8475 + 1e20f45 + cdb58c8 实际 diff）
+   约束遵守：无结构改动 · 无颜色改动 · 图标资源未换
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --sub:#ff7007; --bg:#f5f6f7; --t1:#333; --t3:#999;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+.lead{color:#666;font-size:14px;line-height:1.75;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules .now{color:#8a94a0}.rules .tar{color:#1a7f7f;font-weight:600}.rules .arrow{color:#c3c9d1;padding:0 4px}
+.rules code{background:#f4f6f8;padding:1px 5px;border-radius:3px;font-size:12px}
+
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column;position:relative}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.body{flex:1;overflow:hidden;position:relative}
+
+/* 字体 + 卡片档：前 / 后（据实 diff） */
+.before,.after{--t-card:15px;--t-cardw:700;--t-big:27px;--t-bigw:700;--t-stat:17px;--t-statw:600;
+  --t-name:12px;--t-row:15px;--t-roww:400;
+  --r-card:4px;--shadow:0 0 1px 1px #ededed}
+.after{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-stat:17px;--t-statw:600;
+  --t-name:13px;--t-row:15px;--t-roww:400;
+  --r-card:6px;--shadow:0 1px 6px rgba(0,0,0,.04)}
+
+.ocard{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:12px;font-weight:400;color:var(--t3)}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.ochead{background:var(--brand);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:13px;color:var(--t3);margin-top:4px}
+
+/* 租赁信息灰格（铺位详情） */
+.grid{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 12px 2px}
+.gi{width:48.5%;margin-bottom:8px;padding:10px 12px;background:#f5f5f5;border-radius:4px}
+.after .gi{border-radius:6px}
+.gi-n{font-size:var(--t-name);color:var(--t3);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gi-v{margin-top:2px;font-size:18px;color:var(--t1)}
+.after .gi-v{font-size:21px}
+
+/* 巡检状态行（设备） */
+.row{display:flex;align-items:center;padding:13px 12px;border-bottom:1px solid var(--line-2,#f2f2f2);font-size:var(--t-row);color:var(--t1)}
+.row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ok{color:#26bf4c;font-weight:600}
+.badge{flex:none;margin-left:8px;padding:1px 6px;font-size:10px;line-height:15px;color:#fff;background:var(--brand);border-radius:3px}
+
+/* 差异标注 */
+.d1,.d2{position:relative}
+.d1{outline:1px dashed #f0a020;outline-offset:2px}
+.d2{outline:1px dashed #13c2c2;outline-offset:2px}
+.legend{display:flex;gap:18px;margin:8px 0 0;font-size:12px;color:#666}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.legend .l1{background:#fff;outline:1px dashed #f0a020}
+.legend .l2{background:#fff;outline:1px dashed #13c2c2}
+
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+.tabbar a svg{width:22px;height:22px}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>铺位 / 设备 · 修改前后对比稿（据 git 实际 diff 核对）</h1>
+<p class="lead">
+本页如实核对<b>铺位</b>（<code>subpages/poi</code>，6 文件）与<b>设备</b>（<code>subpages/equipment</code>，12 文件）
+两个模块已实施的样式修改，数据来自 git 提交 <code>a5f8475</code> / <code>1e20f45</code> / <code>cdb58c8</code> 的实际 diff。
+</p>
+<p class="note">
+<b>约束遵守</b>：无结构改动（wxml 未碰）· 无颜色改动（品牌青/橙/灰阶原样）· 图标资源未换。
+<b>铺位</b>本轮补齐 2 处遗漏（common.wxss 卡头 34rpx、大数字 68rpx 覆写，提交 <code>cdb58c8</code>）；<b>设备</b>此前已全量完成。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:26%">修改项</th><th style="width:18%">修改前</th><th style="width:6%"></th><th style="width:20%">修改后</th><th>涉及文件（据实 diff）</th></tr>
+<tr><td>铺位 · 卡片圆角</td><td class="now">8rpx</td><td class="arrow">→</td><td class="tar">12rpx（6px 微圆）</td><td>poi/common(.card)（cdb58c8 补齐）</td></tr>
+<tr><td>铺位 · 卡头</td><td class="now">30rpx / bold</td><td class="arrow">→</td><td class="tar">34rpx / bold</td><td>poi/common(.card-title)（cdb58c8 补齐）</td></tr>
+<tr><td>铺位 · 统计条圆角</td><td class="now">8rpx</td><td class="arrow">→</td><td class="tar">12rpx</td><td>poi/common(.statis-list)（cdb58c8 补齐）</td></tr>
+<tr><td>铺位 · 骨架圆角</td><td class="now">6rpx</td><td class="arrow">→</td><td class="tar">12rpx</td><td>poi/common(.sk)（cdb58c8 补齐）</td></tr>
+<tr><td>铺位 · 大数字覆写</td><td class="now">27px（全局）</td><td class="arrow">→</td><td class="tar">34px（68rpx）</td><td>poi/common(.statis-lg-num 覆写，cdb58c8 补齐)</td></tr>
+<tr><td>铺位 · 大数字说明</td><td class="now">12px 黑</td><td class="arrow">→</td><td class="tar">13px 灰</td><td>poi/common(.statis-lg-name 覆写，cdb58c8 补齐)</td></tr>
+<tr><td>设备 · 卡片补轻阴影</td><td class="now">无阴影</td><td class="arrow">→</td><td class="tar">0 2rpx 12rpx rgba(0,0,0,.04)</td><td>equipment 7 文件：index / equipment-list / equipment-info / equipment-edit / equipment-inspection-info / inspection-template-edit / .box / .items</td></tr>
+<tr><td>设备 · 旧描边清除</td><td class="now">1px #ededed</td><td class="arrow">→</td><td class="tar">轻阴影</td><td>equipment-list(.dcard)</td></tr>
+<tr><td>设备 · 巡检大数字</td><td class="now">27px</td><td class="arrow">→</td><td class="tar">34px</td><td>equipment-inspection(.big)（绿色 68rpx）</td></tr>
+<tr><td>两模块 · 文字层级</td><td class="now">24rpx / 30rpx+600 / 32rpx</td><td class="arrow">→</td><td class="tar">26rpx / 34rpx+700 / 34rpx+600</td><td>1e20f45：poi 0 残留 · equipment 0 残留（已清零）</td></tr>
+</table>
+<p class="note" style="margin-top:10px">
+<b>未修改项（约束保留）</b>：页面结构 / wxml · 颜色（品牌青、橙角标、灰阶）· 图标资源 · 分段控件与胶囊。
+铺位 6 个 wxss 中 6 个全部带轻阴影；设备 12 个中 7 个带阴影（其余 5 个为纯行/格子布局，无卡片容器）。
+</p>
+</div>
+
+<!-- ============================ 1. 铺位详情 ============================ -->
+<h2>一 · 铺位详情（poi/detail）</h2>
+<p class="note">改动点：卡片圆角 8→12rpx、卡头 15→17px、租赁信息灰格圆角放大、格数值 18→21px、大数字 27→34px、说明改灰。</p>
+<div class="pair">
+  <div class="col"><h3>修改前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>13:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">点位详情</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll before">
+      <div class="ochead"><div class="ic">📍</div><div class="tx"><div class="nm">.人多的</div><div class="ex">POI点位 · 深圳</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="d1 octitle">点位数据<span class="x">›</span></div>
+          <div class="big"><div class="n d1">52<span class="u">个</span></div><div class="s d1" style="color:#333;font-size:12px">员工数 / 客户数 / 群人数</div></div>
+        </div>
+        <div class="ocard"><div class="d1 octitle">租赁信息</div>
+          <div class="grid">
+            <div class="gi d1"><div class="gi-n">租金</div><div class="gi-v">—</div></div>
+            <div class="gi d1"><div class="gi-n">租期</div><div class="gi-v">—</div></div>
+            <div class="gi d1"><div class="gi-n">扣点</div><div class="gi-v">—</div></div>
+            <div class="gi d1"><div class="gi-n">管理费</div><div class="gi-v">—</div></div>
+          </div>
+        </div>
+        <div class="ocard"><div class="octitle">点位标签</div>
+          <div style="padding:0 12px 12px"><span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;color:var(--brand);background:#e7f9f9">松江万达</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>点位</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>数据</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>设置</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>修改后 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>13:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">点位详情</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll after">
+      <div class="ochead"><div class="ic">📍</div><div class="tx"><div class="nm">.人多的</div><div class="ex">POI点位 · 深圳</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="d2 octitle">点位数据<span class="x">›</span></div>
+          <div class="big"><div class="n d2">52<span class="u">个</span></div><div class="s">员工数 / 客户数 / 群人数</div></div>
+        </div>
+        <div class="ocard"><div class="d2 octitle">租赁信息</div>
+          <div class="grid">
+            <div class="gi d2"><div class="gi-n">租金</div><div class="gi-v">—</div></div>
+            <div class="gi d2"><div class="gi-n">租期</div><div class="gi-v">—</div></div>
+            <div class="gi d2"><div class="gi-n">扣点</div><div class="gi-v">—</div></div>
+            <div class="gi d2"><div class="gi-n">管理费</div><div class="gi-v">—</div></div>
+          </div>
+        </div>
+        <div class="ocard"><div class="octitle">点位标签</div>
+          <div style="padding:0 12px 12px"><span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;color:var(--brand);background:#e7f9f9">松江万达</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>点位</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>数据</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>设置</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 设备首页 ============================ -->
+<h2>二 · 设备首页（equipment/index）</h2>
+<p class="note">改动点：卡片补轻阴影、统计数字加重、巡检大数字 27→34px（绿色）、卡片旧描边清除。图标形态保持橙色资源不改。</p>
+<div class="pair">
+  <div class="col"><h3>修改前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>13:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll before">
+      <div class="ochead"><div class="ic">🖨</div><div class="tx"><div class="nm">设备</div><div class="ex">建设备、分组、巡检模板、生成设备码</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部设备<span class="x">›</span></div>
+          <div class="big"><div class="n">26<span class="u">台</span></div><div class="s">巡检中 8 台</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">设备类型</div>
+          <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:3px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow">收银机</span><span class="chev"></span></div>
+          <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:3px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow">扫码枪</span><span class="chev"></span></div>
+          <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:3px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow">显示器</span><span class="chev"></span></div>
+        </div>
+        <div class="ocard"><div class="octitle">巡检概况</div>
+          <div class="stat"><div class="c"><div class="v">8</div><div class="l">巡检中</div></div><div class="c"><div class="v">18</div><div class="l">已完成</div></div><div class="c"><div class="v">—</div><div class="l">本月巡检</div></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>设备</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>修改后 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>13:40</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">设备</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll after">
+      <div class="ochead"><div class="ic">🖨</div><div class="tx"><div class="nm">设备</div><div class="ex">建设备、分组、巡检模板、生成设备码</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="d2 octitle">企业全部设备<span class="x">›</span></div>
+          <div class="big"><div class="n d2">26<span class="u">台</span></div><div class="s">巡检中 8 台</div></div>
+        </div>
+        <div class="ocard"><div class="d2 octitle">设备类型</div>
+          <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:3px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow">收银机</span><span class="chev"></span></div>
+          <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:3px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow">扫码枪</span><span class="chev"></span></div>
+          <div class="row"><span class="ri" style="width:18px;height:18px;border-radius:3px;background:#dfe7ea;flex:none;margin-right:12px"></span><span class="grow">显示器</span><span class="chev"></span></div>
+        </div>
+        <div class="ocard"><div class="d2 octitle">巡检概况</div>
+          <div class="stat"><div class="c"><div class="v">8</div><div class="l">巡检中</div></div><div class="c"><div class="v">18</div><div class="l">已完成</div></div><div class="c"><div class="v">—</div><div class="l">本月巡检</div></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>设备</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<h2>三 · 说明</h2>
+<div class="rules">
+<p style="font-size:13px;color:#666;margin:0">
+以上改动来自三个已提交批次：<code>a5f8475</code>（设备卡片轻阴影 + 巡检大数字 68rpx + 旧描边清除）、
+<code>1e20f45</code>（两模块文字层级清零）、<code>cdb58c8</code>（铺位 common 补齐卡头 34rpx / 圆角 12rpx / 大数字覆写）。
+</p>
+<p style="font-size:13px;color:#666;margin:10px 0 0">
+<b>约束遵守</b>：全部为 wxss 属性值替换；wxml 结构、颜色令牌、图标资源均未改动。
+铺位 6/6 wxss 全带轻阴影；设备 7/12 带阴影（其余 5 个纯行/格子布局，无卡片容器）。
+</p>
+</div>
+
+</div>
+</body>
+</html>

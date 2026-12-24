@@ -24,3 +24,10 @@
 .staff-count { display: flex; align-items: center; padding-top: 24rpx; border-top: 1rpx solid #f5f6f7; }
 .sc-name { flex: 1; font-size: 30rpx; color: #333; }
 .cnt { display: flex; align-items: center; font-size: 26rpx; color: #999; }
+
+/* ===== 对齐企微原生：全局 .ocard / .statis-lg 系模块级覆写 =====
+   页面 wxss 在 app.wxss 之后加载，同名类以本文件为准，仅本分包生效 */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }

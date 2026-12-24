@@ -47,3 +47,9 @@
 .m-desc { margin-top: 6rpx; font-size: 24rpx; color: #999; line-height: 1.5; }
 .m-item .chev { align-self: center; }
 .loading { padding: 120rpx 0; text-align: center; font-size: 26rpx; color: #999; }
+
+/* ===== 对齐企微原生：全局 .ocard 系覆写（本页生效） ===== */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
+.statis-lg-num { font-size: 68rpx; }
+.statis-lg-name { font-size: 26rpx; color: var(--color-text-3); }

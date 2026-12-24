@@ -12,3 +12,7 @@
 .sub:last-child { margin-right: 0; }
 .sub-hover { opacity: .8; }
 .sub.on { background: var(--color-primary); color: #fff; }
+
+/* ===== 对齐企微原生：全局 .ocard 系模块级覆写（仅本页生效） ===== */
+.ocard { border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
+.ocard-title { font-size: 34rpx; }
