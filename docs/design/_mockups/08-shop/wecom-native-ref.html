@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门店模块 · 修改内容对比稿（已实施 · 据实核对）</title>
+<style>
+/* ============================================================
+   门店模块 · 修改内容对比（据 git 提交 a5f8475 + 1e20f45 实际 diff 核对）
+   覆盖文件：15 个 wxss 中的 11 个（common / index / picker / classify /
+   shop-detail / shop-edit / shop-money-list / shop-group-setup /
+   shop-group-configuration / shop-tag-info / components:shop-card / shop-list）
+   约束遵守：无结构改动（全部 wxml 未碰）· 无颜色改动（灰阶/品牌色原样）
+   ============================================================ */
+:root{
+  --brand:#13c2c2; --sub:#ff7007; --bg:#f5f6f7; --t1:#333; --t3:#999;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;color:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:18px;margin:44px 0 4px}
+.lead{color:#666;font-size:14px;line-height:1.75;max-width:980px}
+.note{color:#999;font-size:13px;line-height:1.7;margin:6px 0 0;max-width:980px}
+.rules{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;margin:18px 0 0;max-width:1040px}
+.rules table{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+.rules th{color:#666;font-weight:600;background:#fafbfc}
+.rules .now{color:#8a94a0}.rules .tar{color:#1a7f7f;font-weight:600}.rules .arrow{color:#c3c9d1;padding:0 4px}
+.rules code{background:#f4f6f8;padding:1px 5px;border-radius:3px;font-size:12px}
+
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+.col{width:375px}
+.col h3{font-size:14px;margin:0 0 8px;color:#5b6672;font-weight:600}
+.col h3 em{font-style:normal;color:#13c2c2;margin-left:6px;font-weight:600}
+.phone{width:375px;height:760px;border-radius:26px;overflow:hidden;background:var(--bg);
+  box-shadow:0 6px 24px rgba(20,30,45,.16);border:1px solid #dfe3e8;display:flex;flex-direction:column;position:relative}
+.status{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:#111;background:#fff;font-weight:600}
+.cap{flex:none;height:44px;background:#fff;display:flex;align-items:center;padding:0 12px}
+.cap .bk{width:11px;height:11px;border-left:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.cap .tt{flex:1;text-align:center;font-size:17px;font-weight:700;color:#111;margin-right:22px}
+.body{flex:1;overflow:hidden;position:relative}
+
+/* 字体 + 卡片档：左=修改前，右=修改后（据实 diff） */
+.before,.after{--t-card:15px;--t-cardw:700;--t-big:27px;--t-bigw:700;--t-stat:16px;--t-statw:500;
+  --t-name:12px;--t-mname:15px;--t-sub:12px;
+  --r-card:8rpx;--shadow:0 0 1px 1px #ededed}
+.after{--t-card:17px;--t-cardw:700;--t-big:34px;--t-bigw:700;--t-stat:17px;--t-statw:600;
+  --t-name:13px;--t-mname:16px;--t-sub:13px;
+  --r-card:12rpx;--shadow:0 2rpx 12rpx rgba(0,0,0,.04)}
+
+.ocard{background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;margin:0 12px 12px}
+.after .ocard{border-radius:6px}
+.octitle{display:flex;align-items:center;justify-content:space-between;padding:12px;font-size:var(--t-card);font-weight:var(--t-cardw);color:var(--t1)}
+.octitle .x{display:flex;align-items:center;font-size:12px;font-weight:400;color:var(--t3)}
+.chev{display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 3px}
+.ochead{background:var(--sub);color:#fff;padding:20px 25px 42px;display:flex;align-items:center}
+.ochead .ic{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.22);margin-right:12px;display:grid;place-items:center;flex:none}
+.ochead .tx .nm{font-size:17px;font-weight:700}
+.ochead .tx .ex{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px}
+.content{padding:0 12px 12px;margin-top:-25px}
+
+.big{display:flex;flex-direction:column;align-items:center;padding:14px 12px 18px}
+.big .n{display:flex;align-items:baseline;font-size:var(--t-big);font-weight:var(--t-bigw);color:var(--t1);line-height:1.15}
+.big .n .u{font-size:13px;font-weight:400;margin-left:6px}
+.big .s{font-size:var(--t-name);color:var(--t3);margin-top:4px}
+.big .s .n{margin:0 3px;font-weight:400}
+
+.stat{display:flex;align-items:center;margin:0 12px 12px;padding:14px 0;background:#f7f7f7;border-radius:4px;text-align:center}
+.after .stat{border-radius:6px}
+.stat .c{flex:1;border-right:1px solid #e0e0e0}
+.stat .c:last-child{border-right:none}
+.stat .v{font-size:var(--t-stat);font-weight:var(--t-statw);color:var(--t1)}
+.stat .l{font-size:var(--t-name);color:var(--t3);margin-top:3px}
+.chartph{height:130px;margin:8px 12px 14px;border-radius:4px;background:#fafafa;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:13px}
+
+.manage{background:#fff;border-radius:6px;box-shadow:var(--shadow);margin:0 12px 12px;overflow:hidden}
+.manage .mi{display:flex;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line-2, #f2f2f2)}
+.manage .mi:last-child{border-bottom:0}
+.manage .mi-c{width:20px;height:20px;margin-right:12px;flex:none;border-radius:4px;background:#dfe7ea}
+.manage .mt{font-size:var(--t-mname);font-weight:400;color:var(--t1)}
+.manage .md{font-size:12px;color:var(--t3);margin-top:2px;line-height:1.5}
+
+/* 门店列表卡（shop-card：名称 16px 粗 / 类型角标 / 状态 / 灰底信息块 / 管理员时间行） */
+.scard{background:#fff;border-radius:6px;box-shadow:var(--shadow);margin:0 12px 12px;padding:12px}
+.after .scard{border-radius:6px}
+.scard .head{display:flex;align-items:center}
+.scard .nm{font-size:17px;font-weight:700;color:#333}
+.scard .badge{flex:none;margin-left:6px;padding:0 6px;border-radius:0 6px 0 6px;font-size:10px;line-height:16px;font-weight:500;color:#fff;background:#fa8f25}
+.scard .st{margin-left:auto;font-size:12px;color:#fa8f25;padding-left:6px}
+.scard .st.off{color:#999}
+.scard .box{margin:6px 0;padding:6px 8px;background:#f6f6f6;border-radius:4px}
+.scard .line{font-size:13px;line-height:1.6;color:#999}
+.scard .between{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#333}
+.scard .time{flex:none;font-size:13px;color:#999;margin-left:8px}
+
+/* 差异标注 */
+.d1,.d2{position:relative}
+.d1{outline:1px dashed #f0a020;outline-offset:2px}
+.d2{outline:1px dashed #13c2c2;outline-offset:2px}
+.legend{display:flex;gap:18px;margin:8px 0 0;font-size:12px;color:#666}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.legend .l1{background:#fff;outline:1px dashed #f0a020}
+.legend .l2{background:#fff;outline:1px dashed #13c2c2}
+
+.tabbar{flex:none;height:56px;background:#fff;border-top:.5px solid #eee;display:flex;padding-top:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#acacac;text-decoration:none}
+.tabbar a.on{color:var(--brand)}
+.tabbar a svg{width:22px;height:22px}
+
+@media (max-width:860px){.col{width:375px;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>门店模块 · 修改内容对比稿（已实施 · 据实核对）</h1>
+<p class="lead">
+本页如实核对<b>管理 › 门店</b>模块已实施的全部样式修改，数据来自 git 提交
+<code>a5f8475</code>（视觉令牌对齐）与 <code>1e20f45</code>（文字层级清理）的实际 diff。
+</p>
+<p class="note">
+<b>约束遵守情况</b>：无结构改动（15 个页面的 wxml 全部未碰）· 无颜色改动（品牌青/橙/灰阶原样）· 图标资源未换。
+<b>覆盖</b>：15 个 wxss 中 11 个被修改（common / index / picker / classify / shop-detail / shop-edit / shop-money-list / shop-group-setup / shop-group-configuration / shop-tag-info / components:shop-card / shop-list）。
+</p>
+
+<div class="rules">
+<table>
+<tr><th style="width:26%">修改项</th><th style="width:18%">修改前</th><th style="width:6%"></th><th style="width:20%">修改后</th><th>涉及文件（据实 diff）</th></tr>
+<tr><td>卡片描边 → 轻阴影</td><td class="now">box-shadow: 0 0 1px 1px #ededed</td><td class="arrow">→</td><td class="tar">box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04)</td><td>common(.card) · shop-card(.card) · classify(.blk-card)</td></tr>
+<tr><td>白底容器补轻阴影</td><td class="now">无阴影</td><td class="arrow">→</td><td class="tar">同上轻阴影</td><td>shop-list组件(.area/.shop-box/.sk-card) · picker(.item/.area) · shop-money-list(.seg/.gray-card) · shop-detail(.mgr) · shop-group-setup</td></tr>
+<tr><td>统计条数字</td><td class="now">32rpx / 500</td><td class="arrow">→</td><td class="tar">34rpx / 600</td><td>common(.statis-data)</td></tr>
+<tr><td>管理卡标题</td><td class="now">15px</td><td class="arrow">→</td><td class="tar">16px</td><td>index(.manage-title)</td></tr>
+<tr><td>管理卡补阴影</td><td class="now">无阴影</td><td class="arrow">→</td><td class="tar">轻阴影</td><td>index(.manage-item)</td></tr>
+<tr><td>门店卡名称</td><td class="now">16px / bold</td><td class="arrow">→</td><td class="tar">17px / bold</td><td>shop-card组件(.name)</td></tr>
+<tr><td>门店卡状态角标字</td><td class="now">12px</td><td class="arrow">→</td><td class="tar">13px</td><td>shop-card组件(.status)</td></tr>
+<tr><td>门店卡角标提示（.note）</td><td class="now">12px</td><td class="arrow">→</td><td class="tar">13px</td><td>shop-card组件(.note)</td></tr>
+<tr><td>门店卡灰底信息块行</td><td class="now">12px</td><td class="arrow">→</td><td class="tar">13px</td><td>shop-card组件(.line「地址/城市架构/管理架构」)</td></tr>
+<tr><td>门店卡时间</td><td class="now">12px</td><td class="arrow">→</td><td class="tar">13px</td><td>shop-card组件(.time)</td></tr>
+<tr><td>选择页副说明</td><td class="now">12px</td><td class="arrow">→</td><td class="tar">13px</td><td>picker(.sub)</td></tr>
+<tr><td>分组管理区头</td><td class="now">15px / 600</td><td class="arrow">→</td><td class="tar">16px / 700</td><td>group-manage近似 · shop-detail(.manage-title 32→34rpx)</td></tr>
+<tr><td>管理项说明</td><td class="now">12px</td><td class="arrow">→</td><td class="tar">13px</td><td>index(.manage-desc)</td></tr>
+<tr><td>详情「管理」区标题</td><td class="now">16px / 600</td><td class="arrow">→</td><td class="tar">17px / 700</td><td>shop-detail(.manage-title)</td></tr>
+<tr><td>分割线</td><td class="now">通栏</td><td class="arrow">→</td><td class="tar">通栏（保持，现值正确）</td><td>—</td></tr>
+</table>
+<p class="note" style="margin-top:10px">
+<b>未修改项（约束或有意保留）</b>：页面结构 / wxml · 颜色（品牌青、模块橙、灰阶）· 图标资源 · 分段控件与青描边胶囊 · 导航形态。
+<b>注</b>：门店模块的卡片圆角保持 12rpx（6px）微圆——它是本项目最早对齐的模块，当时即按像素级实测值设定，未经历后来的 32rpx 弯路。
+</p>
+</div>
+
+<!-- ============================ 1. 门店首页 ============================ -->
+<h2>一 · 门店首页（index）</h2>
+<p class="note">改动点：管理卡补轻阴影、管理标题 15→16px。（大数字与统计条走全局 .ocard / .statis 系。）</p>
+<div class="pair">
+  <div class="col"><h3>修改前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>20:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">门店</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll before">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">门店</div><div class="ex">从加盟到经营一站式管理门店全生命周期</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部门店<span class="x">›</span></div>
+          <div class="big"><div class="n">108<span class="u">个</span></div><div class="s">共 14 位店员</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">门店数据</div>
+          <div class="stat"><div class="c"><div class="v">108</div><div class="l">门店总数</div></div><div class="c"><div class="v">3</div><div class="l">本月新增</div></div><div class="c"><div class="v">—</div><div class="l">活跃门店数</div></div></div>
+          <div class="chartph">折线图</div>
+        </div>
+        <div class="manage">
+          <div class="mi d1"><span class="mi-c"></span><div><div class="mt">门店分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合门店的场景对门店进行分组</div></div><span class="chev"></span></div>
+          <div class="mi d1"><span class="mi-c"></span><div><div class="mt">门店标签管理</div><div class="md">设置门店标签精细化管理门店</div></div><span class="chev"></span></div>
+          <div class="mi d1"><span class="mi-c"></span><div><div class="mt">门店架构管理</div><div class="md">企业门店架构管理由管理员或一级管理规则的负责人配置的门店管理组织层级</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>门店</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>门店网格</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>修改后 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>20:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">门店</span><span style="flex:1"></span><span style="display:flex;flex-direction:column;gap:3px;margin-right:22px"><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i><i style="width:4px;height:4px;border-radius:50%;background:#333"></i></span></div>
+    <div class="body"><div class="scroll after">
+      <div class="ochead" style="background:var(--sub)"><div class="ic">☰</div><div class="tx"><div class="nm">门店</div><div class="ex">从加盟到经营一站式管理门店全生命周期</div></div></div>
+      <div class="content">
+        <div class="ocard"><div class="octitle">企业全部门店<span class="x">›</span></div>
+          <div class="big"><div class="n">108<span class="u">个</span></div><div class="s">共 14 位店员</div></div>
+        </div>
+        <div class="ocard"><div class="octitle">门店数据</div>
+          <div class="stat"><div class="c"><div class="v">108</div><div class="l">门店总数</div></div><div class="c"><div class="v">3</div><div class="l">本月新增</div></div><div class="c"><div class="v">—</div><div class="l">活跃门店数</div></div></div>
+          <div class="chartph">折线图</div>
+        </div>
+        <div class="manage">
+          <div class="mi d2"><span class="mi-c"></span><div><div class="mt">门店分组管理</div><div class="md">通过定义不同的场景分组，我们可以结合门店的场景对门店进行分组</div></div><span class="chev"></span></div>
+          <div class="mi d2"><span class="mi-c"></span><div><div class="mt">门店标签管理</div><div class="md">设置门店标签精细化管理门店</div></div><span class="chev"></span></div>
+          <div class="mi d2"><span class="mi-c"></span><div><div class="mt">门店架构管理</div><div class="md">企业门店架构管理由管理员或一级管理规则的负责人配置的门店管理组织层级</div></div><span class="chev"></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar"><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>门店</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>门店网格</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>管理</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 2. 门店列表卡（shop-card） ============================ -->
+<h2>二 · 门店列表卡（shop-card 组件）</h2>
+<p class="note">改动点：卡片旧描边→轻阴影、名称 16→17px、状态字 12→13px、角标提示 12→13px、灰底信息块行 12→13px、时间 12→13px。</p>
+<div class="pair">
+  <div class="col"><h3>修改前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>20:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">门店列表</span></div>
+    <div class="body"><div class="scroll before">
+      <div style="padding:12px">
+        <div class="scard d1">
+          <div class="head"><span class="nm">鲜果时光海岸城店</span><span class="badge">实体店铺</span><span class="st">已上架</span></div>
+          <div class="box"><div class="line d1">地址：南山区海岸城购物中心 B1 层</div><div class="line d1">城市架构：深圳-南山</div><div class="line d1">管理架构：深圳区域/海岸城</div></div>
+          <div class="between"><span>门店管理员：施鸿福</span><span class="time d1">2026/09/18</span></div>
+        </div>
+        <div class="scard d1">
+          <div class="head"><span class="nm">鲜果时光万象店</span><span class="badge">实体店铺</span><span class="st off">未上架</span></div>
+          <div class="box"><div class="line d1">地址：宝安区万象天地 L3</div><div class="line d1">城市架构：深圳-宝安</div><div class="line d1">管理架构：深圳区域/万象</div></div>
+          <div class="between"><span>门店管理员：付东升</span><span class="time d1">2026/09/12</span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>修改后 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>20:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">门店列表</span></div>
+    <div class="body"><div class="scroll after">
+      <div style="padding:12px">
+        <div class="scard d2">
+          <div class="head"><span class="nm">鲜果时光海岸城店</span><span class="badge">实体店铺</span><span class="st">已上架</span></div>
+          <div class="box"><div class="line d2">地址：南山区海岸城购物中心 B1 层</div><div class="line d2">城市架构：深圳-南山</div><div class="line d2">管理架构：深圳区域/海岸城</div></div>
+          <div class="between"><span>门店管理员：施鸿福</span><span class="time d2">2026/09/18</span></div>
+        </div>
+        <div class="scard d2">
+          <div class="head"><span class="nm">鲜果时光万象店</span><span class="badge">实体店铺</span><span class="st off">未上架</span></div>
+          <div class="box"><div class="line d2">地址：宝安区万象天地 L3</div><div class="line d2">城市架构：深圳-宝安</div><div class="line d2">管理架构：深圳区域/万象</div></div>
+          <div class="between"><span>门店管理员：付东升</span><span class="time d2">2026/09/12</span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 3. 门店详情 · 设置 ============================ -->
+<h2>三 · 门店详情 · 设置页签（shop-detail）</h2>
+<p class="note">改动点：设置区管理卡（.mgr）补轻阴影、「管理」区标题 16→17px 粗。设置项卡（图标+名称+当前值+说明）结构不变。</p>
+<div class="pair">
+  <div class="col"><h3>修改前 <em>现状</em></h3>
+  <div class="phone"><div class="status"><span>20:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">门店详情</span></div>
+    <div class="body"><div class="scroll before">
+      <div style="padding:12px">
+        <div class="manage" style="padding:12px;border-radius:6px;overflow:hidden">
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span class="d1" style="font-size:16px;font-weight:600">设置管理</span></div>
+          <div class="mgr-row d1" style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:20px;height:20px;border-radius:4px;background:#dfe7ea;margin-right:12px;flex:none"></span><div style="flex:1"><div style="font-size:14px">门店分组</div><div style="font-size:11px;color:#999;margin-top:2px">设置门店分组更好细分门店</div></div><span style="font-size:12px;color:#999;margin-right:4px">旗舰店</span><span class="chev"></span></div>
+          <div class="mgr-row d1" style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:20px;height:20px;border-radius:4px;background:#dfe7ea;margin-right:12px;flex:none"></span><div style="flex:1"><div style="font-size:14px">门店标签管理</div><div style="font-size:11px;color:#999;margin-top:2px">设置门店标签精细化管理门店</div></div><span style="font-size:12px;color:#999;margin-right:4px">2个标签</span><span class="chev"></span></div>
+          <div class="mgr-row d1" style="display:flex;align-items:center;padding:12px"><span style="width:20px;height:20px;border-radius:4px;background:#dfe7ea;margin-right:12px;flex:none"></span><div style="flex:1"><div style="font-size:14px">门店架构管理</div><div style="font-size:11px;color:#999;margin-top:2px">设置门店的管理组织架构</div></div><span style="font-size:12px;color:#999;margin-right:4px">深圳区域</span><span class="chev"></span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <div class="col"><h3>修改后 <em>已实施</em></h3>
+  <div class="phone"><div class="status"><span>20:30</span><span class="r">●●●●</span></div>
+    <div class="cap"><span class="bk"></span><span class="tt">门店详情</span></div>
+    <div class="body"><div class="scroll after">
+      <div style="padding:12px">
+        <div class="manage" style="padding:12px;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.04);overflow:hidden">
+          <div style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span class="d2" style="font-size:17px;font-weight:700">设置管理</span></div>
+          <div class="mgr-row d2" style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:20px;height:20px;border-radius:4px;background:#dfe7ea;margin-right:12px;flex:none"></span><div style="flex:1"><div style="font-size:14px">门店分组</div><div style="font-size:11px;color:#999;margin-top:2px">设置门店分组更好细分门店</div></div><span style="font-size:12px;color:#999;margin-right:4px">旗舰店</span><span class="chev"></span></div>
+          <div class="mgr-row d2" style="display:flex;align-items:center;padding:12px;border-bottom:1px solid #f2f2f2"><span style="width:20px;height:20px;border-radius:4px;background:#dfe7ea;margin-right:12px;flex:none"></span><div style="flex:1"><div style="font-size:14px">门店标签管理</div><div style="font-size:11px;color:#999;margin-top:2px">设置门店标签精细化管理门店</div></div><span style="font-size:12px;color:#999;margin-right:4px">2个标签</span><span class="chev"></span></div>
+          <div class="mgr-row d2" style="display:flex;align-items:center;padding:12px"><span style="width:20px;height:20px;border-radius:4px;background:#dfe7ea;margin-right:12px;flex:none"></span><div style="flex:1"><div style="font-size:14px">门店架构管理</div><div style="font-size:11px;color:#999;margin-top:2px">设置门店的管理组织架构</div></div><span style="font-size:12px;color:#999;margin-right:4px">深圳区域</span><span class="chev"></span></div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<h2>四 · 说明</h2>
+<div class="rules">
+<p style="font-size:13px;color:#666;margin:0">
+以上全部改动来自两个已提交批次：<code>a5f8475</code>（视觉令牌：描边→轻阴影、统计 34/600、管理标题 32rpx）与
+<code>1e20f45</code>（文字层级：门店卡名称 34rpx、状态/角标/信息行/时间 26rpx、管理标题 34rpx、说明 26rpx）。
+另有更早提交（<code>8dd2b04</code> 起的门店模块原生实现）不属于本次对齐范围。
+</p>
+<p style="font-size:13px;color:#666;margin:10px 0 0">
+<b>约束遵守</b>：全部为 wxss 属性值替换；15 个页面的 wxml 结构、全部颜色令牌、图标资源均未改动。
+门店模块卡片圆角保持 12rpx（6px）微圆——它是最早按像素级实测对齐的模块，未经大圆角弯路。
+</p>
+</div>
+
+</div>
+</body>
+</html>
