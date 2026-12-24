@@ -57,3 +57,6 @@ docs/design/dist/
 docs/design/dist-public/
 .shots/
 .site-dist/
+
+# 验证过程临时截图与核查草稿
+tools/verify/_*
