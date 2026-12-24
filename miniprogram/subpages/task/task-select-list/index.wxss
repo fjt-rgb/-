@@ -1,5 +1,5 @@
 /* 原 AtSearchBar：白底条，灰色圆角框，未聚焦时图标 + 「搜索」居中 */
-.sb { padding: 16rpx 24rpx; background: #fff; }
+.sb { padding: 16rpx 24rpx; background: #fff; border-radius: 12rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,.04); }
 .sb-box { position: relative; display: flex; align-items: center; height: 64rpx; padding: 0 20rpx; background: #f2f2f2; border-radius: 32rpx; }
 .sb-in { flex: 1; height: 64rpx; font-size: 28rpx; }
 .sb-ph { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #bbb; pointer-events: none; }
